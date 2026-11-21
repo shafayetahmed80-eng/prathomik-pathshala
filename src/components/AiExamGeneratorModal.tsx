@@ -18,6 +18,7 @@ import { NCTB_CURRICULUM_TOPICS } from "@/data/curriculumTopics";
 import { CLASS_SUBJECTS_MAP, ExamQuestionItem } from "@/data/examQuestions";
 import ChapterMultiSelect from "@/components/ChapterMultiSelect";
 import { Button, IconButton, SegmentedControl } from "@/components/ui";
+import { toBnDigits } from "@/utils/bnDigits";
 
 interface AiExamGeneratorModalProps {
   isOpen: boolean;
@@ -74,6 +75,18 @@ export default function AiExamGeneratorModal({
       } catch {}
     }
   }, [isOpen, currentClassId, currentSubjectKey]);
+
+  // Close modal on Escape key
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && !isLoading) {
+        onClose();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, isLoading, onClose]);
 
   // Available subjects for selected class
   const availableSubjects = CLASS_SUBJECTS_MAP[selectedClassId] || [];
@@ -328,22 +341,22 @@ export default function AiExamGeneratorModal({
         className="bg-white rounded-3xl shadow-2xl border border-slate-200 max-w-2xl w-full max-h-[92vh] flex flex-col overflow-hidden text-slate-800"
       >
         {/* Modal Header */}
-        <header className="p-4 sm:p-5 bg-[#0F172A] text-white flex items-center justify-between shrink-0">
+        <header data-paper-ignore="true" className="p-4 sm:p-5 bg-[#0F172A] text-white flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-xl shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center text-xl shrink-0">
               ✨
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 id="ai-modal-title" className="text-base sm:text-lg font-bold leading-tight">
+                <h3 id="ai-modal-title" className="text-base sm:text-lg font-bold leading-tight text-white">
                   এআই প্রশ্নপত্র ও ওয়ার্কশিট জেনারেটর
                 </h3>
                 <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FFB020] text-[#3A2300]">
                   Gemini AI
                 </span>
               </div>
-              <p className="text-xs text-slate-300 mt-0.5">
-                এনসিটিবি সিলেবাসের আলোকে যেকোনা বিষয়ের পূর্ণাঙ্গ প্রশ্ন তৈরি করুন
+              <p className="text-xs text-slate-200 mt-0.5">
+                এনসিটিবি সিলেবাসের আলোকে যেকোনো বিষয়ের পূর্ণাঙ্গ প্রশ্ন তৈরি করুন
               </p>
             </div>
           </div>
@@ -356,7 +369,7 @@ export default function AiExamGeneratorModal({
               variant="ghost"
               size="sm"
               onClick={() => setShowKeyInput(!showKeyInput)}
-              className={showKeyInput ? "bg-white text-[#0F172A] hover:bg-slate-100" : "bg-white/10 text-white hover:bg-white/20"}
+              className={showKeyInput ? "pp-on-dark-active" : "pp-on-dark"}
             />
             <IconButton
               icon={<X className="w-4 h-4" />}
@@ -366,7 +379,7 @@ export default function AiExamGeneratorModal({
               size="sm"
               onClick={onClose}
               disabled={isLoading}
-              className="bg-white/10 text-white hover:bg-white/20"
+              className="pp-on-dark"
             />
           </div>
         </header>
@@ -524,8 +537,8 @@ export default function AiExamGeneratorModal({
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <span className="font-bold text-slate-700">এক ক্লিকে পরীক্ষার প্রিসেট:</span>
-              <span className="text-[11px] text-emerald-700 font-extrabold bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
-                আনুমানিক পূর্ণমান: {estimatedMarks} নম্বর
+              <span className="text-[11px] text-emerald-700 font-extrabold bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200 whitespace-nowrap">
+                আনুমানিক পূর্ণমান: {toBnDigits(estimatedMarks)} নম্বর
               </span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">

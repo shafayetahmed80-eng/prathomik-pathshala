@@ -329,7 +329,7 @@ export default function SiteFooter() {
   return (
     <>
       {/* 🦶 Minimalist, Elegant, Compact Footer */}
-      <footer className="mt-auto border-t border-slate-200/90 bg-white/95 py-5 px-4 sm:px-6 lg:px-8 w-full print:hidden">
+      <footer data-site-footer="true" className="mt-auto border-t border-slate-200/90 bg-white/95 py-5 px-4 sm:px-6 lg:px-8 w-full print:hidden">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
           
           {/* Left: Clickable Brand Branding */}

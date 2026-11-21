@@ -227,33 +227,33 @@ export default function SiteHeader({
 
   return (
     <>
-      <header className="sticky top-0 z-40 backdrop-blur-md bg-white/95 border-b border-sky-100/90 shadow-2xs print:hidden transition-colors w-full max-w-full overflow-hidden">
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-2 w-full max-w-full">
+      <header data-site-header="true" className="sticky top-0 z-40 backdrop-blur-md bg-white/95 border-b border-sky-100/90 shadow-2xs print:hidden transition-colors w-full max-w-full overflow-hidden">
+      <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-6 h-16 sm:h-18 flex items-center justify-between gap-2 w-full max-w-full">
         {/* Left Section: Brand & Optional Subpage Title / Back Button */}
-        <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+        <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
           {shouldShowBack ? (
-            <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
+            <div className="flex items-center gap-2 min-w-0 flex-1">
               <Link
                 href="/"
                 className={getButtonClasses({
                   variant: "secondary",
                   size: "sm",
-                  className: "shrink-0 px-2.5 sm:px-3.5",
+                  className: "shrink-0 px-2.5",
                 })}
                 title="হোম পেজে ফিরে যান"
                 aria-label="হোম পেজে ফিরে যান"
               >
                 <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
-                <span className="hidden xs:inline">হোমে ফিরুন</span>
+                <span className="hidden sm:inline xl:hidden">হোমে ফিরুন</span>
               </Link>
               <div className="h-5 w-px bg-slate-200 hidden sm:block shrink-0" />
               {pageTitle ? (
                 <div className="min-w-0 flex-1">
-                  <h1 className="text-xs sm:text-base font-black text-slate-900 truncate max-w-[130px] xs:max-w-[200px] sm:max-w-[420px] md:max-w-none">
+                  <h1 className="text-xs sm:text-sm lg:text-[15px] font-bold text-slate-900 leading-tight truncate">
                     {pageTitle}
                   </h1>
                   {pageSubtitle && (
-                    <p className="text-[10px] text-slate-500 hidden sm:block truncate max-w-[320px] md:max-w-none">
+                    <p className="text-[10px] text-slate-500 hidden sm:block truncate">
                       {pageSubtitle}
                     </p>
                   )}
@@ -267,10 +267,10 @@ export default function SiteHeader({
           )}
         </div>
 
-        {/* Center / Desktop Navigation Links (Visible on >= 1180px) */}
+        {/* Center / Desktop Navigation Links (Visible on >= 1280px) */}
         <nav
           aria-label="প্রধান লিঙ্কসমূহ"
-          className="hidden xl:flex items-center gap-1 text-xs font-semibold text-slate-700 bg-slate-100/90 p-1 rounded-full border border-slate-200/80"
+          className="hidden xl:flex items-center gap-0.5 text-xs font-semibold text-slate-700 bg-slate-100/90 p-1 rounded-full border border-slate-200/80 shrink-0"
         >
           {MAIN_NAV_ITEMS.map((item) => {
             const isActive = pathname === item.href;
@@ -282,7 +282,7 @@ export default function SiteHeader({
               <Link
                 key={item.href}
                 href={item.href}
-                className={`relative px-3 py-1.5 rounded-full transition-colors duration-150 flex items-center gap-1.5 touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E] ${
+                className={`relative px-2.5 py-1.5 rounded-full transition-colors duration-150 flex items-center gap-1 whitespace-nowrap touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E] ${
                   isActive
                     ? activeClass
                     : "hover:bg-white text-slate-700 hover:text-slate-950"
@@ -305,17 +305,19 @@ export default function SiteHeader({
           {rightActions}
           <InstallAppButton variant="compact" />
 
-          {/* Mobile & Tablet Hamburger Button */}
-          <IconButton
-            icon={<Menu className="w-5 h-5" />}
-            ariaLabel="প্রধান নেভিগেশন মেনু খুলুন"
-            showTooltip={false}
-            variant="secondary"
-            size="md"
-            onClick={() => setDrawerOpen(true)}
-            aria-expanded={drawerOpen}
-            title="সকল মডিউল ও মেনু দেখুন"
-          />
+          {/* Mobile & Tablet Hamburger Button (hidden on xl where full desktop nav is visible) */}
+          <div className="xl:hidden">
+            <IconButton
+              icon={<Menu className="w-5 h-5" />}
+              ariaLabel="প্রধান নেভিগেশন মেনু খুলুন"
+              showTooltip={false}
+              variant="secondary"
+              size="md"
+              onClick={() => setDrawerOpen(true)}
+              aria-expanded={drawerOpen}
+              title="সকল মডিউল ও মেনু দেখুন"
+            />
+          </div>
         </div>
       </div>
     </header>
@@ -337,7 +339,7 @@ export default function SiteHeader({
       >
           <div className="w-full max-w-sm sm:max-w-md h-full bg-white shadow-2xl flex flex-col border-l border-slate-200 animate-slide-left overflow-hidden">
             {/* Drawer Top Header */}
-            <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-sky-50/70 to-emerald-50/70">
+            <div className="p-4 sm:p-5 border-b border-slate-200 flex items-center justify-between bg-[#F8FAFC]">
               <div className="flex items-center gap-2">
                 <span className="text-2xl" aria-hidden="true">🎈</span>
                 <div>

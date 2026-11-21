@@ -31,6 +31,7 @@ import {
   Layers
 } from "lucide-react";
 import { Button, SegmentedControl, type SegmentedOption } from "@/components/ui";
+import { toBnDigits } from "@/utils/bnDigits";
 
 interface ExamBlueprintPanelProps {
   blueprint: ExamBlueprintConfig;
@@ -179,14 +180,14 @@ export default function ExamBlueprintPanel({
   const groupTabOptions: SegmentedOption<"all" | CategoryGroup>[] = [
     {
       value: "all",
-      label: `সকল ক্যাটাগরি (${groupCounts.all})`,
+      label: `সকল ক্যাটাগরি (${toBnDigits(groupCounts.all)})`,
       icon: <Layers className="w-3.5 h-3.5" />,
     },
     ...(groupCounts.core > 0
       ? [
           {
             value: "core" as const,
-            label: `মৌলিক ক্যাটাগরি (${groupCounts.core})`,
+            label: `মৌলিক ক্যাটাগরি (${toBnDigits(groupCounts.core)})`,
             icon: <FileCheck2 className="w-3.5 h-3.5" />,
           },
         ]
@@ -195,7 +196,7 @@ export default function ExamBlueprintPanel({
       ? [
           {
             value: "language" as const,
-            label: `ভাষা ও ব্যাকরণ (${groupCounts.language})`,
+            label: `ভাষা ও ব্যাকরণ (${toBnDigits(groupCounts.language)})`,
             icon: <BookOpen className="w-3.5 h-3.5" />,
           },
         ]
@@ -204,7 +205,7 @@ export default function ExamBlueprintPanel({
       ? [
           {
             value: "math" as const,
-            label: `গণিত বিশেষ (${groupCounts.math})`,
+            label: `গণিত বিশেষ (${toBnDigits(groupCounts.math)})`,
             icon: <Calculator className="w-3.5 h-3.5" />,
           },
         ]
@@ -213,7 +214,7 @@ export default function ExamBlueprintPanel({
       ? [
           {
             value: "science" as const,
-            label: `বিজ্ঞান ও অনুসন্ধান (${groupCounts.science})`,
+            label: `বিজ্ঞান ও অনুসন্ধান (${toBnDigits(groupCounts.science)})`,
             icon: <Compass className="w-3.5 h-3.5" />,
           },
         ]
@@ -235,19 +236,19 @@ export default function ExamBlueprintPanel({
             setIsOpen(!isOpen);
           }
         }}
-        className="px-4 sm:px-6 py-3.5 bg-[#F8FAFC] hover:bg-[#F1F5F9]/70 border-b border-slate-200/80 flex items-center justify-between cursor-pointer select-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E]"
+        className="px-3.5 sm:px-6 py-3.5 bg-[#F8FAFC] hover:bg-[#F1F5F9]/70 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2 cursor-pointer select-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E]"
       >
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-[#006A4E] text-white flex items-center justify-center shadow-xs">
+        <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <div className="w-9 h-9 rounded-xl bg-[#006A4E] text-white flex items-center justify-center shadow-xs shrink-0">
             <Sliders className="w-5 h-5" />
           </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <h3 className="font-bold text-sm sm:text-base text-slate-800">
+          <div className="min-w-0">
+            <div className="flex items-center gap-2 flex-wrap">
+              <h3 className="font-bold text-sm sm:text-base text-slate-800 leading-snug">
                 ডাইনামিক প্রশ্ন কাঠামো ও নম্বর বিন্যাস
               </h3>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#EEF8F3] text-[#00563F] border border-[#CBE5D8]">
-                {allCategories.length}টি ক্যাটাগরি উপলব্ধ
+              <span className="hidden sm:inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#EEF8F3] text-[#00563F] border border-[#CBE5D8] whitespace-nowrap shrink-0">
+                {toBnDigits(allCategories.length)}টি ক্যাটাগরি উপলব্ধ
               </span>
             </div>
             <p className="text-xs text-slate-500 font-medium hidden sm:block">
@@ -257,15 +258,15 @@ export default function ExamBlueprintPanel({
         </div>
 
         {/* Live Badges and Toggle Indicator */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2.5 shrink-0">
           <div className="flex items-center gap-1.5 sm:gap-2">
-            <div className="px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 text-slate-800 text-xs font-semibold flex items-center gap-1.5">
+            <div className="px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 text-slate-800 text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
               <span className="text-[11px] text-slate-500 font-medium hidden xs:inline">মোট প্রশ্ন:</span>
-              <span className="font-bold text-[#0F172A]">{totalQuestions}টি</span>
+              <span className="font-bold text-[#0F172A]">{toBnDigits(totalQuestions)}টি</span>
             </div>
-            <div className="px-2.5 py-1 rounded-lg bg-[#EEF8F3] border border-[#CBE5D8] text-[#00563F] text-xs font-semibold flex items-center gap-1.5">
+            <div className="px-2.5 py-1 rounded-lg bg-[#EEF8F3] border border-[#CBE5D8] text-[#00563F] text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
               <span className="text-[11px] text-[#006A4E] font-medium hidden xs:inline">পূর্ণমান:</span>
-              <span className="font-bold text-[#00563F]">{totalMarks} নম্বর</span>
+              <span className="font-bold text-[#00563F]">{toBnDigits(totalMarks)} নম্বর</span>
             </div>
           </div>
           
@@ -286,7 +287,7 @@ export default function ExamBlueprintPanel({
             <legend className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">
               আদর্শ প্রিসেট সিলেক্ট করুন (১-ক্লিকে রেডি ফরম্যাট)
             </legend>
-            <div className="flex sm:grid sm:grid-cols-3 lg:grid-cols-5 overflow-x-auto pb-1 sm:pb-0 gap-2 scrollbar-none snap-x">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
               {PRESET_OPTIONS.map((opt) => {
                 const isSelected = selectedPreset === opt.id;
                 return (
@@ -295,15 +296,15 @@ export default function ExamBlueprintPanel({
                     type="button"
                     aria-pressed={isSelected}
                     onClick={() => onSelectPreset(opt.id)}
-                    className={`min-w-[155px] sm:min-w-0 snap-start shrink-0 sm:shrink px-3 py-2.5 rounded-[12px] border text-left transition-all cursor-pointer flex flex-col justify-between touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E] ${
+                    className={`min-w-0 px-3 py-2.5 rounded-[12px] border text-left transition-all cursor-pointer flex flex-col justify-between touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E] ${
                       isSelected
                         ? "bg-[#0F172A] border-[#0F172A] text-white shadow-xs"
                         : "bg-white hover:bg-[#F8FAFC] border-[#D5DCE4] hover:border-[#94A3B8] text-[#0F172A]"
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-1 mb-1">
-                      <span className="font-semibold text-xs">{opt.label}</span>
-                      <span className={`text-[10px] font-semibold px-1.5 py-0.5 rounded-md ${
+                    <div className="flex items-center justify-between gap-1 mb-1 flex-wrap">
+                      <span className="font-semibold text-xs leading-snug">{opt.label}</span>
+                      <span className={`text-[10px] font-semibold px-1.5 py-0.5 rounded-md whitespace-nowrap shrink-0 ${
                         isSelected ? "bg-[#006A4E] text-white" : "bg-[#EEF8F3] text-[#00563F]"
                       }`}>
                         {opt.id === "nctb_summative" 

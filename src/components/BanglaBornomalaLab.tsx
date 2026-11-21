@@ -42,6 +42,7 @@ import {
   EnglishLetterAnatomy
 } from "@/data/englishAlphabetData";
 import { safeSpeak, stopSpeech, unlockMobileAudio } from "@/utils/mobileSpeech";
+import { toBnDigits } from "@/utils/bnDigits";
 import { 
   playSuccessChime, 
   playPopSound, 
@@ -561,6 +562,7 @@ export default function BanglaBornomalaLab() {
   }, [pauseRecordedAudioElement]);
 
   useEffect(() => {
+    if (showMiniGame) return;
     let cancelled = false;
     const timer = setTimeout(() => setupBgCanvas(), 30);
     const handleResize = () => setupBgCanvas();
@@ -579,9 +581,10 @@ export default function BanglaBornomalaLab() {
       clearTimeout(timer);
       window.removeEventListener("resize", handleResize);
     };
-  }, [setupBgCanvas]);
+  }, [setupBgCanvas, showMiniGame]);
 
   useEffect(() => {
+    if (showMiniGame) return;
     const timer = setTimeout(() => setupInkCanvas(false), 30);
     const handleResize = () => setupInkCanvas(true);
     window.addEventListener("resize", handleResize);
@@ -590,7 +593,7 @@ export default function BanglaBornomalaLab() {
       clearTimeout(timer);
       window.removeEventListener("resize", handleResize);
     };
-  }, [setupInkCanvas, activeChar, isEnglish, englishCase]);
+  }, [setupInkCanvas, activeChar, isEnglish, englishCase, showMiniGame]);
 
   // Dispose audio/recording resources strictly on component unmount
   useEffect(() => {
@@ -1229,11 +1232,13 @@ export default function BanglaBornomalaLab() {
         </div>
 
         {/* Global Toolbar: Stars, Game Switcher, Worksheet, Certificate */}
-        <div className="flex flex-wrap items-center gap-2 self-start lg:self-auto">
+        <div className="flex flex-wrap xl:flex-nowrap items-center gap-1.5 sm:gap-2 self-start lg:self-auto shrink-0">
           {/* Star Counter */}
-          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FFFBEB] border border-[#FFB020]/50 text-[#3A2300] text-xs sm:text-sm font-semibold">
+          <div className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-[#FFFBEB] border border-[#FFB020]/50 text-[#3A2300] text-xs font-semibold whitespace-nowrap shrink-0">
             <Star className="w-4 h-4 text-[#FFB020] fill-[#FFB020]" aria-hidden="true" />
-            <span>{stars} স্টার পয়েন্ট</span>
+            <span>
+              {isEnglish ? `${stars} Stars` : `${toBnDigits(stars)} স্টার পয়েন্ট`}
+            </span>
           </div>
 
           {/* Mini Game Toggle Button */}
@@ -1249,13 +1254,13 @@ export default function BanglaBornomalaLab() {
               }
               setShowMiniGame(!showMiniGame);
             }}
-            className={!showMiniGame ? "h-9 px-3.5 text-xs rounded-[12px]" : undefined}
+            className={!showMiniGame ? "h-9 px-3 text-xs rounded-[12px] shrink-0" : "shrink-0"}
           >
             {showMiniGame
-              ? languageMode === "english"
+              ? isEnglish
                 ? "Back to Canvas"
                 : "ক্যানভাসে ফিরুন"
-              : languageMode === "english"
+              : isEnglish
               ? "Game Arcade"
               : "বর্ণ খেলা"}
           </Button>
@@ -1273,9 +1278,10 @@ export default function BanglaBornomalaLab() {
               setFlashcardSessionKey((prev) => prev + 1);
               setIsFlashcardOpen(true);
             }}
-            title="ক্লাসরুম মাল্টিমিডিয়া অটোপ্লে ফ্ল্যাশ কার্ড"
+            title={isEnglish ? "Classroom Multimedia Autoplay Flashcards" : "ক্লাসরুম মাল্টিমিডিয়া অটোপ্লে ফ্ল্যাশ কার্ড"}
+            className="shrink-0"
           >
-            ফ্ল্যাশ কার্ড
+            {isEnglish ? "Flash Cards" : "ফ্ল্যাশ কার্ড"}
           </Button>
 
           {/* Printable Worksheet Modal Toggle */}
@@ -1287,9 +1293,10 @@ export default function BanglaBornomalaLab() {
               playPopSound();
               setIsWorksheetOpen(true);
             }}
-            title="A4 সাইজের অফলাইন প্রিন্ট শিট"
+            title={isEnglish ? "A4 Printable Offline Worksheet" : "A4 সাইজের অফলাইন প্রিন্ট শিট"}
+            className="shrink-0"
           >
-            ওয়ার্কশিট প্রিন্ট
+            {isEnglish ? "Worksheet" : "ওয়ার্কশিট"}
           </Button>
 
           {/* Certificate Modal Toggle */}
@@ -1301,9 +1308,10 @@ export default function BanglaBornomalaLab() {
               playPopSound();
               setIsCertificateOpen(true);
             }}
-            title="হাতেখড়ি সম্মাননা সনদপত্র তৈরি"
+            title={isEnglish ? "Create Printable Certificate" : "হাতেখড়ি সম্মাননা সনদপত্র তৈরি"}
+            className="shrink-0"
           >
-            সনদপত্র
+            {isEnglish ? "Certificate" : "সনদপত্র"}
           </Button>
         </div>
       </div>
@@ -1393,25 +1401,25 @@ export default function BanglaBornomalaLab() {
                         setAccuracyScore(null);
                         hasAwardedCurrentAttemptRef.current = false;
                       }}
-                      ariaLabel="অক্ষরের রূপ নির্বাচন"
+                      ariaLabel="Letter Case Selection"
                       roleMode="radiogroup"
                       size="sm"
                       options={[
-                        { value: "upper", label: "বড়হাত (A-Z)" },
-                        { value: "lower", label: "ছোটহাত (a-z)" },
-                        { value: "pair", label: "উভয় রূপ (Aa)" },
+                        { value: "upper", label: "Upper (A-Z)" },
+                        { value: "lower", label: "Lower (a-z)" },
+                        { value: "pair", label: "Pair (Aa)" },
                       ]}
                     />
 
                     {/* Anatomy Filter */}
                     <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
-                      <span className="text-[11px] font-bold text-slate-500 shrink-0">লাইন বিন্যাস:</span>
+                      <span className="text-[11px] font-bold text-slate-500 shrink-0">Line Guide:</span>
                       {(
                         [
-                          { id: "all", label: "সকল বর্ণ", title: "সকল বর্ণ" },
-                          { id: "ascender", label: "উর্ধ্বমুখী (Ascender)", title: "উর্ধ্বমুখী বর্ণ (b, d, f, h, k, l, t)" },
-                          { id: "middle", label: "মাঝারি (Middle)", title: "মাঝারি বর্ণ (a, c, e, m, n, o, r, s, u, v, w, x, z)" },
-                          { id: "descender", label: "নিম্নমুখী (Descender)", title: "নিম্নমুখী বর্ণ (g, j, p, q, y)" },
+                          { id: "all", label: "All Letters", title: "All English Letters" },
+                          { id: "ascender", label: "Ascender", title: "Tall letters (b, d, f, h, k, l, t)" },
+                          { id: "middle", label: "Middle", title: "Middle-zone letters (a, c, e, m, n, o, r, s, u, v, w, x, z)" },
+                          { id: "descender", label: "Descender", title: "Tail letters (g, j, p, q, y)" },
                         ] as const
                       ).map((af) => (
                         <button
@@ -1834,9 +1842,15 @@ export default function BanglaBornomalaLab() {
                   size="sm"
                   leftIcon={isRecording ? <Square className="w-3.5 h-3.5" /> : <Mic className="w-3.5 h-3.5" />}
                   onClick={handleToggleRecord}
-                  title="বাচ্চার উচ্চারণ রেকর্ড করুন"
+                  title={isEnglish ? "Record your pronunciation" : "বাচ্চার উচ্চারণ রেকর্ড করুন"}
                 >
-                  {isRecording ? `রেকর্ড থামাও (${recordCountdown}s)` : "আমার কণ্ঠ রেকর্ড"}
+                  {isRecording
+                    ? isEnglish
+                      ? `Stop (${recordCountdown}s)`
+                      : `রেকর্ড থামাও (${toBnDigits(recordCountdown)}s)`
+                    : isEnglish
+                    ? "Record Voice"
+                    : "আমার কণ্ঠ রেকর্ড"}
                 </Button>
 
                 {/* Play Recorded Voice */}
@@ -1846,9 +1860,11 @@ export default function BanglaBornomalaLab() {
                     size="sm"
                     leftIcon={isPlayingRecorded ? <Square className="w-3.5 h-3.5 fill-current" /> : <Play className="w-3.5 h-3.5 fill-current" />}
                     onClick={handlePlayRecorded}
-                    title={isPlayingRecorded ? "বাজানো থামাও" : "আমার রেকর্ড করা কথা শুনো"}
+                    title={isPlayingRecorded ? (isEnglish ? "Stop Playback" : "বাজানো থামাও") : (isEnglish ? "Play Recording" : "আমার রেকর্ড করা কথা শুনো")}
                   >
-                    {isPlayingRecorded ? "রেকর্ড থামাও" : "আমার রেকর্ড শোনো"}
+                    {isPlayingRecorded
+                      ? isEnglish ? "Stop" : "রেকর্ড থামাও"
+                      : isEnglish ? "Play Recording" : "আমার রেকর্ড শোনো"}
                   </Button>
                 )}
 
@@ -1858,7 +1874,7 @@ export default function BanglaBornomalaLab() {
                   onClick={handleCelebrateManual}
                   className="h-9 px-3.5 text-xs rounded-[12px]"
                 >
-                  বাহবা দাও!
+                  {isEnglish ? "Celebrate!" : "বাহবা দাও!"}
                 </Button>
               </div>
 
@@ -1895,20 +1911,20 @@ export default function BanglaBornomalaLab() {
                     playPopSound();
                     setBrushMode(mode);
                   }}
-                  ariaLabel="তুলির ধরন"
+                  ariaLabel={isEnglish ? "Brush Type" : "তুলির ধরন"}
                   roleMode="radiogroup"
                   size="sm"
                   options={[
-                    { value: "pencil", label: "পেন্সিল", icon: <Pencil className="w-3.5 h-3.5" /> },
-                    { value: "chalk", label: "চক", icon: <Sparkle className="w-3.5 h-3.5" /> },
-                    { value: "rainbow", label: "🌈 রংধনু" },
-                    { value: "eraser", label: "মুছুনি", icon: <Eraser className="w-3.5 h-3.5" /> },
+                    { value: "pencil", label: isEnglish ? "Pencil" : "পেন্সিল", icon: <Pencil className="w-3.5 h-3.5" /> },
+                    { value: "chalk", label: isEnglish ? "Chalk" : "চক", icon: <Sparkle className="w-3.5 h-3.5" /> },
+                    { value: "rainbow", label: isEnglish ? "🌈 Rainbow" : "🌈 রংধনু" },
+                    { value: "eraser", label: isEnglish ? "Eraser" : "মুছুনি", icon: <Eraser className="w-3.5 h-3.5" /> },
                   ]}
                 />
 
                 {/* Color Swatches */}
                 {brushMode !== "rainbow" && brushMode !== "eraser" && (
-                  <div className="flex items-center gap-1 sm:gap-1.5" role="group" aria-label="রং নির্বাচন">
+                  <div className="flex flex-wrap items-center gap-0.5 sm:gap-1.5 max-w-full" role="group" aria-label={isEnglish ? "Color Selection" : "রং নির্বাচন"}>
                     {COLOR_PALETTE.map((c) => (
                       <button
                         key={c.hex}
@@ -1917,7 +1933,7 @@ export default function BanglaBornomalaLab() {
                           playPopSound();
                           setBrushColor(c.hex);
                         }}
-                        className="w-10 h-10 sm:w-9 sm:h-9 flex items-center justify-center p-1 rounded-full transition-transform active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E] touch-manipulation cursor-pointer"
+                        className="w-9 h-9 flex items-center justify-center p-1 rounded-full transition-transform active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E] touch-manipulation cursor-pointer shrink-0"
                         title={c.name}
                         aria-label={`${c.name} পেন্সিল`}
                         aria-pressed={brushColor === c.hex}
@@ -1937,13 +1953,13 @@ export default function BanglaBornomalaLab() {
                 <SegmentedControl
                   value={String(brushSize) as "6" | "12" | "22"}
                   onChange={(val) => setBrushSize(Number(val))}
-                  ariaLabel="তুলির আকার নির্বাচন"
+                  ariaLabel={isEnglish ? "Brush Size" : "তুলির আকার নির্বাচন"}
                   roleMode="radiogroup"
                   size="sm"
                   options={[
-                    { value: "6", label: "চিকন" },
-                    { value: "12", label: "মাঝারি" },
-                    { value: "22", label: "মোটা" },
+                    { value: "6", label: isEnglish ? "Thin" : "চিকন" },
+                    { value: "12", label: isEnglish ? "Medium" : "মাঝারি" },
+                    { value: "22", label: isEnglish ? "Bold" : "মোটা" },
                   ]}
                 />
 
@@ -1951,21 +1967,21 @@ export default function BanglaBornomalaLab() {
                 <div className="flex items-center gap-1.5">
                   <IconButton
                     icon={<Undo2 className="w-4 h-4" />}
-                    ariaLabel="পেছনে যাও (Undo)"
+                    ariaLabel={isEnglish ? "Undo" : "পেছনে যাও (Undo)"}
                     variant="secondary"
                     size="sm"
                     onClick={handleUndo}
                   />
                   <IconButton
                     icon={<Redo2 className="w-4 h-4" />}
-                    ariaLabel="সামনে যাও (Redo)"
+                    ariaLabel={isEnglish ? "Redo" : "সামনে যাও (Redo)"}
                     variant="secondary"
                     size="sm"
                     onClick={handleRedo}
                   />
                   <IconButton
                     icon={<Download className="w-4 h-4" />}
-                    ariaLabel="ছবি ডাউনলোড করো (PNG)"
+                    ariaLabel={isEnglish ? "Download PNG" : "ছবি ডাউনলোড করো (PNG)"}
                     variant="secondary"
                     size="sm"
                     onClick={handleDownloadDrawing}
@@ -1982,10 +1998,10 @@ export default function BanglaBornomalaLab() {
                       setAccuracyScore(null);
                       setupInkCanvas(false);
                     }}
-                    aria-label="নতুন করে ক্যানভাস পরিষ্কার করো"
-                    title="নতুন করে পরিষ্কার করো"
+                    aria-label={isEnglish ? "Clear Canvas" : "নতুন করে ক্যানভাস পরিষ্কার করো"}
+                    title={isEnglish ? "Clear Canvas" : "নতুন করে পরিষ্কার করো"}
                   >
-                    পরিষ্কার
+                    {isEnglish ? "Clear" : "পরিষ্কার"}
                   </Button>
                 </div>
               </div>
@@ -2021,8 +2037,8 @@ export default function BanglaBornomalaLab() {
                     onClick={() => setShowRuledGrid(!showRuledGrid)}
                   >
                     {showRuledGrid
-                      ? isEnglish ? "৪-দাগের রুল্ড লাইন লুকাও" : "৩-দাগের রুল্ড লাইন লুকাও"
-                      : isEnglish ? "৪-দাগের ইংলিশ খাতা দেখাও" : "৩-দাগের রুল্ড খাতা দেখাও"}
+                      ? isEnglish ? "Hide 4-Line Guide" : "৩-দাগের রুল্ড লাইন লুকাও"
+                      : isEnglish ? "Show 4-Line Guide" : "৩-দাগের রুল্ড খাতা দেখাও"}
                   </Button>
 
                   <Button

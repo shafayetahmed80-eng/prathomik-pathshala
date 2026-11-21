@@ -296,9 +296,9 @@ const CATEGORY_OPTIONS: { id: string; label: string; icon: string }[] = [
 ];
 
 const SPEED_OPTIONS = [
-  { value: 0.75, label: "০.৭৫x", title: "ধীর গতি (Slow)" },
-  { value: 1.0, label: "১x", title: "স্বাভাবিক গতি (Normal)" },
-  { value: 1.25, label: "১.২৫x", title: "দ্রুত গতি (Fast)" },
+  { value: 0.75, label: "০.৭৫×", title: "ধীর গতি (Slow)" },
+  { value: 1.0, label: "১.০×", title: "স্বাভাবিক গতি (Normal)" },
+  { value: 1.25, label: "১.২৫×", title: "দ্রুত গতি (Fast)" },
 ];
 
 export default function AudioRhymesCorner() {
@@ -907,7 +907,7 @@ export default function AudioRhymesCorner() {
             <h2 id="audio-corner-heading" className="text-lg sm:text-2xl font-bold text-slate-900 leading-snug break-words">
               গল্প ও ছড়ার অডিও কর্নার <span className="hidden sm:inline-block font-semibold text-slate-400 text-sm">(Interactive Poetry Studio)</span>
             </h2>
-            <p className="text-xs text-slate-500 mt-0.5 truncate">
+            <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">
               প্রাক-প্রাথমিক থেকে ৫ম শ্রেণি: বাউন্সিং বল কারাওকে, নিউরাল আবৃত্তি ও ৩টি ছড়ার মুড
             </p>
           </div>
@@ -935,29 +935,35 @@ export default function AudioRhymesCorner() {
 
       {/* 🏫 Grade Selection Tabs & Category Filters (Soft-Solid 2.0 Segmented Controls) */}
       <div className="space-y-3">
-        <SegmentedControl
-          value={selectedClassId}
-          onChange={handleClassFilter}
-          ariaLabel="শ্রেণি নির্বাচন"
-          roleMode="tablist"
-          size="md"
-          options={GRADE_OPTIONS.map((grade) => ({
-            value: grade.id,
-            label: `${grade.icon} ${grade.label}`,
-          }))}
-        />
+        <div className="relative scroll-fade-container">
+          <SegmentedControl
+            value={selectedClassId}
+            onChange={handleClassFilter}
+            ariaLabel="শ্রেণি নির্বাচন"
+            roleMode="tablist"
+            size="md"
+            options={GRADE_OPTIONS.map((grade) => ({
+              value: grade.id,
+              label: `${grade.icon} ${grade.label}`,
+            }))}
+          />
+          <span className="scroll-fade-edge-r sm:hidden" aria-hidden="true" />
+        </div>
 
-        <SegmentedControl
-          value={selectedCategory}
-          onChange={handleCategoryFilter}
-          ariaLabel="ছড়া ও গল্প ক্যাটাগরি ফিল্টার"
-          roleMode="tablist"
-          size="sm"
-          options={CATEGORY_OPTIONS.map((cat) => ({
-            value: cat.id,
-            label: `${cat.icon} ${cat.label}`,
-          }))}
-        />
+        <div className="relative scroll-fade-container">
+          <SegmentedControl
+            value={selectedCategory}
+            onChange={handleCategoryFilter}
+            ariaLabel="ছড়া ও গল্প ক্যাটাগরি ফিল্টার"
+            roleMode="tablist"
+            size="sm"
+            options={CATEGORY_OPTIONS.map((cat) => ({
+              value: cat.id,
+              label: `${cat.icon} ${cat.label}`,
+            }))}
+          />
+          <span className="scroll-fade-edge-r sm:hidden" aria-hidden="true" />
+        </div>
       </div>
 
       {/* 🎶 Filtered Rhymes / Stories Carousel Bar */}
@@ -1022,7 +1028,7 @@ export default function AudioRhymesCorner() {
                   stopAudio();
                   updatePersona(e.target.value);
                 }}
-                className="w-full appearance-none bg-white text-slate-800 text-xs sm:text-sm font-semibold pl-2.5 pr-7 py-2 rounded-xl border border-[#D5DCE4] hover:border-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#006A4E] cursor-pointer min-h-[38px] truncate"
+                className="w-full bg-white text-slate-800 text-xs sm:text-sm font-semibold pl-2.5 pr-3 py-2 rounded-xl border border-[#D5DCE4] hover:border-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#006A4E] cursor-pointer min-h-[38px] truncate"
               >
                 {VOICE_PERSONAS.map((p) => (
                   <option key={p.id} value={p.id}>
@@ -1030,11 +1036,6 @@ export default function AudioRhymesCorner() {
                   </option>
                 ))}
               </select>
-              <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-slate-500">
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
-                </svg>
-              </div>
             </div>
 
             {/* Persona Preview AudioButton */}

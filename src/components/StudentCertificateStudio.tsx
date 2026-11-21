@@ -18,6 +18,7 @@ import {
   X
 } from "lucide-react";
 import { Button, IconButton, SegmentedControl, getButtonClasses } from "@/components/ui";
+import { toBnDigits } from "@/utils/bnDigits";
 
 // ==========================================
 // 🏛️ SVG EMBLEMS & ORNAMENTS
@@ -445,6 +446,18 @@ export default function StudentCertificateStudio() {
     };
   }, []);
 
+  // Close sample preview modal on Escape key
+  useEffect(() => {
+    if (!previewSampleModal) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setPreviewSampleModal(null);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [previewSampleModal]);
+
   // Save school metadata to localStorage on update
   const saveSchoolMetaLocally = (updated: CertificateData) => {
     try {
@@ -564,11 +577,11 @@ export default function StudentCertificateStudio() {
               📜
             </span>
             <div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 flex-wrap">
                 <h2 className="text-xl sm:text-2xl font-black text-slate-900">
                   প্রত্যয়নপত্র ও সনদপত্র স্টুডিও
                 </h2>
-                <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
+                <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 whitespace-nowrap shrink-0">
                   A4 ল্যান্ডস্কেপ রেডি
                 </span>
               </div>
@@ -645,7 +658,7 @@ export default function StudentCertificateStudio() {
                   >
                     {icon}
                   </span>
-                  <span className="text-xs font-semibold text-slate-900 leading-tight mt-1 line-clamp-1">
+                  <span className="text-xs font-semibold text-slate-900 leading-snug mt-1.5 line-clamp-2">
                     {t.name.replace(/^\d+\.\s*/, "")}
                   </span>
                 </button>
@@ -659,7 +672,7 @@ export default function StudentCertificateStudio() {
           <div
             role="tablist"
             aria-label="তথ্য এন্ট্রি ফরম"
-            className="flex items-center gap-1 overflow-x-auto pb-1 border-b border-slate-200 no-scrollbar"
+            className="grid grid-cols-2 sm:flex sm:items-center gap-1.5 sm:gap-1 pb-1 border-b border-slate-200"
           >
             <button
               id="tab-school"
@@ -1332,8 +1345,8 @@ export default function StudentCertificateStudio() {
             size="sm"
             onClick={() => setZoomScale((prev) => Math.max(30, prev - 10))}
           />
-          <span className="text-xs font-bold text-slate-700 w-11 text-center" aria-live="polite">
-            {zoomScale}%
+          <span className="text-xs font-bold text-slate-700 w-12 text-center whitespace-nowrap" aria-live="polite">
+            {toBnDigits(zoomScale)}%
           </span>
           <IconButton
             icon={<ZoomIn className="w-4 h-4" />}
@@ -1346,8 +1359,10 @@ export default function StudentCertificateStudio() {
             variant="ghost"
             size="sm"
             onClick={() => setZoomScale(100)}
+            disabled={zoomScale === 100}
+            title="১০০% ডিফল্ট জুমে ফিরুন"
           >
-            ১০০%
+            রিসেট
           </Button>
         </div>
       </div>

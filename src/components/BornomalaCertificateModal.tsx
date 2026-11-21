@@ -179,8 +179,8 @@ export default function BornomalaCertificateModal({ isOpen, onClose, stars, lang
         </div>
 
         {/* Input Bar (Hidden in Print) */}
-        <div className="p-4 bg-amber-50/70 border-b border-amber-200 flex flex-wrap items-center gap-3 print:hidden">
-          <label htmlFor="student-name-input" className="text-xs font-bold text-amber-900">
+        <div className="p-4 bg-[#FFFBEB] border-b border-amber-200 flex flex-wrap items-center gap-3 print:hidden">
+          <label htmlFor="student-name-input" className="text-xs font-bold text-[#3A2300]">
             {isEn ? "Student's Full Name:" : "শিক্ষার্থীর নাম লিখুন:"}
           </label>
           <input

@@ -7,6 +7,7 @@ import BookReaderModal from "@/components/BookReaderModal";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { SegmentedControl } from "@/components/ui";
+import { toBnDigits } from "@/utils/bnDigits";
 
 export default function BooksPage() {
   const [selectedClassId, setSelectedClassId] = useState<string>("class-1");
@@ -27,11 +28,11 @@ export default function BooksPage() {
     <div className="min-h-screen flex flex-col bg-gradient-to-b from-sky-50 via-white to-amber-50/40 text-slate-900 w-full overflow-x-clip">
       {/* 🌟 Universal Responsive Header with Global Navigation */}
       <SiteHeader
-        pageTitle="এনসিটিবি পাঠ্যবই ও শিক্ষক সহায়িকা"
+        pageTitle="এনসিটিবি পাঠ্যবই ও সহায়িকা"
         pageSubtitle="প্রাক-প্রাথমিক থেকে ৫ম শ্রেণির সকল বোর্ড বই"
         rightActions={
-          <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 hidden md:inline-block">
-            {totalBooks}টি বই সংরক্ষিত
+          <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 hidden 2xl:inline-block whitespace-nowrap">
+            {toBnDigits(totalBooks)}টি বই
           </span>
         }
       />
@@ -93,12 +94,12 @@ export default function BooksPage() {
                 options={[
                   {
                     value: "textbooks",
-                    label: `পাঠ্যবই (${currentClass.textbooks.length})`,
+                    label: `পাঠ্যবই (${toBnDigits(currentClass.textbooks.length)})`,
                     icon: <BookOpen className="w-4 h-4" />,
                   },
                   {
                     value: "teachersGuides",
-                    label: `শিক্ষক সহায়িকা (${currentClass.teachersGuides.length})`,
+                    label: `শিক্ষক সহায়িকা (${toBnDigits(currentClass.teachersGuides.length)})`,
                     icon: <GraduationCap className="w-4 h-4" />,
                   },
                 ]}

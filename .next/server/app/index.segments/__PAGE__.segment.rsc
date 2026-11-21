@@ -35,24 +35,24 @@
               } catch (e) {}
             9:X
 a:[["children",{"s":"__PAGE__","h":160,"d":{"r":"$Lb","p":"$@c","v":null,"s":"$9"}}]]
-0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/452a2ae4473504fb.css","precedence":"next"}]],["$","html",null,{"lang":"bn","className":"scroll-smooth","suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","link",null,{"rel":"preconnect","href":"https://fonts.googleapis.com"}],["$","link",null,{"rel":"preconnect","href":"https://fonts.gstatic.com","crossOrigin":"anonymous"}],["$","link",null,{"href":"https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700&family=Atma:wght@400;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Mina:wght@400;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Serif+Bengali:wght@400;600;700&display=swap","rel":"stylesheet"}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}]]}],["$","body",null,{"className":"min-h-screen bg-slate-50 text-slate-800 antialiased","suppressHydrationWarning":true,"children":[["$","$L4",null,{}],["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":"$L7"}]]}]}]],[]]}]]}]]}]]}],"p":"$@8","v":null,"s":"$9"},"c":"$Qa"},"h":{"r":"$Ld","p":"$@e","v":null,"s":"$9"}},"a":"$@f","u":"$@10","b":"RIGSLprShAqv9tqYh13M5"}
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/452a2ae4473504fb.css","precedence":"next"}]],["$","html",null,{"lang":"bn","className":"scroll-smooth","suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","link",null,{"rel":"preconnect","href":"https://fonts.googleapis.com"}],["$","link",null,{"rel":"preconnect","href":"https://fonts.gstatic.com","crossOrigin":"anonymous"}],["$","link",null,{"href":"https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700&family=Atma:wght@400;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Mina:wght@400;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Serif+Bengali:wght@400;600;700&display=swap","rel":"stylesheet"}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}]]}],["$","body",null,{"className":"min-h-screen bg-slate-50 text-slate-800 antialiased","suppressHydrationWarning":true,"children":[["$","$L4",null,{}],["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":"$L7"}]]}]}]],[]]}]]}]]}]]}],"p":"$@8","v":null,"s":"$9"},"c":"$Qa"},"h":{"r":"$Ld","p":"$@e","v":null,"s":"$9"}},"a":"$@f","u":"$@10","b":"7JztkPHgr3AXXNSyFrwSv"}
 11:I[4659,[],"ClientPageRoot"]
 12:"static/chunks/102-24becac7ca9f25b8.js"
 13:"static/chunks/887-ec6711fa490a312e.js"
 14:"static/chunks/991-5d756acd102ae46b.js"
-15:"static/chunks/597-7970e93f7a0cbece.js"
+15:"static/chunks/597-e090c7371080c876.js"
 16:"static/chunks/595-fdb9a4aafc2a56bf.js"
-17:"static/chunks/344-5879fce7f73156d1.js"
-18:"static/chunks/865-c42ce7143f35188b.js"
-19:"static/chunks/438-a1a20541826aa5e6.js"
-1a:"static/chunks/666-a1a190e4012cce98.js"
-1b:"static/chunks/557-953fdc3a87d574f5.js"
-1c:"static/chunks/276-f7a57bd814d51bc2.js"
-1d:"static/chunks/322-005f22602dcf4809.js"
+17:"static/chunks/234-8e92e9109a2555d8.js"
+18:"static/chunks/865-c9a1fc5f4f4e64e4.js"
+19:"static/chunks/438-c554699c68793887.js"
+1a:"static/chunks/666-3e8db840562187ed.js"
+1b:"static/chunks/557-45e8af679c907430.js"
+1c:"static/chunks/276-928888485f5d8c10.js"
+1d:"static/chunks/322-58dbf40083abf664.js"
 1e:"static/chunks/857-43286a238670b65f.js"
-1f:"static/chunks/767-a51822b1053d38ea.js"
-20:"static/chunks/app/page-6f8aabb511427c3a.js"
-21:I[2677,["102","$12","887","$13","991","$14","597","$15","595","$16","344","$17","865","$18","438","$19","666","$1a","557","$1b","276","$1c","322","$1d","857","$1e","767","$1f","974","$20"],"default"]
+1f:"static/chunks/767-702fa2d495bbf104.js"
+20:"static/chunks/app/page-f755bb014fd90d0a.js"
+21:I[2677,["102","$12","887","$13","991","$14","597","$15","595","$16","234","$17","865","$18","438","$19","666","$1a","557","$1b","276","$1c","322","$1d","857","$1e","767","$1f","974","$20"],"default"]
 24:I[4395,[],"OutletBoundary"]
 25:"$Sreact.suspense"
 27:"ViewportBoundary"

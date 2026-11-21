@@ -72,7 +72,18 @@ export function SegmentedControl<T extends string>({
     hasMeasuredRef.current = true;
 
     const container = containerRef.current;
-    if (!container || typeof ResizeObserver === "undefined") return;
+    let cancelled = false;
+    if (typeof document !== "undefined" && "fonts" in document) {
+      document.fonts.ready.then(() => {
+        if (!cancelled) syncThumb(true);
+      });
+    }
+
+    if (!container || typeof ResizeObserver === "undefined") {
+      return () => {
+        cancelled = true;
+      };
+    }
 
     const observer = new ResizeObserver(() => syncThumb(true));
     observer.observe(container);
@@ -80,7 +91,10 @@ export function SegmentedControl<T extends string>({
       if (btn) observer.observe(btn);
     });
 
-    return () => observer.disconnect();
+    return () => {
+      cancelled = true;
+      observer.disconnect();
+    };
   }, [activeIndex, options.length, value]);
 
   const itemRole = roleMode === "tablist" ? "tab" : "radio";
