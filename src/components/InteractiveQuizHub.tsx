@@ -19,6 +19,7 @@ import { QUIZ_BANK, QuizQuestion } from "@/data/quizData";
 import { DEEP_QUESTION_BANKS } from "@/data/questionPool";
 import { safeSpeak, stopSpeech } from "@/utils/mobileSpeech";
 import { Button, SegmentedControl, AudioButton, getButtonClasses } from "@/components/ui";
+import { toBnDigits } from "@/utils/bnDigits";
 
 const GRADE_TABS = [
   { id: "pre-primary", label: "প্রাক-প্রাথমিক", icon: "🧸" },
@@ -289,55 +290,61 @@ export default function InteractiveQuizHub() {
         <div className="flex items-center gap-2 self-end sm:self-auto" role="status" aria-label="গেম স্কোর ও স্ট্রিক">
           <div className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-[#3A2300] text-xs sm:text-sm font-semibold">
             <Star className="w-4 h-4 text-[#FFB020] fill-[#FFB020]" aria-hidden="true" />
-            <span>{score} স্টার</span>
+            <span>{toBnDigits(score)} স্টার</span>
           </div>
           <div className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#EEF8F3] border border-[#CBE5D8] text-[#00563F] text-xs sm:text-sm font-semibold">
             <Flame className="w-4 h-4 text-[#006A4E] fill-[#006A4E]/20" aria-hidden="true" />
-            <span>{streak} স্ট্রিক!</span>
+            <span>{toBnDigits(streak)} স্ট্রিক!</span>
           </div>
         </div>
       </div>
 
       {/* Grade Selector Navigation (Soft-Solid 2.0 SegmentedControl) */}
-      <SegmentedControl
-        value={selectedClassId}
-        onChange={handleClassChange}
-        ariaLabel="কুইজের শ্রেণি নির্বাচন"
-        roleMode="tablist"
-        size="md"
-        options={GRADE_TABS.map((tab) => ({
-          value: tab.id,
-          label: `${tab.icon} ${tab.label}`,
-        }))}
-      />
+      <div className="relative scroll-fade-container">
+        <SegmentedControl
+          value={selectedClassId}
+          onChange={handleClassChange}
+          ariaLabel="কুইজের শ্রেণি নির্বাচন"
+          roleMode="tablist"
+          size="md"
+          options={GRADE_TABS.map((tab) => ({
+            value: tab.id,
+            label: `${tab.icon} ${tab.label}`,
+          }))}
+        />
+        <span className="scroll-fade-edge-r sm:hidden" aria-hidden="true" />
+      </div>
 
       {/* Subject Filter Pills */}
       <div className="flex items-center justify-between gap-2 flex-wrap pt-1 border-t border-slate-100">
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar text-xs">
-          {SUBJECT_FILTERS.map((s) => {
-            const isSelected = selectedSubject === s.id;
-            return (
-              <button
-                key={s.id}
-                type="button"
-                onClick={() => handleSubjectChange(s.id)}
-                aria-pressed={isSelected}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full font-semibold shrink-0 transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E] min-h-[38px] cursor-pointer touch-manipulation ${
-                  isSelected
-                    ? "bg-[#006A4E] text-white"
-                    : "bg-[#F8FAFC] text-slate-700 hover:bg-[#EEF8F3] hover:text-[#00563F] border border-[#D5DCE4]"
-                }`}
-              >
-                <span aria-hidden="true" className="text-sm">{s.icon}</span>
-                <span>{s.label}</span>
-              </button>
-            );
-          })}
+        <div className="relative max-w-full flex-1 min-w-0">
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 pr-6 sm:pr-0 no-scrollbar text-xs">
+            {SUBJECT_FILTERS.map((s) => {
+              const isSelected = selectedSubject === s.id;
+              return (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => handleSubjectChange(s.id)}
+                  aria-pressed={isSelected}
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full font-semibold shrink-0 transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E] min-h-[38px] cursor-pointer touch-manipulation ${
+                    isSelected
+                      ? "bg-[#006A4E] text-white"
+                      : "bg-[#F8FAFC] text-slate-700 hover:bg-[#EEF8F3] hover:text-[#00563F] border border-[#D5DCE4]"
+                  }`}
+                >
+                  <span aria-hidden="true" className="text-sm">{s.icon}</span>
+                  <span>{s.label}</span>
+                </button>
+              );
+            })}
+          </div>
+          <span className="scroll-fade-edge-r sm:hidden" aria-hidden="true" />
         </div>
 
-        <div className="text-[11px] text-slate-500 font-semibold flex items-center gap-1">
+        <div className="text-[11px] text-slate-500 font-semibold flex items-center gap-1 shrink-0">
           <Sparkles className="w-3.5 h-3.5 text-[#006A4E]" />
-          <span>উপলব্ধ: <strong>{fullPool.length}</strong>টি প্রশ্ন</span>
+          <span>উপলব্ধ: <strong>{toBnDigits(fullPool.length)}</strong>টি প্রশ্ন</span>
         </div>
       </div>
 
@@ -366,12 +373,12 @@ export default function InteractiveQuizHub() {
           <div className="p-4 sm:p-5 rounded-2xl bg-[#FFFBEB] border border-[#FFB020]/50 flex items-center justify-around">
             <div>
               <p className="text-xs text-[#3A2300] font-semibold">মোট স্কোর</p>
-              <p className="text-xl sm:text-2xl font-bold text-[#3A2300] mt-1">⭐ {score}</p>
+              <p className="text-xl sm:text-2xl font-bold text-[#3A2300] mt-1">⭐ {toBnDigits(score)}</p>
             </div>
             <div className="w-px h-10 bg-[#FFB020]/40" aria-hidden="true" />
             <div>
               <p className="text-xs text-[#3A2300] font-semibold">সর্বোচ্চ স্ট্রিক</p>
-              <p className="text-xl sm:text-2xl font-bold text-[#3A2300] mt-1">🔥 {streak}</p>
+              <p className="text-xl sm:text-2xl font-bold text-[#3A2300] mt-1">🔥 {toBnDigits(streak)}</p>
             </div>
           </div>
 
@@ -406,7 +413,7 @@ export default function InteractiveQuizHub() {
                 বিষয়: {currentQuestion.subject}
               </span>
               <span aria-live="polite">
-                প্রশ্ন {currentIndex + 1} / {classQuestions.length}
+                প্রশ্ন {toBnDigits(currentIndex + 1)} / {toBnDigits(classQuestions.length)}
               </span>
             </div>
             <div 
@@ -527,30 +534,56 @@ export default function InteractiveQuizHub() {
           </div>
 
           {/* Answer Explanation & Student Play-Green Next CTA */}
-          {isAnswered && (
-            <aside 
-              aria-label="ফলাফল ও শিখন বার্তা"
-              className="p-4 sm:p-5 rounded-2xl bg-[#EEF8F3] border border-[#CBE5D8] text-[#00563F] space-y-3 animate-fade-in"
-            >
-              <div className="flex items-center gap-2 font-bold text-xs sm:text-sm">
-                <Award className="w-4 h-4 text-[#006A4E] shrink-0" aria-hidden="true" />
-                <span>শিখন তথ্য ও ব্যাখ্যা:</span>
-              </div>
-              <p className="text-xs sm:text-sm leading-relaxed text-[#0F172A] font-medium">
-                {currentQuestion.explanation}
-              </p>
+          {isAnswered && (() => {
+            const isUserCorrect =
+              selectedOption !== null && currentQuestion.options[selectedOption]?.isCorrect === true;
+            const correctOption = currentQuestion.options.find((opt) => opt.isCorrect);
+            const cleanedExplanation = currentQuestion.explanation
+              .replace(/^একদম সঠিক[!।]?\s*/u, "")
+              .replace(/^সঠিক উত্তর[!।]?\s*/u, "")
+              .trim();
 
-              <div className="pt-1 flex justify-end">
-                <Button
-                  variant="play-green"
-                  rightIcon={<ChevronRight className="w-5 h-5 pp-arrow" />}
-                  onClick={handleNext}
-                >
-                  {currentIndex + 1 < classQuestions.length ? "পরের প্রশ্ন" : "ফলাফল দেখো"}
-                </Button>
-              </div>
-            </aside>
-          )}
+            return (
+              <aside
+                aria-label="ফলাফল ও শিখন বার্তা"
+                className={`p-4 sm:p-5 rounded-2xl border space-y-3 animate-fade-in ${
+                  isUserCorrect
+                    ? "bg-[#EEF8F3] border-[#CBE5D8] text-[#00563F]"
+                    : "bg-[#FEF2F1] border-[#F4C7C3] text-[#A1271F]"
+                }`}
+              >
+                <div className="flex items-center gap-2 font-bold text-xs sm:text-sm">
+                  {isUserCorrect ? (
+                    <>
+                      <Award className="w-4 h-4 text-[#006A4E] shrink-0" aria-hidden="true" />
+                      <span>একদম সঠিক উত্তর! 🎉</span>
+                    </>
+                  ) : (
+                    <>
+                      <XCircle className="w-4 h-4 text-[#C0362C] shrink-0" aria-hidden="true" />
+                      <span>
+                        উত্তরটি সঠিক হয়নি! সঠিক উত্তর:{" "}
+                        <strong className="underline underline-offset-2">{correctOption?.label}</strong>
+                      </span>
+                    </>
+                  )}
+                </div>
+                <p className="text-xs sm:text-sm leading-relaxed text-[#0F172A] font-medium">
+                  {isUserCorrect ? currentQuestion.explanation : cleanedExplanation || `সঠিক উত্তর হলো: "${correctOption?.label}"।`}
+                </p>
+
+                <div className="pt-1 flex justify-end">
+                  <Button
+                    variant="play-green"
+                    rightIcon={<ChevronRight className="w-5 h-5 pp-arrow" />}
+                    onClick={handleNext}
+                  >
+                    {currentIndex + 1 < classQuestions.length ? "পরের প্রশ্ন" : "ফলাফল দেখো"}
+                  </Button>
+                </div>
+              </aside>
+            );
+          })()}
         </section>
       ) : (
         <div className="text-center py-12 text-slate-500 font-semibold">

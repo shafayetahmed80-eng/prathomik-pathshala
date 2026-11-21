@@ -799,14 +799,14 @@ ${currentPlan.homework}
         </div>
 
         {/* Section 6: Official Signatures Block (Visible in Print & Official Display) */}
-        <div className="pt-8 sm:pt-10 grid grid-cols-2 gap-8 text-center text-xs font-bold text-slate-800 break-inside-avoid print:pt-12">
-          <div className="space-y-1.5">
-            <div className="w-44 sm:w-56 mx-auto border-b border-dashed border-slate-800 pb-1" />
+        <div className="pt-8 sm:pt-10 grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 text-center text-xs font-bold text-slate-800 break-inside-avoid print:grid-cols-2 print:pt-12">
+          <div className="space-y-1.5 min-w-0">
+            <div className="w-full max-w-[14rem] mx-auto border-b border-dashed border-slate-800 pb-1" />
             <span className="block text-slate-900">শ্রেণি শিক্ষক / বিষয় শিক্ষকের স্বাক্ষর</span>
             <span className="text-[11px] text-slate-600 font-normal">তারিখ: {lessonDate}</span>
           </div>
-          <div className="space-y-1.5">
-            <div className="w-44 sm:w-56 mx-auto border-b border-dashed border-slate-800 pb-1" />
+          <div className="space-y-1.5 min-w-0">
+            <div className="w-full max-w-[14rem] mx-auto border-b border-dashed border-slate-800 pb-1" />
             <span className="block text-slate-900">প্রধান শিক্ষকের প্রতিস্বাক্ষর ও বিদ্যালয় সিলমোহর</span>
             <span className="text-[11px] text-slate-600 font-normal">প্রতিষ্ঠান: {schoolName}</span>
           </div>

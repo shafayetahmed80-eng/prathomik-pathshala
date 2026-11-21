@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { NCTB_SEARCH_INDEX } from "@/data/searchIndex";
 import { Button, IconButton, SegmentedControl } from "@/components/ui";
+import { toBnDigits } from "@/utils/bnDigits";
 
 interface GlobalNCTBSearchProps {
   onOpenBook: (bookInfo: {
@@ -120,8 +121,8 @@ export default function GlobalNCTBSearch({ onOpenBook }: GlobalNCTBSearchProps) 
 
         {/* Found Results Count Pill */}
         <div className="flex items-center gap-2 self-start sm:self-auto">
-          <span className="px-3.5 py-1.5 rounded-xl bg-[#EEF8F3] border border-[#CBE5D8] text-[#00563F] text-xs sm:text-sm font-semibold">
-            {filteredResults.length}টি ফলাফল পাওয়া গেছে
+          <span className="px-3.5 py-1.5 rounded-xl bg-[#EEF8F3] border border-[#CBE5D8] text-[#00563F] text-xs sm:text-sm font-semibold whitespace-nowrap">
+            {toBnDigits(filteredResults.length)}টি ফলাফল পাওয়া গেছে
           </span>
         </div>
       </header>

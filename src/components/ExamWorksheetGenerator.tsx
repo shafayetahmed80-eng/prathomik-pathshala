@@ -661,9 +661,9 @@ ${questionsText.trim()}
       aria-labelledby="exam-maker-heading"
       className="bg-white rounded-3xl p-4 sm:p-8 lg:p-10 border border-slate-200 shadow-xl space-y-6 sm:space-y-8 print:p-0 print:border-none print:shadow-none w-full pb-36 md:pb-10"
     >
-      {/* Toast Notification */}
+      {/* Toast Notification (positioned cleanly above mobile sticky action bar) */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-2xl shadow-2xl border border-slate-700 animate-in fade-in slide-in-from-bottom-3 duration-300">
+        <div className="fixed bottom-20 md:bottom-6 right-4 md:right-6 z-50 flex items-center gap-2 bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-2xl shadow-2xl border border-slate-700 animate-in fade-in slide-in-from-bottom-3 duration-300">
           <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
           <span>{toastMessage}</span>
         </div>
@@ -679,11 +679,11 @@ ${questionsText.trim()}
             📝
           </div>
           <div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 flex-wrap">
               <h2 id="exam-maker-heading" className="text-xl sm:text-2xl font-bold text-slate-900">
                 স্মার্ট প্রশ্নপত্র ও ওয়ার্কশিট স্টুডিও
               </h2>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#EEF8F3] text-[#00563F] border border-[#CBE5D8]">
+              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#EEF8F3] text-[#00563F] border border-[#CBE5D8] whitespace-nowrap shrink-0">
                 ডায়নামিক V2
               </span>
             </div>
@@ -862,7 +862,7 @@ ${questionsText.trim()}
       {/* 🎯 প্রাথমিক নির্বাচন ও তথ্য ফর্ম (শ্রেণি, বিষয়, অধ্যায়, মূল্যায়ন ও প্রতিষ্ঠান) */}
       <form 
         onSubmit={(e) => e.preventDefault()}
-        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-7 gap-3.5 p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 print:hidden text-xs font-semibold text-slate-700 shadow-xs"
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-7 items-end gap-3.5 p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 print:hidden text-xs font-semibold text-slate-700 shadow-xs"
         aria-label="প্রশ্নপত্র কাস্টমাইজেশন ফর্ম"
       >
         <div>
@@ -873,7 +873,7 @@ ${questionsText.trim()}
             id="class-select"
             value={selectedClassId}
             onChange={(e) => handleClassChange(e.target.value)}
-            className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-base sm:text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
+            className="w-full h-10 px-3 py-2 rounded-xl border border-slate-300 bg-white text-base sm:text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
           >
             <option value="pre-primary">প্রাক-প্রাথমিক (৪+ ও ৫+)</option>
             <option value="class-1">১ম শ্রেণি</option>
@@ -892,7 +892,7 @@ ${questionsText.trim()}
             id="subject-select-exam"
             value={selectedSubjectKey}
             onChange={(e) => handleSubjectChange(e.target.value)}
-            className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-base sm:text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
+            className="w-full h-10 px-3 py-2 rounded-xl border border-slate-300 bg-white text-base sm:text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
           >
             {availableSubjects.map((sub) => (
               <option key={sub.key} value={sub.key}>
@@ -941,7 +941,7 @@ ${questionsText.trim()}
                 handleApplyPreset("nctb_summative");
               }
             }}
-            className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-base sm:text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
+            className="w-full h-10 px-3 py-2 rounded-xl border border-slate-300 bg-white text-base sm:text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
           >
             <option value="১ম প্রান্তিক মূল্যায়ন ২০২৬">১ম প্রান্তিক মূল্যায়ন ২০২৬</option>
             <option value="২য় প্রান্তিক মূল্যায়ন ২০২৬">২য় প্রান্তিক মূল্যায়ন ২০২৬</option>
@@ -962,7 +962,7 @@ ${questionsText.trim()}
             type="text"
             value={examTime}
             onChange={(e) => setExamTime(e.target.value)}
-            className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-base sm:text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
+            className="w-full h-10 px-3 py-2 rounded-xl border border-slate-300 bg-white text-base sm:text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
           />
         </div>
 
@@ -975,7 +975,7 @@ ${questionsText.trim()}
             type="text"
             value={schoolName}
             onChange={(e) => setSchoolName(e.target.value)}
-            className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-base sm:text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
+            className="w-full h-10 px-3 py-2 rounded-xl border border-slate-300 bg-white text-base sm:text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
           />
         </div>
       </form>
@@ -1116,7 +1116,7 @@ ${questionsText.trim()}
                     <h4 className="text-xs sm:text-sm">
                       {selectedSubjectKey === "bangla" ? "১. সঠিক উত্তরটি খাতায় লেখো:" : "1. Choose the best answer from the alternatives:"}
                     </h4>
-                    <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm">
+                    <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
                       {(seenPassage.mcq[0]?.marks || 1)} × {seenPassage.mcq.length} = {seenMcqMarks}
                     </span>
                   </div>
@@ -1159,7 +1159,7 @@ ${questionsText.trim()}
                     <h4 className="text-xs sm:text-sm">
                       {selectedSubjectKey === "bangla" ? "২. প্রদত্ত শব্দগুলো দিয়ে শূন্যস্থান পূরণ করো:" : "2. Fill in the blanks with the given words from the box:"}
                     </h4>
-                    <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm">
+                    <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
                       {(seenPassage.fillInTheBlanks[0]?.marks || 1)} × {seenPassage.fillInTheBlanks.length} = {seenFillMarks}
                     </span>
                   </div>
@@ -1193,7 +1193,7 @@ ${questionsText.trim()}
                     <h4 className="text-xs sm:text-sm">
                       {selectedSubjectKey === "bangla" ? "৩. সত্য অথবা মিথ্যা নির্ণয় করো:" : "3. Write 'True' for correct statement or 'False' for incorrect statement:"}
                     </h4>
-                    <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm">
+                    <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
                       {(seenPassage.trueFalse[0]?.marks || 1)} × {seenPassage.trueFalse.length} = {seenTfMarks}
                     </span>
                   </div>
@@ -1222,7 +1222,7 @@ ${questionsText.trim()}
                     <h4 className="text-xs sm:text-sm">
                       {selectedSubjectKey === "bangla" ? "৪. নিচের প্রশ্নগুলোর সংক্ষেপে উত্তর দাও:" : "4. Answer the following short questions in one or two sentences:"}
                     </h4>
-                    <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm">
+                    <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
                       {(seenPassage.shortQuestions[0]?.marks || 2)} × {seenPassage.shortQuestions.length} = {seenShortMarks}
                     </span>
                   </div>
@@ -1281,11 +1281,11 @@ ${questionsText.trim()}
                     </button>
                   )}
                 </div>
-                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm">
+                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
                   {(activeExam.mcq[0]?.marks || 2)} × {activeExam.mcq.length} = {mcqMarks}
                 </span>
               </div>
-              <ol className="space-y-3 pl-4 list-decimal">
+              <ol className="space-y-3 pl-6 list-decimal">
                 {activeExam.mcq.map((m, idx) => (
                   <li key={m.id || idx} className="space-y-1 group">
                     <div className="flex items-start justify-between gap-2">
@@ -1398,11 +1398,11 @@ ${questionsText.trim()}
                     </button>
                   )}
                 </div>
-                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm">
+                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
                   {(activeExam.fillInTheBlanks[0]?.marks || 2)} × {activeExam.fillInTheBlanks.length} = {fillMarks}
                 </span>
               </div>
-              <ol className="space-y-2.5 pl-4 list-decimal">
+              <ol className="space-y-2.5 pl-6 list-decimal">
                 {activeExam.fillInTheBlanks.map((f, idx) => (
                   <li key={f.id || idx} className="space-y-1">
                     <div className="flex items-start justify-between gap-2">
@@ -1482,11 +1482,11 @@ ${questionsText.trim()}
                     </button>
                   )}
                 </div>
-                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm">
+                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
                   {(activeExam.trueFalse[0]?.marks || 1)} × {activeExam.trueFalse.length} = {tfMarks}
                 </span>
               </div>
-              <ol className="space-y-2.5 pl-4 list-decimal">
+              <ol className="space-y-2.5 pl-6 list-decimal">
                 {activeExam.trueFalse.map((tf, idx) => (
                   <li key={tf.id || idx} className="space-y-1">
                     <div className="flex items-start justify-between gap-2">
@@ -1558,7 +1558,7 @@ ${questionsText.trim()}
                     </button>
                   )}
                 </div>
-                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm">
+                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
                   {activeExam.matching.left.length > 0 ? ((matchMarks / activeExam.matching.left.length) % 1 === 0 ? (matchMarks / activeExam.matching.left.length) : (matchMarks / activeExam.matching.left.length).toFixed(1)) : 1} × {activeExam.matching.left.length} = {matchMarks}
                 </span>
               </div>
@@ -1648,7 +1648,7 @@ ${questionsText.trim()}
                     </button>
                   )}
                 </div>
-                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm">
+                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
                   {(activeExam.wordMeaning[0]?.marks || 2)} × {activeExam.wordMeaning.length} = {wordMarks}
                 </span>
               </div>
@@ -1711,7 +1711,7 @@ ${questionsText.trim()}
                     </button>
                   )}
                 </div>
-                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm">
+                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
                   {(activeExam.yuktaborno[0]?.marks || 3)} × {activeExam.yuktaborno.length} = {yuktaMarks}
                 </span>
               </div>
@@ -1772,7 +1772,7 @@ ${questionsText.trim()}
                     {questionSectionCounter++}. {isEnglish ? "Rearrange the words in correct order to make meaningful sentences:" : "এলোমেলো শব্দগুলো সাজিয়ে অর্থপূর্ণ বাক্য তৈরি করো:"}
                   </h4>
                 </div>
-                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm">
+                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
                   {(activeExam.rearrange[0]?.marks || 1)} × {activeExam.rearrange.length} = {rearrangeMarks}
                 </span>
               </div>
@@ -1805,7 +1805,7 @@ ${questionsText.trim()}
                     {questionSectionCounter++}. {isEnglish ? "Write the opposite words for the following:" : "প্রদত্ত শব্দগুলোর বিপরীত শব্দ লেখো:"}
                   </h4>
                 </div>
-                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm">
+                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
                   {(activeExam.oppositeWords[0]?.marks || 1)} × {activeExam.oppositeWords.length} = {oppositeMarks}
                 </span>
               </div>
@@ -1836,7 +1836,7 @@ ${questionsText.trim()}
                     {questionSectionCounter++}. {isEnglish ? "Write the lines of the rhyme/poem from memory:" : "মুখস্থ ছড়া বা কবিতার স্তবক লেখো:"}
                   </h4>
                 </div>
-                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm">
+                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
                   {(activeExam.poemCompletion[0]?.marks || 5)} × {activeExam.poemCompletion.length} = {poemMarks}
                 </span>
               </div>
@@ -1883,11 +1883,11 @@ ${questionsText.trim()}
                     </button>
                   )}
                 </div>
-                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm">
+                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
                   {(activeExam.shortQuestions[0]?.marks || 3)} × {activeExam.shortQuestions.length} = {shortMarks}
                 </span>
               </div>
-              <ol className="space-y-3 pl-4 list-decimal">
+              <ol className="space-y-3 pl-6 list-decimal">
                 {activeExam.shortQuestions.map((q, idx) => (
                   <li key={q.id || idx} className="space-y-1 break-inside-avoid">
                     <div className="flex items-start justify-between gap-2">
@@ -1977,11 +1977,11 @@ ${questionsText.trim()}
                     </button>
                   )}
                 </div>
-                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm">
+                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
                   {(activeExam.broadQuestions[0]?.marks || 5)} × {activeExam.broadQuestions.length} = {broadMarks}
                 </span>
               </div>
-              <ol className="space-y-3 pl-4 list-decimal">
+              <ol className="space-y-3 pl-6 list-decimal">
                 {activeExam.broadQuestions.map((b, idx) => (
                   <li key={b.id || idx} className="space-y-1 break-inside-avoid">
                     <div className="flex items-start justify-between gap-2">
@@ -2066,11 +2066,11 @@ ${questionsText.trim()}
             <section aria-labelledby="sec-oneword" className="space-y-3 break-inside-avoid mb-6">
               <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
                 <h4 id="sec-oneword">{questionSectionCounter++}. {isEnglish ? "Write in one word for the following phrases:" : "এক কথায় প্রকাশ করো:"}</h4>
-                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm">
+                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
                   {(activeExam.oneWord[0]?.marks || 1)} × {activeExam.oneWord.length} = {oneWordMarks}
                 </span>
               </div>
-              <ol className="space-y-2.5 pl-4 list-decimal">
+              <ol className="space-y-2.5 pl-6 list-decimal">
                 {activeExam.oneWord.map((ow, idx) => (
                   <li key={ow.id || idx} className="space-y-1">
                     <p className="font-semibold text-slate-800">{ow.phrase}</p>
@@ -2087,7 +2087,7 @@ ${questionsText.trim()}
             <section aria-labelledby="sec-synonyms" className="space-y-3 break-inside-avoid mb-6">
               <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
                 <h4 id="sec-synonyms">{questionSectionCounter++}. {isEnglish ? "Write a synonym for each word:" : "প্রদত্ত শব্দগুলোর সমার্থক শব্দ লেখো:"}</h4>
-                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm">
+                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
                   {(activeExam.synonyms[0]?.marks || 1)} × {activeExam.synonyms.length} = {synonymMarks}
                 </span>
               </div>
@@ -2108,11 +2108,11 @@ ${questionsText.trim()}
             <section aria-labelledby="sec-punctuation" className="space-y-3 break-inside-avoid mb-6">
               <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
                 <h4 id="sec-punctuation">{questionSectionCounter++}. {isEnglish ? "Rewrite the sentences using capital letters and correct punctuation marks:" : "সঠিক যতিচিহ্ন ও বড় হাতের অক্ষর ব্যবহার করে বাক্যগুলো পুনরায় লেখো:"}</h4>
-                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm">
+                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
                   {(activeExam.punctuation[0]?.marks || 1)} × {activeExam.punctuation.length} = {puncMarks}
                 </span>
               </div>
-              <ol className="space-y-3 pl-4 list-decimal">
+              <ol className="space-y-3 pl-6 list-decimal">
                 {activeExam.punctuation.map((p, idx) => (
                   <li key={p.id || idx} className="space-y-1">
                     <p className="font-mono text-slate-800 bg-white p-1.5 rounded border border-slate-200 inline-block">{p.unpunctuated}</p>
@@ -2129,11 +2129,11 @@ ${questionsText.trim()}
             <section aria-labelledby="sec-wh" className="space-y-3 break-inside-avoid mb-6">
               <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
                 <h4 id="sec-wh">{questionSectionCounter++}. Make Wh-questions from the given sentences with the underlined words:</h4>
-                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm">
+                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
                   {(activeExam.whQuestions[0]?.marks || 2)} × {activeExam.whQuestions.length} = {whMarks}
                 </span>
               </div>
-              <ol className="space-y-3 pl-4 list-decimal">
+              <ol className="space-y-3 pl-6 list-decimal">
                 {activeExam.whQuestions.map((w, idx) => (
                   <li key={w.id || idx} className="space-y-1">
                     <p className="font-semibold text-slate-800">{w.statement}</p>
@@ -2150,11 +2150,11 @@ ${questionsText.trim()}
             <section aria-labelledby="sec-translation" className="space-y-3 break-inside-avoid mb-6">
               <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
                 <h4 id="sec-translation">{questionSectionCounter++}. {isEnglish ? "Translate the sentences into English / Bengali:" : "বাক্যগুলোর অনুবাদ লেখো:"}</h4>
-                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm">
+                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
                   {(activeExam.translation[0]?.marks || 2)} × {activeExam.translation.length} = {transMarks}
                 </span>
               </div>
-              <ol className="space-y-2.5 pl-4 list-decimal">
+              <ol className="space-y-2.5 pl-6 list-decimal">
                 {activeExam.translation.map((t, idx) => (
                   <li key={t.id || idx} className="space-y-1">
                     <p className="font-semibold text-slate-800">{t.source}</p>
@@ -2171,7 +2171,7 @@ ${questionsText.trim()}
             <section aria-labelledby="sec-spelling" className="space-y-3 break-inside-avoid mb-6">
               <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
                 <h4 id="sec-spelling">{questionSectionCounter++}. {isEnglish ? "Identify or correct the spelling errors:" : "সঠিক বানানটি চিহ্নিত করো বা শুদ্ধ করে লেখো:"}</h4>
-                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm">
+                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
                   {(activeExam.spelling[0]?.marks || 1)} × {activeExam.spelling.length} = {spellMarks}
                 </span>
               </div>
@@ -2192,7 +2192,7 @@ ${questionsText.trim()}
             <section aria-labelledby="sec-dialogue" className="space-y-3 break-inside-avoid mb-6">
               <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
                 <h4 id="sec-dialogue">{questionSectionCounter++}. {isEnglish ? "Complete the conversation:" : "কথোপকথনটির খালি অংশ পূরণ করো:"}</h4>
-                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm">
+                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
                   {(activeExam.dialogue[0]?.marks || 3)} × {activeExam.dialogue.length} = {dialMarks}
                 </span>
               </div>
@@ -2216,7 +2216,7 @@ ${questionsText.trim()}
             <section aria-labelledby="sec-form" className="space-y-3 break-inside-avoid mb-6">
               <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
                 <h4 id="sec-form">{questionSectionCounter++}. {isEnglish ? "Fill in the following card/form:" : "প্রদত্ত তথ্যের আলোকে ফরমটি পূরণ করো:"}</h4>
-                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm">
+                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
                   {(activeExam.formFillup[0]?.marks || 5)} × {activeExam.formFillup.length} = {formMarks}
                 </span>
               </div>
@@ -2241,7 +2241,7 @@ ${questionsText.trim()}
             <section aria-labelledby="sec-mental" className="space-y-3 break-inside-avoid mb-6">
               <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
                 <h4 id="sec-mental">{questionSectionCounter++}. সংক্ষেপে উত্তর দাও / মুখে মুখে গণনা করো:</h4>
-                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm">
+                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
                   {(activeExam.mentalMath[0]?.marks || 1)} × {activeExam.mentalMath.length} = {mentalMarks}
                 </span>
               </div>
@@ -2264,7 +2264,7 @@ ${questionsText.trim()}
             <section aria-labelledby="sec-rel" className="space-y-3 break-inside-avoid mb-6">
               <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
                 <h4 id="sec-rel">{questionSectionCounter++}. খালি ঘরে সঠিক সম্পর্ক প্রতীক (&lt;, &gt; বা =) বসাও:</h4>
-                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm">
+                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
                   {(activeExam.relationSymbols[0]?.marks || 1)} × {activeExam.relationSymbols.length} = {relationMarks}
                 </span>
               </div>
@@ -2287,7 +2287,7 @@ ${questionsText.trim()}
             <section aria-labelledby="sec-pv" className="space-y-3 break-inside-avoid mb-6">
               <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
                 <h4 id="sec-pv">{questionSectionCounter++}. চিহ্নিত অঙ্কের স্থানীয় মান নির্ণয় করো:</h4>
-                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm">
+                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
                   {(activeExam.placeValue[0]?.marks || 2)} × {activeExam.placeValue.length} = {placeValMarks}
                 </span>
               </div>
@@ -2308,7 +2308,7 @@ ${questionsText.trim()}
             <section aria-labelledby="sec-iw" className="space-y-3 break-inside-avoid mb-6">
               <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
                 <h4 id="sec-iw">{questionSectionCounter++}. সংখ্যাগুলো কথায় লেখো:</h4>
-                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm">
+                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
                   {(activeExam.inWords[0]?.marks || 1)} × {activeExam.inWords.length} = {inWordsMarks}
                 </span>
               </div>
@@ -2329,7 +2329,7 @@ ${questionsText.trim()}
             <section aria-labelledby="sec-geom" className="space-y-3 break-inside-avoid mb-6">
               <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
                 <h4 id="sec-geom">{questionSectionCounter++}. চিত্রসহ সংজ্ঞা লেখো ও চিত্র অঙ্কন করো:</h4>
-                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm">
+                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
                   {(activeExam.geometry[0]?.marks || 5)} × {activeExam.geometry.length} = {geomMarks}
                 </span>
               </div>
@@ -2358,11 +2358,11 @@ ${questionsText.trim()}
             <section aria-labelledby="sec-tm" className="space-y-3 break-inside-avoid mb-6">
               <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
                 <h4 id="sec-tm">{questionSectionCounter++}. সময় ও পরিমাপের সমস্যার সমাধান করো:</h4>
-                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm">
+                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
                   {(activeExam.timeMeasurement[0]?.marks || 3)} × {activeExam.timeMeasurement.length} = {timeMeasMarks}
                 </span>
               </div>
-              <ol className="space-y-3 pl-4 list-decimal">
+              <ol className="space-y-3 pl-6 list-decimal">
                 {activeExam.timeMeasurement.map((tm, idx) => (
                   <li key={tm.id || idx} className="space-y-1">
                     <p className="font-semibold text-slate-800">{tm.problem}</p>
@@ -2379,7 +2379,7 @@ ${questionsText.trim()}
             <section aria-labelledby="sec-class" className="space-y-3 break-inside-avoid mb-6">
               <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
                 <h4 id="sec-class">{questionSectionCounter++}. উপাদানগুলো সঠিক ছকে পৃথক করে লেখো:</h4>
-                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm">
+                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
                   {(activeExam.classification[0]?.marks || 5)} × {activeExam.classification.length} = {classMarks}
                 </span>
               </div>
@@ -2415,7 +2415,7 @@ ${questionsText.trim()}
             <section aria-labelledby="sec-diff" className="space-y-3 break-inside-avoid mb-6">
               <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
                 <h4 id="sec-diff">{questionSectionCounter++}. {activeExam.differences[0]?.itemA} ও {activeExam.differences[0]?.itemB}-এর মধ্যে পার্থক্য লেখো:</h4>
-                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm">
+                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
                   {(activeExam.differences[0]?.marks || 5)} × {activeExam.differences.length} = {diffMarks}
                 </span>
               </div>
@@ -2443,7 +2443,7 @@ ${questionsText.trim()}
             <section aria-labelledby="sec-ce" className="space-y-3 break-inside-avoid mb-6">
               <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
                 <h4 id="sec-ce">{questionSectionCounter++}. {activeExam.causeEffect[0]?.topic}-এর কারণ ও ক্ষতিকর প্রভাব লেখো:</h4>
-                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm">
+                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
                   {(activeExam.causeEffect[0]?.marks || 4)} × {activeExam.causeEffect.length} = {causeMarks}
                 </span>
               </div>

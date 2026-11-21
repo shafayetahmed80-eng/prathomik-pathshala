@@ -63,6 +63,7 @@ import confetti from "canvas-confetti";
 import { SLIDE_DECKS, PILOT_SLIDE_DECK, SlideItem, SyllableWord, SortingItem, PunctuationChallenge, SlideDeck } from "@/data/slidesData";
 import { isMobileBrowser, safeSpeak, stopSpeech, unlockMobileAudio } from "@/utils/mobileSpeech";
 import { Button, IconButton, SegmentedControl, AudioButton } from "@/components/ui";
+import { toBnDigits } from "@/utils/bnDigits";
 import ActivityAColoringCanvas from "./ActivityAColoringCanvas";
 import StoryVisualStage from "./StoryVisualStage";
 import GenericLessonVisualStage from "./GenericLessonVisualStage";
@@ -997,6 +998,26 @@ export default function MultimediaSlideDeck() {
         setIsZenMode((prev) => !prev);
         playChime("click");
       } else if (e.key === "Escape") {
+        if (isDeckSelectorOpen) {
+          setIsDeckSelectorOpen(false);
+          playChime("click");
+          return;
+        }
+        if (showWorksheetModal) {
+          setShowWorksheetModal(false);
+          playChime("click");
+          return;
+        }
+        if (showSentencePuzzle) {
+          setShowSentencePuzzle(false);
+          playChime("click");
+          return;
+        }
+        if (inspectedWord) {
+          setInspectedWord(null);
+          playChime("click");
+          return;
+        }
         if (isZenMode) {
           setIsZenMode(false);
           playChime("click");
@@ -1019,7 +1040,18 @@ export default function MultimediaSlideDeck() {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [currentSlideIndex, totalSlides, isFullscreen, isZenMode, isDrawing]);
+  }, [
+    currentSlideIndex,
+    totalSlides,
+    isFullscreen,
+    isZenMode,
+    isDrawing,
+    isDeckSelectorOpen,
+    showWorksheetModal,
+    showSentencePuzzle,
+    inspectedWord,
+    isTeacherNotesExpanded,
+  ]);
 
   // Smart Marker Size Presets (Phase 1)
   const getPenWidth = (size: "fine" | "medium" | "bold") => {
@@ -3400,7 +3432,7 @@ export default function MultimediaSlideDeck() {
         isFullscreen ? "py-1.5" : "py-2 sm:py-2.5"
       }`}>
         {/* Left: Lesson & Grade Branding */}
-        <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
+        <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 max-w-full flex-wrap sm:flex-nowrap">
           <Button
             variant="tonal"
             size="sm"
@@ -3414,14 +3446,14 @@ export default function MultimediaSlideDeck() {
           >
             📚 পাঠ পরিবর্তন
           </Button>
-          <div className="min-w-0 flex items-center gap-1.5 flex-wrap">
-            <span className="text-[10px] sm:text-[11px] px-2 py-0.5 rounded-full font-semibold bg-slate-100 text-slate-700 border border-slate-200 shrink-0">
+          <div className="min-w-0 max-w-full flex items-center gap-1.5 flex-wrap">
+            <span className="text-[10px] sm:text-[11px] px-2 py-0.5 rounded-full font-semibold bg-slate-100 text-slate-700 border border-slate-200 truncate max-w-[200px] sm:max-w-none">
               {activeDeck.unit}
             </span>
             <span className="text-[10px] sm:text-[11px] px-2 py-0.5 rounded-full font-semibold bg-[#EEF8F3] text-[#00563F] border border-[#CBE5D8] shrink-0">
               {activeDeck.grade}
             </span>
-            <h2 id="slideshow-title" className="font-bold text-xs sm:text-sm text-slate-900 truncate max-w-[140px] sm:max-w-[220px] md:max-w-none">
+            <h2 id="slideshow-title" className="font-bold text-xs sm:text-sm text-slate-900 truncate max-w-[220px] sm:max-w-[240px] md:max-w-none">
               {activeDeck.lesson}
             </h2>
           </div>
@@ -3460,9 +3492,9 @@ export default function MultimediaSlideDeck() {
         )}
 
         {/* Right: Audio Phonics Capsule & Studio Tools */}
-        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 flex-wrap">
+        <div className="flex items-center gap-1.5 sm:gap-2 max-w-full flex-wrap">
           {/* Audio Capsule */}
-          <div className="flex items-center gap-1.5 bg-slate-50 p-1 rounded-2xl border border-slate-200/80">
+          <div className="flex items-center gap-1.5 bg-slate-50 p-1 rounded-2xl border border-slate-200/80 max-w-full flex-wrap">
             {/* Circular Soft-Solid 2.0 AudioButton with 3px Equalizer Bars */}
             <AudioButton
               isPlaying={isSpeaking}
@@ -3579,17 +3611,17 @@ export default function MultimediaSlideDeck() {
       {/* 🌟 Slide Context & Utilities Ribbon (Row 2 - Meta Ribbon) */}
       {!isZenMode && (
       <div className="relative w-full overflow-hidden print:hidden">
-        <div className={`px-3 sm:px-5 bg-[#F8FAFC] border-b border-slate-200 flex items-center justify-between gap-2 overflow-x-auto lg:overflow-visible lg:flex-wrap no-scrollbar z-20 touch-pan-x shrink-0 transition-all ${
+        <div className={`px-3 sm:px-5 bg-[#F8FAFC] border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 z-20 shrink-0 transition-all ${
           isFullscreen ? "py-1.5" : "py-2"
         }`}>
         {/* Left: Slide Number, Phase, Slide Title */}
-        <div className="flex items-center gap-2 shrink-0 min-w-0">
+        <div className="flex items-center gap-2 min-w-0 max-w-full flex-wrap">
           <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#006A4E] text-white shrink-0">
-            <span>স্লাইড {currentSlideIndex + 1}/{totalSlides}</span>
+            <span>স্লাইড {toBnDigits(currentSlideIndex + 1)}/{toBnDigits(totalSlides)}</span>
           </span>
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-white text-[#00563F] border border-[#CBE5D8] shrink-0">
-            <Clock className="w-3 h-3 text-[#006A4E]" />
-            <span>{currentSlide.phase} ({currentSlide.duration})</span>
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-white text-[#00563F] border border-[#CBE5D8] max-w-full truncate">
+            <Clock className="w-3 h-3 text-[#006A4E] shrink-0" />
+            <span className="truncate">{currentSlide.phase} ({currentSlide.duration})</span>
           </span>
           <h3 className="text-xs sm:text-sm font-bold text-slate-800 truncate max-w-[160px] hidden 2xl:block">
             {currentSlide.title}
@@ -5415,7 +5447,7 @@ export default function MultimediaSlideDeck() {
           </div>
 
           {/* Slide Indicator Dots */}
-          <div className="flex items-center gap-1 sm:gap-2 order-1 sm:order-2 flex-wrap justify-center py-1">
+          <div className="flex items-center gap-0.5 sm:gap-1.5 order-1 sm:order-2 flex-nowrap overflow-x-auto no-scrollbar max-w-full justify-start sm:justify-center py-1 px-1">
             {activeDeck.slides.map((s, idx) => (
               <button
                 key={s.id}
@@ -5425,15 +5457,15 @@ export default function MultimediaSlideDeck() {
                   setQuizAnswer(null);
                   playChime("click");
                 }}
-                className="p-1 sm:p-0.5 flex items-center justify-center min-w-[36px] min-h-[36px] sm:min-w-[28px] sm:min-h-[28px] touch-manipulation group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E] rounded-full"
-                title={`স্লাইড ${idx + 1}`}
-                aria-label={`স্লাইড ${idx + 1} এ যান`}
+                className="p-0.5 flex items-center justify-center min-w-[28px] min-h-[32px] sm:min-w-[28px] sm:min-h-[28px] shrink-0 touch-manipulation group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E] rounded-full"
+                title={`স্লাইড ${toBnDigits(idx + 1)}`}
+                aria-label={`স্লাইড ${toBnDigits(idx + 1)} এ যান`}
                 aria-current={currentSlideIndex === idx ? "step" : undefined}
               >
                 <span
                   className={`h-2.5 rounded-full transition-all ${
                     currentSlideIndex === idx
-                      ? "w-8 bg-[#006A4E]"
+                      ? "w-7 bg-[#006A4E]"
                       : "w-2.5 bg-slate-300 group-hover:bg-slate-400"
                   }`}
                 />
@@ -5460,15 +5492,15 @@ export default function MultimediaSlideDeck() {
             onClick={(e) => e.stopPropagation()}
           >
             {/* Drawer Header */}
-            <div className="p-3.5 sm:p-4 bg-gradient-to-r from-purple-50 via-white to-indigo-50 border-b border-purple-100 flex items-center justify-between shrink-0">
+            <div className="p-3.5 sm:p-4 bg-[#F8FAFC] border-b border-slate-200 flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2.5">
-                <span className="p-2 rounded-xl bg-purple-100 text-purple-700 shadow-2xs">
+                <span className="p-2 rounded-xl bg-[#EEF8F3] text-[#00563F] border border-[#CBE5D8] shadow-2xs">
                   <GraduationCap className="w-5 h-5" />
                 </span>
                 <div>
-                  <h3 className="text-sm sm:text-base font-black text-purple-950 flex items-center gap-2">
+                  <h3 className="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2 flex-wrap">
                     <span>এনসিটিবি শিক্ষক সহায়িকা নির্দেশনা (Teacher&apos;s Guide)</span>
-                    <span className="text-[10px] font-bold text-purple-700 bg-purple-100 px-2 py-0.5 rounded-full border border-purple-200">
+                    <span className="text-[10px] font-bold text-[#00563F] bg-[#EEF8F3] px-2 py-0.5 rounded-full border border-[#CBE5D8]">
                       NCTB TG 2026
                     </span>
                   </h3>
@@ -5477,22 +5509,21 @@ export default function MultimediaSlideDeck() {
                   </p>
                 </div>
               </div>
-              <button
-                type="button"
+              <IconButton
+                icon={<X className="w-5 h-5" />}
+                ariaLabel="শিক্ষক সহায়িকা বন্ধ করুন"
+                variant="ghost"
+                size="sm"
                 onClick={() => {
                   setIsTeacherNotesExpanded(false);
                   playChime("click");
                 }}
-                className="p-1.5 rounded-xl hover:bg-slate-100 text-slate-400 hover:text-slate-700 transition-colors"
-                title="বন্ধ করুন"
-              >
-                <X className="w-5 h-5" />
-              </button>
+              />
             </div>
 
             {/* Drawer Body */}
             <div className="p-4 sm:p-6 overflow-y-auto space-y-4 text-xs sm:text-sm">
-              <div className="p-4 rounded-2xl bg-purple-50/70 border border-purple-100 text-purple-950 font-medium leading-relaxed">
+              <div className="p-4 rounded-2xl bg-[#EEF8F3] border border-[#CBE5D8] text-slate-900 font-medium leading-relaxed">
                 <p>{currentSlide.teacherNotes}</p>
               </div>
 
@@ -5922,6 +5953,9 @@ export default function MultimediaSlideDeck() {
         <div
           role="dialog"
           aria-modal="true"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setIsDeckSelectorOpen(false);
+          }}
           className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-4 animate-fade-in"
         >
           <div className="bg-white rounded-3xl max-w-2xl w-full border border-slate-200 shadow-2xl overflow-hidden animate-scale-up flex flex-col max-h-[90vh]">
@@ -6057,20 +6091,20 @@ export default function MultimediaSlideDeck() {
                           }}
                           aria-pressed={isSelected}
                           aria-label={`${deck.lesson} পাঠটি শুরু করুন`}
-                          className={`group p-3.5 sm:p-4 rounded-2xl border-2 transition-all flex flex-col items-center justify-between text-center min-h-[125px] sm:min-h-[140px] cursor-pointer touch-manipulation active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 relative ${
+                          className={`group p-3.5 sm:p-4 rounded-2xl border-2 transition-all flex flex-col items-center justify-between text-center min-h-[125px] sm:min-h-[136px] cursor-pointer touch-manipulation active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E] relative overflow-hidden ${
                             isSelected
-                              ? "border-purple-500 bg-purple-50/80 shadow-md ring-2 ring-purple-300"
-                              : "border-slate-200/90 bg-white hover:border-purple-300 hover:bg-purple-50/20 shadow-2xs"
+                              ? "border-[#006A4E] bg-[#EEF8F3] shadow-sm"
+                              : "border-[#D5DCE4] bg-white hover:border-[#006A4E]/50 hover:bg-[#F8FAFC] shadow-2xs"
                           }`}
                         >
-                          <span className="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-purple-50 border border-purple-100 flex items-center justify-center text-2xl sm:text-3xl shadow-inner group-hover:scale-108 transition-transform">
+                          <span className="h-11 sm:h-12 px-2.5 max-w-full rounded-2xl bg-[#EEF8F3] border border-[#CBE5D8] inline-flex items-center justify-center text-lg sm:text-xl leading-none whitespace-nowrap overflow-hidden shrink-0 tracking-tight">
                             {deck.thumbnailEmoji || "📖"}
                           </span>
-                          <span className="font-bold text-xs sm:text-sm text-slate-900 group-hover:text-purple-700 transition-colors line-clamp-2 leading-snug mt-2">
+                          <span className="font-bold text-xs sm:text-sm text-slate-900 group-hover:text-[#00563F] transition-colors line-clamp-2 leading-snug mt-2">
                             {deck.lesson}
                           </span>
                           {isSelected && (
-                            <span className="absolute top-2 right-2 w-5 h-5 rounded-full bg-purple-600 text-white flex items-center justify-center text-[10px] shadow-xs">
+                            <span className="absolute top-2 right-2 w-5 h-5 rounded-full bg-[#006A4E] text-white flex items-center justify-center text-[10px] shadow-xs">
                               ✓
                             </span>
                           )}
