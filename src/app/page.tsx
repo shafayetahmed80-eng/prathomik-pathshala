@@ -17,6 +17,7 @@ interface FeatureCardItem {
   href?: string;
   isSearch?: boolean;
   label: string;
+  mobileLabel: string;
   icon: string;
   badge: string;
   description: string;
@@ -28,6 +29,7 @@ const STUDENT_FEATURES: FeatureCardItem[] = [
     id: "books",
     href: "/books",
     label: "পাঠ্যবই লাইব্রেরি",
+    mobileLabel: "পাঠ্যবই",
     icon: "📚",
     badge: "৪৬টি বোর্ড বই",
     description: "প্রাক-প্রাথমিক থেকে ৫ম শ্রেণির সকল সরকারি পাঠ্যবই ব্রাউজারে পড়ো",
@@ -37,6 +39,7 @@ const STUDENT_FEATURES: FeatureCardItem[] = [
     id: "bornomala",
     href: "/bornomala",
     label: "বর্ণমালা ল্যাব",
+    mobileLabel: "বর্ণমালা ল্যাব",
     icon: "🎨",
     badge: "বাংলা ও English",
     description: "হাত ঘুরিয়ে বর্ণ লেখা, শুদ্ধ উচ্চারণ, যুক্তবর্ণ ও মজার আর্কেড গেমস",
@@ -46,6 +49,7 @@ const STUDENT_FEATURES: FeatureCardItem[] = [
     id: "quiz",
     href: "/quiz",
     label: "আনন্দ কুইজ",
+    mobileLabel: "আনন্দ কুইজ",
     icon: "🎮",
     badge: "শ্রেণিভিত্তিক MCQ",
     description: "খেলার ছলে প্রশ্নোত্তর, তাৎক্ষণিক ব্যাখ্যা ও স্টার পয়েন্ট অর্জন",
@@ -55,6 +59,7 @@ const STUDENT_FEATURES: FeatureCardItem[] = [
     id: "rhymes",
     href: "/rhymes",
     label: "ছড়া ও গল্প",
+    mobileLabel: "ছড়া ও গল্প",
     icon: "🌙",
     badge: "কারাওকে ও আবৃত্তি",
     description: "বাউন্সিং বল কারাওকে ও মিষ্টি কণ্ঠে ছড়া-কবিতা ও শিক্ষণীয় গল্প",
@@ -64,6 +69,7 @@ const STUDENT_FEATURES: FeatureCardItem[] = [
     id: "student-search",
     isSearch: true,
     label: "স্মার্ট সার্চ",
+    mobileLabel: "স্মার্ট সার্চ",
     icon: "🔍",
     badge: "দ্রুত অনুসন্ধান",
     description: "যেকোনো শ্রেণির বই, অধ্যায়, ছড়া বা বিষয়বস্তু এক নিমেষে খুঁজো",
@@ -76,6 +82,7 @@ const TEACHER_FEATURES: FeatureCardItem[] = [
     id: "exams",
     href: "/exams",
     label: "প্রশ্নপত্র ও ওয়ার্কশিট মেকার",
+    mobileLabel: "প্রশ্নপত্র",
     icon: "📝",
     badge: "NCTB ২০২৬ ব্লুপ্রিন্ট",
     description: "১-ক্লিকে সরকারি কাঠামোর প্রশ্নপত্র ও ওয়ার্কশিট তৈরি, সম্পাদনা ও A4 প্রিন্ট",
@@ -85,6 +92,7 @@ const TEACHER_FEATURES: FeatureCardItem[] = [
     id: "slides",
     href: "/slides",
     label: "মাল্টিমিডিয়া স্লাইড হাব",
+    mobileLabel: "স্লাইড হাব",
     icon: "📽️",
     badge: "ক্লাসরুম প্রেজেন্টেশন",
     description: "ডিজিটাল বোর্ড স্লাইড, অ্যানিমেশন, টিম স্কোরবোর্ড ও শিক্ষক নোট",
@@ -94,6 +102,7 @@ const TEACHER_FEATURES: FeatureCardItem[] = [
     id: "lesson-planner",
     href: "/lesson-planner",
     label: "এআই লেসন প্ল্যানার",
+    mobileLabel: "লেসন প্ল্যানার",
     icon: "👩‍🏫",
     badge: "৫-ধাপীয় পাঠ পরিকল্পনা",
     description: "শিখনফল, উপকরণ ও মূল্যায়নসহ সরকারি ফরম্যাটে দৈনিক পাঠ পরিকল্পনা",
@@ -103,6 +112,7 @@ const TEACHER_FEATURES: FeatureCardItem[] = [
     id: "certificates",
     href: "/certificates",
     label: "প্রত্যয়নপত্র ও সনদ স্টুডিও",
+    mobileLabel: "প্রত্যয়নপত্র",
     icon: "📜",
     badge: "৫টি সরকারি ফরম্যাট",
     description: "প্রত্যয়নপত্র, ছাড়পত্র ও প্রশংসা সনদ ডিজিটাল বা ব্ল্যাঙ্ক প্রিন্ট",
@@ -112,6 +122,7 @@ const TEACHER_FEATURES: FeatureCardItem[] = [
     id: "guides",
     href: "/books?tab=guides",
     label: "শিক্ষক সহায়িকা লাইব্রেরি",
+    mobileLabel: "শিক্ষক সহায়িকা",
     icon: "📗",
     badge: "৪৬টি অফিশিয়াল গাইড",
     description: "এনসিটিবি অনুমোদিত সকল শ্রেণির বিষয়ভিত্তিক শিক্ষক সহায়িকা ও গাইড",
@@ -121,6 +132,7 @@ const TEACHER_FEATURES: FeatureCardItem[] = [
     id: "teacher-search",
     isSearch: true,
     label: "স্মার্ট কারিকুলাম সার্চ",
+    mobileLabel: "স্মার্ট সার্চ",
     icon: "🔍",
     badge: "দ্রুত রেফারেন্স",
     description: "সকল শ্রেণির পাঠ্যবই, শিক্ষক সহায়িকা ও অধ্যায় দ্রুত অনুসন্ধান করুন",
@@ -251,15 +263,15 @@ export default function HomePage() {
           </header>
 
           <div
-            className={`grid grid-cols-1 sm:grid-cols-2 ${
+            className={`grid grid-cols-3 sm:grid-cols-2 ${
               role === "student" ? "lg:grid-cols-5" : "lg:grid-cols-3"
-            } gap-3.5 sm:gap-4`}
+            } gap-2.5 sm:gap-4`}
           >
             {activeFeatures.map((item) => {
               const isStudent = item.zone === "student";
               const isActiveSearch = Boolean(item.isSearch && showSearch);
 
-              const cardClasses = `group bg-white border rounded-2xl p-4 sm:p-5 text-left transition-all duration-200 flex flex-col justify-between gap-4 shadow-2xs hover:shadow-md active:scale-[0.985] touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E] cursor-pointer ${
+              const cardClasses = `group bg-white border rounded-[16px] sm:rounded-2xl p-3 sm:p-5 text-center sm:text-left transition-all duration-200 flex flex-col items-center sm:items-stretch justify-between min-h-[110px] sm:min-h-0 gap-1.5 sm:gap-4 shadow-2xs hover:shadow-md active:scale-[0.98] touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E] cursor-pointer ${
                 isActiveSearch
                   ? "border-[#006A4E] bg-[#EEF8F3]/60 ring-2 ring-[#006A4E]/15"
                   : isStudent
@@ -269,7 +281,7 @@ export default function HomePage() {
 
               const cardBody = (
                 <>
-                  <div className="flex items-start justify-between gap-2.5 w-full">
+                  <div className="flex items-center sm:items-start justify-center sm:justify-between gap-2.5 w-full">
                     <span
                       aria-hidden="true"
                       className={`w-12 h-12 rounded-[14px] flex items-center justify-center text-2xl shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5 ${
@@ -281,7 +293,7 @@ export default function HomePage() {
                       {item.icon}
                     </span>
                     <span
-                      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${
+                      className={`hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${
                         isStudent
                           ? "bg-[#EEF8F3] border-[#CBEADB] text-[#00563F]"
                           : "bg-slate-100 border-slate-200 text-slate-700"
@@ -291,16 +303,17 @@ export default function HomePage() {
                     </span>
                   </div>
 
-                  <div className="space-y-1.5 flex-1">
-                    <h3 className="font-bold text-sm sm:text-base text-slate-900 group-hover:text-[#00563F] transition-colors leading-snug">
-                      {item.label}
+                  <div className="space-y-1.5 flex-1 flex flex-col justify-center sm:block w-full">
+                    <h3 className="font-semibold sm:font-bold text-xs sm:text-base text-slate-900 group-hover:text-[#00563F] transition-colors leading-tight sm:leading-snug line-clamp-1 sm:line-clamp-none mt-1 sm:mt-0">
+                      <span className="sm:hidden">{item.mobileLabel}</span>
+                      <span className="hidden sm:inline">{item.label}</span>
                     </h3>
-                    <p className="text-xs text-slate-600 leading-relaxed">
+                    <p className="hidden sm:block text-xs text-slate-600 leading-relaxed">
                       {item.description}
                     </p>
                   </div>
 
-                  <div className="flex items-center justify-between pt-2 border-t border-slate-100 w-full text-xs font-semibold text-[#006A4E]">
+                  <div className="hidden sm:flex items-center justify-between pt-2 border-t border-slate-100 w-full text-xs font-semibold text-[#006A4E]">
                     <span>
                       {item.isSearch
                         ? showSearch
