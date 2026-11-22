@@ -257,1173 +257,6833 @@ export interface SubjectOption {
 
 export const CLASS_SUBJECTS_MAP: Record<string, SubjectOption[]> = {
   "pre-primary": [
-    { key: "english", name: "English (৪+ ও ৫+ সমন্বিত)" },
-    { key: "combined", name: "আমার বই - সমন্বিত (৪+ ও ৫+)" },
-    { key: "bangla", name: "বাংলা ও বর্ণমালা (৪+ ও ৫+)" },
-    { key: "math", name: "গণিত ও প্রাক-সংখ্যা ধারণা (৪+ ও ৫+)" }
+    {
+      "key": "english",
+      "name": "English (৪+ ও ৫+ সমন্বিত)"
+    },
+    {
+      "key": "combined",
+      "name": "আমার বই - সমন্বিত (৪+ ও ৫+)"
+    },
+    {
+      "key": "bangla",
+      "name": "বাংলা ও বর্ণমালা (৪+ ও ৫+)"
+    },
+    {
+      "key": "math",
+      "name": "গণিত ও প্রাক-সংখ্যা ধারণা (৪+ ও ৫+)"
+    }
   ],
   "class-1": [
-    { key: "bangla", name: "বাংলা" },
-    { key: "english", name: "English" },
-    { key: "math", name: "গণিত" }
+    {
+      "key": "bangla",
+      "name": "বাংলা"
+    },
+    {
+      "key": "english",
+      "name": "English"
+    },
+    {
+      "key": "math",
+      "name": "গণিত"
+    }
   ],
   "class-2": [
-    { key: "bangla", name: "বাংলা" },
-    { key: "english", name: "English" },
-    { key: "math", name: "গণিত" }
+    {
+      "key": "bangla",
+      "name": "বাংলা"
+    },
+    {
+      "key": "english",
+      "name": "English"
+    },
+    {
+      "key": "math",
+      "name": "গণিত"
+    }
   ],
   "class-3": [
-    { key: "bangla", name: "বাংলা" },
-    { key: "english", name: "English" },
-    { key: "math", name: "গণিত" },
-    { key: "science", name: "প্রাথমিক বিজ্ঞান" },
-    { key: "bgs", name: "বাংলাদেশ ও বিশ্বপরিচয়" },
-    { key: "islamic", name: "ইসলাম ও নৈতিক শিক্ষা" },
-    { key: "hindu", name: "হিন্দুধর্ম ও নৈতিক শিক্ষা" }
+    {
+      "key": "bangla",
+      "name": "বাংলা"
+    },
+    {
+      "key": "english",
+      "name": "English"
+    },
+    {
+      "key": "math",
+      "name": "গণিত"
+    },
+    {
+      "key": "science",
+      "name": "প্রাথমিক বিজ্ঞান"
+    },
+    {
+      "key": "bgs",
+      "name": "বাংলাদেশ ও বিশ্বপরিচয়"
+    },
+    {
+      "key": "islamic",
+      "name": "ইসলাম ও নৈতিক শিক্ষা"
+    },
+    {
+      "key": "hindu",
+      "name": "হিন্দুধর্ম ও নৈতিক শিক্ষা"
+    },
+    {
+      "key": "buddhist",
+      "name": "বৌদ্ধধর্ম ও নৈতিক শিক্ষা"
+    },
+    {
+      "key": "christian",
+      "name": "খ্রিষ্টধর্ম ও নৈতিক শিক্ষা"
+    }
   ],
   "class-4": [
-    { key: "bangla", name: "বাংলা" },
-    { key: "english", name: "English" },
-    { key: "math", name: "প্রাথমিক গণিত" },
-    { key: "science", name: "প্রাথমিক বিজ্ঞান" },
-    { key: "bgs", name: "বাংলাদেশ ও বিশ্বপরিচয়" },
-    { key: "islamic", name: "ইসলাম ও নৈতিক শিক্ষা" },
-    { key: "hindu", name: "হিন্দুধর্ম ও নৈতিক শিক্ষা" },
-    { key: "buddhist", name: "বৌদ্ধধর্ম ও নৈতিক শিক্ষা" },
-    { key: "christian", name: "খ্রিষ্টধর্ম ও নৈতিক শিক্ষা" }
+    {
+      "key": "bangla",
+      "name": "বাংলা"
+    },
+    {
+      "key": "english",
+      "name": "English"
+    },
+    {
+      "key": "math",
+      "name": "প্রাথমিক গণিত"
+    },
+    {
+      "key": "science",
+      "name": "প্রাথমিক বিজ্ঞান"
+    },
+    {
+      "key": "bgs",
+      "name": "বাংলাদেশ ও বিশ্বপরিচয়"
+    },
+    {
+      "key": "islamic",
+      "name": "ইসলাম ও নৈতিক শিক্ষা"
+    },
+    {
+      "key": "hindu",
+      "name": "হিন্দুধর্ম ও নৈতিক শিক্ষা"
+    },
+    {
+      "key": "buddhist",
+      "name": "বৌদ্ধধর্ম ও নৈতিক শিক্ষা"
+    },
+    {
+      "key": "christian",
+      "name": "খ্রিষ্টধর্ম ও নৈতিক শিক্ষা"
+    }
   ],
   "class-5": [
-    { key: "bangla", name: "বাংলা" },
-    { key: "english", name: "English" },
-    { key: "math", name: "গণিত" },
-    { key: "science", name: "প্রাথমিক বিজ্ঞান" },
-    { key: "bgs", name: "বাংলাদেশ ও বিশ্বপরিচয়" },
-    { key: "islamic", name: "ইসলাম ও নৈতিক শিক্ষা" },
-    { key: "hindu", name: "হিন্দুধর্ম ও নৈতিক শিক্ষা" }
+    {
+      "key": "bangla",
+      "name": "বাংলা"
+    },
+    {
+      "key": "english",
+      "name": "English"
+    },
+    {
+      "key": "math",
+      "name": "গণিত"
+    },
+    {
+      "key": "science",
+      "name": "প্রাথমিক বিজ্ঞান"
+    },
+    {
+      "key": "bgs",
+      "name": "বাংলাদেশ ও বিশ্বপরিচয়"
+    },
+    {
+      "key": "islamic",
+      "name": "ইসলাম ও নৈতিক শিক্ষা"
+    },
+    {
+      "key": "hindu",
+      "name": "হিন্দুধর্ম ও নৈতিক শিক্ষা"
+    },
+    {
+      "key": "buddhist",
+      "name": "বৌদ্ধধর্ম ও নৈতিক শিক্ষা"
+    },
+    {
+      "key": "christian",
+      "name": "খ্রিষ্টধর্ম ও নৈতিক শিক্ষা"
+    }
   ]
 };
 
 export const EXAM_DATABASE: Record<string, ExamQuestionItem> = {
-  // ==========================================
-  // 🧸 PRE-PRIMARY (প্রাক-প্রাথমিক: ৪+ ও ৫+ সমন্বিত)
-  // ==========================================
   "pre-primary-bangla": {
-    id: "pp-b",
-    classId: "pre-primary",
-    subject: "বাংলা",
-    mcq: [
-      { id: "ppb-m1", question: "🥭 আম ছবির প্রথম বর্ণ কোনটি?", options: ["অ", "আ", "ই", "ঈ"], answer: "আ", marks: 1 },
-      { id: "ppb-m2", question: "🐟 ইলিশ মাছের ছবির প্রথম বর্ণ কোনটি?", options: ["ই", "ঈ", "উ", "ঋ"], answer: "ই", marks: 1 },
-      { id: "ppb-m3", question: "✏️ কলম ছবির প্রথম বর্ণ কোনটি?", options: ["ক", "খ", "গ", "ঘ"], answer: "ক", marks: 1 },
-      { id: "ppb-m4", question: "⭐️⭐️⭐️ এখানে কয়টি তারা আছে?", options: ["১", "২", "৩", "৪"], answer: "৩", marks: 1 },
-      { id: "ppb-m5", question: "আমাদের জাতীয় ফুলের নাম কী?", options: ["গোলাপ", "শাপলা", "জবা", "গাঁদা"], answer: "শাপলা", marks: 1 }
-    ],
-    fillInTheBlanks: [
-      { id: "ppb-f1", sentence: "অ, [       ], ই, [       ], উ (খালি ঘরে বর্ণ বসাও)", answer: "আ, ঈ", marks: 2 },
-      { id: "ppb-f2", sentence: "ক, [       ], গ, [       ], ঙ (খালি ঘরে বর্ণ বসাও)", answer: "খ, ঘ", marks: 2 },
-      { id: "ppb-f3", sentence: "১, ২, [       ], ৪, [       ] (খালি ঘরে সংখ্যা বসাও)", answer: "৩, ৫", marks: 2 },
-      { id: "ppb-f4", sentence: "আতা গাছে তোতা পাখি, ডালিম গাছে ____।", answer: "মৌ", marks: 2 },
-      { id: "ppb-f5", sentence: "আম গাছে ধরে ____ ফল।", answer: "মিষ্টি", marks: 2 }
-    ],
-    matching: {
-      id: "ppb-mat1",
-      marks: 10,
-      left: ["🥭 আম", "🐟 ইলিশ", "✏️ কলম", "🌺 শাপলা", "⚽ বল"],
-      right: ["ক", "ব", "আ", "ই", "শ"]
-    },
-    wordMeaning: [
-      { id: "ppb-wm1", word: "আম", meaning: "একটি মিষ্টি ও রসালো ফল", marks: 1 },
-      { id: "ppb-wm2", word: "বল", meaning: "খেলার গোল বস্তু", marks: 1 },
-      { id: "ppb-wm3", word: "দোয়েল", meaning: "আমাদের জাতীয় পাখি", marks: 1 },
-      { id: "ppb-wm4", word: "শাপলা", meaning: "আমাদের জাতীয় ফুল", marks: 1 },
-      { id: "ppb-wm5", word: "নদী", meaning: "বহমান পানির ধারা", marks: 1 }
-    ],
-    shortQuestions: [
-      { id: "ppb-sq1", question: "⭐️⭐️⭐️⭐️ এখানে কয়টি তারা আছে? গুনে সংখ্যায় লেখো: [       ]", answer: "৪", marks: 2 },
-      { id: "ppb-sq2", question: "তোমার নিজের নাম বাংলায় বলো বা লেখো: [                   ]", answer: "শিক্ষার্থীর নাম", marks: 2 },
-      { id: "ppb-sq3", question: "পেন্সিল দিয়ে ডট মিলিয়ে একটি বৃত্ত (গোল ○) আঁকো: .  .  .  .", answer: "বৃত্ত অঙ্কন", marks: 2 },
-      { id: "ppb-sq4", question: "আমাদের জাতীয় পাখির নাম কী?", answer: "দোয়েল", marks: 2 },
-      { id: "ppb-sq5", question: "পেন্সিল দিয়ে সোজা খাড়া রেখা টানো: |  |  |", answer: "রেখা অঙ্কন", marks: 2 }
-    ],
-    poemCompletion: [
+    "id": "pp-b",
+    "classId": "pre-primary",
+    "subject": "বাংলা",
+    "mcq": [
       {
-        id: "ppb-p1",
-        title: "আতা গাছে তোতা পাখি",
-        prompt: "আতা গাছে তোতা পাখি ছড়াটি মুখস্থ আবৃত্তি করো",
-        lines: [
+        "id": "ppb-m1",
+        "question": "🥭 আম ছবির প্রথম বর্ণ কোনটি?",
+        "options": [
+          "অ",
+          "আ",
+          "ই",
+          "ঈ"
+        ],
+        "answer": "আ",
+        "marks": 1
+      },
+      {
+        "id": "ppb-m2",
+        "question": "🐟 ইলিশ মাছের ছবির প্রথম বর্ণ কোনটি?",
+        "options": [
+          "ই",
+          "ঈ",
+          "উ",
+          "ঋ"
+        ],
+        "answer": "ই",
+        "marks": 1
+      },
+      {
+        "id": "ppb-m3",
+        "question": "✏️ কলম ছবির প্রথম বর্ণ কোনটি?",
+        "options": [
+          "ক",
+          "খ",
+          "গ",
+          "ঘ"
+        ],
+        "answer": "ক",
+        "marks": 1
+      },
+      {
+        "id": "ppb-m4",
+        "question": "⭐️⭐️⭐️ এখানে কয়টি তারা আছে?",
+        "options": [
+          "১",
+          "২",
+          "৩",
+          "৪"
+        ],
+        "answer": "৩",
+        "marks": 1
+      },
+      {
+        "id": "ppb-m5",
+        "question": "আমাদের জাতীয় ফুলের নাম কী?",
+        "options": [
+          "গোলাপ",
+          "শাপলা",
+          "জবা",
+          "গাঁদা"
+        ],
+        "answer": "শাপলা",
+        "marks": 1
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "ppb-f1",
+        "sentence": "অ, [       ], ই, [       ], উ (খালি ঘরে বর্ণ বসাও)",
+        "answer": "আ, ঈ",
+        "marks": 2
+      },
+      {
+        "id": "ppb-f2",
+        "sentence": "ক, [       ], গ, [       ], ঙ (খালি ঘরে বর্ণ বসাও)",
+        "answer": "খ, ঘ",
+        "marks": 2
+      },
+      {
+        "id": "ppb-f3",
+        "sentence": "১, ২, [       ], ৪, [       ] (খালি ঘরে সংখ্যা বসাও)",
+        "answer": "৩, ৫",
+        "marks": 2
+      },
+      {
+        "id": "ppb-f4",
+        "sentence": "আতা গাছে তোতা পাখি, ডালিম গাছে ____।",
+        "answer": "মৌ",
+        "marks": 2
+      },
+      {
+        "id": "ppb-f5",
+        "sentence": "আম গাছে ধরে ____ ফল।",
+        "answer": "মিষ্টি",
+        "marks": 2
+      }
+    ],
+    "matching": {
+      "id": "ppb-mat1",
+      "marks": 5,
+      "left": [
+        "(ক) 🥭 আম",
+        "(খ) 🐟 ইলিশ",
+        "(গ) ✏️ কলম",
+        "(ঘ) 🌺 শাপলা",
+        "(ঙ) ⚽ বল"
+      ],
+      "right": [
+        "(i) ক",
+        "(ii) ব",
+        "(iii) আ",
+        "(iv) ই",
+        "(v) শ"
+      ],
+      "answers": [
+        "(ক) 🥭 আম — (iii) আ",
+        "(খ) 🐟 ইলিশ — (iv) ই",
+        "(গ) ✏️ কলম — (i) ক",
+        "(ঘ) 🌺 শাপলা — (v) শ",
+        "(ঙ) ⚽ বল — (ii) ব"
+      ]
+    },
+    "wordMeaning": [
+      {
+        "id": "ppb-wm1",
+        "word": "আম",
+        "meaning": "একটি মিষ্টি ও রসালো ফল",
+        "marks": 1
+      },
+      {
+        "id": "ppb-wm2",
+        "word": "বল",
+        "meaning": "খেলার গোল বস্তু",
+        "marks": 1
+      },
+      {
+        "id": "ppb-wm3",
+        "word": "দোয়েল",
+        "meaning": "আমাদের জাতীয় পাখি",
+        "marks": 1
+      },
+      {
+        "id": "ppb-wm4",
+        "word": "শাপলা",
+        "meaning": "আমাদের জাতীয় ফুল",
+        "marks": 1
+      },
+      {
+        "id": "ppb-wm5",
+        "word": "নদী",
+        "meaning": "বহমান পানির ধারা",
+        "marks": 1
+      }
+    ],
+    "shortQuestions": [
+      {
+        "id": "ppb-sq1",
+        "question": "⭐️⭐️⭐️⭐️ এখানে কয়টি তারা আছে? গুনে সংখ্যায় লেখো: [       ]",
+        "answer": "৪",
+        "marks": 2
+      },
+      {
+        "id": "ppb-sq2",
+        "question": "তোমার নিজের নাম বাংলায় বলো বা লেখো: [                   ]",
+        "answer": "শিক্ষার্থীর নাম",
+        "marks": 2
+      },
+      {
+        "id": "ppb-sq3",
+        "question": "পেন্সিল দিয়ে ডট মিলিয়ে একটি বৃত্ত (গোল ○) আঁকো: .  .  .  .",
+        "answer": "বৃত্ত অঙ্কন",
+        "marks": 2
+      },
+      {
+        "id": "ppb-sq4",
+        "question": "আমাদের জাতীয় পাখির নাম কী?",
+        "answer": "দোয়েল",
+        "marks": 2
+      },
+      {
+        "id": "ppb-sq5",
+        "question": "পেন্সিল দিয়ে সোজা খাড়া রেখা টানো: |  |  |",
+        "answer": "রেখা অঙ্কন",
+        "marks": 2
+      }
+    ],
+    "poemCompletion": [
+      {
+        "id": "ppb-p1",
+        "title": "আতা গাছে তোতা পাখি",
+        "prompt": "আতা গাছে তোতা পাখি ছড়াটি মুখস্থ আবৃত্তি করো",
+        "lines": [
           "আতা গাছে তোতা পাখি,",
           "ডালিম গাছে মৌ,",
           "এত ডাকি তবু কথা",
           "কও না কেন বউ?"
         ],
-        marks: 5
+        "marks": 5
       }
     ],
-    broadQuestions: [
-      { id: "ppb-bq1", question: "পেন্সিল দিয়ে ডট মিলিয়ে একটি সুন্দর আমের (Mango) ছবি আঁকো এবং তাতে হলুদ রঙ করো।", answer: "আমের ছবি অঙ্কন ও রঙ সম্পন্ন করা।", marks: 5 }
+    "broadQuestions": [
+      {
+        "id": "ppb-bq1",
+        "question": "পেন্সিল দিয়ে ডট মিলিয়ে একটি সুন্দর আমের (Mango) ছবি আঁকো এবং তাতে হলুদ রঙ করো।",
+        "answer": "আমের ছবি অঙ্কন ও রঙ সম্পন্ন করা।",
+        "marks": 5
+      }
     ]
   },
   "pre-primary-math": {
-    id: "pp-m",
-    classId: "pre-primary",
-    subject: "গণিত",
-    mcq: [
-      { id: "ppm-m1", question: "কোন ছবিটি সবচেয়ে বড়? 🐘 হাতি নাকি 🐁 ইঁদুর?", options: ["হাতি", "ইঁদুর", "দুটোই সমান", "কোনোটিই নয়"], answer: "হাতি", marks: 1 },
-      { id: "ppm-m2", question: "🍎🍎 এখানে কয়টি আপেল আছে?", options: ["১টি", "২টি", "৩টি", "৪টি"], answer: "২টি", marks: 1 },
-      { id: "ppm-m3", question: "গোল বা বৃত্তাকার আকৃতি কোনটি?", options: ["○ (গোল)", "△ (তিনকোনা)", "▢ (চারকোনা)", "+ (যোগ)"], answer: "○ (গোল)", marks: 1 },
-      { id: "ppm-m4", question: "১, ২, ৩ - এর পরের সংখ্যাটি কী?", options: ["৪", "৫", "২", "৬"], answer: "৪", marks: 1 },
-      { id: "ppm-m5", question: "একটিও না থাকলে বা খালি থাকলে কোন সংখ্যা হয়?", options: ["০ (শূন্য)", "১ (এক)", "৫ (পাঁচ)", "১০ (দশ)"], answer: "০ (শূন্য)", marks: 1 }
+    "id": "pp-m",
+    "classId": "pre-primary",
+    "subject": "গণিত",
+    "mcq": [
+      {
+        "id": "ppm-m1",
+        "question": "কোন ছবিটি সবচেয়ে বড়? 🐘 হাতি নাকি 🐁 ইঁদুর?",
+        "options": [
+          "হাতি",
+          "ইঁদুর",
+          "দুটোই সমান",
+          "কোনোটিই নয়"
+        ],
+        "answer": "হাতি",
+        "marks": 1
+      },
+      {
+        "id": "ppm-m2",
+        "question": "🍎🍎 এখানে কয়টি আপেল আছে?",
+        "options": [
+          "১টি",
+          "২টি",
+          "৩টি",
+          "৪টি"
+        ],
+        "answer": "২টি",
+        "marks": 1
+      },
+      {
+        "id": "ppm-m3",
+        "question": "গোল বা বৃত্তাকার আকৃতি কোনটি?",
+        "options": [
+          "○ (গোল)",
+          "△ (তিনকোনা)",
+          "▢ (চারকোনা)",
+          "+ (যোগ)"
+        ],
+        "answer": "○ (গোল)",
+        "marks": 1
+      },
+      {
+        "id": "ppm-m4",
+        "question": "১, ২, ৩ - এর পরের সংখ্যাটি কী?",
+        "options": [
+          "৪",
+          "৫",
+          "২",
+          "৬"
+        ],
+        "answer": "৪",
+        "marks": 1
+      },
+      {
+        "id": "ppm-m5",
+        "question": "একটিও না থাকলে বা খালি থাকলে কোন সংখ্যা হয়?",
+        "options": [
+          "০ (শূন্য)",
+          "১ (এক)",
+          "৫ (পাঁচ)",
+          "১০ (দশ)"
+        ],
+        "answer": "০ (শূন্য)",
+        "marks": 1
+      }
     ],
-    fillInTheBlanks: [
-      { id: "ppm-f1", sentence: "১, [       ], ৩, [       ], ৫ (খালি ঘরে সংখ্যা বসাও)", answer: "২, ৪", marks: 2 },
-      { id: "ppm-f2", sentence: "৬, ৭, [       ], ৯, [       ] (খালি ঘরে সংখ্যা বসাও)", answer: "৮, ১০", marks: 2 },
-      { id: "ppm-f3", sentence: "তিনকোনা আকৃতি দেখতে অনেকটা ____ এর মতো।", answer: "সিঙ্গাড়ার", marks: 2 }
+    "fillInTheBlanks": [
+      {
+        "id": "ppm-f1",
+        "sentence": "১, [       ], ৩, [       ], ৫ (খালি ঘরে সংখ্যা বসাও)",
+        "answer": "২, ৪",
+        "marks": 2
+      },
+      {
+        "id": "ppm-f2",
+        "sentence": "৬, ৭, [       ], ৯, [       ] (খালি ঘরে সংখ্যা বসাও)",
+        "answer": "৮, ১০",
+        "marks": 2
+      },
+      {
+        "id": "ppm-f3",
+        "sentence": "তিনকোনা আকৃতি দেখতে অনেকটা ____ এর মতো।",
+        "answer": "সিঙ্গাড়ার",
+        "marks": 2
+      }
     ],
-    matching: {
-      left: ["🍎 (১টি আপেল)", "⭐️⭐️ (২টি তারা)", "🌸🌸🌸 (৩টি ফুল)", "🚗🚗🚗🚗 (৪টি গাড়ি)"],
-      right: ["৩", "১", "৪", "২"],
-      marks: 10
+    "matching": {
+      "left": [
+        "(ক) 🍎 (১টি আপেল)",
+        "(খ) ⭐️⭐️ (২টি তারা)",
+        "(গ) 🌸🌸🌸 (৩টি ফুল)",
+        "(ঘ) 🚗🚗🚗🚗 (৪টি গাড়ি)",
+        "(ঙ) ✏️✏️✏️✏️✏️ (৫টি পেন্সিল)"
+      ],
+      "right": [
+        "(i) ২",
+        "(ii) ৪",
+        "(iii) ৫",
+        "(iv) ১",
+        "(v) ৩"
+      ],
+      "marks": 5,
+      "answers": [
+        "(ক) 🍎 (১টি আপেল) — (iv) ১",
+        "(খ) ⭐️⭐️ (২টি তারা) — (i) ২",
+        "(গ) 🌸🌸🌸 (৩টি ফুল) — (v) ৩",
+        "(ঘ) 🚗🚗🚗🚗 (৪টি গাড়ি) — (ii) ৪",
+        "(ঙ) ✏️✏️✏️✏️✏️ (৫টি পেন্সিল) — (iii) ৫"
+      ]
     },
-    shortQuestions: [
-      { id: "ppm-s1", question: "তোমার এক হাতে কয়টি আঙুল আছে গুনে বলো।", answer: "৫টি আঙুল আছে।", marks: 2 },
-      { id: "ppm-s2", question: "১টি পাখির সাথে আরেকটি পাখি উড়ে আসলে মোট কয়টি পাখি হবে?", answer: "২টি পাখি হবে।", marks: 2 },
-      { id: "ppm-s3", question: "৩টি বেলুন থেকে ১টি ফুটে গেলে কয়টি বেলুন থাকবে?", answer: "২টি বেলুন থাকবে।", marks: 2 },
-      { id: "ppm-s4", question: "চারকোনা আকৃতির একটি জিনিসের নাম বলো।", answer: "বই বা টেবিল।", marks: 2 },
-      { id: "ppm-s5", question: "১ থেকে ৫ পর্যন্ত সংখ্যাগুলো মুখে মুখে বলো।", answer: "১, ২, ৩, ৪, ৫।", marks: 2 }
+    "shortQuestions": [
+      {
+        "id": "ppm-s1",
+        "question": "তোমার এক হাতে কয়টি আঙুল আছে গুনে বলো।",
+        "answer": "৫টি আঙুল আছে।",
+        "marks": 2
+      },
+      {
+        "id": "ppm-s2",
+        "question": "১টি পাখির সাথে আরেকটি পাখি উড়ে আসলে মোট কয়টি পাখি হবে?",
+        "answer": "২টি পাখি হবে।",
+        "marks": 2
+      },
+      {
+        "id": "ppm-s3",
+        "question": "৩টি বেলুন থেকে ১টি ফুটে গেলে কয়টি বেলুন থাকবে?",
+        "answer": "২টি বেলুন থাকবে।",
+        "marks": 2
+      },
+      {
+        "id": "ppm-s4",
+        "question": "চারকোনা আকৃতির একটি জিনিসের নাম বলো।",
+        "answer": "বই বা টেবিল।",
+        "marks": 2
+      },
+      {
+        "id": "ppm-s5",
+        "question": "১ থেকে ৫ পর্যন্ত সংখ্যাগুলো মুখে মুখে বলো।",
+        "answer": "১, ২, ৩, ৪, ৫।",
+        "marks": 2
+      }
     ],
-    broadQuestions: [
-      { id: "ppm-b1", question: "পেন্সিল দিয়ে ১টি গোল বৃত্ত (○) ও ১টি তিনকোনা (△) আকৃতি সুন্দর করে আঁকো এবং রঙ করো।", answer: "আকৃতিদ্বয় অঙ্কন ও রঙিন সম্পন্ন।", marks: 5 },
-      { id: "ppm-b2", question: "ডট মিলিয়ে ১ থেকে ৫ পর্যন্ত সংখ্যাগুলো ট্রেস (Trace) করো: ১ . . ২ . . ৩ . . ৪ . . ৫", answer: "সংখ্যা ট্রেসিং সম্পন্ন।", marks: 5 }
+    "broadQuestions": [
+      {
+        "id": "ppm-b1",
+        "question": "পেন্সিল দিয়ে ১টি গোল বৃত্ত (○) ও ১টি তিনকোনা (△) আকৃতি সুন্দর করে আঁকো এবং রঙ করো।",
+        "answer": "আকৃতিদ্বয় অঙ্কন ও রঙিন সম্পন্ন।",
+        "marks": 5
+      },
+      {
+        "id": "ppm-b2",
+        "question": "ডট মিলিয়ে ১ থেকে ৫ পর্যন্ত সংখ্যাগুলো ট্রেস (Trace) করো: ১ . . ২ . . ৩ . . ৪ . . ৫",
+        "answer": "সংখ্যা ট্রেসিং সম্পন্ন।",
+        "marks": 5
+      }
     ]
   },
-
-
   "pre-primary-english": {
-    id: "pp-eng",
-    classId: "pre-primary",
-    subject: "English",
-    mcq: [
-      { id: "ppe-m1", question: "🍎 Look at the picture. Which is the first letter? (ছবির প্রথম বর্ণ কোনটি?)", options: ["A", "B", "C", "D"], answer: "A", marks: 2 },
-      { id: "ppe-m2", question: "⚽ What is the first letter of Ball? (Ball-এর প্রথম বর্ণ কোনটি?)", options: ["B", "D", "P", "T"], answer: "B", marks: 2 },
-      { id: "ppe-m3", question: "⭐️⭐️⭐️ Count the stars (কয়টি তারা আছে?):", options: ["1", "2", "3", "4"], answer: "3", marks: 2 },
-      { id: "ppe-m4", question: "🔴 What color is this circle? (এই বৃত্তটির রঙ কী?)", options: ["Red (লাল)", "Blue (নীল)", "Green (সবুজ)", "Yellow (হলুদ)"], answer: "Red (লাল)", marks: 2 },
-      { id: "ppe-m5", question: "Capital 'A' এর Small letter কোনটি?", options: ["a", "b", "c", "d"], answer: "a", marks: 2 }
-    ],
-    fillInTheBlanks: [
-      { id: "ppe-f1", sentence: "A, [   ], C, [   ], E (Write missing letters: B, D)", answer: "B, D", marks: 2 },
-      { id: "ppe-f2", sentence: "F, [   ], H, [   ], J (Write missing letters: G, I)", answer: "G, I", marks: 2 },
-      { id: "ppe-f3", sentence: "1, 2, [   ], 4, [   ] (Write missing numbers: 3, 5)", answer: "3, 5", marks: 2 },
-      { id: "ppe-f4", sentence: "C - [   ] - T (Complete word Cat with: a / o)", answer: "a", marks: 2 },
-      { id: "ppe-f5", sentence: "D - [   ] - G (Complete word Dog with: o / u)", answer: "o", marks: 2 }
-    ],
-    matching: {
-      id: "ppe-mat1",
-      marks: 5,
-      left: ["A (Capital)", "B (Capital)", "C (Capital)", "D (Capital)", "E (Capital)"],
-      right: ["c (small)", "e (small)", "a (small)", "b (small)", "d (small)"]
-    },
-    wordMeaning: [
-      { id: "ppe-wm1", word: "Apple", meaning: "আপেল", marks: 2 },
-      { id: "ppe-wm2", word: "Ball", meaning: "বল", marks: 2 },
-      { id: "ppe-wm3", word: "Cat", meaning: "বিড়াল", marks: 2 },
-      { id: "ppe-wm4", word: "Sun", meaning: "সূর্য", marks: 2 },
-      { id: "ppe-wm5", word: "Book", meaning: "বই", marks: 2 }
-    ],
-    shortQuestions: [
-      { id: "ppe-sq1", question: "⭐️⭐️⭐️ এখানে কয়টি তারা আছে? গুনে পাশের ঘরে লেখো: [       ]", answer: "3", marks: 2 },
-      { id: "ppe-sq2", question: "🐱 ছবির প্রথম বর্ণটি ইংরেজি বড় হাতের অক্ষরে লেখো: [       ]", answer: "C", marks: 2 },
-      { id: "ppe-sq3", question: "What is your name? (তোমার নাম ইংরেজিতে বলো বা লেখো): My name is ____________", answer: "Student's Name", marks: 2 },
-      { id: "ppe-sq4", question: "How are you? (কেমন আছো?): I am ____________ (Fine)", answer: "Fine", marks: 2 },
-      { id: "ppe-sq5", question: "পেন্সিল দিয়ে বিন্দুগুলো মিলিয়ে একটি সোজা দাগ (Standing Line) টানো: . . . . .", answer: "Straight line drawn", marks: 2 }
-    ],
-    poemCompletion: [
+    "id": "pp-eng",
+    "classId": "pre-primary",
+    "subject": "English",
+    "mcq": [
       {
-        id: "ppe-p1",
-        title: "Twinkle, Twinkle, Little Star",
-        prompt: "Recite and complete the nursery rhyme 'Twinkle, Twinkle, Little Star'",
-        lines: [
+        "id": "ppe-m1",
+        "question": "🍎 Look at the picture. Which is the first letter? (ছবির প্রথম বর্ণ কোনটি?)",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": "A",
+        "marks": 2
+      },
+      {
+        "id": "ppe-m2",
+        "question": "⚽ What is the first letter of Ball? (Ball-এর প্রথম বর্ণ কোনটি?)",
+        "options": [
+          "B",
+          "D",
+          "P",
+          "T"
+        ],
+        "answer": "B",
+        "marks": 2
+      },
+      {
+        "id": "ppe-m3",
+        "question": "⭐️⭐️⭐️ Count the stars (কয়টি তারা আছে?):",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "answer": "3",
+        "marks": 2
+      },
+      {
+        "id": "ppe-m4",
+        "question": "🔴 What color is this circle? (এই বৃত্তটির রঙ কী?)",
+        "options": [
+          "Red (লাল)",
+          "Blue (নীল)",
+          "Green (সবুজ)",
+          "Yellow (হলুদ)"
+        ],
+        "answer": "Red (লাল)",
+        "marks": 2
+      },
+      {
+        "id": "ppe-m5",
+        "question": "Capital 'A' এর Small letter কোনটি?",
+        "options": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "answer": "a",
+        "marks": 2
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "ppe-f1",
+        "sentence": "A, [   ], C, [   ], E (Write missing letters: B, D)",
+        "answer": "B, D",
+        "marks": 2
+      },
+      {
+        "id": "ppe-f2",
+        "sentence": "F, [   ], H, [   ], J (Write missing letters: G, I)",
+        "answer": "G, I",
+        "marks": 2
+      },
+      {
+        "id": "ppe-f3",
+        "sentence": "1, 2, [   ], 4, [   ] (Write missing numbers: 3, 5)",
+        "answer": "3, 5",
+        "marks": 2
+      },
+      {
+        "id": "ppe-f4",
+        "sentence": "C - [   ] - T (Complete word Cat with: a / o)",
+        "answer": "a",
+        "marks": 2
+      },
+      {
+        "id": "ppe-f5",
+        "sentence": "D - [   ] - G (Complete word Dog with: o / u)",
+        "answer": "o",
+        "marks": 2
+      }
+    ],
+    "matching": {
+      "id": "ppe-mat1",
+      "marks": 5,
+      "left": [
+        "(a) A (Capital)",
+        "(b) B (Capital)",
+        "(c) C (Capital)",
+        "(d) D (Capital)",
+        "(e) E (Capital)"
+      ],
+      "right": [
+        "(1) c (small)",
+        "(2) e (small)",
+        "(3) a (small)",
+        "(4) b (small)",
+        "(5) d (small)"
+      ],
+      "answers": [
+        "(a) A (Capital) — (3) a (small)",
+        "(b) B (Capital) — (4) b (small)",
+        "(c) C (Capital) — (1) c (small)",
+        "(d) D (Capital) — (5) d (small)",
+        "(e) E (Capital) — (2) e (small)"
+      ]
+    },
+    "wordMeaning": [
+      {
+        "id": "ppe-wm1",
+        "word": "Apple",
+        "meaning": "আপেল",
+        "marks": 2
+      },
+      {
+        "id": "ppe-wm2",
+        "word": "Ball",
+        "meaning": "বল",
+        "marks": 2
+      },
+      {
+        "id": "ppe-wm3",
+        "word": "Cat",
+        "meaning": "বিড়াল",
+        "marks": 2
+      },
+      {
+        "id": "ppe-wm4",
+        "word": "Sun",
+        "meaning": "সূর্য",
+        "marks": 2
+      },
+      {
+        "id": "ppe-wm5",
+        "word": "Book",
+        "meaning": "বই",
+        "marks": 2
+      }
+    ],
+    "shortQuestions": [
+      {
+        "id": "ppe-sq1",
+        "question": "⭐️⭐️⭐️ এখানে কয়টি তারা আছে? গুনে পাশের ঘরে লেখো: [       ]",
+        "answer": "3",
+        "marks": 2
+      },
+      {
+        "id": "ppe-sq2",
+        "question": "🐱 ছবির প্রথম বর্ণটি ইংরেজি বড় হাতের অক্ষরে লেখো: [       ]",
+        "answer": "C",
+        "marks": 2
+      },
+      {
+        "id": "ppe-sq3",
+        "question": "What is your name? (তোমার নাম ইংরেজিতে বলো বা লেখো): My name is ____________",
+        "answer": "Student's Name",
+        "marks": 2
+      },
+      {
+        "id": "ppe-sq4",
+        "question": "How are you? (কেমন আছো?): I am ____________ (Fine)",
+        "answer": "Fine",
+        "marks": 2
+      },
+      {
+        "id": "ppe-sq5",
+        "question": "পেন্সিল দিয়ে বিন্দুগুলো মিলিয়ে একটি সোজা দাগ (Standing Line) টানো: . . . . .",
+        "answer": "Straight line drawn",
+        "marks": 2
+      }
+    ],
+    "poemCompletion": [
+      {
+        "id": "ppe-p1",
+        "title": "Twinkle, Twinkle, Little Star",
+        "prompt": "Recite and complete the nursery rhyme 'Twinkle, Twinkle, Little Star'",
+        "lines": [
           "Twinkle, twinkle, little star,",
           "How I wonder what you are!",
           "Up above the world so high,",
           "Like a diamond in the sky."
         ],
-        marks: 5
+        "marks": 5
       }
     ],
-    broadQuestions: [
-      { id: "ppe-bq1", question: "পেন্সিল দিয়ে বিন্দুগুলো (Dots) মিলিয়ে একটি সুন্দর আপেল (Apple) আঁকো এবং তাতে লাল (Red) রঙ করো।", answer: "আপেল অঙ্কন ও রঙ সম্পন্ন করা।", marks: 5 }
+    "broadQuestions": [
+      {
+        "id": "ppe-bq1",
+        "question": "পেন্সিল দিয়ে বিন্দুগুলো (Dots) মিলিয়ে একটি সুন্দর আপেল (Apple) আঁকো এবং তাতে লাল (Red) রঙ করো।",
+        "answer": "আপেল অঙ্কন ও রঙ সম্পন্ন করা।",
+        "marks": 5
+      }
     ]
   },
-
-  // ==========================================
-  // 🎒 CLASS 1 (১ম শ্রেণি)
-  // ==========================================
   "class-1-bangla": {
-    id: "c1-b",
-    classId: "class-1",
-    subject: "বাংলা",
-    mcq: [
-      { id: "c1b-m1", question: "আমাদের জাতীয় পাখির নাম কী?", options: ["দোয়েল", "কাক", "ময়না", "টিয়া"], answer: "দোয়েল", marks: 2 },
-      { id: "c1b-m2", question: "‘অ’-এর পরের বর্ণ কোনটি?", options: ["ই", "আ", "উ", "ঋ"], answer: "আ", marks: 2 },
-      { id: "c1b-m3", question: "বাংলা বর্ণমালায় মোট স্বরবর্ণ কয়টি?", options: ["৯টি", "১০টি", "১১টি", "১২টি"], answer: "১১টি", marks: 2 },
-      { id: "c1b-m4", question: "আমাদের জাতীয় ফুলের নাম কী?", options: ["গোলাপ", "শাপলা", "জবা", "বেলি"], answer: "শাপলা", marks: 2 }
+    "id": "c1-b",
+    "classId": "class-1",
+    "subject": "বাংলা",
+    "mcq": [
+      {
+        "id": "c1b-m1",
+        "question": "আমাদের জাতীয় পাখির নাম কী?",
+        "options": [
+          "দোয়েল",
+          "কাক",
+          "ময়না",
+          "টিয়া"
+        ],
+        "answer": "দোয়েল",
+        "marks": 2
+      },
+      {
+        "id": "c1b-m2",
+        "question": "‘অ’-এর পরের বর্ণ কোনটি?",
+        "options": [
+          "ই",
+          "আ",
+          "উ",
+          "ঋ"
+        ],
+        "answer": "আ",
+        "marks": 2
+      },
+      {
+        "id": "c1b-m3",
+        "question": "বাংলা বর্ণমালায় মোট স্বরবর্ণ কয়টি?",
+        "options": [
+          "৯টি",
+          "১০টি",
+          "১১টি",
+          "১২টি"
+        ],
+        "answer": "১১টি",
+        "marks": 2
+      },
+      {
+        "id": "c1b-m4",
+        "question": "আমাদের জাতীয় ফুলের নাম কী?",
+        "options": [
+          "গোলাপ",
+          "শাপলা",
+          "জবা",
+          "বেলি"
+        ],
+        "answer": "শাপলা",
+        "marks": 2
+      }
     ],
-    fillInTheBlanks: [
-      { id: "c1b-f1", sentence: "ই-তে ____ খাবো।", answer: "ইলিশ", marks: 2 },
-      { id: "c1b-f2", sentence: "আমাদের দেশের নাম ____।", answer: "বাংলাদেশ", marks: 2 },
-      { id: "c1b-f3", sentence: "সকালে সূর্য ____ দিকে ওঠে।", answer: "পূর্ব", marks: 2 }
+    "fillInTheBlanks": [
+      {
+        "id": "c1b-f1",
+        "sentence": "ই-তে ____ খাবো।",
+        "answer": "ইলিশ",
+        "marks": 2
+      },
+      {
+        "id": "c1b-f2",
+        "sentence": "আমাদের দেশের নাম ____।",
+        "answer": "বাংলাদেশ",
+        "marks": 2
+      },
+      {
+        "id": "c1b-f3",
+        "sentence": "সকালে সূর্য ____ দিকে ওঠে।",
+        "answer": "পূর্ব",
+        "marks": 2
+      }
     ],
-    matching: {
-      left: ["অ", "আ", "ই", "ঈ"],
-      right: ["আম", "অলি", "ঈগল", "ইলিশ"],
-      marks: 4
-    },
-    shortQuestions: [
-      { id: "c1b-s1", question: "আমাদের জাতীয় পতাকায় কয়টি রং আছে ও কী কী?", answer: "২টি রং: গাঢ় সবুজ ও লাল।", marks: 3 },
-      { id: "c1b-s2", question: "যেকোনো ৩টি ফলের নাম লেখো।", answer: "আম, জাম, কাঁঠাল।", marks: 3 }
-    ],
-    broadQuestions: [
-      { id: "c1b-b1", question: "তোমার পাঠ্যবইয়ের যেকোনো ৪ লাইনের একটি ছড়া শুদ্ধ বানানে লেখো।", answer: "আতা গাছে তোতা পাখি / ডালিম গাছে মৌ / এতো ডাকি তবু কথা / কও না কেন বউ?", marks: 5 }
-    ],
-    wordMeaning: [
-      { id: "c1b-w1", word: "অলি", meaning: "মৌমাছি", marks: 2 },
-      { id: "c1b-w2", word: "রবি", meaning: "সূর্য", marks: 2 },
-      { id: "c1b-w3", word: "বেলা", meaning: "সময়", marks: 2 }
-    ]
-  },
-
-  "class-1-english": {
-    id: "c1-e",
-    classId: "class-1",
-    subject: "English",
-    mcq: [
-      { id: "c1e-m1", question: "What is the first letter of the English alphabet?", options: ["B", "C", "A", "Z"], answer: "A", marks: 2 },
-      { id: "c1e-m2", question: "What color is the sun?", options: ["Blue", "Yellow", "Green", "Black"], answer: "Yellow", marks: 2 },
-      { id: "c1e-m3", question: "Which animal says 'Meow'?", options: ["Dog", "Cat", "Cow", "Bird"], answer: "Cat", marks: 2 },
-      { id: "c1e-m4", question: "What is the English word for 'মাছ'?", options: ["Fish", "Bird", "Tree", "Pen"], answer: "Fish", marks: 2 },
-      { id: "c1e-m5", question: "Which number comes after 4?", options: ["3", "5", "6", "2"], answer: "5", marks: 2 }
-    ],
-    fillInTheBlanks: [
-      { id: "c1e-f1", sentence: "C _ T (Fill missing letter: a / o)", answer: "a", marks: 2 },
-      { id: "c1e-f2", sentence: "B _ L L (Fill missing letter: a / e)", answer: "a", marks: 2 },
-      { id: "c1e-f3", sentence: "F _ S H (Fill missing letter: i / u)", answer: "i", marks: 2 },
-      { id: "c1e-f4", sentence: "A, B, ____, D, E.", answer: "C", marks: 2 },
-      { id: "c1e-f5", sentence: "Good ____, teacher. (morning / night)", answer: "morning", marks: 2 }
-    ],
-    matching: {
-      left: ["A", "B", "C", "D", "E"],
-      right: ["b", "c", "a", "e", "d"],
-      marks: 10
-    },
-    wordMeaning: [
-      { id: "c1e-w1", word: "Apple", meaning: "আপেল", marks: 2 },
-      { id: "c1e-w2", word: "Ball", meaning: "বল", marks: 2 },
-      { id: "c1e-w3", word: "Cat", meaning: "বিড়াল", marks: 2 },
-      { id: "c1e-w4", word: "Fish", meaning: "মাছ", marks: 2 },
-      { id: "c1e-w5", word: "Pen", meaning: "কলম", marks: 2 }
-    ],
-    shortQuestions: [
-      { id: "c1e-s1", question: "What is your name? [Ans: My name is ....................]", answer: "My name is [Student Name].", marks: 2 },
-      { id: "c1e-s2", question: "What class are you in? [Ans: I am in class ....................]", answer: "I am in class 1.", marks: 2 },
-      { id: "c1e-s3", question: "How old are you? [Ans: I am .................... years old.]", answer: "I am 6 years old.", marks: 2 },
-      { id: "c1e-s4", question: "How are you? [Ans: I am ...................., thank you.]", answer: "I am fine, thank you.", marks: 2 },
-      { id: "c1e-s5", question: "Write in words: 5 = ....................", answer: "Five", marks: 2 }
-    ],
-    broadQuestions: [
-      { id: "c1e-b1", question: "Good Handwriting: Copy the letters neatly in four lines:\nA  B  C  D  E  F  G", answer: "A B C D E F G (Neat handwriting)", marks: 10 }
-    ]
-  },
-
-  "class-1-math": {
-    id: "c1-m",
-    classId: "class-1",
-    subject: "গণিত",
-    mcq: [
-      { id: "c1m-m1", question: "৫ এর সাথে ৩ যোগ করলে কত হয়?", options: ["৬", "৭", "৮", "৯"], answer: "৮", marks: 2 },
-      { id: "c1m-m2", question: "কোন সংখ্যাটি সবচেয়ে বড়?", options: ["৭", "৩", "৯", "৫"], answer: "৯", marks: 2 },
-      { id: "c1m-m3", question: "৮ থেকে ৩ বাদ (বিয়োগ) দিলে কত থাকে?", options: ["৫", "৪", "৬", "৩"], answer: "৫", marks: 2 },
-      { id: "c1m-m4", question: "একটি হাতের আঙুল কয়টি?", options: ["৪টি", "৫টি", "৬টি", "১০টি"], answer: "৫টি", marks: 2 }
-    ],
-    fillInTheBlanks: [
-      { id: "c1m-f1", sentence: "১, ২, ৩, ____, ৫।", answer: "৪", marks: 2 },
-      { id: "c1m-f2", sentence: "যোগ করার জন্য আমরা ____ চিহ্ন ব্যবহার করি।", answer: "+", marks: 2 },
-      { id: "c1m-f3", sentence: "দশটি এক মিলে হয় এক ____।", answer: "দশ", marks: 2 }
-    ],
-    matching: {
-      left: ["৪ + ১", "৭ - ২", "৩ + ৩", "৯ - ১"],
-      right: ["৬", "৮", "৫", "৫"],
-      marks: 4
-    },
-    shortQuestions: [
-      { id: "c1m-s1", question: "তোমার কাছে ৪টি চকলেট ছিল, মা তোমাকে আরও ২টি দিলেন। মোট কয়টি হলো?", answer: "৪ + ২ = ৬টি চকলেট।", marks: 3 },
-      { id: "c1m-s2", question: "১ থেকে ১০ পর্যন্ত জোড় সংখ্যাগুলো লেখো।", answer: "২, ৪, ৬, ৮, ১০।", marks: 3 }
-    ],
-    broadQuestions: [
-      { id: "c1m-b1", question: "একটি গাছে ৬টি পাখি বসে ছিল। সেখান থেকে ২টি পাখি উড়ে গেল। গাছে আর কয়টি পাখি রইল? গাণিতিক বাক্যে হিসাব করো।", answer: "গাণিতিক বাক্য: ৬ - ২ = ৪। অতএব গাছে ৪টি পাখি রইল।", marks: 5 }
-    ]
-  },
-
-  // ==========================================
-  // 🎒 CLASS 2 (২য় শ্রেণি)
-  // ==========================================
-  "class-2-bangla": {
-    id: "c2-b",
-    classId: "class-2",
-    subject: "বাংলা",
-    mcq: [
-      { id: "c2b-m1", question: "‘আমাদের ছোট নদী’ কবিতার কবি কে?", options: ["কাজী নজরুল ইসলাম", "রবীন্দ্রনাথ ঠাকুর", "জসীমউদ্দীন", "শামসুর রাহমান"], answer: "রবীন্দ্রনাথ ঠাকুর", marks: 2 },
-      { id: "c2b-m2", question: "‘ক্ষ’ যুক্তবর্ণটি কোন দুটি বর্ণের মিলনে গঠিত?", options: ["ক + ষ", "ক + খ", "খ + ষ", "হ + ম"], answer: "ক + ষ", marks: 2 },
-      { id: "c2b-m3", question: "বৈশাখ মাসে ছোট নদীর জল কেমন থাকে?", options: ["গলা সমান", "হাঁটু সমান", "বুক সমান", "মাথা সমান"], answer: "হাঁটু সমান", marks: 2 }
-    ],
-    fillInTheBlanks: [
-      { id: "c2b-f1", sentence: "বৈশাখ মাসে ছোট নদী ____ জলে বয়ে চলে।", answer: "হাঁটু", marks: 2 },
-      { id: "c2b-f2", sentence: "গুরুজনকে সর্বদা ____ করতে হয়।", answer: "শ্রদ্ধা / মান্য", marks: 2 },
-      { id: "c2b-f3", sentence: "আমরা আমাদের দেশকে অনেক ____ বাসি।", answer: "ভালো", marks: 2 }
-    ],
-    matching: {
-      left: ["নদী", "সকাল", "বন", "ফুল"],
-      right: ["ভোর", "জল", "সৌরভ", "জঙ্গল"],
-      marks: 4
-    },
-    shortQuestions: [
-      { id: "c2b-s1", question: "আমাদের জাতীয় কবির নাম কী?", answer: "কাজী নজরুল ইসলাম।", marks: 3 },
-      { id: "c2b-s2", question: "ছোট নদীর দুই তীরে কী কী দেখা যায়?", answer: "ছোট নদীর দুই তীরে কাশবন, সাদা বকের সারি ও ছায়ার মতো গাছপালা দেখা যায়।", marks: 3 }
-    ],
-    broadQuestions: [
-      { id: "c2b-b1", question: "‘আমাদের ছোট নদী’ কবিতাটির প্রথম ৪টি লাইন কবির নামসহ মুখস্থ লেখো।", answer: "আমাদের ছোট নদী চলে বাঁকে বাঁকে / বৈশাখ মাসে তার হাঁটু জল থাকে। / পার হয়ে যায় গরু, পার হয় গাড়ি / দুই ধার উঁচু তার, ঢালু তার পাড়ি।", marks: 5 }
-    ],
-    yuktaborno: [
-      { id: "c2b-y1", cluster: "ক্ত", breakdown: "ক + ত", word: "রক্ত", sentence: "আমাদের রক্তের রং লাল।", marks: 3 },
-      { id: "c2b-y2", cluster: "ক্ষ", breakdown: "ক + ষ", word: "শিক্ষক", sentence: "শিক্ষক আমাদের পরম শ্রদ্ধেয়।", marks: 3 }
-    ]
-  },
-
-  "class-2-english": {
-    id: "c2-e",
-    classId: "class-2",
-    subject: "English",
-    wordMeaning: [
-      { id: "c2e-w1", word: "Farmer", meaning: "কৃষক", marks: 2 },
-      { id: "c2e-w2", word: "River", meaning: "নদী", marks: 2 },
-      { id: "c2e-w3", word: "School", meaning: "বিদ্যালয়", marks: 2 },
-      { id: "c2e-w4", word: "Water", meaning: "পানি", marks: 2 },
-      { id: "c2e-w5", word: "Hut", meaning: "কুঁড়েঘর", marks: 2 }
-    ],
-    fillInTheBlanks: [
-      { id: "c2e-f1", sentence: "There are ____ days in a week. (seven / six)", answer: "seven", marks: 2 },
-      { id: "c2e-f2", sentence: "This is ____ apple. (a / an)", answer: "an", marks: 2 },
-      { id: "c2e-f3", sentence: "A cow gives us ____. (milk / ink)", answer: "milk", marks: 2 },
-      { id: "c2e-f4", sentence: "The sky is ____. (blue / red)", answer: "blue", marks: 2 },
-      { id: "c2e-f5", sentence: "Saturday, Sunday, ____, Tuesday.", answer: "Monday", marks: 2 }
-    ],
-    rearrange: [
-      { id: "c2e-r1", jumbled: "o - o - k - b", correct: "book", marks: 1 },
-      { id: "c2e-r2", jumbled: "e - t - r - e", correct: "tree", marks: 1 },
-      { id: "c2e-r3", jumbled: "d - i - r - b", correct: "bird", marks: 1 },
-      { id: "c2e-r4", jumbled: "w - a - t - e - r", correct: "water", marks: 1 },
-      { id: "c2e-r5", jumbled: "c - h - o - o - l - s", correct: "school", marks: 1 }
-    ],
-    matching: {
-      left: ["Saturday", "Sunday", "Red", "Green", "Cat"],
-      right: ["১ম দিন", "২য় দিন", "লাল", "সবুজ", "বিড়াল"],
-      marks: 5
-    },
-    shortQuestions: [
-      { id: "c2e-s1", question: "How many days are there in a week?", answer: "There are 7 days in a week.", marks: 2 },
-      { id: "c2e-s2", question: "What is the colour of a crow?", answer: "A crow is black.", marks: 2 },
-      { id: "c2e-s3", question: "Where do birds live?", answer: "Birds live in nests.", marks: 2 },
-      { id: "c2e-s4", question: "What class do you read in?", answer: "I read in class 2.", marks: 2 },
-      { id: "c2e-s5", question: "What do you do in the morning?", answer: "I brush my teeth and wash my face.", marks: 2 }
-    ],
-    broadQuestions: [
-      { id: "c2e-b1", question: "Write 4 lines of the rhyme 'Rain, Rain, Go Away' from memory, or copy the sentences neatly:\n\"Speak the truth always. Obey your parents and teachers.\"", answer: "Rain, rain, go away,\nCome again another day.\nLittle children want to play,\nRain, rain, go away.", marks: 10 }
-    ],
-    mcq: [
-      { id: "c2e-m1", question: "How many days are there in a week?", options: ["5", "6", "7", "8"], answer: "7", marks: 2 },
-      { id: "c2e-m2", question: "What day comes after Friday?", options: ["Sunday", "Saturday", "Monday", "Thursday"], answer: "Saturday", marks: 2 },
-      { id: "c2e-m3", question: "A crow is usually ____.", options: ["White", "Black", "Green", "Red"], answer: "Black", marks: 2 }
-    ]
-  },
-
-  "class-2-math": {
-    id: "c2-m",
-    classId: "class-2",
-    subject: "গণিত",
-    mcq: [
-      { id: "c2m-m1", question: "২৫ + ১৭ = কত?", options: ["৪২", "৪১", "৪৩", "৪০"], answer: "৪২", marks: 2 },
-      { id: "c2m-m2", question: "৪ × ৫ = কত?", options: ["১৫", "২০", "২৫", "১৬"], answer: "২০", marks: 2 },
-      { id: "c2m-m3", question: "১০০ পয়সায় কত টাকা?", options: ["১ টাকা", "১০ টাকা", "৫০ টাকা", "২ টাকা"], answer: "১ টাকা", marks: 2 }
-    ],
-    fillInTheBlanks: [
-      { id: "c2m-f1", sentence: "গুণ হলো বারবার ____ করার সহজ নিয়ম।", answer: "যোগ", marks: 2 },
-      { id: "c2m-f2", sentence: "৪৮ - ১৯ = ____।", answer: "২৯", marks: 2 },
-      { id: "c2m-f3", sentence: "৫ এর ৪ গুণ হলো ____।", answer: "২০", marks: 2 }
-    ],
-    matching: {
-      left: ["৩ × ৬", "৫ × ৭", "৪০ - ২০", "৩০ + ১৫"],
-      right: ["৩৫", "১৮", "৪৫", "২০"],
-      marks: 4
-    },
-    shortQuestions: [
-      { id: "c2m-s1", question: "একটি প্যাকেটে ৮টি বিস্কুট আছে। এরূপ ৩টি প্যাকেটে মোট কতটি বিস্কুট থাকবে?", answer: "৮ × ৩ = ২৪টি বিস্কুট।", marks: 3 },
-      { id: "c2m-s2", question: "ত্রিভুজের কয়টি বাহু ও কয়টি কোণ থাকে?", answer: "ত্রিভুজের ৩টি বাহু ও ৩টি কোণ থাকে।", marks: 3 }
-    ],
-    broadQuestions: [
-      { id: "c2m-b1", question: "রাজুর কাছে ৪৫ টাকা ছিল। তার বাবা তাকে আরও ৩৫ টাকা দিলেন। সে ২০ টাকার একটি খাতা কিনল। তার কাছে আর কত টাকা রইল?", answer: "মোট টাকা = ৪৫ + ৩৫ = ৮০ টাকা। খাতা কেনার পর অবশিষ্ট রইল = ৮০ - ২০ = ৬০ টাকা।", marks: 5 }
-    ]
-  },
-
-  // ==========================================
-  // 🎒 CLASS 3 (৩য় শ্রেণি)
-  // ==========================================
-  "class-3-bangla": {
-    id: "c3-b",
-    classId: "class-3",
-    subject: "বাংলা",
-    mcq: [
-      { id: "c3b-m1", question: "‘রাজা ও তাঁর তিন কন্যা’ গল্পে ছোট কন্যার নাম কী?", options: ["শিমুল", "বকুল", "পারুল", "চম্পা"], answer: "পারুল", marks: 2 },
-      { id: "c3b-m2", question: "‘বিপদ’ শব্দের বিপরীত শব্দ কোনটি?", options: ["সম্পদ", "আপদ", "মুসিবত", "আনন্দ"], answer: "সম্পদ", marks: 2 },
-      { id: "c3b-m3", question: "কুঁজো বুড়ির কয়টি কুকুর ছিল?", options: ["১টি", "২টি", "৩টি", "৪টি"], answer: "৩টি", marks: 2 }
-    ],
-    fillInTheBlanks: [
-      { id: "c3b-f1", sentence: "পারুল রাজাকে বলেছিল সে তাকে ____ মতো ভালোবাসে।", answer: "নুনের", marks: 2 },
-      { id: "c3b-f2", sentence: "মানুষ অভ্যাসের ____।", answer: "দাস", marks: 2 },
-      { id: "c3b-f3", sentence: "প্রতিদিন সকালে ও রাতে দাঁত ____ করতে হয়।", answer: "পরিষ্কার / ব্রাশ", marks: 2 }
-    ],
-    matching: {
-      left: ["অমূল্য", "অরণ্য", "সখ্য", "হর্ষ"],
-      right: ["বন", "যার মূল্য নির্ধারণ করা যায় না", "আনন্দ", "বন্ধুত্ব"],
-      marks: 4
-    },
-    shortQuestions: [
-      { id: "c3b-s1", question: "রাজা কেন ছোট কন্যা পারুলকে বনবাসে পাঠিয়েছিলেন?", answer: "পারুল রাজাকে নুনের মতো ভালোবাসে বলায় রাজা রেগে গিয়ে তাকে বনবাসে পাঠান।", marks: 3 },
-      { id: "c3b-s2", question: "কুঁজো বুড়ি কীভাবে বাঘ ও শিয়ালের হাত থেকে রক্ষা পেয়েছিল?", answer: "লাউয়ের খোলসের ভেতরে ঢুকে এবং কুকুরদের সাহায্যে সে রক্ষা পেয়েছিল।", marks: 3 }
-    ],
-    broadQuestions: [
-      { id: "c3b-b1", question: "পারুল কীভাবে বিনা লবণে খাবার রান্না করে রাজাকে লবণের গুরুত্ব ও তার ভালোবাসার প্রমাণ বুঝিয়েছিল?", answer: "পারুল নানা সুস্বাদু খাবার লবণ ছাড়া রান্না করেছিল। রাজা মুখে দিয়ে বুঝতে পারেন নুন ছাড়া কোনো খাবারের স্বাদ পাওয়া যায় না এবং পারুলের ভালোবাসা কত গভীর ছিল।", marks: 5 }
-    ],
-    yuktaborno: [
-      { id: "c3b-y1", cluster: "ণ্ড", breakdown: "ণ + ড", word: "কাণ্ড", sentence: "গাছের শক্ত কাণ্ড আছে।", marks: 3 },
-      { id: "c3b-y2", cluster: "ষ্ণ", breakdown: "ষ + ণ", word: "উষ্ণ", sentence: "শীতকালে আমরা উষ্ণ রোদ উপভোগ করি।", marks: 3 }
-    ]
-  },
-
-  "class-3-english": {
-    id: "c3-e",
-    classId: "class-3",
-    subject: "English",
-    mcq: [
-      { id: "c3e-m1", chapterId: "c3-e-u1", question: "Where does Jerin study?", options: ["Mohonpur Primary School", "Joypur Primary School", "Dhaka Ideal School", "Chittagong High School"], answer: "Mohonpur Primary School", marks: 1 },
-      { id: "c3e-m2", chapterId: "c3-e-u2", question: "What is Sabiha's father's profession?", options: ["School teacher", "Doctor", "Banker", "Shopkeeper"], answer: "School teacher", marks: 1 },
-      { id: "c3e-m3", chapterId: "c3-e-u5", question: "Where is Porshi's school located?", options: ["Joypur, Kushtia", "Mohonpur, Rajshahi", "Dhanmondi, Dhaka", "Bandarban"], answer: "Joypur, Kushtia", marks: 1 },
-      { id: "c3e-m4", chapterId: "c3-e-u6", question: "How many times a day should we brush our teeth?", options: ["Once a week", "Once a day", "Twice a day", "Four times a day"], answer: "Twice a day", marks: 1 },
-      { id: "c3e-m5", chapterId: "c3-e-u8", question: "What was the ant doing during the sunny summer days?", options: ["Dancing and singing", "Sleeping under a tree", "Storing food for winter", "Swimming in the river"], answer: "Storing food for winter", marks: 1 }
-    ],
-    fillInTheBlanks: [
-      { id: "c3e-f1", chapterId: "c3-e-u1", sentence: "My name is Jerin. I am ____ years old.", answer: "8 / eight", marks: 1 },
-      { id: "c3e-f2", chapterId: "c3-e-u2", sentence: "Sabiha's father is a school ____.", answer: "teacher", marks: 1 },
-      { id: "c3e-f3", chapterId: "c3-e-u5", sentence: "Rani uses a ____ because she cannot walk.", answer: "wheelchair", marks: 1 },
-      { id: "c3e-f4", chapterId: "c3-e-u6", sentence: "Always wash your hands with clean water and ____.", answer: "soap", marks: 1 },
-      { id: "c3e-f5", chapterId: "c3-e-u7", sentence: "Always ____ the tap tightly after using water.", answer: "close / turn off", marks: 1 }
-    ],
-    trueFalse: [
-      { id: "c3e-tf1", chapterId: "c3-e-u1", statement: "Jerin reads in Class 3 at Mohonpur Primary School.", isTrue: true, answer: "True", marks: 1 },
-      { id: "c3e-tf2", chapterId: "c3-e-u2", statement: "Sabiha's mother is a homemaker.", isTrue: true, answer: "True", marks: 1 },
-      { id: "c3e-tf3", chapterId: "c3-e-u5", statement: "Rani's classmates help her move her wheelchair and play together.", isTrue: true, answer: "True", marks: 1 },
-      { id: "c3e-tf4", chapterId: "c3-e-u6", statement: "We should wash our hands with soap before eating any meal.", isTrue: true, answer: "True", marks: 1 },
-      { id: "c3e-tf5", chapterId: "c3-e-u8", statement: "The grasshopper worked hard all summer to prepare for winter.", isTrue: false, answer: "False", marks: 1 }
-    ],
-    matching: {
-      id: "c3e-mat1",
-      chapterId: "c3-e-u5",
-      left: ["Porshi", "Rani", "Osman", "Oyshi"],
-      right: ["School in Kushtia", "Uses a wheelchair", "Enjoys village life", "Rooftop garden & mobile library"],
-      marks: 5
-    },
-    shortQuestions: [
-      { id: "c3e-s1", chapterId: "c3-e-u1", question: "Who is Jerin and which school does she go to?", answer: "Jerin is an 8-year-old student who reads in Class 3 at Mohonpur Primary School.", marks: 2 },
-      { id: "c3e-s2", chapterId: "c3-e-u3", question: "Write two classroom commands given by your English teacher.", answer: "1. Stand up and open your book. 2. Raise your hand to ask a question.", marks: 2 },
-      { id: "c3e-s3", chapterId: "c3-e-u5", question: "How do classmates in Joypur school help Rani?", answer: "They wheel her gently, help her reach the desk, and include her in all fun activities.", marks: 2 },
-      { id: "c3e-s4", chapterId: "c3-e-u6", question: "When are the two most essential times to wash hands with soap?", answer: "The two most essential times are before eating meals and after using the toilet.", marks: 2 },
-      { id: "c3e-s5", chapterId: "c3-e-u8", question: "What is the moral of the story 'The Ant and the Grasshopper'?", answer: "Timely hard work and preparing for the future brings safety, whereas laziness leads to suffering.", marks: 2 }
-    ],
-    broadQuestions: [
-      { id: "c3e-b1", chapterId: "c3-e-u1", question: "Write 5 sentences introducing yourself (your name, age, class, school name, and favorite subject).", answer: "1. My name is Jerin. 2. I am 8 years old. 3. I read in Class 3. 4. My school name is Mohonpur Primary School. 5. My favorite subject is English.", marks: 10 },
-      { id: "c3e-b2", chapterId: "c3-e-u2", question: "Write 5 sentences about Sabiha's family based on Unit 2.", answer: "1. Sabiha is an eight-year-old girl reading in Class 3. 2. There are four members in her family. 3. Her father is a respected school teacher. 4. Her mother is a loving homemaker. 5. She has a sweet little brother who is two years old.", marks: 10 },
-      { id: "c3e-b3", chapterId: "c3-e-u6", question: "Describe the 6 standard steps of washing hands properly with soap and clean water.", answer: "1. Wet your hands thoroughly with clean running water. 2. Apply enough soap to lather both hands. 3. Rub palms together in circular motions. 4. Rub the back of each hand and clean between your fingers. 5. Wash your thumbs and fingertips carefully. 6. Rinse hands completely with clean water and dry with a clean towel.", marks: 10 },
-      { id: "c3e-b4", chapterId: "c3-e-u8", question: "Write 5 sentences summarizing the story 'The Ant and the Grasshopper'.", answer: "1. On a sunny summer day, a grasshopper was singing merrily while an ant worked hard storing grains. 2. The grasshopper mocked the ant for working instead of playing. 3. The ant advised the grasshopper to prepare food for the upcoming winter. 4. When freezing winter arrived with heavy snow, the ant had plenty of food, but the grasshopper was starving. 5. The grasshopper learned that timely hard work and planning are essential for life.", marks: 10 }
-    ]
-  },
-
-  "class-3-math": {
-    id: "c3-m",
-    classId: "class-3",
-    subject: "গণিত",
-    mcq: [
-      { id: "c3m-m1", question: "৪৫ ÷ ৫ = কত?", options: ["৮", "৯", "৭", "৬"], answer: "৯", marks: 2 },
-      { id: "c3m-m2", question: "১ মিটারে কত সেন্টিমিটার?", options: ["১০ সে.মি.", "৫০ সে.মি.", "১০০ সে.মি.", "১০০০ সে.মি."], answer: "১০০ সে.মি.", marks: 2 },
-      { id: "c3m-m3", question: "যেকোনো সংখ্যাকে ০ (শূন্য) দিয়ে গুণ করলে গুণফল কত হয়?", options: ["একই সংখ্যা", "১", "০", "১০"], answer: "০", marks: 2 }
-    ],
-    fillInTheBlanks: [
-      { id: "c3m-f1", sentence: "ভাজ্য = ভাজক × ভাগফল + ____।", answer: "ভাগশেষ", marks: 2 },
-      { id: "c3m-f2", sentence: "১ ঘণ্টায় ____ মিনিট হয়।", answer: "৬০", marks: 2 },
-      { id: "c3m-f3", sentence: "৭ এর ৮ গুণ হলো ____।", answer: "৫৬", marks: 2 }
-    ],
-    matching: {
-      left: ["৮ × ৭", "৬৩ ÷ ৯", "১০০ - ৩৫", "২৫ + ৭৫"],
-      right: ["৫৬", "৭", "৬৫", "১০০"],
-      marks: 4
-    },
-    shortQuestions: [
-      { id: "c3m-s1", question: "একটি শ্রেণিকক্ষে ৮টি বেঞ্চ আছে। প্রতি বেঞ্চে ৪ জন শিক্ষার্থী বসলে মোট কতজন বসতে পারবে?", answer: "৮ × ৪ = ৩২ জন শিক্ষার্থী।", marks: 3 },
-      { id: "c3m-s2", question: "ভগ্নাংশ কাকে বলে? একটি উদাহরণ দাও।", answer: "কোনো বস্তুর সমান অংশের এক বা একাধিক অংশ প্রকাশ করার সংখ্যাকে ভগ্নাংশ বলে। যেমন: ১/২।", marks: 3 }
-    ],
-    broadQuestions: [
-      { id: "c3m-b1", question: "রহিম বাজার থেকে প্রতিটি ২৫ টাকা দরে ৪টি খাতা এবং প্রতিটি ১০ টাকা দরে ৫টি কলম কিনল। সে দোকানদারকে ২০০ টাকার একটি নোট দিল। দোকানদার তাকে কত টাকা ফেরত দেবেন?", answer: "খাতার দাম = ৪ × ২৫ = ১০০ টাকা। কলমের দাম = ৫ × ১০ = ৫০ টাকা। মোট খরচ = ১০০ + ৫০ = ১৫০ টাকা। দোকানদার ফেরত দেবেন = ২০০ - ১৫০ = ৫০ টাকা।", marks: 5 }
-    ]
-  },
-
-  "class-3-science": {
-    id: "c3-s",
-    classId: "class-3",
-    subject: "প্রাথমিক বিজ্ঞান",
-    mcq: [
-      { id: "c3s-m1", question: "কোনটি মেরুদণ্ডী প্রাণী?", options: ["কেঁচো", "মাছ", "চিংড়ি", "মশা"], answer: "মাছ", marks: 2 },
-      { id: "c3s-m2", question: "উদ্ভিদের কোন অংশ মাটি থেকে পানি ও খনিজ লবণ শোষণ করে?", options: ["পাতা", "ফুল", "মূল বা শিকড়", "কাণ্ড"], answer: "মূল বা শিকড়", marks: 2 },
-      { id: "c3s-m3", question: "পানির কয়টি অবস্থা দেখতে পাওয়া যায়?", options: ["১টি", "২টি", "৩টি", "৪টি"], answer: "৩টি", marks: 2 }
-    ],
-    fillInTheBlanks: [
-      { id: "c3s-f1", sentence: "সূর্য সকল ____ মূল উৎস।", answer: "শক্তির", marks: 2 },
-      { id: "c3s-f2", sentence: "বরফ হলো পানির ____ অবস্থা।", answer: "কঠিন", marks: 2 },
-      { id: "c3s-f3", sentence: "উদ্ভিদ নিজের খাদ্য তৈরিতে ____ ত্যাগ করে।", answer: "অক্সিজেন", marks: 2 }
-    ],
-    matching: {
-      left: ["মাছ", "পাখি", "ব্যাঙ", "গরু"],
-      right: ["ডানা ও পালক আছে", "ফুলকা দিয়ে শ্বাস নেয়", "স্তন্যপায়ী প্রাণী", "উভচর প্রাণী"],
-      marks: 4
-    },
-    shortQuestions: [
-      { id: "c3s-s1", question: "মেরুদণ্ডী ও অমেরুদণ্ডী প্রাণীর মধ্যে ২টি পার্থক্য লেখো।", answer: "১. মেরুদণ্ডী প্রাণীর পিঠে শিরদাঁড়া বা মেরুদণ্ড থাকে, অমেরুদণ্ডী প্রাণীর থাকে না। ২. মেরুদণ্ডী প্রাণীর দেহ সাধারণত শক্ত কঙ্কালযুক্ত।", marks: 3 },
-      { id: "c3s-s2", question: "সুষম খাদ্য কাকে বলে?", answer: "যে খাদ্যে দেহের প্রয়োজনীয় সব পুষ্টি উপাদান সঠিক পরিমাণে থাকে তাকে সুষম খাদ্য বলে।", marks: 3 }
-    ],
-    broadQuestions: [
-      { id: "c3s-b1", question: "উদ্ভিদের প্রধান অংশগুলোর নাম লেখো এবং মূল ও পাতার কাজ বিস্তারিত ব্যাখ্যা করো।", answer: "উদ্ভিদের প্রধান অংশ: মূল, কাণ্ড, পাতা, ফুল ও ফল। মূলের কাজ: উদ্ভিদকে মাটির সাথে শক্ত করে আঁকড়ে রাখা এবং পানি ও খনিজ লবণ শোষণ করা। পাতার কাজ: সূর্যের আলোর উপস্থিতিতে সালোকসংশ্লেষণ প্রক্রিয়ায় খাদ্য তৈরি করা।", marks: 5 }
-    ]
-  },
-
-  "class-3-bgs": {
-    id: "c3-bgs",
-    classId: "class-3",
-    subject: "বাংলাদেশ ও বিশ্বপরিচয়",
-    mcq: [
-      { id: "c3bgs-m1", question: "সামাজিক পরিবেশের উপাদান কোনটি?", options: ["গাছপালা", "বিদ্যালয় ও খেলার মাঠ", "নদী", "পাহাড়"], answer: "বিদ্যালয় ও খেলার মাঠ", marks: 2 },
-      { id: "c3bgs-m2", question: "নিরাপদে রাস্তা পারাপারের জন্য কোনটি ব্যবহার করা উচিত?", options: ["জেব্রা ক্রসিং ও ফুটওভার ব্রিজ", "চলন্ত গাড়ির ফাঁক", "দ্রুত দৌড়ানো", "মোবাইল দেখা"], answer: "জেব্রা ক্রসিং ও ফুটওভার ব্রিজ", marks: 2 },
-      { id: "c3bgs-m3", question: "আমাদের দেশে সাধারণত কয়টি ঋতু রয়েছে?", options: ["৪টি", "৫টি", "৬টি", "৭টি"], answer: "৬টি", marks: 2 }
-    ],
-    fillInTheBlanks: [
-      { id: "c3bgs-f1", sentence: "মানুষ ও তাদের তৈরি উপাদান নিয়ে গড়ে ওঠে ____ পরিবেশ।", answer: "সামাজিক", marks: 2 },
-      { id: "c3bgs-f2", sentence: "ট্রাফিক বাতির লাল আলো দেখলে গাড়ি ____ করতে হয়।", answer: "থামাতে", marks: 2 },
-      { id: "c3bgs-f3", sentence: "কৃষক মাঠে নানা রকমের ____ ফলান।", answer: "ফসল", marks: 2 }
-    ],
-    matching: {
-      left: ["ডাক্তার", "শিক্ষক", "কৃষক", "চালক"],
-      right: ["বিদ্যালয়ে পাঠদান করেন", "রোগীর চিকিৎসা করেন", "যানবাহন চালান", "ফসল উৎপাদন করেন"],
-      marks: 4
-    },
-    shortQuestions: [
-      { id: "c3bgs-s1", question: "পরিবেশকে প্রধানত কয়টি ভাগে ভাগ করা যায় ও কী কী?", answer: "পরিবেশকে প্রধানত দুই ভাগে ভাগ করা যায়: ১. প্রাকৃতিক পরিবেশ এবং ২. সামাজিক পরিবেশ।", marks: 3 },
-      { id: "c3bgs-s2", question: "ট্রাফিক লাইটের হলুদ ও সবুজ বাতি কী নির্দেশ করে?", answer: "হলুদ বাতি প্রস্তুত হওয়ার নির্দেশ দেয় এবং সবুজ বাতি নিরাপদে চলার নির্দেশ দেয়।", marks: 3 }
-    ],
-    broadQuestions: [
-      { id: "c3bgs-b1", question: "বিদ্যালয়ের আঙিনা সুন্দর ও পরিচ্ছন্ন রাখতে শিক্ষার্থীদের কী কী করণীয় ৫টি বাক্যে লেখো।", answer: "১. ময়লা কাগজ ও ফলের খোসা নির্দিষ্ট ঝুড়িতে ফেলা। ২. ক্লাসরুম ও বেঞ্চ পরিষ্কার রাখা। ৩. ফুলগাছের যত্ন নেওয়া ও নতুন চারা রোপণ করা। ৪. দেয়ালে দাগ না দেওয়া। ৫. সহপাঠীদের পরিচ্ছন্নতার ব্যাপারে সচেতন করা।", marks: 5 }
-    ]
-  },
-
-  // ==========================================
-  // 🎒 CLASS 4 (৪র্থ শ্রেণি)
-  // ==========================================
-  "class-4-bangla": {
-    id: "c4-b",
-    classId: "class-4",
-    subject: "বাংলা",
-    mcq: [
-      { id: "c4b-m1", chapterId: "c4-b-l1", question: "বাংলাদেশে কয়টি মাস মিলে একটি ঋতু গঠিত হয়?", options: ["একটি", "দুইটি", "তিনটি", "চারটি"], answer: "দুইটি", marks: 1 },
-      { id: "c4b-m2", chapterId: "c4-b-l2", question: "‘কেমন বড়াই’ ছড়ার লেখক কে?", options: ["হাবীবুর রহমান", "সুকুমার রায়", "রবীন্দ্রনাথ ঠাকুর", "কাজী নজরুল ইসলাম"], answer: "হাবীবুর রহমান", marks: 1 },
-      { id: "c4b-m3", chapterId: "c4-b-l6", question: "আমাদের জাতীয় পাখি দোয়েল সাধারণত কোথায় বাসা বাঁধে?", options: ["গাছের কোটরে বা ঘরের ফাঁকে", "মাটিতে গর্ত করে", "পুকুরের পানিতে", "পাহাড়ের চূড়ায়"], answer: "গাছের কোটরে বা ঘরের ফাঁকে", marks: 1 },
-      { id: "c4b-m4", chapterId: "c4-b-l10", question: "ঐতিহাসিক শালবন বিহার কোন জেলায় অবস্থিত?", options: ["কুমিল্লা", "ঢাকা", "বগুড়া", "চট্টগ্রাম"], answer: "কুমিল্লা", marks: 1 },
-      { id: "c4b-m5", chapterId: "c4-b-l18", question: "মহীয়সী বেগম রোকেয়া কোন জেলায় জন্মগ্রহণ করেন?", options: ["রংপুর", "ঢাকা", "যশোর", "খুলনা"], answer: "রংপুর", marks: 1 }
-    ],
-    fillInTheBlanks: [
-      { id: "c4b-f1", chapterId: "c4-b-l1", sentence: "পৌষ ও মাঘ এই দুই মাস নিয়ে ____ ঋতু হয়।", answer: "শীত", marks: 1 },
-      { id: "c4b-f2", chapterId: "c4-b-l18", sentence: "বেগম রোকেয়া নারী শিক্ষার ____ ছিলেন।", answer: "অগ্রদূত", marks: 1 },
-      { id: "c4b-f3", chapterId: "c4-b-l22", sentence: "হজরত উমর (রা.) মুসলমানদের ____ খলিফা ছিলেন।", answer: "দ্বিতীয়", marks: 1 },
-      { id: "c4b-f4", chapterId: "c4-b-l12", sentence: "বাঁশবাগানের মাথার উপর ____ উঠেছে ওই।", answer: "চাঁদ", marks: 1 },
-      { id: "c4b-f5", chapterId: "c4-b-l13", sentence: "হাজি মুহম্মদ মুহসিন ছিলেন একজন পরম ____ মানুষ।", answer: "দানবীর", marks: 1 }
-    ],
-    matching: {
-      id: "c4b-mat1",
-      chapterId: "c4-b-l1",
-      left: ["গ্রীষ্মকাল", "বর্ষাকাল", "শরৎকাল", "শীতকাল", "বসন্তকাল"],
-      right: ["সাদা মেঘ ও কাশফুল", "কোকিলের কুহু কুহু ডাক", "আম ও লিচু পাকে", "কুয়াশা ও পিঠা-পুলি", "কদম ও কেয়া ফোটে"],
-      answers: [
-        "(1) গ্রীষ্মকাল + (c) আম ও লিচু পাকে",
-        "(2) বর্ষাকাল + (e) কদম ও কেয়া ফোটে",
-        "(3) শরৎকাল + (a) সাদা মেঘ ও কাশফুল",
-        "(4) শীতকাল + (d) কুয়াশা ও পিঠা-পুলি",
-        "(5) বসন্তকাল + (b) কোকিলের কুহু কুহু ডাক"
+    "matching": {
+      "left": [
+        "(ক) অ",
+        "(খ) আ",
+        "(গ) ই",
+        "(ঘ) ঈ",
+        "(ঙ) উ"
       ],
-      marks: 5
+      "right": [
+        "(i) আম",
+        "(ii) ঈগল",
+        "(iii) উট",
+        "(iv) অলি",
+        "(v) ইলিশ"
+      ],
+      "marks": 5,
+      "answers": [
+        "(ক) অ — (iv) অলি",
+        "(খ) আ — (i) আম",
+        "(গ) ই — (v) ইলিশ",
+        "(ঘ) ঈ — (ii) ঈগল",
+        "(ঙ) উ — (iii) উট"
+      ]
     },
-    shortQuestions: [
-      { id: "c4b-s1", chapterId: "c4-b-l1", question: "বাংলাদেশে ষড়ঋতু বলতে কী বোঝায়? ঋতুগুলোর নাম লেখো।", answer: "বাংলাদেশে বছরে ছয়টি ঋতু পর্যায়ক্রমে আসে বলে বাংলাদেশকে ষড়ঋতুর দেশ বলা হয়। ঋতু ছয়টি হলো: গ্রীষ্ম, বর্ষা, শরৎ, হেমন্ত, শীত ও বসন্ত।", marks: 3 },
-      { id: "c4b-s2", chapterId: "c4-b-l18", question: "বেগম রোকেয়াকে কেন নারী জাগরণের অগ্রদূত বলা হয়?", answer: "বেগম রোকেয়া প্রতিকূল সমাজে কুসংস্কার ও বাধার মুখে মেয়েদের শিক্ষার অধিকার প্রতিষ্ঠা করেন এবং বিদ্যালয় খুলে নারী মুক্তির পথ দেখিয়েছিলেন বলে তাঁকে নারী জাগরণের অগ্রদূত বলা হয়।", marks: 3 },
-      { id: "c4b-s3", chapterId: "c4-b-l22", question: "হজরত উমর (রা.) রাতের বেলা ঘুরে ঘুরে প্রজাদের অবস্থা দেখতেন কেন?", answer: "প্রজাদের কোনো অভাব-অনটন, দুঃখ-কষ্ট বা ক্ষুধার জ্বালা আছে কি না তা সরাসরি নিজে জেনে প্রয়োজনীয় ব্যবস্থা নেওয়ার জন্য তিনি রাতের বেলা ঘুরে বেড়াতেন।", marks: 3 }
+    "shortQuestions": [
+      {
+        "id": "c1b-s1",
+        "question": "আমাদের জাতীয় পতাকায় কয়টি রং আছে ও কী কী?",
+        "answer": "২টি রং: গাঢ় সবুজ ও লাল।",
+        "marks": 3
+      },
+      {
+        "id": "c1b-s2",
+        "question": "যেকোনো ৩টি ফলের নাম লেখো।",
+        "answer": "আম, জাম, কাঁঠাল।",
+        "marks": 3
+      }
     ],
-    broadQuestions: [
-      { id: "c4b-b1", chapterId: "c4-b-l1", question: "‘রূপময় বাংলাদেশ’ পাঠ অনুসরণে এ দেশের প্রাকৃতিক সৌন্দর্য ও ঋতুবৈচিত্র্যের বর্ণনা দাও।", answer: "বাংলাদেশ এক রূপময় ও সুন্দর দেশ। এ দেশে প্রতি দুই মাস পর পর ঋতু বদল হয়। গ্রীষ্মে তীব্র রোদের সাথে রসালো ফল পাকে, বর্ষায় খাল-বিল পানিতে ভরে কদম ফুল ফোটে। শরতের নীল আকাশে সাদা মেঘ ও নদীপাড়ে কাশফুল ফোটে। হেমন্তে সোনালি ধানে মাঠ ভরে যায়। শীতে কুয়াশা ও উত্তুরে ঠান্ডা বাতাস নামে এবং বসন্তে রঙিন ফুলের মেলা বসে ও কোকিল ডাকে। এছাড়া নদী, পাহাড়, সুন্দরবন ও বঙ্গোপসাগর এ দেশের প্রকৃতিকে অনন্য রূপ দিয়েছে।", marks: 5 },
-      { id: "c4b-b2", chapterId: "c4-b-l18", question: "মহীয়সী বেগম রোকেয়ার শিক্ষালাভের প্রচেষ্টা এবং সমাজে নারী শিক্ষায় তাঁর অবদান বর্ণনা করো।", answer: "তৎকালীন সমাজে মেয়েদের পড়ালেখার কোনো সুযোগ ছিল না। বেগম রোকেয়া রাতের বেলা মোমবাতি জ্বালিয়ে বড় ভাই ইব্রাহীম সাবেরের কাছে গোপনে বাংলা ও ইংরেজি শেখেন। বিয়ের পর স্বামী সৈয়দ সাখাওয়াত হোসেনের প্রেরণায় তিনি লেখালেখি চালিয়ে যান। স্বামীর মৃত্যুর পর তাঁর রেখে যাওয়া অর্থে ভাগলপুরে ও পরবর্তীতে কলকাতায় মেয়েদের জন্য সাখাওয়াত মেমোরিয়াল গার্লস স্কুল প্রতিষ্ঠা করেন। বাড়ি বাড়ি গিয়ে ছাত্রী সংগ্রহ করে তিনি নারী শিক্ষার দ্বার উন্মোচন করেন।", marks: 5 }
+    "broadQuestions": [
+      {
+        "id": "c1b-b1",
+        "question": "তোমার পাঠ্যবইয়ের যেকোনো ৪ লাইনের একটি ছড়া শুদ্ধ বানানে লেখো।",
+        "answer": "আতা গাছে তোতা পাখি / ডালিম গাছে মৌ / এতো ডাকি তবু কথা / কও না কেন বউ?",
+        "marks": 5
+      }
     ],
-    yuktaborno: [
-      { id: "c4b-y1", cluster: "গ্র", breakdown: "গ + র-ফলা", word: "গ্রীষ্ম", sentence: "গ্রীষ্মকালে গাছে গাছে রসালো আম পাকে।", marks: 2 },
-      { id: "c4b-y2", cluster: "ষ্ক", breakdown: "ষ + ক", word: "পরিষ্কার", sentence: "আমাদের বিদ্যালয় প্রাঙ্গণ সবসময় পরিষ্কার-পরিচ্ছন্ন রাখা উচিত।", marks: 2 },
-      { id: "c4b-y3", cluster: "ন্ধ", breakdown: "ন + ধ", word: "অন্ধকার", sentence: "সূর্য ওঠার সাথে সাথে চারদিকের অন্ধকার দূর হয়ে যায়।", marks: 2 },
-      { id: "c4b-y4", cluster: "প্র", breakdown: "প + র-ফলা", word: "প্রকৃতি", sentence: "বাংলার অপরূপ প্রকৃতি আমাদের মন ভরিয়ে দেয়।", marks: 2 }
+    "wordMeaning": [
+      {
+        "id": "c1b-w1",
+        "word": "অলি",
+        "meaning": "মৌমাছি",
+        "marks": 2
+      },
+      {
+        "id": "c1b-w2",
+        "word": "রবি",
+        "meaning": "সূর্য",
+        "marks": 2
+      },
+      {
+        "id": "c1b-w3",
+        "word": "বেলা",
+        "meaning": "সময়",
+        "marks": 2
+      }
     ]
   },
-
-    "class-4-english": {
-    id: "c4-e",
-    classId: "class-4",
-    subject: "English",
-    mcq: [
-      { id: "c4e-m1", chapterId: "c4-e-u1", question: "Where is Fariha from in Unit 1?", options: ["Sylhet", "Chattogram", "Khulna", "Rajshahi"], answer: "Chattogram", marks: 1 },
-      { id: "c4e-m2", chapterId: "c4-e-u5", question: "What is the primary role of the Little Doctor Team in school?", options: ["Checking basic health and hygiene", "Teaching English", "Driving a school bus", "Cooking school meals"], answer: "Checking basic health and hygiene", marks: 1 },
-      { id: "c4e-m3", chapterId: "c4-e-u8", question: "What was Alvi's grandfather's profession?", options: ["A retired school teacher", "A lawyer", "A banker", "A shopkeeper"], answer: "A retired school teacher", marks: 1 },
-      { id: "c4e-m4", chapterId: "c4-e-u15", question: "Which human activity causes severe air pollution?", options: ["Planting green trees", "Black smoke from vehicles and factories", "Drinking pure water", "Cleaning classrooms"], answer: "Black smoke from vehicles and factories", marks: 1 },
-      { id: "c4e-m5", chapterId: "c4-e-u16", question: "Where does Pasang live?", options: ["In Nepal", "In Bhutan", "In India", "In Bangladesh"], answer: "In Nepal", marks: 1 }
+  "class-1-english": {
+    "id": "c1-e",
+    "classId": "class-1",
+    "subject": "English",
+    "mcq": [
+      {
+        "id": "c1e-m1",
+        "question": "What is the first letter of the English alphabet?",
+        "options": [
+          "B",
+          "C",
+          "A",
+          "Z"
+        ],
+        "answer": "A",
+        "marks": 2
+      },
+      {
+        "id": "c1e-m2",
+        "question": "What color is the sun?",
+        "options": [
+          "Blue",
+          "Yellow",
+          "Green",
+          "Black"
+        ],
+        "answer": "Yellow",
+        "marks": 2
+      },
+      {
+        "id": "c1e-m3",
+        "question": "Which animal says 'Meow'?",
+        "options": [
+          "Dog",
+          "Cat",
+          "Cow",
+          "Bird"
+        ],
+        "answer": "Cat",
+        "marks": 2
+      },
+      {
+        "id": "c1e-m4",
+        "question": "What is the English word for 'মাছ'?",
+        "options": [
+          "Fish",
+          "Bird",
+          "Tree",
+          "Pen"
+        ],
+        "answer": "Fish",
+        "marks": 2
+      },
+      {
+        "id": "c1e-m5",
+        "question": "Which number comes after 4?",
+        "options": [
+          "3",
+          "5",
+          "6",
+          "2"
+        ],
+        "answer": "5",
+        "marks": 2
+      }
     ],
-    fillInTheBlanks: [
-      { id: "c4e-f1", chapterId: "c4-e-u1", sentence: "Fariha and Shuvo are students in Class ____.", answer: "4", marks: 1 },
-      { id: "c4e-f2", chapterId: "c4-e-u5", sentence: "We must wash our hands with soap before ____ and after using the toilet.", answer: "meals", marks: 1 },
-      { id: "c4e-f3", chapterId: "c4-e-u8", sentence: "Alvi lives with his ____ in a peaceful village.", answer: "family", marks: 1 },
-      { id: "c4e-f4", chapterId: "c4-e-u14", sentence: "In the poem 'Tears of the Earth', cutting down trees makes the Earth ____.", answer: "sad / cry", marks: 1 },
-      { id: "c4e-f5", chapterId: "c4-e-u15", sentence: "Dumping polythene bags into drains causes serious water ____.", answer: "pollution", marks: 1 }
+    "fillInTheBlanks": [
+      {
+        "id": "c1e-f1",
+        "sentence": "C _ T (Fill missing letter: a / o)",
+        "answer": "a",
+        "marks": 2
+      },
+      {
+        "id": "c1e-f2",
+        "sentence": "B _ L L (Fill missing letter: a / e)",
+        "answer": "a",
+        "marks": 2
+      },
+      {
+        "id": "c1e-f3",
+        "sentence": "F _ S H (Fill missing letter: i / u)",
+        "answer": "i",
+        "marks": 2
+      },
+      {
+        "id": "c1e-f4",
+        "sentence": "A, B, ____, D, E.",
+        "answer": "C",
+        "marks": 2
+      },
+      {
+        "id": "c1e-f5",
+        "sentence": "Good ____, teacher. (morning / night)",
+        "answer": "morning",
+        "marks": 2
+      }
     ],
-    trueFalse: [
-      { id: "c4e-tf1", chapterId: "c4-e-u1", statement: "Fariha and Shuvo introduce themselves politely to each other.", isTrue: true, answer: "True", marks: 1 },
-      { id: "c4e-tf2", chapterId: "c4-e-u5", statement: "The Little Doctors check height, weight, and fingernails of their peers.", isTrue: true, answer: "True", marks: 1 },
-      { id: "c4e-tf3", chapterId: "c4-e-u8", statement: "Alvi's grandfather assists him in his studies and loves gardening.", isTrue: true, answer: "True", marks: 1 },
-      { id: "c4e-tf4", chapterId: "c4-e-u14", statement: "The poem 'Tears of the Earth' encourages us to plant more trees to heal the Earth.", isTrue: true, answer: "True", marks: 1 },
-      { id: "c4e-tf5", chapterId: "c4-e-u16", statement: "Pasang enjoys walking to school across the mountain paths.", isTrue: true, answer: "True", marks: 1 }
-    ],
-    matching: {
-      id: "c4e-mat1",
-      chapterId: "c4-e-u5",
-      left: ["Little Doctor", "Soap & Water", "Fingernails", "Healthy habits"],
-      right: ["Inspects health & cleanliness", "Essential for washing hands", "Must be kept short and trimmed", "Keep us cheerful and strong"],
-      marks: 4
+    "matching": {
+      "left": [
+        "(a) A",
+        "(b) B",
+        "(c) C",
+        "(d) D",
+        "(e) E"
+      ],
+      "right": [
+        "(1) c (small)",
+        "(2) e (small)",
+        "(3) a (small)",
+        "(4) b (small)",
+        "(5) d (small)"
+      ],
+      "marks": 5,
+      "answers": [
+        "(a) A — (3) a (small)",
+        "(b) B — (4) b (small)",
+        "(c) C — (1) c (small)",
+        "(d) D — (5) d (small)",
+        "(e) E — (2) e (small)"
+      ]
     },
-    shortQuestions: [
-      { id: "c4e-s1", chapterId: "c4-e-u1", question: "How do you introduce yourself to a new classmate?", answer: "Hello! My name is [Name]. I am in Class 4. Nice to meet you!", marks: 2 },
-      { id: "c4e-s2", chapterId: "c4-e-u5", question: "Mention two duties performed by the Little Doctor Team in your school.", answer: "1. Checking height, weight, and eyesight. 2. Teaching proper handwashing with soap before meals.", marks: 2 },
-      { id: "c4e-s3", chapterId: "c4-e-u8", question: "Who are the family members of Alvi?", answer: "Alvi lives with his parents, younger sister, and loving grandparents.", marks: 2 },
-      { id: "c4e-s4", chapterId: "c4-e-u14", question: "Why is the Earth weeping in the poem 'Tears of the Earth'?", answer: "Because humans are cutting down trees indiscriminately and polluting nature.", marks: 2 },
-      { id: "c4e-s5", chapterId: "c4-e-u16", question: "What does Pasang love doing in his free time?", answer: "Pasang loves playing with his friends and enjoying the scenic beauty of the mountains.", marks: 2 }
+    "wordMeaning": [
+      {
+        "id": "c1e-w1",
+        "word": "Apple",
+        "meaning": "আপেল",
+        "marks": 2
+      },
+      {
+        "id": "c1e-w2",
+        "word": "Ball",
+        "meaning": "বল",
+        "marks": 2
+      },
+      {
+        "id": "c1e-w3",
+        "word": "Cat",
+        "meaning": "বিড়াল",
+        "marks": 2
+      },
+      {
+        "id": "c1e-w4",
+        "word": "Fish",
+        "meaning": "মাছ",
+        "marks": 2
+      },
+      {
+        "id": "c1e-w5",
+        "word": "Pen",
+        "meaning": "কলম",
+        "marks": 2
+      }
     ],
-    broadQuestions: [
-      { id: "c4e-b1", chapterId: "c4-e-u5", question: "Write a short composition of 5-7 sentences about 'The Little Doctor Team in My School'.", answer: "1. In our school, we have an active Little Doctor Team. 2. Students from Class 4 and 5 are selected as members. 3. Every month, they check our height, weight, and eyesight. 4. They teach us to wash hands with soap before meals. 5. They guide us to keep our fingernails clean and short. 6. A local medical doctor trains our little doctors every year. 7. We are very proud of our helpful Little Doctor Team.", marks: 5 },
-      { id: "c4e-b2", chapterId: "c4-e-u8", question: "Write 5-7 sentences about 'My Family'.", answer: "1. I live in a warm and happy family with six members. 2. My father works hard and my mother takes caring steps for everyone. 3. My grandparents tell us fascinating moral stories every evening. 4. My younger sibling and I go to school together with joy. 5. We always share our meals and spend quality leisure time together. 6. We respect and help each other during difficulties. 7. I am deeply thankful to God for blessed family life.", marks: 5 },
-      { id: "c4e-b3", chapterId: "c4-e-u15", question: "Write 5-7 sentences describing how we can prevent environment pollution.", answer: "1. We must plant more green trees around our houses and schools. 2. We should never throw plastic packets or bottles into ponds and drains. 3. Dustbins should always be used to dispose of household garbage. 4. We should use bicycles or walk for short trips instead of motorized vehicles. 5. Industries should filter smoke and purify liquid waste before release. 6. Awareness campaigns should be conducted among students. 7. Keeping nature clean keeps all living beings healthy.", marks: 5 }
+    "shortQuestions": [
+      {
+        "id": "c1e-s1",
+        "question": "What is your name? [Ans: My name is ....................]",
+        "answer": "My name is [Student Name].",
+        "marks": 2
+      },
+      {
+        "id": "c1e-s2",
+        "question": "What class are you in? [Ans: I am in class ....................]",
+        "answer": "I am in class 1.",
+        "marks": 2
+      },
+      {
+        "id": "c1e-s3",
+        "question": "How old are you? [Ans: I am .................... years old.]",
+        "answer": "I am 6 years old.",
+        "marks": 2
+      },
+      {
+        "id": "c1e-s4",
+        "question": "How are you? [Ans: I am ...................., thank you.]",
+        "answer": "I am fine, thank you.",
+        "marks": 2
+      },
+      {
+        "id": "c1e-s5",
+        "question": "Write in words: 5 = ....................",
+        "answer": "Five",
+        "marks": 2
+      }
+    ],
+    "broadQuestions": [
+      {
+        "id": "c1e-b1",
+        "question": "Good Handwriting: Copy the letters neatly in four lines:\nA  B  C  D  E  F  G",
+        "answer": "A B C D E F G (Neat handwriting)",
+        "marks": 10
+      }
     ]
   },
-
+  "class-1-math": {
+    "id": "c1-m",
+    "classId": "class-1",
+    "subject": "গণিত",
+    "mcq": [
+      {
+        "id": "c1m-m1",
+        "question": "৫ এর সাথে ৩ যোগ করলে কত হয়?",
+        "options": [
+          "৬",
+          "৭",
+          "৮",
+          "৯"
+        ],
+        "answer": "৮",
+        "marks": 2
+      },
+      {
+        "id": "c1m-m2",
+        "question": "কোন সংখ্যাটি সবচেয়ে বড়?",
+        "options": [
+          "৭",
+          "৩",
+          "৯",
+          "৫"
+        ],
+        "answer": "৯",
+        "marks": 2
+      },
+      {
+        "id": "c1m-m3",
+        "question": "৮ থেকে ৩ বাদ (বিয়োগ) দিলে কত থাকে?",
+        "options": [
+          "৫",
+          "৪",
+          "৬",
+          "৩"
+        ],
+        "answer": "৫",
+        "marks": 2
+      },
+      {
+        "id": "c1m-m4",
+        "question": "একটি হাতের আঙুল কয়টি?",
+        "options": [
+          "৪টি",
+          "৫টি",
+          "৬টি",
+          "১০টি"
+        ],
+        "answer": "৫টি",
+        "marks": 2
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "c1m-f1",
+        "sentence": "১, ২, ৩, ____, ৫।",
+        "answer": "৪",
+        "marks": 2
+      },
+      {
+        "id": "c1m-f2",
+        "sentence": "যোগ করার জন্য আমরা ____ চিহ্ন ব্যবহার করি।",
+        "answer": "+",
+        "marks": 2
+      },
+      {
+        "id": "c1m-f3",
+        "sentence": "দশটি এক মিলে হয় এক ____।",
+        "answer": "দশ",
+        "marks": 2
+      }
+    ],
+    "matching": {
+      "left": [
+        "(ক) ২ + ১",
+        "(খ) ৭ - ২",
+        "(গ) ৪ + ২",
+        "(ঘ) ৯ - ১",
+        "(ঙ) ৬ + ৩"
+      ],
+      "right": [
+        "(i) ৫",
+        "(ii) ৮",
+        "(iii) ৯",
+        "(iv) ৩",
+        "(v) ৬"
+      ],
+      "marks": 5,
+      "answers": [
+        "(ক) ২ + ১ — (iv) ৩",
+        "(খ) ৭ - ২ — (i) ৫",
+        "(গ) ৪ + ২ — (v) ৬",
+        "(ঘ) ৯ - ১ — (ii) ৮",
+        "(ঙ) ৬ + ৩ — (iii) ৯"
+      ]
+    },
+    "shortQuestions": [
+      {
+        "id": "c1m-s1",
+        "question": "তোমার কাছে ৪টি চকলেট ছিল, মা তোমাকে আরও ২টি দিলেন। মোট কয়টি হলো?",
+        "answer": "৪ + ২ = ৬টি চকলেট।",
+        "marks": 3
+      },
+      {
+        "id": "c1m-s2",
+        "question": "১ থেকে ১০ পর্যন্ত জোড় সংখ্যাগুলো লেখো।",
+        "answer": "২, ৪, ৬, ৮, ১০।",
+        "marks": 3
+      }
+    ],
+    "broadQuestions": [
+      {
+        "id": "c1m-b1",
+        "question": "একটি গাছে ৬টি পাখি বসে ছিল। সেখান থেকে ২টি পাখি উড়ে গেল। গাছে আর কয়টি পাখি রইল? গাণিতিক বাক্যে হিসাব করো।",
+        "answer": "গাণিতিক বাক্য: ৬ - ২ = ৪। অতএব গাছে ৪টি পাখি রইল।",
+        "marks": 5
+      }
+    ]
+  },
+  "class-2-bangla": {
+    "id": "c2-b",
+    "classId": "class-2",
+    "subject": "বাংলা",
+    "mcq": [
+      {
+        "id": "c2b-m1",
+        "question": "‘আমাদের ছোট নদী’ কবিতার কবি কে?",
+        "options": [
+          "কাজী নজরুল ইসলাম",
+          "রবীন্দ্রনাথ ঠাকুর",
+          "জসীমউদ্দীন",
+          "শামসুর রাহমান"
+        ],
+        "answer": "রবীন্দ্রনাথ ঠাকুর",
+        "marks": 2
+      },
+      {
+        "id": "c2b-m2",
+        "question": "‘ক্ষ’ যুক্তবর্ণটি কোন দুটি বর্ণের মিলনে গঠিত?",
+        "options": [
+          "ক + ষ",
+          "ক + খ",
+          "খ + ষ",
+          "হ + ম"
+        ],
+        "answer": "ক + ষ",
+        "marks": 2
+      },
+      {
+        "id": "c2b-m3",
+        "question": "বৈশাখ মাসে ছোট নদীর জল কেমন থাকে?",
+        "options": [
+          "গলা সমান",
+          "হাঁটু সমান",
+          "বুক সমান",
+          "মাথা সমান"
+        ],
+        "answer": "হাঁটু সমান",
+        "marks": 2
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "c2b-f1",
+        "sentence": "বৈশাখ মাসে ছোট নদী ____ জলে বয়ে চলে।",
+        "answer": "হাঁটু",
+        "marks": 2
+      },
+      {
+        "id": "c2b-f2",
+        "sentence": "গুরুজনকে সর্বদা ____ করতে হয়।",
+        "answer": "শ্রদ্ধা / মান্য",
+        "marks": 2
+      },
+      {
+        "id": "c2b-f3",
+        "sentence": "আমরা আমাদের দেশকে অনেক ____ বাসি।",
+        "answer": "ভালো",
+        "marks": 2
+      }
+    ],
+    "matching": {
+      "left": [
+        "(ক) নদী",
+        "(খ) সকাল",
+        "(গ) বন",
+        "(ঘ) ফুল",
+        "(ঙ) পাখি"
+      ],
+      "right": [
+        "(i) জঙ্গল",
+        "(ii) আকাশ",
+        "(iii) জল",
+        "(iv) ভোর",
+        "(v) সৌরভ"
+      ],
+      "marks": 5,
+      "answers": [
+        "(ক) নদী — (iii) জল",
+        "(খ) সকাল — (iv) ভোর",
+        "(গ) বন — (i) জঙ্গল",
+        "(ঘ) ফুল — (v) সৌরভ",
+        "(ঙ) পাখি — (ii) আকাশ"
+      ]
+    },
+    "shortQuestions": [
+      {
+        "id": "c2b-s1",
+        "question": "আমাদের জাতীয় কবির নাম কী?",
+        "answer": "কাজী নজরুল ইসলাম।",
+        "marks": 3
+      },
+      {
+        "id": "c2b-s2",
+        "question": "ছোট নদীর দুই তীরে কী কী দেখা যায়?",
+        "answer": "ছোট নদীর দুই তীরে কাশবন, সাদা বকের সারি ও ছায়ার মতো গাছপালা দেখা যায়।",
+        "marks": 3
+      }
+    ],
+    "broadQuestions": [
+      {
+        "id": "c2b-b1",
+        "question": "‘আমাদের ছোটো নদী’ কবিতাটির প্রথম ৪টি লাইন কবির নামসহ লেখো।",
+        "answer": "আমাদের ছোটো নদী (কবি: রবীন্দ্রনাথ ঠাকুর): আমাদের ছোটো নদী চলে বাঁকে বাঁকে / বৈশাখ মাসে তার হাঁটু জল থাকে। / পার হয়ে যায় গরু, পার হয় গাড়ি / দুই ধার উঁচু তার, ঢালু তার পাড়ি।",
+        "marks": 5
+      }
+    ],
+    "yuktaborno": [
+      {
+        "id": "c2b-y1",
+        "cluster": "ক্ত",
+        "breakdown": "ক + ত",
+        "word": "রক্ত",
+        "sentence": "আমাদের রক্তের রং লাল।",
+        "marks": 3
+      },
+      {
+        "id": "c2b-y2",
+        "cluster": "ক্ষ",
+        "breakdown": "ক + ষ",
+        "word": "শিক্ষক",
+        "sentence": "শিক্ষক আমাদের পরম শ্রদ্ধেয়।",
+        "marks": 3
+      }
+    ]
+  },
+  "class-2-english": {
+    "id": "c2-e",
+    "classId": "class-2",
+    "subject": "English",
+    "wordMeaning": [
+      {
+        "id": "c2e-w1",
+        "word": "Farmer",
+        "meaning": "কৃষক",
+        "marks": 2
+      },
+      {
+        "id": "c2e-w2",
+        "word": "River",
+        "meaning": "নদী",
+        "marks": 2
+      },
+      {
+        "id": "c2e-w3",
+        "word": "School",
+        "meaning": "বিদ্যালয়",
+        "marks": 2
+      },
+      {
+        "id": "c2e-w4",
+        "word": "Water",
+        "meaning": "পানি",
+        "marks": 2
+      },
+      {
+        "id": "c2e-w5",
+        "word": "Hut",
+        "meaning": "কুঁড়েঘর",
+        "marks": 2
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "c2e-f1",
+        "sentence": "There are ____ days in a week. (seven / six)",
+        "answer": "seven",
+        "marks": 2
+      },
+      {
+        "id": "c2e-f2",
+        "sentence": "This is ____ apple. (a / an)",
+        "answer": "an",
+        "marks": 2
+      },
+      {
+        "id": "c2e-f3",
+        "sentence": "A cow gives us ____. (milk / ink)",
+        "answer": "milk",
+        "marks": 2
+      },
+      {
+        "id": "c2e-f4",
+        "sentence": "The sky is ____. (blue / red)",
+        "answer": "blue",
+        "marks": 2
+      },
+      {
+        "id": "c2e-f5",
+        "sentence": "Saturday, Sunday, ____, Tuesday.",
+        "answer": "Monday",
+        "marks": 2
+      }
+    ],
+    "rearrange": [
+      {
+        "id": "c2e-r1",
+        "jumbled": "o - o - k - b",
+        "correct": "book",
+        "marks": 1
+      },
+      {
+        "id": "c2e-r2",
+        "jumbled": "e - t - r - e",
+        "correct": "tree",
+        "marks": 1
+      },
+      {
+        "id": "c2e-r3",
+        "jumbled": "d - i - r - b",
+        "correct": "bird",
+        "marks": 1
+      },
+      {
+        "id": "c2e-r4",
+        "jumbled": "w - a - t - e - r",
+        "correct": "water",
+        "marks": 1
+      },
+      {
+        "id": "c2e-r5",
+        "jumbled": "c - h - o - o - l - s",
+        "correct": "school",
+        "marks": 1
+      }
+    ],
+    "matching": {
+      "left": [
+        "(ক) Saturday",
+        "(খ) Sunday",
+        "(গ) Red",
+        "(ঘ) Green",
+        "(ঙ) Cat"
+      ],
+      "right": [
+        "(i) ২য় দিন",
+        "(ii) সবুজ",
+        "(iii) বিড়াল",
+        "(iv) ১ম দিন",
+        "(v) লাল"
+      ],
+      "marks": 5,
+      "answers": [
+        "(ক) Saturday — (iv) ১ম দিন",
+        "(খ) Sunday — (i) ২য় দিন",
+        "(গ) Red — (v) লাল",
+        "(ঘ) Green — (ii) সবুজ",
+        "(ঙ) Cat — (iii) বিড়াল"
+      ]
+    },
+    "shortQuestions": [
+      {
+        "id": "c2e-s1",
+        "question": "How many days are there in a week?",
+        "answer": "There are 7 days in a week.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-s2",
+        "question": "What is the colour of a crow?",
+        "answer": "A crow is black.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-s3",
+        "question": "Where do birds live?",
+        "answer": "Birds live in nests.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-s4",
+        "question": "What class do you read in?",
+        "answer": "I read in class 2.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-s5",
+        "question": "What do you do in the morning?",
+        "answer": "I brush my teeth and wash my face.",
+        "marks": 2
+      }
+    ],
+    "broadQuestions": [
+      {
+        "id": "c2e-b1",
+        "question": "Write 4 lines of the rhyme 'Rain, Rain, Go Away' from memory, or copy the sentences neatly:\n\"Speak the truth always. Obey your parents and teachers.\"",
+        "answer": "Rain, rain, go away,\nCome again another day.\nLittle children want to play,\nRain, rain, go away.",
+        "marks": 10
+      }
+    ],
+    "mcq": [
+      {
+        "id": "c2e-m1",
+        "question": "How many days are there in a week?",
+        "options": [
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
+        "answer": "7",
+        "marks": 2
+      },
+      {
+        "id": "c2e-m2",
+        "question": "What day comes after Friday?",
+        "options": [
+          "Sunday",
+          "Saturday",
+          "Monday",
+          "Thursday"
+        ],
+        "answer": "Saturday",
+        "marks": 2
+      },
+      {
+        "id": "c2e-m3",
+        "question": "A crow is usually ____.",
+        "options": [
+          "White",
+          "Black",
+          "Green",
+          "Red"
+        ],
+        "answer": "Black",
+        "marks": 2
+      }
+    ]
+  },
+  "class-2-math": {
+    "id": "c2-m",
+    "classId": "class-2",
+    "subject": "গণিত",
+    "mcq": [
+      {
+        "id": "c2m-m1",
+        "question": "২৫ + ১৭ = কত?",
+        "options": [
+          "৪২",
+          "৪১",
+          "৪৩",
+          "৪০"
+        ],
+        "answer": "৪২",
+        "marks": 2
+      },
+      {
+        "id": "c2m-m2",
+        "question": "৪ × ৫ = কত?",
+        "options": [
+          "১৫",
+          "২০",
+          "২৫",
+          "১৬"
+        ],
+        "answer": "২০",
+        "marks": 2
+      },
+      {
+        "id": "c2m-m3",
+        "question": "১০০ পয়সায় কত টাকা?",
+        "options": [
+          "১ টাকা",
+          "১০ টাকা",
+          "৫০ টাকা",
+          "২ টাকা"
+        ],
+        "answer": "১ টাকা",
+        "marks": 2
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "c2m-f1",
+        "sentence": "গুণ হলো বারবার ____ করার সহজ নিয়ম।",
+        "answer": "যোগ",
+        "marks": 2
+      },
+      {
+        "id": "c2m-f2",
+        "sentence": "৪৮ - ১৯ = ____।",
+        "answer": "২৯",
+        "marks": 2
+      },
+      {
+        "id": "c2m-f3",
+        "sentence": "৫ এর ৪ গুণ হলো ____।",
+        "answer": "২০",
+        "marks": 2
+      }
+    ],
+    "matching": {
+      "left": [
+        "(ক) ৩ × ৬",
+        "(খ) ৫ × ৭",
+        "(গ) ৪০ - ২০",
+        "(ঘ) ৩০ + ১৫",
+        "(ঙ) ৪ × ৮"
+      ],
+      "right": [
+        "(i) ২০",
+        "(ii) ৩২",
+        "(iii) ১৮",
+        "(iv) ৩৫",
+        "(v) ৪৫"
+      ],
+      "marks": 5,
+      "answers": [
+        "(ক) ৩ × ৬ — (iii) ১৮",
+        "(খ) ৫ × ৭ — (iv) ৩৫",
+        "(গ) ৪০ - ২০ — (i) ২০",
+        "(ঘ) ৩০ + ১৫ — (v) ৪৫",
+        "(ঙ) ৪ × ৮ — (ii) ৩২"
+      ]
+    },
+    "shortQuestions": [
+      {
+        "id": "c2m-s1",
+        "question": "একটি প্যাকেটে ৮টি বিস্কুট আছে। এরূপ ৩টি প্যাকেটে মোট কতটি বিস্কুট থাকবে?",
+        "answer": "৮ × ৩ = ২৪টি বিস্কুট।",
+        "marks": 3
+      },
+      {
+        "id": "c2m-s2",
+        "question": "ত্রিভুজের কয়টি বাহু ও কয়টি কোণ থাকে?",
+        "answer": "ত্রিভুজের ৩টি বাহু ও ৩টি কোণ থাকে।",
+        "marks": 3
+      }
+    ],
+    "broadQuestions": [
+      {
+        "id": "c2m-b1",
+        "question": "রাজুর কাছে ৪৫ টাকা ছিল। তার বাবা তাকে আরও ৩৫ টাকা দিলেন। সে ২০ টাকার একটি খাতা কিনল। তার কাছে আর কত টাকা রইল?",
+        "answer": "মোট টাকা = ৪৫ + ৩৫ = ৮০ টাকা। খাতা কেনার পর অবশিষ্ট রইল = ৮০ - ২০ = ৬০ টাকা।",
+        "marks": 5
+      }
+    ]
+  },
+  "class-3-bangla": {
+    "id": "c3-b",
+    "classId": "class-3",
+    "subject": "বাংলা",
+    "mcq": [
+      {
+        "id": "c3b-m1",
+        "question": "‘রাজা ও তাঁর তিন কন্যা’ গল্পে ছোট কন্যার নাম কী?",
+        "options": [
+          "শিমুল",
+          "বকুল",
+          "পারুল",
+          "চম্পা"
+        ],
+        "answer": "পারুল",
+        "marks": 2
+      },
+      {
+        "id": "c3b-m2",
+        "question": "‘বিপদ’ শব্দের বিপরীত শব্দ কোনটি?",
+        "options": [
+          "সম্পদ",
+          "আপদ",
+          "মুসিবত",
+          "আনন্দ"
+        ],
+        "answer": "সম্পদ",
+        "marks": 2
+      },
+      {
+        "id": "c3b-m3",
+        "question": "কুঁজো বুড়ির কয়টি কুকুর ছিল?",
+        "options": [
+          "১টি",
+          "২টি",
+          "৩টি",
+          "৪টি"
+        ],
+        "answer": "৩টি",
+        "marks": 2
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "c3b-f1",
+        "sentence": "পারুল রাজাকে বলেছিল সে তাকে ____ মতো ভালোবাসে।",
+        "answer": "নুনের",
+        "marks": 2
+      },
+      {
+        "id": "c3b-f2",
+        "sentence": "মানুষ অভ্যাসের ____।",
+        "answer": "দাস",
+        "marks": 2
+      },
+      {
+        "id": "c3b-f3",
+        "sentence": "প্রতিদিন সকালে ও রাতে দাঁত ____ করতে হয়।",
+        "answer": "পরিষ্কার / ব্রাশ",
+        "marks": 2
+      }
+    ],
+    "matching": {
+      "left": [
+        "(ক) অমূল্য",
+        "(খ) অরণ্য",
+        "(গ) সখ্য",
+        "(ঘ) হর্ষ",
+        "(ঙ) সঞ্চয়"
+      ],
+      "right": [
+        "(i) বন",
+        "(ii) আনন্দ",
+        "(iii) জমা করা",
+        "(iv) যার মূল্য নির্ধারণ করা যায় না",
+        "(v) বন্ধুত্ব"
+      ],
+      "marks": 5,
+      "answers": [
+        "(ক) অমূল্য — (iv) যার মূল্য নির্ধারণ করা যায় না",
+        "(খ) অরণ্য — (i) বন",
+        "(গ) সখ্য — (v) বন্ধুত্ব",
+        "(ঘ) হর্ষ — (ii) আনন্দ",
+        "(ঙ) সঞ্চয় — (iii) জমা করা"
+      ]
+    },
+    "shortQuestions": [
+      {
+        "id": "c3b-s1",
+        "question": "রাজা কেন ছোট কন্যা পারুলকে বনবাসে পাঠিয়েছিলেন?",
+        "answer": "পারুল রাজাকে নুনের মতো ভালোবাসে বলায় রাজা রেগে গিয়ে তাকে বনবাসে পাঠান।",
+        "marks": 3
+      },
+      {
+        "id": "c3b-s2",
+        "question": "কুঁজো বুড়ি কীভাবে বাঘ ও শিয়ালের হাত থেকে রক্ষা পেয়েছিল?",
+        "answer": "লাউয়ের খোলসের ভেতরে ঢুকে এবং কুকুরদের সাহায্যে সে রক্ষা পেয়েছিল।",
+        "marks": 3
+      }
+    ],
+    "broadQuestions": [
+      {
+        "id": "c3b-b1",
+        "question": "পারুল কীভাবে বিনা লবণে খাবার রান্না করে রাজাকে লবণের গুরুত্ব ও তার ভালোবাসার প্রমাণ বুঝিয়েছিল?",
+        "answer": "পারুল নানা সুস্বাদু খাবার লবণ ছাড়া রান্না করেছিল। রাজা মুখে দিয়ে বুঝতে পারেন নুন ছাড়া কোনো খাবারের স্বাদ পাওয়া যায় না এবং পারুলের ভালোবাসা কত গভীর ছিল।",
+        "marks": 5
+      }
+    ],
+    "yuktaborno": [
+      {
+        "id": "c3b-y1",
+        "cluster": "ণ্ড",
+        "breakdown": "ণ + ড",
+        "word": "কাণ্ড",
+        "sentence": "গাছের শক্ত কাণ্ড আছে।",
+        "marks": 3
+      },
+      {
+        "id": "c3b-y2",
+        "cluster": "ষ্ণ",
+        "breakdown": "ষ + ণ",
+        "word": "উষ্ণ",
+        "sentence": "শীতকালে আমরা উষ্ণ রোদ উপভোগ করি।",
+        "marks": 3
+      }
+    ]
+  },
+  "class-3-english": {
+    "id": "c3-e",
+    "classId": "class-3",
+    "subject": "English",
+    "mcq": [
+      {
+        "id": "c3e-m1",
+        "chapterId": "c3-e-u1",
+        "question": "Where does Jerin study?",
+        "options": [
+          "Mohonpur Primary School",
+          "Joypur Primary School",
+          "Dhaka Ideal School",
+          "Chittagong High School"
+        ],
+        "answer": "Mohonpur Primary School",
+        "marks": 1
+      },
+      {
+        "id": "c3e-m2",
+        "chapterId": "c3-e-u2",
+        "question": "What is Sabiha's father's profession?",
+        "options": [
+          "School teacher",
+          "Doctor",
+          "Banker",
+          "Shopkeeper"
+        ],
+        "answer": "School teacher",
+        "marks": 1
+      },
+      {
+        "id": "c3e-m3",
+        "chapterId": "c3-e-u5",
+        "question": "Where is Porshi's school located?",
+        "options": [
+          "Joypur, Kushtia",
+          "Mohonpur, Rajshahi",
+          "Dhanmondi, Dhaka",
+          "Bandarban"
+        ],
+        "answer": "Joypur, Kushtia",
+        "marks": 1
+      },
+      {
+        "id": "c3e-m4",
+        "chapterId": "c3-e-u6",
+        "question": "How many times a day should we brush our teeth?",
+        "options": [
+          "Once a week",
+          "Once a day",
+          "Twice a day",
+          "Four times a day"
+        ],
+        "answer": "Twice a day",
+        "marks": 1
+      },
+      {
+        "id": "c3e-m5",
+        "chapterId": "c3-e-u8",
+        "question": "What was the ant doing during the sunny summer days?",
+        "options": [
+          "Dancing and singing",
+          "Sleeping under a tree",
+          "Storing food for winter",
+          "Swimming in the river"
+        ],
+        "answer": "Storing food for winter",
+        "marks": 1
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "c3e-f1",
+        "chapterId": "c3-e-u1",
+        "sentence": "My name is Jerin. I am ____ years old.",
+        "answer": "8 / eight",
+        "marks": 1
+      },
+      {
+        "id": "c3e-f2",
+        "chapterId": "c3-e-u2",
+        "sentence": "Sabiha's father is a school ____.",
+        "answer": "teacher",
+        "marks": 1
+      },
+      {
+        "id": "c3e-f3",
+        "chapterId": "c3-e-u5",
+        "sentence": "Rani uses a ____ because she cannot walk.",
+        "answer": "wheelchair",
+        "marks": 1
+      },
+      {
+        "id": "c3e-f4",
+        "chapterId": "c3-e-u6",
+        "sentence": "Always wash your hands with clean water and ____.",
+        "answer": "soap",
+        "marks": 1
+      },
+      {
+        "id": "c3e-f5",
+        "chapterId": "c3-e-u7",
+        "sentence": "Always ____ the tap tightly after using water.",
+        "answer": "close / turn off",
+        "marks": 1
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "c3e-tf1",
+        "chapterId": "c3-e-u1",
+        "statement": "Jerin reads in Class 3 at Mohonpur Primary School.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c3e-tf2",
+        "chapterId": "c3-e-u2",
+        "statement": "Sabiha's mother is a homemaker.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c3e-tf3",
+        "chapterId": "c3-e-u5",
+        "statement": "Rani's classmates help her move her wheelchair and play together.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c3e-tf4",
+        "chapterId": "c3-e-u6",
+        "statement": "We should wash our hands with soap before eating any meal.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c3e-tf5",
+        "chapterId": "c3-e-u8",
+        "statement": "The grasshopper worked hard all summer to prepare for winter.",
+        "isTrue": false,
+        "answer": "False",
+        "marks": 1
+      }
+    ],
+    "matching": {
+      "id": "c3e-mat1",
+      "chapterId": "c3-e-u5",
+      "left": [
+        "(a) Porshi",
+        "(b) Rani",
+        "(c) Osman",
+        "(d) Oyshi",
+        "(e) Shihab"
+      ],
+      "right": [
+        "(1) Enjoys village life",
+        "(2) Lives near a village pond",
+        "(3) Attentive classmate in Kushtia",
+        "(4) Uses a wheelchair outside class",
+        "(5) Has a rooftop garden"
+      ],
+      "marks": 5,
+      "answers": [
+        "(a) Porshi — (3) Attentive classmate in Kushtia",
+        "(b) Rani — (4) Uses a wheelchair outside class",
+        "(c) Osman — (1) Enjoys village life",
+        "(d) Oyshi — (5) Has a rooftop garden",
+        "(e) Shihab — (2) Lives near a village pond"
+      ]
+    },
+    "shortQuestions": [
+      {
+        "id": "c3e-s1",
+        "chapterId": "c3-e-u1",
+        "question": "Who is Jerin and which school does she go to?",
+        "answer": "Jerin is an 8-year-old student who reads in Class 3 at Mohonpur Primary School.",
+        "marks": 2
+      },
+      {
+        "id": "c3e-s2",
+        "chapterId": "c3-e-u3",
+        "question": "Write two classroom commands given by your English teacher.",
+        "answer": "1. Stand up and open your book. 2. Raise your hand to ask a question.",
+        "marks": 2
+      },
+      {
+        "id": "c3e-s3",
+        "chapterId": "c3-e-u5",
+        "question": "How do classmates in Joypur school help Rani?",
+        "answer": "They wheel her gently, help her reach the desk, and include her in all fun activities.",
+        "marks": 2
+      },
+      {
+        "id": "c3e-s4",
+        "chapterId": "c3-e-u6",
+        "question": "When are the two most essential times to wash hands with soap?",
+        "answer": "The two most essential times are before eating meals and after using the toilet.",
+        "marks": 2
+      },
+      {
+        "id": "c3e-s5",
+        "chapterId": "c3-e-u8",
+        "question": "What is the moral of the story 'The Ant and the Grasshopper'?",
+        "answer": "Timely hard work and preparing for the future brings safety, whereas laziness leads to suffering.",
+        "marks": 2
+      }
+    ],
+    "broadQuestions": [
+      {
+        "id": "c3e-b1",
+        "chapterId": "c3-e-u1",
+        "question": "Write 5 sentences introducing yourself (your name, age, class, school name, and favorite subject).",
+        "answer": "1. My name is Jerin. 2. I am 8 years old. 3. I read in Class 3. 4. My school name is Mohonpur Primary School. 5. My favorite subject is English.",
+        "marks": 10
+      },
+      {
+        "id": "c3e-b2",
+        "chapterId": "c3-e-u2",
+        "question": "Write 5 sentences about Sabiha's family based on Unit 2.",
+        "answer": "1. Sabiha is an eight-year-old girl reading in Class 3. 2. There are four members in her family. 3. Her father is a respected school teacher. 4. Her mother is a loving homemaker. 5. She has a sweet little brother who is two years old.",
+        "marks": 10
+      },
+      {
+        "id": "c3e-b3",
+        "chapterId": "c3-e-u6",
+        "question": "Describe the 6 standard steps of washing hands properly with soap and clean water.",
+        "answer": "1. Wet your hands thoroughly with clean running water. 2. Apply enough soap to lather both hands. 3. Rub palms together in circular motions. 4. Rub the back of each hand and clean between your fingers. 5. Wash your thumbs and fingertips carefully. 6. Rinse hands completely with clean water and dry with a clean towel.",
+        "marks": 10
+      },
+      {
+        "id": "c3e-b4",
+        "chapterId": "c3-e-u8",
+        "question": "Write 5 sentences summarizing the story 'The Ant and the Grasshopper'.",
+        "answer": "1. On a sunny summer day, a grasshopper was singing merrily while an ant worked hard storing grains. 2. The grasshopper mocked the ant for working instead of playing. 3. The ant advised the grasshopper to prepare food for the upcoming winter. 4. When freezing winter arrived with heavy snow, the ant had plenty of food, but the grasshopper was starving. 5. The grasshopper learned that timely hard work and planning are essential for life.",
+        "marks": 10
+      }
+    ]
+  },
+  "class-3-math": {
+    "id": "c3-m",
+    "classId": "class-3",
+    "subject": "গণিত",
+    "mcq": [
+      {
+        "id": "c3m-m1",
+        "question": "৪৫ ÷ ৫ = কত?",
+        "options": [
+          "৮",
+          "৯",
+          "৭",
+          "৬"
+        ],
+        "answer": "৯",
+        "marks": 2
+      },
+      {
+        "id": "c3m-m2",
+        "question": "১ মিটারে কত সেন্টিমিটার?",
+        "options": [
+          "১০ সে.মি.",
+          "৫০ সে.মি.",
+          "১০০ সে.মি.",
+          "১০০০ সে.মি."
+        ],
+        "answer": "১০০ সে.মি.",
+        "marks": 2
+      },
+      {
+        "id": "c3m-m3",
+        "question": "যেকোনো সংখ্যাকে ০ (শূন্য) দিয়ে গুণ করলে গুণফল কত হয়?",
+        "options": [
+          "একই সংখ্যা",
+          "১",
+          "০",
+          "১০"
+        ],
+        "answer": "০",
+        "marks": 2
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "c3m-f1",
+        "sentence": "ভাজ্য = ভাজক × ভাগফল + ____।",
+        "answer": "ভাগশেষ",
+        "marks": 2
+      },
+      {
+        "id": "c3m-f2",
+        "sentence": "১ ঘণ্টায় ____ মিনিট হয়।",
+        "answer": "৬০",
+        "marks": 2
+      },
+      {
+        "id": "c3m-f3",
+        "sentence": "৭ এর ৮ গুণ হলো ____।",
+        "answer": "৫৬",
+        "marks": 2
+      }
+    ],
+    "matching": {
+      "left": [
+        "(ক) ৮ × ৭",
+        "(খ) ৬৩ ÷ ৯",
+        "(গ) ১০০ - ৩৫",
+        "(ঘ) ২৫ + ৭৫",
+        "(ঙ) ৯ × ৬"
+      ],
+      "right": [
+        "(i) ৭",
+        "(ii) ১০০",
+        "(iii) ৫৪",
+        "(iv) ৫৬",
+        "(v) ৬৫"
+      ],
+      "marks": 5,
+      "answers": [
+        "(ক) ৮ × ৭ — (iv) ৫৬",
+        "(খ) ৬৩ ÷ ৯ — (i) ৭",
+        "(গ) ১০০ - ৩৫ — (v) ৬৫",
+        "(ঘ) ২৫ + ৭৫ — (ii) ১০০",
+        "(ঙ) ৯ × ৬ — (iii) ৫৪"
+      ]
+    },
+    "shortQuestions": [
+      {
+        "id": "c3m-s1",
+        "question": "একটি শ্রেণিকক্ষে ৮টি বেঞ্চ আছে। প্রতি বেঞ্চে ৪ জন শিক্ষার্থী বসলে মোট কতজন বসতে পারবে?",
+        "answer": "৮ × ৪ = ৩২ জন শিক্ষার্থী।",
+        "marks": 3
+      },
+      {
+        "id": "c3m-s2",
+        "question": "ভগ্নাংশ কাকে বলে? একটি উদাহরণ দাও।",
+        "answer": "কোনো বস্তুর সমান অংশের এক বা একাধিক অংশ প্রকাশ করার সংখ্যাকে ভগ্নাংশ বলে। যেমন: ১/২।",
+        "marks": 3
+      }
+    ],
+    "broadQuestions": [
+      {
+        "id": "c3m-b1",
+        "question": "রহিম বাজার থেকে প্রতিটি ২৫ টাকা দরে ৪টি খাতা এবং প্রতিটি ১০ টাকা দরে ৫টি কলম কিনল। সে দোকানদারকে ২০০ টাকার একটি নোট দিল। দোকানদার তাকে কত টাকা ফেরত দেবেন?",
+        "answer": "খাতার দাম = ৪ × ২৫ = ১০০ টাকা। কলমের দাম = ৫ × ১০ = ৫০ টাকা। মোট খরচ = ১০০ + ৫০ = ১৫০ টাকা। দোকানদার ফেরত দেবেন = ২০০ - ১৫০ = ৫০ টাকা।",
+        "marks": 5
+      }
+    ]
+  },
+  "class-3-science": {
+    "id": "c3-s",
+    "classId": "class-3",
+    "subject": "প্রাথমিক বিজ্ঞান",
+    "mcq": [
+      {
+        "id": "c3s-m1",
+        "question": "কোনটি মেরুদণ্ডী প্রাণী?",
+        "options": [
+          "কেঁচো",
+          "মাছ",
+          "চিংড়ি",
+          "মশা"
+        ],
+        "answer": "মাছ",
+        "marks": 2
+      },
+      {
+        "id": "c3s-m2",
+        "question": "উদ্ভিদের কোন অংশ মাটি থেকে পানি ও খনিজ লবণ শোষণ করে?",
+        "options": [
+          "পাতা",
+          "ফুল",
+          "মূল বা শিকড়",
+          "কাণ্ড"
+        ],
+        "answer": "মূল বা শিকড়",
+        "marks": 2
+      },
+      {
+        "id": "c3s-m3",
+        "question": "পানির কয়টি অবস্থা দেখতে পাওয়া যায়?",
+        "options": [
+          "১টি",
+          "২টি",
+          "৩টি",
+          "৪টি"
+        ],
+        "answer": "৩টি",
+        "marks": 2
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "c3s-f1",
+        "sentence": "সূর্য সকল ____ মূল উৎস।",
+        "answer": "শক্তির",
+        "marks": 2
+      },
+      {
+        "id": "c3s-f2",
+        "sentence": "বরফ হলো পানির ____ অবস্থা।",
+        "answer": "কঠিন",
+        "marks": 2
+      },
+      {
+        "id": "c3s-f3",
+        "sentence": "উদ্ভিদ নিজের খাদ্য তৈরিতে ____ ত্যাগ করে।",
+        "answer": "অক্সিজেন",
+        "marks": 2
+      }
+    ],
+    "matching": {
+      "left": [
+        "(ক) মাছ",
+        "(খ) পাখি",
+        "(গ) ব্যাঙ",
+        "(ঘ) গরু",
+        "(ঙ) উদ্ভিদ"
+      ],
+      "right": [
+        "(i) উভচর প্রাণী",
+        "(ii) নিজের খাদ্য নিজে তৈরি করে",
+        "(iii) ফুলকা দিয়ে শ্বাস নেয়",
+        "(iv) ডানা ও পালক আছে",
+        "(v) স্তন্যপায়ী প্রাণী"
+      ],
+      "marks": 5,
+      "answers": [
+        "(ক) মাছ — (iii) ফুলকা দিয়ে শ্বাস নেয়",
+        "(খ) পাখি — (iv) ডানা ও পালক আছে",
+        "(গ) ব্যাঙ — (i) উভচর প্রাণী",
+        "(ঘ) গরু — (v) স্তন্যপায়ী প্রাণী",
+        "(ঙ) উদ্ভিদ — (ii) নিজের খাদ্য নিজে তৈরি করে"
+      ]
+    },
+    "shortQuestions": [
+      {
+        "id": "c3s-s1",
+        "question": "মেরুদণ্ডী ও অমেরুদণ্ডী প্রাণীর মধ্যে ২টি পার্থক্য লেখো।",
+        "answer": "১. মেরুদণ্ডী প্রাণীর পিঠে শিরদাঁড়া বা মেরুদণ্ড থাকে, অমেরুদণ্ডী প্রাণীর থাকে না। ২. মেরুদণ্ডী প্রাণীর দেহ সাধারণত শক্ত কঙ্কালযুক্ত।",
+        "marks": 3
+      },
+      {
+        "id": "c3s-s2",
+        "question": "সুষম খাদ্য কাকে বলে?",
+        "answer": "যে খাদ্যে দেহের প্রয়োজনীয় সব পুষ্টি উপাদান সঠিক পরিমাণে থাকে তাকে সুষম খাদ্য বলে।",
+        "marks": 3
+      }
+    ],
+    "broadQuestions": [
+      {
+        "id": "c3s-b1",
+        "question": "উদ্ভিদের প্রধান অংশগুলোর নাম লেখো এবং মূল ও পাতার কাজ বিস্তারিত ব্যাখ্যা করো।",
+        "answer": "উদ্ভিদের প্রধান অংশ: মূল, কাণ্ড, পাতা, ফুল ও ফল। মূলের কাজ: উদ্ভিদকে মাটির সাথে শক্ত করে আঁকড়ে রাখা এবং পানি ও খনিজ লবণ শোষণ করা। পাতার কাজ: সূর্যের আলোর উপস্থিতিতে সালোকসংশ্লেষণ প্রক্রিয়ায় খাদ্য তৈরি করা।",
+        "marks": 5
+      }
+    ]
+  },
+  "class-3-bgs": {
+    "id": "c3-bgs",
+    "classId": "class-3",
+    "subject": "বাংলাদেশ ও বিশ্বপরিচয়",
+    "mcq": [
+      {
+        "id": "c3bgs-m1",
+        "question": "সামাজিক পরিবেশের উপাদান কোনটি?",
+        "options": [
+          "গাছপালা",
+          "বিদ্যালয় ও খেলার মাঠ",
+          "নদী",
+          "পাহাড়"
+        ],
+        "answer": "বিদ্যালয় ও খেলার মাঠ",
+        "marks": 2
+      },
+      {
+        "id": "c3bgs-m2",
+        "question": "নিরাপদে রাস্তা পারাপারের জন্য কোনটি ব্যবহার করা উচিত?",
+        "options": [
+          "জেব্রা ক্রসিং ও ফুটওভার ব্রিজ",
+          "চলন্ত গাড়ির ফাঁক",
+          "দ্রুত দৌড়ানো",
+          "মোবাইল দেখা"
+        ],
+        "answer": "জেব্রা ক্রসিং ও ফুটওভার ব্রিজ",
+        "marks": 2
+      },
+      {
+        "id": "c3bgs-m3",
+        "question": "আমাদের দেশে সাধারণত কয়টি ঋতু রয়েছে?",
+        "options": [
+          "৪টি",
+          "৫টি",
+          "৬টি",
+          "৭টি"
+        ],
+        "answer": "৬টি",
+        "marks": 2
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "c3bgs-f1",
+        "sentence": "মানুষ ও তাদের তৈরি উপাদান নিয়ে গড়ে ওঠে ____ পরিবেশ।",
+        "answer": "সামাজিক",
+        "marks": 2
+      },
+      {
+        "id": "c3bgs-f2",
+        "sentence": "ট্রাফিক বাতির লাল আলো দেখলে গাড়ি ____ করতে হয়।",
+        "answer": "থামাতে",
+        "marks": 2
+      },
+      {
+        "id": "c3bgs-f3",
+        "sentence": "কৃষক মাঠে নানা রকমের ____ ফলান।",
+        "answer": "ফসল",
+        "marks": 2
+      }
+    ],
+    "matching": {
+      "left": [
+        "(ক) ডাক্তার",
+        "(খ) শিক্ষক",
+        "(গ) কৃষক",
+        "(ঘ) চালক",
+        "(ঙ) তাঁতি"
+      ],
+      "right": [
+        "(i) বিদ্যালয়ে পাঠদান করেন",
+        "(ii) যানবাহন চালান",
+        "(iii) তাঁতে কাপড় বোনেন",
+        "(iv) রোগীর চিকিৎসা করেন",
+        "(v) ফসল উৎপাদন করেন"
+      ],
+      "marks": 5,
+      "answers": [
+        "(ক) ডাক্তার — (iv) রোগীর চিকিৎসা করেন",
+        "(খ) শিক্ষক — (i) বিদ্যালয়ে পাঠদান করেন",
+        "(গ) কৃষক — (v) ফসল উৎপাদন করেন",
+        "(ঘ) চালক — (ii) যানবাহন চালান",
+        "(ঙ) তাঁতি — (iii) তাঁতে কাপড় বোনেন"
+      ]
+    },
+    "shortQuestions": [
+      {
+        "id": "c3bgs-s1",
+        "question": "পরিবেশকে প্রধানত কয়টি ভাগে ভাগ করা যায় ও কী কী?",
+        "answer": "পরিবেশকে প্রধানত দুই ভাগে ভাগ করা যায়: ১. প্রাকৃতিক পরিবেশ এবং ২. সামাজিক পরিবেশ।",
+        "marks": 3
+      },
+      {
+        "id": "c3bgs-s2",
+        "question": "ট্রাফিক লাইটের হলুদ ও সবুজ বাতি কী নির্দেশ করে?",
+        "answer": "হলুদ বাতি প্রস্তুত হওয়ার নির্দেশ দেয় এবং সবুজ বাতি নিরাপদে চলার নির্দেশ দেয়।",
+        "marks": 3
+      }
+    ],
+    "broadQuestions": [
+      {
+        "id": "c3bgs-b1",
+        "question": "বিদ্যালয়ের আঙিনা সুন্দর ও পরিচ্ছন্ন রাখতে শিক্ষার্থীদের কী কী করণীয় ৫টি বাক্যে লেখো।",
+        "answer": "১. ময়লা কাগজ ও ফলের খোসা নির্দিষ্ট ঝুড়িতে ফেলা। ২. ক্লাসরুম ও বেঞ্চ পরিষ্কার রাখা। ৩. ফুলগাছের যত্ন নেওয়া ও নতুন চারা রোপণ করা। ৪. দেয়ালে দাগ না দেওয়া। ৫. সহপাঠীদের পরিচ্ছন্নতার ব্যাপারে সচেতন করা।",
+        "marks": 5
+      }
+    ]
+  },
+  "class-4-bangla": {
+    "id": "c4-b",
+    "classId": "class-4",
+    "subject": "বাংলা",
+    "mcq": [
+      {
+        "id": "c4b-m1",
+        "chapterId": "c4-b-l1",
+        "question": "বাংলাদেশে কয়টি মাস মিলে একটি ঋতু গঠিত হয়?",
+        "options": [
+          "একটি",
+          "দুইটি",
+          "তিনটি",
+          "চারটি"
+        ],
+        "answer": "দুইটি",
+        "marks": 1
+      },
+      {
+        "id": "c4b-m2",
+        "chapterId": "c4-b-l2",
+        "question": "‘কেমন বড়াই’ ছড়ার লেখক কে?",
+        "options": [
+          "হাবীবুর রহমান",
+          "সুকুমার রায়",
+          "রবীন্দ্রনাথ ঠাকুর",
+          "কাজী নজরুল ইসলাম"
+        ],
+        "answer": "হাবীবুর রহমান",
+        "marks": 1
+      },
+      {
+        "id": "c4b-m3",
+        "chapterId": "c4-b-l6",
+        "question": "আমাদের জাতীয় পাখি দোয়েল সাধারণত কোথায় বাসা বাঁধে?",
+        "options": [
+          "গাছের কোটরে বা ঘরের ফাঁকে",
+          "মাটিতে গর্ত করে",
+          "পুকুরের পানিতে",
+          "পাহাড়ের চূড়ায়"
+        ],
+        "answer": "গাছের কোটরে বা ঘরের ফাঁকে",
+        "marks": 1
+      },
+      {
+        "id": "c4b-m4",
+        "chapterId": "c4-b-l10",
+        "question": "ঐতিহাসিক শালবন বিহার কোন জেলায় অবস্থিত?",
+        "options": [
+          "কুমিল্লা",
+          "ঢাকা",
+          "বগুড়া",
+          "চট্টগ্রাম"
+        ],
+        "answer": "কুমিল্লা",
+        "marks": 1
+      },
+      {
+        "id": "c4b-m5",
+        "chapterId": "c4-b-l18",
+        "question": "মহীয়সী বেগম রোকেয়া কোন জেলায় জন্মগ্রহণ করেন?",
+        "options": [
+          "রংপুর",
+          "ঢাকা",
+          "যশোর",
+          "খুলনা"
+        ],
+        "answer": "রংপুর",
+        "marks": 1
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "c4b-f1",
+        "chapterId": "c4-b-l1",
+        "sentence": "পৌষ ও মাঘ এই দুই মাস নিয়ে ____ ঋতু হয়।",
+        "answer": "শীত",
+        "marks": 1
+      },
+      {
+        "id": "c4b-f2",
+        "chapterId": "c4-b-l18",
+        "sentence": "বেগম রোকেয়া নারী শিক্ষার ____ ছিলেন।",
+        "answer": "অগ্রদূত",
+        "marks": 1
+      },
+      {
+        "id": "c4b-f3",
+        "chapterId": "c4-b-l22",
+        "sentence": "হজরত উমর (রা.) মুসলমানদের ____ খলিফা ছিলেন।",
+        "answer": "দ্বিতীয়",
+        "marks": 1
+      },
+      {
+        "id": "c4b-f4",
+        "chapterId": "c4-b-l12",
+        "sentence": "বাঁশবাগানের মাথার উপর ____ উঠেছে ওই।",
+        "answer": "চাঁদ",
+        "marks": 1
+      },
+      {
+        "id": "c4b-f5",
+        "chapterId": "c4-b-l13",
+        "sentence": "হাজি মুহম্মদ মুহসিন ছিলেন একজন পরম ____ মানুষ।",
+        "answer": "দানবীর",
+        "marks": 1
+      }
+    ],
+    "matching": {
+      "id": "c4b-mat1",
+      "chapterId": "c4-b-l1",
+      "left": [
+        "(ক) গ্রীষ্মকাল",
+        "(খ) বর্ষাকাল",
+        "(গ) শরৎকাল",
+        "(ঘ) শীতকাল",
+        "(ঙ) বসন্তকাল"
+      ],
+      "right": [
+        "(i) সাদা মেঘ ও কাশফুল",
+        "(ii) কোকিলের কুহু কুহু ডাক",
+        "(iii) আম ও লিচু পাকে",
+        "(iv) কদম ও কেয়া ফোটে",
+        "(v) কুয়াশা ও পিঠা-পুলি"
+      ],
+      "answers": [
+        "(ক) গ্রীষ্মকাল — (iii) আম ও লিচু পাকে",
+        "(খ) বর্ষাকাল — (iv) কদম ও কেয়া ফোটে",
+        "(গ) শরৎকাল — (i) সাদা মেঘ ও কাশফুল",
+        "(ঘ) শীতকাল — (v) কুয়াশা ও পিঠা-পুলি",
+        "(ঙ) বসন্তকাল — (ii) কোকিলের কুহু কুহু ডাক"
+      ],
+      "marks": 5
+    },
+    "shortQuestions": [
+      {
+        "id": "c4b-s1",
+        "chapterId": "c4-b-l1",
+        "question": "বাংলাদেশে ষড়ঋতু বলতে কী বোঝায়? ঋতুগুলোর নাম লেখো।",
+        "answer": "বাংলাদেশে বছরে ছয়টি ঋতু পর্যায়ক্রমে আসে বলে বাংলাদেশকে ষড়ঋতুর দেশ বলা হয়। ঋতু ছয়টি হলো: গ্রীষ্ম, বর্ষা, শরৎ, হেমন্ত, শীত ও বসন্ত।",
+        "marks": 3
+      },
+      {
+        "id": "c4b-s2",
+        "chapterId": "c4-b-l18",
+        "question": "বেগম রোকেয়াকে কেন নারী জাগরণের অগ্রদূত বলা হয়?",
+        "answer": "বেগম রোকেয়া প্রতিকূল সমাজে কুসংস্কার ও বাধার মুখে মেয়েদের শিক্ষার অধিকার প্রতিষ্ঠা করেন এবং বিদ্যালয় খুলে নারী মুক্তির পথ দেখিয়েছিলেন বলে তাঁকে নারী জাগরণের অগ্রদূত বলা হয়।",
+        "marks": 3
+      },
+      {
+        "id": "c4b-s3",
+        "chapterId": "c4-b-l22",
+        "question": "হজরত উমর (রা.) রাতের বেলা ঘুরে ঘুরে প্রজাদের অবস্থা দেখতেন কেন?",
+        "answer": "প্রজাদের কোনো অভাব-অনটন, দুঃখ-কষ্ট বা ক্ষুধার জ্বালা আছে কি না তা সরাসরি নিজে জেনে প্রয়োজনীয় ব্যবস্থা নেওয়ার জন্য তিনি রাতের বেলা ঘুরে বেড়াতেন।",
+        "marks": 3
+      }
+    ],
+    "broadQuestions": [
+      {
+        "id": "c4b-b1",
+        "chapterId": "c4-b-l1",
+        "question": "‘রূপময় বাংলাদেশ’ পাঠ অনুসরণে এ দেশের প্রাকৃতিক সৌন্দর্য ও ঋতুবৈচিত্র্যের বর্ণনা দাও।",
+        "answer": "বাংলাদেশ এক রূপময় ও সুন্দর দেশ। এ দেশে প্রতি দুই মাস পর পর ঋতু বদল হয়। গ্রীষ্মে তীব্র রোদের সাথে রসালো ফল পাকে, বর্ষায় খাল-বিল পানিতে ভরে কদম ফুল ফোটে। শরতের নীল আকাশে সাদা মেঘ ও নদীপাড়ে কাশফুল ফোটে। হেমন্তে সোনালি ধানে মাঠ ভরে যায়। শীতে কুয়াশা ও উত্তুরে ঠান্ডা বাতাস নামে এবং বসন্তে রঙিন ফুলের মেলা বসে ও কোকিল ডাকে। এছাড়া নদী, পাহাড়, সুন্দরবন ও বঙ্গোপসাগর এ দেশের প্রকৃতিকে অনন্য রূপ দিয়েছে।",
+        "marks": 5
+      },
+      {
+        "id": "c4b-b2",
+        "chapterId": "c4-b-l18",
+        "question": "মহীয়সী বেগম রোকেয়ার শিক্ষালাভের প্রচেষ্টা এবং সমাজে নারী শিক্ষায় তাঁর অবদান বর্ণনা করো।",
+        "answer": "তৎকালীন সমাজে মেয়েদের পড়ালেখার কোনো সুযোগ ছিল না। বেগম রোকেয়া রাতের বেলা মোমবাতি জ্বালিয়ে বড় ভাই ইব্রাহীম সাবেরের কাছে গোপনে বাংলা ও ইংরেজি শেখেন। বিয়ের পর স্বামী সৈয়দ সাখাওয়াত হোসেনের প্রেরণায় তিনি লেখালেখি চালিয়ে যান। স্বামীর মৃত্যুর পর তাঁর রেখে যাওয়া অর্থে ভাগলপুরে ও পরবর্তীতে কলকাতায় মেয়েদের জন্য সাখাওয়াত মেমোরিয়াল গার্লস স্কুল প্রতিষ্ঠা করেন। বাড়ি বাড়ি গিয়ে ছাত্রী সংগ্রহ করে তিনি নারী শিক্ষার দ্বার উন্মোচন করেন।",
+        "marks": 5
+      }
+    ],
+    "yuktaborno": [
+      {
+        "id": "c4b-y1",
+        "cluster": "গ্র",
+        "breakdown": "গ + র-ফলা",
+        "word": "গ্রীষ্ম",
+        "sentence": "গ্রীষ্মকালে গাছে গাছে রসালো আম পাকে।",
+        "marks": 2
+      },
+      {
+        "id": "c4b-y2",
+        "cluster": "ষ্ক",
+        "breakdown": "ষ + ক",
+        "word": "পরিষ্কার",
+        "sentence": "আমাদের বিদ্যালয় প্রাঙ্গণ সবসময় পরিষ্কার-পরিচ্ছন্ন রাখা উচিত।",
+        "marks": 2
+      },
+      {
+        "id": "c4b-y3",
+        "cluster": "ন্ধ",
+        "breakdown": "ন + ধ",
+        "word": "অন্ধকার",
+        "sentence": "সূর্য ওঠার সাথে সাথে চারদিকের অন্ধকার দূর হয়ে যায়।",
+        "marks": 2
+      },
+      {
+        "id": "c4b-y4",
+        "cluster": "প্র",
+        "breakdown": "প + র-ফলা",
+        "word": "প্রকৃতি",
+        "sentence": "বাংলার অপরূপ প্রকৃতি আমাদের মন ভরিয়ে দেয়।",
+        "marks": 2
+      }
+    ]
+  },
+  "class-4-english": {
+    "id": "c4-e",
+    "classId": "class-4",
+    "subject": "English",
+    "mcq": [
+      {
+        "id": "c4e-m1",
+        "chapterId": "c4-e-u1",
+        "question": "Where is Fariha from in Unit 1?",
+        "options": [
+          "Sylhet",
+          "Chattogram",
+          "Khulna",
+          "Rajshahi"
+        ],
+        "answer": "Chattogram",
+        "marks": 1
+      },
+      {
+        "id": "c4e-m2",
+        "chapterId": "c4-e-u5",
+        "question": "What is the primary role of the Little Doctor Team in school?",
+        "options": [
+          "Checking basic health and hygiene",
+          "Teaching English",
+          "Driving a school bus",
+          "Cooking school meals"
+        ],
+        "answer": "Checking basic health and hygiene",
+        "marks": 1
+      },
+      {
+        "id": "c4e-m3",
+        "chapterId": "c4-e-u8",
+        "question": "What was Alvi's grandfather's profession?",
+        "options": [
+          "A retired school teacher",
+          "A lawyer",
+          "A banker",
+          "A shopkeeper"
+        ],
+        "answer": "A retired school teacher",
+        "marks": 1
+      },
+      {
+        "id": "c4e-m4",
+        "chapterId": "c4-e-u15",
+        "question": "Which human activity causes severe air pollution?",
+        "options": [
+          "Planting green trees",
+          "Black smoke from vehicles and factories",
+          "Drinking pure water",
+          "Cleaning classrooms"
+        ],
+        "answer": "Black smoke from vehicles and factories",
+        "marks": 1
+      },
+      {
+        "id": "c4e-m5",
+        "chapterId": "c4-e-u16",
+        "question": "Where does Pasang live?",
+        "options": [
+          "In Nepal",
+          "In Bhutan",
+          "In India",
+          "In Bangladesh"
+        ],
+        "answer": "In Nepal",
+        "marks": 1
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "c4e-f1",
+        "chapterId": "c4-e-u1",
+        "sentence": "Fariha and Shuvo are students in Class ____.",
+        "answer": "4",
+        "marks": 1
+      },
+      {
+        "id": "c4e-f2",
+        "chapterId": "c4-e-u5",
+        "sentence": "We must wash our hands with soap before ____ and after using the toilet.",
+        "answer": "meals",
+        "marks": 1
+      },
+      {
+        "id": "c4e-f3",
+        "chapterId": "c4-e-u8",
+        "sentence": "Alvi lives with his ____ in a peaceful village.",
+        "answer": "family",
+        "marks": 1
+      },
+      {
+        "id": "c4e-f4",
+        "chapterId": "c4-e-u14",
+        "sentence": "In the poem 'Tears of the Earth', cutting down trees makes the Earth ____.",
+        "answer": "sad / cry",
+        "marks": 1
+      },
+      {
+        "id": "c4e-f5",
+        "chapterId": "c4-e-u15",
+        "sentence": "Dumping polythene bags into drains causes serious water ____.",
+        "answer": "pollution",
+        "marks": 1
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "c4e-tf1",
+        "chapterId": "c4-e-u1",
+        "statement": "Fariha and Shuvo introduce themselves politely to each other.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c4e-tf2",
+        "chapterId": "c4-e-u5",
+        "statement": "The Little Doctors check height, weight, and fingernails of their peers.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c4e-tf3",
+        "chapterId": "c4-e-u8",
+        "statement": "Alvi's grandfather assists him in his studies and loves gardening.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c4e-tf4",
+        "chapterId": "c4-e-u14",
+        "statement": "The poem 'Tears of the Earth' encourages us to plant more trees to heal the Earth.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c4e-tf5",
+        "chapterId": "c4-e-u16",
+        "statement": "Pasang enjoys walking to school across the mountain paths.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      }
+    ],
+    "matching": {
+      "id": "c4e-mat1",
+      "chapterId": "c4-e-u5",
+      "left": [
+        "(a) Little Doctor",
+        "(b) Soap & Water",
+        "(c) Fingernails",
+        "(d) Healthy habits",
+        "(e) Clean Water"
+      ],
+      "right": [
+        "(1) Essential for washing hands",
+        "(2) Keep us cheerful and strong",
+        "(3) Prevents waterborne diseases",
+        "(4) Inspects health & cleanliness",
+        "(5) Must be kept short and trimmed"
+      ],
+      "marks": 5,
+      "answers": [
+        "(a) Little Doctor — (4) Inspects health & cleanliness",
+        "(b) Soap & Water — (1) Essential for washing hands",
+        "(c) Fingernails — (5) Must be kept short and trimmed",
+        "(d) Healthy habits — (2) Keep us cheerful and strong",
+        "(e) Clean Water — (3) Prevents waterborne diseases"
+      ]
+    },
+    "shortQuestions": [
+      {
+        "id": "c4e-s1",
+        "chapterId": "c4-e-u1",
+        "question": "How do you introduce yourself to a new classmate?",
+        "answer": "Hello! My name is [Name]. I am in Class 4. Nice to meet you!",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s2",
+        "chapterId": "c4-e-u5",
+        "question": "Mention two duties performed by the Little Doctor Team in your school.",
+        "answer": "1. Checking height, weight, and eyesight. 2. Teaching proper handwashing with soap before meals.",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s3",
+        "chapterId": "c4-e-u8",
+        "question": "Who are the family members of Alvi?",
+        "answer": "Alvi lives with his parents, younger sister, and loving grandparents.",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s4",
+        "chapterId": "c4-e-u14",
+        "question": "Why is the Earth weeping in the poem 'Tears of the Earth'?",
+        "answer": "Because humans are cutting down trees indiscriminately and polluting nature.",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s5",
+        "chapterId": "c4-e-u16",
+        "question": "What does Pasang love doing in his free time?",
+        "answer": "Pasang loves playing with his friends and enjoying the scenic beauty of the mountains.",
+        "marks": 2
+      }
+    ],
+    "broadQuestions": [
+      {
+        "id": "c4e-b1",
+        "chapterId": "c4-e-u5",
+        "question": "Write a short composition of 5-7 sentences about 'The Little Doctor Team in My School'.",
+        "answer": "1. In our school, we have an active Little Doctor Team. 2. Students from Class 4 and 5 are selected as members. 3. Every month, they check our height, weight, and eyesight. 4. They teach us to wash hands with soap before meals. 5. They guide us to keep our fingernails clean and short. 6. A local medical doctor trains our little doctors every year. 7. We are very proud of our helpful Little Doctor Team.",
+        "marks": 5
+      },
+      {
+        "id": "c4e-b2",
+        "chapterId": "c4-e-u8",
+        "question": "Write 5-7 sentences about 'My Family'.",
+        "answer": "1. I live in a warm and happy family with six members. 2. My father works hard and my mother takes caring steps for everyone. 3. My grandparents tell us fascinating moral stories every evening. 4. My younger sibling and I go to school together with joy. 5. We always share our meals and spend quality leisure time together. 6. We respect and help each other during difficulties. 7. I am deeply thankful to God for blessed family life.",
+        "marks": 5
+      },
+      {
+        "id": "c4e-b3",
+        "chapterId": "c4-e-u15",
+        "question": "Write 5-7 sentences describing how we can prevent environment pollution.",
+        "answer": "1. We must plant more green trees around our houses and schools. 2. We should never throw plastic packets or bottles into ponds and drains. 3. Dustbins should always be used to dispose of household garbage. 4. We should use bicycles or walk for short trips instead of motorized vehicles. 5. Industries should filter smoke and purify liquid waste before release. 6. Awareness campaigns should be conducted among students. 7. Keeping nature clean keeps all living beings healthy.",
+        "marks": 5
+      }
+    ]
+  },
   "class-4-math": {
-    id: "c4-m",
-    classId: "class-4",
-    subject: "প্রাথমিক গণিত",
-    mcq: [
-      { id: "c4m-m1", chapterId: "c4-m-ch1", question: "৮৭,৬৫,৪৩২ সংখ্যাটিতে ৭ এর স্থানীয় মান কত?", options: ["৭ শত", "৭ হাজার", "৭ অযুত", "৭ লক্ষ"], answer: "৭ লক্ষ", marks: 1 },
-      { id: "c4m-m2", chapterId: "c4-m-ch2", question: "৮৫,০০০ - ৩৫,০০০ = কত?", options: ["৪০,০০০", "৪৫,০০০", "৫০,০০০", "৫৫,০০০"], answer: "৫০,০০০", marks: 1 },
-      { id: "c4m-m3", chapterId: "c4-m-ch3", question: "২৫০ × ২০ = কত?", options: ["২,৫০০", "৪,০০০", "৫,০০০", "১০,০০০"], answer: "৫,০০০", marks: 1 },
-      { id: "c4m-m4", chapterId: "c4-m-ch4", question: "৮,৪০০ ÷ ১০০ = কত?", options: ["৮৪", "৮৪০", "৮", "৮৪০৪"], answer: "৮৪", marks: 1 },
-      { id: "c4m-m5", chapterId: "c4-m-ch5", question: "গাণিতিক বাক্যে খালি ঘরে কোন সংখ্যা বসবে? (১২ + [ ]) × ৪ = ৮০", options: ["৬", "৮", "১০", "১২"], answer: "৮", marks: 1 },
-      { id: "c4m-m6", chapterId: "c4-m-ch6", question: "১২ ও ১৮ এর গরিষ্ঠ সাধারণ গুণনীয়ক (গ.সা.গু) কত?", options: ["২", "৩", "৬", "৩৬"], answer: "৬", marks: 1 },
-      { id: "c4m-m7", chapterId: "c4-m-ch7", question: "নিচের কোনটি প্রকৃত ভগ্নাংশ?", options: ["৩/৫", "৫/৩", "৭/৪", "৯/২"], answer: "৩/৫", marks: 1 },
-      { id: "c4m-m8", chapterId: "c4-m-ch8", question: "০.৭ + ০.৫ = কত?", options: ["১.০", "১.১", "১.২", "০.১২"], answer: "১.২", marks: 1 },
-      { id: "c4m-m9", chapterId: "c4-m-ch9", question: "১ কিলোমিটার = কত মিটার?", options: ["১০০ মিটার", "১০০০ মিটার", "১০,০০০ মিটার", "৫০ মিটার"], answer: "১০০০ মিটার", marks: 1 },
-      { id: "c4m-m10", chapterId: "c4-m-ch10", question: "সমকোণের পরিমাপ কত ডিগ্রি?", options: ["৪৫°", "৬০°", "৯০°", "১৮০°"], answer: "৯০°", marks: 1 }
+    "id": "c4-m",
+    "classId": "class-4",
+    "subject": "প্রাথমিক গণিত",
+    "mcq": [
+      {
+        "id": "c4m-m1",
+        "chapterId": "c4-m-ch1",
+        "question": "৮৭,৬৫,৪৩২ সংখ্যাটিতে ৭ এর স্থানীয় মান কত?",
+        "options": [
+          "৭ শত",
+          "৭ হাজার",
+          "৭ অযুত",
+          "৭ লক্ষ"
+        ],
+        "answer": "৭ লক্ষ",
+        "marks": 1
+      },
+      {
+        "id": "c4m-m2",
+        "chapterId": "c4-m-ch2",
+        "question": "৮৫,০০০ - ৩৫,০০০ = কত?",
+        "options": [
+          "৪০,০০০",
+          "৪৫,০০০",
+          "৫০,০০০",
+          "৫৫,০০০"
+        ],
+        "answer": "৫০,০০০",
+        "marks": 1
+      },
+      {
+        "id": "c4m-m3",
+        "chapterId": "c4-m-ch3",
+        "question": "২৫০ × ২০ = কত?",
+        "options": [
+          "২,৫০০",
+          "৪,০০০",
+          "৫,০০০",
+          "১০,০০০"
+        ],
+        "answer": "৫,০০০",
+        "marks": 1
+      },
+      {
+        "id": "c4m-m4",
+        "chapterId": "c4-m-ch4",
+        "question": "৮,৪০০ ÷ ১০০ = কত?",
+        "options": [
+          "৮৪",
+          "৮৪০",
+          "৮",
+          "৮৪০৪"
+        ],
+        "answer": "৮৪",
+        "marks": 1
+      },
+      {
+        "id": "c4m-m5",
+        "chapterId": "c4-m-ch5",
+        "question": "গাণিতিক বাক্যে খালি ঘরে কোন সংখ্যা বসবে? (১২ + [ ]) × ৪ = ৮০",
+        "options": [
+          "৬",
+          "৮",
+          "১০",
+          "১২"
+        ],
+        "answer": "৮",
+        "marks": 1
+      },
+      {
+        "id": "c4m-m6",
+        "chapterId": "c4-m-ch6",
+        "question": "১২ ও ১৮ এর গরিষ্ঠ সাধারণ গুণনীয়ক (গ.সা.গু) কত?",
+        "options": [
+          "২",
+          "৩",
+          "৬",
+          "৩৬"
+        ],
+        "answer": "৬",
+        "marks": 1
+      },
+      {
+        "id": "c4m-m7",
+        "chapterId": "c4-m-ch7",
+        "question": "নিচের কোনটি প্রকৃত ভগ্নাংশ?",
+        "options": [
+          "৩/৫",
+          "৫/৩",
+          "৭/৪",
+          "৯/২"
+        ],
+        "answer": "৩/৫",
+        "marks": 1
+      },
+      {
+        "id": "c4m-m8",
+        "chapterId": "c4-m-ch8",
+        "question": "০.৭ + ০.৫ = কত?",
+        "options": [
+          "১.০",
+          "১.১",
+          "১.২",
+          "০.১২"
+        ],
+        "answer": "১.২",
+        "marks": 1
+      },
+      {
+        "id": "c4m-m9",
+        "chapterId": "c4-m-ch9",
+        "question": "১ কিলোমিটার = কত মিটার?",
+        "options": [
+          "১০০ মিটার",
+          "১০০০ মিটার",
+          "১০,০০০ মিটার",
+          "৫০ মিটার"
+        ],
+        "answer": "১০০০ মিটার",
+        "marks": 1
+      },
+      {
+        "id": "c4m-m10",
+        "chapterId": "c4-m-ch10",
+        "question": "সমকোণের পরিমাপ কত ডিগ্রি?",
+        "options": [
+          "৪৫°",
+          "৬০°",
+          "৯০°",
+          "১৮০°"
+        ],
+        "answer": "৯০°",
+        "marks": 1
+      }
     ],
-    fillInTheBlanks: [
-      { id: "c4m-f1", chapterId: "c4-m-ch1", sentence: "১০টি দশ হাজার মিলে তৈরি হয় এক ____।", answer: "লক্ষ", marks: 1 },
-      { id: "c4m-f2", chapterId: "c4-m-ch2", sentence: "যে সংখ্যা থেকে অন্য সংখ্যা বিয়োগ করা হয় তাকে ____ বলে।", answer: "বিয়োজ্য", marks: 1 },
-      { id: "c4m-f3", chapterId: "c4-m-ch4", sentence: "ভাজ্য = (ভাজক × ____) + ভাগশেষ।", answer: "ভাগফল", marks: 1 },
-      { id: "c4m-f4", chapterId: "c4-m-ch7", sentence: "যে ভগ্নাংশের লব হরের চেয়ে ছোট তাকে ____ ভগ্নাংশ বলে।", answer: "প্রকৃত", marks: 1 },
-      { id: "c4m-f5", chapterId: "c4-m-ch10", sentence: "ত্রিভুজের তিন কোণের সমষ্টি ____ ডিগ্রি।", answer: "১৮০", marks: 1 }
+    "fillInTheBlanks": [
+      {
+        "id": "c4m-f1",
+        "chapterId": "c4-m-ch1",
+        "sentence": "১০টি দশ হাজার মিলে তৈরি হয় এক ____।",
+        "answer": "লক্ষ",
+        "marks": 1
+      },
+      {
+        "id": "c4m-f2",
+        "chapterId": "c4-m-ch2",
+        "sentence": "যে সংখ্যা থেকে অন্য সংখ্যা বিয়োগ করা হয় তাকে ____ বলে।",
+        "answer": "বিয়োজ্য",
+        "marks": 1
+      },
+      {
+        "id": "c4m-f3",
+        "chapterId": "c4-m-ch4",
+        "sentence": "ভাজ্য = (ভাজক × ____) + ভাগশেষ।",
+        "answer": "ভাগফল",
+        "marks": 1
+      },
+      {
+        "id": "c4m-f4",
+        "chapterId": "c4-m-ch7",
+        "sentence": "যে ভগ্নাংশের লব হরের চেয়ে ছোট তাকে ____ ভগ্নাংশ বলে।",
+        "answer": "প্রকৃত",
+        "marks": 1
+      },
+      {
+        "id": "c4m-f5",
+        "chapterId": "c4-m-ch10",
+        "sentence": "ত্রিভুজের তিন কোণের সমষ্টি ____ ডিগ্রি।",
+        "answer": "১৮০",
+        "marks": 1
+      }
     ],
-    matching: {
-      id: "c4m-mat1",
-      chapterId: "c4-m-ch10",
-      left: ["সমকোণ", "সরলকোণ", "সূক্ষ্মকোণ", "স্থূলকোণ"],
-      right: ["৯০ ডিগ্রি", "১৮০ ডিগ্রি", "৯০ ডিগ্রির চেয়ে কম", "৯০ ডিগ্রির চেয়ে বেশি কিন্তু ১৮০ ডিগ্রির চেয়ে কম"],
-      marks: 4
+    "matching": {
+      "id": "c4m-mat1",
+      "chapterId": "c4-m-ch10",
+      "left": [
+        "(ক) সমকোণ",
+        "(খ) সরলকোণ",
+        "(গ) সূক্ষ্মকোণ",
+        "(ঘ) স্থূলকোণ",
+        "(ঙ) সামান্তরিকের বিপরীত বাহু"
+      ],
+      "right": [
+        "(i) ৯০ ডিগ্রির চেয়ে কম",
+        "(ii) পরস্পর সমান ও সমান্তরাল",
+        "(iii) ৯০ ডিগ্রি",
+        "(iv) ১৮০ ডিগ্রি",
+        "(v) ৯০° থেকে বড় ও ১৮০° থেকে ছোট"
+      ],
+      "marks": 5,
+      "answers": [
+        "(ক) সমকোণ — (iii) ৯০ ডিগ্রি",
+        "(খ) সরলকোণ — (iv) ১৮০ ডিগ্রি",
+        "(গ) সূক্ষ্মকোণ — (i) ৯০ ডিগ্রির চেয়ে কম",
+        "(ঘ) স্থূলকোণ — (v) ৯০° থেকে বড় ও ১৮০° থেকে ছোট",
+        "(ঙ) সামান্তরিকের বিপরীত বাহু — (ii) পরস্পর সমান ও সমান্তরাল"
+      ]
     },
-    shortQuestions: [
-      { id: "c4m-s1", chapterId: "c4-m-ch1", question: "সম্পর্ক প্রতীক (<, >) ব্যবহার করে তুলনা করো: ৯৫,৪২০ [ ] ৯৫,২৪০", answer: "৯৫,৪২০ > ৯৫,২৪০", marks: 3 },
-      { id: "c4m-s2", chapterId: "c4-m-ch5", question: "বন্ধনী ব্যবহারের নিয়ম মেনে হিসাব করো: ২৪ ÷ (৪ + ২) × ৩", answer: "২৪ ÷ (৪ + ২) × ৩ = ২৪ ÷ ৬ × ৩ = ৪ × ৩ = ১২", marks: 3 },
-      { id: "c4m-s3", chapterId: "c4-m-ch6", question: "গ.সা.গু ও ল.সা.গু-এর পূর্ণরূপ লেখো।", answer: "গ.সা.গু = গরিষ্ঠ সাধারণ গুণনীয়ক, ল.সা.গু = লঘিষ্ঠ সাধারণ গুণিতক।", marks: 3 },
-      { id: "c4m-s4", chapterId: "c4-m-ch7", question: "৩/৮ এবং ৫/৮ এর মধ্যে কোনটি বড় এবং কেন?", answer: "৫/৮ বড়; কারণ হর একই হলে যে ভগ্নাংশের লব বড়, সেই ভগ্নাংশটি বড় হয়।", marks: 3 },
-      { id: "c4m-s5", chapterId: "c4-m-ch9", question: "একটি আয়তাকার মেঝের দৈর্ঘ্য ৮ মিটার এবং প্রস্থ ৫ মিটার হলে এর ক্ষেত্রফল কত?", answer: "ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ = ৮ × ৫ = ৪০ বর্গমিটার।", marks: 3 }
+    "shortQuestions": [
+      {
+        "id": "c4m-s1",
+        "chapterId": "c4-m-ch1",
+        "question": "সম্পর্ক প্রতীক (<, >) ব্যবহার করে তুলনা করো: ৯৫,৪২০ [ ] ৯৫,২৪০",
+        "answer": "৯৫,৪২০ > ৯৫,২৪০",
+        "marks": 3
+      },
+      {
+        "id": "c4m-s2",
+        "chapterId": "c4-m-ch5",
+        "question": "বন্ধনী ব্যবহারের নিয়ম মেনে হিসাব করো: ২৪ ÷ (৪ + ২) × ৩",
+        "answer": "২৪ ÷ (৪ + ২) × ৩ = ২৪ ÷ ৬ × ৩ = ৪ × ৩ = ১২",
+        "marks": 3
+      },
+      {
+        "id": "c4m-s3",
+        "chapterId": "c4-m-ch6",
+        "question": "গ.সা.গু ও ল.সা.গু-এর পূর্ণরূপ লেখো।",
+        "answer": "গ.সা.গু = গরিষ্ঠ সাধারণ গুণনীয়ক, ল.সা.গু = লঘিষ্ঠ সাধারণ গুণিতক।",
+        "marks": 3
+      },
+      {
+        "id": "c4m-s4",
+        "chapterId": "c4-m-ch7",
+        "question": "৩/৮ এবং ৫/৮ এর মধ্যে কোনটি বড় এবং কেন?",
+        "answer": "৫/৮ বড়; কারণ হর একই হলে যে ভগ্নাংশের লব বড়, সেই ভগ্নাংশটি বড় হয়।",
+        "marks": 3
+      },
+      {
+        "id": "c4m-s5",
+        "chapterId": "c4-m-ch9",
+        "question": "একটি আয়তাকার মেঝের দৈর্ঘ্য ৮ মিটার এবং প্রস্থ ৫ মিটার হলে এর ক্ষেত্রফল কত?",
+        "answer": "ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ = ৮ × ৫ = ৪০ বর্গমিটার।",
+        "marks": 3
+      }
     ],
-    broadQuestions: [
-      { id: "c4m-b1", chapterId: "c4-m-ch2", question: "একটি গুদামে ৮৫,৭৫০ বস্তা চাল ছিল। প্রথম দিন ১২,৪০০ বস্তা এবং দ্বিতীয় দিন ১৮,৩৫০ বস্তা চাল বিক্রি হলো। গুদামে আর কত বস্তা চাল অবশিষ্ট রইল?", answer: "মোট বিক্রি = ১২,৪০০ + ১৮,৩৫০ = ৩০,৭৫০ বস্তা। গুদামে অবশিষ্ট রইল = ৮৫,৭৫০ - ৩০,৭৫০ = ৫৫,০০০ বস্তা চাল।", marks: 6 },
-      { id: "c4m-b2", chapterId: "c4-m-ch3", question: "একটি বিদ্যালয়ের প্রতিটি শ্রেণিতে ৪৫ জন শিক্ষার্থী আছে। বিদ্যালয়ে মোট ৮টি শ্রেণি থাকলে মোট শিক্ষার্থীর সংখ্যা কত? প্রত্যেক শিক্ষার্থীকে ৬টি করে খাতা দেওয়া হলে মোট কতটি খাতা প্রয়োজন হবে?", answer: "মোট শিক্ষার্থী = ৪৫ × ৮ = ৩৬০ জন। মোট খাতা = ৩৬০ × ৬ = ২,১৬০টি খাতা প্রয়োজন।", marks: 6 },
-      { id: "c4m-b3", chapterId: "c4-m-ch6", question: "একটি পরিবারে ১২টি আপেল ও ১৮টি কমলা আছে। কোনো ফল না কেটে সর্বোচ্চ কতজন শিশুর মধ্যে ফলগুলো সমানভাবে ভাগ করে দেওয়া যাবে? প্রত্যেকে কয়টি করে আপেল ও কমলা পাবে?", answer: "১২ ও ১৮ এর গ.সা.গু = ৬। সুতরাং সর্বোচ্চ ৬ জন শিশুর মধ্যে সমানভাবে ভাগ করে দেওয়া যাবে। প্রত্যেকে আপেল পাবে = ১২ ÷ ৬ = ২টি এবং কমলা পাবে = ১৮ ÷ ৬ = ৩টি।", marks: 6 },
-      { id: "c4m-b4", chapterId: "c4-m-ch10", question: "চিত্রসহ সমকোণী ত্রিভুজ ও স্থূলকোণী ত্রিভুজের সংজ্ঞা ও বৈশিষ্ট্য লেখো।", answer: "১. সমকোণী ত্রিভুজ: যে ত্রিভুজের একটি কোণ সমকোণ (৯০°), তাকে সমকোণী ত্রিভুজ বলে। ২. স্থূলকোণী ত্রিভুজ: যে ত্রিভুজের একটি কোণ স্থূলকোণ (৯০° এর চেয়ে বড় কিন্তু ১৮০° এর চেয়ে ছোট), তাকে স্থূলকোণী ত্রিভুজ বলে।", marks: 6 }
+    "broadQuestions": [
+      {
+        "id": "c4m-b1",
+        "chapterId": "c4-m-ch2",
+        "question": "একটি গুদামে ৮৫,৭৫০ বস্তা চাল ছিল। প্রথম দিন ১২,৪০০ বস্তা এবং দ্বিতীয় দিন ১৮,৩৫০ বস্তা চাল বিক্রি হলো। গুদামে আর কত বস্তা চাল অবশিষ্ট রইল?",
+        "answer": "মোট বিক্রি = ১২,৪০০ + ১৮,৩৫০ = ৩০,৭৫০ বস্তা। গুদামে অবশিষ্ট রইল = ৮৫,৭৫০ - ৩০,৭৫০ = ৫৫,০০০ বস্তা চাল।",
+        "marks": 6
+      },
+      {
+        "id": "c4m-b2",
+        "chapterId": "c4-m-ch3",
+        "question": "একটি বিদ্যালয়ের প্রতিটি শ্রেণিতে ৪৫ জন শিক্ষার্থী আছে। বিদ্যালয়ে মোট ৮টি শ্রেণি থাকলে মোট শিক্ষার্থীর সংখ্যা কত? প্রত্যেক শিক্ষার্থীকে ৬টি করে খাতা দেওয়া হলে মোট কতটি খাতা প্রয়োজন হবে?",
+        "answer": "মোট শিক্ষার্থী = ৪৫ × ৮ = ৩৬০ জন। মোট খাতা = ৩৬০ × ৬ = ২,১৬০টি খাতা প্রয়োজন।",
+        "marks": 6
+      },
+      {
+        "id": "c4m-b3",
+        "chapterId": "c4-m-ch6",
+        "question": "একটি পরিবারে ১২টি আপেল ও ১৮টি কমলা আছে। কোনো ফল না কেটে সর্বোচ্চ কতজন শিশুর মধ্যে ফলগুলো সমানভাবে ভাগ করে দেওয়া যাবে? প্রত্যেকে কয়টি করে আপেল ও কমলা পাবে?",
+        "answer": "১২ ও ১৮ এর গ.সা.গু = ৬। সুতরাং সর্বোচ্চ ৬ জন শিশুর মধ্যে সমানভাবে ভাগ করে দেওয়া যাবে। প্রত্যেকে আপেল পাবে = ১২ ÷ ৬ = ২টি এবং কমলা পাবে = ১৮ ÷ ৬ = ৩টি।",
+        "marks": 6
+      },
+      {
+        "id": "c4m-b4",
+        "chapterId": "c4-m-ch10",
+        "question": "চিত্রসহ সমকোণী ত্রিভুজ ও স্থূলকোণী ত্রিভুজের সংজ্ঞা ও বৈশিষ্ট্য লেখো।",
+        "answer": "১. সমকোণী ত্রিভুজ: যে ত্রিভুজের একটি কোণ সমকোণ (৯০°), তাকে সমকোণী ত্রিভুজ বলে। ২. স্থূলকোণী ত্রিভুজ: যে ত্রিভুজের একটি কোণ স্থূলকোণ (৯০° এর চেয়ে বড় কিন্তু ১৮০° এর চেয়ে ছোট), তাকে স্থূলকোণী ত্রিভুজ বলে।",
+        "marks": 6
+      }
     ]
   },
-
   "class-4-science": {
-    id: "c4-s",
-    classId: "class-4",
-    subject: "প্রাথমিক বিজ্ঞান",
-    mcq: [
-      { id: "c4s-m1", chapterId: "c4-s-ch1", question: "উদ্ভিদ নিজের খাদ্য তৈরির জন্য বায়ু থেকে সরাসরি কোন গ্যাস গ্রহণ করে?", options: ["অক্সিজেন", "কার্বন ডাই-অক্সাইড", "নাইট্রোজেন", "মিথেন"], answer: "কার্বন ডাই-অক্সাইড", marks: 1 },
-      { id: "c4s-m2", chapterId: "c4-s-ch2", question: "কোন ভিটামিনের অভাবে রাতকানা রোগ হয়?", options: ["ভিটামিন এ", "ভিটামিন বি", "ভিটামিন সি", "ভিটামিন ডি"], answer: "ভিটামিন এ", marks: 1 },
-      { id: "c4s-m3", chapterId: "c4-s-ch3", question: "শরীরের কোনো অংশ আগুনে পুড়ে গেলে তৎক্ষণাৎ কী করা উচিত?", options: ["তাজা ঠান্ডা পানি অন্তত ১০ মিনিট ঢালা", "তুলা দিয়ে চেপে ধরা", "তেল মালিশ করা", "বরফ ঘষা"], answer: "তাজা ঠান্ডা পানি অন্তত ১০ মিনিট ঢালা", marks: 1 },
-      { id: "c4s-m4", chapterId: "c4-s-ch4", question: "পদার্থের যে অবস্থায় নির্দিষ্ট আয়তন আছে কিন্তু নির্দিষ্ট আকার নেই তাকে কী বলে?", options: ["কঠিন", "তরল", "বায়বীয়", "প্লাজমা"], answer: "তরল", marks: 1 },
-      { id: "c4s-m5", chapterId: "c4-s-ch5", question: "পৃথিবীতে সকল শক্তির মূল উৎস কোনটি?", options: ["সূর্য", "চাঁদ", "বিদ্যুৎ", "বায়ুপ্রবাহ"], answer: "সূর্য", marks: 1 }
+    "id": "c4-s",
+    "classId": "class-4",
+    "subject": "প্রাথমিক বিজ্ঞান",
+    "mcq": [
+      {
+        "id": "c4s-m1",
+        "chapterId": "c4-s-ch1",
+        "question": "উদ্ভিদ নিজের খাদ্য তৈরির জন্য বায়ু থেকে সরাসরি কোন গ্যাস গ্রহণ করে?",
+        "options": [
+          "অক্সিজেন",
+          "কার্বন ডাই-অক্সাইড",
+          "নাইট্রোজেন",
+          "মিথেন"
+        ],
+        "answer": "কার্বন ডাই-অক্সাইড",
+        "marks": 1
+      },
+      {
+        "id": "c4s-m2",
+        "chapterId": "c4-s-ch2",
+        "question": "কোন ভিটামিনের অভাবে রাতকানা রোগ হয়?",
+        "options": [
+          "ভিটামিন এ",
+          "ভিটামিন বি",
+          "ভিটামিন সি",
+          "ভিটামিন ডি"
+        ],
+        "answer": "ভিটামিন এ",
+        "marks": 1
+      },
+      {
+        "id": "c4s-m3",
+        "chapterId": "c4-s-ch3",
+        "question": "শরীরের কোনো অংশ আগুনে পুড়ে গেলে তৎক্ষণাৎ কী করা উচিত?",
+        "options": [
+          "তাজা ঠান্ডা পানি অন্তত ১০ মিনিট ঢালা",
+          "তুলা দিয়ে চেপে ধরা",
+          "তেল মালিশ করা",
+          "বরফ ঘষা"
+        ],
+        "answer": "তাজা ঠান্ডা পানি অন্তত ১০ মিনিট ঢালা",
+        "marks": 1
+      },
+      {
+        "id": "c4s-m4",
+        "chapterId": "c4-s-ch4",
+        "question": "পদার্থের যে অবস্থায় নির্দিষ্ট আয়তন আছে কিন্তু নির্দিষ্ট আকার নেই তাকে কী বলে?",
+        "options": [
+          "কঠিন",
+          "তরল",
+          "বায়বীয়",
+          "প্লাজমা"
+        ],
+        "answer": "তরল",
+        "marks": 1
+      },
+      {
+        "id": "c4s-m5",
+        "chapterId": "c4-s-ch5",
+        "question": "পৃথিবীতে সকল শক্তির মূল উৎস কোনটি?",
+        "options": [
+          "সূর্য",
+          "চাঁদ",
+          "বিদ্যুৎ",
+          "বায়ুপ্রবাহ"
+        ],
+        "answer": "সূর্য",
+        "marks": 1
+      }
     ],
-    fillInTheBlanks: [
-      { id: "c4s-f1", chapterId: "c4-s-ch1", sentence: "উদ্ভিদের বংশবৃদ্ধির স্বাভাবিক প্রক্রিয়াকে ____ বলে।", answer: "প্রজনন", marks: 1 },
-      { id: "c4s-f2", chapterId: "c4-s-ch2", sentence: "সূর্যের আলো আমাদের ত্বকে ভিটামিন ____ তৈরিতে সহায়তা করে।", answer: "ডি", marks: 1 },
-      { id: "c4s-f3", chapterId: "c4-s-ch4", sentence: "যার নির্দিষ্ট ভর আছে এবং স্থান দখল করে তাকে ____ বলে।", answer: "পদার্থ", marks: 1 },
-      { id: "c4s-f4", chapterId: "c4-s-ch5", sentence: "কাজ করার সামর্থ্যকে ____ বলে।", answer: "শক্তি", marks: 1 },
-      { id: "c4s-f5", chapterId: "c4-s-ch7", sentence: "সূর্যের আলো ও বায়ুপ্রবাহ হলো ____ প্রাকৃতিক সম্পদ।", answer: "নবায়নযোগ্য", marks: 1 }
+    "fillInTheBlanks": [
+      {
+        "id": "c4s-f1",
+        "chapterId": "c4-s-ch1",
+        "sentence": "উদ্ভিদের বংশবৃদ্ধির স্বাভাবিক প্রক্রিয়াকে ____ বলে।",
+        "answer": "প্রজনন",
+        "marks": 1
+      },
+      {
+        "id": "c4s-f2",
+        "chapterId": "c4-s-ch2",
+        "sentence": "সূর্যের আলো আমাদের ত্বকে ভিটামিন ____ তৈরিতে সহায়তা করে।",
+        "answer": "ডি",
+        "marks": 1
+      },
+      {
+        "id": "c4s-f3",
+        "chapterId": "c4-s-ch4",
+        "sentence": "যার নির্দিষ্ট ভর আছে এবং স্থান দখল করে তাকে ____ বলে।",
+        "answer": "পদার্থ",
+        "marks": 1
+      },
+      {
+        "id": "c4s-f4",
+        "chapterId": "c4-s-ch5",
+        "sentence": "কাজ করার সামর্থ্যকে ____ বলে।",
+        "answer": "শক্তি",
+        "marks": 1
+      },
+      {
+        "id": "c4s-f5",
+        "chapterId": "c4-s-ch7",
+        "sentence": "সূর্যের আলো ও বায়ুপ্রবাহ হলো ____ প্রাকৃতিক সম্পদ।",
+        "answer": "নবায়নযোগ্য",
+        "marks": 1
+      }
     ],
-    trueFalse: [
-      { id: "c4s-tf1", chapterId: "c4-s-ch1", statement: "উদ্ভিদ সালোকসংশ্লেষণ প্রক্রিয়ায় নিজের খাদ্য নিজেই তৈরি করে।", isTrue: true, answer: "True", marks: 1 },
-      { id: "c4s-tf2", chapterId: "c4-s-ch2", statement: "ভিটামিন 'সি'-এর অভাবে দাঁতের মাড়ি দিয়ে রক্ত পড়ার স্কার্ভি রোগ হয়।", isTrue: true, answer: "True", marks: 1 },
-      { id: "c4s-tf3", chapterId: "c4-s-ch3", statement: "পানিতে ডোবা ব্যক্তিকে উদ্ধারের পর পেট থেকে জোর করে পানি বের করতে হয়।", isTrue: false, answer: "False (শ্বাস-প্রশ্বাস চালুর জন্য মুখে মুখ দিয়ে কৃত্রিম শ্বাস দিতে হয়)", marks: 1 },
-      { id: "c4s-tf4", chapterId: "c4-s-ch5", statement: "বিদ্যুৎ শক্তি দিয়ে আমরা ফ্যান ও বাতি চালাই।", isTrue: true, answer: "True", marks: 1 },
-      { id: "c4s-tf5", chapterId: "c4-s-ch8", statement: "পৃথিবী সূর্যের চারদিকে একবার ঘুরে আসতে প্রায় ৩৬৫ দিন ৬ ঘণ্টা সময় নেয়।", isTrue: true, answer: "True", marks: 1 }
+    "trueFalse": [
+      {
+        "id": "c4s-tf1",
+        "chapterId": "c4-s-ch1",
+        "statement": "উদ্ভিদ সালোকসংশ্লেষণ প্রক্রিয়ায় নিজের খাদ্য নিজেই তৈরি করে।",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c4s-tf2",
+        "chapterId": "c4-s-ch2",
+        "statement": "ভিটামিন 'সি'-এর অভাবে দাঁতের মাড়ি দিয়ে রক্ত পড়ার স্কার্ভি রোগ হয়।",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c4s-tf3",
+        "chapterId": "c4-s-ch3",
+        "statement": "পানিতে ডোবা ব্যক্তিকে উদ্ধারের পর পেট থেকে জোর করে পানি বের করতে হয়।",
+        "isTrue": false,
+        "answer": "False (শ্বাস-প্রশ্বাস চালুর জন্য মুখে মুখ দিয়ে কৃত্রিম শ্বাস দিতে হয়)",
+        "marks": 1
+      },
+      {
+        "id": "c4s-tf4",
+        "chapterId": "c4-s-ch5",
+        "statement": "বিদ্যুৎ শক্তি দিয়ে আমরা ফ্যান ও বাতি চালাই।",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c4s-tf5",
+        "chapterId": "c4-s-ch8",
+        "statement": "পৃথিবী সূর্যের চারদিকে একবার ঘুরে আসতে প্রায় ৩৬৫ দিন ৬ ঘণ্টা সময় নেয়।",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      }
     ],
-    matching: {
-      id: "c4s-mat1",
-      chapterId: "c4-s-ch2",
-      left: ["ভিটামিন এ", "ভিটামিন সি", "ভিটামিন ডি", "লৌহ বা আয়রন"],
-      right: ["রাতকানা রোগ প্রতিরোধ করে", "দাঁতের মাড়ি সুস্থ রাখে", "হাড় ও দাঁত মজবুত করে", "রক্তস্বল্পতা দূর করে"],
-      marks: 4
+    "matching": {
+      "id": "c4s-mat1",
+      "chapterId": "c4-s-ch2",
+      "left": [
+        "(ক) ভিটামিন এ",
+        "(খ) ভিটামিন সি",
+        "(গ) ভিটামিন ডি",
+        "(ঘ) লৌহ বা আয়রন",
+        "(ঙ) আয়োডিন"
+      ],
+      "right": [
+        "(i) দাঁতের মাড়ি সুস্থ রাখে",
+        "(ii) রক্তস্বল্পতা দূর করে",
+        "(iii) গলগণ্ড রোগ প্রতিরোধ করে",
+        "(iv) রাতকানা রোগ প্রতিরোধ করে",
+        "(v) হাড় ও দাঁত মজবুত করে"
+      ],
+      "marks": 5,
+      "answers": [
+        "(ক) ভিটামিন এ — (iv) রাতকানা রোগ প্রতিরোধ করে",
+        "(খ) ভিটামিন সি — (i) দাঁতের মাড়ি সুস্থ রাখে",
+        "(গ) ভিটামিন ডি — (v) হাড় ও দাঁত মজবুত করে",
+        "(ঘ) লৌহ বা আয়রন — (ii) রক্তস্বল্পতা দূর করে",
+        "(ঙ) আয়োডিন — (iii) গলগণ্ড রোগ প্রতিরোধ করে"
+      ]
     },
-    shortQuestions: [
-      { id: "c4s-s1", chapterId: "c4-s-ch1", question: "উদ্ভিদের খাদ্য তৈরির জন্য কী কী উপাদান প্রয়োজন?", answer: "১. সূর্যের আলো, ২. বাতাস থেকে কার্বন ডাই-অক্সাইড এবং ৩. মাটি থেকে পানি ও খনিজ লবণ।", marks: 3 },
-      { id: "c4s-s2", chapterId: "c4-s-ch2", question: "সুষম খাদ্যের প্রধান উপাদান কয়টি ও কী কী?", answer: "প্রধান উপাদান ৬টি: শর্করা, আমিষ, স্নেহ বা চর্বি, ভিটামিন, খনিজ লবণ এবং পানি।", marks: 3 },
-      { id: "c4s-s3", chapterId: "c4-s-ch3", question: "শরীরের কোনো অংশ আগুনে পুড়ে গেলে তৎক্ষণাৎ করণীয় দুটি কাজ লেখো।", answer: "১. সাথে সাথে পরিষ্কার ঠান্ডা পানি অন্তত ১০ মিনিট ঢালতে হবে। ২. ফোস্কা পড়লে তা গলানো যাবে না এবং পরিষ্কার কাপড়ে ঢেকে চিকিৎসকের কাছে নিতে হবে।", marks: 3 },
-      { id: "c4s-s4", chapterId: "c4-s-ch4", question: "পদার্থের তিনটি অবস্থার নাম ও গঠন বৈশিষ্ট্য সংক্ষেপে লেখো।", answer: "কঠিন (কণাগুলো খুব ঘন সন্নিবিষ্ট), তরল (কণাগুলো কিছুটা আলগা ও প্রবাহিত হয়), এবং বায়বীয় (কণাগুলো অনেক দূরে ও মুক্ত)।", marks: 3 },
-      { id: "c4s-s5", chapterId: "c4-s-ch7", question: "নবায়নযোগ্য প্রাকৃতিক সম্পদ কাকে বলে? দুটি উদাহরণ দাও।", answer: "যেসব প্রাকৃতিক সম্পদ ব্যবহার করলেও নিঃশেষ হয়ে যায় না এবং বারবার ব্যবহার করা যায়, তাদের নবায়নযোগ্য সম্পদ বলে। যেমন: সূর্যের আলো ও বায়ুপ্রবাহ।", marks: 3 }
+    "shortQuestions": [
+      {
+        "id": "c4s-s1",
+        "chapterId": "c4-s-ch1",
+        "question": "উদ্ভিদের খাদ্য তৈরির জন্য কী কী উপাদান প্রয়োজন?",
+        "answer": "১. সূর্যের আলো, ২. বাতাস থেকে কার্বন ডাই-অক্সাইড এবং ৩. মাটি থেকে পানি ও খনিজ লবণ।",
+        "marks": 3
+      },
+      {
+        "id": "c4s-s2",
+        "chapterId": "c4-s-ch2",
+        "question": "সুষম খাদ্যের প্রধান উপাদান কয়টি ও কী কী?",
+        "answer": "প্রধান উপাদান ৬টি: শর্করা, আমিষ, স্নেহ বা চর্বি, ভিটামিন, খনিজ লবণ এবং পানি।",
+        "marks": 3
+      },
+      {
+        "id": "c4s-s3",
+        "chapterId": "c4-s-ch3",
+        "question": "শরীরের কোনো অংশ আগুনে পুড়ে গেলে তৎক্ষণাৎ করণীয় দুটি কাজ লেখো।",
+        "answer": "১. সাথে সাথে পরিষ্কার ঠান্ডা পানি অন্তত ১০ মিনিট ঢালতে হবে। ২. ফোস্কা পড়লে তা গলানো যাবে না এবং পরিষ্কার কাপড়ে ঢেকে চিকিৎসকের কাছে নিতে হবে।",
+        "marks": 3
+      },
+      {
+        "id": "c4s-s4",
+        "chapterId": "c4-s-ch4",
+        "question": "পদার্থের তিনটি অবস্থার নাম ও গঠন বৈশিষ্ট্য সংক্ষেপে লেখো।",
+        "answer": "কঠিন (কণাগুলো খুব ঘন সন্নিবিষ্ট), তরল (কণাগুলো কিছুটা আলগা ও প্রবাহিত হয়), এবং বায়বীয় (কণাগুলো অনেক দূরে ও মুক্ত)।",
+        "marks": 3
+      },
+      {
+        "id": "c4s-s5",
+        "chapterId": "c4-s-ch7",
+        "question": "নবায়নযোগ্য প্রাকৃতিক সম্পদ কাকে বলে? দুটি উদাহরণ দাও।",
+        "answer": "যেসব প্রাকৃতিক সম্পদ ব্যবহার করলেও নিঃশেষ হয়ে যায় না এবং বারবার ব্যবহার করা যায়, তাদের নবায়নযোগ্য সম্পদ বলে। যেমন: সূর্যের আলো ও বায়ুপ্রবাহ।",
+        "marks": 3
+      }
     ],
-    broadQuestions: [
-      { id: "c4s-b1", chapterId: "c4-s-ch2", question: "সুষম খাদ্য কাকে বলে? সুষম খাদ্য নিয়মিত গ্রহণের গুরুত্ব ৫টি বাক্যে লেখো।", answer: "যে খাদ্যে খাদ্যের ছয়টি উপাদানই সঠিক অনুপাতে উপস্থিত থাকে তাকে সুষম খাদ্য বলে। গুরুত্ব: ১. এটি দেহের যথাযথ বৃদ্ধি নিশ্চিত করে। ২. রোগ প্রতিরোধ ক্ষমতা বাড়িয়ে সুস্থ রাখে। ৩. কাজ করার প্রয়োজনীয় শক্তি জোগায়। ৪. মেধার বিকাশ ও মনোযোগ বৃদ্ধিতে সহায়তা করে। ৫. অপুষ্টিজনিত মারাত্মক রোগব্যাধি থেকে শরীরকে সুরক্ষা দেয়।", marks: 6 },
-      { id: "c4s-b2", chapterId: "c4-s-ch5", question: "শক্তির রূপান্তর কাকে বলে? বিদ্যুৎ শক্তি কীভাবে আলো ও তাপ শক্তিতে রূপান্তরিত হয় ব্যাখ্যা করো।", answer: "শক্তি এক রূপ থেকে অন্য রূপে পরিবর্তিত হওয়াকে শক্তির রূপান্তর বলে। যেমন: যখন আমরা বৈদ্যুতিক সুইচে চাপ দিয়ে বাল্ব জ্বালাই, তখন তারের মধ্য দিয়ে প্রবাহিত বিদ্যুৎ শক্তি বাল্বের ফিলামেন্টে গিয়ে আলোক শক্তি ও তাপ শক্তিতে রূপান্তরিত হয়। এভাবে বিদ্যুৎ শক্তি থেকে আমরা আলো ও উত্তাপ পাই।", marks: 6 },
-      { id: "c4s-b3", chapterId: "c4-s-ch7", question: "প্রাকৃতিক সম্পদ সংরক্ষণের প্রয়োজনীয়তা এবং সম্পদ সংরক্ষণে আমাদের তিনটি করণীয় লেখো।", answer: "প্রাকৃতিক সম্পদের সঠিক সংরক্ষণ আমাদের ভবিষ্যৎ বংশধরদের বেঁচে থাকার জন্য অপরিহার্য। করণীয়: ১. বিনা প্রয়োজনে বৈদ্যুতিক বাতি ও ফ্যান বন্ধ রাখা। ২. রান্নার পর গ্যাসের চুলা এবং ব্যবহারের পর পানির কল সাথে সাথে বন্ধ করা। ৩. কাগজের অপচয় রোধ করা এবং বৃক্ষরোপণ বাড়ানো।", marks: 6 }
+    "broadQuestions": [
+      {
+        "id": "c4s-b1",
+        "chapterId": "c4-s-ch2",
+        "question": "সুষম খাদ্য কাকে বলে? সুষম খাদ্য নিয়মিত গ্রহণের গুরুত্ব ৫টি বাক্যে লেখো।",
+        "answer": "যে খাদ্যে খাদ্যের ছয়টি উপাদানই সঠিক অনুপাতে উপস্থিত থাকে তাকে সুষম খাদ্য বলে। গুরুত্ব: ১. এটি দেহের যথাযথ বৃদ্ধি নিশ্চিত করে। ২. রোগ প্রতিরোধ ক্ষমতা বাড়িয়ে সুস্থ রাখে। ৩. কাজ করার প্রয়োজনীয় শক্তি জোগায়। ৪. মেধার বিকাশ ও মনোযোগ বৃদ্ধিতে সহায়তা করে। ৫. অপুষ্টিজনিত মারাত্মক রোগব্যাধি থেকে শরীরকে সুরক্ষা দেয়।",
+        "marks": 6
+      },
+      {
+        "id": "c4s-b2",
+        "chapterId": "c4-s-ch5",
+        "question": "শক্তির রূপান্তর কাকে বলে? বিদ্যুৎ শক্তি কীভাবে আলো ও তাপ শক্তিতে রূপান্তরিত হয় ব্যাখ্যা করো।",
+        "answer": "শক্তি এক রূপ থেকে অন্য রূপে পরিবর্তিত হওয়াকে শক্তির রূপান্তর বলে। যেমন: যখন আমরা বৈদ্যুতিক সুইচে চাপ দিয়ে বাল্ব জ্বালাই, তখন তারের মধ্য দিয়ে প্রবাহিত বিদ্যুৎ শক্তি বাল্বের ফিলামেন্টে গিয়ে আলোক শক্তি ও তাপ শক্তিতে রূপান্তরিত হয়। এভাবে বিদ্যুৎ শক্তি থেকে আমরা আলো ও উত্তাপ পাই।",
+        "marks": 6
+      },
+      {
+        "id": "c4s-b3",
+        "chapterId": "c4-s-ch7",
+        "question": "প্রাকৃতিক সম্পদ সংরক্ষণের প্রয়োজনীয়তা এবং সম্পদ সংরক্ষণে আমাদের তিনটি করণীয় লেখো।",
+        "answer": "প্রাকৃতিক সম্পদের সঠিক সংরক্ষণ আমাদের ভবিষ্যৎ বংশধরদের বেঁচে থাকার জন্য অপরিহার্য। করণীয়: ১. বিনা প্রয়োজনে বৈদ্যুতিক বাতি ও ফ্যান বন্ধ রাখা। ২. রান্নার পর গ্যাসের চুলা এবং ব্যবহারের পর পানির কল সাথে সাথে বন্ধ করা। ৩. কাগজের অপচয় রোধ করা এবং বৃক্ষরোপণ বাড়ানো।",
+        "marks": 6
+      }
     ]
   },
-
   "class-4-bgs": {
-    id: "c4-bgs",
-    classId: "class-4",
-    subject: "বাংলাদেশ ও বিশ্বপরিচয়",
-    mcq: [
-      { id: "c4bgs-m1", chapterId: "c4-bgs-ch1", question: "আমাদের প্রাকৃতিক পরিবেশের প্রধান উপাদান কোনটি?", options: ["মাটি, পানি ও বাতাস", "ঘরবাড়ি", "রাস্তাঘাট", "সেতু"], answer: "মাটি, পানি ও বাতাস", marks: 1 },
-      { id: "c4bgs-m2", chapterId: "c4-bgs-ch2", question: "ধর্ম যার যার, উৎসব সবার—এটি সমাজে কী বৃদ্ধি করে?", options: ["সাম্প্রদায়িক সম্প্রীতি", "বিভেদ", "অসহিষ্ণুতা", "হিংসা"], answer: "সাম্প্রদায়িক সম্প্রীতি", marks: 1 },
-      { id: "c4bgs-m3", chapterId: "c4-bgs-ch4", question: "গারো জনগোষ্ঠীর প্রধান ধর্মীয় ও সামাজিক উৎসবের নাম কী?", options: ["ওয়ানগালা", "বিঝু", "সাংগ্রাই", "বৈসাবি"], answer: "ওয়ানগালা", marks: 1 },
-      { id: "c4bgs-m4", chapterId: "c4-bgs-ch5", question: "১৯৭১ সালের মহান মুক্তিযুদ্ধে সর্বাধিনায়ক কে ছিলেন?", options: ["বঙ্গবন্ধু শেখ মুজিবুর রহমান", "জেনারেল এম এ জি ওসমানী", "তাজউদ্দীন আহমদ", "সৈয়দ নজরুল ইসলাম"], answer: "বঙ্গবন্ধু শেখ মুজিবুর রহমান", marks: 1 },
-      { id: "c4bgs-m5", chapterId: "c4-bgs-ch8", question: "রাস্তা পারাপারের সময় আমাদের সবসময় কী ব্যবহার করা উচিত?", options: ["জেব্রা ক্রসিং ও ফুটওভার ব্রিজ", "রাস্তার মাঝখান দিয়ে দৌড় দেওয়া", "গাড়ির সামনে দিয়ে যাওয়া", "রেললাইন ধরে হাঁটা"], answer: "জেব্রা ক্রসিং ও ফুটওভার ব্রিজ", marks: 1 }
+    "id": "c4-bgs",
+    "classId": "class-4",
+    "subject": "বাংলাদেশ ও বিশ্বপরিচয়",
+    "mcq": [
+      {
+        "id": "c4bgs-m1",
+        "chapterId": "c4-bgs-ch1",
+        "question": "আমাদের প্রাকৃতিক পরিবেশের প্রধান উপাদান কোনটি?",
+        "options": [
+          "মাটি, পানি ও বাতাস",
+          "ঘরবাড়ি",
+          "রাস্তাঘাট",
+          "সেতু"
+        ],
+        "answer": "মাটি, পানি ও বাতাস",
+        "marks": 1
+      },
+      {
+        "id": "c4bgs-m2",
+        "chapterId": "c4-bgs-ch2",
+        "question": "ধর্ম যার যার, উৎসব সবার—এটি সমাজে কী বৃদ্ধি করে?",
+        "options": [
+          "সাম্প্রদায়িক সম্প্রীতি",
+          "বিভেদ",
+          "অসহিষ্ণুতা",
+          "হিংসা"
+        ],
+        "answer": "সাম্প্রদায়িক সম্প্রীতি",
+        "marks": 1
+      },
+      {
+        "id": "c4bgs-m3",
+        "chapterId": "c4-bgs-ch4",
+        "question": "গারো জনগোষ্ঠীর প্রধান ধর্মীয় ও সামাজিক উৎসবের নাম কী?",
+        "options": [
+          "ওয়ানগালা",
+          "বিঝু",
+          "সাংগ্রাই",
+          "বৈসাবি"
+        ],
+        "answer": "ওয়ানগালা",
+        "marks": 1
+      },
+      {
+        "id": "c4bgs-m4",
+        "chapterId": "c4-bgs-ch5",
+        "question": "১৯৭১ সালের মহান মুক্তিযুদ্ধে সর্বাধিনায়ক কে ছিলেন?",
+        "options": [
+          "বঙ্গবন্ধু শেখ মুজিবুর রহমান",
+          "জেনারেল এম এ জি ওসমানী",
+          "তাজউদ্দীন আহমদ",
+          "সৈয়দ নজরুল ইসলাম"
+        ],
+        "answer": "বঙ্গবন্ধু শেখ মুজিবুর রহমান",
+        "marks": 1
+      },
+      {
+        "id": "c4bgs-m5",
+        "chapterId": "c4-bgs-ch8",
+        "question": "রাস্তা পারাপারের সময় আমাদের সবসময় কী ব্যবহার করা উচিত?",
+        "options": [
+          "জেব্রা ক্রসিং ও ফুটওভার ব্রিজ",
+          "রাস্তার মাঝখান দিয়ে দৌড় দেওয়া",
+          "গাড়ির সামনে দিয়ে যাওয়া",
+          "রেললাইন ধরে হাঁটা"
+        ],
+        "answer": "জেব্রা ক্রসিং ও ফুটওভার ব্রিজ",
+        "marks": 1
+      }
     ],
-    fillInTheBlanks: [
-      { id: "c4bgs-f1", chapterId: "c4-bgs-ch3", sentence: "ছেলে ও মেয়ে উভয়েই পরিবারের সমান গুরুত্বপূর্ণ ____।", answer: "সদস্য", marks: 1 },
-      { id: "c4bgs-f2", chapterId: "c4-bgs-ch5", sentence: "১৯৭১ সালের ____ মার্চ মুক্তিযুদ্ধ শুরু হয়।", answer: "২৬", marks: 1 },
-      { id: "c4bgs-f3", chapterId: "c4-bgs-ch8", sentence: "আইন মান্য করা প্রত্যেক নাগরিকের অন্যতম প্রধান ____।", answer: "দায়িত্ব বা কর্তব্য", marks: 1 },
-      { id: "c4bgs-f4", chapterId: "c4-bgs-ch10", sentence: "বাংলাদেশের রাজধানী ঢাকা ____ নদীর তীরে অবস্থিত।", answer: "বুড়িগঙ্গা", marks: 1 },
-      { id: "c4bgs-f5", chapterId: "c4-bgs-ch14", sentence: "বন্যা ও ঘূর্ণিঝড় হলো আমাদের দেশের প্রধান দুটি ____ দুর্যোগ।", answer: "প্রাকৃতিক", marks: 1 }
+    "fillInTheBlanks": [
+      {
+        "id": "c4bgs-f1",
+        "chapterId": "c4-bgs-ch3",
+        "sentence": "ছেলে ও মেয়ে উভয়েই পরিবারের সমান গুরুত্বপূর্ণ ____।",
+        "answer": "সদস্য",
+        "marks": 1
+      },
+      {
+        "id": "c4bgs-f2",
+        "chapterId": "c4-bgs-ch5",
+        "sentence": "১৯৭১ সালের ____ মার্চ মুক্তিযুদ্ধ শুরু হয়।",
+        "answer": "২৬",
+        "marks": 1
+      },
+      {
+        "id": "c4bgs-f3",
+        "chapterId": "c4-bgs-ch8",
+        "sentence": "আইন মান্য করা প্রত্যেক নাগরিকের অন্যতম প্রধান ____।",
+        "answer": "দায়িত্ব বা কর্তব্য",
+        "marks": 1
+      },
+      {
+        "id": "c4bgs-f4",
+        "chapterId": "c4-bgs-ch10",
+        "sentence": "বাংলাদেশের রাজধানী ঢাকা ____ নদীর তীরে অবস্থিত।",
+        "answer": "বুড়িগঙ্গা",
+        "marks": 1
+      },
+      {
+        "id": "c4bgs-f5",
+        "chapterId": "c4-bgs-ch14",
+        "sentence": "বন্যা ও ঘূর্ণিঝড় হলো আমাদের দেশের প্রধান দুটি ____ দুর্যোগ।",
+        "answer": "প্রাকৃতিক",
+        "marks": 1
+      }
     ],
-    trueFalse: [
-      { id: "c4bgs-tf1", chapterId: "c4-bgs-ch2", statement: "বাংলাদেশে সকল ধর্মের মানুষ পারস্পরিক সম্প্রীতি ও শ্রদ্ধাবোধ নিয়ে বসবাস করে।", isTrue: true, answer: "True", marks: 1 },
-      { id: "c4bgs-tf2", chapterId: "c4-bgs-ch3", statement: "পরিবারে ছেলে ও মেয়েকে সমান সুযোগ এবং শিক্ষা দেওয়া উচিত।", isTrue: true, answer: "True", marks: 1 },
-      { id: "c4bgs-tf3", chapterId: "c4-bgs-ch5", statement: "১৯৭১ সালের ১৬ ডিসেম্বর বাংলাদেশ চূড়ান্ত বিজয় অর্জন করে।", isTrue: true, answer: "True", marks: 1 },
-      { id: "c4bgs-tf4", chapterId: "c4-bgs-ch8", statement: "বিদ্যালয়ের সম্পদ নষ্ট করা একজন সচেতন শিক্ষার্থীর বৈশিষ্ট্য।", isTrue: false, answer: "False (বিদ্যালয়ের সম্পদ রক্ষা করা শিক্ষার্থীর দায়িত্ব)", marks: 1 },
-      { id: "c4bgs-tf5", chapterId: "c4-bgs-ch14", statement: "ঘূর্ণিঝড়ের সংকেত পেলে সাথে সাথে আশ্রয়কেন্দ্রে যাওয়া উচিত।", isTrue: true, answer: "True", marks: 1 }
+    "trueFalse": [
+      {
+        "id": "c4bgs-tf1",
+        "chapterId": "c4-bgs-ch2",
+        "statement": "বাংলাদেশে সকল ধর্মের মানুষ পারস্পরিক সম্প্রীতি ও শ্রদ্ধাবোধ নিয়ে বসবাস করে।",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c4bgs-tf2",
+        "chapterId": "c4-bgs-ch3",
+        "statement": "পরিবারে ছেলে ও মেয়েকে সমান সুযোগ এবং শিক্ষা দেওয়া উচিত।",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c4bgs-tf3",
+        "chapterId": "c4-bgs-ch5",
+        "statement": "১৯৭১ সালের ১৬ ডিসেম্বর বাংলাদেশ চূড়ান্ত বিজয় অর্জন করে।",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c4bgs-tf4",
+        "chapterId": "c4-bgs-ch8",
+        "statement": "বিদ্যালয়ের সম্পদ নষ্ট করা একজন সচেতন শিক্ষার্থীর বৈশিষ্ট্য।",
+        "isTrue": false,
+        "answer": "False (বিদ্যালয়ের সম্পদ রক্ষা করা শিক্ষার্থীর দায়িত্ব)",
+        "marks": 1
+      },
+      {
+        "id": "c4bgs-tf5",
+        "chapterId": "c4-bgs-ch14",
+        "statement": "ঘূর্ণিঝড়ের সংকেত পেলে সাথে সাথে আশ্রয়কেন্দ্রে যাওয়া উচিত।",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      }
     ],
-    matching: {
-      id: "c4bgs-mat1",
-      chapterId: "c4-bgs-ch5",
-      left: ["২৬ মার্চ", "১৬ ডিসেম্বর", "২১ ফেব্রুয়ারি", "১৪ ডিসেম্বর"],
-      right: ["মহান স্বাধীনতা দিবস", "মহান বিজয় দিবস", "আন্তর্জাতিক মাতৃভাষা দিবস", "শহিদ বুদ্ধিজীবী দিবস"],
-      marks: 4
+    "matching": {
+      "id": "c4bgs-mat1",
+      "chapterId": "c4-bgs-ch5",
+      "left": [
+        "(ক) ২৬ মার্চ",
+        "(খ) ১৬ ডিসেম্বর",
+        "(গ) ২১ ফেব্রুয়ারি",
+        "(ঘ) ১৪ ডিসেম্বর",
+        "(ঙ) ১৬ জুলাই"
+      ],
+      "right": [
+        "(i) আন্তর্জাতিক মাতৃভাষা দিবস",
+        "(ii) শহিদ আবু সাঈদ দিবস",
+        "(iii) মহান স্বাধীনতা দিবস",
+        "(iv) মহান বিজয় দিবস",
+        "(v) শহিদ বুদ্ধিজীবী দিবস"
+      ],
+      "marks": 5,
+      "answers": [
+        "(ক) ২৬ মার্চ — (iii) মহান স্বাধীনতা দিবস",
+        "(খ) ১৬ ডিসেম্বর — (iv) মহান বিজয় দিবস",
+        "(গ) ২১ ফেব্রুয়ারি — (i) আন্তর্জাতিক মাতৃভাষা দিবস",
+        "(ঘ) ১৪ ডিসেম্বর — (v) শহিদ বুদ্ধিজীবী দিবস",
+        "(ঙ) ১৬ জুলাই — (ii) শহিদ আবু সাঈদ দিবস"
+      ]
     },
-    shortQuestions: [
-      { id: "c4bgs-s1", chapterId: "c4-bgs-ch1", question: "সামাজিক পরিবেশের তিনটি মানবসৃষ্ট উপাদানের নাম লেখো।", answer: "১. বিদ্যালয়, ২. ঘরবাড়ি এবং ৩. রাস্তাঘাট ও সেতু।", marks: 3 },
-      { id: "c4bgs-s2", chapterId: "c4-bgs-ch4", question: "বাংলাদেশের দুটি ক্ষুদ্র নৃগোষ্ঠীর নাম ও তাদের প্রধান উৎসবের নাম লেখো।", answer: "১. গারো (উৎসব: ওয়ানগালা) এবং ২. চাকমা (উৎসব: বিঝু)।", marks: 3 },
-      { id: "c4bgs-s3", chapterId: "c4-bgs-ch5", question: "মুক্তিযুদ্ধে কতজন বীর শ্রেষ্ঠ খেতাব পেয়েছিলেন এবং তাঁদের দু'জনের নাম লেখো।", answer: "মুক্তিযুদ্ধে মোট ৭ জন বীর শ্রেষ্ঠ খেতাব পান। দু'জন হলেন: বীরশ্রেষ্ঠ ক্যাপ্টেন মহিউদ্দীন জাহাঙ্গীর এবং বীরশ্রেষ্ঠ সিপাহি মোস্তফা কামাল।", marks: 3 },
-      { id: "c4bgs-s4", chapterId: "c4-bgs-ch8", question: "নাগরিক হিসেবে রাষ্ট্রের প্রতি আমাদের প্রধান দুটি মৌলিক দায়িত্ব লেখো।", answer: "১. রাষ্ট্রের প্রচলিত আইন মেনে চলা এবং ২. নিয়মিত কর বা খাজনা প্রদান করা।", marks: 3 },
-      { id: "c4bgs-s5", chapterId: "c4-bgs-ch14", question: "বন্যা পরিস্থিতির সময় বিশুদ্ধ পানির অভাবে আমরা কী করতে পারি?", answer: "পানি অন্তত ২০ মিনিট ফুটিয়ে অথবা ফিটকিরি ও পানি বিশুদ্ধকরণ ট্যাবলেট ব্যবহার করে পান করতে হবে।", marks: 3 }
+    "shortQuestions": [
+      {
+        "id": "c4bgs-s1",
+        "chapterId": "c4-bgs-ch1",
+        "question": "সামাজিক পরিবেশের তিনটি মানবসৃষ্ট উপাদানের নাম লেখো।",
+        "answer": "১. বিদ্যালয়, ২. ঘরবাড়ি এবং ৩. রাস্তাঘাট ও সেতু।",
+        "marks": 3
+      },
+      {
+        "id": "c4bgs-s2",
+        "chapterId": "c4-bgs-ch4",
+        "question": "বাংলাদেশের দুটি ক্ষুদ্র নৃগোষ্ঠীর নাম ও তাদের প্রধান উৎসবের নাম লেখো।",
+        "answer": "১. গারো (উৎসব: ওয়ানগালা) এবং ২. চাকমা (উৎসব: বিঝু)।",
+        "marks": 3
+      },
+      {
+        "id": "c4bgs-s3",
+        "chapterId": "c4-bgs-ch5",
+        "question": "মুক্তিযুদ্ধে কতজন বীর শ্রেষ্ঠ খেতাব পেয়েছিলেন এবং তাঁদের দু'জনের নাম লেখো।",
+        "answer": "মুক্তিযুদ্ধে মোট ৭ জন বীর শ্রেষ্ঠ খেতাব পান। দু'জন হলেন: বীরশ্রেষ্ঠ ক্যাপ্টেন মহিউদ্দীন জাহাঙ্গীর এবং বীরশ্রেষ্ঠ সিপাহি মোস্তফা কামাল।",
+        "marks": 3
+      },
+      {
+        "id": "c4bgs-s4",
+        "chapterId": "c4-bgs-ch8",
+        "question": "নাগরিক হিসেবে রাষ্ট্রের প্রতি আমাদের প্রধান দুটি মৌলিক দায়িত্ব লেখো।",
+        "answer": "১. রাষ্ট্রের প্রচলিত আইন মেনে চলা এবং ২. নিয়মিত কর বা খাজনা প্রদান করা।",
+        "marks": 3
+      },
+      {
+        "id": "c4bgs-s5",
+        "chapterId": "c4-bgs-ch14",
+        "question": "বন্যা পরিস্থিতির সময় বিশুদ্ধ পানির অভাবে আমরা কী করতে পারি?",
+        "answer": "পানি অন্তত ২০ মিনিট ফুটিয়ে অথবা ফিটকিরি ও পানি বিশুদ্ধকরণ ট্যাবলেট ব্যবহার করে পান করতে হবে।",
+        "marks": 3
+      }
     ],
-    broadQuestions: [
-      { id: "c4bgs-b1", chapterId: "c4-bgs-ch5", question: "১৯৭১ সালের মহান মুক্তিযুদ্ধের পটভূমি ও ঐতিহাসিক তাৎপর্য বর্ণনা করো।", answer: "১৯৪৭ সালে পাকিস্তান রাষ্ট্র সৃষ্টির পর থেকেই পশ্চিম পাকিস্তানি শাসকগোষ্ঠী পূর্ব পাকিস্তানের ওপর চরম শোষণ ও নির্যাতন চালায়। ১৯৫২-এর ভাষা আন্দোলন, ১৯৬৬-এর ছয় দফা ও ১৯৬৯-এর গণঅভ্যুত্থানের পর ১৯৭০-এর নির্বাচনে বাঙালি জাতি বিপুল ভোটে জয়লাভ করে। কিন্তু পাকিস্তানিরা ক্ষমতা হস্তান্তর না করে ১৯৭১ সালের ২৫ মার্চ কালরাতে নিরস্ত্র বাঙালিদের ওপর গণহত্যা চালায়। ২৬ মার্চ জাতির পিতা বঙ্গবন্ধু শেখ মুজিবুর রহমান স্বাধীনতার ঘোষণা দেন। দীর্ঘ নয় মাসের রক্তক্ষয়ী যুদ্ধের পর ৩০ লাখ শহীদের রক্তের বিনিময়ে ১৬ ডিসেম্বর আমরা চূড়ান্ত বিজয় অর্জন করি।", marks: 6 },
-      { id: "c4bgs-b2", chapterId: "c4-bgs-ch8", question: "পরিবেশ দূষণ রোধে এবং বিদ্যালয় ও সমাজকে পরিচ্ছন্ন রাখতে আমরা কী কী ভূমিকা পালন করতে পারি ৫টি বাক্যে লেখো।", answer: "১. নির্দিষ্ট ময়লা ফেলার পাত্রে সবসময় আবর্জনা ফেলব। ২. পলিথিন ও প্লাস্টিকের ব্যবহার যথাসম্ভব পরিহার করব। ৩. বিদ্যালয়ের আঙিনায় বেশি করে ফলদ ও ওষধি গাছ লাগাব। ৪. শ্রেণিকক্ষের দেয়াল, বেঞ্চ ও ব্ল্যাকবোর্ড সবসময় পরিষ্কার রাখব। ৫. সহপাঠী ও প্রতিবেশীদের পরিবেশ সুরক্ষার গুরুত্ব সম্পর্কে সচেতন করব।", marks: 6 },
-      { id: "c4bgs-b3", chapterId: "c4-bgs-ch14", question: "প্রাকৃতিক দুর্যোগ কী? ঘূর্ণিঝড় ও জলোচ্ছ্বাসের পূর্বে এবং পরে আমাদের করণীয় প্রস্তুতি আলোচনা করো।", answer: "প্রকৃতির স্বাভাবিক নিয়মের ব্যাঘাত ঘটে যখন মানুষের জানমালের ব্যাপক ক্ষতি হয় তাকে প্রাকৃতিক দুর্যোগ বলে। করণীয়: ১. রেডিও ও টেলিভিশনে নিয়মিত আবহাওয়া বার্তা শোনা। ২. শুকনা খাবার, দিয়াশলাই ও বিশুদ্ধ পানি সংরক্ষণ করা। ৩. জরুরি দলিলপত্র পলিথিনে মুড়ে সাথে নিয়ে নিকটস্থ আশ্রয়কেন্দ্রে যাওয়া। ৪. দুর্যোগের পর দ্রুত উপদ্রুতদের উদ্ধার ও চিকিৎসায় এগিয়ে আসা। ৫. পচা-বাসি খাবার না খেয়ে বিশুদ্ধ পানি ও স্যালাইন ব্যবহার করা।", marks: 6 }
+    "broadQuestions": [
+      {
+        "id": "c4bgs-b1",
+        "chapterId": "c4-bgs-ch5",
+        "question": "১৯৭১ সালের মহান মুক্তিযুদ্ধের পটভূমি ও ঐতিহাসিক তাৎপর্য বর্ণনা করো।",
+        "answer": "১৯৪৭ সালে পাকিস্তান রাষ্ট্র সৃষ্টির পর থেকেই পশ্চিম পাকিস্তানি শাসকগোষ্ঠী পূর্ব পাকিস্তানের ওপর চরম শোষণ ও নির্যাতন চালায়। ১৯৫২-এর ভাষা আন্দোলন, ১৯৬৬-এর ছয় দফা ও ১৯৬৯-এর গণঅভ্যুত্থানের পর ১৯৭০-এর নির্বাচনে বাঙালি জাতি বিপুল ভোটে জয়লাভ করে। কিন্তু পাকিস্তানিরা ক্ষমতা হস্তান্তর না করে ১৯৭১ সালের ২৫ মার্চ কালরাতে নিরস্ত্র বাঙালিদের ওপর গণহত্যা চালায়। ২৬ মার্চ জাতির পিতা বঙ্গবন্ধু শেখ মুজিবুর রহমান স্বাধীনতার ঘোষণা দেন। দীর্ঘ নয় মাসের রক্তক্ষয়ী যুদ্ধের পর ৩০ লাখ শহীদের রক্তের বিনিময়ে ১৬ ডিসেম্বর আমরা চূড়ান্ত বিজয় অর্জন করি।",
+        "marks": 6
+      },
+      {
+        "id": "c4bgs-b2",
+        "chapterId": "c4-bgs-ch8",
+        "question": "পরিবেশ দূষণ রোধে এবং বিদ্যালয় ও সমাজকে পরিচ্ছন্ন রাখতে আমরা কী কী ভূমিকা পালন করতে পারি ৫টি বাক্যে লেখো।",
+        "answer": "১. নির্দিষ্ট ময়লা ফেলার পাত্রে সবসময় আবর্জনা ফেলব। ২. পলিথিন ও প্লাস্টিকের ব্যবহার যথাসম্ভব পরিহার করব। ৩. বিদ্যালয়ের আঙিনায় বেশি করে ফলদ ও ওষধি গাছ লাগাব। ৪. শ্রেণিকক্ষের দেয়াল, বেঞ্চ ও ব্ল্যাকবোর্ড সবসময় পরিষ্কার রাখব। ৫. সহপাঠী ও প্রতিবেশীদের পরিবেশ সুরক্ষার গুরুত্ব সম্পর্কে সচেতন করব।",
+        "marks": 6
+      },
+      {
+        "id": "c4bgs-b3",
+        "chapterId": "c4-bgs-ch14",
+        "question": "প্রাকৃতিক দুর্যোগ কী? ঘূর্ণিঝড় ও জলোচ্ছ্বাসের পূর্বে এবং পরে আমাদের করণীয় প্রস্তুতি আলোচনা করো।",
+        "answer": "প্রকৃতির স্বাভাবিক নিয়মের ব্যাঘাত ঘটে যখন মানুষের জানমালের ব্যাপক ক্ষতি হয় তাকে প্রাকৃতিক দুর্যোগ বলে। করণীয়: ১. রেডিও ও টেলিভিশনে নিয়মিত আবহাওয়া বার্তা শোনা। ২. শুকনা খাবার, দিয়াশলাই ও বিশুদ্ধ পানি সংরক্ষণ করা। ৩. জরুরি দলিলপত্র পলিথিনে মুড়ে সাথে নিয়ে নিকটস্থ আশ্রয়কেন্দ্রে যাওয়া। ৪. দুর্যোগের পর দ্রুত উপদ্রুতদের উদ্ধার ও চিকিৎসায় এগিয়ে আসা। ৫. পচা-বাসি খাবার না খেয়ে বিশুদ্ধ পানি ও স্যালাইন ব্যবহার করা।",
+        "marks": 6
+      }
     ]
   },
-
   "class-4-islamic": {
-    id: "c4-isl",
-    classId: "class-4",
-    subject: "ইসলাম ও নৈতিক শিক্ষা",
-    mcq: [
-      { id: "c4isl-m1", chapterId: "c4-isl-ch1", question: "আল্লাহ তাআলার সুন্দরতম নামসমূহকে এককথায় কী বলা হয়?", options: ["আসমাউল হুসনা", "কালেমা", "আহকাম", "আরকান"], answer: "আসমাউল হুসনা", marks: 1 },
-      { id: "c4isl-m2", chapterId: "c4-isl-ch2", question: "দৈনিক পাঁচ ওয়াক্ত সালাতে মোট কয়টি ফরজ রাকাত রয়েছে?", options: ["১২টি", "১৪টি", "১৭টি", "২০টি"], answer: "১৭টি", marks: 1 },
-      { id: "c4isl-m3", chapterId: "c4-isl-ch3", question: "পিতা-মাতার অবাধ্য হওয়া ইসলামের দৃষ্টিতে কেমন কাজ?", options: ["মহা পাপ বা কবিরা গুনাহ", "ছোট ভুল", "উত্তম কাজ", "সাধারণ বিষয়"], answer: "মহা পাপ বা কবিরা গুনাহ", marks: 1 },
-      { id: "c4isl-m4", chapterId: "c4-isl-ch4", question: "কুরআন মজিদ শুদ্ধভাবে তিলাওয়াত করার নিয়মকে কী বলে?", options: ["তাজবিদ", "তারতিল", "তাফসির", "হাদিস"], answer: "তাজবিদ", marks: 1 },
-      { id: "c4isl-m5", chapterId: "c4-isl-ch5", question: "সর্বশেষ ও সর্বশ্রেষ্ঠ নবি ও রাসুল কে?", options: ["হজরত মুহাম্মদ (সা.)", "হজরত ইব্রাহিম (আ.)", "হজরত মুসা (আ.)", "হজরত ঈসা (আ.)"], answer: "হজরত মুহাম্মদ (সা.)", marks: 1 }
+    "id": "c4-isl",
+    "classId": "class-4",
+    "subject": "ইসলাম ও নৈতিক শিক্ষা",
+    "mcq": [
+      {
+        "id": "c4isl-m1",
+        "chapterId": "c4-isl-ch1",
+        "question": "আল্লাহ তাআলার সুন্দরতম নামসমূহকে এককথায় কী বলা হয়?",
+        "options": [
+          "আসমাউল হুসনা",
+          "কালেমা",
+          "আহকাম",
+          "আরকান"
+        ],
+        "answer": "আসমাউল হুসনা",
+        "marks": 1
+      },
+      {
+        "id": "c4isl-m2",
+        "chapterId": "c4-isl-ch2",
+        "question": "দৈনিক পাঁচ ওয়াক্ত সালাতে মোট কয়টি ফরজ রাকাত রয়েছে?",
+        "options": [
+          "১২টি",
+          "১৪টি",
+          "১৭টি",
+          "২০টি"
+        ],
+        "answer": "১৭টি",
+        "marks": 1
+      },
+      {
+        "id": "c4isl-m3",
+        "chapterId": "c4-isl-ch3",
+        "question": "পিতা-মাতার অবাধ্য হওয়া ইসলামের দৃষ্টিতে কেমন কাজ?",
+        "options": [
+          "মহা পাপ বা কবিরা গুনাহ",
+          "ছোট ভুল",
+          "উত্তম কাজ",
+          "সাধারণ বিষয়"
+        ],
+        "answer": "মহা পাপ বা কবিরা গুনাহ",
+        "marks": 1
+      },
+      {
+        "id": "c4isl-m4",
+        "chapterId": "c4-isl-ch4",
+        "question": "কুরআন মজিদ শুদ্ধভাবে তিলাওয়াত করার নিয়মকে কী বলে?",
+        "options": [
+          "তাজবিদ",
+          "তারতিল",
+          "তাফসির",
+          "হাদিস"
+        ],
+        "answer": "তাজবিদ",
+        "marks": 1
+      },
+      {
+        "id": "c4isl-m5",
+        "chapterId": "c4-isl-ch5",
+        "question": "সর্বশেষ ও সর্বশ্রেষ্ঠ নবি ও রাসুল কে?",
+        "options": [
+          "হজরত মুহাম্মদ (সা.)",
+          "হজরত ইব্রাহিম (আ.)",
+          "হজরত মুসা (আ.)",
+          "হজরত ঈসা (আ.)"
+        ],
+        "answer": "হজরত মুহাম্মদ (সা.)",
+        "marks": 1
+      }
     ],
-    fillInTheBlanks: [
-      { id: "c4isl-f1", chapterId: "c4-isl-ch1", sentence: "আল্লাহু খালেকুন অর্থ আল্লাহ আমাদের ____।", answer: "স্রষ্টা", marks: 1 },
-      { id: "c4isl-f2", chapterId: "c4-isl-ch2", sentence: "সালাত হলো ইসলামের ____ স্তম্ভ।", answer: "দ্বিতীয়", marks: 1 },
-      { id: "c4isl-f3", chapterId: "c4-isl-ch3", sentence: "পরোপকার একটি মহৎ মানবিক ও ইসলামিক ____।", answer: "গুণ", marks: 1 },
-      { id: "c4isl-f4", chapterId: "c4-isl-ch4", sentence: "কুরআন মজিদ আল্লাহর ____ বাণী।", answer: "পবিত্র", marks: 1 },
-      { id: "c4isl-f5", chapterId: "c4-isl-ch5", sentence: "আমাদের প্রিয় নবি হজরত মুহাম্মদ (সা.) ____ শহরে জন্মগ্রহণ করেন।", answer: "মক্কা", marks: 1 }
+    "fillInTheBlanks": [
+      {
+        "id": "c4isl-f1",
+        "chapterId": "c4-isl-ch1",
+        "sentence": "আল্লাহু খালেকুন অর্থ আল্লাহ আমাদের ____।",
+        "answer": "স্রষ্টা",
+        "marks": 1
+      },
+      {
+        "id": "c4isl-f2",
+        "chapterId": "c4-isl-ch2",
+        "sentence": "সালাত হলো ইসলামের ____ স্তম্ভ।",
+        "answer": "দ্বিতীয়",
+        "marks": 1
+      },
+      {
+        "id": "c4isl-f3",
+        "chapterId": "c4-isl-ch3",
+        "sentence": "পরোপকার একটি মহৎ মানবিক ও ইসলামিক ____।",
+        "answer": "গুণ",
+        "marks": 1
+      },
+      {
+        "id": "c4isl-f4",
+        "chapterId": "c4-isl-ch4",
+        "sentence": "কুরআন মজিদ আল্লাহর ____ বাণী।",
+        "answer": "পবিত্র",
+        "marks": 1
+      },
+      {
+        "id": "c4isl-f5",
+        "chapterId": "c4-isl-ch5",
+        "sentence": "আমাদের প্রিয় নবি হজরত মুহাম্মদ (সা.) ____ শহরে জন্মগ্রহণ করেন।",
+        "answer": "মক্কা",
+        "marks": 1
+      }
     ],
-    trueFalse: [
-      { id: "c4isl-tf1", chapterId: "c4-isl-ch1", statement: "আল্লাহ এক ও অদ্বিতীয়, তাঁর কোনো শরিক নেই।", isTrue: true, answer: "True", marks: 1 },
-      { id: "c4isl-tf2", chapterId: "c4-isl-ch2", statement: "অজু ছাড়া সালাত আদায় করা যায় না।", isTrue: true, answer: "True", marks: 1 },
-      { id: "c4isl-tf3", chapterId: "c4-isl-ch3", statement: "সদা সত্য কথা বলা চরিত্রবান মানুষের শ্রেষ্ঠ বৈশিষ্ট্য।", isTrue: true, answer: "True", marks: 1 },
-      { id: "c4isl-tf4", chapterId: "c4-isl-ch4", statement: "কুরআন মজিদ দ্রুত না বুঝে অশুদ্ধভাবে পড়া বেশি সওয়াবের কাজ।", isTrue: false, answer: "False (কুরআন মজিদ তাজবিদ সহকারে সহিহ-শুদ্ধভাবে তিলাওয়াত করতে হয়)", marks: 1 },
-      { id: "c4isl-tf5", chapterId: "c4-isl-ch5", statement: "হিলফুল ফুজুল অসহায় মানুষদের সাহায্যের জন্য গঠিত হয়েছিল।", isTrue: true, answer: "True", marks: 1 }
+    "trueFalse": [
+      {
+        "id": "c4isl-tf1",
+        "chapterId": "c4-isl-ch1",
+        "statement": "আল্লাহ এক ও অদ্বিতীয়, তাঁর কোনো শরিক নেই।",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c4isl-tf2",
+        "chapterId": "c4-isl-ch2",
+        "statement": "অজু ছাড়া সালাত আদায় করা যায় না।",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c4isl-tf3",
+        "chapterId": "c4-isl-ch3",
+        "statement": "সদা সত্য কথা বলা চরিত্রবান মানুষের শ্রেষ্ঠ বৈশিষ্ট্য।",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c4isl-tf4",
+        "chapterId": "c4-isl-ch4",
+        "statement": "কুরআন মজিদ দ্রুত না বুঝে অশুদ্ধভাবে পড়া বেশি সওয়াবের কাজ।",
+        "isTrue": false,
+        "answer": "False (কুরআন মজিদ তাজবিদ সহকারে সহিহ-শুদ্ধভাবে তিলাওয়াত করতে হয়)",
+        "marks": 1
+      },
+      {
+        "id": "c4isl-tf5",
+        "chapterId": "c4-isl-ch5",
+        "statement": "হিলফুল ফুজুল অসহায় মানুষদের সাহায্যের জন্য গঠিত হয়েছিল।",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      }
     ],
-    matching: {
-      id: "c4isl-mat1",
-      chapterId: "c4-isl-ch1",
-      left: ["আল্লাহু গাফুরুন", "আল্লাহু সামিউন", "আল্লাহু বাসিরুন", "আল্লাহু কাদিরুন"],
-      right: ["আল্লাহ পরম ক্ষমাশীল", "আল্লাহ সর্বশ্রোতা", "আল্লাহ সর্বদ্রষ্টা", "আল্লাহ সর্বশক্তিমান"],
-      marks: 4
+    "matching": {
+      "id": "c4isl-mat1",
+      "chapterId": "c4-isl-ch1",
+      "left": [
+        "(ক) আল্লাহু গাফুরুন",
+        "(খ) আল্লাহু সামিউন",
+        "(গ) আল্লাহু বাসিরুন",
+        "(ঘ) আল্লাহু কাদিরুন",
+        "(ঙ) আল্লাহু কারিমুন"
+      ],
+      "right": [
+        "(i) আল্লাহ সর্বশ্রোতা",
+        "(ii) আল্লাহ সর্বশক্তিমান",
+        "(iii) আল্লাহ অতি দয়ালু ও মহান",
+        "(iv) আল্লাহ পরম ক্ষমাশীল",
+        "(v) আল্লাহ সর্বদ্রষ্টা"
+      ],
+      "marks": 5,
+      "answers": [
+        "(ক) আল্লাহু গাফুরুন — (iv) আল্লাহ পরম ক্ষমাশীল",
+        "(খ) আল্লাহু সামিউন — (i) আল্লাহ সর্বশ্রোতা",
+        "(গ) আল্লাহু বাসিরুন — (v) আল্লাহ সর্বদ্রষ্টা",
+        "(ঘ) আল্লাহু কাদিরুন — (ii) আল্লাহ সর্বশক্তিমান",
+        "(ঙ) আল্লাহু কারিমুন — (iii) আল্লাহ অতি দয়ালু ও মহান"
+      ]
     },
-    shortQuestions: [
-      { id: "c4isl-s1", chapterId: "c4-isl-ch1", question: "ইমান কাকে বলে? ইমানের মূল কথা কী?", answer: "আল্লাহ, তাঁর ফেরেশতাগণ, কিতাবসমূহ, রাসুলগণ, পরকাল ও তকদিরের ওপর অন্তরে দৃঢ় বিশ্বাস স্থাপন করাকে ইমান বলে।", marks: 3 },
-      { id: "c4isl-s2", chapterId: "c4-isl-ch2", question: "অজুর ফরজ কয়টি ও কী কী?", answer: "অজুর ফরজ ৪টি: ১. সম্পূর্ণ মুখমণ্ডল ধোয়া, ২. দুই হাত কনুইসহ ধোয়া, ৩. মাথার এক-চতুর্থাংশ মাসেহ করা এবং ৪. দুই পা টাখনুসহ ধোয়া।", marks: 3 },
-      { id: "c4isl-s3", chapterId: "c4-isl-ch3", question: "প্রতিবেশীর হক বা অধিকার সম্পর্কে নবি করিম (সা.) কী বলেছেন?", answer: "নবি করিম (সা.) বলেছেন, যে ব্যক্তি নিজে পেট পুরে খায় অথচ তার প্রতিবেশী ক্ষুধার্ত থাকে, সে প্রকৃত মুমিন নয়।", marks: 3 },
-      { id: "c4isl-s4", chapterId: "c4-isl-ch4", question: "মাখরাজ কাকে বলে? আরবি হরফের মাখরাজ কয়টি?", answer: "আরবি হরফ উচ্চারণের স্থানকে মাখরাজ বলে। আরবি হরফের মাখরাজ ১৭টি।", marks: 3 },
-      { id: "c4isl-s5", chapterId: "c4-isl-ch5", question: "মক্কার কাফেররা রাসুলুল্লাহ (সা.)-কে কেন 'আল-আমিন' বলত?", answer: "তাঁর অনুপম সত্যবাদিতা, সততা, আমানতদারি ও বিশ্বস্ততার কারণে সবাই তাঁকে 'আল-আমিন' বা পরম বিশ্বাসী উপাধি দিয়েছিল।", marks: 3 }
+    "shortQuestions": [
+      {
+        "id": "c4isl-s1",
+        "chapterId": "c4-isl-ch1",
+        "question": "ইমান কাকে বলে? ইমানের মূল কথা কী?",
+        "answer": "আল্লাহ, তাঁর ফেরেশতাগণ, কিতাবসমূহ, রাসুলগণ, পরকাল ও তকদিরের ওপর অন্তরে দৃঢ় বিশ্বাস স্থাপন করাকে ইমান বলে।",
+        "marks": 3
+      },
+      {
+        "id": "c4isl-s2",
+        "chapterId": "c4-isl-ch2",
+        "question": "অজুর ফরজ কয়টি ও কী কী?",
+        "answer": "অজুর ফরজ ৪টি: ১. সম্পূর্ণ মুখমণ্ডল ধোয়া, ২. দুই হাত কনুইসহ ধোয়া, ৩. মাথার এক-চতুর্থাংশ মাসেহ করা এবং ৪. দুই পা টাখনুসহ ধোয়া।",
+        "marks": 3
+      },
+      {
+        "id": "c4isl-s3",
+        "chapterId": "c4-isl-ch3",
+        "question": "প্রতিবেশীর হক বা অধিকার সম্পর্কে নবি করিম (সা.) কী বলেছেন?",
+        "answer": "নবি করিম (সা.) বলেছেন, যে ব্যক্তি নিজে পেট পুরে খায় অথচ তার প্রতিবেশী ক্ষুধার্ত থাকে, সে প্রকৃত মুমিন নয়।",
+        "marks": 3
+      },
+      {
+        "id": "c4isl-s4",
+        "chapterId": "c4-isl-ch4",
+        "question": "মাখরাজ কাকে বলে? আরবি হরফের মাখরাজ কয়টি?",
+        "answer": "আরবি হরফ উচ্চারণের স্থানকে মাখরাজ বলে। আরবি হরফের মাখরাজ ১৭টি।",
+        "marks": 3
+      },
+      {
+        "id": "c4isl-s5",
+        "chapterId": "c4-isl-ch5",
+        "question": "মক্কার কাফেররা রাসুলুল্লাহ (সা.)-কে কেন 'আল-আমিন' বলত?",
+        "answer": "তাঁর অনুপম সত্যবাদিতা, সততা, আমানতদারি ও বিশ্বস্ততার কারণে সবাই তাঁকে 'আল-আমিন' বা পরম বিশ্বাসী উপাধি দিয়েছিল।",
+        "marks": 3
+      }
     ],
-    broadQuestions: [
-      { id: "c4isl-b1", chapterId: "c4-isl-ch2", question: "সালাতের গুরুত্ব ও নিয়মাবলি বর্ণনা করো। জামায়াতে সালাত আদায়ের ফযিলত কী?", answer: "সালাত ইসলামের অন্যতম প্রধান স্তম্ভ। দৈনিক পাঁচ ওয়াক্ত সালাত আদায় করা প্রত্যেক প্রাপ্তবয়স্ক মুসলমানের ওপর ফরজ। সালাত মানুষকে অন্যায় ও অশ্লীল কাজ থেকে বিরত রাখে এবং অন্তরে আল্লাহর ভয় সৃষ্টি করে। জামায়াতে সালাত আদায়ের ফযিলত অপরিসীম; একা একা পড়ার চেয়ে জামায়াতে সালাত আদায় করলে ২৭ গুণ বেশি সওয়াব পাওয়া যায়। এটি মুসলমানদের মধ্যে পারস্পরিক ভ্রাতৃত্ব ও সাম্য গড়ে তোলে।", marks: 6 },
-      { id: "c4isl-b2", chapterId: "c4-isl-ch3", question: "পিতা-মাতার সেবার গুরুত্ব এবং সত্যবাদিতা সম্পর্কে ইসলামের অনুশাসন আলোচনা করো।", answer: "পিতা-মাতার মর্যাদা ইসলামে অত্যন্ত উচ্চে। কোরআনে কারিমে আল্লাহর ইবাদতের পরেই পিতা-মাতার সাথে সদ্ব্যবহারের নির্দেশ দেওয়া হয়েছে। মহানবি (সা.) বলেছেন, মায়ের পায়ের নিচে সন্তানের জান্নাত। পিতা-মাতার সন্তুষ্টিতে আল্লাহ সন্তুষ্ট হন। অপরদিকে সত্যবাদিতা মানুষকে মুক্তির পথে নিয়ে যায় আর মিথ্যা মানুষকে ধ্বংস করে। একজন প্রকৃত মুসলমান সর্বাবস্থায় সত্য কথা বলে এবং মিথ্যা পরিহার করে।", marks: 6 },
-      { id: "c4isl-b3", chapterId: "c4-isl-ch5", question: "মহানবি হজরত মুহাম্মদ (সা.)-এর শৈশব-কৈশোরের চরিত্র এবং সমাজসেবামূলক কর্মকাণ্ডের বর্ণনা দাও।", answer: "মহানবি (সা.) শৈশব থেকেই ছিলেন অনন্য চরিত্রের অধিকারী। তিনি কখনো মিথ্যা বলেননি, কাউকে কষ্ট দেননি এবং মূর্তিপূজা করেননি। কৈশোরে ফুজ্জারের রক্তক্ষয়ী যুদ্ধ দেখে ব্যথিত হয়ে তিনি শান্তিকামী যুবকদের নিয়ে 'হিলফুল ফুজুল' বা শান্তিসংঘ গঠন করেন। এই সংঘের মাধ্যমে তিনি মজলুম ও অসহায় মানুষের অধিকার রক্ষা করতেন এবং আরবে শান্তি ফিরিয়ে আনেন।", marks: 6 }
+    "broadQuestions": [
+      {
+        "id": "c4isl-b1",
+        "chapterId": "c4-isl-ch2",
+        "question": "সালাতের গুরুত্ব ও নিয়মাবলি বর্ণনা করো। জামায়াতে সালাত আদায়ের ফযিলত কী?",
+        "answer": "সালাত ইসলামের অন্যতম প্রধান স্তম্ভ। দৈনিক পাঁচ ওয়াক্ত সালাত আদায় করা প্রত্যেক প্রাপ্তবয়স্ক মুসলমানের ওপর ফরজ। সালাত মানুষকে অন্যায় ও অশ্লীল কাজ থেকে বিরত রাখে এবং অন্তরে আল্লাহর ভয় সৃষ্টি করে। জামায়াতে সালাত আদায়ের ফযিলত অপরিসীম; একা একা পড়ার চেয়ে জামায়াতে সালাত আদায় করলে ২৭ গুণ বেশি সওয়াব পাওয়া যায়। এটি মুসলমানদের মধ্যে পারস্পরিক ভ্রাতৃত্ব ও সাম্য গড়ে তোলে।",
+        "marks": 6
+      },
+      {
+        "id": "c4isl-b2",
+        "chapterId": "c4-isl-ch3",
+        "question": "পিতা-মাতার সেবার গুরুত্ব এবং সত্যবাদিতা সম্পর্কে ইসলামের অনুশাসন আলোচনা করো।",
+        "answer": "পিতা-মাতার মর্যাদা ইসলামে অত্যন্ত উচ্চে। কোরআনে কারিমে আল্লাহর ইবাদতের পরেই পিতা-মাতার সাথে সদ্ব্যবহারের নির্দেশ দেওয়া হয়েছে। মহানবি (সা.) বলেছেন, মায়ের পায়ের নিচে সন্তানের জান্নাত। পিতা-মাতার সন্তুষ্টিতে আল্লাহ সন্তুষ্ট হন। অপরদিকে সত্যবাদিতা মানুষকে মুক্তির পথে নিয়ে যায় আর মিথ্যা মানুষকে ধ্বংস করে। একজন প্রকৃত মুসলমান সর্বাবস্থায় সত্য কথা বলে এবং মিথ্যা পরিহার করে।",
+        "marks": 6
+      },
+      {
+        "id": "c4isl-b3",
+        "chapterId": "c4-isl-ch5",
+        "question": "মহানবি হজরত মুহাম্মদ (সা.)-এর শৈশব-কৈশোরের চরিত্র এবং সমাজসেবামূলক কর্মকাণ্ডের বর্ণনা দাও।",
+        "answer": "মহানবি (সা.) শৈশব থেকেই ছিলেন অনন্য চরিত্রের অধিকারী। তিনি কখনো মিথ্যা বলেননি, কাউকে কষ্ট দেননি এবং মূর্তিপূজা করেননি। কৈশোরে ফুজ্জারের রক্তক্ষয়ী যুদ্ধ দেখে ব্যথিত হয়ে তিনি শান্তিকামী যুবকদের নিয়ে 'হিলফুল ফুজুল' বা শান্তিসংঘ গঠন করেন। এই সংঘের মাধ্যমে তিনি মজলুম ও অসহায় মানুষের অধিকার রক্ষা করতেন এবং আরবে শান্তি ফিরিয়ে আনেন।",
+        "marks": 6
+      }
     ]
   },
-
   "class-4-hindu": {
-    id: "c4-hin",
-    classId: "class-4",
-    subject: "হিন্দুধর্ম ও নৈতিক শিক্ষা",
-    mcq: [
-      { id: "c4hin-m1", chapterId: "c4-hin-ch1", question: "ঈশ্বর যখন জীবের মধ্যে আত্মারূপে অবস্থান করেন তখন তাঁকে কী বলে?", options: ["জীবাত্মা", "পরমাত্মা", "ভগবান", "ব্রহ্ম"], answer: "জীবাত্মা", marks: 1 },
-      { id: "c4hin-m2", chapterId: "c4-hin-ch2", question: "জ্ঞান ও বিদ্যার দেবী কাকে বলা হয়?", options: ["দেবী সরস্বতী", "দেবী লক্ষ্মী", "দেবী দুর্গা", "দেবী কালী"], answer: "দেবী সরস্বতী", marks: 1 },
-      { id: "c4hin-m3", chapterId: "c4-hin-ch3", question: "বাঙালি সনাতন ধর্মাবলম্বীদের প্রধান ধর্মীয় উৎসব কোনটি?", options: ["শারদীয় দুর্গাপূজা", "জন্মাষ্টমী", "দোলযাত্রা", "শিবরাত্রি"], answer: "শারদীয় দুর্গাপূজা", marks: 1 },
-      { id: "c4hin-m4", chapterId: "c4-hin-ch4", question: "অহিংসা পরম ধর্ম—এই বাণীর মূল অর্থ কী?", options: ["কোনো জীবকে কষ্ট বা হিংসা না করা", "সবাইকে সমান না ভাবা", "শুধু নিজের চিন্তা করা", "প্রতিশোধ নেওয়া"], answer: "কোনো জীবকে কষ্ট বা হিংসা না করা", marks: 1 },
-      { id: "c4hin-m5", chapterId: "c4-hin-ch5", question: "শ্রীরামচন্দ্রের পরম ভক্ত ও সেবক কে ছিলেন?", options: ["ভক্ত হনুমান", "বিভীষণ", "সুগ্রীব", "ভরত"], answer: "ভক্ত হনুমান", marks: 1 }
+    "id": "c4-hin",
+    "classId": "class-4",
+    "subject": "হিন্দুধর্ম ও নৈতিক শিক্ষা",
+    "mcq": [
+      {
+        "id": "c4hin-m1",
+        "chapterId": "c4-hin-ch1",
+        "question": "ঈশ্বর যখন জীবের মধ্যে আত্মারূপে অবস্থান করেন তখন তাঁকে কী বলে?",
+        "options": [
+          "জীবাত্মা",
+          "পরমাত্মা",
+          "ভগবান",
+          "ব্রহ্ম"
+        ],
+        "answer": "জীবাত্মা",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-m2",
+        "chapterId": "c4-hin-ch2",
+        "question": "জ্ঞান ও বিদ্যার দেবী কাকে বলা হয়?",
+        "options": [
+          "দেবী সরস্বতী",
+          "দেবী লক্ষ্মী",
+          "দেবী দুর্গা",
+          "দেবী কালী"
+        ],
+        "answer": "দেবী সরস্বতী",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-m3",
+        "chapterId": "c4-hin-ch3",
+        "question": "বাঙালি সনাতন ধর্মাবলম্বীদের প্রধান ধর্মীয় উৎসব কোনটি?",
+        "options": [
+          "শারদীয় দুর্গাপূজা",
+          "জন্মাষ্টমী",
+          "দোলযাত্রা",
+          "শিবরাত্রি"
+        ],
+        "answer": "শারদীয় দুর্গাপূজা",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-m4",
+        "chapterId": "c4-hin-ch4",
+        "question": "অহিংসা পরম ধর্ম—এই বাণীর মূল অর্থ কী?",
+        "options": [
+          "কোনো জীবকে কষ্ট বা হিংসা না করা",
+          "সবাইকে সমান না ভাবা",
+          "শুধু নিজের চিন্তা করা",
+          "প্রতিশোধ নেওয়া"
+        ],
+        "answer": "কোনো জীবকে কষ্ট বা হিংসা না করা",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-m5",
+        "chapterId": "c4-hin-ch5",
+        "question": "শ্রীরামচন্দ্রের পরম ভক্ত ও সেবক কে ছিলেন?",
+        "options": [
+          "ভক্ত হনুমান",
+          "বিভীষণ",
+          "সুগ্রীব",
+          "ভরত"
+        ],
+        "answer": "ভক্ত হনুমান",
+        "marks": 1
+      }
     ],
-    fillInTheBlanks: [
-      { id: "c4hin-f1", chapterId: "c4-hin-ch1", sentence: "যিনি সকল সৃষ্টির আদি ও পালনকর্তা তিনি ____।", answer: "ঈশ্বর", marks: 1 },
-      { id: "c4hin-f2", chapterId: "c4-hin-ch2", sentence: "ধন-সম্পদ ও সৌভাগ্যের দেবী হলেন দেবী ____।", answer: "লক্ষ্মী", marks: 1 },
-      { id: "c4hin-f3", chapterId: "c4-hin-ch3", sentence: "দেব-দেবীর উদ্দেশ্যে ভক্তিভরে নিবেদন করাকে ____ বলে।", answer: "পূজা", marks: 1 },
-      { id: "c4hin-f4", chapterId: "c4-hin-ch4", sentence: "সত্য ও ন্যায়পথে চলা মানুষের জীবনের প্রধান ____।", answer: "ধর্ম", marks: 1 },
-      { id: "c4hin-f5", chapterId: "c4-hin-ch5", sentence: "স্বামী বিবেকানন্দের পরম শ্রদ্ধেয় গুরু ছিলেন শ্রী ____।", answer: "রামকৃষ্ণ পরমহংস", marks: 1 }
+    "fillInTheBlanks": [
+      {
+        "id": "c4hin-f1",
+        "chapterId": "c4-hin-ch1",
+        "sentence": "যিনি সকল সৃষ্টির আদি ও পালনকর্তা তিনি ____।",
+        "answer": "ঈশ্বর",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-f2",
+        "chapterId": "c4-hin-ch2",
+        "sentence": "ধন-সম্পদ ও সৌভাগ্যের দেবী হলেন দেবী ____।",
+        "answer": "লক্ষ্মী",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-f3",
+        "chapterId": "c4-hin-ch3",
+        "sentence": "দেব-দেবীর উদ্দেশ্যে ভক্তিভরে নিবেদন করাকে ____ বলে।",
+        "answer": "পূজা",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-f4",
+        "chapterId": "c4-hin-ch4",
+        "sentence": "সত্য ও ন্যায়পথে চলা মানুষের জীবনের প্রধান ____।",
+        "answer": "ধর্ম",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-f5",
+        "chapterId": "c4-hin-ch5",
+        "sentence": "স্বামী বিবেকানন্দের পরম শ্রদ্ধেয় গুরু ছিলেন শ্রী ____।",
+        "answer": "রামকৃষ্ণ পরমহংস",
+        "marks": 1
+      }
     ],
-    trueFalse: [
-      { id: "c4hin-tf1", chapterId: "c4-hin-ch1", statement: "ঈশ্বর এক এবং তিনি অনন্ত রূপ ও শক্তির অধিকারী।", isTrue: true, answer: "True", marks: 1 },
-      { id: "c4hin-tf2", chapterId: "c4-hin-ch2", statement: "সরস্বতী পূজার দিন শিক্ষার্থীরা বই-খাতা দেবীর চরণে দিয়ে অঞ্জলি দেয়।", isTrue: true, answer: "True", marks: 1 },
-      { id: "c4hin-tf3", chapterId: "c4-hin-ch3", statement: "পূজা কেবল উৎসব নয়, এটি ঈশ্বরের প্রতি গভীর শ্রদ্ধা নিবেদনের মাধ্যম।", isTrue: true, answer: "True", marks: 1 },
-      { id: "c4hin-tf4", chapterId: "c4-hin-ch4", statement: "জীবে দয়া করলে ঈশ্বর অসন্তুষ্ট হন।", isTrue: false, answer: "False (জীবে প্রেম বা দয়া করাই প্রকৃত ঈশ্বর সেবা)", marks: 1 },
-      { id: "c4hin-tf5", chapterId: "c4-hin-ch5", statement: "ভক্ত প্রহ্লাদ চরম বিপদের মুখেও হরিনাম ও সত্য ধর্ম ত্যাগ করেননি।", isTrue: true, answer: "True", marks: 1 }
+    "trueFalse": [
+      {
+        "id": "c4hin-tf1",
+        "chapterId": "c4-hin-ch1",
+        "statement": "ঈশ্বর এক এবং তিনি অনন্ত রূপ ও শক্তির অধিকারী।",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-tf2",
+        "chapterId": "c4-hin-ch2",
+        "statement": "সরস্বতী পূজার দিন শিক্ষার্থীরা বই-খাতা দেবীর চরণে দিয়ে অঞ্জলি দেয়।",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-tf3",
+        "chapterId": "c4-hin-ch3",
+        "statement": "পূজা কেবল উৎসব নয়, এটি ঈশ্বরের প্রতি গভীর শ্রদ্ধা নিবেদনের মাধ্যম।",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-tf4",
+        "chapterId": "c4-hin-ch4",
+        "statement": "জীবে দয়া করলে ঈশ্বর অসন্তুষ্ট হন।",
+        "isTrue": false,
+        "answer": "False (জীবে প্রেম বা দয়া করাই প্রকৃত ঈশ্বর সেবা)",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-tf5",
+        "chapterId": "c4-hin-ch5",
+        "statement": "ভক্ত প্রহ্লাদ চরম বিপদের মুখেও হরিনাম ও সত্য ধর্ম ত্যাগ করেননি।",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      }
     ],
-    matching: {
-      id: "c4hin-mat1",
-      chapterId: "c4-hin-ch2",
-      left: ["দেবী দুর্গা", "দেবী সরস্বতী", "দেবী লক্ষ্মী", "দেবতা গণেশ"],
-      right: ["দশভুজা মহাশক্তির দেবী", "বিদ্যার ও জ্ঞানের দেবী", "সম্পদ ও সৌভাগ্যের দেবী", "সিদ্ধিদাতা ও বিঘ্ননাশক দেবতা"],
-      marks: 4
+    "matching": {
+      "id": "c4hin-mat1",
+      "chapterId": "c4-hin-ch2",
+      "left": [
+        "(ক) দেবী দুর্গা",
+        "(খ) দেবী সরস্বতী",
+        "(গ) দেবী লক্ষ্মী",
+        "(ঘ) দেবতা গণেশ",
+        "(ঙ) শ্রীবিষ্ণু"
+      ],
+      "right": [
+        "(i) সম্পদ ও সৌভাগ্যের দেবী",
+        "(ii) সৃষ্ট জগতের পালনকর্তা",
+        "(iii) দশভুজা মহাশক্তির দেবী",
+        "(iv) বিদ্যার ও জ্ঞানের দেবী",
+        "(v) সিদ্ধিদাতা ও বিঘ্ননাশক দেবতা"
+      ],
+      "marks": 5,
+      "answers": [
+        "(ক) দেবী দুর্গা — (iii) দশভুজা মহাশক্তির দেবী",
+        "(খ) দেবী সরস্বতী — (iv) বিদ্যার ও জ্ঞানের দেবী",
+        "(গ) দেবী লক্ষ্মী — (i) সম্পদ ও সৌভাগ্যের দেবী",
+        "(ঘ) দেবতা গণেশ — (v) সিদ্ধিদাতা ও বিঘ্ননাশক দেবতা",
+        "(ঙ) শ্রীবিষ্ণু — (ii) সৃষ্ট জগতের পালনকর্তা"
+      ]
     },
-    shortQuestions: [
-      { id: "c4hin-s1", chapterId: "c4-hin-ch1", question: "আমরা কীভাবে চারপাশের প্রকৃতি ও জীবে ঈশ্বরের অস্তিত্ব অনুভব করি?", answer: "সূর্যের আলো, নদীর জল, গাছপালার ফুল-ফল ও প্রতিটি জীবের প্রাণের স্পন্দনে আমরা ঈশ্বরের অনন্ত করুণা অনুভব করি।", marks: 3 },
-      { id: "c4hin-s2", chapterId: "c4-hin-ch2", question: "দেবী সরস্বতীর রূপের বর্ণনা সংক্ষেপে দাও।", answer: "দেবী সরস্বতী শ্বেতবস্ত্র পরিহিতা, তাঁর এক হাতে বীণা এবং অন্য হাতে পুস্তক ও পদ্মফুল থাকে। তাঁর বাহন শ্বেতহংস।", marks: 3 },
-      { id: "c4hin-s3", chapterId: "c4-hin-ch3", question: "পূজা ও প্রার্থনার মধ্যে মূল পার্থক্য কী?", answer: "উপচার নিবেদন করে দেব-দেবীর আরাধনাকে পূজা বলে, আর অন্তরের ভক্তিভরে ঈশ্বরের কাছে কল্যাণ চাওয়াকে প্রার্থনা বলে।", marks: 3 },
-      { id: "c4hin-s4", chapterId: "c4-hin-ch4", question: "স্বামী বিবেকানন্দের জীবে সেবা সম্পর্কিত অমর বাণীটি লেখো।", answer: "'বহুরূপে সম্মুখে তোমার ছাড়ি কোথা খুঁজিছ ঈশ্বর? জীবে প্রেম করে যেই জন, সেই জন সেবিছে ঈশ্বর।'", marks: 3 },
-      { id: "c4hin-s5", chapterId: "c4-hin-ch5", question: "শ্রীচৈতন্য মহাপ্রভুর প্রধান শিক্ষা কী ছিল?", answer: "শ্রীচৈতন্য মহাপ্রভু জাতি-ধর্ম-বর্ণ নির্বিশেষে সকল মানুষকে ভালোবাসা ও হরিনাম সংকীর্তনের মাধ্যমে মুক্তির পথ দেখিয়েছিলেন।", marks: 3 }
+    "shortQuestions": [
+      {
+        "id": "c4hin-s1",
+        "chapterId": "c4-hin-ch1",
+        "question": "আমরা কীভাবে চারপাশের প্রকৃতি ও জীবে ঈশ্বরের অস্তিত্ব অনুভব করি?",
+        "answer": "সূর্যের আলো, নদীর জল, গাছপালার ফুল-ফল ও প্রতিটি জীবের প্রাণের স্পন্দনে আমরা ঈশ্বরের অনন্ত করুণা অনুভব করি।",
+        "marks": 3
+      },
+      {
+        "id": "c4hin-s2",
+        "chapterId": "c4-hin-ch2",
+        "question": "দেবী সরস্বতীর রূপের বর্ণনা সংক্ষেপে দাও।",
+        "answer": "দেবী সরস্বতী শ্বেতবস্ত্র পরিহিতা, তাঁর এক হাতে বীণা এবং অন্য হাতে পুস্তক ও পদ্মফুল থাকে। তাঁর বাহন শ্বেতহংস।",
+        "marks": 3
+      },
+      {
+        "id": "c4hin-s3",
+        "chapterId": "c4-hin-ch3",
+        "question": "পূজা ও প্রার্থনার মধ্যে মূল পার্থক্য কী?",
+        "answer": "উপচার নিবেদন করে দেব-দেবীর আরাধনাকে পূজা বলে, আর অন্তরের ভক্তিভরে ঈশ্বরের কাছে কল্যাণ চাওয়াকে প্রার্থনা বলে।",
+        "marks": 3
+      },
+      {
+        "id": "c4hin-s4",
+        "chapterId": "c4-hin-ch4",
+        "question": "স্বামী বিবেকানন্দের জীবে সেবা সম্পর্কিত অমর বাণীটি লেখো।",
+        "answer": "'বহুরূপে সম্মুখে তোমার ছাড়ি কোথা খুঁজিছ ঈশ্বর? জীবে প্রেম করে যেই জন, সেই জন সেবিছে ঈশ্বর।'",
+        "marks": 3
+      },
+      {
+        "id": "c4hin-s5",
+        "chapterId": "c4-hin-ch5",
+        "question": "শ্রীচৈতন্য মহাপ্রভুর প্রধান শিক্ষা কী ছিল?",
+        "answer": "শ্রীচৈতন্য মহাপ্রভু জাতি-ধর্ম-বর্ণ নির্বিশেষে সকল মানুষকে ভালোবাসা ও হরিনাম সংকীর্তনের মাধ্যমে মুক্তির পথ দেখিয়েছিলেন।",
+        "marks": 3
+      }
     ],
-    broadQuestions: [
-      { id: "c4hin-b1", chapterId: "c4-hin-ch1", question: "শ্রীমদ্ভগবদ্গীতা অনুসারে জীবের সেবা এবং ঈশ্বর উপাসনার তাৎপর্য আলোচনা করো।", answer: "ভগবদ্গীতায় বলা হয়েছে, ঈশ্বর সকল প্রাণীর হৃদয়ে অবস্থান করেন। তাই কোনো প্রাণীকে কষ্ট না দিয়ে তার সেবা করলেই ঈশ্বরের প্রকৃত আরাধনা করা হয়। নিঃস্বার্থ কর্মের মাধ্যমে মানবের সেবা করাই শ্রেষ্ঠ পূজা। এর ফলে মনের অহংকার দূর হয় এবং আত্মশুদ্ধি লাভ ঘটে।", marks: 6 },
-      { id: "c4hin-b2", chapterId: "c4-hin-ch4", question: "দৈনন্দিন জীবনে অহিংসা, সত্যবাদিতা ও পরোপকারের গুরুত্ব ৫টি বাক্যে লেখো।", answer: "১. সত্যবাদিতা মানুষকে নির্ভীক ও সমাজে সম্মানিত করে। ২. অহিংসার অনুশীলন পারিবারিক ও সামাজিক শান্তি বজায় রাখে। ৩. বিপদে মানুষের পাশে দাঁড়ালে পারস্পরিক ভালোবাসা বৃদ্ধি পায়। ৪. জীবে দয়া প্রদর্শন আমাদের চরিত্রকে উন্নত করে। ৫. ভালো কাজের মাধ্যমে আমরা ঈশ্বরের কৃপা লাভ করতে পারি।", marks: 6 },
-      { id: "c4hin-b3", chapterId: "c4-hin-ch5", question: "মহাপুরুষ শ্রীরামকৃষ্ণ পরমহংসদেবের 'যত মত, তত পথ' বাণীর তাৎপর্য ব্যাখ্যা করো।", answer: "শ্রীরামকৃষ্ণ পরমহংসদেব উপলব্ধি করেছিলেন যে সকল ধর্মের মূল লক্ষ্য এক ও অভিন্ন ঈশ্বরকে লাভ করা। বিভিন্ন নদী যেমন বিভিন্ন দিক থেকে প্রবাহিত হয়ে একই সাগরে মেশে, তেমনি সকল ধর্মের মানুষ ভিন্ন ভিন্ন আচার পালন করলেও এক ঈশ্বরের কাছেই পৌঁছায়। তাঁর এই উদার বাণী সমাজে পারস্পরিক সম্প্রীতি ও ভ্রাতৃত্ববোধ গড়ে তোলার শ্রেষ্ঠ পাথেয়।", marks: 6 }
+    "broadQuestions": [
+      {
+        "id": "c4hin-b1",
+        "chapterId": "c4-hin-ch1",
+        "question": "শ্রীমদ্ভগবদ্গীতা অনুসারে জীবের সেবা এবং ঈশ্বর উপাসনার তাৎপর্য আলোচনা করো।",
+        "answer": "ভগবদ্গীতায় বলা হয়েছে, ঈশ্বর সকল প্রাণীর হৃদয়ে অবস্থান করেন। তাই কোনো প্রাণীকে কষ্ট না দিয়ে তার সেবা করলেই ঈশ্বরের প্রকৃত আরাধনা করা হয়। নিঃস্বার্থ কর্মের মাধ্যমে মানবের সেবা করাই শ্রেষ্ঠ পূজা। এর ফলে মনের অহংকার দূর হয় এবং আত্মশুদ্ধি লাভ ঘটে।",
+        "marks": 6
+      },
+      {
+        "id": "c4hin-b2",
+        "chapterId": "c4-hin-ch4",
+        "question": "দৈনন্দিন জীবনে অহিংসা, সত্যবাদিতা ও পরোপকারের গুরুত্ব ৫টি বাক্যে লেখো।",
+        "answer": "১. সত্যবাদিতা মানুষকে নির্ভীক ও সমাজে সম্মানিত করে। ২. অহিংসার অনুশীলন পারিবারিক ও সামাজিক শান্তি বজায় রাখে। ৩. বিপদে মানুষের পাশে দাঁড়ালে পারস্পরিক ভালোবাসা বৃদ্ধি পায়। ৪. জীবে দয়া প্রদর্শন আমাদের চরিত্রকে উন্নত করে। ৫. ভালো কাজের মাধ্যমে আমরা ঈশ্বরের কৃপা লাভ করতে পারি।",
+        "marks": 6
+      },
+      {
+        "id": "c4hin-b3",
+        "chapterId": "c4-hin-ch5",
+        "question": "মহাপুরুষ শ্রীরামকৃষ্ণ পরমহংসদেবের 'যত মত, তত পথ' বাণীর তাৎপর্য ব্যাখ্যা করো।",
+        "answer": "শ্রীরামকৃষ্ণ পরমহংসদেব উপলব্ধি করেছিলেন যে সকল ধর্মের মূল লক্ষ্য এক ও অভিন্ন ঈশ্বরকে লাভ করা। বিভিন্ন নদী যেমন বিভিন্ন দিক থেকে প্রবাহিত হয়ে একই সাগরে মেশে, তেমনি সকল ধর্মের মানুষ ভিন্ন ভিন্ন আচার পালন করলেও এক ঈশ্বরের কাছেই পৌঁছায়। তাঁর এই উদার বাণী সমাজে পারস্পরিক সম্প্রীতি ও ভ্রাতৃত্ববোধ গড়ে তোলার শ্রেষ্ঠ পাথেয়।",
+        "marks": 6
+      }
     ]
   },
-
   "class-4-buddhist": {
-    id: "c4-bud",
-    classId: "class-4",
-    subject: "বৌদ্ধধর্ম ও নৈতিক শিক্ষা",
-    mcq: [
-      { id: "c4bud-m1", chapterId: "c4-bud-ch1", question: "সিদ্ধার্থ গৌতম কোন বৃক্ষের নিচে ধ্যানমগ্ন হয়ে বুদ্ধত্ব বা বোধি লাভ করেন?", options: ["বোধিবৃক্ষ বা অশ্বত্থ বৃক্ষ", "বটবৃক্ষ", "শালবৃক্ষ", "আমবৃক্ষ"], answer: "বোধিবৃক্ষ বা অশ্বত্থ বৃক্ষ", marks: 1 },
-      { id: "c4bud-m2", chapterId: "c4-bud-ch2", question: "বুদ্ধের প্রধান দুই প্রজ্ঞাবান শিষ্যের নাম কী?", options: ["সারিপুত্ত ও মহামোগ্গল্লান", "আনন্দ ও উপালি", "দেবদত্ত ও রাহুল", "সুজাত ও কশ্যপ"], answer: "সারিপুত্ত ও মহামোগ্গল্লান", marks: 1 },
-      { id: "c4bud-m3", chapterId: "c4-bud-ch3", question: "বৌদ্ধ গৃহীদের প্রাত্যহিক পালনীয় শীলকে কী বলে?", options: ["পঞ্চশীল", "অষ্টশীল", "দশশীল", "বিনয়"], answer: "পঞ্চশীল", marks: 1 },
-      { id: "c4bud-m4", chapterId: "c4-bud-ch4", question: "বৌদ্ধ ধর্মাবলম্বীদের সবচেয়ে পবিত্র ও প্রধান উৎসব কোনটি?", options: ["বৈশাখী পূর্ণিমা", "মাঘী পূর্ণিমা", "আষাঢ়ী পূর্ণিমা", "মধু পূর্ণিমা"], answer: "বৈশাখী পূর্ণিমা", marks: 1 },
-      { id: "c4bud-m5", chapterId: "c4-bud-ch5", question: "বুদ্ধের পূর্বজন্মের পুণ্যময় কাহিনিগুলো কোন গ্রন্থে সংকলিত?", options: ["জাতক", "ধম্মপদ", "সুত্তপিটক", "ত্রিপিটক"], answer: "জাতক", marks: 1 }
+    "id": "c4-bud",
+    "classId": "class-4",
+    "subject": "বৌদ্ধধর্ম ও নৈতিক শিক্ষা",
+    "mcq": [
+      {
+        "id": "c4bud-m1",
+        "chapterId": "c4-bud-ch1",
+        "question": "সিদ্ধার্থ গৌতম কোন বৃক্ষের নিচে ধ্যানমগ্ন হয়ে বুদ্ধত্ব বা বোধি লাভ করেন?",
+        "options": [
+          "বোধিবৃক্ষ বা অশ্বত্থ বৃক্ষ",
+          "বটবৃক্ষ",
+          "শালবৃক্ষ",
+          "আমবৃক্ষ"
+        ],
+        "answer": "বোধিবৃক্ষ বা অশ্বত্থ বৃক্ষ",
+        "marks": 1
+      },
+      {
+        "id": "c4bud-m2",
+        "chapterId": "c4-bud-ch2",
+        "question": "বুদ্ধের প্রধান দুই প্রজ্ঞাবান শিষ্যের নাম কী?",
+        "options": [
+          "সারিপুত্ত ও মহামোগ্গল্লান",
+          "আনন্দ ও উপালি",
+          "দেবদত্ত ও রাহুল",
+          "সুজাত ও কশ্যপ"
+        ],
+        "answer": "সারিপুত্ত ও মহামোগ্গল্লান",
+        "marks": 1
+      },
+      {
+        "id": "c4bud-m3",
+        "chapterId": "c4-bud-ch3",
+        "question": "বৌদ্ধ গৃহীদের প্রাত্যহিক পালনীয় শীলকে কী বলে?",
+        "options": [
+          "পঞ্চশীল",
+          "অষ্টশীল",
+          "দশশীল",
+          "বিনয়"
+        ],
+        "answer": "পঞ্চশীল",
+        "marks": 1
+      },
+      {
+        "id": "c4bud-m4",
+        "chapterId": "c4-bud-ch4",
+        "question": "বৌদ্ধ ধর্মাবলম্বীদের সবচেয়ে পবিত্র ও প্রধান উৎসব কোনটি?",
+        "options": [
+          "বৈশাখী পূর্ণিমা",
+          "মাঘী পূর্ণিমা",
+          "আষাঢ়ী পূর্ণিমা",
+          "মধু পূর্ণিমা"
+        ],
+        "answer": "বৈশাখী পূর্ণিমা",
+        "marks": 1
+      },
+      {
+        "id": "c4bud-m5",
+        "chapterId": "c4-bud-ch5",
+        "question": "বুদ্ধের পূর্বজন্মের পুণ্যময় কাহিনিগুলো কোন গ্রন্থে সংকলিত?",
+        "options": [
+          "জাতক",
+          "ধম্মপদ",
+          "সুত্তপিটক",
+          "ত্রিপিটক"
+        ],
+        "answer": "জাতক",
+        "marks": 1
+      }
     ],
-    fillInTheBlanks: [
-      { id: "c4bud-f1", chapterId: "c4-bud-ch1", sentence: "গৌতম বুদ্ধের বাল্যকালের নাম ছিল কুমার ____।", answer: "সিদ্ধার্থ", marks: 1 },
-      { id: "c4bud-f2", chapterId: "c4-bud-ch2", sentence: "সম্রাট অশোকের কন্যা সংঘমিত্রা সিংহলে (শ্রীলঙ্কায়) ____ ধর্ম প্রচার করেন।", answer: "বৌদ্ধ", marks: 1 },
-      { id: "c4bud-f3", chapterId: "c4-bud-ch3", sentence: "জগতের সকল জীবের প্রতি অহিংস ও কল্যাণকর মনোভাবকে ____ বলে।", answer: "মৈত্রী", marks: 1 },
-      { id: "c4bud-f4", chapterId: "c4-bud-ch4", sentence: "কঠিন চীবর দান বৌদ্ধদের এক মহৎ ও অনন্য ____ অনুষ্ঠান।", answer: "দান", marks: 1 },
-      { id: "c4bud-f5", chapterId: "c4-bud-ch5", sentence: "অহিংসা বৌদ্ধধর্মের মূল ভিত্তি ও পরম ____।", answer: "আদর্শ", marks: 1 }
+    "fillInTheBlanks": [
+      {
+        "id": "c4bud-f1",
+        "chapterId": "c4-bud-ch1",
+        "sentence": "গৌতম বুদ্ধের বাল্যকালের নাম ছিল কুমার ____।",
+        "answer": "সিদ্ধার্থ",
+        "marks": 1
+      },
+      {
+        "id": "c4bud-f2",
+        "chapterId": "c4-bud-ch2",
+        "sentence": "সম্রাট অশোকের কন্যা সংঘমিত্রা সিংহলে (শ্রীলঙ্কায়) ____ ধর্ম প্রচার করেন।",
+        "answer": "বৌদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c4bud-f3",
+        "chapterId": "c4-bud-ch3",
+        "sentence": "জগতের সকল জীবের প্রতি অহিংস ও কল্যাণকর মনোভাবকে ____ বলে।",
+        "answer": "মৈত্রী",
+        "marks": 1
+      },
+      {
+        "id": "c4bud-f4",
+        "chapterId": "c4-bud-ch4",
+        "sentence": "কঠিন চীবর দান বৌদ্ধদের এক মহৎ ও অনন্য ____ অনুষ্ঠান।",
+        "answer": "দান",
+        "marks": 1
+      },
+      {
+        "id": "c4bud-f5",
+        "chapterId": "c4-bud-ch5",
+        "sentence": "অহিংসা বৌদ্ধধর্মের মূল ভিত্তি ও পরম ____।",
+        "answer": "আদর্শ",
+        "marks": 1
+      }
     ],
-    trueFalse: [
-      { id: "c4bud-tf1", chapterId: "c4-bud-ch1", statement: "বৈশাখী পূর্ণিমার পুণ্যলগ্নে বুদ্ধের জন্ম, বোধিলাভ ও মহাপরিনির্বাণ ঘটেছিল।", isTrue: true, answer: "True", marks: 1 },
-      { id: "c4bud-tf2", chapterId: "c4-bud-ch2", statement: "সারিপুত্ত বুদ্ধের শিষ্যদের মধ্যে ধর্মে সর্বশ্রেষ্ঠ প্রজ্ঞাবান ছিলেন।", isTrue: true, answer: "True", marks: 1 },
-      { id: "c4bud-tf3", chapterId: "c4-bud-ch3", statement: "পঞ্চশীলের প্রথম শীল হলো প্রাণী হত্যা থেকে বিরত থাকা।", isTrue: true, answer: "True", marks: 1 },
-      { id: "c4bud-tf4", chapterId: "c4-bud-ch4", statement: "ময়নামতি ও শালবন বিহার বাংলাদেশের বিখ্যাত ঐতিহাসিক বৌদ্ধ প্রত্নতত্ত্ব স্থান।", isTrue: true, answer: "True", marks: 1 },
-      { id: "c4bud-tf5", chapterId: "c4-bud-ch5", statement: "জাতকের গল্পগুলো হিংসা ও যুদ্ধ করতে উৎসাহিত করে।", isTrue: false, answer: "False (জাতকের গল্প ক্ষমা, ত্যাগ ও করুণা শিক্ষা দেয়)", marks: 1 }
+    "trueFalse": [
+      {
+        "id": "c4bud-tf1",
+        "chapterId": "c4-bud-ch1",
+        "statement": "বৈশাখী পূর্ণিমার পুণ্যলগ্নে বুদ্ধের জন্ম, বোধিলাভ ও মহাপরিনির্বাণ ঘটেছিল।",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c4bud-tf2",
+        "chapterId": "c4-bud-ch2",
+        "statement": "সারিপুত্ত বুদ্ধের শিষ্যদের মধ্যে ধর্মে সর্বশ্রেষ্ঠ প্রজ্ঞাবান ছিলেন।",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c4bud-tf3",
+        "chapterId": "c4-bud-ch3",
+        "statement": "পঞ্চশীলের প্রথম শীল হলো প্রাণী হত্যা থেকে বিরত থাকা।",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c4bud-tf4",
+        "chapterId": "c4-bud-ch4",
+        "statement": "ময়নামতি ও শালবন বিহার বাংলাদেশের বিখ্যাত ঐতিহাসিক বৌদ্ধ প্রত্নতত্ত্ব স্থান।",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c4bud-tf5",
+        "chapterId": "c4-bud-ch5",
+        "statement": "জাতকের গল্পগুলো হিংসা ও যুদ্ধ করতে উৎসাহিত করে।",
+        "isTrue": false,
+        "answer": "False (জাতকের গল্প ক্ষমা, ত্যাগ ও করুণা শিক্ষা দেয়)",
+        "marks": 1
+      }
     ],
-    matching: {
-      id: "c4bud-mat1",
-      chapterId: "c4-bud-ch4",
-      left: ["বৈশাখী পূর্ণিমা", "আষাঢ়ী পূর্ণিমা", "মাঘী পূর্ণিমা", "কঠিন চীবর দান"],
-      right: ["বুদ্ধের ত্রিস্মৃতিবিজড়িত পুণ্যতিথি", "বুদ্ধের গৃহত্যাগ ও প্রথম ধর্মচক্র প্রবর্তন", "বুদ্ধের আয়ুসংস্কার বর্জন ও মহাপ্রয়াণের ঘোষণা", "ভিক্ষুসংঘকে পরিধেয় চীবর বস্ত্র প্রদান"],
-      marks: 4
+    "matching": {
+      "id": "c4bud-mat1",
+      "chapterId": "c4-bud-ch4",
+      "left": [
+        "(ক) বৈশাখী পূর্ণিমা",
+        "(খ) আষাঢ়ী পূর্ণিমা",
+        "(গ) মাঘী পূর্ণিমা",
+        "(ঘ) কঠিন চীবর দান",
+        "(ঙ) প্রবারণা পূর্ণিমা"
+      ],
+      "right": [
+        "(i) বুদ্ধের গৃহত্যাগ ও প্রথম ধর্মচক্র প্রবর্তন",
+        "(ii) ভিক্ষুসংঘকে পরিধেয় চীবর বস্ত্র প্রদান",
+        "(iii) বর্ষাবাস শেষে আত্মশুদ্ধির মহাপর্ব",
+        "(iv) বুদ্ধের ত্রিস্মৃতিবিজড়িত পুণ্যতিথি",
+        "(v) বুদ্ধের আয়ুসংস্কার বর্জন ও মহাপ্রয়াণের ঘোষণা"
+      ],
+      "marks": 5,
+      "answers": [
+        "(ক) বৈশাখী পূর্ণিমা — (iv) বুদ্ধের ত্রিস্মৃতিবিজড়িত পুণ্যতিথি",
+        "(খ) আষাঢ়ী পূর্ণিমা — (i) বুদ্ধের গৃহত্যাগ ও প্রথম ধর্মচক্র প্রবর্তন",
+        "(গ) মাঘী পূর্ণিমা — (v) বুদ্ধের আয়ুসংস্কার বর্জন ও মহাপ্রয়াণের ঘোষণা",
+        "(ঘ) কঠিন চীবর দান — (ii) ভিক্ষুসংঘকে পরিধেয় চীবর বস্ত্র প্রদান",
+        "(ঙ) প্রবারণা পূর্ণিমা — (iii) বর্ষাবাস শেষে আত্মশুদ্ধির মহাপর্ব"
+      ]
     },
-    shortQuestions: [
-      { id: "c4bud-s1", chapterId: "c4-bud-ch1", question: "চতুরার্য সত্যের চারটি সত্য কী কী?", answer: "১. দুঃখ সত্য, ২. দুঃখ সমুদয় (উৎপত্তি) সত্য, ৩. দুঃখ নিরোধ সত্য এবং ৪. দুঃখ নিরোধ মার্গ (উপায়) সত্য।", marks: 3 },
-      { id: "c4bud-s2", chapterId: "c4-bud-ch2", question: "সংঘমিত্রা কীভাবে সিংহলে (শ্রীলঙ্কায়) বৌদ্ধধর্ম ও ভিক্ষুণীসংঘ প্রতিষ্ঠা করেন?", answer: "তিনি পিতা সম্রাট অশোকের আদেশে ভারতের বোধিবৃক্ষের একটি শাখা নিয়ে সিংহলে যান এবং সেখানে নারী ভিক্ষুণী সংঘ গড়ে তোলেন।", marks: 3 },
-      { id: "c4bud-s3", chapterId: "c4-bud-ch3", question: "পঞ্চশীলের যেকোনো দুটি শীলের অর্থ বাংলায় লেখো।", answer: "১. প্রাণী হত্যা থেকে বিরত থাকা এবং ২. অদত্ত বা অপরের জিনিস চুরি করা থেকে বিরত থাকা।", marks: 3 },
-      { id: "c4bud-s4", chapterId: "c4-bud-ch4", question: "বৌদ্ধ বিহার বা ক্যাং কী কাজে ব্যবহৃত হয়?", answer: "বিহার হলো বৌদ্ধ ভিক্ষুদের আবাসস্থল এবং উপাসকদের ধর্মীয় প্রার্থনা, সাধনা ও ধর্মীয় শিক্ষালাভের পবিত্র স্থান।", marks: 3 },
-      { id: "c4bud-s5", chapterId: "c4-bud-ch5", question: "জাতকের নীতিগল্প থেকে শিশুরা কী কী গুণ অর্জন করতে পারে?", answer: "অহিংসা, সত্যবাদিতা, পরোপকার, বড়দের প্রতি ভক্তি এবং সকল প্রাণীর প্রতি দয়াভাবের মতো সদগুণ অর্জন করতে পারে।", marks: 3 }
+    "shortQuestions": [
+      {
+        "id": "c4bud-s1",
+        "chapterId": "c4-bud-ch1",
+        "question": "চতুরার্য সত্যের চারটি সত্য কী কী?",
+        "answer": "১. দুঃখ সত্য, ২. দুঃখ সমুদয় (উৎপত্তি) সত্য, ৩. দুঃখ নিরোধ সত্য এবং ৪. দুঃখ নিরোধ মার্গ (উপায়) সত্য।",
+        "marks": 3
+      },
+      {
+        "id": "c4bud-s2",
+        "chapterId": "c4-bud-ch2",
+        "question": "সংঘমিত্রা কীভাবে সিংহলে (শ্রীলঙ্কায়) বৌদ্ধধর্ম ও ভিক্ষুণীসংঘ প্রতিষ্ঠা করেন?",
+        "answer": "তিনি পিতা সম্রাট অশোকের আদেশে ভারতের বোধিবৃক্ষের একটি শাখা নিয়ে সিংহলে যান এবং সেখানে নারী ভিক্ষুণী সংঘ গড়ে তোলেন।",
+        "marks": 3
+      },
+      {
+        "id": "c4bud-s3",
+        "chapterId": "c4-bud-ch3",
+        "question": "পঞ্চশীলের যেকোনো দুটি শীলের অর্থ বাংলায় লেখো।",
+        "answer": "১. প্রাণী হত্যা থেকে বিরত থাকা এবং ২. অদত্ত বা অপরের জিনিস চুরি করা থেকে বিরত থাকা।",
+        "marks": 3
+      },
+      {
+        "id": "c4bud-s4",
+        "chapterId": "c4-bud-ch4",
+        "question": "বৌদ্ধ বিহার বা ক্যাং কী কাজে ব্যবহৃত হয়?",
+        "answer": "বিহার হলো বৌদ্ধ ভিক্ষুদের আবাসস্থল এবং উপাসকদের ধর্মীয় প্রার্থনা, সাধনা ও ধর্মীয় শিক্ষালাভের পবিত্র স্থান।",
+        "marks": 3
+      },
+      {
+        "id": "c4bud-s5",
+        "chapterId": "c4-bud-ch5",
+        "question": "জাতকের নীতিগল্প থেকে শিশুরা কী কী গুণ অর্জন করতে পারে?",
+        "answer": "অহিংসা, সত্যবাদিতা, পরোপকার, বড়দের প্রতি ভক্তি এবং সকল প্রাণীর প্রতি দয়াভাবের মতো সদগুণ অর্জন করতে পারে।",
+        "marks": 3
+      }
     ],
-    broadQuestions: [
-      { id: "c4bud-b1", chapterId: "c4-bud-ch1", question: "রাজকুমার সিদ্ধার্থের বৈরাগ্য ও চার নিমিত্ত দর্শনের সংক্ষিপ্ত বিবরণ দাও।", answer: "রাজকুমার সিদ্ধার্থ রাজপ্রাসাদের অপরিসীম বিলাসের মধ্যেও জীবনের প্রকৃত সত্য অনুসন্ধানে ব্যাকুল ছিলেন। নগর পরিভ্রমণে গিয়ে তিনি যথাক্রমে একজন জরাগ্রস্ত বৃদ্ধ, একজন যন্ত্রণাকাতর ব্যাধিগ্রস্ত রোগী, একজন মৃত ব্যক্তি এবং একজন শান্ত সমাহিত সন্ন্যাসী প্রত্যক্ষ করেন। এই চার নিমিত্ত বা দৃশ্য দেখে তিনি মানবজীবনের দুঃখের গভীরতা উপলব্ধি করেন এবং পরম সত্যের সন্ধানে রাজপ্রাসাদ, স্ত্রী ও পুত্র ত্যাগ করে সন্ন্যাস গ্রহণ করেন।", marks: 6 },
-      { id: "c4bud-b2", chapterId: "c4-bud-ch3", question: "পঞ্চশীল পালনের সুফল এবং সমাজে শান্তি প্রতিষ্ঠায় অহিংসার অবদান ৫টি বাক্যে লেখো।", answer: "১. পঞ্চশীল মানুষকে পাপ ও অনৈতিক আচরণ থেকে মুক্ত রাখে। ২. এটি সমাজে চুরি, মিথ্যাচার ও সহিংসতা দূর করে। ৩. অহিংসার অনুশীলন মানুষের মনকে শান্ত ও সংযমী করে তোলে। ৪. পারস্পরিক শ্রদ্ধা ও সামাজিক শান্তি সুদৃঢ় হয়। ৫. পঞ্চশীল পালনে ব্যক্তি সমাজে সম্মানিত ও সর্বজনপ্রিয় হয়ে ওঠে।", marks: 6 },
-      { id: "c4bud-b3", chapterId: "c4-bud-ch4", question: "ঐতিহাসিক শালবন বিহার ও পাহাড়পুর বৌদ্ধবিহারের প্রত্নতাত্ত্বিক গুরুত্ব বর্ণনা করো।", answer: "কুমিল্লার ময়নামতিতে অবস্থিত শালবন বিহার এবং নওগাঁর পাহাড়পুরে অবস্থিত সোমপুর মহাবিহার প্রাচীন বাংলার গৌরবময় বৌদ্ধ স্থাপত্য ও বিদ্যাপীঠের নিদর্শন। অষ্টম শতাব্দীতে নির্মিত এসব বিহারে ভারত ও বিদেশের পণ্ডিতেরা উচ্চতর বৌদ্ধ দর্শন ও বিজ্ঞান চর্চা করতেন। এগুলো প্রাচীন বাংলার উন্নত সংস্কৃতি, চারুকলা ও স্থাপত্যকলার অনন্য ঐতিহাসিক স্মারক।", marks: 6 }
+    "broadQuestions": [
+      {
+        "id": "c4bud-b1",
+        "chapterId": "c4-bud-ch1",
+        "question": "রাজকুমার সিদ্ধার্থের বৈরাগ্য ও চার নিমিত্ত দর্শনের সংক্ষিপ্ত বিবরণ দাও।",
+        "answer": "রাজকুমার সিদ্ধার্থ রাজপ্রাসাদের অপরিসীম বিলাসের মধ্যেও জীবনের প্রকৃত সত্য অনুসন্ধানে ব্যাকুল ছিলেন। নগর পরিভ্রমণে গিয়ে তিনি যথাক্রমে একজন জরাগ্রস্ত বৃদ্ধ, একজন যন্ত্রণাকাতর ব্যাধিগ্রস্ত রোগী, একজন মৃত ব্যক্তি এবং একজন শান্ত সমাহিত সন্ন্যাসী প্রত্যক্ষ করেন। এই চার নিমিত্ত বা দৃশ্য দেখে তিনি মানবজীবনের দুঃখের গভীরতা উপলব্ধি করেন এবং পরম সত্যের সন্ধানে রাজপ্রাসাদ, স্ত্রী ও পুত্র ত্যাগ করে সন্ন্যাস গ্রহণ করেন।",
+        "marks": 6
+      },
+      {
+        "id": "c4bud-b2",
+        "chapterId": "c4-bud-ch3",
+        "question": "পঞ্চশীল পালনের সুফল এবং সমাজে শান্তি প্রতিষ্ঠায় অহিংসার অবদান ৫টি বাক্যে লেখো।",
+        "answer": "১. পঞ্চশীল মানুষকে পাপ ও অনৈতিক আচরণ থেকে মুক্ত রাখে। ২. এটি সমাজে চুরি, মিথ্যাচার ও সহিংসতা দূর করে। ৩. অহিংসার অনুশীলন মানুষের মনকে শান্ত ও সংযমী করে তোলে। ৪. পারস্পরিক শ্রদ্ধা ও সামাজিক শান্তি সুদৃঢ় হয়। ৫. পঞ্চশীল পালনে ব্যক্তি সমাজে সম্মানিত ও সর্বজনপ্রিয় হয়ে ওঠে।",
+        "marks": 6
+      },
+      {
+        "id": "c4bud-b3",
+        "chapterId": "c4-bud-ch4",
+        "question": "ঐতিহাসিক শালবন বিহার ও পাহাড়পুর বৌদ্ধবিহারের প্রত্নতাত্ত্বিক গুরুত্ব বর্ণনা করো।",
+        "answer": "কুমিল্লার ময়নামতিতে অবস্থিত শালবন বিহার এবং নওগাঁর পাহাড়পুরে অবস্থিত সোমপুর মহাবিহার প্রাচীন বাংলার গৌরবময় বৌদ্ধ স্থাপত্য ও বিদ্যাপীঠের নিদর্শন। অষ্টম শতাব্দীতে নির্মিত এসব বিহারে ভারত ও বিদেশের পণ্ডিতেরা উচ্চতর বৌদ্ধ দর্শন ও বিজ্ঞান চর্চা করতেন। এগুলো প্রাচীন বাংলার উন্নত সংস্কৃতি, চারুকলা ও স্থাপত্যকলার অনন্য ঐতিহাসিক স্মারক।",
+        "marks": 6
+      }
     ]
   },
-
   "class-4-christian": {
-    id: "c4-chr",
-    classId: "class-4",
-    subject: "খ্রিষ্টধর্ম ও নৈতিক শিক্ষা",
-    mcq: [
-      { id: "c4chr-m1", chapterId: "c4-chr-ch1", question: "সিনাই পর্বতে ঈশ্বর কার মাধ্যমে মানবজাতিকে দশ আজ্ঞা দান করেন?", options: ["মোশী", "আব্রাহাম", "দাউদ", "সোলোমন"], answer: "মোশী", marks: 1 },
-      { id: "c4chr-m2", chapterId: "c4-chr-ch2", question: "প্রভু যীশু খ্রিষ্টের পুণ্য জন্মস্থান কোথায়?", options: ["বৈৎলেহম", "জেরুসালেম", "নাজারেত", "রোম"], answer: "বৈৎলেহম", marks: 1 },
-      { id: "c4chr-m3", chapterId: "c4-chr-ch3", question: "যীশু খ্রিষ্টের প্রদত্ত সবচেয়ে বড় দুটি ভালোবাসার আজ্ঞা কী?", options: ["ঈশ্বরকে ভালোবাসা এবং প্রতিবেশীকে নিজের মতো ভালোবাসা", "ধনসম্পদ বৃদ্ধি করা", "শত্রুকে শাস্তি দেওয়া", "শুধু নিজের উপাসনা করা"], answer: "ঈশ্বরকে ভালোবাসা এবং প্রতিবেশীকে নিজের মতো ভালোবাসা", marks: 1 },
-      { id: "c4chr-m4", chapterId: "c4-chr-ch4", question: "উত্তম শমরীয়ের দৃষ্টান্তমূলক গল্পের মূল বার্তা কী?", options: ["অসহায় ও আর্তমানবতার নিঃস্বার্থ সেবা", "যুদ্ধ ও বিবাদ", "বাণিজ্য ও মুনাফা", "হিংসা ও অহংকার"], answer: "অসহায় ও আর্তমানবতার নিঃস্বার্থ সেবা", marks: 1 },
-      { id: "c4chr-m5", chapterId: "c4-chr-ch5", question: "ঈশ্বরের সৃষ্ট সুন্দর প্রকৃতির যত্ন নেওয়া প্রতিটি খ্রিষ্টভক্তের কেমন দায়িত্ব?", options: ["পবিত্র ও ধর্মীয় দায়িত্ব", "ঐচ্ছিক কাজ", "অর্থহীন বিষয়", "সরকারি দায়িত্ব"], answer: "পবিত্র ও ধর্মীয় দায়িত্ব", marks: 1 }
+    "id": "c4-chr",
+    "classId": "class-4",
+    "subject": "খ্রিষ্টধর্ম ও নৈতিক শিক্ষা",
+    "mcq": [
+      {
+        "id": "c4chr-m1",
+        "chapterId": "c4-chr-ch1",
+        "question": "সিনাই পর্বতে ঈশ্বর কার মাধ্যমে মানবজাতিকে দশ আজ্ঞা দান করেন?",
+        "options": [
+          "মোশী",
+          "আব্রাহাম",
+          "দাউদ",
+          "সোলোমন"
+        ],
+        "answer": "মোশী",
+        "marks": 1
+      },
+      {
+        "id": "c4chr-m2",
+        "chapterId": "c4-chr-ch2",
+        "question": "প্রভু যীশু খ্রিষ্টের পুণ্য জন্মস্থান কোথায়?",
+        "options": [
+          "বৈৎলেহম",
+          "জেরুসালেম",
+          "নাজারেত",
+          "রোম"
+        ],
+        "answer": "বৈৎলেহম",
+        "marks": 1
+      },
+      {
+        "id": "c4chr-m3",
+        "chapterId": "c4-chr-ch3",
+        "question": "যীশু খ্রিষ্টের প্রদত্ত সবচেয়ে বড় দুটি ভালোবাসার আজ্ঞা কী?",
+        "options": [
+          "ঈশ্বরকে ভালোবাসা এবং প্রতিবেশীকে নিজের মতো ভালোবাসা",
+          "ধনসম্পদ বৃদ্ধি করা",
+          "শত্রুকে শাস্তি দেওয়া",
+          "শুধু নিজের উপাসনা করা"
+        ],
+        "answer": "ঈশ্বরকে ভালোবাসা এবং প্রতিবেশীকে নিজের মতো ভালোবাসা",
+        "marks": 1
+      },
+      {
+        "id": "c4chr-m4",
+        "chapterId": "c4-chr-ch4",
+        "question": "উত্তম শমরীয়ের দৃষ্টান্তমূলক গল্পের মূল বার্তা কী?",
+        "options": [
+          "অসহায় ও আর্তমানবতার নিঃস্বার্থ সেবা",
+          "যুদ্ধ ও বিবাদ",
+          "বাণিজ্য ও মুনাফা",
+          "হিংসা ও অহংকার"
+        ],
+        "answer": "অসহায় ও আর্তমানবতার নিঃস্বার্থ সেবা",
+        "marks": 1
+      },
+      {
+        "id": "c4chr-m5",
+        "chapterId": "c4-chr-ch5",
+        "question": "ঈশ্বরের সৃষ্ট সুন্দর প্রকৃতির যত্ন নেওয়া প্রতিটি খ্রিষ্টভক্তের কেমন দায়িত্ব?",
+        "options": [
+          "পবিত্র ও ধর্মীয় দায়িত্ব",
+          "ঐচ্ছিক কাজ",
+          "অর্থহীন বিষয়",
+          "সরকারি দায়িত্ব"
+        ],
+        "answer": "পবিত্র ও ধর্মীয় দায়িত্ব",
+        "marks": 1
+      }
     ],
-    fillInTheBlanks: [
-      { id: "c4chr-f1", chapterId: "c4-chr-ch1", sentence: "পিতা-মাতাকে সমাদর করা ঈশ্বরের ____ আজ্ঞা।", answer: "চতুর্থ", marks: 1 },
-      { id: "c4chr-f2", chapterId: "c4-chr-ch2", sentence: "যীশু খ্রিষ্ট ক্রুশের ওপর আত্মবলিদান দিয়ে মানবজাতিকে ____ করেন।", answer: "উদ্ধার বা মুক্তিদান", marks: 1 },
-      { id: "c4chr-f3", chapterId: "c4-chr-ch3", sentence: "অন্যের ভুল ও অপরাধ ক্ষমা করা একটি মহৎ ____ গুণ।", answer: "খ্রীষ্টীয়", marks: 1 },
-      { id: "c4chr-f4", chapterId: "c4-chr-ch4", sentence: "যে ব্যক্তি আমাদের সাহায্যের প্রয়োজন বোধ করে সে-ই আমাদের প্রকৃত ____।", answer: "প্রতিবেশী", marks: 1 },
-      { id: "c4chr-f5", chapterId: "c4-chr-ch5", sentence: "গাছপালা রোপণ ও পরিবেশ সংরক্ষণ হলো ঈশ্বরের সৃষ্টির প্রতি ____ প্রকাশ।", answer: "ভালোবাসা ও যত্ন", marks: 1 }
+    "fillInTheBlanks": [
+      {
+        "id": "c4chr-f1",
+        "chapterId": "c4-chr-ch1",
+        "sentence": "পিতা-মাতাকে সমাদর করা ঈশ্বরের ____ আজ্ঞা।",
+        "answer": "চতুর্থ",
+        "marks": 1
+      },
+      {
+        "id": "c4chr-f2",
+        "chapterId": "c4-chr-ch2",
+        "sentence": "যীশু খ্রিষ্ট ক্রুশের ওপর আত্মবলিদান দিয়ে মানবজাতিকে ____ করেন।",
+        "answer": "উদ্ধার বা মুক্তিদান",
+        "marks": 1
+      },
+      {
+        "id": "c4chr-f3",
+        "chapterId": "c4-chr-ch3",
+        "sentence": "অন্যের ভুল ও অপরাধ ক্ষমা করা একটি মহৎ ____ গুণ।",
+        "answer": "খ্রীষ্টীয়",
+        "marks": 1
+      },
+      {
+        "id": "c4chr-f4",
+        "chapterId": "c4-chr-ch4",
+        "sentence": "যে ব্যক্তি আমাদের সাহায্যের প্রয়োজন বোধ করে সে-ই আমাদের প্রকৃত ____।",
+        "answer": "প্রতিবেশী",
+        "marks": 1
+      },
+      {
+        "id": "c4chr-f5",
+        "chapterId": "c4-chr-ch5",
+        "sentence": "গাছপালা রোপণ ও পরিবেশ সংরক্ষণ হলো ঈশ্বরের সৃষ্টির প্রতি ____ প্রকাশ।",
+        "answer": "ভালোবাসা ও যত্ন",
+        "marks": 1
+      }
     ],
-    trueFalse: [
-      { id: "c4chr-tf1", chapterId: "c4-chr-ch1", statement: "ঈশ্বরের দশ আজ্ঞা মানুষের ব্যক্তিগত ও সামাজিক জীবনে শৃঙ্খলা ও শান্তি প্রতিষ্ঠা করে।", isTrue: true, answer: "True", marks: 1 },
-      { id: "c4chr-tf2", chapterId: "c4-chr-ch2", statement: "যীশু খ্রিষ্ট রোগীদের আরোগ্য ও পাপীদের মুক্তির সুসংবাদ দিয়েছিলেন।", isTrue: true, answer: "True", marks: 1 },
-      { id: "c4chr-tf3", chapterId: "c4-chr-ch3", statement: "অন্যকে ক্ষমা না করে প্রতিশোধ নেওয়াই যীশুর শিক্ষা।", isTrue: false, answer: "False (যীশু শত্রুকেও ভালোবাসতে এবং অন্তরে ক্ষমা করতে বলেছেন)", marks: 1 },
-      { id: "c4chr-tf4", chapterId: "c4-chr-ch4", statement: "উত্তম শমরীয় জাতপাত বিচার না করে আহত ব্যক্তির সেবা করেছিলেন।", isTrue: true, answer: "True", marks: 1 },
-      { id: "c4chr-tf5", chapterId: "c4-chr-ch5", statement: "প্রকৃতি দূষণ ঈশ্বরের সৃষ্টির প্রতি অবজ্ঞার শামিল।", isTrue: true, answer: "True", marks: 1 }
+    "trueFalse": [
+      {
+        "id": "c4chr-tf1",
+        "chapterId": "c4-chr-ch1",
+        "statement": "ঈশ্বরের দশ আজ্ঞা মানুষের ব্যক্তিগত ও সামাজিক জীবনে শৃঙ্খলা ও শান্তি প্রতিষ্ঠা করে।",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c4chr-tf2",
+        "chapterId": "c4-chr-ch2",
+        "statement": "যীশু খ্রিষ্ট রোগীদের আরোগ্য ও পাপীদের মুক্তির সুসংবাদ দিয়েছিলেন।",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c4chr-tf3",
+        "chapterId": "c4-chr-ch3",
+        "statement": "অন্যকে ক্ষমা না করে প্রতিশোধ নেওয়াই যীশুর শিক্ষা।",
+        "isTrue": false,
+        "answer": "False (যীশু শত্রুকেও ভালোবাসতে এবং অন্তরে ক্ষমা করতে বলেছেন)",
+        "marks": 1
+      },
+      {
+        "id": "c4chr-tf4",
+        "chapterId": "c4-chr-ch4",
+        "statement": "উত্তম শমরীয় জাতপাত বিচার না করে আহত ব্যক্তির সেবা করেছিলেন।",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c4chr-tf5",
+        "chapterId": "c4-chr-ch5",
+        "statement": "প্রকৃতি দূষণ ঈশ্বরের সৃষ্টির প্রতি অবজ্ঞার শামিল।",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      }
     ],
-    matching: {
-      id: "c4chr-mat1",
-      chapterId: "c4-chr-ch1",
-      left: ["১ম আজ্ঞা", "৪র্থ আজ্ঞা", "৫ম আজ্ঞা", "৮ম আজ্ঞা"],
-      right: ["একমাত্র ঈশ্বরকে উপাসনা করা", "পিতা-মাতাকে সমাদর করা", "মানুষ হত্যা না করা", "মিথ্যা সাক্ষ্য না দেওয়া"],
-      marks: 4
+    "matching": {
+      "id": "c4chr-mat1",
+      "chapterId": "c4-chr-ch1",
+      "left": [
+        "(ক) ১ম আজ্ঞা",
+        "(খ) ৪র্থ আজ্ঞা",
+        "(গ) ৫ম আজ্ঞা",
+        "(ঘ) ৮ম আজ্ঞা",
+        "(ঙ) ১০ম আজ্ঞা"
+      ],
+      "right": [
+        "(i) মানুষ হত্যা না করা",
+        "(ii) পরের কোনো বস্তুতে লোভ না করা",
+        "(iii) একমাত্র ঈশ্বরকে উপাসনা করা",
+        "(iv) পিতা-মাতাকে সমাদর করা",
+        "(v) মিথ্যা সাক্ষ্য না দেওয়া"
+      ],
+      "marks": 5,
+      "answers": [
+        "(ক) ১ম আজ্ঞা — (iii) একমাত্র ঈশ্বরকে উপাসনা করা",
+        "(খ) ৪র্থ আজ্ঞা — (iv) পিতা-মাতাকে সমাদর করা",
+        "(গ) ৫ম আজ্ঞা — (i) মানুষ হত্যা না করা",
+        "(ঘ) ৮ম আজ্ঞা — (v) মিথ্যা সাক্ষ্য না দেওয়া",
+        "(ঙ) ১০ম আজ্ঞা — (ii) পরের কোনো বস্তুতে লোভ না করা"
+      ]
     },
-    shortQuestions: [
-      { id: "c4chr-s1", chapterId: "c4-chr-ch1", question: "ঈশ্বরের দশ আজ্ঞা মানবজাতির জন্য কেন এত গুরুত্বপূর্ণ?", answer: "দশ আজ্ঞা হলো ঈশ্বরের দেওয়া নৈতিক বিধান যা মানুষকে পাপ থেকে দূরে রেখে ন্যায়, সততা ও প্রেমের পথে পরিচালিত করে।", marks: 3 },
-      { id: "c4chr-s2", chapterId: "c4-chr-ch2", question: "যীশু খ্রিষ্টের জীবনের প্রধান মানবীয় গুণগুলো কী কী ছিল?", answer: "নম্রতা, ক্ষমাশীলতা, আর্তমানবতার সেবা, সত্যবাদিতা এবং গভীর ঈশ্বরভক্তি।", marks: 3 },
-      { id: "c4chr-s3", chapterId: "c4-chr-ch3", question: "যীশুর শিক্ষায় 'ক্ষমাশীলতা' কেন সবচেয়ে বড় গুণ হিসেবে বর্ণিত হয়েছে?", answer: "কারণ আমরা যদি অপরের অপরাধ ক্ষমা না করি, তবে ঈশ্বরও আমাদের পাপ ক্ষমা করবেন না। ক্ষমার মাধ্যমে হৃদয়ে শান্তি আসে।", marks: 3 },
-      { id: "c4chr-s4", chapterId: "c4-chr-ch4", question: "উত্তম শমরীয়ের দৃষ্টান্তে কে প্রকৃত প্রতিবেশী হয়েছিল?", answer: "যে শমরীয় জাতিগত বৈষম্য ভুলে গিয়ে ডাকাতদের হাতে আহত মুমূর্ষু ব্যক্তির শুশ্রূষা করেছিল, সে-ই প্রকৃত প্রতিবেশী হয়েছিল।", marks: 3 },
-      { id: "c4chr-s5", chapterId: "c4-chr-ch5", question: "জলবায়ু পরিবর্তন ও পরিবেশ দূষণ রোধে খ্রিষ্টীয় দৃষ্টিভঙ্গি কী?", answer: "ঈশ্বর এই সুন্দর বিশ্ব সৃষ্টি করে মানুষকে তার পরিচারক বা যত্নকারী হিসেবে দায়িত্ব দিয়েছেন; তাই প্রকৃতিকে ভালোবাসা ও সুরক্ষা দেওয়া আমাদের পবিত্র দায়িত্ব।", marks: 3 }
+    "shortQuestions": [
+      {
+        "id": "c4chr-s1",
+        "chapterId": "c4-chr-ch1",
+        "question": "ঈশ্বরের দশ আজ্ঞা মানবজাতির জন্য কেন এত গুরুত্বপূর্ণ?",
+        "answer": "দশ আজ্ঞা হলো ঈশ্বরের দেওয়া নৈতিক বিধান যা মানুষকে পাপ থেকে দূরে রেখে ন্যায়, সততা ও প্রেমের পথে পরিচালিত করে।",
+        "marks": 3
+      },
+      {
+        "id": "c4chr-s2",
+        "chapterId": "c4-chr-ch2",
+        "question": "যীশু খ্রিষ্টের জীবনের প্রধান মানবীয় গুণগুলো কী কী ছিল?",
+        "answer": "নম্রতা, ক্ষমাশীলতা, আর্তমানবতার সেবা, সত্যবাদিতা এবং গভীর ঈশ্বরভক্তি।",
+        "marks": 3
+      },
+      {
+        "id": "c4chr-s3",
+        "chapterId": "c4-chr-ch3",
+        "question": "যীশুর শিক্ষায় 'ক্ষমাশীলতা' কেন সবচেয়ে বড় গুণ হিসেবে বর্ণিত হয়েছে?",
+        "answer": "কারণ আমরা যদি অপরের অপরাধ ক্ষমা না করি, তবে ঈশ্বরও আমাদের পাপ ক্ষমা করবেন না। ক্ষমার মাধ্যমে হৃদয়ে শান্তি আসে।",
+        "marks": 3
+      },
+      {
+        "id": "c4chr-s4",
+        "chapterId": "c4-chr-ch4",
+        "question": "উত্তম শমরীয়ের দৃষ্টান্তে কে প্রকৃত প্রতিবেশী হয়েছিল?",
+        "answer": "যে শমরীয় জাতিগত বৈষম্য ভুলে গিয়ে ডাকাতদের হাতে আহত মুমূর্ষু ব্যক্তির শুশ্রূষা করেছিল, সে-ই প্রকৃত প্রতিবেশী হয়েছিল।",
+        "marks": 3
+      },
+      {
+        "id": "c4chr-s5",
+        "chapterId": "c4-chr-ch5",
+        "question": "জলবায়ু পরিবর্তন ও পরিবেশ দূষণ রোধে খ্রিষ্টীয় দৃষ্টিভঙ্গি কী?",
+        "answer": "ঈশ্বর এই সুন্দর বিশ্ব সৃষ্টি করে মানুষকে তার পরিচারক বা যত্নকারী হিসেবে দায়িত্ব দিয়েছেন; তাই প্রকৃতিকে ভালোবাসা ও সুরক্ষা দেওয়া আমাদের পবিত্র দায়িত্ব।",
+        "marks": 3
+      }
     ],
-    broadQuestions: [
-      { id: "c4chr-b1", chapterId: "c4-chr-ch1", question: "ঈশ্বরের দশ আজ্ঞার মূল শিক্ষা এবং বর্তমান সমাজ গঠনে এর প্রয়োজনীয়তা ব্যাখ্যা করো।", answer: "ঈশ্বরের দশ আজ্ঞা মানুষের সাথে ঈশ্বরের এবং মানুষের সাথে মানুষের পবিত্র সম্পর্ক নির্ধারণ করে। প্রথম তিনটি আজ্ঞা ঈশ্বরের উপাসনা ও মর্যাদার সাথে সম্পর্কিত এবং পরবর্তী সাতটি আজ্ঞা পিতামাতার প্রতি ভক্তি, জীবনের পবিত্রতা, সততা, পরস্ত্রীর প্রতি লোভ না করা ও সত্যবাদিতা শিক্ষা দেয়। বর্তমান সমাজে এই আজ্ঞাগুলো নিষ্ঠার সাথে পালন করলে সমাজে অন্যায়, লোভ, কলহ ও দুর্নীতি দূর হবে এবং শান্তি প্রতিষ্ঠিত হবে।", marks: 6 },
-      { id: "c4chr-b2", chapterId: "c4-chr-ch4", question: "উত্তম শমরীয়ের দৃষ্টান্তের মাধ্যমে যীশু খ্রিষ্ট মানবতার যে মহান বার্তা দিয়েছেন তা ৫টি বাক্যে লেখো।", answer: "১. জাত, ধর্ম বা বর্ণের পার্থক্য ভুলে প্রতিটি অসহায় মানুষই আমাদের প্রতিবেশী। ২. কেবল ধর্মীয় উপাসনাই যথেষ্ট নয়, বিপদগ্রস্তের সেবা করাই প্রধান ধর্ম। ৩. শত্রুভাবাপন্ন ব্যক্তিকেও বিপদের দিনে সহমর্মিতা ও ভালোবাসা প্রদর্শন করতে হবে। ৪. নিঃস্বার্থ ত্যাগের মাধ্যমেই প্রকৃত মানবতাবোধ প্রকাশ পায়। ৫. যীশু আমাদের নির্দেশ দিয়েছেন আমরাও যেন উত্তম শমরীয়ের মতো আর্তের সেবায় এগিয়ে যাই।", marks: 6 },
-      { id: "c4chr-b3", chapterId: "c4-chr-ch5", question: "ঈশ্বরের সুন্দর এই পৃথিবী ও প্রকৃতিকে দূষণমুক্ত রাখতে আমাদের ব্যক্তিগত ও সামাজিক দায়িত্ব বর্ণনা করো।", answer: "ঈশ্বর প্রকৃতি ও সমস্ত জীব সৃষ্টি করে মানুষকে দায়িত্বশীলভাবে তার যত্ন নিতে বলেছেন। আমাদের দায়িত্ব: ১. বিনা কারণে গাছ না কেটে প্রতি বছর নতুন গাছ লাগানো। ২. নদী, খাল ও পুকুরে প্লাস্টিক ও ক্ষতিকর বর্জ্য ফেলা বন্ধ করা। ৩. পানিসহ সকল প্রাকৃতিক সম্পদের অপচয় রোধ করা। ৪. বিদ্যালয়ে ও বাড়িতে পরিচ্ছন্নতা অভিযান পরিচালনা করা। ৫. ঈশ্বরপ্রদত্ত এই অপরূপ সৃষ্টিকে ভালোবাসা ও ভবিষ্যৎ প্রজন্মের জন্য বাসযোগ্য রাখা।", marks: 6 }
+    "broadQuestions": [
+      {
+        "id": "c4chr-b1",
+        "chapterId": "c4-chr-ch1",
+        "question": "ঈশ্বরের দশ আজ্ঞার মূল শিক্ষা এবং বর্তমান সমাজ গঠনে এর প্রয়োজনীয়তা ব্যাখ্যা করো।",
+        "answer": "ঈশ্বরের দশ আজ্ঞা মানুষের সাথে ঈশ্বরের এবং মানুষের সাথে মানুষের পবিত্র সম্পর্ক নির্ধারণ করে। প্রথম তিনটি আজ্ঞা ঈশ্বরের উপাসনা ও মর্যাদার সাথে সম্পর্কিত এবং পরবর্তী সাতটি আজ্ঞা পিতামাতার প্রতি ভক্তি, জীবনের পবিত্রতা, সততা, পরস্ত্রীর প্রতি লোভ না করা ও সত্যবাদিতা শিক্ষা দেয়। বর্তমান সমাজে এই আজ্ঞাগুলো নিষ্ঠার সাথে পালন করলে সমাজে অন্যায়, লোভ, কলহ ও দুর্নীতি দূর হবে এবং শান্তি প্রতিষ্ঠিত হবে।",
+        "marks": 6
+      },
+      {
+        "id": "c4chr-b2",
+        "chapterId": "c4-chr-ch4",
+        "question": "উত্তম শমরীয়ের দৃষ্টান্তের মাধ্যমে যীশু খ্রিষ্ট মানবতার যে মহান বার্তা দিয়েছেন তা ৫টি বাক্যে লেখো।",
+        "answer": "১. জাত, ধর্ম বা বর্ণের পার্থক্য ভুলে প্রতিটি অসহায় মানুষই আমাদের প্রতিবেশী। ২. কেবল ধর্মীয় উপাসনাই যথেষ্ট নয়, বিপদগ্রস্তের সেবা করাই প্রধান ধর্ম। ৩. শত্রুভাবাপন্ন ব্যক্তিকেও বিপদের দিনে সহমর্মিতা ও ভালোবাসা প্রদর্শন করতে হবে। ৪. নিঃস্বার্থ ত্যাগের মাধ্যমেই প্রকৃত মানবতাবোধ প্রকাশ পায়। ৫. যীশু আমাদের নির্দেশ দিয়েছেন আমরাও যেন উত্তম শমরীয়ের মতো আর্তের সেবায় এগিয়ে যাই।",
+        "marks": 6
+      },
+      {
+        "id": "c4chr-b3",
+        "chapterId": "c4-chr-ch5",
+        "question": "ঈশ্বরের সুন্দর এই পৃথিবী ও প্রকৃতিকে দূষণমুক্ত রাখতে আমাদের ব্যক্তিগত ও সামাজিক দায়িত্ব বর্ণনা করো।",
+        "answer": "ঈশ্বর প্রকৃতি ও সমস্ত জীব সৃষ্টি করে মানুষকে দায়িত্বশীলভাবে তার যত্ন নিতে বলেছেন। আমাদের দায়িত্ব: ১. বিনা কারণে গাছ না কেটে প্রতি বছর নতুন গাছ লাগানো। ২. নদী, খাল ও পুকুরে প্লাস্টিক ও ক্ষতিকর বর্জ্য ফেলা বন্ধ করা। ৩. পানিসহ সকল প্রাকৃতিক সম্পদের অপচয় রোধ করা। ৪. বিদ্যালয়ে ও বাড়িতে পরিচ্ছন্নতা অভিযান পরিচালনা করা। ৫. ঈশ্বরপ্রদত্ত এই অপরূপ সৃষ্টিকে ভালোবাসা ও ভবিষ্যৎ প্রজন্মের জন্য বাসযোগ্য রাখা।",
+        "marks": 6
+      }
     ]
   },
-
-  // ==========================================
-  // 🎒 CLASS 5 (৫ম শ্রেণি)
-  // ==========================================
   "class-5-bangla": {
-    id: "c5-b",
-    classId: "class-5",
-    subject: "বাংলা",
-    mcq: [
-      { id: "c5b-m1", question: "রাখাইনদের প্রধান ঐতিহ্যবাহী উৎসব কোনটি?", options: ["সাংগ্রাই", "বিজু", "বৈসাবি", "ওয়ানগালা"], answer: "সাংগ্রাই", marks: 2 },
-      { id: "c5b-m2", question: "শহীদ তিতুমীর ইংরেজদের বিরুদ্ধে প্রতিরোধের জন্য কোথায় বাঁশের কেল্লা নির্মাণ করেছিলেন?", options: ["নারিকেলবাড়িয়ায়", "বারাসাতে", "হুগলিতে", "মুর্শিদাবাদে"], answer: "নারিকেলবাড়িয়ায়", marks: 2 },
-      { id: "c5b-m3", question: "‘দূরের পাল্লা’ কবিতাটি কোন কবির লেখা?", options: ["সত্যেন্দ্রনাথ দত্ত", "কাজী নজরুল ইসলাম", "রবীন্দ্রনাথ ঠাকুর", "জসীমউদ্দীন"], answer: "সত্যেন্দ্রনাথ দত্ত", marks: 2 },
-      { id: "c5b-m4", question: "সুন্দরবনের কোন প্রাণীটি বিশ্বজুড়ে বাংলাদেশের অহংকার ও প্রতীক?", options: ["রয়েল বেঙ্গল টাইগার", "চিত্রা হরিণ", "কুমির", "মেছো বাঘ"], answer: "রয়েল বেঙ্গল টাইগার", marks: 2 },
-      { id: "c5b-m5", question: "‘সংকল্প’ কবিতায় কিশোর কবি মনে কী প্রতিজ্ঞা করেছেন?", options: ["বদ্ধ ঘরে থাকবে না, বিশ্বজগৎ দেখবে", "শুধু দেশ ভ্রমণ করবে", "পাহাড়চূড়ায় উঠবে", "মহাকাশে উড়বে"], answer: "বদ্ধ ঘরে থাকবে না, বিশ্বজগৎ দেখবে", marks: 2 }
+    "id": "c5-b",
+    "classId": "class-5",
+    "subject": "বাংলা",
+    "mcq": [
+      {
+        "id": "c5b-m1",
+        "question": "রাখাইনদের প্রধান ঐতিহ্যবাহী উৎসব কোনটি?",
+        "options": [
+          "সাংগ্রাই",
+          "বিজু",
+          "বৈসাবি",
+          "ওয়ানগালা"
+        ],
+        "answer": "সাংগ্রাই",
+        "marks": 2
+      },
+      {
+        "id": "c5b-m2",
+        "question": "শহীদ তিতুমীর ইংরেজদের বিরুদ্ধে প্রতিরোধের জন্য কোথায় বাঁশের কেল্লা নির্মাণ করেছিলেন?",
+        "options": [
+          "নারিকেলবাড়িয়ায়",
+          "বারাসাতে",
+          "হুগলিতে",
+          "মুর্শিদাবাদে"
+        ],
+        "answer": "নারিকেলবাড়িয়ায়",
+        "marks": 2
+      },
+      {
+        "id": "c5b-m3",
+        "question": "‘দূরের পাল্লা’ কবিতাটি কোন কবির লেখা?",
+        "options": [
+          "সত্যেন্দ্রনাথ দত্ত",
+          "কাজী নজরুল ইসলাম",
+          "রবীন্দ্রনাথ ঠাকুর",
+          "জসীমউদ্দীন"
+        ],
+        "answer": "সত্যেন্দ্রনাথ দত্ত",
+        "marks": 2
+      },
+      {
+        "id": "c5b-m4",
+        "question": "সুন্দরবনের কোন প্রাণীটি বিশ্বজুড়ে বাংলাদেশের অহংকার ও প্রতীক?",
+        "options": [
+          "রয়েল বেঙ্গল টাইগার",
+          "চিত্রা হরিণ",
+          "কুমির",
+          "মেছো বাঘ"
+        ],
+        "answer": "রয়েল বেঙ্গল টাইগার",
+        "marks": 2
+      },
+      {
+        "id": "c5b-m5",
+        "question": "‘সংকল্প’ কবিতায় কিশোর কবি মনে কী প্রতিজ্ঞা করেছেন?",
+        "options": [
+          "বদ্ধ ঘরে থাকবে না, বিশ্বজগৎ দেখবে",
+          "শুধু দেশ ভ্রমণ করবে",
+          "পাহাড়চূড়ায় উঠবে",
+          "মহাকাশে উড়বে"
+        ],
+        "answer": "বদ্ধ ঘরে থাকবে না, বিশ্বজগৎ দেখবে",
+        "marks": 2
+      }
     ],
-    fillInTheBlanks: [
-      { id: "c5b-f1", sentence: "বৈচিত্র্য আর ভিন্নতাই ________ করেছে বাংলাদেশকে।", answer: "সমৃদ্ধ", marks: 2 },
-      { id: "c5b-f2", sentence: "তিতুমীর ১৮৩১ সালে নারিকেলবাড়িয়ায় বিখ্যাত ________ কেল্লা গড়ে তোলেন।", answer: "বাঁশের", marks: 2 },
-      { id: "c5b-f3", sentence: "ছিপখান তিন-দাঁড়, তিনজন ________, চৌপর দিন-ভোর দেয় দূর-পাল্লা।", answer: "মাল্লা", marks: 2 },
-      { id: "c5b-f4", sentence: "থাকব না কো ________ ঘরে, দেখব এবার জগৎটাকে।", answer: "বদ্ধ", marks: 2 }
+    "fillInTheBlanks": [
+      {
+        "id": "c5b-f1",
+        "sentence": "বৈচিত্র্য আর ভিন্নতাই ________ করেছে বাংলাদেশকে।",
+        "answer": "সমৃদ্ধ",
+        "marks": 2
+      },
+      {
+        "id": "c5b-f2",
+        "sentence": "তিতুমীর ১৮৩১ সালে নারিকেলবাড়িয়ায় বিখ্যাত ________ কেল্লা গড়ে তোলেন।",
+        "answer": "বাঁশের",
+        "marks": 2
+      },
+      {
+        "id": "c5b-f3",
+        "sentence": "ছিপখান তিন-দাঁড়, তিনজন ________, চৌপর দিন-ভোর দেয় দূর-পাল্লা।",
+        "answer": "মাল্লা",
+        "marks": 2
+      },
+      {
+        "id": "c5b-f4",
+        "sentence": "থাকব না কো ________ ঘরে, দেখব এবার জগৎটাকে।",
+        "answer": "বদ্ধ",
+        "marks": 2
+      }
     ],
-    matching: {
-      left: ["সাংগ্রাই", "বাঁশের কেল্লা", "ছন্দের জাদুকর", "রয়েল বেঙ্গল টাইগার"],
-      right: ["রাখাইনদের উৎসব", "তিতুমীরের প্রতিরোধ", "সত্যেন্দ্রনাথ দত্ত", "সুন্দরবনের অহংকার"],
-      marks: 4
+    "matching": {
+      "left": [
+        "(ক) সাংগ্রাই",
+        "(খ) বাঁশের কেল্লা",
+        "(গ) ছন্দের জাদুকর",
+        "(ঘ) রয়েল বেঙ্গল টাইগার",
+        "(ঙ) উয়ারী-বটেশ্বর"
+      ],
+      "right": [
+        "(i) তিতুমীরের প্রতিরোধ",
+        "(ii) সুন্দরবনের অহংকার",
+        "(iii) মাটির নিচের প্রাচীন নগর",
+        "(iv) রাখাইনদের উৎসব",
+        "(v) সত্যেন্দ্রনাথ দত্ত"
+      ],
+      "marks": 5,
+      "answers": [
+        "(ক) সাংগ্রাই — (iv) রাখাইনদের উৎসব",
+        "(খ) বাঁশের কেল্লা — (i) তিতুমীরের প্রতিরোধ",
+        "(গ) ছন্দের জাদুকর — (v) সত্যেন্দ্রনাথ দত্ত",
+        "(ঘ) রয়েল বেঙ্গল টাইগার — (ii) সুন্দরবনের অহংকার",
+        "(ঙ) উয়ারী-বটেশ্বর — (iii) মাটির নিচের প্রাচীন নগর"
+      ]
     },
-    shortQuestions: [
-      { id: "c5b-s1", question: "তিতুমীর ইংরেজ ও নীলকরদের বিরুদ্ধে কেন বাঁশের কেল্লা নির্মাণ করেছিলেন?", answer: "বাংলার গরিব কৃষক ও সাধারণ মানুষকে ইংরেজদের অন্যায় শাসন ও নীলকরদের বর্বর অত্যাচার থেকে রক্ষা করার জন্য তিতুমীর নারিকেলবাড়িয়ায় বাঁশের কেল্লা তৈরি করে প্রতিরোধ গড়ে তোলেন।", marks: 3 },
-      { id: "c5b-s2", question: "‘দূরের পাল্লা’ কবিতায় নদীর দুই তীরের কী কী দৃশ্য ফুটে উঠেছে?", answer: "নদীর তীরে ঝোপঝাড়, বনজঙ্গল ও নতুন জেগে ওঠা চর দেখা যায়। নদীর জলে সবুজ শৈবাল পান্নার মতো চকচক করে এবং বুনো হাঁস ও পানকৌড়ি জলে ডুব দিয়ে খেলা করে।", marks: 3 }
+    "shortQuestions": [
+      {
+        "id": "c5b-s1",
+        "question": "তিতুমীর ইংরেজ ও নীলকরদের বিরুদ্ধে কেন বাঁশের কেল্লা নির্মাণ করেছিলেন?",
+        "answer": "বাংলার গরিব কৃষক ও সাধারণ মানুষকে ইংরেজদের অন্যায় শাসন ও নীলকরদের বর্বর অত্যাচার থেকে রক্ষা করার জন্য তিতুমীর নারিকেলবাড়িয়ায় বাঁশের কেল্লা তৈরি করে প্রতিরোধ গড়ে তোলেন।",
+        "marks": 3
+      },
+      {
+        "id": "c5b-s2",
+        "question": "‘দূরের পাল্লা’ কবিতায় নদীর দুই তীরের কী কী দৃশ্য ফুটে উঠেছে?",
+        "answer": "নদীর তীরে ঝোপঝাড়, বনজঙ্গল ও নতুন জেগে ওঠা চর দেখা যায়। নদীর জলে সবুজ শৈবাল পান্নার মতো চকচক করে এবং বুনো হাঁস ও পানকৌড়ি জলে ডুব দিয়ে খেলা করে।",
+        "marks": 3
+      }
     ],
-    broadQuestions: [
-      { id: "c5b-b1", question: "বাংলাদেশের বিভিন্ন ধর্ম ও নৃগোষ্ঠীর মানুষের মধ্যে যে সম্প্রীতি বিদ্যমান, তা ‘বৈচিত্র্যময় বাংলাদেশ’ পাঠের আলোকে বর্ণনা করো।", answer: "বাংলাদেশে বাঙালি ছাড়াও চাকমা, মারমা, গারো, সাঁওতাল, তঞ্চঙ্গ্যা, রাখাইন প্রভৃতি ক্ষুদ্র নৃগোষ্ঠীর মানুষ পরম সম্প্রীতিতে বাস করে। এখানে মুসলিমদের ঈদ, হিন্দুদের দুর্গাপূজা, বৌদ্ধদের বুদ্ধপূর্ণিমা, খ্রিস্টানদের বড়দিন এবং রাখাইনদের সাংগ্রাই ও চাকমাদের বিজু উৎসব জাতি-ধর্ম নির্বিশেষে সবাই আনন্দের সাথে উপভোগ করে। এই নানা রঙের বৈচিত্র্য ও পারস্পরিক শ্রদ্ধাবোধই বাংলাদেশকে এক অখণ্ড ও সুন্দর সম্প্রীতির দেশে পরিণত করেছে।", marks: 5 }
+    "broadQuestions": [
+      {
+        "id": "c5b-b1",
+        "question": "বাংলাদেশের বিভিন্ন ধর্ম ও নৃগোষ্ঠীর মানুষের মধ্যে যে সম্প্রীতি বিদ্যমান, তা ‘বৈচিত্র্যময় বাংলাদেশ’ পাঠের আলোকে বর্ণনা করো।",
+        "answer": "বাংলাদেশে বাঙালি ছাড়াও চাকমা, মারমা, গারো, সাঁওতাল, তঞ্চঙ্গ্যা, রাখাইন প্রভৃতি ক্ষুদ্র নৃগোষ্ঠীর মানুষ পরম সম্প্রীতিতে বাস করে। এখানে মুসলিমদের ঈদ, হিন্দুদের দুর্গাপূজা, বৌদ্ধদের বুদ্ধপূর্ণিমা, খ্রিস্টানদের বড়দিন এবং রাখাইনদের সাংগ্রাই ও চাকমাদের বিজু উৎসব জাতি-ধর্ম নির্বিশেষে সবাই আনন্দের সাথে উপভোগ করে। এই নানা রঙের বৈচিত্র্য ও পারস্পরিক শ্রদ্ধাবোধই বাংলাদেশকে এক অখণ্ড ও সুন্দর সম্প্রীতির দেশে পরিণত করেছে।",
+        "marks": 5
+      }
     ],
-    yuktaborno: [
-      { id: "c5b-y1", cluster: "ক্ত", breakdown: "ক + ত", word: "রক্ত, ভক্তি", sentence: "লাখো শহিদের রক্তের বিনিময়ে অর্জিত এই প্রিয় স্বাধীনতা।", marks: 3 },
-      { id: "c5b-y2", cluster: "ক্ষ", breakdown: "ক + ষ", word: "শিক্ষক, পরীক্ষা", sentence: "শিক্ষক সমাজকে সত্য ও জ্ঞানের আলো দেখান।", marks: 3 }
+    "yuktaborno": [
+      {
+        "id": "c5b-y1",
+        "cluster": "ক্ত",
+        "breakdown": "ক + ত",
+        "word": "রক্ত, ভক্তি",
+        "sentence": "লাখো শহিদের রক্তের বিনিময়ে অর্জিত এই প্রিয় স্বাধীনতা।",
+        "marks": 3
+      },
+      {
+        "id": "c5b-y2",
+        "cluster": "ক্ষ",
+        "breakdown": "ক + ষ",
+        "word": "শিক্ষক, পরীক্ষা",
+        "sentence": "শিক্ষক সমাজকে সত্য ও জ্ঞানের আলো দেখান।",
+        "marks": 3
+      }
     ]
   },
-
   "class-5-english": {
-    id: "c5-e",
-    classId: "class-5",
-    subject: "English",
-    mcq: [
-      { id: "c5e-m1", chapterId: "c5-e-u1", question: "Where are Sima and Jessica talking?", options: ["At a bus terminal", "At the railway station", "At an airport", "At a school library"], answer: "At the railway station", marks: 1 },
-      { id: "c5e-m2", chapterId: "c5-e-u3", question: "Where does Saikat Islam live with his parents?", options: ["In Dhaka", "In an apartment in Bogura", "In Sylhet", "In Khulna"], answer: "In an apartment in Bogura", marks: 1 },
-      { id: "c5e-m3", chapterId: "c5-e-u9", question: "What is Raju's present occupation?", options: ["A volunteer", "A full-time firefighter", "A doctor", "A pilot"], answer: "A full-time firefighter", marks: 1 },
-      { id: "c5e-m4", chapterId: "c5-e-u10", question: "How far is Kishoreganj from Dhaka?", options: ["About 100 km", "About 145 km", "About 200 km", "About 250 km"], answer: "About 145 km", marks: 1 },
-      { id: "c5e-m5", chapterId: "c5-e-u12", question: "What is the only coral island in Bangladesh?", options: ["Maheshkhali", "Sandwip", "Saint Martin's Island", "Bhola"], answer: "Saint Martin's Island", marks: 1 }
+    "id": "c5-e",
+    "classId": "class-5",
+    "subject": "English",
+    "mcq": [
+      {
+        "id": "c5e-m1",
+        "chapterId": "c5-e-u1",
+        "question": "Who have come to the public library to read books in Unit 1?",
+        "options": [
+          "Rina and Omar",
+          "Rahat and Ripa",
+          "Adiba and Lipi",
+          "Salma and Mamun"
+        ],
+        "answer": "Rina and Omar",
+        "marks": 1
+      },
+      {
+        "id": "c5e-m2",
+        "chapterId": "c5-e-u2",
+        "question": "Which collective noun describes a group of butterflies in 'Our School Garden'?",
+        "options": [
+          "A flock of butterflies",
+          "A swarm of butterflies",
+          "A herd of butterflies",
+          "A set of butterflies"
+        ],
+        "answer": "A swarm of butterflies",
+        "marks": 1
+      },
+      {
+        "id": "c5e-m3",
+        "chapterId": "c5-e-u4",
+        "question": "How many upazilas does Kishoreganj district have?",
+        "options": [
+          "8 upazilas",
+          "10 upazilas",
+          "13 upazilas",
+          "15 upazilas"
+        ],
+        "answer": "13 upazilas",
+        "marks": 1
+      },
+      {
+        "id": "c5e-m4",
+        "chapterId": "c5-e-u7",
+        "question": "Where is the Sundarbans located in Bangladesh?",
+        "options": [
+          "Northeastern part",
+          "Southwestern part",
+          "Northwestern part",
+          "Central plains"
+        ],
+        "answer": "Southwestern part",
+        "marks": 1
+      },
+      {
+        "id": "c5e-m5",
+        "chapterId": "c5-e-u14",
+        "question": "Which competition did Lipi win at her school?",
+        "options": [
+          "Drawing",
+          "100-metre race",
+          "Chess competition",
+          "Debate"
+        ],
+        "answer": "Chess competition",
+        "marks": 1
+      }
     ],
-    fillInTheBlanks: [
-      { id: "c5e-f1", chapterId: "c5-e-u1", sentence: "Sima and Jessica are having a conversation at the ____ station.", answer: "railway", marks: 1 },
-      { id: "c5e-f2", chapterId: "c5-e-u3", sentence: "Saikat's father Mr. Rashidul Islam is a ____.", answer: "banker", marks: 1 },
-      { id: "c5e-f3", chapterId: "c5-e-u6", sentence: "Foods made from grain give our bodies essential ____.", answer: "energy", marks: 1 },
-      { id: "c5e-f4", chapterId: "c5-e-u9", sentence: "Now Raju works as a dedicated ____ firefighter.", answer: "full-time", marks: 1 },
-      { id: "c5e-f5", chapterId: "c5-e-u10", sentence: "The river ____ flows smoothly through Kishoreganj town.", answer: "Narasunda", marks: 1 }
+    "fillInTheBlanks": [
+      {
+        "id": "c5e-f1",
+        "chapterId": "c5-e-u1",
+        "sentence": "Rupa's family has just moved to Rina and Omar's ____.",
+        "answer": "neighbourhood",
+        "marks": 1
+      },
+      {
+        "id": "c5e-f2",
+        "chapterId": "c5-e-u2",
+        "sentence": "Students add ____ to the garden soil to make it fertile.",
+        "answer": "compost",
+        "marks": 1
+      },
+      {
+        "id": "c5e-f3",
+        "chapterId": "c5-e-u4",
+        "sentence": "The river ____ flows smoothly through Kishoreganj town.",
+        "answer": "Narasunda",
+        "marks": 1
+      },
+      {
+        "id": "c5e-f4",
+        "chapterId": "c5-e-u14",
+        "sentence": "Lipi uses a ____ to move around comfortably at school.",
+        "answer": "wheelchair",
+        "marks": 1
+      },
+      {
+        "id": "c5e-f5",
+        "chapterId": "c5-e-u18",
+        "sentence": "Adiba's grandmother lives in a village in Bangladesh and stitches a Nakshi ____.",
+        "answer": "Kantha",
+        "marks": 1
+      }
     ],
-    trueFalse: [
-      { id: "c5e-tf1", chapterId: "c5-e-u1", statement: "Sima is going to Sylhet with her family.", isTrue: true, answer: "True", marks: 1 },
-      { id: "c5e-tf2", chapterId: "c5-e-u3", statement: "Saikat watches cartoons on TV to improve his English.", isTrue: true, answer: "True", marks: 1 },
-      { id: "c5e-tf3", chapterId: "c5-e-u8", statement: "The doctor advised Sima to drink ice-cold soft drinks.", isTrue: false, answer: "False (The doctor advised water or juice)", marks: 1 },
-      { id: "c5e-tf4", chapterId: "c5-e-u10", statement: "Solakia is the largest Eid congregation ground in Bangladesh.", isTrue: true, answer: "True", marks: 1 },
-      { id: "c5e-tf5", chapterId: "c5-e-u12", statement: "Saint Martin's is the only coral island in Bangladesh.", isTrue: true, answer: "True", marks: 1 }
+    "trueFalse": [
+      {
+        "id": "c5e-tf1",
+        "chapterId": "c5-e-u1",
+        "statement": "Rina, Omar, and Rupa meet at the public library and love reading books.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c5e-tf2",
+        "chapterId": "c5-e-u2",
+        "statement": "Spades, rakes, and sickles are gardening tools.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c5e-tf3",
+        "chapterId": "c5-e-u4",
+        "statement": "Solakia is the largest Eidgah ground in Bangladesh.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c5e-tf4",
+        "chapterId": "c5-e-u7",
+        "statement": "Mangrove roots in the Sundarbans protect coastal land from erosion.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c5e-tf5",
+        "chapterId": "c5-e-u19",
+        "statement": "The Wind won the contest by blowing off the traveller's jacket.",
+        "isTrue": false,
+        "answer": "False (The Sun won by shining gently)",
+        "marks": 1
+      }
     ],
-    matching: {
-      id: "c5e-mat1",
-      chapterId: "c5-e-u10",
-      left: ["Solakia", "Narasunda", "Chandrabati", "Zainul Abedin"],
-      right: ["Largest Eid fairground", "River flowing through town", "First woman poet of Bangla literature", "Pioneering great artist of Bangladesh"],
-      marks: 5
+    "matching": {
+      "id": "c5e-mat1",
+      "chapterId": "c5-e-u4",
+      "left": [
+        "(a) Solakia",
+        "(b) Narasunda",
+        "(c) Chandrabati",
+        "(d) Zainul Abedin",
+        "(e) Maimansingha Gitika"
+      ],
+      "right": [
+        "(1) First female poet of Bangla literature",
+        "(2) Famous folk ballad heritage of the region",
+        "(3) Largest Eidgah in Kishoreganj",
+        "(4) River flowing through Kishoreganj town",
+        "(5) Famous Bangladeshi painter from Kishoreganj"
+      ],
+      "marks": 5,
+      "answers": [
+        "(a) Solakia — (3) Largest Eidgah in Kishoreganj",
+        "(b) Narasunda — (4) River flowing through Kishoreganj town",
+        "(c) Chandrabati — (1) First female poet of Bangla literature",
+        "(d) Zainul Abedin — (5) Famous Bangladeshi painter from Kishoreganj",
+        "(e) Maimansingha Gitika — (2) Famous folk ballad heritage of the region"
+      ]
     },
-    shortQuestions: [
-      { id: "c5e-s1", chapterId: "c5-e-u1", question: "Where are Sima and Jessica and where are they going?", answer: "They are at the railway station; Sima is going to Sylhet and Jessica is returning to Dhaka.", marks: 2 },
-      { id: "c5e-s2", chapterId: "c5-e-u3", question: "Where does Saikat live and what class does he read in?", answer: "Saikat lives in an apartment in Bogura and reads in Class 5.", marks: 2 },
-      { id: "c5e-s3", chapterId: "c5-e-u8", question: "What symptoms does Sima have and what did the doctor prescribe?", answer: "Sima has a cough, sore throat and fever; the doctor prescribed medicine, rest, and plenty of fluids.", marks: 2 },
-      { id: "c5e-s4", chapterId: "c5-e-u9", question: "What advice does Raju give to students about fire safety?", answer: "He tells them never to panic during a fire and to listen to their teachers.", marks: 2 },
-      { id: "c5e-s5", chapterId: "c5-e-u12", question: "What makes Saint Martin's Island unique in Bangladesh?", answer: "It is the only coral island in Bangladesh, surrounded by crystal blue water and sea turtles.", marks: 2 }
+    "shortQuestions": [
+      {
+        "id": "c5e-s1",
+        "chapterId": "c5-e-u2",
+        "question": "Name three flowers and three tools found in Our School Garden.",
+        "answer": "Flowers: roses, sunflowers, jasmines (or marigolds). Tools: spades, rakes, sickles.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s2",
+        "chapterId": "c5-e-u4",
+        "question": "How did Fatiha learn details about her home district Kishoreganj?",
+        "answer": "Fatiha collected information about Kishoreganj with help from her grandfather.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s3",
+        "chapterId": "c5-e-u8",
+        "question": "Where did Farhana's class go for a field trip and who guided them?",
+        "answer": "They visited the Liberation War Museum at Agargaon, Dhaka, guided by Mr. Kamal.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s4",
+        "chapterId": "c5-e-u14",
+        "question": "How does Lipi participate joyfully in school activities?",
+        "answer": "She uses a wheelchair with help from classmates and Ms. Anita, and won the school chess contest.",
+        "marks": 2
+      }
     ],
-    broadQuestions: [
-      { id: "c5e-b1", chapterId: "c5-e-u3", question: "Write a short composition of 5-7 sentences about 'Saikat's Family'.", answer: "1. Saikat Islam is a diligent student who reads in Class 5. 2. He lives with his parents in an apartment in Bogura. 3. His father Mr. Rashidul Islam is an honest banker who writes stories in his free time. 4. His mother Mrs. Monwara Islam is a caring housewife who enjoys sewing dresses. 5. Saikat watches cartoons on TV every day to improve his English pronunciation. 6. He also enjoys reading English books about wild animals like lions and tigers. 7. Saikat's family is a loving, peaceful and happy family.", marks: 5 },
-      { id: "c5e-b2", chapterId: "c5-e-u10", question: "Write 5-7 sentences describing 'My Home District: Kishoreganj'.", answer: "1. Kishoreganj is an important administrative district situated 145 kilometres from Dhaka. 2. The scenic river Narasunda flows peacefully through the town. 3. It is famous for the historic Solakia Eid Ground, where the largest Eid congregation is held. 4. You can also visit the historic Pagla Mosque and the ancient fort of Isah Khan at Jangalbari. 5. Kishoreganj is the proud birthplace of Chandrabati, the first woman poet of Bangla literature. 6. World-famous painter Shilpacharya Zainul Abedin and Syed Nazrul Islam were born here. 7. I feel immense pride and joy in calling Kishoreganj my home district.", marks: 5 },
-      { id: "c5e-b3", chapterId: "c5-e-u19", question: "Write a short composition of 5-7 sentences about 'A Visit to the Liberation War Museum'.", answer: "1. On 14 December, our class went on a memorable field trip to the Liberation War Museum. 2. The museum was situated at Segunbagicha in Dhaka. 3. A welcoming guide showed us four permanent galleries rich in historical photographs and documents. 4. In Gallery 2, our teacher read aloud the historic Declaration of Independence by Bangabandhu. 5. In Gallery 4, we saw personal relics of martyred freedom fighters and intellectuals. 6. Looking at their spectacles, notebooks and pens filled our hearts with solemn respect. 7. This visit taught us the supreme value of our freedom and independence.", marks: 5 },
-      { id: "c5e-b4", chapterId: "c5-e-u20", question: "Write 5-7 sentences about 'Life is Beautiful: Maria's Inspiring Story'.", answer: "1. Maria is a cheerful and bright student who has been visually impaired since birth. 2. Although she cannot see, she perceives nature through touch, smell, and hearing. 3. She wakes up early on spring mornings to smell fresh flowers and listen to singing birds. 4. She goes to school every day and learns lessons enthusiastically using Braille script. 5. Her fingers move swiftly across raised dots to read poems, history, and science. 6. Maria dreams of attending university and becoming a writer of inspiring books. 7. She also wishes to set up a dedicated school to teach visually impaired children.", marks: 5 }
+    "broadQuestions": [
+      {
+        "id": "c5e-b1",
+        "chapterId": "c5-e-u4",
+        "question": "Write 5-7 sentences about 'My Home District'.",
+        "answer": "1. Kishoreganj is one of the largest districts in northeastern Bangladesh. 2. It covers 2,688 square kilometres with 8 municipalities and 13 upazilas. 3. The Narasunda river flows right through the town alongside the Old Brahmaputra and Meghna. 4. It is the birthplace of Chandrabati, Upendrakishore Roy, Sukumar Roy, and Zainul Abedin. 5. Solakia, the largest Eidgah of the country, is located in Kishoreganj Sadar.",
+        "marks": 5
+      },
+      {
+        "id": "c5e-b2",
+        "chapterId": "c5-e-u13",
+        "question": "Write a short paragraph on 'Why Students Should Limit Screen Time'.",
+        "answer": "1. Using tablets or smartphones for too long harms children's sleep and eyesight. 2. Excessive screen time makes students tired, grumpy, and less attentive in study. 3. Like Naima and Masuk in Unit 13, we should never overuse screens without parents' permission. 4. Outdoor games like football and badminton keep our bodies healthy and active. 5. Sharing stories with family creates true joy and quality time together.",
+        "marks": 5
+      }
     ]
   },
-
   "class-5-math": {
-    id: "c5-m",
-    classId: "class-5",
-    subject: "গণিত",
-    mcq: [
-      { id: "c5m-m1", question: "১ ডজন কলার দাম ৬০ টাকা হলে, ১টি কলার দাম কত?", options: ["৪ টাকা", "৫ টাকা", "৬ টাকা", "১০ টাকা"], answer: "৫ টাকা", marks: 2 },
-      { id: "c5m-m2", question: "শতকরা বলতে কী বোঝায়?", options: ["প্রতি ১০০ তে কত", "প্রতি ১০ এ কত", "প্রতি ১০০০ এ কত", "একটি ভগ্নাংশ"], answer: "প্রতি ১০০ তে কত", marks: 2 },
-      { id: "c5m-m3", question: "আয়তক্ষেত্রের ক্ষেত্রফল নির্ণয়ের সূত্র কোনটি?", options: ["দৈর্ঘ্য + প্রস্থ", "২ × (দৈর্ঘ্য + প্রস্থ)", "দৈর্ঘ্য × প্রস্থ", "বাহু × বাহু"], answer: "দৈর্ঘ্য × প্রস্থ", marks: 2 }
+    "id": "c5-m",
+    "classId": "class-5",
+    "subject": "গণিত",
+    "mcq": [
+      {
+        "id": "c5m-m1",
+        "question": "১ ডজন কলার দাম ৬০ টাকা হলে, ১টি কলার দাম কত?",
+        "options": [
+          "৪ টাকা",
+          "৫ টাকা",
+          "৬ টাকা",
+          "১০ টাকা"
+        ],
+        "answer": "৫ টাকা",
+        "marks": 2
+      },
+      {
+        "id": "c5m-m2",
+        "question": "শতকরা বলতে কী বোঝায়?",
+        "options": [
+          "প্রতি ১০০ তে কত",
+          "প্রতি ১০ এ কত",
+          "প্রতি ১০০০ এ কত",
+          "একটি ভগ্নাংশ"
+        ],
+        "answer": "প্রতি ১০০ তে কত",
+        "marks": 2
+      },
+      {
+        "id": "c5m-m3",
+        "question": "আয়তক্ষেত্রের ক্ষেত্রফল নির্ণয়ের সূত্র কোনটি?",
+        "options": [
+          "দৈর্ঘ্য + প্রস্থ",
+          "২ × (দৈর্ঘ্য + প্রস্থ)",
+          "দৈর্ঘ্য × প্রস্থ",
+          "বাহু × বাহু"
+        ],
+        "answer": "দৈর্ঘ্য × প্রস্থ",
+        "marks": 2
+      }
     ],
-    fillInTheBlanks: [
-      { id: "c5m-f1", sentence: "আসল × বার্ষিক মুনাফার হার ÷ ১০০ = ____।", answer: "বার্ষিক মুনাফা", marks: 2 },
-      { id: "c5m-f2", sentence: "১ কুইন্টাল = ____ কিলোগ্রাম।", answer: "১০০", marks: 2 },
-      { id: "c5m-f3", sentence: "গড় = রাশিগুলোর যোগফল ÷ ____।", answer: "রাশিগুলোর সংখ্যা", marks: 2 }
+    "fillInTheBlanks": [
+      {
+        "id": "c5m-f1",
+        "sentence": "আসল × বার্ষিক মুনাফার হার ÷ ১০০ = ____।",
+        "answer": "বার্ষিক মুনাফা",
+        "marks": 2
+      },
+      {
+        "id": "c5m-f2",
+        "sentence": "১ কুইন্টাল = ____ কিলোগ্রাম।",
+        "answer": "১০০",
+        "marks": 2
+      },
+      {
+        "id": "c5m-f3",
+        "sentence": "গড় = রাশিগুলোর যোগফল ÷ ____।",
+        "answer": "রাশিগুলোর সংখ্যা",
+        "marks": 2
+      }
     ],
-    matching: {
-      left: ["লাভ", "ক্ষতি", "বর্গক্ষেত্রের ক্ষেত্রফল", "সামান্তরিকের ক্ষেত্রফল"],
-      right: ["ক্রয়মূল্য - বিক্রয়মূল্য", "বিক্রয়মূল্য - ক্রয়মূল্য", "ভূমি × উচ্চতা", "বাহু × বাহু"],
-      marks: 4
+    "matching": {
+      "left": [
+        "(ক) লাভ",
+        "(খ) ক্ষতি",
+        "(গ) বর্গক্ষেত্রের ক্ষেত্রফল",
+        "(ঘ) সামান্তরিকের ক্ষেত্রফল",
+        "(ঙ) আয়তক্ষেত্রের ক্ষেত্রফল"
+      ],
+      "right": [
+        "(i) ক্রয়মূল্য - বিক্রয়মূল্য",
+        "(ii) ভূমি × উচ্চতা",
+        "(iii) দৈর্ঘ্য × প্রস্থ",
+        "(iv) বিক্রয়মূল্য - ক্রয়মূল্য",
+        "(v) বাহু × বাহু"
+      ],
+      "marks": 5,
+      "answers": [
+        "(ক) লাভ — (iv) বিক্রয়মূল্য - ক্রয়মূল্য",
+        "(খ) ক্ষতি — (i) ক্রয়মূল্য - বিক্রয়মূল্য",
+        "(গ) বর্গক্ষেত্রের ক্ষেত্রফল — (v) বাহু × বাহু",
+        "(ঘ) সামান্তরিকের ক্ষেত্রফল — (ii) ভূমি × উচ্চতা",
+        "(ঙ) আয়তক্ষেত্রের ক্ষেত্রফল — (iii) দৈর্ঘ্য × প্রস্থ"
+      ]
     },
-    shortQuestions: [
-      { id: "c5m-s1", question: "চার প্রক্রিয়া সম্পর্কিত সমস্যা সমাধানের ক্ষেত্রে বন্ধনী ও চিহ্নের অগ্রাধিকারের নিয়ম কী?", answer: "প্রথমে প্রথম বন্ধনী, দ্বিতীয় বন্ধনী, তৃতীয় বন্ধনী এবং চিহ্নের ক্ষেত্রে ‘এর’, তারপর ভাগ, গুণ, যোগ এবং শেষে বিয়োগের কাজ করতে হয়।", marks: 3 },
-      { id: "c5m-s2", question: "৮, ১২, ১৬ এবং ২৪ এর গড় নির্ণয় করো।", answer: "যোগফল = ৮ + ১২ + ১৬ + ২৪ = ৬০। সংখ্যা = ৪। গড় = ৬০ ÷ ৪ = ১৫।", marks: 3 }
+    "shortQuestions": [
+      {
+        "id": "c5m-s1",
+        "question": "চার প্রক্রিয়া সম্পর্কিত সমস্যা সমাধানের ক্ষেত্রে বন্ধনী ও চিহ্নের অগ্রাধিকারের নিয়ম কী?",
+        "answer": "প্রথমে প্রথম বন্ধনী, দ্বিতীয় বন্ধনী, তৃতীয় বন্ধনী এবং চিহ্নের ক্ষেত্রে ‘এর’, তারপর ভাগ, গুণ, যোগ এবং শেষে বিয়োগের কাজ করতে হয়।",
+        "marks": 3
+      },
+      {
+        "id": "c5m-s2",
+        "question": "৮, ১২, ১৬ এবং ২৪ এর গড় নির্ণয় করো।",
+        "answer": "যোগফল = ৮ + ১২ + ১৬ + ২৪ = ৬০। সংখ্যা = ৪। গড় = ৬০ ÷ ৪ = ১৫।",
+        "marks": 3
+      }
     ],
-    broadQuestions: [
-      { id: "c5m-b1", question: "একজন কৃষক বার্ষিক ৮% সরল মুনাফায় ব্যাংক থেকে ৫,০০০ টাকা ঋণ নিলেন। ৩ বছর পর তাকে কত টাকা মুনাফা দিতে হবে এবং মোট কত টাকা পরিশোধ করতে হবে?", answer: "১ বছরের মুনাফা = (৫০০০ × ৮) ÷ ১০০ = ৪০০ টাকা। ৩ বছরের মুনাফা = ৪০০ × ৩ = ১২০০ টাকা। মোট পরিশোধ করতে হবে (আসল + মুনাফা) = ৫০০০ + ১২০০ = ৬,২০০ টাকা।", marks: 5 }
+    "broadQuestions": [
+      {
+        "id": "c5m-b1",
+        "question": "একজন কৃষক বার্ষিক ৮% সরল মুনাফায় ব্যাংক থেকে ৫,০০০ টাকা ঋণ নিলেন। ৩ বছর পর তাকে কত টাকা মুনাফা দিতে হবে এবং মোট কত টাকা পরিশোধ করতে হবে?",
+        "answer": "১ বছরের মুনাফা = (৫০০০ × ৮) ÷ ১০০ = ৪০০ টাকা। ৩ বছরের মুনাফা = ৪০০ × ৩ = ১২০০ টাকা। মোট পরিশোধ করতে হবে (আসল + মুনাফা) = ৫০০০ + ১২০০ = ৬,২০০ টাকা।",
+        "marks": 5
+      }
     ]
   },
-
   "class-5-science": {
-    id: "c5-s",
-    classId: "class-5",
-    subject: "প্রাথমিক বিজ্ঞান",
-    mcq: [
-      { id: "c5s-m1", question: "উদ্ভিদ নিজের খাদ্য তৈরির প্রক্রিয়ায় কোন গ্যাস উৎপন্ন করে পরিবেশে ছাড়ে?", options: ["নাইট্রোজেন", "কার্বন ডাই-অক্সাইড", "অক্সিজেন", "জলীয় বাষ্প"], answer: "অক্সিজেন", marks: 2 },
-      { id: "c5s-m2", question: "বায়ুদূষণের প্রধান কারণ কোনটি?", options: ["গাছ লাগানো", "কলকারখানা ও যানবাহনের কালো ধোঁয়া", "সৌরশক্তির ব্যবহার", "বৃষ্টিপাত"], answer: "কলকারখানা ও যানবাহনের কালো ধোঁয়া", marks: 2 },
-      { id: "c5s-m3", question: "পানি বিশুদ্ধ করার নিরাপদ রাসায়নিক উপাদান কোনটি?", options: ["ব্লিচিং পাউডার বা ফিটকিরি", "লবণ", "চুন", "ডিটারজেন্ট"], answer: "ব্লিচিং পাউডার বা ফিটকিরি", marks: 2 }
+    "id": "c5-s",
+    "classId": "class-5",
+    "subject": "প্রাথমিক বিজ্ঞান",
+    "mcq": [
+      {
+        "id": "c5s-m1",
+        "question": "উদ্ভিদ নিজের খাদ্য তৈরির প্রক্রিয়ায় কোন গ্যাস উৎপন্ন করে পরিবেশে ছাড়ে?",
+        "options": [
+          "নাইট্রোজেন",
+          "কার্বন ডাই-অক্সাইড",
+          "অক্সিজেন",
+          "জলীয় বাষ্প"
+        ],
+        "answer": "অক্সিজেন",
+        "marks": 2
+      },
+      {
+        "id": "c5s-m2",
+        "question": "বায়ুদূষণের প্রধান কারণ কোনটি?",
+        "options": [
+          "গাছ লাগানো",
+          "কলকারখানা ও যানবাহনের কালো ধোঁয়া",
+          "সৌরশক্তির ব্যবহার",
+          "বৃষ্টিপাত"
+        ],
+        "answer": "কলকারখানা ও যানবাহনের কালো ধোঁয়া",
+        "marks": 2
+      },
+      {
+        "id": "c5s-m3",
+        "question": "পানি বিশুদ্ধ করার নিরাপদ রাসায়নিক উপাদান কোনটি?",
+        "options": [
+          "ব্লিচিং পাউডার বা ফিটকিরি",
+          "লবণ",
+          "চুন",
+          "ডিটারজেন্ট"
+        ],
+        "answer": "ব্লিচিং পাউডার বা ফিটকিরি",
+        "marks": 2
+      }
     ],
-    fillInTheBlanks: [
-      { id: "c5s-f1", sentence: "সূর্য সকল ____ প্রধান উৎস।", answer: "শক্তির", marks: 2 },
-      { id: "c5s-f2", sentence: "বায়ুমণ্ডলে নাইট্রোজেনের পরিমাণ প্রায় ____ ভাগ।", answer: "৭৮", marks: 2 },
-      { id: "c5s-f3", sentence: "জীবাশ্ম জ্বালানি পোড়ালে বায়ুমণ্ডলে ____ গ্যাসের পরিমাণ বৃদ্ধি পায়।", answer: "কার্বন ডাই-অক্সাইড", marks: 2 }
+    "fillInTheBlanks": [
+      {
+        "id": "c5s-f1",
+        "sentence": "সূর্য সকল ____ প্রধান উৎস।",
+        "answer": "শক্তির",
+        "marks": 2
+      },
+      {
+        "id": "c5s-f2",
+        "sentence": "বায়ুমণ্ডলে নাইট্রোজেনের পরিমাণ প্রায় ____ ভাগ।",
+        "answer": "৭৮",
+        "marks": 2
+      },
+      {
+        "id": "c5s-f3",
+        "sentence": "জীবাশ্ম জ্বালানি পোড়ালে বায়ুমণ্ডলে ____ গ্যাসের পরিমাণ বৃদ্ধি পায়।",
+        "answer": "কার্বন ডাই-অক্সাইড",
+        "marks": 2
+      }
     ],
-    matching: {
-      left: ["সালোকসংশ্লেষণ", "শব্দদূষণ", "পানিচক্র", "সবুজ শক্তির উৎস"],
-      right: ["অতিরিক্ত হর্ন বাজানো", "সৌরবিদ্যুৎ ও বায়ুকল", "উদ্ভিদের খাদ্য তৈরি", "বৃষ্টি ও মেঘ সৃষ্টি"],
-      marks: 4
+    "matching": {
+      "left": [
+        "(ক) সালোকসংশ্লেষণ",
+        "(খ) শব্দদূষণ",
+        "(গ) পানিচক্র",
+        "(ঘ) সবুজ শক্তির উৎস",
+        "(ঙ) বায়ুদূষণ"
+      ],
+      "right": [
+        "(i) বৃষ্টি ও মেঘ সৃষ্টি",
+        "(ii) কলকারখানা ও যানবাহনের কালো ধোঁয়া",
+        "(iii) উদ্ভিদের খাদ্য তৈরি",
+        "(iv) অতিরিক্ত হর্ন বাজানো",
+        "(v) সৌরবিদ্যুৎ ও বায়ুকল"
+      ],
+      "marks": 5,
+      "answers": [
+        "(ক) সালোকসংশ্লেষণ — (iii) উদ্ভিদের খাদ্য তৈরি",
+        "(খ) শব্দদূষণ — (iv) অতিরিক্ত হর্ন বাজানো",
+        "(গ) পানিচক্র — (i) বৃষ্টি ও মেঘ সৃষ্টি",
+        "(ঘ) সবুজ শক্তির উৎস — (v) সৌরবিদ্যুৎ ও বায়ুকল",
+        "(ঙ) বায়ুদূষণ — (ii) কলকারখানা ও যানবাহনের কালো ধোঁয়া"
+      ]
     },
-    shortQuestions: [
-      { id: "c5s-s1", question: "সবুজ বিপ্লব ও পরিবেশবান্ধব জ্বালানি বলতে কী বোঝায়?", answer: "পরিবেশ দূষণ না করে পুনর্নবায়নযোগ্য উৎস (যেমন: সূর্য, বায়ুপ্রবাহ) থেকে শক্তি উৎপাদনকে বোঝায়।", marks: 3 },
-      { id: "c5s-s2", question: "সংক্রামক রোগ প্রতিরোধের ২টি উপায় লেখো।", answer: "১. সাবান দিয়ে নিয়মিত হাত ধোয়া। ২. আক্রান্ত ব্যক্তির হাঁচি-কাশির সময় দূরত্ব বজায় রাখা।", marks: 3 }
+    "shortQuestions": [
+      {
+        "id": "c5s-s1",
+        "question": "সবুজ বিপ্লব ও পরিবেশবান্ধব জ্বালানি বলতে কী বোঝায়?",
+        "answer": "পরিবেশ দূষণ না করে পুনর্নবায়নযোগ্য উৎস (যেমন: সূর্য, বায়ুপ্রবাহ) থেকে শক্তি উৎপাদনকে বোঝায়।",
+        "marks": 3
+      },
+      {
+        "id": "c5s-s2",
+        "question": "সংক্রামক রোগ প্রতিরোধের ২টি উপায় লেখো।",
+        "answer": "১. সাবান দিয়ে নিয়মিত হাত ধোয়া। ২. আক্রান্ত ব্যক্তির হাঁচি-কাশির সময় দূরত্ব বজায় রাখা।",
+        "marks": 3
+      }
     ],
-    broadQuestions: [
-      { id: "c5s-b1", question: "পরিবেশ সংরক্ষণে প্রাথমিক বিদ্যালয়ের শিক্ষার্থীদের কী কী দায়িত্ব পালন করা উচিত? ৫টি বাক্যে ব্যাখ্যা করো।", answer: "১. বিদ্যালয়ের আঙিনায় বেশি করে গাছ লাগানো ও পরিচর্যা করা। ২. ময়লা-আবর্জনা যেখানে-সেখানে না ফেলে নির্দিষ্ট ডাস্টবিনে ফেলা। ৩. অপ্রয়োজনে লাইট, ফ্যান চালু না রেখে বিদ্যুতের অপচয় রোধ করা। ৪. পানির কল খোলা না রেখে সচেতন হওয়া। ৫. সহপাঠী ও পরিবারের সবাইকে পরিবেশ পরিচ্ছন্ন রাখতে উদ্বুদ্ধ করা।", marks: 5 }
+    "broadQuestions": [
+      {
+        "id": "c5s-b1",
+        "question": "পরিবেশ সংরক্ষণে প্রাথমিক বিদ্যালয়ের শিক্ষার্থীদের কী কী দায়িত্ব পালন করা উচিত? ৫টি বাক্যে ব্যাখ্যা করো।",
+        "answer": "১. বিদ্যালয়ের আঙিনায় বেশি করে গাছ লাগানো ও পরিচর্যা করা। ২. ময়লা-আবর্জনা যেখানে-সেখানে না ফেলে নির্দিষ্ট ডাস্টবিনে ফেলা। ৩. অপ্রয়োজনে লাইট, ফ্যান চালু না রেখে বিদ্যুতের অপচয় রোধ করা। ৪. পানির কল খোলা না রেখে সচেতন হওয়া। ৫. সহপাঠী ও পরিবারের সবাইকে পরিবেশ পরিচ্ছন্ন রাখতে উদ্বুদ্ধ করা।",
+        "marks": 5
+      }
     ]
   },
-
   "class-5-bgs": {
-    id: "c5-bgs",
-    classId: "class-5",
-    subject: "বাংলাদেশ ও বিশ্বপরিচয়",
-    mcq: [
-      { id: "c5bgs-m1", question: "১৯৭১ সালে মুজিবনগর সরকার কোন তারিখে আনুষ্ঠানিকভাবে শপথ গ্রহণ করে?", options: ["১০ এপ্রিল ১৯৭১", "১৭ এপ্রিল ১৯৭১", "২৫ মার্চ ১৯৭১", "১৬ ডিসেম্বর ১৯৭১"], answer: "১৭ এপ্রিল ১৯৭১", marks: 2 },
-      { id: "c5bgs-m2", question: "ব্রিটিশ আমলে বাংলার কোন বিশ্বখ্যাত বস্ত্রশিল্পটি ধ্বংস হয়ে যায়?", options: ["জামদানি", "মসলিন", "খাদি", "রেশম"], answer: "মসলিন", marks: 2 },
-      { id: "c5bgs-m3", question: "জাতিসংঘের প্রধান লক্ষ্য কোনটি?", options: ["যুদ্ধ পরিচালনা", "বিশ্বশান্তি ও নিরাপত্তা রক্ষা", "বাণিজ্য দখল", "অস্ত্র বিক্রি"], answer: "বিশ্বশান্তি ও নিরাপত্তা রক্ষা", marks: 2 }
+    "id": "c5-bgs",
+    "classId": "class-5",
+    "subject": "বাংলাদেশ ও বিশ্বপরিচয়",
+    "mcq": [
+      {
+        "id": "c5bgs-m1",
+        "question": "১৯৭১ সালে মুজিবনগর সরকার কোন তারিখে আনুষ্ঠানিকভাবে শপথ গ্রহণ করে?",
+        "options": [
+          "১০ এপ্রিল ১৯৭১",
+          "১৭ এপ্রিল ১৯৭১",
+          "২৫ মার্চ ১৯৭১",
+          "১৬ ডিসেম্বর ১৯৭১"
+        ],
+        "answer": "১৭ এপ্রিল ১৯৭১",
+        "marks": 2
+      },
+      {
+        "id": "c5bgs-m2",
+        "question": "ব্রিটিশ আমলে বাংলার কোন বিশ্বখ্যাত বস্ত্রশিল্পটি ধ্বংস হয়ে যায়?",
+        "options": [
+          "জামদানি",
+          "মসলিন",
+          "খাদি",
+          "রেশম"
+        ],
+        "answer": "মসলিন",
+        "marks": 2
+      },
+      {
+        "id": "c5bgs-m3",
+        "question": "জাতিসংঘের প্রধান লক্ষ্য কোনটি?",
+        "options": [
+          "যুদ্ধ পরিচালনা",
+          "বিশ্বশান্তি ও নিরাপত্তা রক্ষা",
+          "বাণিজ্য দখল",
+          "অস্ত্র বিক্রি"
+        ],
+        "answer": "বিশ্বশান্তি ও নিরাপত্তা রক্ষা",
+        "marks": 2
+      }
     ],
-    fillInTheBlanks: [
-      { id: "c5bgs-f1", sentence: "মেহেরপুরের বৈদ্যনাথতলার বর্তমান নাম ____।", answer: "মুজিবনগর", marks: 2 },
-      { id: "c5bgs-f2", sentence: "সকলের শিক্ষা লাভের সুযোগ একটি মৌলিক ____।", answer: "অধিকার", marks: 2 },
-      { id: "c5bgs-f3", sentence: "সমাজে শান্তি বজায় রাখতে অন্যের মতের প্রতি ____ প্রদর্শন করা উচিত।", answer: "শ্রদ্ধা বা সহনশীলতা", marks: 2 }
+    "fillInTheBlanks": [
+      {
+        "id": "c5bgs-f1",
+        "sentence": "মেহেরপুরের বৈদ্যনাথতলার বর্তমান নাম ____।",
+        "answer": "মুজিবনগর",
+        "marks": 2
+      },
+      {
+        "id": "c5bgs-f2",
+        "sentence": "সকলের শিক্ষা লাভের সুযোগ একটি মৌলিক ____।",
+        "answer": "অধিকার",
+        "marks": 2
+      },
+      {
+        "id": "c5bgs-f3",
+        "sentence": "সমাজে শান্তি বজায় রাখতে অন্যের মতের প্রতি ____ প্রদর্শন করা উচিত।",
+        "answer": "শ্রদ্ধা বা সহনশীলতা",
+        "marks": 2
+      }
     ],
-    matching: {
-      left: ["১৯৫২ সাল", "১৯৬৬ সাল", "১৯৬৯ সাল", "১৯৭১ সাল"],
-      right: ["৬ দফা আন্দোলন", "মহান ভাষা আন্দোলন", "মহান মুক্তিযুদ্ধ", "ঐতিহাসিক গণঅভ্যুত্থান"],
-      marks: 4
+    "matching": {
+      "left": [
+        "(ক) ১৯৫২ সাল",
+        "(খ) ১৯৬৬ সাল",
+        "(গ) ১৯৬৯ সাল",
+        "(ঘ) ১৯৭১ সাল",
+        "(ঙ) ২০২৪ সাল"
+      ],
+      "right": [
+        "(i) ৬ দফা আন্দোলন",
+        "(ii) মহান মুক্তিযুদ্ধ",
+        "(iii) জুলাই গণঅভ্যুত্থান",
+        "(iv) মহান ভাষা আন্দোলন",
+        "(v) ঐতিহাসিক গণঅভ্যুত্থান"
+      ],
+      "marks": 5,
+      "answers": [
+        "(ক) ১৯৫২ সাল — (iv) মহান ভাষা আন্দোলন",
+        "(খ) ১৯৬৬ সাল — (i) ৬ দফা আন্দোলন",
+        "(গ) ১৯৬৯ সাল — (v) ঐতিহাসিক গণঅভ্যুত্থান",
+        "(ঘ) ১৯৭১ সাল — (ii) মহান মুক্তিযুদ্ধ",
+        "(ঙ) ২০২৪ সাল — (iii) জুলাই গণঅভ্যুত্থান"
+      ]
     },
-    shortQuestions: [
-      { id: "c5bgs-s1", question: "মুজিবনগর সরকারের রাষ্ট্রপতি ও প্রধানমন্ত্রী কে ছিলেন?", answer: "রাষ্ট্রপতি ছিলেন বঙ্গবন্ধু শেখ মুজিবুর রহমান এবং প্রধানমন্ত্রী ছিলেন তাজউদ্দীন আহমদ।", marks: 3 },
-      { id: "c5bgs-s2", question: "গণতান্ত্রিক মনোভাব বলতে কী বোঝায়?", answer: "সকলের মতামতকে শ্রদ্ধা করা এবং সংখ্যাগরিষ্ঠের মতানুযায়ী সিদ্ধান্ত গ্রহণ করার চর্চাকে গণতান্ত্রিক মনোভাব বলে।", marks: 3 }
+    "shortQuestions": [
+      {
+        "id": "c5bgs-s1",
+        "question": "মুজিবনগর সরকারের রাষ্ট্রপতি ও প্রধানমন্ত্রী কে ছিলেন?",
+        "answer": "রাষ্ট্রপতি ছিলেন বঙ্গবন্ধু শেখ মুজিবুর রহমান এবং প্রধানমন্ত্রী ছিলেন তাজউদ্দীন আহমদ।",
+        "marks": 3
+      },
+      {
+        "id": "c5bgs-s2",
+        "question": "গণতান্ত্রিক মনোভাব বলতে কী বোঝায়?",
+        "answer": "সকলের মতামতকে শ্রদ্ধা করা এবং সংখ্যাগরিষ্ঠের মতানুযায়ী সিদ্ধান্ত গ্রহণ করার চর্চাকে গণতান্ত্রিক মনোভাব বলে।",
+        "marks": 3
+      }
     ],
-    broadQuestions: [
-      { id: "c5bgs-b1", question: "১৯৭১ সালের মুক্তিযুদ্ধে সাধারণ মানুষের পাশাপাশি নারী ও বুদ্ধিজীবীদের গৌরবোজ্জ্বল অবদান বিস্তারিত আলোচনা করো।", answer: "মুক্তিযুদ্ধে সাধারণ মানুষ মুক্তিযোদ্ধাদের আশ্রয়, খাবার ও তথ্য দিয়ে সহায়তা করেছেন। নারীরা অস্ত্র বহন, চিকিৎসা ও সরাসরি অস্ত্র হাতে লড়াই করেছেন। পাকিস্তানি বাহিনী পরাজয় নিশ্চিত জেনে ১৪ ডিসেম্বর দেশের শ্রেষ্ঠ বুদ্ধিজীবীদের হত্যা করে। তাঁদের এই আত্মত্যাগ চিরস্মরণীয়।", marks: 5 }
+    "broadQuestions": [
+      {
+        "id": "c5bgs-b1",
+        "question": "১৯৭১ সালের মুক্তিযুদ্ধে সাধারণ মানুষের পাশাপাশি নারী ও বুদ্ধিজীবীদের গৌরবোজ্জ্বল অবদান বিস্তারিত আলোচনা করো।",
+        "answer": "মুক্তিযুদ্ধে সাধারণ মানুষ মুক্তিযোদ্ধাদের আশ্রয়, খাবার ও তথ্য দিয়ে সহায়তা করেছেন। নারীরা অস্ত্র বহন, চিকিৎসা ও সরাসরি অস্ত্র হাতে লড়াই করেছেন। পাকিস্তানি বাহিনী পরাজয় নিশ্চিত জেনে ১৪ ডিসেম্বর দেশের শ্রেষ্ঠ বুদ্ধিজীবীদের হত্যা করে। তাঁদের এই আত্মত্যাগ চিরস্মরণীয়।",
+        "marks": 5
+      }
+    ]
+  },
+  "pre-primary-combined": {
+    "id": "pp-com",
+    "classId": "pre-primary",
+    "subject": "আমার বই (সমন্বিত ৪+ ও ৫+)",
+    "mcq": [
+      {
+        "id": "ppcom-m1",
+        "chapterId": "pp-com-u1",
+        "question": "আমাদের জাতীয় সংগীত কোনটি?",
+        "options": [
+          "আমার সোনার বাংলা",
+          "একুশের গান",
+          "ধনধান্য পুষ্প ভরা",
+          "মোদের গরব"
+        ],
+        "answer": "আমার সোনার বাংলা",
+        "marks": 2
+      },
+      {
+        "id": "ppcom-m2",
+        "chapterId": "pp-com-u9",
+        "question": "বাংলা স্বরবর্ণের প্রথম বর্ণ কোনটি?",
+        "options": [
+          "আ",
+          "অ",
+          "ই",
+          "ক"
+        ],
+        "answer": "অ",
+        "marks": 2
+      },
+      {
+        "id": "ppcom-m3",
+        "chapterId": "pp-com-u12",
+        "question": "‘৩’ এর পরের সংখ্যা কোনটি?",
+        "options": [
+          "২",
+          "৪",
+          "৫",
+          "১"
+        ],
+        "answer": "৪",
+        "marks": 2
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "ppcom-f1",
+        "chapterId": "pp-com-u9",
+        "sentence": "অ-তে ____ (অজগরটি আসছে তেড়ে)।",
+        "answer": "অজগর",
+        "marks": 2
+      },
+      {
+        "id": "ppcom-f2",
+        "chapterId": "pp-com-u6",
+        "sentence": "খাওয়ার আগে সাবান দিয়ে ভালো করে ____ ধুতে হয়।",
+        "answer": "হাত",
+        "marks": 2
+      },
+      {
+        "id": "ppcom-f3",
+        "chapterId": "pp-com-u12",
+        "sentence": "আমাদের দুই হাতে মোট ____ টি আঙুল আছে।",
+        "answer": "১০",
+        "marks": 2
+      }
+    ],
+    "matching": {
+      "chapterId": "pp-com-u9",
+      "left": [
+        "(ক) অ",
+        "(খ) আ",
+        "(গ) ই",
+        "(ঘ) ক",
+        "(ঙ) ৫"
+      ],
+      "right": [
+        "(i) ইলিশ",
+        "(ii) পাঁচটি তারা",
+        "(iii) অজগর",
+        "(iv) আম",
+        "(v) কলম"
+      ],
+      "marks": 5,
+      "answers": [
+        "(ক) অ — (iii) অজগর",
+        "(খ) আ — (iv) আম",
+        "(গ) ই — (i) ইলিশ",
+        "(ঘ) ক — (v) কলম",
+        "(ঙ) ৫ — (ii) পাঁচটি তারা"
+      ]
+    },
+    "shortQuestions": [
+      {
+        "id": "ppcom-s1",
+        "chapterId": "pp-com-u5",
+        "question": "তোমার পরিচিত ২টি ফলের নাম বলো।",
+        "answer": "আম ও কাঁঠাল।",
+        "marks": 3
+      },
+      {
+        "id": "ppcom-s2",
+        "chapterId": "pp-com-u6",
+        "question": "প্রতিদিন কখন দাঁত মাজা উচিত?",
+        "answer": "সকালে ঘুম থেকে উঠে ও রাতে ঘুমানোর আগে।",
+        "marks": 3
+      }
+    ],
+    "broadQuestions": [
+      {
+        "id": "ppcom-b1",
+        "chapterId": "pp-com-u9",
+        "question": "স্বরবর্ণের প্রথম ৫টি বর্ণ (অ থেকে উ) লেখো।",
+        "answer": "অ, আ, ই, ঈ, উ।",
+        "marks": 5
+      }
+    ]
+  },
+  "class-3-islamic": {
+    "id": "c3-isl",
+    "classId": "class-3",
+    "subject": "ইসলাম ও নৈতিক শিক্ষা",
+    "mcq": [
+      {
+        "id": "c3isl-m1",
+        "chapterId": "c3-isl-ch1",
+        "question": "এই সুন্দর পৃথিবী ও আসমান-জমিন কে সৃষ্টি করেছেন?",
+        "options": [
+          "মানুষ",
+          "মহান আল্লাহ",
+          "ফেরেশতা",
+          "জ্বিন"
+        ],
+        "answer": "মহান আল্লাহ",
+        "marks": 1
+      },
+      {
+        "id": "c3isl-m2",
+        "chapterId": "c3-isl-ch2",
+        "question": "আমাদের শেষ নবি ও রাসুল কে?",
+        "options": [
+          "হজরত ঈসা (আ.)",
+          "হজরত মুসা (আ.)",
+          "হজরত মুহাম্মদ (স.)",
+          "হজরত ইবরাহিম (আ.)"
+        ],
+        "answer": "হজরত মুহাম্মদ (স.)",
+        "marks": 1
+      },
+      {
+        "id": "c3isl-m3",
+        "chapterId": "c3-isl-ch3",
+        "question": "‘আল-আমিন’ অর্থ কী?",
+        "options": [
+          "সাহসী",
+          "বিশ্বস্ত",
+          "ধনী",
+          "শক্তিশালী"
+        ],
+        "answer": "বিশ্বস্ত",
+        "marks": 1
+      },
+      {
+        "id": "c3isl-m4",
+        "chapterId": "c3-isl-ch4",
+        "question": "ভিন্ন ধর্মের মানুষের সাথে আমরা কেমন আচরণ করব?",
+        "options": [
+          "ঝগড়া করব",
+          "সহনশীল ও সম্প্রীতির আচরণ করব",
+          "কথা বলব না",
+          "অবজ্ঞা করব"
+        ],
+        "answer": "সহনশীল ও সম্প্রীতির আচরণ করব",
+        "marks": 1
+      },
+      {
+        "id": "c3isl-m5",
+        "chapterId": "c3-isl-ch5",
+        "question": "গাছপালা ও পশুপাখি কার সৃষ্টি?",
+        "options": [
+          "প্রকৃতির নিজের",
+          "মহান আল্লাহর",
+          "বিজ্ঞানীদের",
+          "মানুষের"
+        ],
+        "answer": "মহান আল্লাহর",
+        "marks": 1
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "c3isl-f1",
+        "chapterId": "c3-isl-ch1",
+        "sentence": "আল্লাহ আমাদের একমাত্র ____।",
+        "answer": "স্রষ্টা",
+        "marks": 1
+      },
+      {
+        "id": "c3isl-f2",
+        "chapterId": "c3-isl-ch2",
+        "sentence": "সকল মানুষ মহানবি (স.)-কে ____ বলে ডাকত।",
+        "answer": "আল-আমিন",
+        "marks": 1
+      },
+      {
+        "id": "c3isl-f3",
+        "chapterId": "c3-isl-ch3",
+        "sentence": "____ সর্বদা মানুষকে মুক্তি দেয়।",
+        "answer": "সত্যবাদিতা",
+        "marks": 1
+      },
+      {
+        "id": "c3isl-f4",
+        "chapterId": "c3-isl-ch4",
+        "sentence": "সব ধর্মের মানুষের সাথে ____ বজায় রেখে চলতে হয়।",
+        "answer": "সম্প্রীতি",
+        "marks": 1
+      },
+      {
+        "id": "c3isl-f5",
+        "chapterId": "c3-isl-ch5",
+        "sentence": "অকারণে গাছের ডাল বা ____ কাটা উচিত নয়।",
+        "answer": "পাতা",
+        "marks": 1
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "c3isl-tf1",
+        "chapterId": "c3-isl-ch1",
+        "statement": "চন্দ্র, সূর্য ও নক্ষত্র সবকিছু মহান আল্লাহর নির্দেশে চলে।",
+        "isTrue": true,
+        "answer": "সত্য",
+        "marks": 1
+      },
+      {
+        "id": "c3isl-tf2",
+        "chapterId": "c3-isl-ch3",
+        "statement": "মিথ্যা বলা একটি ভালো অভ্যাস।",
+        "isTrue": false,
+        "answer": "মিথ্যা",
+        "marks": 1
+      },
+      {
+        "id": "c3isl-tf3",
+        "chapterId": "c3-isl-ch5",
+        "statement": "পশুপাখির প্রতি দয়া দেখালে মহান আল্লাহ খুশি হন।",
+        "isTrue": true,
+        "answer": "সত্য",
+        "marks": 1
+      }
+    ],
+    "matching": {
+      "chapterId": "c3-isl-ch1",
+      "left": [
+        "(ক) আল্লাহু খালিকুন",
+        "(খ) আল্লাহু রাজ্জাকুন",
+        "(গ) সত্যবাদিতা",
+        "(ঘ) ধর্মীয় সম্প্রীতি",
+        "(ঙ) বৃক্ষরোপণ"
+      ],
+      "right": [
+        "(i) আল্লাহ সবার রিজিকদাতা",
+        "(ii) সকল ধর্মের প্রতি শ্রদ্ধা",
+        "(iii) পরিবেশ ও জীবের কল্যাণ",
+        "(iv) আল্লাহ সবকিছুর স্রষ্টা",
+        "(v) মহান মানবিক গুণ"
+      ],
+      "marks": 5,
+      "answers": [
+        "(ক) আল্লাহু খালিকুন — (iv) আল্লাহ সবকিছুর স্রষ্টা",
+        "(খ) আল্লাহু রাজ্জাকুন — (i) আল্লাহ সবার রিজিকদাতা",
+        "(গ) সত্যবাদিতা — (v) মহান মানবিক গুণ",
+        "(ঘ) ধর্মীয় সম্প্রীতি — (ii) সকল ধর্মের প্রতি শ্রদ্ধা",
+        "(ঙ) বৃক্ষরোপণ — (iii) পরিবেশ ও জীবের কল্যাণ"
+      ]
+    },
+    "shortQuestions": [
+      {
+        "id": "c3isl-s1",
+        "chapterId": "c3-isl-ch1",
+        "question": "মহান আল্লাহর ৫টি সৃষ্টির নাম লেখো।",
+        "answer": "মানুষ, পশুপাখি, গাছপালা, সূর্য ও নদী।",
+        "marks": 2
+      },
+      {
+        "id": "c3isl-s2",
+        "chapterId": "c3-isl-ch2",
+        "question": "হজরত আবু বকর (রা.) কে ছিলেন?",
+        "answer": "তিনি ছিলেন মহানবি (স.)-এর প্রিয় সাহাবি ও ইসলামের প্রথম খলিফা।",
+        "marks": 2
+      },
+      {
+        "id": "c3isl-s3",
+        "chapterId": "c3-isl-ch5",
+        "question": "আমরা কীভাবে জীবজগতের যত্ন নিতে পারি?",
+        "answer": "পশুপাখিকে কষ্ট না দিয়ে, খাদ্য-পানি দিয়ে ও গাছ লাগিয়ে।",
+        "marks": 2
+      }
+    ],
+    "broadQuestions": [
+      {
+        "id": "c3isl-b1",
+        "chapterId": "c3-isl-ch3",
+        "question": "নৈতিক ও মানবিক গুণাবলি অর্জনের গুরুত্ব ৫টি বাক্যে লেখো।",
+        "answer": "১. সত্যবাদিতা ও সততা মানুষকে সবার প্রিয় করে তোলে। ২. বড়দের সম্মান ও ছোটদের স্নেহ করলে সমাজে শান্তি আসে। ৩. সহপাঠী ও প্রতিবেশীদের সাহায্য করা নৈতিক দায়িত্ব। ৪. মিথ্যা ও অহংকার পরিহার করলে স্রষ্টা খুশি হন। ৫. সুন্দর চরিত্র আদর্শ মানুষ হিসেবে গড়ে উঠতে সাহায্য করে।",
+        "marks": 5
+      }
+    ]
+  },
+  "class-3-hindu": {
+    "id": "c3-hin",
+    "classId": "class-3",
+    "subject": "হিন্দুধর্ম ও নৈতিক শিক্ষা",
+    "mcq": [
+      {
+        "id": "c3hin-m1",
+        "chapterId": "c3-hin-ch1",
+        "question": "এই বিশাল জগতের সৃষ্টিকর্তা কে?",
+        "options": [
+          "ঈশ্বর",
+          "মানুষ",
+          "চন্দ্র",
+          "পর্বত"
+        ],
+        "answer": "ঈশ্বর",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-m2",
+        "chapterId": "c3-hin-ch2",
+        "question": "স্বামী বিবেকানন্দের বাল্যনাম কী ছিল?",
+        "options": [
+          "নিমাই",
+          "নরেন্দ্রনাথ দত্ত",
+          "গৌরাঙ্গ",
+          "রমেশ"
+        ],
+        "answer": "নরেন্দ্রনাথ দত্ত",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-m3",
+        "chapterId": "c3-hin-ch3",
+        "question": "বিপদে মানুষের পাশে দাঁড়ানোকে কী বলে?",
+        "options": [
+          "অহংকার",
+          "পরোপকার",
+          "হিংসা",
+          "ক্রোধ"
+        ],
+        "answer": "পরোপকার",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-m4",
+        "chapterId": "c3-hin-ch4",
+        "question": "হিন্দু ধর্মাবলম্বীদের প্রধান ও প্রাচীন ধর্মগ্রন্থের নাম কী?",
+        "options": [
+          "বেদ",
+          "ত্রিপিটক",
+          "বাইবেল",
+          "কুরআন"
+        ],
+        "answer": "বেদ",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-m5",
+        "chapterId": "c3-hin-ch5",
+        "question": "জীবে দয়া করার প্রকৃত অর্থ কী?",
+        "options": [
+          "ঈশ্বরের সেবা করা",
+          "সময় নষ্ট করা",
+          "পশু তাড়ানো",
+          "গাছ কাটা"
+        ],
+        "answer": "ঈশ্বরের সেবা করা",
+        "marks": 1
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "c3hin-f1",
+        "chapterId": "c3-hin-ch1",
+        "sentence": "ঈশ্বর নিরাকার এবং ____।",
+        "answer": "সর্বশক্তিমান",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-f2",
+        "chapterId": "c3-hin-ch3",
+        "sentence": "ন্যায় পথে চলাই হলো প্রকৃত ____।",
+        "answer": "ধর্ম",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-f3",
+        "chapterId": "c3-hin-ch4",
+        "sentence": "সকল ধর্মের মানুষের মধ্যে ____ থাকা উচিত।",
+        "answer": "শান্তিপূর্ণ সহাবস্থান",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-f4",
+        "chapterId": "c3-hin-ch5",
+        "sentence": "প্রকৃতির বিপর্যয় ____ বিপর্যয়।",
+        "answer": "মানুষেরই",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-f5",
+        "chapterId": "c3-hin-ch5",
+        "sentence": "নিজের দেশকে ভালোবাসা প্রত্যেক নাগরিকের ____।",
+        "answer": "কর্তব্য",
+        "marks": 1
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "c3hin-tf1",
+        "chapterId": "c3-hin-ch1",
+        "statement": "প্রতিদিন প্রাতঃকালে ও সায়াহ্নে ঈশ্বরের প্রার্থনা করা উচিত।",
+        "isTrue": true,
+        "answer": "সত্য",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-tf2",
+        "chapterId": "c3-hin-ch3",
+        "statement": "পরোপকার করলে মানুষের মন পবিত্র ও আনন্দিত হয়।",
+        "isTrue": true,
+        "answer": "সত্য",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-tf3",
+        "chapterId": "c3-hin-ch5",
+        "statement": "প্রকৃতি ও পরিবেশ ধ্বংস হলে মানুষের কোনো ক্ষতি হয় না।",
+        "isTrue": false,
+        "answer": "মিথ্যা",
+        "marks": 1
+      }
+    ],
+    "matching": {
+      "chapterId": "c3-hin-ch4",
+      "left": [
+        "(ক) বেদ",
+        "(খ) সরস্বতী পূজা",
+        "(গ) পরোপকার",
+        "(ঘ) জীবসেবা",
+        "(ঙ) দেশপ্রেম"
+      ],
+      "right": [
+        "(i) অন্যের মঙ্গল ও সাহায্য করা",
+        "(ii) মাতৃভূমিকে গভীরভাবে ভালোবাসা",
+        "(iii) প্রাচীনতম হিন্দু ধর্মগ্রন্থ",
+        "(iv) বিদ্যার দেবীর আরাধনা",
+        "(v) জীবের মধ্যে ঈশ্বরের সেবা"
+      ],
+      "marks": 5,
+      "answers": [
+        "(ক) বেদ — (iii) প্রাচীনতম হিন্দু ধর্মগ্রন্থ",
+        "(খ) সরস্বতী পূজা — (iv) বিদ্যার দেবীর আরাধনা",
+        "(গ) পরোপকার — (i) অন্যের মঙ্গল ও সাহায্য করা",
+        "(ঘ) জীবসেবা — (v) জীবের মধ্যে ঈশ্বরের সেবা",
+        "(ঙ) দেশপ্রেম — (ii) মাতৃভূমিকে গভীরভাবে ভালোবাসা"
+      ]
+    },
+    "shortQuestions": [
+      {
+        "id": "c3hin-s1",
+        "chapterId": "c3-hin-ch1",
+        "question": "উপাসনা ও প্রার্থনা বলতে কী বোঝায়?",
+        "answer": "ভক্তি ও শ্রদ্ধার সাথে ঈশ্বরের আরাধনা এবং কল্যাণ কামনা করাই উপাসনা ও প্রার্থনা।",
+        "marks": 2
+      },
+      {
+        "id": "c3hin-s2",
+        "chapterId": "c3-hin-ch4",
+        "question": "বাঙালি হিন্দুদের প্রধান কয়েকটি পূজা-পার্বণের নাম লেখো।",
+        "answer": "দুর্গাপূজা, সরস্বতী পূজা, লক্ষ্মীপূজা ও জন্মাষ্টমী।",
+        "marks": 2
+      },
+      {
+        "id": "c3hin-s3",
+        "chapterId": "c3-hin-ch5",
+        "question": "‘প্রকৃতির বিপর্যয় মানুষেরই বিপর্যয়’ কথাটি বুঝিয়ে লেখো।",
+        "answer": "গাছপালা ও নদী নষ্ট হলে পরিবেশের ভারসাম্য হারায় এবং মানুষেরই বিপদ নেমে আসে।",
+        "marks": 2
+      }
+    ],
+    "broadQuestions": [
+      {
+        "id": "c3hin-b1",
+        "chapterId": "c3-hin-ch3",
+        "question": "নৈতিক ও মানবিক গুণাবলি চর্চার ৫টি উপায় লেখো।",
+        "answer": "১. সর্বদা সত্য কথা বলা। ২. বিপদে অন্যের উপকার করা। ৩. ন্যায়-অন্যায় বিচার করে চলা। ৪. সহপাঠী ও প্রতিবেশীর সাথে মিলেমিশে থাকা। ৫. বড়দের শ্রদ্ধা ও ছোটদের স্নেহ করা।",
+        "marks": 5
+      }
+    ]
+  },
+  "class-3-buddhist": {
+    "id": "c3-bud",
+    "classId": "class-3",
+    "subject": "বৌদ্ধধর্ম ও নৈতিক শিক্ষা",
+    "mcq": [
+      {
+        "id": "c3bud-m1",
+        "chapterId": "c3-bud-ch1",
+        "question": "সিদ্ধার্থ গৌতম কোথায় বুদ্ধত্ব লাভ করেন?",
+        "options": [
+          "লুম্বিনী",
+          "বুদ্ধগয়া",
+          "সারনাথ",
+          "কপিলাবস্তু"
+        ],
+        "answer": "বুদ্ধগয়া",
+        "marks": 1
+      },
+      {
+        "id": "c3bud-m2",
+        "chapterId": "c3-bud-ch2",
+        "question": "বৌদ্ধদের প্রধান ধর্মগ্রন্থ ত্রিপিটক কয় ভাগে বিভক্ত?",
+        "options": [
+          "দুই ভাগে",
+          "তিন ভাগে",
+          "চার ভাগে",
+          "পাঁচ ভাগে"
+        ],
+        "answer": "তিন ভাগে",
+        "marks": 1
+      },
+      {
+        "id": "c3bud-m3",
+        "chapterId": "c3-bud-ch3",
+        "question": "ত্রিরত্ন বলতে কাদের বোঝায়?",
+        "options": [
+          "বুদ্ধ, ধর্ম ও সংঘ",
+          "তিনটি পর্বত",
+          "তিনটি নদী",
+          "তিনটি ফুল"
+        ],
+        "answer": "বুদ্ধ, ধর্ম ও সংঘ",
+        "marks": 1
+      },
+      {
+        "id": "c3bud-m4",
+        "chapterId": "c3-bud-ch4",
+        "question": "পঞ্চশীলের প্রথম শীল কোনটি?",
+        "options": [
+          "চুরি না করা",
+          "প্রাণী হত্যা না করা",
+          "মিথ্যা না বলা",
+          "নেশাদ্রব্য গ্রহণ না করা"
+        ],
+        "answer": "প্রাণী হত্যা না করা",
+        "marks": 1
+      },
+      {
+        "id": "c3bud-m5",
+        "chapterId": "c3-bud-ch8",
+        "question": "গৌতম বুদ্ধ কোথায় জন্মগ্রহণ করেন?",
+        "options": [
+          "সারনাথ",
+          "কুশীনগর",
+          "লুম্বিনী উদ্যানে",
+          "শ্রাবস্তী"
+        ],
+        "answer": "লুম্বিনী উদ্যানে",
+        "marks": 1
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "c3bud-f1",
+        "chapterId": "c3-bud-ch1",
+        "sentence": "সিদ্ধার্থ ২৯ বছর বয়সে ____ ত্যাগ করেন।",
+        "answer": "গৃহ",
+        "marks": 1
+      },
+      {
+        "id": "c3bud-f2",
+        "chapterId": "c3-bud-ch2",
+        "sentence": "ত্রিপিটকের তিনটি পিটক হলো বিনয়, সূত্র ও ____।",
+        "answer": "অভিধর্ম",
+        "marks": 1
+      },
+      {
+        "id": "c3bud-f3",
+        "chapterId": "c3-bud-ch4",
+        "sentence": "পঞ্চশীল হলো পাঁচটি মৌলিক ____ শিক্ষা।",
+        "answer": "নৈতিক",
+        "marks": 1
+      },
+      {
+        "id": "c3bud-f4",
+        "chapterId": "c3-bud-ch5",
+        "sentence": "সংঘদানে বৌদ্ধ ____-গণকে দান করা হয়।",
+        "answer": "ভিক্ষু",
+        "marks": 1
+      },
+      {
+        "id": "c3bud-f5",
+        "chapterId": "c3-bud-ch9",
+        "sentence": "জাতকের গল্পে জীবজগৎ ও ____-এর প্রতি মমতার শিক্ষা রয়েছে।",
+        "answer": "প্রকৃতি",
+        "marks": 1
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "c3bud-tf1",
+        "chapterId": "c3-bud-ch1",
+        "statement": "গৌতম বুদ্ধ ৩৫ বছর বয়সে বোধিবৃক্ষের নিচে বুদ্ধত্ব লাভ করেন।",
+        "isTrue": true,
+        "answer": "সত্য",
+        "marks": 1
+      },
+      {
+        "id": "c3bud-tf2",
+        "chapterId": "c3-bud-ch4",
+        "statement": "পঞ্চশীলে মিথ্যা কথা বলা থেকে বিরত থাকার নির্দেশ রয়েছে।",
+        "isTrue": true,
+        "answer": "সত্য",
+        "marks": 1
+      },
+      {
+        "id": "c3bud-tf3",
+        "chapterId": "c3-bud-ch9",
+        "statement": "জাতকের গল্পে কেবল মানুষের প্রতি দয়ার কথা বলা হয়েছে, প্রাণীদের প্রতি নয়।",
+        "isTrue": false,
+        "answer": "মিথ্যা",
+        "marks": 1
+      }
+    ],
+    "matching": {
+      "chapterId": "c3-bud-ch8",
+      "left": [
+        "(ক) লুম্বিনী",
+        "(খ) বুদ্ধগয়া",
+        "(গ) সারনাথ",
+        "(ঘ) কুশীনগর",
+        "(ঙ) ত্রিপিটক"
+      ],
+      "right": [
+        "(i) বুদ্ধত্ব লাভের পুণ্যস্থান",
+        "(ii) বুদ্ধের মহাপরিনির্বাণের স্থান",
+        "(iii) বৌদ্ধদের পবিত্র ধর্মগ্রন্থ",
+        "(iv) গৌতম বুদ্ধের জন্মস্থান",
+        "(v) প্রথম ধর্মচক্র প্রবর্তনের স্থান"
+      ],
+      "marks": 5,
+      "answers": [
+        "(ক) লুম্বিনী — (iv) গৌতম বুদ্ধের জন্মস্থান",
+        "(খ) বুদ্ধগয়া — (i) বুদ্ধত্ব লাভের পুণ্যস্থান",
+        "(গ) সারনাথ — (v) প্রথম ধর্মচক্র প্রবর্তনের স্থান",
+        "(ঘ) কুশীনগর — (ii) বুদ্ধের মহাপরিনির্বাণের স্থান",
+        "(ঙ) ত্রিপিটক — (iii) বৌদ্ধদের পবিত্র ধর্মগ্রন্থ"
+      ]
+    },
+    "shortQuestions": [
+      {
+        "id": "c3bud-s1",
+        "chapterId": "c3-bud-ch1",
+        "question": "সিদ্ধার্থ কোন চারটি নিমিত্ত দেখে সংসার ত্যাগে উদ্বুদ্ধ হন?",
+        "answer": "জরাগ্রস্ত বৃদ্ধ, ব্যাধিগ্রস্ত রোগী, মৃত ব্যক্তি এবং প্রশান্ত সন্ন্যাসী।",
+        "marks": 2
+      },
+      {
+        "id": "c3bud-s2",
+        "chapterId": "c3-bud-ch4",
+        "question": "পঞ্চশীলের প্রধান তিনটি শীল লেখো।",
+        "answer": "১. প্রাণী হত্যা না করা, ২. চুরি না করা, ৩. মিথ্যা কথা না বলা।",
+        "marks": 2
+      },
+      {
+        "id": "c3bud-s3",
+        "chapterId": "c3-bud-ch7",
+        "question": "বৌদ্ধদের প্রধান ধর্মীয় উৎসব কী কী?",
+        "answer": "বুদ্ধ পূর্ণিমা, আষাঢ়ী পূর্ণিমা ও প্রবারণা পূর্ণিমা।",
+        "marks": 2
+      }
+    ],
+    "broadQuestions": [
+      {
+        "id": "c3bud-b1",
+        "chapterId": "c3-bud-ch6",
+        "question": "আদর্শ উপাসিকা বিশাখা অথবা অনাথপিণ্ডিকের মহৎ গুণাবলি ৫টি বাক্যে লেখো।",
+        "answer": "১. অনাথপিণ্ডিক দরিদ্র ও অসহায় মানুষের প্রতি অত্যন্ত দয়ালু ছিলেন। ২. তিনি শ্রাবস্তীতে জেতবন বিহার নির্মাণ করে সংঘকে দান করেছিলেন। ৩. তিনি বুদ্ধের ধর্মের প্রতি গভীর শ্রদ্ধাশীল ছিলেন। ৪. নিঃস্বার্থ দানশীলতার জন্য তিনি ইতিহাসখ্যাত হয়ে আছেন। ৫. আমরাও তাঁর মতো পরোপকারী ও দানশীল হবো।",
+        "marks": 5
+      }
+    ]
+  },
+  "class-3-christian": {
+    "id": "c3-chr",
+    "classId": "class-3",
+    "subject": "খ্রিষ্টধর্ম ও নৈতিক শিক্ষা",
+    "mcq": [
+      {
+        "id": "c3chr-m1",
+        "chapterId": "c3-chr-ch1",
+        "question": "সিনাই পর্বতে ঈশ্বর কার হাতে দশ আজ্ঞা দিয়েছিলেন?",
+        "options": [
+          "আব্রাহামের",
+          "মোশির",
+          "দাউদের",
+          "পিতরের"
+        ],
+        "answer": "মোশির",
+        "marks": 1
+      },
+      {
+        "id": "c3chr-m2",
+        "chapterId": "c3-chr-ch2",
+        "question": "যীশু খ্রিষ্ট মৃত কাকে জীবন দান করেছিলেন?",
+        "options": [
+          "লাসারকে",
+          "হেরোদকে",
+          "পীলাতকে",
+          "মোশিকে"
+        ],
+        "answer": "লাসারকে",
+        "marks": 1
+      },
+      {
+        "id": "c3chr-m3",
+        "chapterId": "c3-chr-ch3",
+        "question": "বিপদে অন্যের উপকার করাকে কী বলা হয়?",
+        "options": [
+          "অহংকার",
+          "পরোপকার",
+          "স্বার্থপরতা",
+          "ঈর্ষা"
+        ],
+        "answer": "পরোপকার",
+        "marks": 1
+      },
+      {
+        "id": "c3chr-m4",
+        "chapterId": "c3-chr-ch4",
+        "question": "ঈশ্বরের সাথে কথা বলার মাধ্যম কী?",
+        "options": [
+          "ক্রোধ",
+          "প্রার্থনা",
+          "কলহ",
+          "আলস্য"
+        ],
+        "answer": "প্রার্থনা",
+        "marks": 1
+      },
+      {
+        "id": "c3chr-m5",
+        "chapterId": "c3-chr-ch5",
+        "question": "মানুষ, প্রকৃতি ও জীবজগৎ কার অনন্য সৃষ্টি?",
+        "options": [
+          "ঈশ্বরের",
+          "রাজাদের",
+          "শিল্পীদের",
+          "প্রযুক্তির"
+        ],
+        "answer": "ঈশ্বরের",
+        "marks": 1
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "c3chr-f1",
+        "chapterId": "c3-chr-ch1",
+        "sentence": "চতুর্থ আজ্ঞায় পিতা-মাতাকে ____ প্রদর্শন করার কথা বলা হয়েছে।",
+        "answer": "সম্মান",
+        "marks": 1
+      },
+      {
+        "id": "c3chr-f2",
+        "chapterId": "c3-chr-ch2",
+        "sentence": "যীশু খ্রিষ্ট অসুস্থ ও আর্তমানুষকে ____ দান করতেন।",
+        "answer": "আরোগ্য",
+        "marks": 1
+      },
+      {
+        "id": "c3chr-f3",
+        "chapterId": "c3-chr-ch3",
+        "sentence": "পরোপকার হলো একটি মহৎ ____ কাজ।",
+        "answer": "সেবামূলক",
+        "marks": 1
+      },
+      {
+        "id": "c3chr-f4",
+        "chapterId": "c3-chr-ch4",
+        "sentence": "আমাদের সবার মাঝে বিশ্বশান্তি ও ____ কামনা করা উচিত।",
+        "answer": "সম্প্রীতি",
+        "marks": 1
+      },
+      {
+        "id": "c3chr-f5",
+        "chapterId": "c3-chr-ch5",
+        "sentence": "ঈশ্বরের সৃষ্ট প্রকৃতি ও জীবজগৎ ____ করা আমাদের কর্তব্য।",
+        "answer": "রক্ষা",
+        "marks": 1
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "c3chr-tf1",
+        "chapterId": "c3-chr-ch1",
+        "statement": "দশ আজ্ঞায় একমাত্র ঈশ্বরের সেবা ও পূজার নির্দেশ দেওয়া হয়েছে।",
+        "isTrue": true,
+        "answer": "সত্য",
+        "marks": 1
+      },
+      {
+        "id": "c3chr-tf2",
+        "chapterId": "c3-chr-ch2",
+        "statement": "যীশু খ্রিষ্ট মানুষকে ঘৃণা করতে শিক্ষা দিয়েছেন।",
+        "isTrue": false,
+        "answer": "মিথ্যা (তিনি সবাইকে ভালোবাসতে শিখিয়েছেন)",
+        "marks": 1
+      },
+      {
+        "id": "c3chr-tf3",
+        "chapterId": "c3-chr-ch4",
+        "statement": "প্রার্থনা মানুষের মনে শান্তি ও ঈশ্বরের সান্নিধ্য এনে দেয়।",
+        "isTrue": true,
+        "answer": "সত্য",
+        "marks": 1
+      }
+    ],
+    "matching": {
+      "chapterId": "c3-chr-ch1",
+      "left": [
+        "(ক) সিনাই পর্বত",
+        "(খ) বিশ্রামবার",
+        "(গ) পরোপকার",
+        "(ঘ) প্রার্থনা",
+        "(ঙ) জীবজগৎ"
+      ],
+      "right": [
+        "(i) নিঃস্বার্থভাবে অন্যের সেবা ও সাহায্য",
+        "(ii) ঈশ্বরের সৃষ্ট প্রাণী ও পরিবেশ",
+        "(iii) ঈশ্বরের দশ আজ্ঞা প্রদানের স্থান",
+        "(iv) পবিত্রভাবে ঈশ্বরের আরাধনার দিন",
+        "(v) ঈশ্বরের সাথে ভক্তের আন্তরিক আলাপ"
+      ],
+      "marks": 5,
+      "answers": [
+        "(ক) সিনাই পর্বত — (iii) ঈশ্বরের দশ আজ্ঞা প্রদানের স্থান",
+        "(খ) বিশ্রামবার — (iv) পবিত্রভাবে ঈশ্বরের আরাধনার দিন",
+        "(গ) পরোপকার — (i) নিঃস্বার্থভাবে অন্যের সেবা ও সাহায্য",
+        "(ঘ) প্রার্থনা — (v) ঈশ্বরের সাথে ভক্তের আন্তরিক আলাপ",
+        "(ঙ) জীবজগৎ — (ii) ঈশ্বরের সৃষ্ট প্রাণী ও পরিবেশ"
+      ]
+    },
+    "shortQuestions": [
+      {
+        "id": "c3chr-s1",
+        "chapterId": "c3-chr-ch1",
+        "question": "সিনাই পর্বতে প্রদত্ত দশ আজ্ঞার প্রথম ও চতুর্থ আজ্ঞা কী?",
+        "answer": "প্রথম আজ্ঞা: একমাত্র ঈশ্বরের সেবা ও পূজা করা; চতুর্থ আজ্ঞা: পিতামাতাকে সম্মান করা।",
+        "marks": 2
+      },
+      {
+        "id": "c3chr-s2",
+        "chapterId": "c3-chr-ch3",
+        "question": "পরিবার ও বিদ্যালয়ে আমরা কীভাবে শ্রদ্ধাবোধ দেখাতে পারি?",
+        "answer": "পিতা-মাতা, শিক্ষক, বড় ও সহপাঠীদের সাথে ভদ্র, বিনয়ী ও সহানুভূতিশীল আচরণ করে।",
+        "marks": 2
+      },
+      {
+        "id": "c3chr-s3",
+        "chapterId": "c3-chr-ch5",
+        "question": "প্রকৃতি ও জীবজগতের প্রতি আমাদের দায়িত্ব কী?",
+        "answer": "গাছপালা লাগানো, পশুপাখিকে ভালোবাসা ও পরিবেশ পরিচ্ছন্ন রাখা।",
+        "marks": 2
+      }
+    ],
+    "broadQuestions": [
+      {
+        "id": "c3chr-b1",
+        "chapterId": "c3-chr-ch2",
+        "question": "যীশু খ্রিষ্টের কর্মজীবন ও শিক্ষা সম্পর্কে ৫টি বাক্য লেখো।",
+        "answer": "১. যীশু খ্রিষ্ট সর্বত্র ঈশ্বরের ভালোবাসা ও ক্ষমার বাণী প্রচার করেছেন। ২. তিনি দরিদ্র, অসহায় ও পীড়িত মানুষের পাশে দাঁড়িয়েছেন। ৩. তিনি পরম আরোগ্যদাতা হিসেবে রোগীদের সুস্থ করেছেন ও লাসারকে জীবন দিয়েছেন। ৪. তিনি প্রতিবেশীকে নিজের মতো ভালোবাসতে বলেছেন। ৫. তিনি জগতের মানুষের কল্যাণ ও পরিত্রাণের পথ দেখিয়েছেন।",
+        "marks": 5
+      }
+    ]
+  },
+  "class-5-islamic": {
+    "id": "c5-isl",
+    "classId": "class-5",
+    "subject": "ইসলাম ও নৈতিক শিক্ষা",
+    "mcq": [
+      {
+        "id": "c5isl-m1",
+        "chapterId": "c5-isl-ch1",
+        "question": "ইসলামের সর্বপ্রথম ও সর্বপ্রধান বিশ্বাস কী?",
+        "options": [
+          "তাওহিদ",
+          "সাওম",
+          "জাকাত",
+          "হজ"
+        ],
+        "answer": "তাওহিদ",
+        "marks": 1
+      },
+      {
+        "id": "c5isl-m2",
+        "chapterId": "c5-isl-ch2",
+        "question": "মহানবি হজরত মুহাম্মদ (স.) কোথায় বিদায় হজের ভাষণ দেন?",
+        "options": [
+          "মদিনার মসজিদে",
+          "আরাফাতের ময়দানে",
+          "হেরা গুহায়",
+          "তায়েফে"
+        ],
+        "answer": "আরাফাতের ময়দানে",
+        "marks": 1
+      },
+      {
+        "id": "c5isl-m3",
+        "chapterId": "c5-isl-ch3",
+        "question": "কথা দিলে কথা রক্ষা করাকে কী বলে?",
+        "options": [
+          "আমানত",
+          "ওয়াদা পালন",
+          "গিবত",
+          "হিংসা"
+        ],
+        "answer": "ওয়াদা পালন",
+        "marks": 1
+      },
+      {
+        "id": "c5isl-m4",
+        "chapterId": "c5-isl-ch4",
+        "question": "মদিনা সনদ পৃথিবীতে কী প্রতিষ্ঠার অনন্য দৃষ্টান্ত?",
+        "options": [
+          "যুদ্ধবিগ্রহ",
+          "ধর্মীয় সম্প্রীতি ও নাগরিক সমতা",
+          "ব্যবসায়িক কর",
+          "দাসপ্রথা"
+        ],
+        "answer": "ধর্মীয় সম্প্রীতি ও নাগরিক সমতা",
+        "marks": 1
+      },
+      {
+        "id": "c5isl-m5",
+        "chapterId": "c5-isl-ch5",
+        "question": "মহানবি (স.) কোন কাজকে সদকায়ে জারিয়া বলেছেন?",
+        "options": [
+          "গাছ কাটা",
+          "ফলদ ও ছায়াদানকারী বৃক্ষরোপণ",
+          "পানি নষ্ট করা",
+          "বনের পশু শিকার"
+        ],
+        "answer": "ফলদ ও ছায়াদানকারী বৃক্ষরোপণ",
+        "marks": 1
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "c5isl-f1",
+        "chapterId": "c5-isl-ch1",
+        "sentence": "সালাত মানুষকে সকল ____ ও মন্দ কাজ থেকে বিরত রাখে।",
+        "answer": "অশ্লীল",
+        "marks": 1
+      },
+      {
+        "id": "c5isl-f2",
+        "chapterId": "c5-isl-ch2",
+        "sentence": "হজরত উমর (রা.) ছিলেন ইসলামের ____ খলিফা।",
+        "answer": "দ্বিতীয়",
+        "marks": 1
+      },
+      {
+        "id": "c5isl-f3",
+        "chapterId": "c5-isl-ch3",
+        "sentence": "সমাজে শান্তি প্রতিষ্ঠায় ____ ও ক্ষমাশীলতা অত্যন্ত জরুরি।",
+        "answer": "সততা",
+        "marks": 1
+      },
+      {
+        "id": "c5isl-f4",
+        "chapterId": "c5-isl-ch4",
+        "sentence": "সকল ধর্মের মানুষের সাথে ____ আচরণ করা ইসলামের শিক্ষা।",
+        "answer": "সদাচরণ ও ন্যায়",
+        "marks": 1
+      },
+      {
+        "id": "c5isl-f5",
+        "chapterId": "c5-isl-ch5",
+        "sentence": "আল্লাহর সৃষ্ট জীবজগৎ ও ____ প্রতি ভালোবাসা দেখানো ইবাদতের শামিল।",
+        "answer": "প্রকৃতির",
+        "marks": 1
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "c5isl-tf1",
+        "chapterId": "c5-isl-ch1",
+        "statement": "তাওহিদ অর্থ মহান আল্লাহর একত্ববাদে বিশ্বাস স্থাপন করা।",
+        "isTrue": true,
+        "answer": "সত্য",
+        "marks": 1
+      },
+      {
+        "id": "c5isl-tf2",
+        "chapterId": "c5-isl-ch3",
+        "statement": "গচ্ছিত জিনিস ফিরিয়ে না দেওয়াকে আমানত রক্ষা বলে।",
+        "isTrue": false,
+        "answer": "মিথ্যা (গচ্ছিত বস্তু যথাযথভাবে ফিরিয়ে দেওয়াই আমানত রক্ষা)",
+        "marks": 1
+      },
+      {
+        "id": "c5isl-tf3",
+        "chapterId": "c5-isl-ch5",
+        "statement": "পশুপাখিকে অকারণে কষ্ট দেওয়া ইসলামের দৃষ্টিতে অপরাধ।",
+        "isTrue": true,
+        "answer": "সত্য",
+        "marks": 1
+      }
+    ],
+    "matching": {
+      "chapterId": "c5-isl-ch1",
+      "left": [
+        "(ক) তাওহিদ",
+        "(খ) সালাত",
+        "(গ) জাকাত",
+        "(ঘ) বিদায় হজের ভাষণ",
+        "(ঙ) বৃক্ষরোপণ"
+      ],
+      "right": [
+        "(i) দৈনিক পাঁচ ওয়াক্ত ফরজ ইবাদত",
+        "(ii) সাম্য ও মানবাধিকারের সনদ",
+        "(iii) জীব ও পরিবেশের কল্যাণে সদকা",
+        "(iv) আল্লাহর একত্ববাদে বিশ্বাস",
+        "(v) দরিদ্রের হক আদায় করা"
+      ],
+      "marks": 5,
+      "answers": [
+        "(ক) তাওহিদ — (iv) আল্লাহর একত্ববাদে বিশ্বাস",
+        "(খ) সালাত — (i) দৈনিক পাঁচ ওয়াক্ত ফরজ ইবাদত",
+        "(গ) জাকাত — (v) দরিদ্রের হক আদায় করা",
+        "(ঘ) বিদায় হজের ভাষণ — (ii) সাম্য ও মানবাধিকারের সনদ",
+        "(ঙ) বৃক্ষরোপণ — (iii) জীব ও পরিবেশের কল্যাণে সদকা"
+      ]
+    },
+    "shortQuestions": [
+      {
+        "id": "c5isl-s1",
+        "chapterId": "c5-isl-ch1",
+        "question": "ইসলামের পাঁচটি রুকন কী কী?",
+        "answer": "ইমান, সালাত, সাওম, জাকাত এবং হজ।",
+        "marks": 2
+      },
+      {
+        "id": "c5isl-s2",
+        "chapterId": "c5-isl-ch2",
+        "question": "হজরত খাদিজা (রা.) বা হজরত আয়েশা (রা.)-এর যেকোনো ২টি গুণ উল্লেখ করো।",
+        "answer": "সত্যবাদিতা, মহানুভবতা, প্রজ্ঞা ও ইসলামের প্রতি অগাধ ভালোবাসা।",
+        "marks": 2
+      },
+      {
+        "id": "c5isl-s3",
+        "chapterId": "c5-isl-ch5",
+        "question": "পানি ও প্রকৃতি সংরক্ষণে আমাদের করণীয় কী?",
+        "answer": "পানির অপচয় রোধ করা, পুকুর-নদী দূষিত না করা এবং বেশি করে গাছ লাগানো।",
+        "marks": 2
+      }
+    ],
+    "broadQuestions": [
+      {
+        "id": "c5isl-b1",
+        "chapterId": "c5-isl-ch4",
+        "question": "সমাজে ধর্মীয় সম্প্রীতি বজায় রাখার ৫টি উপায় লেখো।",
+        "answer": "১. অন্য ধর্মের মানুষের প্রতি শ্রদ্ধাশীল হওয়া। ২. কারও ধর্মীয় অনুভূতিতে আঘাত না করা। ৩. বিপদ-আপদে জাতি-ধর্ম নির্বিশেষে সবাইকে সাহায্য করা। ৪. মদিনা সনদ ও বিদায় হজের সাম্যের শিক্ষা অনুসরণ করা। ৫. সবার সাথে শান্তিপূর্ণ ও ভ্রাতৃত্বপূর্ণ সম্পর্ক বজায় রাখা।",
+        "marks": 5
+      }
+    ]
+  },
+  "class-5-hindu": {
+    "id": "c5-hin",
+    "classId": "class-5",
+    "subject": "হিন্দুধর্ম ও নৈতিক শিক্ষা",
+    "mcq": [
+      {
+        "id": "c5hin-m1",
+        "chapterId": "c5-hin-ch1",
+        "question": "‘ব্রহ্ম’ বা পরমাত্মা বলতে কাকে বোঝায়?",
+        "options": [
+          "সৃষ্টিকর্তা ঈশ্বরকে",
+          "প্রাচীন রাজাকে",
+          "পর্বতকে",
+          "নদীকে"
+        ],
+        "answer": "সৃষ্টিকর্তা ঈশ্বরকে",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-m2",
+        "chapterId": "c5-hin-ch2",
+        "question": "শ্রীরামচন্দ্র কোন অবতার হিসেবে পরিচিত?",
+        "options": [
+          "ত্রেতাযুগের অবতার",
+          "মৎস্য অবতার",
+          "কূর্ম অবতার",
+          "বরাহ অবতার"
+        ],
+        "answer": "ত্রেতাযুগের অবতার",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-m3",
+        "chapterId": "c5-hin-ch3",
+        "question": "কারও দুঃখ-কষ্টকে নিজের মতো করে অনুভব করাকে কী বলে?",
+        "options": [
+          "ক্রোধ",
+          "সহমর্মিতা",
+          "লোভ",
+          "অহংকার"
+        ],
+        "answer": "সহমর্মিতা",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-m4",
+        "chapterId": "c5-hin-ch4",
+        "question": "শ্রীমদ্ভগবদ্গীতা কোন মহাকাব্যের অংশ?",
+        "options": [
+          "রামায়ণ",
+          "মহাভারত",
+          "উপনিষদ",
+          "পুরাণ"
+        ],
+        "answer": "মহাভারত",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-m5",
+        "chapterId": "c5-hin-ch5",
+        "question": "মাতৃভূমির উন্নতি ও মঙ্গলের জন্য কাজ করা কিসের পরিচায়ক?",
+        "options": [
+          "দেশপ্রেমের",
+          "স্বার্থপরতার",
+          "আলস্যের",
+          "হিংসার"
+        ],
+        "answer": "দেশপ্রেমের",
+        "marks": 1
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "c5hin-f1",
+        "chapterId": "c5-hin-ch1",
+        "sentence": "সৎ ও ন্যায় কর্ম করলে মানুষ ____ ফল লাভ করে।",
+        "answer": "শুভ",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-f2",
+        "chapterId": "c5-hin-ch2",
+        "sentence": "অধর্ম দূর করে ধর্ম প্রতিষ্ঠার জন্য ভগবান ____ গ্রহণ করেন।",
+        "answer": "অবতার",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-f3",
+        "chapterId": "c5-hin-ch3",
+        "sentence": "ভদ্র, বিনয়ী ও শালীন আচরণকে ____ বলে।",
+        "answer": "সদাচার",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-f4",
+        "chapterId": "c5-hin-ch4",
+        "sentence": "মন্দির ও তীর্থক্ষেত্র মানুষের মনে ____ ভাব জাগ্রত করে।",
+        "answer": "ভক্তি ও পবিত্রতার",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-f5",
+        "chapterId": "c5-hin-ch5",
+        "sentence": "জননী জন্মভূমি ____ চেয়েও গরীয়সী।",
+        "answer": "স্বর্গের",
+        "marks": 1
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "c5hin-tf1",
+        "chapterId": "c5-hin-ch1",
+        "statement": "মানুষ তার নিজের কর্ম অনুযায়ী ফল ভোগ করে।",
+        "isTrue": true,
+        "answer": "সত্য",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-tf2",
+        "chapterId": "c5-hin-ch3",
+        "statement": "সদাচারী মানুষ কখনো গুরুজনদের অসম্মান করে না।",
+        "isTrue": true,
+        "answer": "সত্য",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-tf3",
+        "chapterId": "c5-hin-ch5",
+        "statement": "জীবসেবা করলে ঈশ্বর অসন্তুষ্ট হন।",
+        "isTrue": false,
+        "answer": "মিথ্যা (জীবে প্রেম করে যেইজন সেইজন সেবিছে ঈশ্বর)",
+        "marks": 1
+      }
+    ],
+    "matching": {
+      "chapterId": "c5-hin-ch4",
+      "left": [
+        "(ক) জন্মান্তর ও কর্মফল",
+        "(খ) অবতার",
+        "(গ) সহমর্মিতা",
+        "(ঘ) শ্রীমদ্ভগবদ্গীতা",
+        "(ঙ) দেশপ্রেম"
+      ],
+      "right": [
+        "(i) অন্যের দুঃখ অনুভব ও সহায়তা",
+        "(ii) মাতৃভূমির কল্যাণে নিবেদিত থাকা",
+        "(iii) সৎ কর্মের শুভ পরিণাম",
+        "(iv) ধর্মরক্ষায় ভগবানের অবতরণ",
+        "(v) হিন্দুদের পবিত্র ধর্মগ্রন্থ"
+      ],
+      "marks": 5,
+      "answers": [
+        "(ক) জন্মান্তর ও কর্মফল — (iii) সৎ কর্মের শুভ পরিণাম",
+        "(খ) অবতার — (iv) ধর্মরক্ষায় ভগবানের অবতরণ",
+        "(গ) সহমর্মিতা — (i) অন্যের দুঃখ অনুভব ও সহায়তা",
+        "(ঘ) শ্রীমদ্ভগবদ্গীতা — (v) হিন্দুদের পবিত্র ধর্মগ্রন্থ",
+        "(ঙ) দেশপ্রেম — (ii) মাতৃভূমির কল্যাণে নিবেদিত থাকা"
+      ]
+    },
+    "shortQuestions": [
+      {
+        "id": "c5hin-s1",
+        "chapterId": "c5-hin-ch1",
+        "question": "কর্মফল বলতে কী বোঝায়?",
+        "answer": "মানুষ ভালো বা মন্দ যে কাজ করে, তার অনুরূপ শুভ বা অশুভ পরিণাম ভোগ করাকেই কর্মফল বলে।",
+        "marks": 2
+      },
+      {
+        "id": "c5hin-s2",
+        "chapterId": "c5-hin-ch3",
+        "question": "সদাচার কাকে বলে? ২টি উদাহরণ দাও।",
+        "answer": "বিনয়, ভদ্রতা ও নৈতিক আচরণকে সদাচার বলে; যেমন বড়দের প্রণাম করা ও সত্য বলা।",
+        "marks": 2
+      },
+      {
+        "id": "c5hin-s3",
+        "chapterId": "c5-hin-ch4",
+        "question": "বাংলাদেশের দুটি বিখ্যাত তীর্থক্ষেত্র বা মন্দিরের নাম লেখো।",
+        "answer": "ঢাকেশ্বরী জাতীয় মন্দির ও চন্দ্রনাথ ধাম (সীতাকুণ্ড)।",
+        "marks": 2
+      }
+    ],
+    "broadQuestions": [
+      {
+        "id": "c5hin-b1",
+        "chapterId": "c5-hin-ch5",
+        "question": "জীবসেবা ও দেশপ্রেম কীভাবে একে অপরের পরিপূরক তা ৫টি বাক্যে লেখো।",
+        "answer": "১. প্রত্যেক জীবের মধ্যে ঈশ্বরের অস্তিত্ব বিদ্যমান। ২. মানুষ ও প্রাণীজগতের সেবা করলে প্রকৃতপক্ষে ঈশ্বরেরই সেবা করা হয়। ৩. দেশের নাগরিক ও প্রকৃতির কল্যাণে কাজ করাই হলো দেশপ্রেম। ৪. পরিবেশ পরিচ্ছন্ন রাখলে ও গাছপালা বাঁচালে দেশ ও জীব উভয়েই নিরাপদ থাকে। ৫. তাই নিঃস্বার্থ জীবসেবাই দেশপ্রেমের শ্রেষ্ঠ প্রকাশ।",
+        "marks": 5
+      }
+    ]
+  },
+  "class-5-buddhist": {
+    "id": "c5-bud",
+    "classId": "class-5",
+    "subject": "বৌদ্ধধর্ম ও নৈতিক শিক্ষা",
+    "mcq": [
+      {
+        "id": "c5bud-m1",
+        "chapterId": "c5-bud-ch1",
+        "question": "গৌতম বুদ্ধ তাঁর প্রথম ধর্মোপদেশ কোথায় দান করেন?",
+        "options": [
+          "সারনাথের মৃগদায়ে",
+          "লুম্বিনীতে",
+          "বুদ্ধগয়ায়",
+          "কুশীনগরে"
+        ],
+        "answer": "সারনাথের মৃগদায়ে",
+        "marks": 1
+      },
+      {
+        "id": "c5bud-m2",
+        "chapterId": "c5-bud-ch2",
+        "question": "বাংলার প্রখ্যাত বৌদ্ধ পণ্ডিত অতীশ দীপঙ্কর শ্রীজ্ঞান কোথায় জন্মগ্রহণ করেন?",
+        "options": [
+          "বিক্রমপুরের বজ্রযোগিনী গ্রামে",
+          "রাজশাহীতে",
+          "কুমিল্লায়",
+          "সিলেটে"
+        ],
+        "answer": "বিক্রমপুরের বজ্রযোগিনী গ্রামে",
+        "marks": 1
+      },
+      {
+        "id": "c5bud-m3",
+        "chapterId": "c5-bud-ch3",
+        "question": "দশশীলের বিপরীত অকুশল কর্ম ত্যাগ করে কোন কর্ম করতে হয়?",
+        "options": [
+          "অকুশল কর্ম",
+          "কুশল কর্ম",
+          "হিংসাত্মক কর্ম",
+          "মিথ্যা কর্ম"
+        ],
+        "answer": "কুশল কর্ম",
+        "marks": 1
+      },
+      {
+        "id": "c5bud-m4",
+        "chapterId": "c5-bud-ch4",
+        "question": "বাংলাদেশের কুমিল্লায় অবস্থিত বিখ্যাত প্রাচীন বৌদ্ধ বিহার কোনটি?",
+        "options": [
+          "সোমপুর মহাবিহার",
+          "শালবন বিহার",
+          "নালন্দা বিহার",
+          "বিক্রমশিলা"
+        ],
+        "answer": "শালবন বিহার",
+        "marks": 1
+      },
+      {
+        "id": "c5bud-m5",
+        "chapterId": "c5-bud-ch5",
+        "question": "বৌদ্ধধর্মে ‘মৈত্রী’ বলতে কী বোঝায়?",
+        "options": [
+          "ক্রোধ",
+          "সকল জীবের প্রতি অকৃত্রিম ভালোবাসা",
+          "বিদ্বেষ",
+          "অহংকার"
+        ],
+        "answer": "সকল জীবের প্রতি অকৃত্রিম ভালোবাসা",
+        "marks": 1
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "c5bud-f1",
+        "chapterId": "c5-bud-ch1",
+        "sentence": "গৌতম বুদ্ধ চার ____ ও আর্য অষ্টাঙ্গিক মার্গ প্রচার করেছেন।",
+        "answer": "আর্যসত্য",
+        "marks": 1
+      },
+      {
+        "id": "c5bud-f2",
+        "chapterId": "c5-bud-ch2",
+        "sentence": "সম্রাট অশোক কলিঙ্গ যুদ্ধের পর ____ ধর্ম গ্রহণ করেন এবং অহিংসা প্রচার করেন।",
+        "answer": "বৌদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c5bud-f3",
+        "chapterId": "c5-bud-ch3",
+        "sentence": "মানুষ তার নিজের ভালো বা মন্দ ____ অনুযায়ী ফল ভোগ করে।",
+        "answer": "কর্ম",
+        "marks": 1
+      },
+      {
+        "id": "c5bud-f4",
+        "chapterId": "c5-bud-ch4",
+        "sentence": "বৈশাখী বা বুদ্ধ পূর্ণিমায় বুদ্ধের জীবনের ____ স্মৃতি জড়িত।",
+        "answer": "তিনটি",
+        "marks": 1
+      },
+      {
+        "id": "c5bud-f5",
+        "chapterId": "c5-bud-ch5",
+        "sentence": "সব্বে সত্তা ____ ভবন্তু—অর্থাৎ সকল জীব সুখী হোক।",
+        "answer": "সুখিতা",
+        "marks": 1
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "c5bud-tf1",
+        "chapterId": "c5-bud-ch1",
+        "statement": "আর্য অষ্টাঙ্গিক মার্গ দুঃখ নিবারণের মধ্যম পন্থা।",
+        "isTrue": true,
+        "answer": "সত্য",
+        "marks": 1
+      },
+      {
+        "id": "c5bud-tf2",
+        "chapterId": "c5-bud-ch3",
+        "statement": "কুশল কর্ম করলে মানুষ জীবনে শান্তি ও সুফল লাভ করে।",
+        "isTrue": true,
+        "answer": "সত্য",
+        "marks": 1
+      },
+      {
+        "id": "c5bud-tf3",
+        "chapterId": "c5-bud-ch4",
+        "statement": "নওগাঁ জেলার পাহাড়পুরে সোমপুর মহাবিহার অবস্থিত।",
+        "isTrue": true,
+        "answer": "সত্য",
+        "marks": 1
+      }
+    ],
+    "matching": {
+      "chapterId": "c5-bud-ch1",
+      "left": [
+        "(ক) চার আর্যসত্য",
+        "(খ) অষ্টাঙ্গিক মার্গ",
+        "(গ) সম্রাট অশোক",
+        "(ঘ) অতীশ দীপঙ্কর",
+        "(ঙ) শালবন বিহার"
+      ],
+      "right": [
+        "(i) আটটি সৎ জীবনযাপনের পথ",
+        "(ii) বাংলার বিশ্বখ্যাত বৌদ্ধ পণ্ডিত",
+        "(iii) কুমিল্লার ময়নামতির প্রাচীন বিহার",
+        "(iv) দুঃখ ও দুঃখ মুক্তির মূল সত্য",
+        "(v) অহিংসা ও ধর্মবিজয়ের মহান সম্রাট"
+      ],
+      "marks": 5,
+      "answers": [
+        "(ক) চার আর্যসত্য — (iv) দুঃখ ও দুঃখ মুক্তির মূল সত্য",
+        "(খ) অষ্টাঙ্গিক মার্গ — (i) আটটি সৎ জীবনযাপনের পথ",
+        "(গ) সম্রাট অশোক — (v) অহিংসা ও ধর্মবিজয়ের মহান সম্রাট",
+        "(ঘ) অতীশ দীপঙ্কর — (ii) বাংলার বিশ্বখ্যাত বৌদ্ধ পণ্ডিত",
+        "(ঙ) শালবন বিহার — (iii) কুমিল্লার ময়নামতির প্রাচীন বিহার"
+      ]
+    },
+    "shortQuestions": [
+      {
+        "id": "c5bud-s1",
+        "chapterId": "c5-bud-ch1",
+        "question": "চার আর্যসত্য কী কী সংক্ষেপে লেখো।",
+        "answer": "দুঃখ, দুঃখের কারণ (তৃষ্ণা), দুঃখ নিরোধ এবং দুঃখ নিরোধের উপায় (অষ্টাঙ্গিক মার্গ)।",
+        "marks": 2
+      },
+      {
+        "id": "c5bud-s2",
+        "chapterId": "c5-bud-ch2",
+        "question": "অতীশ দীপঙ্কর শ্রীজ্ঞান কেন স্মরণীয়?",
+        "answer": "বিক্রমপুরের সন্তান এই মহান পণ্ডিত তিব্বতে বৌদ্ধ ধর্ম, চিকিৎসা ও জ্ঞান প্রচার করে বিশ্বব্যাপী খ্যাতি অর্জন করেন।",
+        "marks": 2
+      },
+      {
+        "id": "c5bud-s3",
+        "chapterId": "c5-bud-ch4",
+        "question": "কঠিন চীবর দান উৎসব কেন পালন করা হয়?",
+        "answer": "বর্ষাবাস সমাপ্তির পর ভিক্ষুসংঘকে ২৪ ঘণ্টার মধ্যে বোনা চীবর দান করে পুণ্য ও শৃঙ্খলা চর্চার জন্য।",
+        "marks": 2
+      }
+    ],
+    "broadQuestions": [
+      {
+        "id": "c5bud-b1",
+        "chapterId": "c5-bud-ch5",
+        "question": "জাতকের শিক্ষার আলোকে জীবের প্রতি মৈত্রী ও প্রকৃতি সংরক্ষণের গুরুত্ব ৫টি বাক্যে লেখো।",
+        "answer": "১. জাতকের গল্পে বুদ্ধের পূর্বজন্মের জীবপ্রেম ও ত্যাগের মহিমা বর্ণিত হয়েছে। ২. কোনো জীবকেই হিংসা বা আঘাত না করে মৈত্রী চর্চা করতে হয়। ৩. বৃক্ষ, অরণ্য ও নদী রক্ষা করলে জীবজগৎ নিরাপদ থাকে। ৪. সকল জীব সুখী হোক এই মঙ্গল কামনাই বৌদ্ধধর্মের মূলমন্ত্র। ৫. প্রকৃতির সাথে মিলেমিশে বাস করলে পৃথিবী সুন্দর ও শান্তিময় হয়।",
+        "marks": 5
+      }
+    ]
+  },
+  "class-5-christian": {
+    "id": "c5-chr",
+    "classId": "class-5",
+    "subject": "খ্রিষ্টধর্ম ও নৈতিক শিক্ষা",
+    "mcq": [
+      {
+        "id": "c5chr-m1",
+        "chapterId": "c5-chr-ch1",
+        "question": "খ্রীষ্টবিশ্বাসীদের মৌলিক বিশ্বাসের সারসংক্ষেপ কোনটি?",
+        "options": [
+          "প্রেরিতিক বিশ্বাসমন্ত্র",
+          "গল্পসংগ্রহ",
+          "শব্দকোষ",
+          "ব্যাকরণ"
+        ],
+        "answer": "প্রেরিতিক বিশ্বাসমন্ত্র",
+        "marks": 1
+      },
+      {
+        "id": "c5chr-m2",
+        "chapterId": "c5-chr-ch2",
+        "question": "যীশু খ্রীষ্ট মৃত্যুর কত দিন পর পুনরুত্থান করেন?",
+        "options": [
+          "এক দিন পর",
+          "দুই দিন পর",
+          "তৃতীয় দিনে",
+          "সাত দিন পর"
+        ],
+        "answer": "তৃতীয় দিনে",
+        "marks": 1
+      },
+      {
+        "id": "c5chr-m3",
+        "chapterId": "c5-chr-ch3",
+        "question": "ভিন্ন মত ও ধর্মের মানুষের প্রতি শ্রদ্ধাশীল হওয়াকে কী বলে?",
+        "options": [
+          "অসহিষ্ণুতা",
+          "পরমতসহিষ্ণুতা",
+          "ক্রোধ",
+          "বিদ্বেষ"
+        ],
+        "answer": "পরমতসহিষ্ণুতা",
+        "marks": 1
+      },
+      {
+        "id": "c5chr-m4",
+        "chapterId": "c5-chr-ch4",
+        "question": "খ্রীষ্টমণ্ডলীতে কয়টি প্রধান সাক্রামেন্ত রয়েছে?",
+        "options": [
+          "৩টি",
+          "৫টি",
+          "৭টি",
+          "১০টি"
+        ],
+        "answer": "৭টি",
+        "marks": 1
+      },
+      {
+        "id": "c5chr-m5",
+        "chapterId": "c5-chr-ch5",
+        "question": "পৃথিবীকে সুন্দর ও বাসযোগ্য রাখতে আমাদের কী করা উচিত?",
+        "options": [
+          "বন উজাড় করা",
+          "বৃক্ষরোপণ ও পরিবেশ রক্ষা করা",
+          "প্লাস্টিক ফেলা",
+          "পানি দূষণ করা"
+        ],
+        "answer": "বৃক্ষরোপণ ও পরিবেশ রক্ষা করা",
+        "marks": 1
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "c5chr-f1",
+        "chapterId": "c5-chr-ch1",
+        "sentence": "প্রেরিতিক ____ খ্রীষ্টবিশ্বাসীদের ঐক্যের প্রতীক।",
+        "answer": "বিশ্বাসমন্ত্র",
+        "marks": 1
+      },
+      {
+        "id": "c5chr-f2",
+        "chapterId": "c5-chr-ch2",
+        "sentence": "যীশু খ্রীষ্ট মানবজাতির পরিত্রাণের জন্য ____ বহন করে আত্মত্যাগ করেন।",
+        "answer": "ক্রুশ",
+        "marks": 1
+      },
+      {
+        "id": "c5chr-f3",
+        "chapterId": "c5-chr-ch3",
+        "sentence": "সমাজে শান্তি প্রতিষ্ঠায় ____ ও ক্ষমা অপরিহার্য।",
+        "answer": "সম্প্রীতি",
+        "marks": 1
+      },
+      {
+        "id": "c5chr-f4",
+        "chapterId": "c5-chr-ch4",
+        "sentence": "____ হলো ঈশ্বরের অদৃশ্য অনুগ্রহের দৃশ্যমান চিহ্ন।",
+        "answer": "সাক্রামেন্ত",
+        "marks": 1
+      },
+      {
+        "id": "c5chr-f5",
+        "chapterId": "c5-chr-ch5",
+        "sentence": "ঈশ্বরসৃষ্ট ____ আমাদের সবার আবাসভূমি।",
+        "answer": "পৃথিবী",
+        "marks": 1
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "c5chr-tf1",
+        "chapterId": "c5-chr-ch2",
+        "statement": "ইস্টার সানডেতে যীশু খ্রীষ্টের পুনরুত্থানের আনন্দ উদযাপন করা হয়।",
+        "isTrue": true,
+        "answer": "সত্য",
+        "marks": 1
+      },
+      {
+        "id": "c5chr-tf2",
+        "chapterId": "c5-chr-ch3",
+        "statement": "পরমতসহিষ্ণুতা সমাজে ঐক্য ও ভ্রাতৃত্ব বৃদ্ধি করে।",
+        "isTrue": true,
+        "answer": "সত্য",
+        "marks": 1
+      },
+      {
+        "id": "c5chr-tf3",
+        "chapterId": "c5-chr-ch5",
+        "statement": "জলবায়ু পরিবর্তনের ফলে পৃথিবীর পরিবেশ ক্ষতিগ্রস্ত হচ্ছে না।",
+        "isTrue": false,
+        "answer": "মিথ্যা",
+        "marks": 1
+      }
+    ],
+    "matching": {
+      "chapterId": "c5-chr-ch2",
+      "left": [
+        "(ক) বিশ্বাসমন্ত্র",
+        "(খ) ইস্টার সানডে",
+        "(গ) পরমতসহিষ্ণুতা",
+        "(ঘ) দীক্ষাস্নান",
+        "(ঙ) বৃক্ষরোপণ"
+      ],
+      "right": [
+        "(i) সকল মত ও ধর্মের প্রতি শ্রদ্ধা",
+        "(ii) ঈশ্বরসৃষ্ট পৃথিবী রক্ষার দায়িত্ব",
+        "(iii) খ্রীষ্টবিশ্বাসের মৌলিক সারসংক্ষেপ",
+        "(iv) যীশু খ্রীষ্টের পুনরুত্থানের মহোৎসব",
+        "(v) মণ্ডলীতে প্রবেশের প্রথম সাক্রামেন্ত"
+      ],
+      "marks": 5,
+      "answers": [
+        "(ক) বিশ্বাসমন্ত্র — (iii) খ্রীষ্টবিশ্বাসের মৌলিক সারসংক্ষেপ",
+        "(খ) ইস্টার সানডে — (iv) যীশু খ্রীষ্টের পুনরুত্থানের মহোৎসব",
+        "(গ) পরমতসহিষ্ণুতা — (i) সকল মত ও ধর্মের প্রতি শ্রদ্ধা",
+        "(ঘ) দীক্ষাস্নান — (v) মণ্ডলীতে প্রবেশের প্রথম সাক্রামেন্ত",
+        "(ঙ) বৃক্ষরোপণ — (ii) ঈশ্বরসৃষ্ট পৃথিবী রক্ষার দায়িত্ব"
+      ]
+    },
+    "shortQuestions": [
+      {
+        "id": "c5chr-s1",
+        "chapterId": "c5-chr-ch1",
+        "question": "দৈনন্দিন জীবনে বিশ্বাসমন্ত্র কীভাবে প্রতিফলিত হয়?",
+        "answer": "ঈশ্বরে অটল বিশ্বাস, ভালোবাসা, ক্ষমা ও ন্যায়পরায়ণ আচরণের মাধ্যমে।",
+        "marks": 2
+      },
+      {
+        "id": "c5chr-s2",
+        "chapterId": "c5-chr-ch2",
+        "question": "যীশু খ্রীষ্টের পুনরুত্থান খ্রীষ্টবিশ্বাসীদের কাছে কেন এত গুরুত্বপূর্ণ?",
+        "answer": "কারণ তাঁর পুনরুত্থান মৃত্যুকে জয় করে নতুন জীবন, আশা ও পরিত্রাণের নিশ্চয়তা দেয়।",
+        "marks": 2
+      },
+      {
+        "id": "c5chr-s3",
+        "chapterId": "c5-chr-ch4",
+        "question": "সাক্রামেন্ত বলতে কী বোঝায়? দুটি সাক্রামেন্তের নাম লেখো।",
+        "answer": "যীশু প্রতিষ্ঠিত অদৃশ্য অনুগ্রহের দৃশ্যমান চিহ্নই সাক্রামেন্ত; যেমন দীক্ষাস্নান ও খ্রীষ্টপ্রসাদ।",
+        "marks": 2
+      }
+    ],
+    "broadQuestions": [
+      {
+        "id": "c5chr-b1",
+        "chapterId": "c5-chr-ch5",
+        "question": "‘ঈশ্বরসৃষ্ট পৃথিবী আমাদের আবাসভূমি’ রক্ষা করতে শিক্ষার্থীর ৫টি করণীয় লেখো।",
+        "answer": "১. বিদ্যালয় ও বাড়ির আঙিনায় বেশি করে গাছ লাগানো। ২. পুকুর, নদী ও মাটিতে প্লাস্টিক ও ময়লা না ফেলা। ৩. পানি ও বিদ্যুতের অপচয় রোধ করা। ৪. পশুপাখি ও জীববৈচিত্র্যের প্রতি যত্নশীল হওয়া। ৫. সবাইকে পরিবেশ সংরক্ষণে সচেতন করা।",
+        "marks": 5
+      }
     ]
   }
 };

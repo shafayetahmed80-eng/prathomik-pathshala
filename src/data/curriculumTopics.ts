@@ -489,45 +489,94 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
       "chapters": [
         {
           "id": "pp-com-u1",
-          "name": "অধ্যায় ১: এসো আঁকিবুঁকি করি ও রেখা মেলাই (৪+ স্তর)",
-          "description": "বিন্দু মিলিয়ে ছবি ও রেখা আঁকার প্রাথমিক অনুশীলন",
-          "unitNumber": 1
+          "unitNumber": 1,
+          "name": "অধ্যায় ১: জাতীয় সংগীত (পৃ. ১)",
+          "description": "জাতীয় সংগীত 'আমার সোনার বাংলা' শোনা ও গাওয়া",
+          "pageRange": "পৃষ্ঠা ১"
         },
         {
           "id": "pp-com-u2",
-          "name": "অধ্যায় ২: বাংলা স্বরবর্ণ ও ব্যঞ্জনবর্ণের রূপ (অ-ঔ ও ক-ম - ৪+ ও ৫+)",
-          "description": "বর্ণ চেনা, ছবির প্রথম বর্ণ গোল করা ও ডট মেলানো",
-          "unitNumber": 2
+          "unitNumber": 2,
+          "name": "অধ্যায় ২: আমার ছবি (পৃ. ২)",
+          "description": "নিজের ছবি ও পরিচয় প্রকাশ",
+          "pageRange": "পৃষ্ঠা ২"
         },
         {
           "id": "pp-com-u3",
-          "name": "অধ্যায় ৩: Alphabet Fun (A-Z - ৪+ ও ৫+)",
-          "description": "ইংরেজি বর্ণ চেনা, ক্যাপিটাল ও স্মল লেটার মেলানো",
-          "unitNumber": 3
+          "unitNumber": 3,
+          "name": "অধ্যায় ৩: চারু ও কারুকলার কাজ (পৃ. ৩-১৪)",
+          "description": "দাগ টানা, রঙ করা, কাগজ ভাঁজ ও মাটির কাজ",
+          "pageRange": "পৃষ্ঠা ৩-১৪"
         },
         {
           "id": "pp-com-u4",
-          "name": "অধ্যায় ৪: এসো সংখ্যা গণনা করি (১-১০ ও 1-10 - ৪+ ও ৫+)",
-          "description": "বস্তু গণনা, সংখ্যার সাথে ছবি মেলানো ও ফাঁকা ঘর পূরণ",
-          "unitNumber": 4
+          "unitNumber": 4,
+          "name": "অধ্যায় ৪: ছবি দেখি ও বলি (পৃ. ১৫-২৭)",
+          "description": "ছবি দেখে গল্প বলা ও মুখের জড়তা কাটানো",
+          "pageRange": "পৃষ্ঠা ১৫-২৭"
         },
         {
           "id": "pp-com-u5",
-          "name": "অধ্যায় ৫: রঙ ও আকৃতি (গোল, তিনকোনা, চারকোনা)",
-          "description": "মৌলিক রঙ চেনা ও আকৃতি অনুসারে বস্তু মেলানো",
-          "unitNumber": 5
+          "unitNumber": 5,
+          "name": "অধ্যায় ৫: পরিবেশ (পৃ. ২৮-৩৬)",
+          "description": "প্রাকৃতিক ও সামাজিক পরিবেশ, গাছপালা ও পশুপাখি চেনা",
+          "pageRange": "পৃষ্ঠা ২৮-৩৬"
         },
         {
           "id": "pp-com-u6",
-          "name": "অধ্যায় ৬: পরিবেশ, পরিবার ও স্বাস্থ্যবিধি (৫+ স্তর)",
-          "description": "হাত ধোয়া, দাঁত মাজা ও পরিচ্ছন্নতার সুঅভ্যাস",
-          "unitNumber": 6
+          "unitNumber": 6,
+          "name": "অধ্যায় ৬: স্বাস্থ্য ও নিরাপত্তা (পৃ. ৩৭-৪৪)",
+          "description": "পরিষ্কার-পরিচ্ছন্নতা, সুষম খাদ্য ও নিরাপদ চলাচল",
+          "pageRange": "পৃষ্ঠা ৩৭-৪৪"
         },
         {
           "id": "pp-com-u7",
-          "name": "অধ্যায় ৭: আনন্দময় ছড়া ও অভিনয় (৪+ ও ৫+)",
-          "description": "আতা গাছে তোতা পাখি, ইতল বিতল ও ইংরেজি ছড়া",
-          "unitNumber": 7
+          "unitNumber": 7,
+          "name": "অধ্যায় ৭: বিজ্ঞান ও প্রযুক্তি (পৃ. ৪৫-৪৭)",
+          "description": "দৈনন্দিন জীবনের সহজ যন্ত্র ও প্রযুক্তি পরিচিতি",
+          "pageRange": "পৃষ্ঠা ৪৫-৪৭"
+        },
+        {
+          "id": "pp-com-u8",
+          "unitNumber": 8,
+          "name": "অধ্যায় ৮: মিল-অমিলের খেলা (পৃ. ৪৮-৫১)",
+          "description": "বস্তু ও ছবির মিল-অমিল খুঁজে বের করা",
+          "pageRange": "পৃষ্ঠা ৪৮-৫১"
+        },
+        {
+          "id": "pp-com-u9",
+          "unitNumber": 9,
+          "name": "অধ্যায় ৯: বর্ণমালা পরিচিতি : স্বরবর্ণ (পৃ. ৫২-৬২)",
+          "description": "অ থেকে ঔ পর্যন্ত স্বরবর্ণ পড়া, চেনা ও ধ্বনি",
+          "pageRange": "পৃষ্ঠা ৫২-৬২"
+        },
+        {
+          "id": "pp-com-u10",
+          "unitNumber": 10,
+          "name": "অধ্যায় ১০: বর্ণমালা পরিচিতি : ব্যঞ্জনবর্ণ (পৃ. ৬৩-৯৮)",
+          "description": "ক থেকে ঁ পর্যন্ত ব্যঞ্জনবর্ণ চেনা, শব্দ ও ছড়া",
+          "pageRange": "পৃষ্ঠা ৬৩-৯৮"
+        },
+        {
+          "id": "pp-com-u11",
+          "unitNumber": 11,
+          "name": "অধ্যায় ১১: প্রাক-গাণিতিক ধারণা (পৃ. ৯৯-১১০)",
+          "description": "কম-বেশি, ছোট-বড়, লম্বা-খাটো, হালকা-ভারী ও অবস্থান",
+          "pageRange": "পৃষ্ঠা ৯৯-১১০"
+        },
+        {
+          "id": "pp-com-u12",
+          "unitNumber": 12,
+          "name": "অধ্যায় ১২: সংখ্যার ধারণা (পৃ. ১১১-১৬৪)",
+          "description": "১ থেকে ২০ পর্যন্ত সংখ্যা গণনা, চেনা ও শূন্যের ধারণা",
+          "pageRange": "পৃষ্ঠা ১১১-১৬৪"
+        },
+        {
+          "id": "pp-com-u13",
+          "unitNumber": 13,
+          "name": "অধ্যায় ১৩: প্যাটার্ন (পৃ. ১৬৫-১৭০)",
+          "description": "রঙ, আকৃতি ও সংখ্যার সহজ প্যাটার্ন চেনা ও পূরণ",
+          "pageRange": "পৃষ্ঠা ১৬৫-১৭০"
         }
       ]
     }
@@ -539,159 +588,73 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
       "chapters": [
         {
           "id": "c1-b-u1",
-          "name": "অধ্যায় ১: আমাদের দেশ ও জাতীয় পরিচয়",
-          "description": "আমাদের দেশ বাংলাদেশ, জাতীয় পতাকা, জাতীয় ফুল শাপলা ও জাতীয় পাখি দোয়েল",
           "unitNumber": 1,
-          "lessons": [
-            {
-              "id": "c1-b-l1",
-              "name": "আমাদের জাতীয় পতাকা ও দেশ",
-              "description": "লাল-সবুজের পতাকা ও মাতৃভূমি"
-            },
-            {
-              "id": "c1-b-l2",
-              "name": "জাতীয় প্রতীকসমূহ (ফুল, ফল, পাখি, পশু)",
-              "description": "শাপলা, কাঁঠাল, দোয়েল ও বাঘ"
-            }
-          ]
+          "name": "পাঠ ১–৭: আমার পরিচয়, বিদ্যালয়, সহপাঠী ও আমরা কী কী করি",
+          "description": "নিজের পরিচয়, আঁকা ও আমরা কী কী করি অনুশীলন",
+          "pageRange": "পাঠ ১-৭"
         },
         {
           "id": "c1-b-u2",
-          "name": "অধ্যায় ২: স্বরবর্ণ পরিচিতি ও অনুশীলন (অ থেকে ঔ)",
-          "description": "১১টি স্বরবর্ণ চেনা, উচ্চারণ, খালি ঘর পূরণ ও শব্দ গঠন",
           "unitNumber": 2,
-          "lessons": [
-            {
-              "id": "c1-b-l3",
-              "name": "অ, আ, ই, ঈ: অজগর, আম, ইলিশ, ঈগল",
-              "description": "স্বরবর্ণের প্রথম চারটি বর্ণ"
-            },
-            {
-              "id": "c1-b-l4",
-              "name": "উ, ঊ, ঋ, এ, ঐ, ও, ঔ: উট, ঊষা, ঋতু, একতারা, ঔষধ",
-              "description": "পরবর্তী স্বরবর্ণসমূহ ও শব্দ"
-            },
-            {
-              "id": "c1-b-l5",
-              "name": "স্বরবর্ণের শূন্যস্থান ও মিলকরণ",
-              "description": "আগের ও পরের স্বরবর্ণ লেখা"
-            }
-          ]
+          "name": "পাঠ ৮–৯: ছড়া (আতা গাছে তোতা পাখি) ও বাঘ ও রাখাল",
+          "description": "আতা গাছে তোতা পাখি ছড়া এবং সত্যবাদিতার গল্প বাঘ ও রাখাল",
+          "pageRange": "পাঠ ৮-৯"
         },
         {
           "id": "c1-b-u3",
-          "name": "অধ্যায় ৩: ব্যঞ্জনবর্ণ পরিচিতি (ক থেকে ঁ)",
-          "description": "৩৯টি ব্যঞ্জনবর্ণের সঠিক উচ্চারণ ও বর্ণ দিয়ে শব্দ তৈরি",
           "unitNumber": 3,
-          "lessons": [
-            {
-              "id": "c1-b-l6",
-              "name": "ক-বর্গ ও চ-বর্গ (ক থেকে ঞ)",
-              "description": "কলম, খরগোশ, গরু, ঘড়ি, ব্যাঙ, চশমা, ছাতা"
-            },
-            {
-              "id": "c1-b-l7",
-              "name": "ট-বর্গ ও ত-বর্গ (ট থেকে ন)",
-              "description": "টিয়া, ঠোঁট, ডাব, ঢাক, হরিণ, তালা, থালা, ধান"
-            },
-            {
-              "id": "c1-b-l8",
-              "name": "প-বর্গ ও শেষ বর্ণসমূহ (প থেকে ঁ)",
-              "description": "পাখি, ফুল, বক, ভালুক, মাছ, যাতা, রশি, শাপলা"
-            }
-          ]
+          "name": "পাঠ ১০–১৬: বর্ণ শিখি — স্বরবর্ণ (অ থেকে ঔ)",
+          "description": "স্বরবর্ণ অ, আ, ই, ঈ, উ, ঊ, ঋ, এ, ঐ, ও, ঔ পরিচিতি ও শব্দ গঠন",
+          "pageRange": "পাঠ ১০-১৬"
         },
         {
           "id": "c1-b-u4",
-          "name": "অধ্যায় ৪: কার-চিহ্ন পরিচয় ও সহজ শব্দ গঠন",
-          "description": "১০টি কার-চিহ্ন (া, ি, ী, ু, ূ, ৃ, ে, ৈ, ো, ৌ) চেনা ও শব্দে প্রয়োগ",
           "unitNumber": 4,
-          "lessons": [
-            {
-              "id": "c1-b-l9",
-              "name": "আ-কার, ই-কার ও ঈ-কার (বাবা, মামা, চিনি, নদী)",
-              "description": "প্রথম তিনটি কার-চিহ্ন"
-            },
-            {
-              "id": "c1-b-l10",
-              "name": "উ-কার, ঊ-কার ও ঋ-কার (ফুল, মুকুল, দূর, মৃগ)",
-              "description": "পরবর্তী কার-চিহ্নসমূহ"
-            },
-            {
-              "id": "c1-b-l11",
-              "name": "এ-কার, ঐ-কার, ও-কার ও ঔ-কার (বেলা, বৈকাল, গোলাপ, নৌকা)",
-              "description": "কার-চিহ্ন বসিয়ে খালি ঘর পূরণ"
-            }
-          ]
+          "name": "পাঠ ১৭–২৪: ইতল বিতল ও ব্যঞ্জনবর্ণ শিখি (ক থেকে ঞ)",
+          "description": "ইতল বিতল ছড়া এবং ক থেকে ঞ পর্যন্ত ব্যঞ্জনবর্ণ",
+          "pageRange": "পাঠ ১৭-২৪"
         },
         {
           "id": "c1-b-u5",
-          "name": "অধ্যায় ৫: পাঠ্যবইয়ের মজার ছড়া",
-          "description": "আনন্দময় ছড়ার ছন্দ, আবৃত্তি ও মুখস্থ চরণ লিখন",
           "unitNumber": 5,
-          "lessons": [
-            {
-              "id": "c1-b-l12",
-              "name": "ছড়া: আতা গাছে তোতা পাখি",
-              "description": "ডালিম গাছে মৌ, এত ডাকি তবু কথা কও না কেন বউ"
-            },
-            {
-              "id": "c1-b-l13",
-              "name": "ছড়া: ইতল বিতল (সুফিয়া কামাল)",
-              "description": "ইতল বিতল গাছের পাতা, গাছের তলায় ব্যাঙের ছাতা"
-            },
-            {
-              "id": "c1-b-l14",
-              "name": "ছড়া: বাক বাকুম পায়রা",
-              "description": "মাথায় দিয়ে টায়রা, বউ সাজবে কাল কি"
-            },
-            {
-              "id": "c1-b-l15",
-              "name": "ছড়া: ভোর হলো দোর খোলো (কাজী নজরুল ইসলাম)",
-              "description": "ভোর হলো দোর খোলো খুকুমণি ওঠ রে"
-            }
-          ]
+          "name": "পাঠ ২৫–৩৩: ট্রেন ও ব্যঞ্জনবর্ণ শিখি (ট থেকে ম)",
+          "description": "ট্রেন ও চড়ুইভাতি সহ ট থেকে ম পর্যন্ত ব্যঞ্জনবর্ণ",
+          "pageRange": "পাঠ ২৫-৩৩"
         },
         {
           "id": "c1-b-u6",
-          "name": "অধ্যায় ৬: শিক্ষণীয় গল্প ও নীতিবাক্য",
-          "description": "সহজ পাঠ ও ছবির মাধ্যমে গল্প বলা ও প্রশ্নের উত্তর",
           "unitNumber": 6,
-          "lessons": [
-            {
-              "id": "c1-b-l16",
-              "name": "গল্প: কাক ও কলসি",
-              "description": "তৃষ্ণার্ত কাকের বুদ্ধি ও নুড়ি ফেলে জল খাওয়া"
-            },
-            {
-              "id": "c1-b-l17",
-              "name": "গল্প: পিপড়ে ও ঘুঘু",
-              "description": "পিপড়ে ও ঘুঘুর পরস্পরের প্রতি সাহায্য ও বন্ধুত্ব"
-            },
-            {
-              "id": "c1-b-l18",
-              "name": "গল্প: মা ও খোকা",
-              "description": "মায়ের সেবা ও শ্রদ্ধা"
-            }
-          ]
+          "name": "পাঠ ৩৪–৩৯: ব্যঞ্জনবর্ণ (য থেকে ঁ) ও কারচিহ্ন শিখি",
+          "description": "য থেকে ঁ পর্যন্ত বর্ণ এবং আ-কার থেকে ঔ-কার চিহ্ন পরিচিতি",
+          "pageRange": "পাঠ ৩৪-৩৯"
         },
         {
           "id": "c1-b-u7",
-          "name": "অধ্যায় ৭: সংখ্যা ও গণনা (১ থেকে ২০)",
-          "description": "সংখ্যা চেনা, বস্তু গুনে সংখ্যা লেখা ও বানান",
           "unitNumber": 7,
-          "lessons": [
-            {
-              "id": "c1-b-l19",
-              "name": "১ থেকে ১০ গণনা ও কথায় লেখা (এক থেকে দশ)",
-              "description": "সংখ্যার সাথে ছবির মিল"
-            },
-            {
-              "id": "c1-b-l20",
-              "name": "১১ থেকে ২০ গণনা ও কথায় লেখা (এগারো থেকে বিশ)",
-              "description": "সংখ্যা গণনা ও শূন্যস্থান"
-            }
-          ]
+          "name": "পাঠ ৪০–৪৪: মামার বাড়ি, তুলির ঘর, ভোর হলো ও পড়ি-লিখি",
+          "description": "জসীমউদ্দীনের মামার বাড়ি, গল্প ও কাজী নজরুল ইসলামের ভোর হলো",
+          "pageRange": "পাঠ ৪০-৪৪"
+        },
+        {
+          "id": "c1-b-u8",
+          "unitNumber": 8,
+          "name": "পাঠ ৪৫–৪৮: সাত দিনের কথা, পিঁপড়া ও পায়রার গল্প, আজকের দিন ও ছুটি",
+          "description": "সাত দিনের নাম, পিঁপড়া ও পায়রার বন্ধুত্ব এবং রবীন্দ্রনাথের ছুটি",
+          "pageRange": "পাঠ ৪৫-৪৮"
+        },
+        {
+          "id": "c1-b-u9",
+          "unitNumber": 9,
+          "name": "পাঠ ৪৯–৫১: আমাদের দেশ, মাছের রাজা ও সংখ্যা শিখি",
+          "description": "বাংলাদেশ পরিচিতি, জাতীয় মাছ ইলিশ ও বাংলা সংখ্যা কথায় লেখা",
+          "pageRange": "পাঠ ৪৯-৫১"
+        },
+        {
+          "id": "c1-b-u10",
+          "unitNumber": 10,
+          "name": "পাঠ ৫২–৫৪: আমাদের মুক্তিযুদ্ধ, শব্দ নিয়ে খেলা ও আমার ঠিকানা",
+          "description": "১৯৭১ সালের মুক্তিযুদ্ধ, শব্দ খেলা এবং নিজের ঠিকানা লেখা",
+          "pageRange": "পাঠ ৫২-৫৪"
         }
       ]
     },
@@ -702,215 +665,37 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
         {
           "id": "c1-e-u1",
           "unitNumber": 1,
-          "name": "Unit 1: Greetings, Farewells and Introductions",
-          "description": "Hello, Good morning, How are you?, I am fine, Goodbye, and asking names",
-          "pageRange": "pp. 1–8",
-          "lessons": [
-            {
-              "id": "c1-e-u1-l1",
-              "name": "Lesson 1: Greetings (Hello, Good morning)",
-              "page": "pp. 1–3",
-              "description": "Saying hello and greeting teachers and classmates"
-            },
-            {
-              "id": "c1-e-u1-l2",
-              "name": "Lesson 2: Introductions (What's your name? I'm...)",
-              "page": "pp. 4–5",
-              "description": "Asking and telling personal names"
-            },
-            {
-              "id": "c1-e-u1-l3",
-              "name": "Lesson 3: Farewells (Goodbye, Bye)",
-              "page": "pp. 6–8",
-              "description": "Parting politely with friends and teachers"
-            }
-          ]
+          "name": "Unit 1: Greetings and Farewells",
+          "description": "Good Morning, How Are You?, Goodbye, and Rhyme: Two Little Blackbirds",
+          "pageRange": "pp. 2-9"
         },
         {
           "id": "c1-e-u2",
           "unitNumber": 2,
-          "name": "Unit 2: The Alphabet (A to Z) & Letter Tracing",
-          "description": "Capital and small letters, letter tracing, sound recognition, and words from A to Z",
-          "pageRange": "pp. 9–32",
-          "lessons": [
-            {
-              "id": "c1-e-u2-l1",
-              "name": "Lesson 1: Letters A, B, C, D (Apple, Bat, Cat, Dog)",
-              "page": "pp. 9–12",
-              "description": "Letters A to D, tracing, writing small and capital letters"
-            },
-            {
-              "id": "c1-e-u2-l2",
-              "name": "Lesson 2: Letters E, F, G, H (Egg, Fish, Girl, Hut)",
-              "page": "pp. 13–16",
-              "description": "Letters E to H, phonics sounds and vocabulary"
-            },
-            {
-              "id": "c1-e-u2-l3",
-              "name": "Lesson 3: Letters I, J, K, L (Ink, Jug, Kite, Lion)",
-              "page": "pp. 17–20",
-              "description": "Letters I to L, word association and tracing"
-            },
-            {
-              "id": "c1-e-u2-l4",
-              "name": "Lesson 4: Letters M, N, O, P (Mango, Net, Orange, Pen)",
-              "page": "pp. 21–24",
-              "description": "Letters M to P, identifying initial sounds"
-            },
-            {
-              "id": "c1-e-u2-l5",
-              "name": "Lesson 5: Letters Q, R, S, T (Quilt, Rose, Sun, Tiger)",
-              "page": "pp. 25–28",
-              "description": "Letters Q to T, writing and matching"
-            },
-            {
-              "id": "c1-e-u2-l6",
-              "name": "Lesson 6: Letters U, V, W, X, Y, Z (Umbrella, Van, Window, Ox, Yak, Zebra)",
-              "page": "pp. 29–31",
-              "description": "Letters U to Z, spelling simple words"
-            },
-            {
-              "id": "c1-e-u2-l7",
-              "name": "Lesson 7: Capital and Small Letters Matching & Missing Letters",
-              "page": "p. 32",
-              "description": "Matching capital with small letters and finding missing letters"
-            }
-          ]
+          "name": "Unit 2: Alphabet and Numbers",
+          "description": "The Alphabet Song, Letters aA–zZ, Numbers 1–10, Two Little Hands, Counting Cats",
+          "pageRange": "pp. 12-63"
         },
         {
           "id": "c1-e-u3",
           "unitNumber": 3,
-          "name": "Unit 3: Numbers (1 to 10) & Counting Objects",
-          "description": "Numbers 1 to 10 in figures and words (One to Ten), counting objects",
-          "pageRange": "pp. 33–42",
-          "lessons": [
-            {
-              "id": "c1-e-u3-l1",
-              "name": "Lesson 1: Numbers 1 to 5 (One, Two, Three, Four, Five)",
-              "page": "pp. 33–36",
-              "description": "Counting objects and spelling numbers 1 to 5"
-            },
-            {
-              "id": "c1-e-u3-l2",
-              "name": "Lesson 2: Numbers 6 to 10 (Six, Seven, Eight, Nine, Ten)",
-              "page": "pp. 37–40",
-              "description": "Counting objects and spelling numbers 6 to 10"
-            },
-            {
-              "id": "c1-e-u3-l3",
-              "name": "Lesson 3: Counting Objects & Matching with Numbers",
-              "page": "pp. 41–42",
-              "description": "Count and write numbers, matching figures with words"
-            }
-          ]
+          "name": "Unit 3: Classroom Instructions",
+          "description": "Classroom Instructions 1, 2, 3 (Stand up, Sit down, Open/Close book)",
+          "pageRange": "pp. 65-70"
         },
         {
           "id": "c1-e-u4",
           "unitNumber": 4,
-          "name": "Unit 4: Classroom Instructions and Commands",
-          "description": "Understanding and following simple classroom commands and daily actions",
-          "pageRange": "pp. 43–48",
-          "lessons": [
-            {
-              "id": "c1-e-u4-l1",
-              "name": "Lesson 1: Stand up, Sit down, Come here",
-              "page": "pp. 43–44",
-              "description": "Physical action commands and gestures"
-            },
-            {
-              "id": "c1-e-u4-l2",
-              "name": "Lesson 2: Open your book, Close your book",
-              "page": "pp. 45–46",
-              "description": "Interacting with books and learning materials"
-            },
-            {
-              "id": "c1-e-u4-l3",
-              "name": "Lesson 3: Look, Listen, Say and Write",
-              "page": "pp. 47–48",
-              "description": "Core learning skills commands"
-            }
-          ]
+          "name": "Unit 4: Questions and Answers",
+          "description": "Self-introduction, In the Village, In the City, At Village Home, In the Classroom",
+          "pageRange": "pp. 75-84"
         },
         {
           "id": "c1-e-u5",
           "unitNumber": 5,
-          "name": "Unit 5: Rhymes and Songs",
-          "description": "Singing and reciting foundational English rhymes with actions",
-          "pageRange": "pp. 49–54",
-          "lessons": [
-            {
-              "id": "c1-e-u5-l1",
-              "name": "Lesson 1: Rhyme: Two Little Blackbirds",
-              "page": "pp. 49–50",
-              "description": "Reciting 'Two little blackbirds sitting on a hill' with actions"
-            },
-            {
-              "id": "c1-e-u5-l2",
-              "name": "Lesson 2: Song: The Alphabet Song (A-B-C-D...)",
-              "page": "pp. 51–52",
-              "description": "Singing alphabet song and letter names"
-            },
-            {
-              "id": "c1-e-u5-l3",
-              "name": "Lesson 3: Rhyme: Head and Shoulders",
-              "page": "pp. 53–54",
-              "description": "Action rhyme touching head, shoulders, knees and toes"
-            }
-          ]
-        },
-        {
-          "id": "c1-e-u6",
-          "unitNumber": 6,
-          "name": "Unit 6: Colors, Animals and Common Objects",
-          "description": "Identifying colors (red, blue, green, yellow), animals, and school objects",
-          "pageRange": "pp. 55–60",
-          "lessons": [
-            {
-              "id": "c1-e-u6-l1",
-              "name": "Lesson 1: Colors (Red, Blue, Green, Yellow)",
-              "page": "pp. 55–56",
-              "description": "Naming and recognizing primary colors"
-            },
-            {
-              "id": "c1-e-u6-l2",
-              "name": "Lesson 2: Common Animals (Cat, Dog, Cow, Goat, Hen, Fish)",
-              "page": "pp. 57–58",
-              "description": "Naming domestic animals and animal sounds"
-            },
-            {
-              "id": "c1-e-u6-l3",
-              "name": "Lesson 3: Classroom Objects (Bag, Book, Pen, Pencil, Desk)",
-              "page": "pp. 59–60",
-              "description": "Identifying everyday objects in school"
-            }
-          ]
-        },
-        {
-          "id": "c1-e-u7",
-          "unitNumber": 7,
-          "name": "Unit 7: Simple Questions and Everyday Expressions",
-          "description": "Answering personal questions: name, age, class, and greeting inquiries",
-          "pageRange": "pp. 61–64",
-          "lessons": [
-            {
-              "id": "c1-e-u7-l1",
-              "name": "Lesson 1: How are you? (I am fine, thank you)",
-              "page": "pp. 61–62",
-              "description": "Expressing well-being and polite gratitude"
-            },
-            {
-              "id": "c1-e-u7-l2",
-              "name": "Lesson 2: What class are you in? (I am in class 1)",
-              "page": "p. 63",
-              "description": "Stating student class identity"
-            },
-            {
-              "id": "c1-e-u7-l3",
-              "name": "Lesson 3: How old are you? (I am 6 years old)",
-              "page": "p. 64",
-              "description": "Telling age in simple English"
-            }
-          ]
+          "name": "Unit 5: Rhymes and Sounds",
+          "description": "Animal Sounds, Where Do You Live?, and A Family Tree",
+          "pageRange": "pp. 86-92"
         }
       ]
     },
@@ -920,173 +705,129 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
       "chapters": [
         {
           "id": "c1-m-u1",
-          "name": "অধ্যায় ১: তুলনা করি (কম-বেশি, ছোট-বড়, হালকা-ভারী)",
-          "description": "বাস্তব বস্তু ও ছবির সাহায্যে আকার, পরিমাপ ও পরিমাণের তুলনা",
           "unitNumber": 1,
-          "lessons": [
-            {
-              "id": "c1-m-l1",
-              "name": "কম ও বেশির তুলনা",
-              "description": "বস্তুর দল তুলনা করে কম ও বেশি চিহ্নিতকরণ"
-            },
-            {
-              "id": "c1-m-l2",
-              "name": "ছোট, বড়, খাটো ও লম্বা",
-              "description": "দৈর্ঘ্য ও আকারের তুলনামূলক ধারণা"
-            }
-          ]
+          "name": "অধ্যায় ১: তুলনা করি (পৃ. ১-৪)",
+          "description": "কম-বেশি, বড়-ছোট, ভারী-হালকা ও লম্বা-খাটো তুলনা",
+          "pageRange": "পৃষ্ঠা ১-৪"
         },
         {
           "id": "c1-m-u2",
-          "name": "অধ্যায় ২: গণনা ও সংখ্যা (১ থেকে ১০)",
-          "description": "বাস্তব বস্তু গণনা, সংখ্যা পড়া ও কথায়/অঙ্কে লেখা",
           "unitNumber": 2,
-          "lessons": [
-            {
-              "id": "c1-m-l3",
-              "name": "১ থেকে ৫ পর্যন্ত গণনা ও লেখা",
-              "description": "১ থেকে ৫ পর্যন্ত বস্তু গুনে সংখ্যা লেখা"
-            },
-            {
-              "id": "c1-m-l4",
-              "name": "৬ থেকে ১০ পর্যন্ত গণনা ও লেখা",
-              "description": "৬ থেকে ১০ পর্যন্ত ছবি ও সংখ্যা মেলানো"
-            }
-          ]
+          "name": "অধ্যায় ২: গণনা (পৃ. ৫-৮)",
+          "description": "ছবি ও বস্তু দেখে গণনা করা",
+          "pageRange": "পৃষ্ঠা ৫-৮"
         },
         {
           "id": "c1-m-u3",
-          "name": "অধ্যায় ৩: ক্রমবাচক সংখ্যা ও শূন্য",
-          "description": "প্রথম থেকে পঞ্চম ক্রমবাচক অবস্থান এবং শূন্যের ধারণা",
           "unitNumber": 3,
-          "lessons": [
-            {
-              "id": "c1-m-l5",
-              "name": "ক্রমবাচক সংখ্যা (১ম থেকে ৫ম)",
-              "description": "প্রথম, দ্বিতীয়, তৃতীয়, চতুর্থ, পঞ্চম অবস্থান"
-            },
-            {
-              "id": "c1-m-l6",
-              "name": "শূন্যের (০) ধারণা ও ব্যবহার",
-              "description": "কিছু না থাকার অর্থ শূন্য এবং সংখ্যায় ০ এর স্থান"
-            }
-          ]
+          "name": "অধ্যায় ৩: সংখ্যা (১ থেকে ১০) (পৃ. ৯-২৮)",
+          "description": "১-১০ ও শূন্যের ধারণা, ক্রম ও তুলনা",
+          "pageRange": "পৃষ্ঠা ৯-২৮"
         },
         {
           "id": "c1-m-u4",
-          "name": "অধ্যায় ৪: যোগের প্রাথমিক ধারণা (১ থেকে ৯)",
-          "description": "বাস্তব উপকরণ দিয়ে একত্র করা এবং '+' চিহ্নের ব্যবহার",
           "unitNumber": 4,
-          "lessons": [
-            {
-              "id": "c1-m-l7",
-              "name": "ছবি ও বাস্তব উপকরণ দিয়ে যোগ",
-              "description": "ছবি দেখে একত্র করে মোট সংখ্যা গণনা"
-            },
-            {
-              "id": "c1-m-l8",
-              "name": "পাশাপাশি ও উপর-নিচ যোগ",
-              "description": "১ অঙ্কের সংখ্যার সহজ যোগফল নির্ণয়"
-            }
-          ]
+          "name": "অধ্যায় ৪: যোগের ধারণা (পৃ. ২৯-৪২)",
+          "description": "এক অঙ্কের যোগ ও শূন্যের যোগ",
+          "pageRange": "পৃষ্ঠা ২৯-৪২"
         },
         {
           "id": "c1-m-u5",
-          "name": "অধ্যায় ৫: বিয়োগের প্রাথমিক ধারণা (১ থেকে ৯)",
-          "description": "বাস্তব উপকরণ থেকে বাদ দেওয়া এবং '-' চিহ্নের ব্যবহার",
           "unitNumber": 5,
-          "lessons": [
-            {
-              "id": "c1-m-l9",
-              "name": "ছবি দেখে বাদ দেওয়া ও বিয়োগ",
-              "description": "বস্তু সরিয়ে নিয়ে বাকি থাকা গণনা"
-            },
-            {
-              "id": "c1-m-l10",
-              "name": "পাশাপাশি ও উপর-নিচ বিয়োগ",
-              "description": "১ অঙ্কের সংখ্যার সহজ বিয়োগফল নির্ণয়"
-            }
-          ]
+          "name": "অধ্যায় ৫: বিয়োগের ধারণা (পৃ. ৪৩-৫৩)",
+          "description": "এক অঙ্কের বিয়োগ ও শূন্যের বিয়োগ",
+          "pageRange": "পৃষ্ঠা ৪৩-৫৩"
         },
         {
           "id": "c1-m-u6",
-          "name": "অধ্যায় ৬: সংখ্যা ১১ থেকে ২০",
-          "description": "১১ থেকে ২০ পর্যন্ত গণনা, স্থানীয় মান ও কথায় লেখা",
           "unitNumber": 6,
-          "lessons": [
-            {
-              "id": "c1-m-l11",
-              "name": "১১ থেকে ১৫ গণনা ও স্থানীয় রূপ",
-              "description": "১ দশক ১ = ১১ থেকে ১ দশক ৫ = ১৫"
-            },
-            {
-              "id": "c1-m-l12",
-              "name": "১৬ থেকে ২০ গণনা ও কথায় লেখা",
-              "description": "১৬ থেকে ২০ পর্যন্ত সংখ্যা ও বানান"
-            }
-          ]
+          "name": "অধ্যায় ৬: সংখ্যা : ১১ থেকে ২০ (পৃ. ৫৪-৫৭)",
+          "description": "১১ থেকে ২০ পর্যন্ত সংখ্যা চেনা ও লেখা",
+          "pageRange": "পৃষ্ঠা ৫৪-৫৭"
         },
         {
           "id": "c1-m-u7",
-          "name": "অধ্যায় ৭: ২০ পর্যন্ত যোগ ও বিয়োগ",
-          "description": "দুই অঙ্কের সাথে এক অঙ্কের সহজ যোগ ও বিয়োগ",
           "unitNumber": 7,
-          "lessons": [
-            {
-              "id": "c1-m-l13",
-              "name": "২০ পর্যন্ত সংখ্যার যোগ",
-              "description": "১০ এর সাথে সংখ্যা যোগ ও কথার অঙ্ক"
-            },
-            {
-              "id": "c1-m-l14",
-              "name": "২০ পর্যন্ত সংখ্যার বিয়োগ",
-              "description": "দুই অঙ্কের সংখ্যা থেকে এক অঙ্ক বিয়োগ"
-            }
-          ]
+          "name": "অধ্যায় ৭: যোগ (১১ থেকে ২০) (পৃ. ৫৮-৬৫)",
+          "description": "২০ পর্যন্ত সংখ্যার যোগ",
+          "pageRange": "পৃষ্ঠা ৫৮-৬৫"
         },
         {
           "id": "c1-m-u8",
-          "name": "অধ্যায় ৮: সংখ্যা ২১ থেকে ৫০",
-          "description": "২১ থেকে ৫০ পর্যন্ত গণনা, ছোট-বড় তুলনা ও ক্রম",
           "unitNumber": 8,
-          "lessons": [
-            {
-              "id": "c1-m-l15",
-              "name": "২১ থেকে ৩৫ গণনা ও ক্রম",
-              "description": "ছোট থেকে বড় এবং বড় থেকে ছোট সাজানো"
-            },
-            {
-              "id": "c1-m-l16",
-              "name": "৩৬ থেকে ৫০ গণনা ও কথায় লেখা",
-              "description": "সংখ্যা প্রতীক চেনা ও খালি ঘর পূরণ"
-            }
-          ]
+          "name": "অধ্যায় ৮: বিয়োগ (১১ থেকে ২০) (পৃ. ৬৬-৬৮)",
+          "description": "১১ থেকে ২০ পর্যন্ত সংখ্যার বিয়োগ",
+          "pageRange": "পৃষ্ঠা ৬৬-৬৮"
         },
         {
           "id": "c1-m-u9",
-          "name": "অধ্যায় ৯: বাংলাদেশি মুদ্রা ও নোট",
-          "description": "বাংলাদেশের ধাতব মুদ্রা ও কাগজের নোটের সাথে পরিচয়",
           "unitNumber": 9,
-          "lessons": [
-            {
-              "id": "c1-m-l17",
-              "name": "মুদ্রা ও নোট পরিচিতি",
-              "description": "১, ২, ৫ টাকার কয়েন ও ১০, ২০ টাকার নোট"
-            }
-          ]
+          "name": "অধ্যায় ৯: সংখ্যা (২১ থেকে ৪০) (পৃ. ৬৯-৭৩)",
+          "description": "২১ থেকে ৪০ পর্যন্ত গণনা ও সংখ্যা",
+          "pageRange": "পৃষ্ঠা ৬৯-৭৩"
         },
         {
           "id": "c1-m-u10",
-          "name": "অধ্যায় ১০: জ্যামিতিক আকৃতি (গোল, তিনকোনা, চারকোনা)",
-          "description": "চারপাশের বিভিন্ন বস্তুর আকৃতি পর্যবেক্ষণ ও অঙ্কন",
           "unitNumber": 10,
-          "lessons": [
-            {
-              "id": "c1-m-l18",
-              "name": "গোল, তিনকোনা ও চারকোনা আকৃতি",
-              "description": "বৃত্ত, ত্রিভুজ ও চতুর্ভুজের সাথে পরিচয় ও ছবি আঁকা"
-            }
-          ]
+          "name": "অধ্যায় ১০: স্থানীয় মান (পৃ. ৭৪-৭৮)",
+          "description": "একক ও দশকের ধারণা",
+          "pageRange": "পৃষ্ঠা ৭৪-৭৮"
+        },
+        {
+          "id": "c1-m-u11",
+          "unitNumber": 11,
+          "name": "অধ্যায় ১১: নিজে করি (১) (পৃ. ৭৯-৮১)",
+          "description": "সংখ্যা, যোগ ও বিয়োগের অনুশীলন",
+          "pageRange": "পৃষ্ঠা ৭৯-৮১"
+        },
+        {
+          "id": "c1-m-u12",
+          "unitNumber": 12,
+          "name": "অধ্যায় ১২: জ্যামিতি (পৃ. ৮২-৮৫)",
+          "description": "গোল, তিনকোনা ও চারকোনা আকৃতি পরিচিতি",
+          "pageRange": "পৃষ্ঠা ৮২-৮৫"
+        },
+        {
+          "id": "c1-m-u13",
+          "unitNumber": 13,
+          "name": "অধ্যায় ১৩: প্যাটার্ন (পৃ. ৮৬-৯১)",
+          "description": "সংখ্যা ও আকৃতির সহজ প্যাটার্ন",
+          "pageRange": "পৃষ্ঠা ৮৬-৯১"
+        },
+        {
+          "id": "c1-m-u14",
+          "unitNumber": 14,
+          "name": "অধ্যায় ১৪: সংখ্যা (৪১ থেকে ১০০) (পৃ. ৯২-৯৬)",
+          "description": "৪১ থেকে ১০০ পর্যন্ত সংখ্যা পরিচিতি ও ক্রম",
+          "pageRange": "পৃষ্ঠা ৯২-৯৬"
+        },
+        {
+          "id": "c1-m-u15",
+          "unitNumber": 15,
+          "name": "অধ্যায় ১৫: যোগ (পৃ. ৯৭-১০০)",
+          "description": "দুই অঙ্কের সংখ্যার সহজ যোগ",
+          "pageRange": "পৃষ্ঠা ৯৭-১০০"
+        },
+        {
+          "id": "c1-m-u16",
+          "unitNumber": 16,
+          "name": "অধ্যায় ১৬: বিয়োগ (পৃ. ১০১-১০৪)",
+          "description": "দুই অঙ্কের সংখ্যার সহজ বিয়োগ",
+          "pageRange": "পৃষ্ঠা ১০১-১০৪"
+        },
+        {
+          "id": "c1-m-u17",
+          "unitNumber": 17,
+          "name": "অধ্যায় ১৭: বাংলাদেশি মুদ্রা (পৃ. ১০৫-১০৮)",
+          "description": "বাংলাদেশি কয়েন ও টাকার নোট পরিচিতি",
+          "pageRange": "পৃষ্ঠা ১০৫-১০৮"
+        },
+        {
+          "id": "c1-m-u18",
+          "unitNumber": 18,
+          "name": "অধ্যায় ১৮: নিজে করি (২) (পৃ. ১০৯-১১২)",
+          "description": "বার্ষিক অনুশীলন ও সমস্যার সমাধান",
+          "pageRange": "পৃষ্ঠা ১০৯-১১২"
         }
       ]
     }
@@ -1097,166 +838,207 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
       "subjectName": "বাংলা",
       "chapters": [
         {
-          "id": "c2-b-u1",
-          "name": "অধ্যায় ১: কবিতা - আমাদের ছোট নদী (রবীন্দ্রনাথ ঠাকুর)",
-          "description": "আমাদের ছোট নদী চলে আঁকে বাঁকে, বৈশাখ মাসে তার হাঁটুজল থাকে",
-          "unitNumber": 1,
-          "lessons": [
-            {
-              "id": "c2-b-l1",
-              "name": "কবিতা পাঠ ও মূলভাব",
-              "description": "কবিতার প্রথম ৮ চরণ ও নদীর দৃশ্য"
-            },
-            {
-              "id": "c2-b-l2",
-              "name": "শব্দার্থ ও প্রশ্ন উত্তর",
-              "description": "বাঁকে বাঁকে, ধার, চিকচিক, কিচিরমিচির"
-            }
-          ]
+          "id": "c2-b-l1",
+          "chapterNumber": 1,
+          "name": "পাঠ ১: আমার পরিচয় (পৃ. ১)",
+          "description": "নিজের, পরিবার ও বিদ্যালয়ের পরিচয়",
+          "pageRange": "পৃষ্ঠা ১"
         },
         {
-          "id": "c2-b-u2",
-          "name": "অধ্যায় ২: গল্প - জলপরি ও কাঠুরে",
-          "description": "সৎ কাঠুরের সততার পুরস্কার ও লোভী কাঠুরের শিক্ষা",
-          "unitNumber": 2,
-          "lessons": [
-            {
-              "id": "c2-b-l3",
-              "name": "গল্পের ঘটনাপ্রবাহ ও কুড়াল হারানো",
-              "description": "নদীর তীরে গাছ কাটা ও কুড়াল পড়া"
-            },
-            {
-              "id": "c2-b-l4",
-              "name": "জলপরির আবির্ভাব ও সততার পুরস্কার",
-              "description": "সোনার, রুপার ও লোহার কুড়াল"
-            }
-          ]
+          "id": "c2-b-l2",
+          "chapterNumber": 2,
+          "name": "পাঠ ২: স্কুলে কেমন লাগছে (পৃ. ৩)",
+          "description": "বিদ্যালয়ের প্রথম দিন ও সহপাঠীদের সাথে আনন্দের সময়",
+          "pageRange": "পৃষ্ঠা ৩"
         },
         {
-          "id": "c2-b-u3",
-          "name": "অধ্যায় ৩: সুন্দরবন ও আমাদের জাতীয় পশু",
-          "description": "সুন্দরবনের রয়েল বেঙ্গল টাইগার, হরিণ ও প্রাকৃতিক ভারসাম্য",
-          "unitNumber": 3,
-          "lessons": [
-            {
-              "id": "c2-b-l5",
-              "name": "সুন্দরবনের প্রাণী ও গাছপালা",
-              "description": "গোলপাতা, সুন্দরী গাছ ও পশুপাখি"
-            },
-            {
-              "id": "c2-b-l6",
-              "name": "রয়েল বেঙ্গল টাইগার ও সংরক্ষণ",
-              "description": "জাতীয় পশুর পরিচয় ও গুরুত্ব"
-            }
-          ]
+          "id": "c2-b-l3",
+          "chapterNumber": 3,
+          "name": "পাঠ ৩: আমার বাড়ি আমার কাজ (পৃ. ৬)",
+          "description": "বাড়ির দৈনন্দিন কাজে বড়দের সাহায্য করা",
+          "pageRange": "পৃষ্ঠা ৬"
         },
         {
-          "id": "c2-b-u4",
-          "name": "অধ্যায় ৪: কবিতা - ট্রেন (শামসুর রাহমান)",
-          "description": "ঝক ঝকা ঝক ট্রেন চলেছে, রাত দুপুরে অই",
-          "unitNumber": 4,
-          "lessons": [
-            {
-              "id": "c2-b-l7",
-              "name": "কবিতা আবৃত্তি ও ছন্দ",
-              "description": "ট্রেনের চলার ছন্দ ও গতি"
-            },
-            {
-              "id": "c2-b-l8",
-              "name": "ট্রেনের ভ্রমণ ও গ্রামীণ দৃশ্য",
-              "description": "মাঠ পেরিয়ে বন ও নদীর পার"
-            }
-          ]
+          "id": "c2-b-l4",
+          "chapterNumber": 4,
+          "name": "পাঠ ৪: ডালিমকুমার ও কঙ্কাবতী (পৃ. ৭)",
+          "description": "বাংলার রূপকথা ডালিমকুমার ও কঙ্কাবতীর গল্প",
+          "pageRange": "পৃষ্ঠা ৭"
         },
         {
-          "id": "c2-b-u5",
-          "name": "অধ্যায় ৫: নানা রঙের ফুল ও ফল",
-          "description": "গোলাপ, শিউলি, বেলি, জবা ফুল এবং আম, জাম, কাঁঠাল, লিচু ফল",
-          "unitNumber": 5,
-          "lessons": [
-            {
-              "id": "c2-b-l9",
-              "name": "আমাদের চেনা ফুল",
-              "description": "সাদা, লাল ও সুবাসিত ফুল"
-            },
-            {
-              "id": "c2-b-l10",
-              "name": "আমাদের চেনা ফল",
-              "description": "জাতীয় ফল কাঁঠাল ও রসালো ফল"
-            }
-          ]
+          "id": "c2-b-l5",
+          "chapterNumber": 5,
+          "name": "পাঠ ৫: আবার পড়ি বর্ণমালা (পৃ. ১২)",
+          "description": "স্বরবর্ণ ও ব্যঞ্জনবর্ণ পুনরালোচনা",
+          "pageRange": "পৃষ্ঠা ১২"
         },
         {
-          "id": "c2-b-u6",
-          "name": "অধ্যায় ৬: দুখুর ছেলেবেলা (কাজী নজরুল ইসলাম)",
-          "description": "জাতীয় কবি কাজী নজরুল ইসলামের শৈশব, মেঠোপথ ও লেটো দল",
-          "unitNumber": 6,
-          "lessons": [
-            {
-              "id": "c2-b-l11",
-              "name": "দুখুর শৈশব ও চুরুলিয়া গ্রাম",
-              "description": "দুখু মিঞার দূরন্ত শৈশব ও পাঠশালা"
-            },
-            {
-              "id": "c2-b-l12",
-              "name": "জাতীয় কবির গান ও সাহিত্য",
-              "description": "কাজী নজরুল ইসলামের পরিচিতি"
-            }
-          ]
+          "id": "c2-b-l6",
+          "chapterNumber": 6,
+          "name": "পাঠ ৬: আয় দেখে যা নাচ (পৃ. ১৫)",
+          "description": "ছন্দময় শিশুতোষ ছড়া ও বর্ণমালা",
+          "pageRange": "পৃষ্ঠা ১৫"
         },
         {
-          "id": "c2-b-u7",
-          "name": "অধ্যায় ৭: কবিতা - প্রার্থনা (সুফিয়া কামাল)",
-          "description": "তুলি দুই হাত করি মোনাজাত হে রহিম রহমান",
-          "unitNumber": 7,
-          "lessons": [
-            {
-              "id": "c2-b-l13",
-              "name": "প্রার্থনা কবিতা ও চরণ লিখন",
-              "description": "স্রষ্টার প্রতি ভক্তি ও কৃতজ্ঞতা"
-            },
-            {
-              "id": "c2-b-l14",
-              "name": "সৎ ও পরোপকারী জীবনের শপথ",
-              "description": "ভালো মানুষ হওয়ার ব্রত"
-            }
-          ]
+          "id": "c2-b-l7",
+          "chapterNumber": 7,
+          "name": "পাঠ ৭: কারচিহ্ন দিয়ে শব্দ বানাই (পৃ. ১৬)",
+          "description": "কারচিহ্ন যোগে নতুন শব্দ গঠন",
+          "pageRange": "পৃষ্ঠা ১৬"
         },
         {
-          "id": "c2-b-u8",
-          "name": "অধ্যায় ৮: খামারবাড়ির পশুপাখি ও কাজের আনন্দ",
-          "description": "গ্রামের খামারবাড়ি এবং মৌমাছি ও পিপীলিকার কাজের আনন্দ",
-          "unitNumber": 8,
-          "lessons": [
-            {
-              "id": "c2-b-l15",
-              "name": "খামারবাড়ির হাঁস, মুরগি ও গরু-বাছুর",
-              "description": "খামারবাড়ির দৃশ্য ও পশুর ডাক"
-            },
-            {
-              "id": "c2-b-l16",
-              "name": "কবিতা: কাজের আনন্দ (নবকৃষ্ণ ভট্টাচার্য)",
-              "description": "ছোট ছোট বালুকণা বিন্দু বিন্দু জল"
-            }
-          ]
+          "id": "c2-b-l8",
+          "chapterNumber": 8,
+          "name": "পাঠ ৮: সিংহ আর ইঁদুরের গল্প (পৃ. ১৮)",
+          "description": "ছোট্ট ইঁদুরের উপকার ও কৃতজ্ঞতার নীতিগল্প",
+          "pageRange": "পৃষ্ঠা ১৮"
         },
         {
-          "id": "c2-b-u9",
-          "name": "অধ্যায় ৯: ব্যাকরণ - যুক্তবর্ণ ও বাক্য রচনা",
-          "description": "যুক্তবর্ণ ভেঙে শব্দ তৈরি, সমার্থক ও বিপরীত শব্দ, এলোমেলো শব্দ সাজানো",
-          "unitNumber": 9,
-          "lessons": [
-            {
-              "id": "c2-b-l17",
-              "name": "যুক্তবর্ণের খেলা (ক্ক, ক্ত, ক্ষ, ঙ্গ, ত্ত, ন্ত, ম্প)",
-              "description": "যুক্তবর্ণ ভাঙা ও দুটি করে শব্দ"
-            },
-            {
-              "id": "c2-b-l18",
-              "name": "বিপরীত শব্দ ও এলোমেলো শব্দ সাজিয়ে বাক্য",
-              "description": "বাক্য গঠন ও সঠিক শব্দ বসানো"
-            }
-          ]
+          "id": "c2-b-l9",
+          "chapterNumber": 9,
+          "name": "পাঠ ৯: দেখে বুঝে কাজ করি (পৃ. ২০)",
+          "description": "পর্যবেক্ষণ ও বুঝেশুনে কাজ করার অভ্যাস",
+          "pageRange": "পৃষ্ঠা ২০"
+        },
+        {
+          "id": "c2-b-l10",
+          "chapterNumber": 10,
+          "name": "পাঠ ১০: যুক্তবর্ণ শিখি (পৃ. ২১)",
+          "description": "সহজ যুক্তবর্ণ চেনা, ভাঙা ও শব্দ গঠন",
+          "pageRange": "পৃষ্ঠা ২১"
+        },
+        {
+          "id": "c2-b-l11",
+          "chapterNumber": 11,
+          "name": "পাঠ ১১: একুশের গান (পৃ. ২২)",
+          "description": "ভাষা শহিদদের স্মরণে আমার ভাইয়ের রক্তে রাঙানো একুশে ফেব্রুয়ারি",
+          "pageRange": "পৃষ্ঠা ২২"
+        },
+        {
+          "id": "c2-b-l12",
+          "chapterNumber": 12,
+          "name": "পাঠ ১২: ফলাচিহ্ন শিখি (পৃ. ২৩)",
+          "description": "য-ফলা, র-ফলা, ল-ফলা ও ব-ফলা পরিচিতি",
+          "pageRange": "পৃষ্ঠা ২৩"
+        },
+        {
+          "id": "c2-b-l13",
+          "chapterNumber": 13,
+          "name": "পাঠ ১৩: রেফ চিনি (পৃ. ২৭)",
+          "description": "রেফ-যুক্ত শব্দ গঠন ও উচ্চারণ",
+          "pageRange": "পৃষ্ঠা ২৭"
+        },
+        {
+          "id": "c2-b-l14",
+          "chapterNumber": 14,
+          "name": "পাঠ ১৪: নানা রকম লেখা (পৃ. ২৮)",
+          "description": "ছবি ও বিষয় অনুযায়ী সহজ বাক্যে লেখা",
+          "pageRange": "পৃষ্ঠা ২৮"
+        },
+        {
+          "id": "c2-b-l15",
+          "chapterNumber": 15,
+          "name": "পাঠ ১৫: কাজের আনন্দ (পৃ. ৩০)",
+          "description": "নবকৃষ্ণ ভট্টাচার্যের কাজের আনন্দ কবিতা (মৌমাছি, পাখি, পিপীলিকা)",
+          "pageRange": "পৃষ্ঠা ৩০"
+        },
+        {
+          "id": "c2-b-l16",
+          "chapterNumber": 16,
+          "name": "পাঠ ১৬: বাক্য লিখি (পৃ. ৩৩)",
+          "description": "শব্দ সাজিয়ে অর্থপূর্ণ ও শুদ্ধ বাক্য রচনা",
+          "pageRange": "পৃষ্ঠা ৩৩"
+        },
+        {
+          "id": "c2-b-l17",
+          "chapterNumber": 17,
+          "name": "পাঠ ১৭: রাজুর আঁকা ছবি (পৃ. ৩৪)",
+          "description": "ছবি আঁকা, রঙের ব্যবহার ও অনুভূতি প্রকাশ",
+          "pageRange": "পৃষ্ঠা ৩৪"
+        },
+        {
+          "id": "c2-b-l18",
+          "chapterNumber": 18,
+          "name": "পাঠ ১৮: গ্রাম ও শহর (পৃ. ৩৫)",
+          "description": "গ্রাম ও শহরের পরিবেশ ও জীবনযাত্রার পরিচয়",
+          "pageRange": "পৃষ্ঠা ৩৫"
+        },
+        {
+          "id": "c2-b-l19",
+          "chapterNumber": 19,
+          "name": "পাঠ ১৯: প্রজাপতি (পৃ. ৩৮)",
+          "description": "রঙিন প্রজাপতি নিয়ে কবিতা ও প্রকৃতিপ্রেম",
+          "pageRange": "পৃষ্ঠা ৩৮"
+        },
+        {
+          "id": "c2-b-l20",
+          "chapterNumber": 20,
+          "name": "পাঠ ২০: বিড়াল ছানা (পৃ. ৪০)",
+          "description": "পোষা বিড়াল ছানার যত্ন ও গল্প",
+          "pageRange": "পৃষ্ঠা ৪০"
+        },
+        {
+          "id": "c2-b-l21",
+          "chapterNumber": 21,
+          "name": "পাঠ ২১: ছয় ঋতু (পৃ. ৪৩)",
+          "description": "বাংলাদেশের গ্রীষ্ম, বর্ষা, শরৎ, হেমন্ত, শীত ও বসন্ত ঋতু",
+          "pageRange": "পৃষ্ঠা ৪৩"
+        },
+        {
+          "id": "c2-b-l22",
+          "chapterNumber": 22,
+          "name": "পাঠ ২২: নববর্ষ (পৃ. ৪৮)",
+          "description": "পহেলা বৈশাখ ও বাংলা নববর্ষের উৎসব",
+          "pageRange": "পৃষ্ঠা ৪৮"
+        },
+        {
+          "id": "c2-b-l23",
+          "chapterNumber": 23,
+          "name": "পাঠ ২৩: আমাদের ছোটো নদী (পৃ. ৫০)",
+          "description": "রবীন্দ্রনাথ ঠাকুরের আমাদের ছোটো নদী কবিতা",
+          "pageRange": "পৃষ্ঠা ৫০"
+        },
+        {
+          "id": "c2-b-l24",
+          "chapterNumber": 24,
+          "name": "পাঠ ২৪: নিজের মতো লিখি (পৃ. ৫২)",
+          "description": "নিজের ভাবনা ও অভিজ্ঞতা সহজ ভাষায় লেখা",
+          "pageRange": "পৃষ্ঠা ৫২"
+        },
+        {
+          "id": "c2-b-l25",
+          "chapterNumber": 25,
+          "name": "পাঠ ২৫: সবাই মিলে কাজ করি (পৃ. ৫৪)",
+          "description": "একতা, সহযোগিতা ও দলবদ্ধ কাজের গুরুত্ব",
+          "pageRange": "পৃষ্ঠা ৫৪"
+        },
+        {
+          "id": "c2-b-l26",
+          "chapterNumber": 26,
+          "name": "পাঠ ২৬: মুক্তিসেনা (পৃ. ৫৬)",
+          "description": "মুক্তিযোদ্ধাদের বীরত্ব ও দেশপ্রেমের গল্প",
+          "pageRange": "পৃষ্ঠা ৫৬"
+        },
+        {
+          "id": "c2-b-l27",
+          "chapterNumber": 27,
+          "name": "পাঠ ২৭: দুখু মিয়ার জীবন (পৃ. ৫৮)",
+          "description": "বিদ্রোহী কবি কাজী নজরুল ইসলামের শৈশব ও জীবনকথা",
+          "pageRange": "পৃষ্ঠা ৫৮"
+        },
+        {
+          "id": "c2-b-l28",
+          "chapterNumber": 28,
+          "name": "পাঠ ২৮: স্কুলের মাঠে (পৃ. ৬০)",
+          "description": "খেলাধুলা ও বন্ধুত্বের আনন্দ",
+          "pageRange": "পৃষ্ঠা ৬০"
+        },
+        {
+          "id": "c2-b-l29",
+          "chapterNumber": 29,
+          "name": "পাঠ ২৯: বাক্য নিয়ে খেলা (পৃ. ৬২)",
+          "description": "শব্দ-বাক্য তৈরি ও ভাষাচর্চার মজার খেলা",
+          "pageRange": "পৃষ্ঠা ৬২"
         }
       ]
     },
@@ -1267,275 +1049,72 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
         {
           "id": "c2-e-u1",
           "unitNumber": 1,
-          "name": "Unit 1: Greetings, Introductions and Farewells",
-          "description": "Greetings with teachers, introducing oneself (Shuva and Rafi), How are you?, and polite farewells",
-          "pageRange": "pp. 1–8",
-          "lessons": [
-            {
-              "id": "c2-e-u1-l1",
-              "name": "Lesson 1: Greetings (Good morning / Good afternoon)",
-              "page": "pp. 1–2",
-              "description": "Formal and friendly daily greetings in school"
-            },
-            {
-              "id": "c2-e-u1-l2",
-              "name": "Lesson 2: Introductions (I'm Shuva. What's your name? I'm Rafi)",
-              "page": "pp. 3–4",
-              "description": "Dialogue between classmates introducing each other"
-            },
-            {
-              "id": "c2-e-u1-l3",
-              "name": "Lesson 3: Inquiring Wellbeing (How are you? I'm fine, thank you)",
-              "page": "pp. 5–6",
-              "description": "Asking and answering about health and mood"
-            },
-            {
-              "id": "c2-e-u1-l4",
-              "name": "Lesson 4: Farewells & Politeness (Goodbye! See you tomorrow)",
-              "page": "pp. 7–8",
-              "description": "Saying goodbye politely at the end of the day"
-            }
-          ]
+          "name": "Unit 1: Greetings, Introductions, and Farewells",
+          "description": "Polite greetings, self-introduction, and saying goodbye",
+          "pageRange": "pp. 1-4"
         },
         {
           "id": "c2-e-u2",
           "unitNumber": 2,
-          "name": "Unit 2: The Alphabet, Phonics and Word Making",
-          "description": "Consonants and vowels (a, e, i, o, u), initial sounds, missing letters, and rearranging letters to make words",
-          "pageRange": "pp. 9–22",
-          "lessons": [
-            {
-              "id": "c2-e-u2-l1",
-              "name": "Lesson 1: Letters A to G & Words (Ant, Bat, Cup, Doll, Egg, Farmer, Girl)",
-              "page": "pp. 9–11",
-              "description": "Letter tracing, pronunciation and word spelling"
-            },
-            {
-              "id": "c2-e-u2-l2",
-              "name": "Lesson 2: Letters H to N (Hut, Igloo, Jeep, Kite, Lion, Mango, Net)",
-              "page": "pp. 12–14",
-              "description": "Word building and handwriting practice"
-            },
-            {
-              "id": "c2-e-u2-l3",
-              "name": "Lesson 3: Letters O to T (Orange, Pot, Quilt, Rat, Sun, Tiger)",
-              "page": "pp. 15–17",
-              "description": "Spelling, phonetic pronunciation, and writing"
-            },
-            {
-              "id": "c2-e-u2-l4",
-              "name": "Lesson 4: Letters U to Z (Umbrella, Van, Window, X-ray, Yo-yo, Zebra)",
-              "page": "pp. 18–19",
-              "description": "Final letters, initial sounds and missing letters"
-            },
-            {
-              "id": "c2-e-u2-l5",
-              "name": "Lesson 5: Vowels (a, e, i, o, u) and Consonants",
-              "page": "p. 20",
-              "description": "Identifying the 5 vowels and consonant sounds"
-            },
-            {
-              "id": "c2-e-u2-l6",
-              "name": "Lesson 6: Rearranging Jumbled Letters to Form Words",
-              "page": "pp. 21–22",
-              "description": "Unscrambling letters like t-a-c -> cat, o-o-k-b -> book"
-            }
-          ]
+          "name": "Unit 2: The Alphabet, Words and Numbers",
+          "description": "Phonics, vowel sounds, word making, and numbers 1–30",
+          "pageRange": "pp. 6-30"
         },
         {
           "id": "c2-e-u3",
           "unitNumber": 3,
-          "name": "Unit 3: Numbers (1 to 30) & Counting Objects",
-          "description": "Numbers 1 to 30 in figures and words, counting classroom items and animals",
-          "pageRange": "pp. 23–32",
-          "lessons": [
-            {
-              "id": "c2-e-u3-l1",
-              "name": "Lesson 1: Numbers 1 to 10 in Words (One to Ten)",
-              "page": "pp. 23–25",
-              "description": "Spelling numbers 1 to 10 and counting objects"
-            },
-            {
-              "id": "c2-e-u3-l2",
-              "name": "Lesson 2: Numbers 11 to 20 in Words (Eleven to Twenty)",
-              "page": "pp. 26–29",
-              "description": "Spelling teen numbers and matching with pictures"
-            },
-            {
-              "id": "c2-e-u3-l3",
-              "name": "Lesson 3: Numbers 21 to 30 & Group Counting",
-              "page": "pp. 30–32",
-              "description": "Counting objects up to 30 and writing figures"
-            }
-          ]
+          "name": "Unit 3: Commands, Instructions, and Requests",
+          "description": "Classroom commands, polite requests with 'please', and responses",
+          "pageRange": "pp. 31-35"
         },
         {
           "id": "c2-e-u4",
           "unitNumber": 4,
-          "name": "Unit 4: Commands, Instructions and Requests",
-          "description": "Classroom commands, polite requests with 'please', and hygiene instructions",
-          "pageRange": "pp. 33–40",
-          "lessons": [
-            {
-              "id": "c2-e-u4-l1",
-              "name": "Lesson 1: Classroom Actions (Stand in a line, Draw a flower)",
-              "page": "pp. 33–35",
-              "description": "Following movement and drawing instructions"
-            },
-            {
-              "id": "c2-e-u4-l2",
-              "name": "Lesson 2: Polite Requests (Can I have a pencil, please?)",
-              "page": "pp. 36–37",
-              "description": "Asking politely for borrowing and sharing"
-            },
-            {
-              "id": "c2-e-u4-l3",
-              "name": "Lesson 3: Cleanliness Instructions (Wash hands, Brush teeth)",
-              "page": "pp. 38–40",
-              "description": "Daily hygiene commands and healthy habits"
-            }
-          ]
+          "name": "Unit 4: Asking and Answering Questions",
+          "description": "Simple 'What', 'Who', 'Where', and 'How many' questions",
+          "pageRange": "pp. 36-41"
         },
         {
           "id": "c2-e-u5",
           "unitNumber": 5,
-          "name": "Unit 5: Days of the Week and Time",
-          "description": "7 days of the week (Saturday to Friday), today/tomorrow/yesterday, and calendars",
-          "pageRange": "pp. 41–48",
-          "lessons": [
-            {
-              "id": "c2-e-u5-l1",
-              "name": "Lesson 1: 7 Days of the Week (Saturday to Friday)",
-              "page": "pp. 41–43",
-              "description": "Learning names and spelling of the 7 days"
-            },
-            {
-              "id": "c2-e-u5-l2",
-              "name": "Lesson 2: Today is..., Tomorrow is..., Yesterday was...",
-              "page": "pp. 44–46",
-              "description": "Temporal awareness and daily sequence"
-            },
-            {
-              "id": "c2-e-u5-l3",
-              "name": "Lesson 3: How many days are there in a week? (There are 7 days)",
-              "page": "pp. 47–48",
-              "description": "Answering questions on week days and weekend holidays"
-            }
-          ]
+          "name": "Unit 5: Days of The Week",
+          "description": "Seven days of the week, school timetable, and ordinal sequence",
+          "pageRange": "pp. 42-52"
         },
         {
           "id": "c2-e-u6",
           "unitNumber": 6,
-          "name": "Unit 6: Rhymes and Poems",
-          "description": "Reciting 'Rain, Rain, Go Away', 'Traffic Lights', and 'Ring, Ring, It's the Bell'",
-          "pageRange": "pp. 49–56",
-          "lessons": [
-            {
-              "id": "c2-e-u6-l1",
-              "name": "Lesson 1: Rhyme: Rain, Rain, Go Away",
-              "page": "pp. 49–51",
-              "description": "Reciting and writing lines of the rain rhyme"
-            },
-            {
-              "id": "c2-e-u6-l2",
-              "name": "Lesson 2: Rhyme: Traffic Lights (Red, Yellow, Green)",
-              "page": "pp. 52–54",
-              "description": "Traffic lights signals rhyme and road safety awareness"
-            },
-            {
-              "id": "c2-e-u6-l3",
-              "name": "Lesson 3: Rhyme: Ring, Ring, It's the Bell",
-              "page": "pp. 55–56",
-              "description": "School bell rhyme and interactive recitation"
-            }
-          ]
+          "name": "Unit 6: Let's Play with Sounds",
+          "description": "Rhyming words, short/long vowel sounds, and phonics games",
+          "pageRange": "pp. 55-61"
         },
         {
           "id": "c2-e-u7",
           "unitNumber": 7,
-          "name": "Unit 7: Colours, Shapes and Sizes",
-          "description": "Identifying colors (red, blue, green, yellow, orange), shapes (circle, square, triangle), and sizes",
-          "pageRange": "pp. 57–64",
-          "lessons": [
-            {
-              "id": "c2-e-u7-l1",
-              "name": "Lesson 1: Colours (Red, Blue, Green, Yellow, Orange, Violet)",
-              "page": "pp. 57–59",
-              "description": "Color identification in objects and rainbow"
-            },
-            {
-              "id": "c2-e-u7-l2",
-              "name": "Lesson 2: Shapes (Circle, Square, Triangle, Rectangle)",
-              "page": "pp. 60–62",
-              "description": "Identifying and matching geometric shapes"
-            },
-            {
-              "id": "c2-e-u7-l3",
-              "name": "Lesson 3: Sizes & Opposites (Big/Small, Tall/Short, Hot/Cold)",
-              "page": "pp. 63–64",
-              "description": "Descriptive adjectives and opposite words"
-            }
-          ]
+          "name": "Unit 7: Colours, Shapes, and Signs",
+          "description": "Primary colours, circle/triangle/square/rectangle, and road signs",
+          "pageRange": "pp. 63-72"
         },
         {
           "id": "c2-e-u8",
           "unitNumber": 8,
-          "name": "Unit 8: Family, Friends, Body Parts and Animals",
-          "description": "Family members (father, mother, brother, sister), parts of the body, and animals with habitats",
-          "pageRange": "pp. 65–72",
-          "lessons": [
-            {
-              "id": "c2-e-u8-l1",
-              "name": "Lesson 1: My Family (Father, Mother, Brother, Sister)",
-              "page": "pp. 65–67",
-              "description": "Talking about family members and occupations"
-            },
-            {
-              "id": "c2-e-u8-l2",
-              "name": "Lesson 2: Parts of the Body (Head, Eyes, Nose, Mouth, Hands, Legs)",
-              "page": "pp. 68–69",
-              "description": "Identifying body parts and their functions"
-            },
-            {
-              "id": "c2-e-u8-l3",
-              "name": "Lesson 3: Domestic and Wild Animals (Cow, Goat, Tiger, Bird)",
-              "page": "pp. 70–72",
-              "description": "Animal names, sounds, and their habitats"
-            }
-          ]
+          "name": "Unit 8: My Family, Friends and I",
+          "description": "Family members, friends, body parts, and daily hobbies",
+          "pageRange": "pp. 75-83"
         },
         {
           "id": "c2-e-u9",
           "unitNumber": 9,
-          "name": "Unit 9: Basic Grammar and Sentence Writing",
-          "description": "Articles 'a' / 'an', singular/plural (-s/-es), simple sentence making, and translation",
-          "pageRange": "pp. 73–80",
-          "lessons": [
-            {
-              "id": "c2-e-u9-l1",
-              "name": "Lesson 1: Use of Articles: 'a' and 'an' (a book, an apple)",
-              "page": "pp. 73–74",
-              "description": "Rules for using 'a' before consonants and 'an' before vowels"
-            },
-            {
-              "id": "c2-e-u9-l2",
-              "name": "Lesson 2: One and Many / Singular and Plural (-s, -es)",
-              "page": "pp. 75–76",
-              "description": "Adding 's' or 'es' to nouns (cat -> cats, mango -> mangoes)"
-            },
-            {
-              "id": "c2-e-u9-l3",
-              "name": "Lesson 3: Make Sentences with Simple Words (Book, Water, Cat)",
-              "page": "pp. 77–78",
-              "description": "Writing short 3-4 word sentences with daily vocabulary"
-            },
-            {
-              "id": "c2-e-u9-l4",
-              "name": "Lesson 4: Simple Bengali to English Translation",
-              "page": "pp. 79–80",
-              "description": "Translating basic sentences into English"
-            }
-          ]
+          "name": "Unit 9: Animals and Birds",
+          "description": "Domestic animals, wild animals, and common birds of Bangladesh",
+          "pageRange": "pp. 84-91"
+        },
+        {
+          "id": "c2-e-u10",
+          "unitNumber": 10,
+          "name": "Unit 10: Story Time",
+          "description": "Moral stories: The Crow and the Jar, and The Boys and the Frog",
+          "pageRange": "pp. 93-96"
         }
       ]
     },
@@ -1545,166 +1124,58 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
       "chapters": [
         {
           "id": "c2-m-u1",
-          "name": "অধ্যায় ১: সংখ্যা ও স্থানীয় মান (১ থেকে ১০০)",
-          "description": "১ থেকে ১০০ পর্যন্ত সংখ্যা পড়া, অঙ্কে ও কথায় লেখা এবং স্থানীয় মান",
           "unitNumber": 1,
-          "lessons": [
-            {
-              "id": "c2-m-l1",
-              "name": "১ থেকে ৫০ পর্যন্ত সংখ্যা ও স্থানীয় মান",
-              "description": "একক ও দশকের স্থানীয় মান নির্ণয়"
-            },
-            {
-              "id": "c2-m-l2",
-              "name": "৫১ থেকে ১০০ পর্যন্ত সংখ্যা ও কথায় লেখা",
-              "description": "কথায় লেখা ও অঙ্কে প্রকাশ"
-            }
-          ]
+          "name": "অধ্যায় ১: সংখ্যা ও স্থানীয় মান (পৃ. ১-৩৯)",
+          "description": "১ থেকে ১০০০ পর্যন্ত সংখ্যা, স্থানীয় মান, তুলনা ও জোড়-বিজোড়",
+          "pageRange": "পৃষ্ঠা ১-৩৯"
         },
         {
           "id": "c2-m-u2",
-          "name": "অধ্যায় ২: তুলনা, ক্রম ও জোড়-বিজোড়",
-          "description": "ছোট-বড় তুলনা, জোড়-বিজোড় সংখ্যা এবং ক্রমবাচক সংখ্যা",
           "unitNumber": 2,
-          "lessons": [
-            {
-              "id": "c2-m-l3",
-              "name": "ছোট থেকে বড় ও বড় থেকে ছোট সাজানো",
-              "description": "সংখ্যার ক্রম নির্ণয় ও তুলনা"
-            },
-            {
-              "id": "c2-m-l4",
-              "name": "জোড় ও বিজোড় সংখ্যা শনাক্তকরণ",
-              "description": "এককের ঘরে ০, ২, ৪, ৬, ৮ থাকলে জোড়"
-            },
-            {
-              "id": "c2-m-l5",
-              "name": "ক্রমবাচক সংখ্যা (১ম থেকে ১০ম)",
-              "description": "প্রথম থেকে দশম ক্রমবাচক রূপ ও সংক্ষিপ্ত রূপ"
-            }
-          ]
+          "name": "অধ্যায় ২: যোগ ও বিয়োগ (পৃ. ৪০-৭২)",
+          "description": "হাতে রেখে দুই ও তিন অঙ্কের যোগ ও বিয়োগ এবং কথার অঙ্ক",
+          "pageRange": "পৃষ্ঠা ৪০-৭২"
         },
         {
           "id": "c2-m-u3",
-          "name": "অধ্যায় ৩: দুই অঙ্কের যোগ",
-          "description": "হাতে না রেখে ও হাতে রেখে দুই অঙ্কের সংখ্যার যোগ",
           "unitNumber": 3,
-          "lessons": [
-            {
-              "id": "c2-m-l6",
-              "name": "হাতে না রেখে যোগ",
-              "description": "পাশাপাশি ও উপর-নিচ দুই অঙ্কের সংখ্যার যোগ"
-            },
-            {
-              "id": "c2-m-l7",
-              "name": "হাতে রেখে যোগ ও কথার সমস্যা",
-              "description": "দশক ও এককের যোগে হাতে রাখা ও ডাকের অঙ্ক"
-            }
-          ]
+          "name": "অধ্যায় ৩: গুণ (পৃ. ৭৩-১০১)",
+          "description": "১ থেকে ১০ পর্যন্ত গুণের নামতা ও গুণ সংক্রান্ত সমস্যা",
+          "pageRange": "পৃষ্ঠা ৭৩-১০১"
         },
         {
           "id": "c2-m-u4",
-          "name": "অধ্যায় ৪: দুই অঙ্কের বিয়োগ",
-          "description": "হাতে না রেখে ও ধার নিয়ে দুই অঙ্কের সংখ্যার বিয়োগ",
           "unitNumber": 4,
-          "lessons": [
-            {
-              "id": "c2-m-l8",
-              "name": "হাতে না রেখে বিয়োগ",
-              "description": "পাশাপাশি ও উপর-নিচ সহজ বিয়োগফল"
-            },
-            {
-              "id": "c2-m-l9",
-              "name": "ধার নিয়ে বিয়োগ ও কথার সমস্যা",
-              "description": "একক থেকে দশকের ধার নেওয়া ও ডাকের অঙ্ক"
-            }
-          ]
+          "name": "অধ্যায় ৪: জ্যামিতিক আকৃতি ও প্যাটার্ন (পৃ. ১০২-১০৬)",
+          "description": "গোল, তিনকোনা, চারকোনা, ঘনবস্তু ও প্যাটার্ন",
+          "pageRange": "পৃষ্ঠা ১০২-১০৬"
         },
         {
           "id": "c2-m-u5",
-          "name": "অধ্যায় ৫: গুণের ধারণা ও নামতা (১ থেকে ১০)",
-          "description": "বারবার যোগ হিসেবে গুণ এবং ১ থেকে ১০ এর নামতার প্রয়োগ",
           "unitNumber": 5,
-          "lessons": [
-            {
-              "id": "c2-m-l10",
-              "name": "গুণের ধারণা ও ১-৫ এর নামতা",
-              "description": "গুণ চিহ্নের ব্যবহার ও সহজ নামতার সাহায্যে গুণ"
-            },
-            {
-              "id": "c2-m-l11",
-              "name": "৬-১০ এর নামতা ও গুণ সম্পর্কিত সমস্যা",
-              "description": "নামতার সাহায্যে দৈনন্দিন সমস্যার সমাধান"
-            }
-          ]
+          "name": "অধ্যায় ৫: পরিমাপ (পৃ. ১০৭-১২০)",
+          "description": "দৈর্ঘ্য (মিটার, সেমি), ওজন (কেজি, গ্রাম), তরলের আয়তন (লিটার) ও সময়",
+          "pageRange": "পৃষ্ঠা ১০৭-১২০"
         },
         {
           "id": "c2-m-u6",
-          "name": "অধ্যায় ৬: ভাগের প্রাথমিক ধারণা",
-          "description": "সমানভাবে বণ্টন হিসেবে ভাগ এবং '÷' চিহ্নের ব্যবহার",
           "unitNumber": 6,
-          "lessons": [
-            {
-              "id": "c2-m-l12",
-              "name": "সমানভাবে ভাগ করা ও ভাগের নিয়ম",
-              "description": "বাস্তব উপকরণ সমান ভাগে ভাগ করে বণ্টন"
-            }
-          ]
+          "name": "অধ্যায় ৬: মুদ্রা (পৃ. ১২১-১২৪)",
+          "description": "বাংলাদেশি মুদ্রা ও টাকার হিসাব",
+          "pageRange": "পৃষ্ঠা ১২১-১২৪"
         },
         {
           "id": "c2-m-u7",
-          "name": "অধ্যায় ৭: বাংলাদেশি মুদ্রা ও নোট",
-          "description": "পয়সা ও টাকার গণনা এবং লেনদেনের সহজ হিসাব",
           "unitNumber": 7,
-          "lessons": [
-            {
-              "id": "c2-m-l13",
-              "name": "টাকা ও পয়সার হিসাব",
-              "description": "১০০ পয়সা = ১ টাকা এবং কেনাকাটার হিসাব"
-            }
-          ]
-        },
-        {
-          "id": "c2-m-u8",
-          "name": "অধ্যায় ৮: পরিমাপ ও সময়",
-          "description": "দৈর্ঘ্য, ওজন, তরলের আয়তন এবং ঘড়ি দেখা",
-          "unitNumber": 8,
-          "lessons": [
-            {
-              "id": "c2-m-l14",
-              "name": "দৈর্ঘ্য ও ওজনের পরিমাপ",
-              "description": "মিটার, সেন্টিমিটার ও কিলোগ্রামের ধারণা"
-            },
-            {
-              "id": "c2-m-l15",
-              "name": "সময় ও ক্যালেন্ডার",
-              "description": "ঘণ্টা, মিনিটের কাঁটা, সপ্তাহের ৭ দিন ও ১২ মাস"
-            }
-          ]
-        },
-        {
-          "id": "c2-m-u9",
-          "name": "অধ্যায় ৯: জ্যামিতিক আকৃতি (রেখা ও তল)",
-          "description": "সরলরেখা, বক্ররেখা, ত্রিভুজ, চতুর্ভুজ ও বৃত্তের প্রাথমিক পরিচিতি",
-          "unitNumber": 9,
-          "lessons": [
-            {
-              "id": "c2-m-l16",
-              "name": "সরলরেখা ও বক্ররেখা",
-              "description": "সোজা রেখা ও বাঁকা রেখার পার্থক্য"
-            },
-            {
-              "id": "c2-m-l17",
-              "name": "ত্রিভুজ, চতুর্ভুজ ও গোলক",
-              "description": "চিত্র চেনা, বাহু ও কোণার সংখ্যা গণনা"
-            }
-          ]
+          "name": "অধ্যায় ৭: উপাত্ত (পৃ. ১২৫-১৩০)",
+          "description": "উপাত্ত সংগ্রহ, ট্যালি চিহ্ন ও সারণিতে সাজানো",
+          "pageRange": "পৃষ্ঠা ১২৫-১৩০"
         }
       ]
     }
   ],
   "class-3": [
-        {
+    {
       "subjectKey": "bangla",
       "subjectName": "বাংলা",
       "chapters": [
@@ -1913,7 +1384,7 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
         }
       ]
     },
-{
+    {
       "subjectKey": "english",
       "subjectName": "English",
       "chapters": [
@@ -2243,183 +1714,94 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
       "chapters": [
         {
           "id": "c3-m-u1",
-          "name": "অধ্যায় ১: সংখ্যা ও স্থানীয় মান (১০০০ থেকে ১০০০০)",
-          "description": "চার অঙ্কের সংখ্যা পড়া, অঙ্কে ও কথায় লেখা এবং হাজার, শতক, দশক, এককের স্থানীয় মান",
           "unitNumber": 1,
-          "lessons": [
-            {
-              "id": "c3-m-l1",
-              "name": "চার অঙ্কের সংখ্যা ও কথায় লেখা",
-              "description": "১০০০ থেকে ১০০০০ পর্যন্ত সংখ্যা পড়া ও লেখা"
-            },
-            {
-              "id": "c3-m-l2",
-              "name": "স্থানীয় মান ও সংখ্যার তুলনা",
-              "description": "হাজার, শতক, দশক, একক এবং <, > চিহ্নের ব্যবহার"
-            }
-          ]
+          "name": "অধ্যায় ১: সংখ্যা (পৃ. ১-২০)",
+          "description": "১০,০০০ পর্যন্ত সংখ্যা, স্থানীয় মান, তুলনা ও ক্রমবাচক সংখ্যা",
+          "pageRange": "পৃষ্ঠা ১-২০"
         },
         {
           "id": "c3-m-u2",
-          "name": "অধ্যায় ২: যোগ (চার অঙ্কের)",
-          "description": "হাতে না রেখে ও হাতে রেখে চার অঙ্কের সংখ্যার যোগ",
           "unitNumber": 2,
-          "lessons": [
-            {
-              "id": "c3-m-l3",
-              "name": "চার অঙ্কের সংখ্যার যোগ",
-              "description": "পাশাপাশি ও উপর-নিচ চার অঙ্কের সংখ্যার যোগফল"
-            },
-            {
-              "id": "c3-m-l4",
-              "name": "যোগ সম্পর্কিত বাস্তব ডাকের অঙ্ক",
-              "description": "জনসংখ্যা, বিক্রয় ও খরচের কাঠামোবদ্ধ সমস্যা"
-            }
-          ]
+          "name": "অধ্যায় ২: যোগ (পৃ. ২১-৩০)",
+          "description": "হাতে রেখে চার অঙ্কের সংখ্যার যোগ ও কথার অঙ্ক",
+          "pageRange": "পৃষ্ঠা ২১-৩০"
         },
         {
           "id": "c3-m-u3",
-          "name": "অধ্যায় ৩: বিয়োগ (চার অঙ্কের)",
-          "description": "হাতে না রেখে ও ধার নিয়ে চার অঙ্কের সংখ্যার বিয়োগ",
           "unitNumber": 3,
-          "lessons": [
-            {
-              "id": "c3-m-l5",
-              "name": "চার অঙ্কের সংখ্যার বিয়োগ",
-              "description": "ধার নিয়ে বিয়োগফল নির্ণয়"
-            },
-            {
-              "id": "c3-m-l6",
-              "name": "বিয়োগ সম্পর্কিত বাস্তব ডাকের অঙ্ক",
-              "description": "বিয়োজন, বিয়োজ্য ও বিয়োগফলের সম্পর্ক"
-            }
-          ]
+          "name": "অধ্যায় ৩: বিয়োগ (পৃ. ৩১-৩৬)",
+          "description": "হাতে রেখে চার অঙ্কের সংখ্যার বিয়োগ ও কথার অঙ্ক",
+          "pageRange": "পৃষ্ঠা ৩১-৩৬"
         },
         {
           "id": "c3-m-u4",
-          "name": "অধ্যায় ৪: গুণ",
-          "description": "দুই ও তিন অঙ্কের সংখ্যাকে এক ও দুই অঙ্কের সংখ্যা দিয়ে গুণ",
           "unitNumber": 4,
-          "lessons": [
-            {
-              "id": "c3-m-l7",
-              "name": "গুণ করার পদ্ধতি",
-              "description": "গুণ্য × গুণক = গুণফল এবং নামতার সাহায্যে গুণ"
-            },
-            {
-              "id": "c3-m-l8",
-              "name": "গুণ সম্পর্কিত কাঠামোবদ্ধ সমস্যা",
-              "description": "দৈনন্দিন জীবনে গুণের প্রয়োগ"
-            }
-          ]
+          "name": "অধ্যায় ৪: যোগ ও বিয়োগের সম্পর্ক (পৃ. ৩৭-৪১)",
+          "description": "যোগ-বিয়োগের বিপরীত সম্পর্ক ও খালি ঘর পূরণ",
+          "pageRange": "পৃষ্ঠা ৩৭-৪১"
         },
         {
           "id": "c3-m-u5",
-          "name": "অধ্যায় ৫: ভাগ",
-          "description": "ভাজ্য, ভাজক, ভাগফল ও ভাগশেষের সম্পর্ক এবং ভাগ করার নিয়ম",
           "unitNumber": 5,
-          "lessons": [
-            {
-              "id": "c3-m-l9",
-              "name": "নিঃশেষে বিভাজ্য ও ভাগশেষযুক্ত ভাগ",
-              "description": "ভাজ্য = ভাজক × ভাগফল + ভাগশেষ"
-            },
-            {
-              "id": "c3-m-l10",
-              "name": "ভাগ সম্পর্কিত ডাকের অঙ্ক",
-              "description": "সমান ভাগে বণ্টনের গাণিতিক সমস্যা"
-            }
-          ]
+          "name": "অধ্যায় ৫: গুণ (পৃ. ৪২-৬২)",
+          "description": "দুই ও তিন অঙ্কের সংখ্যাকে এক/দুই অঙ্কের সংখ্যা দিয়ে গুণ",
+          "pageRange": "পৃষ্ঠা ৪২-৬২"
         },
         {
           "id": "c3-m-u6",
-          "name": "অধ্যায় ৬: চার প্রক্রিয়া সম্পর্কিত সমস্যা",
-          "description": "যোগ, বিয়োগ, গুণ ও ভাগের সমন্বিত সমাধান এবং বন্ধনীর ব্যবহার",
           "unitNumber": 6,
-          "lessons": [
-            {
-              "id": "c3-m-l11",
-              "name": "চার প্রক্রিয়ার সমন্বিত হিসাব",
-              "description": "আগে গুণ/ভাগ ও পরে যোগ/বিয়োগের নিয়ম"
-            },
-            {
-              "id": "c3-m-l12",
-              "name": "বন্ধনী ব্যবহার করে সমস্যা সমাধান",
-              "description": "প্রথম বন্ধনীর ভেতরের হিসাব আগে করা"
-            }
-          ]
+          "name": "অধ্যায় ৬: ভাগ (পৃ. ৬৩-৭৭)",
+          "description": "ভাগের ধারণা, ভাজ্য-ভাজক-ভাগফল-ভাগশেষ সম্পর্ক ও ভাগ অঙ্ক",
+          "pageRange": "পৃষ্ঠা ৬৩-৭৭"
         },
         {
           "id": "c3-m-u7",
-          "name": "অধ্যায় ৭: বাংলাদেশি মুদ্রা ও নোট",
-          "description": "টাকা ও পয়সার রূপান্তর, যোগ-বিয়োগ ও কেনাকাটা",
           "unitNumber": 7,
-          "lessons": [
-            {
-              "id": "c3-m-l13",
-              "name": "টাকা ও পয়সার রূপান্তর ও হিসাব",
-              "description": "টাকাকে পয়সা ও পয়সাকে টাকায় রূপান্তর এবং হিসাব"
-            }
-          ]
+          "name": "অধ্যায় ৭: গুণ ও ভাগের সম্পর্ক (পৃ. ৭৮-৮৩)",
+          "description": "গুণ ও ভাগের পারস্পরিক সম্পর্ক ও খালি ঘর পূরণ",
+          "pageRange": "পৃষ্ঠা ৭৮-৮৩"
         },
         {
           "id": "c3-m-u8",
-          "name": "অধ্যায় ৮: ভগ্নাংশ",
-          "description": "প্রকৃত ভগ্নাংশ, সমহর ভগ্নাংশের তুলনা, যোগ ও বিয়োগ",
           "unitNumber": 8,
-          "lessons": [
-            {
-              "id": "c3-m-l14",
-              "name": "ভগ্নাংশের ধারণা ও সমহর ভগ্নাংশ",
-              "description": "লব ও হরের পরিচয় এবং চিত্রের সাহায্যে ভগ্নাংশ"
-            },
-            {
-              "id": "c3-m-l15",
-              "name": "ভগ্নাংশের যোগ ও বিয়োগ",
-              "description": "সমহর ভগ্নাংশের সাধারণ যোগ ও বিয়োগ"
-            }
-          ]
+          "name": "অধ্যায় ৮: যোগ, বিয়োগ, গুণ ও ভাগসংক্রান্ত সমস্যা (পৃ. ৮৪-৯০)",
+          "description": "চার প্রক্রিয়া সমন্বিত দৈনন্দিন জীবনের সমস্যার সমাধান",
+          "pageRange": "পৃষ্ঠা ৮৪-৯০"
         },
         {
           "id": "c3-m-u9",
-          "name": "অধ্যায় ৯: পরিমাপ (দৈর্ঘ্য, ওজন, তরল ও সময়)",
-          "description": "মিটার, সেন্টিমিটার, কিলোগ্রাম, গ্রাম, লিটার, দিন ও ঘণ্টার সমস্যা",
           "unitNumber": 9,
-          "lessons": [
-            {
-              "id": "c3-m-l16",
-              "name": "দৈর্ঘ্য, ওজন ও তরলের পরিমাপ",
-              "description": "১ মিটার = ১০০ সেমি, ১ কেজি = ১০০০ গ্রাম, ১ লিটার = ১০০০ মিলি"
-            },
-            {
-              "id": "c3-m-l17",
-              "name": "সময় ও ক্যালেন্ডার",
-              "description": "ঘণ্টা-মিনিটের হিসাব, ১ দিন = ২৪ ঘণ্টা, ১ বছর = ৩৬৫ দিন"
-            }
-          ]
+          "name": "অধ্যায় ৯: ভগ্নাংশ (পৃ. ৯১-১০৬)",
+          "description": "লব, হর, সমতুল ভগ্নাংশ ও ভগ্নাংশের তুলনা, যোগ-বিয়োগ",
+          "pageRange": "পৃষ্ঠা ৯১-১০৬"
         },
         {
           "id": "c3-m-u10",
-          "name": "অধ্যায় ১০: জ্যামিতি (বিন্দু, রেখা, কোণ, ত্রিভুজ ও বৃত্ত)",
-          "description": "জ্যামিতিক আকৃতি অঙ্কন, সংজ্ঞা ও বৈশিষ্ট্য",
           "unitNumber": 10,
-          "lessons": [
-            {
-              "id": "c3-m-l18",
-              "name": "বিন্দু, রেখা ও তল",
-              "description": "রেখা, রেখাংশ ও রশ্মির ধারণা"
-            },
-            {
-              "id": "c3-m-l19",
-              "name": "কোণ: সমকোণ, সূক্ষ্মকোণ ও স্থূলকোণ",
-              "description": "সমকোণ (৯০°) এবং চাঁদা ছাড়াই কোণ শনাক্তকরণ"
-            },
-            {
-              "id": "c3-m-l20",
-              "name": "ত্রিভুজ, চতুর্ভুজ ও বৃত্ত",
-              "description": "চিত্রসহ সংজ্ঞা ও ৩টি করে বৈশিষ্ট্য লিখন"
-            }
-          ]
+          "name": "অধ্যায় ১০: বাংলাদেশি মুদ্রা (পৃ. ১০৭-১১৭)",
+          "description": "টাকা ও পয়সার রূপান্তর, যোগ ও বিয়োগ",
+          "pageRange": "পৃষ্ঠা ১০৭-১১৭"
+        },
+        {
+          "id": "c3-m-u11",
+          "unitNumber": 11,
+          "name": "অধ্যায় ১১: পরিমাপ (পৃ. ১১৮-১৩২)",
+          "description": "দৈর্ঘ্য, ওজন, তরলের আয়তন এবং সময় পরিমাপ",
+          "pageRange": "পৃষ্ঠা ১১৮-১৩২"
+        },
+        {
+          "id": "c3-m-u12",
+          "unitNumber": 12,
+          "name": "অধ্যায় ১২: জ্যামিতি (পৃ. ১৩৩-১৪৮)",
+          "description": "বিন্দু, রেখা, রেখাংশ, রশ্মি, কোণ, ত্রিভুজ ও চতুর্ভুজ",
+          "pageRange": "পৃষ্ঠা ১৩৩-১৪৮"
+        },
+        {
+          "id": "c3-m-u13",
+          "unitNumber": 13,
+          "name": "অধ্যায় ১৩: উপাত্ত সংগ্রহ ও বিন্যস্তকরণ (পৃ. ১৪৯-১৫৬)",
+          "description": "উপাত্ত সংগ্রহ, ট্যালি চিহ্ন ও স্তম্ভলেখ",
+          "pageRange": "পৃষ্ঠা ১৪৯-১৫৬"
         }
       ]
     },
@@ -2429,177 +1811,80 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
       "chapters": [
         {
           "id": "c3-s-ch1",
-          "unitNumber": 1,
-          "name": "অধ্যায় ১: আমাদের পরিবেশ",
-          "description": "পরিবেশের বিভিন্ন উপাদান, প্রাকৃতিক ও মানুষের তৈরি পরিবেশ",
-          "lessons": [
-            {
-              "id": "c3-s-ch1-l1",
-              "name": "পরিবেশের উপাদান: জীব ও জড়",
-              "description": "জীব ও জড় উপাদানের পরিচয় ও বৈশিষ্ট্য"
-            },
-            {
-              "id": "c3-s-ch1-l2",
-              "name": "প্রাকৃতিক পরিবেশ ও সামাজিক পরিবেশ",
-              "description": "প্রকৃতির সৃষ্টি উপাদান ও মানুষের তৈরি উপাদানের পারস্পরিক সম্পর্ক"
-            }
-          ]
+          "chapterNumber": 1,
+          "name": "অধ্যায় ১: উদ্ভিদ পরিচিতি (পৃ. ১-১০)",
+          "description": "মূল, কাণ্ড, পাতা ও ফুল অনুযায়ী বিভিন্ন উদ্ভিদের শ্রেণিবিভাগ",
+          "pageRange": "পৃষ্ঠা ১-১০"
         },
         {
           "id": "c3-s-ch2",
-          "unitNumber": 2,
-          "name": "অধ্যায় ২: জীব ও জড়",
-          "description": "উদ্ভিদ ও প্রাণীর বৈশিষ্ট্য এবং প্রাণীর শ্রেণিবিন্যাস",
-          "lessons": [
-            {
-              "id": "c3-s-ch2-l1",
-              "name": "জীব ও জড়ের মধ্যে পার্থক্য",
-              "description": "জীবের বৃদ্ধি, চলন, খাদ্য গ্রহণ ও জড়ের বৈশিষ্ট্য"
-            },
-            {
-              "id": "c3-s-ch2-l2",
-              "name": "উদ্ভিদ ও প্রাণী",
-              "description": "উদ্ভিদ ও প্রাণীর পারস্পরিক পার্থক্য ও নির্ভরশীলতা"
-            },
-            {
-              "id": "c3-s-ch2-l3",
-              "name": "উদ্ভিদের বিভিন্ন অংশ",
-              "description": "মূল, কাণ্ড, পাতা, ফুল ও ফলের কাজ"
-            },
-            {
-              "id": "c3-s-ch2-l4",
-              "name": "মেরুদণ্ডী ও অমেরুদণ্ডী প্রাণী",
-              "description": "মাছ, উভচর, সরীসৃপ, পাখি ও স্তন্যপায়ী প্রাণী"
-            }
-          ]
+          "chapterNumber": 2,
+          "name": "অধ্যায় ২: প্রাণী পরিচিতি (পৃ. ১১-২২)",
+          "description": "মেরুদণ্ডী ও অমেরুদণ্ডী প্রাণীর বৈশিষ্ট্য ও পরিচিতি",
+          "pageRange": "পৃষ্ঠা ১১-২২"
         },
         {
           "id": "c3-s-ch3",
-          "unitNumber": 3,
-          "name": "অধ্যায় ৩: বিভিন্ন ধরনের পদার্থ",
-          "description": "পদার্থের সাধারণ বৈশিষ্ট্য ও তিন অবস্থা",
-          "lessons": [
-            {
-              "id": "c3-s-ch3-l1",
-              "name": "পদার্থের বৈশিষ্ট্য",
-              "description": "ওজন, আয়তন ও আকার ধারণের বৈশিষ্ট্য"
-            },
-            {
-              "id": "c3-s-ch3-l2",
-              "name": "পদার্থের তিন অবস্থা (কঠিন, তরল ও বায়বীয়)",
-              "description": "বরফ, পানি ও জলীয় বাষ্পের তুলনামূলক রূপ"
-            },
-            {
-              "id": "c3-s-ch3-l3",
-              "name": "তাপের প্রভাবে পদার্থের রূপান্তর",
-              "description": "গলন, বাষ্পীভবন ও ঘনীভবন প্রক্রিয়া"
-            }
-          ]
+          "chapterNumber": 3,
+          "name": "অধ্যায় ৩: সুস্বাস্থ্যের জন্য খাদ্য (পৃ. ২৩-৩৮)",
+          "description": "খাদ্যের উপাদান, সুষম খাদ্য ও মৌসুমি ফল-সবজি",
+          "pageRange": "পৃষ্ঠা ২৩-৩৮"
         },
         {
           "id": "c3-s-ch4",
-          "unitNumber": 4,
-          "name": "অধ্যায় ৪: পানি",
-          "description": "পানির উৎস, নিরাপদ পানি ও পানি বিশুদ্ধকরণ",
-          "lessons": [
-            {
-              "id": "c3-s-ch4-l1",
-              "name": "পানির উৎস ও দৈনন্দিন ব্যবহার",
-              "description": "বৃষ্টি, নদী, পুকুর ও ভূগর্ভস্থ পানির ব্যবহার"
-            },
-            {
-              "id": "c3-s-ch4-l2",
-              "name": "নিরাপদ পানি ও দূষিত পানি",
-              "description": "জীবাণুযুক্ত পানি ও পানিবাহিত রোগের কারণ"
-            },
-            {
-              "id": "c3-s-ch4-l3",
-              "name": "পানি বিশুদ্ধকরণ ও সংরক্ষণ",
-              "description": "২০ মিনিট ফোটানো, থিতানো, ছাঁকন ও অপচয় রোধ"
-            }
-          ]
+          "chapterNumber": 4,
+          "name": "অধ্যায় ৪: পদার্থ (পৃ. ৩৯-৫৮)",
+          "description": "কঠিন, তরল ও বায়বীয় পদার্থের বৈশিষ্ট্য ও অবস্থা পরিবর্তন",
+          "pageRange": "পৃষ্ঠা ৩৯-৫৮"
         },
         {
           "id": "c3-s-ch5",
-          "unitNumber": 5,
-          "name": "অধ্যায় ৫: মাটি",
-          "description": "মাটির উপাদান ও প্রকারভেদ",
-          "lessons": [
-            {
-              "id": "c3-s-ch5-l1",
-              "name": "মাটির উপাদান ও বৈশিষ্ট্য",
-              "description": "বালু, পলি, কাদা ও হিউমাসের অনুপাত"
-            },
-            {
-              "id": "c3-s-ch5-l2",
-              "name": "মাটির প্রকারভেদ (বেলে, এঁটেল ও দোআঁশ)",
-              "description": "কণার আকার ও পানি ধারণ ক্ষমতার তুলনা"
-            },
-            {
-              "id": "c3-s-ch5-l3",
-              "name": "ফসল চাষে উপযুক্ত মাটি",
-              "description": "কোন মাটিতে কোন ফসল ভালো জন্মে"
-            }
-          ]
+          "chapterNumber": 5,
+          "name": "অধ্যায় ৫: শক্তি (পৃ. ৫৯-৬৮)",
+          "description": "তাপ, আলো, শব্দ ও বিদ্যুৎ শক্তির উৎস ও ব্যবহার",
+          "pageRange": "পৃষ্ঠা ৫৯-৬৮"
         },
         {
           "id": "c3-s-ch6",
-          "unitNumber": 6,
-          "name": "অধ্যায় ৬: বায়ু",
-          "description": "বায়ুর উপাদান, গুরুত্ব ও বায়ুদূষণ",
-          "lessons": [
-            {
-              "id": "c3-s-ch6-l1",
-              "name": "বায়ুর উপস্থিতি ও ব্যবহার",
-              "description": "শ্বাসকার্য, ফুটবল, গাড়ির টায়ার ও উইন্ডমিলে বায়ু"
-            },
-            {
-              "id": "c3-s-ch6-l2",
-              "name": "বায়ুর বিভিন্ন গ্যাস",
-              "description": "অক্সিজেন, কার্বন ডাই-অক্সাইড ও নাইট্রোজেনের কাজ"
-            },
-            {
-              "id": "c3-s-ch6-l3",
-              "name": "বায়ুদূষণ ও এর প্রতিকার",
-              "description": "কালো ধোঁয়া রোধ ও নির্মল বায়ু রক্ষা"
-            }
-          ]
+          "chapterNumber": 6,
+          "name": "অধ্যায় ৬: বস্তুর উপর বলের প্রভাব (পৃ. ৬৯-৭৯)",
+          "description": "ধাক্কা ও টান এবং বল প্রয়োগে বস্তুর গতি ও আকৃতির পরিবর্তন",
+          "pageRange": "পৃষ্ঠা ৬৯-৭৯"
         },
         {
           "id": "c3-s-ch7",
-          "unitNumber": 7,
-          "name": "অধ্যায় ৭: খাদ্য ও পুষ্টি",
-          "description": "খাদ্যের উপাদান ও সুষম খাদ্যের তালিকা",
-          "lessons": [
-            {
-              "id": "c3-s-ch7-l1",
-              "name": "খাদ্যের প্রয়োজনীয়তা ও পুষ্টি উপাদান",
-              "description": "শর্করা, আমিষ, স্নেহ, ভিটামিন ও খনিজ লবণ"
-            },
-            {
-              "id": "c3-s-ch7-l2",
-              "name": "সুষম খাদ্য তালিকা ও ঘাটতিজনিত রোগ",
-              "description": "রাতকানা, স্কার্ভি ও রিকেটস প্রতিরোধ"
-            }
-          ]
+          "chapterNumber": 7,
+          "name": "অধ্যায় ৭: পানি (পৃ. ৮০-৯৪)",
+          "description": "পানির উৎস, নিরাপদ ও দূষিত পানি, পানি শোধন ও সংরক্ষণ",
+          "pageRange": "পৃষ্ঠা ৮০-৯৪"
         },
         {
           "id": "c3-s-ch8",
-          "unitNumber": 8,
-          "name": "অধ্যায় ৮: স্বাস্থ্যবিধি ও শক্তি",
-          "description": "ব্যক্তিগত স্বাস্থ্যরক্ষা এবং শক্তি ও প্রযুক্তির ব্যবহার",
-          "lessons": [
-            {
-              "id": "c3-s-ch8-l1",
-              "name": "ব্যক্তিগত পরিচ্ছন্নতা ও রোগ প্রতিরোধ",
-              "description": "নিয়মিত হাত ধোয়া ও দাঁত মাজা"
-            },
-            {
-              "id": "c3-s-ch8-l2",
-              "name": "শক্তি ও প্রযুক্তির সাধারণ ধারণা",
-              "description": "আলো, তাপ ও বিদ্যুৎ শক্তির প্রয়োজনীয়তা"
-            }
-          ]
+          "chapterNumber": 8,
+          "name": "অধ্যায় ৮: মাটি (পৃ. ৯৫-১১০)",
+          "description": "বেলে, দোআঁশ ও এঁটেল মাটির বৈশিষ্ট্য ও ফসল উৎপাদন",
+          "pageRange": "পৃষ্ঠা ৯৫-১১০"
+        },
+        {
+          "id": "c3-s-ch9",
+          "chapterNumber": 9,
+          "name": "অধ্যায় ৯: জীবনের জন্য সূর্য (পৃ. ১১১-১২১)",
+          "description": "সৌরশক্তি, আলো-তাপ ও উদ্ভিদ-প্রাণীর জীবনে সূর্যের ভূমিকা",
+          "pageRange": "পৃষ্ঠা ১১১-১২১"
+        },
+        {
+          "id": "c3-s-ch10",
+          "chapterNumber": 10,
+          "name": "অধ্যায় ১০: প্রযুক্তির সঙ্গে পরিচয় (পৃ. ১২২-১৩২)",
+          "description": "কৃষি, শিক্ষা, চিকিৎসা ও যাতায়াতে ব্যবহৃত প্রাথমিক প্রযুক্তি",
+          "pageRange": "পৃষ্ঠা ১২২-১৩২"
+        },
+        {
+          "id": "c3-s-ch11",
+          "chapterNumber": 11,
+          "name": "অধ্যায় ১১: তথ্য ও যোগাযোগ (পৃ. ১৩৩-১৪৪)",
+          "description": "তথ্য সংগ্রহ, সংরক্ষণ ও যোগাযোগ মাধ্যমের সঠিক ব্যবহার",
+          "pageRange": "পৃষ্ঠা ১৩৩-১৪৪"
         }
       ]
     },
@@ -2609,129 +1894,87 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
       "chapters": [
         {
           "id": "c3-bgs-ch1",
-          "unitNumber": 1,
-          "name": "অধ্যায় ১: প্রাকৃতিক ও সামাজিক পরিবেশ",
-          "description": "প্রাকৃতিক বৈচিত্র্য এবং সমাজের উপাদান",
-          "lessons": [
-            {
-              "id": "c3-bgs-ch1-l1",
-              "name": "প্রাকৃতিক পরিবেশের বৈচিত্র্য",
-              "description": "গাছপালা, নদীনালা, পাহাড় ও পশুপাখির ভূমিকা"
-            },
-            {
-              "id": "c3-bgs-ch1-l2",
-              "name": "সামাজিক পরিবেশের উপাদান",
-              "description": "বাড়িঘর, বিদ্যালয়, খেলার মাঠ ও রাস্তাঘাট"
-            }
-          ]
+          "chapterNumber": 1,
+          "name": "অধ্যায় ১: আমাদের পরিবেশ (পৃ. ১-১১)",
+          "description": "প্রাকৃতিক ও সামাজিক পরিবেশের উপাদান ও সংরক্ষণ",
+          "pageRange": "পৃষ্ঠা ১-১১"
         },
         {
           "id": "c3-bgs-ch2",
-          "unitNumber": 2,
-          "name": "অধ্যায় ২: মিলেমিশে থাকা",
-          "description": "পরিবার ও সহপাঠীদের সাথে সহযোগিতাপূর্ণ আচরণ",
-          "lessons": [
-            {
-              "id": "c3-bgs-ch2-l1",
-              "name": "পরিবারে পরস্পরের সহযোগিতা",
-              "description": "মা-বাবাকে সাহায্য করা ও ছোটদের স্নেহ করা"
-            },
-            {
-              "id": "c3-bgs-ch2-l2",
-              "name": "সহপাঠীদের প্রতি আচরণ ও বিশেষ চাহিদাসম্পন্ন শিশু",
-              "description": "শ্রেণিকক্ষে বন্ধুত্ব ও সহায়তা"
-            }
-          ]
+          "chapterNumber": 2,
+          "name": "অধ্যায় ২: আমরা সবাই মানুষ (পৃ. ১২-২০)",
+          "description": "বিভিন্ন শ্রেণি-পেশা ও বিশেষ চাহিদাসম্পন্ন মানুষের প্রতি শ্রদ্ধা ও মিলেমিশে থাকা",
+          "pageRange": "পৃষ্ঠা ১২-২০"
         },
         {
           "id": "c3-bgs-ch3",
-          "unitNumber": 3,
-          "name": "অধ্যায় ৩: আমাদের অধিকার ও দায়িত্ব",
-          "description": "মৌলিক অধিকার ও সমাজের প্রতি নাগরিক দায়িত্ব",
-          "lessons": [
-            {
-              "id": "c3-bgs-ch3-l1",
-              "name": "শিশুর মৌলিক অধিকারসমূহ",
-              "description": "খাদ্য, বস্ত্র, শিক্ষা, চিকিৎসা ও নিরাপত্তার অধিকার"
-            },
-            {
-              "id": "c3-bgs-ch3-l2",
-              "name": "পরিবার ও বিদ্যালয়ের প্রতি দায়িত্ব",
-              "description": "নিয়মকানুন মেনে চলা ও সম্পদ রক্ষা"
-            }
-          ]
+          "chapterNumber": 3,
+          "name": "অধ্যায় ৩: আমাদের ইতিহাস (পৃ. ২১-৩৪)",
+          "description": "১৯৫২ সালের ভাষা আন্দোলন, ১৯৭১ সালের মহান মুক্তিযুদ্ধ ও ২০২৪-এর গণঅভ্যুত্থান",
+          "pageRange": "পৃষ্ঠা ২১-৩৪"
         },
         {
           "id": "c3-bgs-ch4",
-          "unitNumber": 4,
-          "name": "অধ্যায় ৪: সমাজের বিভিন্ন পেশা",
-          "description": "উৎপাদনমূলক ও সেবামূলক বিভিন্ন পেশা",
-          "lessons": [
-            {
-              "id": "c3-bgs-ch4-l1",
-              "name": "যারা উৎপাদন করেন (কৃষক ও জেলে)",
-              "description": "খাদ্য ও মাছ উৎপাদনের গুরুত্ব"
-            },
-            {
-              "id": "c3-bgs-ch4-l2",
-              "name": "যারা তৈরি করেন ও সেবা দেন",
-              "description": "তাঁতি, কামার, কুমার, শিক্ষক, ডাক্তার ও চালক"
-            }
-          ]
+          "chapterNumber": 4,
+          "name": "অধ্যায় ৪: আমাদের সংস্কৃতি (পৃ. ৩৫-৪১)",
+          "description": "বাংলাদেশের ঐতিহ্যবাহী উৎসব, পোশাক, খাদ্য ও লোকসংস্কৃতি",
+          "pageRange": "পৃষ্ঠা ৩৫-৪১"
         },
         {
           "id": "c3-bgs-ch5",
-          "unitNumber": 5,
-          "name": "অধ্যায় ৫: মানুষের ভালো গুণ",
-          "description": "নৈতিক চরিত্র, সত্যবাদিতা ও পরোপকার",
-          "lessons": [
-            {
-              "id": "c3-bgs-ch5-l1",
-              "name": "ভালো মানুষের বৈশিষ্ট্য",
-              "description": "সত্য বলা, বড়দের সম্মান করা ও প্রতিশ্রুতি রক্ষা"
-            },
-            {
-              "id": "c3-bgs-ch5-l2",
-              "name": "বিপদে অন্যের পাশে দাঁড়ানো",
-              "description": "সহমর্মিতা ও নিঃস্বার্থ সাহায্য"
-            }
-          ]
+          "chapterNumber": 5,
+          "name": "অধ্যায় ৫: মহাদেশ ও মহাসাগর (পৃ. ৪২-৫২)",
+          "description": "পৃথিবীর ৭টি মহাদেশ ও ৫টি মহাসাগর পরিচিতি ও মানচিত্র",
+          "pageRange": "পৃষ্ঠা ৪২-৫২"
         },
         {
           "id": "c3-bgs-ch6",
-          "unitNumber": 6,
-          "name": "অধ্যায় ৬: সামাজিক পরিবেশের উন্নয়ন ও ট্রাফিক নিয়ম",
-          "description": "পরিচ্ছন্নতা এবং সড়কে নিরাপদ চলাচল",
-          "lessons": [
-            {
-              "id": "c3-bgs-ch6-l1",
-              "name": "বিদ্যালয় ও পরিবেশ পরিচ্ছন্ন রাখা",
-              "description": "ডাস্টবিনের ব্যবহার ও বৃক্ষরোপণ"
-            },
-            {
-              "id": "c3-bgs-ch6-l2",
-              "name": "সড়কে ট্রাফিক নিয়ম ও নিরাপত্তা",
-              "description": "জেব্রা ক্রসিং, ফুটপাত, ওভারব্রিজ ও বাতির সংকেত"
-            }
-          ]
+          "chapterNumber": 6,
+          "name": "অধ্যায় ৬: পরিবার ও বিদ্যালয়ে শিশুর ভূমিকা (পৃ. ৫৩-৬১)",
+          "description": "পরিবার ও বিদ্যালয়ের কাজে সহায়তা এবং পরিচ্ছন্নতা রক্ষা",
+          "pageRange": "পৃষ্ঠা ৫৩-৬১"
         },
         {
           "id": "c3-bgs-ch7",
-          "unitNumber": 7,
-          "name": "অধ্যায় ৭: আমাদের ইতিহাস ও জাতীয় ঐতিহ্য",
-          "description": "জাতীয় প্রতীক, জাতীয় দিবস ও উৎসব",
-          "lessons": [
-            {
-              "id": "c3-bgs-ch7-l1",
-              "name": "আমাদের জাতীয় দিবসসমূহ",
-              "description": "২৬ মার্চ স্বাধীনতা দিবস ও ১৬ ডিসেম্বর বিজয় দিবস"
-            },
-            {
-              "id": "c3-bgs-ch7-l2",
-              "name": "জাতীয় পতাকা ও জাতীয় সঙ্গীত",
-              "description": "পতাকার অনুপাত, রং ও কবির পরিচয়"
-            }
-          ]
+          "chapterNumber": 7,
+          "name": "অধ্যায় ৭: শিশু অধিকার ও নিরাপত্তা (পৃ. ৬২-৭১)",
+          "description": "শিশুর মৌলিক অধিকার, রাস্তা পারাপার ও ব্যক্তিগত নিরাপত্তা",
+          "pageRange": "পৃষ্ঠা ৬২-৭১"
+        },
+        {
+          "id": "c3-bgs-ch8",
+          "chapterNumber": 8,
+          "name": "অধ্যায় ৮: নৈতিক ও মানবিক গুণ (পৃ. ৭২-৭৭)",
+          "description": "সত্যবাদিতা, সততা, বড়দের সম্মান ও পরোপকার",
+          "pageRange": "পৃষ্ঠা ৭২-৭৭"
+        },
+        {
+          "id": "c3-bgs-ch9",
+          "chapterNumber": 9,
+          "name": "অধ্যায় ৯: আমাদের দেশ (পৃ. ৭৮-৮৯)",
+          "description": "বাংলাদেশের ভৌগোলিক অবস্থান, প্রধান নদ-নদী, কৃষিজ ও বনজ সম্পদ",
+          "pageRange": "পৃষ্ঠা ৭৮-৮৯"
+        },
+        {
+          "id": "c3-bgs-ch10",
+          "chapterNumber": 10,
+          "name": "অধ্যায় ১০: বিভিন্ন পেশা (পৃ. ৯০-৯৯)",
+          "description": "কৃষক, শ্রমিক, শিক্ষক, চিকিৎসক, কারিগর ও সেবামূলক পেশার মর্যাদা",
+          "pageRange": "পৃষ্ঠা ৯০-৯৯"
+        },
+        {
+          "id": "c3-bgs-ch11",
+          "chapterNumber": 11,
+          "name": "অধ্যায় ১১: টাকার ব্যবহার (পৃ. ১০০-১০৪)",
+          "description": "টাকার প্রয়োজনীয়তা, মিতব্যয়িতা ও সঞ্চয়ের অভ্যাস",
+          "pageRange": "পৃষ্ঠা ১০০-১০৪"
+        },
+        {
+          "id": "c3-bgs-ch12",
+          "chapterNumber": 12,
+          "name": "অধ্যায় ১২: জরুরি পরিস্থিতি মোকাবিলা (পৃ. ১০৫-১১০)",
+          "description": "বন্যা, ঘূর্ণিঝড় ও অগ্নিকাণ্ডের মতো দুর্যোগে করণীয় ও সতর্কতা",
+          "pageRange": "পৃষ্ঠা ১০৫-১১০"
         }
       ]
     },
@@ -2816,10 +2059,120 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "pageRange": "পৃষ্ঠা ৭১-৯১"
         }
       ]
+    },
+    {
+      "subjectKey": "buddhist",
+      "subjectName": "বৌদ্ধধর্ম ও নৈতিক শিক্ষা",
+      "chapters": [
+        {
+          "id": "c3-bud-ch1",
+          "chapterNumber": 1,
+          "name": "প্রথম অধ্যায়: সিদ্ধার্থ গৌতমের গৃহত্যাগ ও বুদ্ধত্ব লাভ (পৃ. ১-১০)",
+          "description": "চার নিমিত্ত দর্শন, গৃহত্যাগ, কঠোর সাধনা ও বোধিজ্ঞান লাভ",
+          "pageRange": "পৃষ্ঠা ১-১০"
+        },
+        {
+          "id": "c3-bud-ch2",
+          "chapterNumber": 2,
+          "name": "দ্বিতীয় অধ্যায়: ত্রিপিটক পরিচয় (পৃ. ১১-১৮)",
+          "description": "বিনয়, সূত্র ও অভিধর্ম পিটকের সংক্ষিপ্ত পরিচিতি",
+          "pageRange": "পৃষ্ঠা ১১-১৮"
+        },
+        {
+          "id": "c3-bud-ch3",
+          "chapterNumber": 3,
+          "name": "তৃতীয় অধ্যায়: বন্দনা (পৃ. ১৯-২৪)",
+          "description": "ত্রিরত্ন (বুদ্ধ, ধর্ম, সংঘ) বন্দনা ও পুণ্য অনুমোদন",
+          "pageRange": "পৃষ্ঠা ১৯-২৪"
+        },
+        {
+          "id": "c3-bud-ch4",
+          "chapterNumber": 4,
+          "name": "চতুর্থ অধ্যায়: পঞ্চশীল (পৃ. ২৫-৩২)",
+          "description": "পাঁচটি মৌলিক নৈতিক শীল ও দৈনন্দিন জীবনে পালন",
+          "pageRange": "পৃষ্ঠা ২৫-৩২"
+        },
+        {
+          "id": "c3-bud-ch5",
+          "chapterNumber": 5,
+          "name": "পঞ্চম অধ্যায়: সংঘদান (পৃ. ৩৩-৪০)",
+          "description": "সংঘদানের তাৎপর্য, পুণ্যফল ও দানশীলতা",
+          "pageRange": "পৃষ্ঠা ৩৩-৪০"
+        },
+        {
+          "id": "c3-bud-ch6",
+          "chapterNumber": 6,
+          "name": "ষষ্ঠ অধ্যায়: আদর্শ জীবনচরিত (পৃ. ৪১-৪৮)",
+          "description": "বিশাখা, অনাথপিণ্ডিক ও আদর্শ মহাপুরুষদের জীবনী",
+          "pageRange": "পৃষ্ঠা ৪১-৪৮"
+        },
+        {
+          "id": "c3-bud-ch7",
+          "chapterNumber": 7,
+          "name": "সপ্তম অধ্যায়: পূজা ও উৎসব (পৃ. ৪৯-৫৮)",
+          "description": "বুদ্ধ পূর্ণিমা, আষাঢ়ী পূর্ণিমা ও প্রবারণা পূর্ণিমা উদযাপন",
+          "pageRange": "পৃষ্ঠা ৪৯-৫৮"
+        },
+        {
+          "id": "c3-bud-ch8",
+          "chapterNumber": 8,
+          "name": "অষ্টম অধ্যায়: তীর্থস্থান (পৃ. ৫৯-৭০)",
+          "description": "লুম্বিনী, বুদ্ধগয়া, সারনাথ ও কুশীনগরের পবিত্র তীর্থস্থান",
+          "pageRange": "পৃষ্ঠা ৫৯-৭০"
+        },
+        {
+          "id": "c3-bud-ch9",
+          "chapterNumber": 9,
+          "name": "নবম অধ্যায়: জাতকে জীব ও প্রকৃতি (পৃ. ৭১-৮৭)",
+          "description": "জাতকের গল্পের মাধ্যমে প্রাণীপ্রেম ও প্রকৃতি সংরক্ষণ শিক্ষা",
+          "pageRange": "পৃষ্ঠা ৭১-৮৭"
+        }
+      ]
+    },
+    {
+      "subjectKey": "christian",
+      "subjectName": "খ্রিষ্টধর্ম ও নৈতিক শিক্ষা",
+      "chapters": [
+        {
+          "id": "c3-chr-ch1",
+          "chapterNumber": 1,
+          "name": "প্রথম অধ্যায়: সিনাই পর্বতে ঈশ্বরের দশ আজ্ঞা (পৃ. ১-২০)",
+          "description": "মোশির মাধ্যমে প্রদত্ত ঈশ্বরের দশ আজ্ঞা, উপাসনা, বিশ্রামবার ও পিতামাতার সম্মান",
+          "pageRange": "পৃষ্ঠা ১-২০"
+        },
+        {
+          "id": "c3-chr-ch2",
+          "chapterNumber": 2,
+          "name": "দ্বিতীয় অধ্যায়: যীশুর কর্মজীবন (পৃ. ২১-৪০)",
+          "description": "যীশুর প্রচার কাজ, শিক্ষাজীবন, আরোগ্যদান ও পরিত্রাতা রূপ",
+          "pageRange": "পৃষ্ঠা ২১-৪০"
+        },
+        {
+          "id": "c3-chr-ch3",
+          "chapterNumber": 3,
+          "name": "তৃতীয় অধ্যায়: পরোপকার ও শ্রদ্ধাবোধ (পৃ. ৪১-৬৮)",
+          "description": "সেবামূলক কাজ, পারিবারিক ও সর্বজনীন শ্রদ্ধাবোধ",
+          "pageRange": "পৃষ্ঠা ৪১-৬৮"
+        },
+        {
+          "id": "c3-chr-ch4",
+          "chapterNumber": 4,
+          "name": "চতুর্থ অধ্যায়: প্রার্থনা ও বিশ্বশান্তি (পৃ. ৬৯-৮৮)",
+          "description": "প্রার্থনার গুরুত্ব ও বিশ্বজুড়ে শান্তি-সম্প্রীতি প্রতিষ্ঠা",
+          "pageRange": "পৃষ্ঠা ৬৯-৮৮"
+        },
+        {
+          "id": "c3-chr-ch5",
+          "chapterNumber": 5,
+          "name": "পঞ্চম অধ্যায়: মানুষ, প্রকৃতি ও জীবজগৎ (পৃ. ৮৯-১০৬)",
+          "description": "ঈশ্বরের সৃষ্ট প্রকৃতি, প্রাণী ও পরিবেশের যত্ন নেওয়া",
+          "pageRange": "পৃষ্ঠা ৮৯-১০৬"
+        }
+      ]
     }
   ],
-"class-4": [
-        {
+  "class-4": [
+    {
       "subjectKey": "bangla",
       "subjectName": "বাংলা",
       "chapters": [
@@ -2986,7 +2339,7 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
         }
       ]
     },
-{
+    {
       "subjectKey": "english",
       "subjectName": "English",
       "chapters": [
@@ -5083,211 +4436,73 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
       "chapters": [
         {
           "id": "c5-m-u1",
-          "name": "অধ্যায় ১: গুণ ও ভাগ",
-          "description": "তিন ও চার অঙ্কের গুণ, সহজ পদ্ধতিতে গুণ এবং ভাজ্য-ভাজকের সম্পর্ক",
           "unitNumber": 1,
-          "lessons": [
-            {
-              "id": "c5-m-l1",
-              "name": "সহজ পদ্ধতিতে গুণ ও সাধারণ গুণ",
-              "description": "১০০ বা ১০০০ এর নিকটবর্তী সংখ্যার সহজ গুণ"
-            },
-            {
-              "id": "c5-m-l2",
-              "name": "ভাগ ও নিঃশেষে বিভাজ্যতার সম্পর্ক",
-              "description": "ভাজ্য = ভাজক × ভাগফল + ভাগশেষ এবং ভাগ সমস্যা"
-            }
-          ]
+          "name": "অধ্যায় ১: গুণ ও ভাগ (পৃ. ১-১৬)",
+          "description": "তিন ও চার অঙ্কের সংখ্যার গুণ-ভাগ এবং চার প্রক্রিয়াসংক্রান্ত সমস্যা",
+          "pageRange": "পৃষ্ঠা ১-১৬"
         },
         {
           "id": "c5-m-u2",
-          "name": "অধ্যায় ২: চার প্রক্রিয়া সম্পর্কিত সমস্যাবলী",
-          "description": "বন্ধনী ব্যবহারের নিয়ম (বদমাশ/BODMAS) এবং ঐকিক নিয়মের কাঠামোবদ্ধ সমাধান",
           "unitNumber": 2,
-          "lessons": [
-            {
-              "id": "c5-m-l3",
-              "name": "বন্ধনী ও চার প্রক্রিয়ার ক্রম",
-              "description": "প্রথম, দ্বিতীয় ও তৃতীয় বন্ধনীর হিসাবের নিয়ম"
-            },
-            {
-              "id": "c5-m-l4",
-              "name": "ঐকিক নিয়ম ও কাঠামোবদ্ধ সৃজনশীল সমস্যা",
-              "description": "১টি জিনিসের দাম বের করে একাধিক জিনিসের হিসাব"
-            }
-          ]
+          "name": "অধ্যায় ২: গাণিতিক বাক্য (পৃ. ১৭-৩০)",
+          "description": "অক্ষর প্রতীক ও খোলা বাক্য ব্যবহার করে সমস্যার সমাধান",
+          "pageRange": "পৃষ্ঠা ১৭-৩০"
         },
         {
           "id": "c5-m-u3",
-          "name": "অধ্যায় ৩: ল.সা.গু ও গ.সা.গু",
-          "description": "মৌলিক উৎপাদক, ইউক্লিডীয় পদ্ধতি এবং লসাগু-গসাগুর বাস্তব কাঠামোবদ্ধ সমস্যা",
           "unitNumber": 3,
-          "lessons": [
-            {
-              "id": "c5-m-l5",
-              "name": "মৌলিক উৎপাদক ও ইউক্লিডীয় পদ্ধতি",
-              "description": "লসাগু ও গসাগু নির্ণয়ের আধুনিক নিয়ম"
-            },
-            {
-              "id": "c5-m-l6",
-              "name": "ঘণ্টা বাজা ও ফল বণ্টনের সৃজনশীল সমস্যা",
-              "description": "বাস্তব জীবনের লসাগু ও গসাগুর কাঠামোবদ্ধ সমস্যা"
-            }
-          ]
+          "name": "অধ্যায় ৩: গুণিতক ও গুণনীয়ক (পৃ. ৩১-৪৮)",
+          "description": "মৌলিক উৎপাদক, ল.সা.গু. ও গ.সা.গু. নির্ণয় ও প্রয়োগ",
+          "pageRange": "পৃষ্ঠা ৩১-৪৮"
         },
         {
           "id": "c5-m-u4",
-          "name": "অধ্যায় ৪: সাধারণ ভগ্নাংশ",
-          "description": "ভগ্নাংশের গুণ, ভাগ, বিপরীত ভগ্নাংশ এবং কাঠামোবদ্ধ ডাকের অঙ্ক",
           "unitNumber": 4,
-          "lessons": [
-            {
-              "id": "c5-m-l7",
-              "name": "ভগ্নাংশের গুণ ও বিপরীত ভগ্নাংশ",
-              "description": "লঘিষ্ঠকরণ ও ভগ্নাংশের কাটাকাটি"
-            },
-            {
-              "id": "c5-m-l8",
-              "name": "ভগ্নাংশের ভাগ ও বাস্তব সমস্যা",
-              "description": "ভগ্নাংশ দিয়ে ভাগ ও জমি/সম্পত্তির অংশের হিসাব"
-            }
-          ]
+          "name": "অধ্যায় ৪: সাধারণ ভগ্নাংশ (পৃ. ৪৯-৬২)",
+          "description": "প্রকৃত, অপ্রকৃত, মিশ্র ভগ্নাংশ ও ভগ্নাংশের গুণ-ভাগ",
+          "pageRange": "পৃষ্ঠা ৪৯-৬২"
         },
         {
           "id": "c5-m-u5",
-          "name": "অধ্যায় ৫: দশমিক ভগ্নাংশ",
-          "description": "১০ ও ১০০ দ্বারা গুণ-ভাগ, পূর্ণ সংখ্যা দিয়ে দশমিকের গুণ-ভাগ ও বাস্তব সমস্যা",
           "unitNumber": 5,
-          "lessons": [
-            {
-              "id": "c5-m-l9",
-              "name": "দশমিকের গুণ ও ভাগ",
-              "description": "দশমিক সংখ্যার গুণ-ভাগ ও দশমিক বিন্দু সরানোর নিয়ম"
-            },
-            {
-              "id": "c5-m-l10",
-              "name": "দশমিকের কাঠামোবদ্ধ সৃজনশীল সমস্যা",
-              "description": "ওজন, দৈর্ঘ্য ও মূল্যের দশমিকের বাস্তব সমস্যা"
-            }
-          ]
+          "name": "অধ্যায় ৫: দশমিক ভগ্নাংশ (পৃ. ৬৩-৯০)",
+          "description": "দশমিক ভগ্নাংশের যোগ, বিয়োগ, গুণ ও ভাগ",
+          "pageRange": "পৃষ্ঠা ৬৩-৯০"
         },
         {
           "id": "c5-m-u6",
-          "name": "অধ্যায় ৬: গড়",
-          "description": "গড় নির্ণয়ের সূত্র, গড় = রাশিগুলোর যোগফল ÷ রাশির সংখ্যা এবং কাঠামোবদ্ধ সমস্যা",
           "unitNumber": 6,
-          "lessons": [
-            {
-              "id": "c5-m-l11",
-              "name": "গড় নির্ণয় ও প্রাথমিক নিয়ম",
-              "description": "সংখ্যার গড় বের করার মৌলিক সূত্র ও প্রয়োগ"
-            },
-            {
-              "id": "c5-m-l12",
-              "name": "বয়স ও নম্বরের কাঠামোবদ্ধ সমস্যা",
-              "description": "পিতা-পুত্রের বয়স ও পরীক্ষার নম্বরের গড় সমস্যা"
-            }
-          ]
+          "name": "অধ্যায় ৬: শতকরা (পৃ. ৯১-১০৪)",
+          "description": "শতকরা, লাভ-ক্ষতি ও সরল মুনাফা হিসাব",
+          "pageRange": "পৃষ্ঠা ৯১-১০৪"
         },
         {
           "id": "c5-m-u7",
-          "name": "অধ্যায় ৭: শতকরা ও সরল মুনাফা",
-          "description": "ভগ্নাংশ ও দশমিকে শতকরা রূপান্তর, লাভ-ক্ষতি, আসল ও বার্ষিক মুনাফার হিসাব",
           "unitNumber": 7,
-          "lessons": [
-            {
-              "id": "c5-m-l13",
-              "name": "শতকরার মৌলিক রূপান্তর",
-              "description": "ভগ্নাংশ থেকে শতকরা এবং শতকরা থেকে সাধারণ ভগ্নাংশ"
-            },
-            {
-              "id": "c5-m-l14",
-              "name": "লাভ ও ক্ষতি নির্ণয়",
-              "description": "ক্রয়মূল্য ও বিক্রয়মূল্যের ভিত্তিতে শতকরা লাভ বা ক্ষতি"
-            },
-            {
-              "id": "c5-m-l15",
-              "name": "সরল মুনাফা ও ব্যাংক হিসাব",
-              "description": "মুনাফা = (আসল × মুনাফার হার × সময়) ÷ ১০০"
-            }
-          ]
+          "name": "অধ্যায় ৭: গড় (পৃ. ১০৫-১১৪)",
+          "description": "রাশিগুলোর সমষ্টি ও গড় নির্ণয় সংক্রান্ত সমস্যা",
+          "pageRange": "পৃষ্ঠা ১০৫-১১৪"
         },
         {
           "id": "c5-m-u8",
-          "name": "অধ্যায় ৮: পরিমাপ ও ক্ষেত্রফল",
-          "description": "মেট্রিক এককাবলী, ত্রিভুজ ও চতুর্ভুজের ক্ষেত্রফল, সামান্তরিক ও ট্রাপিজিয়াম",
           "unitNumber": 8,
-          "lessons": [
-            {
-              "id": "c5-m-l16",
-              "name": "মেট্রিক একক ও ক্ষেত্রফলের সূত্র",
-              "description": "ত্রিভুজের ক্ষেত্রফল = (ভূমি × উচ্চতা) ÷ ২"
-            },
-            {
-              "id": "c5-m-l17",
-              "name": "সামান্তরিক ও ট্রাপিজিয়ামের ক্ষেত্রফল",
-              "description": "বাস্তব জমির ক্ষেত্রফল ও পরিধি নির্ণয়"
-            }
-          ]
+          "name": "অধ্যায় ৮: পরিমাপ (পৃ. ১১৫-১৪৮)",
+          "description": "দৈর্ঘ্য, ওজন, ক্ষেত্রফল (ত্রিভুজ, আয়ত, সামান্তরিক) ও সময় পরিমাপ",
+          "pageRange": "পৃষ্ঠা ১১৫-১৪৮"
         },
         {
           "id": "c5-m-u9",
-          "name": "অধ্যায় ৯: সময়",
-          "description": "আন্তর্জাতিক সময়রীতি (২৪ ঘণ্টার ঘড়ি), শতাব্দী, অধিবর্ষ ও সময় রূপান্তর",
           "unitNumber": 9,
-          "lessons": [
-            {
-              "id": "c5-m-l18",
-              "name": "২৪ ঘণ্টার ঘড়ি ও রূপান্তর",
-              "description": "অপরাহ্ন ৩:০০ মানে ১৫:০০ টা"
-            },
-            {
-              "id": "c5-m-l19",
-              "name": "শতাব্দী ও লিপ ইয়ারের সমস্যা",
-              "description": "কোন শতাব্দী চলছে ও অধিবর্ষের দিন গণনা"
-            }
-          ]
+          "name": "অধ্যায় ৯: জ্যামিতি (পৃ. ১৪৯-১৭০)",
+          "description": "আয়ত, বর্গ, সামান্তরিক, রম্বস, ট্রাপিজিয়াম ও বৃত্ত পরিচিতি",
+          "pageRange": "পৃষ্ঠা ১৪৯-১৭০"
         },
         {
           "id": "c5-m-u10",
-          "name": "অধ্যায় ১০: উপাত্ত বিন্যস্তকরণ",
-          "description": "শ্রেণিবিন্যাসকৃত উপাত্ত, জনসংখ্যা ঘনত্ব ও আয়তলেখ (Histogram) অঙ্কন",
           "unitNumber": 10,
-          "lessons": [
-            {
-              "id": "c5-m-l20",
-              "name": "জনসংখ্যা ঘনত্ব ও সারণি",
-              "description": "জনসংখ্যা ঘনত্ব = জনসংখ্যা ÷ আয়তন"
-            },
-            {
-              "id": "c5-m-l21",
-              "name": "আয়তলেখ (Histogram) অঙ্কন",
-              "description": "উপাত্ত থেকে আয়তলেখ আঁকা ও প্রশ্নের উত্তর"
-            }
-          ]
-        },
-        {
-          "id": "c5-m-u11",
-          "name": "অধ্যায় ১১: জ্যামিতি (চতুর্ভুজ ও বৃত্ত)",
-          "description": "সামান্তরিক, রম্বস, আয়ত, বর্গ, ট্রাপিজিয়াম ও বৃত্তের চিত্রসহ সংজ্ঞা ও ৩টি বৈশিষ্ট্য",
-          "unitNumber": 11,
-          "lessons": [
-            {
-              "id": "c5-m-l22",
-              "name": "সামান্তরিক ও রম্বস",
-              "description": "চিত্র অঙ্কন ও ৩টি করে প্রধান বৈশিষ্ট্য"
-            },
-            {
-              "id": "c5-m-l23",
-              "name": "আয়ত, বর্গ ও ট্রাপিজিয়াম",
-              "description": "চিত্রসহ সংজ্ঞা ও ৩টি করে বৈশিষ্ট্য"
-            },
-            {
-              "id": "c5-m-l24",
-              "name": "বৃত্ত: ব্যাসার্ধ, ব্যাস, জ্যা ও চাপ",
-              "description": "কম্পাসের সাহায্যে বৃত্ত অঙ্কন ও ৩টি বৈশিষ্ট্য"
-            }
-          ]
+          "name": "অধ্যায় ১০: উপাত্ত বিন্যস্তকরণ (পৃ. ১৭১-১৮০)",
+          "description": "শ্রেণি ব্যবধান, সারণি তৈরি ও আয়তলেখ অঙ্কন",
+          "pageRange": "পৃষ্ঠা ১৭১-১৮০"
         }
       ]
     },
@@ -5991,6 +5206,88 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "name": "পঞ্চম অধ্যায়: জীবসেবা ও দেশপ্রেম",
           "description": "মানুষ, প্রকৃতি ও ঈশ্বরের একাত্মতা, মানব ও জীবসেবা এবং দেশপ্রেম",
           "pageRange": "পৃষ্ঠা ৮২-৯৬"
+        }
+      ]
+    },
+    {
+      "subjectKey": "buddhist",
+      "subjectName": "বৌদ্ধধর্ম ও নৈতিক শিক্ষা",
+      "chapters": [
+        {
+          "id": "c5-bud-ch1",
+          "chapterNumber": 1,
+          "name": "প্রথম অধ্যায়: গৌতম বুদ্ধের মহাজীবন ও শিক্ষা (পৃ. ১-২৯)",
+          "description": "চার আর্যসত্য, আর্য অষ্টাঙ্গিক মার্গ ও বুদ্ধের মানবকল্যাণমূলক উপদেশ",
+          "pageRange": "পৃষ্ঠা ১-২৯"
+        },
+        {
+          "id": "c5-bud-ch2",
+          "chapterNumber": 2,
+          "name": "দ্বিতীয় অধ্যায়: আদর্শ জীবনচরিত (পৃ. ৩০-৪০)",
+          "description": "সম্রাট অশোক, অতীশ দীপঙ্কর ও বৌদ্ধ মনীষীদের জীবনাদর্শ",
+          "pageRange": "পৃষ্ঠা ৩০-৪০"
+        },
+        {
+          "id": "c5-bud-ch3",
+          "chapterNumber": 3,
+          "name": "তৃতীয় অধ্যায়: দশশীল, দান ও কর্মফল (পৃ. ৪১-৬৪)",
+          "description": "দশশীল পালন, দানমহিমা, কুশল-অকুশল কর্ম ও কর্মফল নীতি",
+          "pageRange": "পৃষ্ঠা ৪১-৬৪"
+        },
+        {
+          "id": "c5-bud-ch4",
+          "chapterNumber": 4,
+          "name": "চতুর্থ অধ্যায়: ধর্মীয় আচার-অনুষ্ঠান ও মহাতীর্থ (পৃ. ৬৫-৮২)",
+          "description": "বৌদ্ধ পূর্ণিমা, কঠিন চীবর দান ও প্রাচীন বিহারসমূহ",
+          "pageRange": "পৃষ্ঠা ৬৫-৮২"
+        },
+        {
+          "id": "c5-bud-ch5",
+          "chapterNumber": 5,
+          "name": "পঞ্চম অধ্যায়: জাতকে জীব ও প্রকৃতি (পৃ. ৮৩-৯৮)",
+          "description": "জাতকের কাহিনির মাধ্যমে জীবের প্রতি মৈত্রী, করুণা ও প্রকৃতি সংরক্ষণ",
+          "pageRange": "পৃষ্ঠা ৮৩-৯৮"
+        }
+      ]
+    },
+    {
+      "subjectKey": "christian",
+      "subjectName": "খ্রিষ্টধর্ম ও নৈতিক শিক্ষা",
+      "chapters": [
+        {
+          "id": "c5-chr-ch1",
+          "chapterNumber": 1,
+          "name": "প্রথম অধ্যায়: বিশ্বাসমন্ত্র ও খ্রীষ্টবিশ্বাসীর জীবন (পৃ. ১-২৬)",
+          "description": "প্রেরিতিক বিশ্বাসমন্ত্রের মৌলিক শিক্ষা ও দৈনন্দিন জীবনে প্রতিফলন",
+          "pageRange": "পৃষ্ঠা ১-২৬"
+        },
+        {
+          "id": "c5-chr-ch2",
+          "chapterNumber": 2,
+          "name": "দ্বিতীয় অধ্যায়: যীশু খ্রীষ্টের ক্রুশীয় মৃত্যু ও পুনরুত্থান (পৃ. ২৭-৫৪)",
+          "description": "যীশুর বিচার, ক্রুশ বহন, দুঃখভোগ ও পুনরুত্থানের তাৎপর্য",
+          "pageRange": "পৃষ্ঠা ২৭-৫৪"
+        },
+        {
+          "id": "c5-chr-ch3",
+          "chapterNumber": 3,
+          "name": "তৃতীয় অধ্যায়: পরমতসহিষ্ণুতা ও সম্প্রীতি (পৃ. ৫৫-৮২)",
+          "description": "ভিন্ন মত ও ধর্মের প্রতি শ্রদ্ধা, ক্ষমা ও সামাজিক সম্প্রীতি",
+          "pageRange": "পৃষ্ঠা ৫৫-৮২"
+        },
+        {
+          "id": "c5-chr-ch4",
+          "chapterNumber": 4,
+          "name": "চতুর্থ অধ্যায়: সাক্রামেন্ত ও ধর্মীয় মূল্যবোধ (পৃ. ৮৩-১১০)",
+          "description": "সাতটি সাক্রামেন্ত, দীক্ষাস্নান, খ্রিষ্টপ্রসাদ ও নৈতিক মূল্যবোধ",
+          "pageRange": "পৃষ্ঠা ৮৩-১১০"
+        },
+        {
+          "id": "c5-chr-ch5",
+          "chapterNumber": 5,
+          "name": "পঞ্চম অধ্যায়: ঈশ্বরসৃষ্ট পৃথিবী আমাদের আবাসভূমি (পৃ. ১১১-১৪০)",
+          "description": "পরিবেশ সুরক্ষা, বৃক্ষরোপণ ও পৃথিবীর প্রতি মানুষের দায়িত্ব",
+          "pageRange": "পৃষ্ঠা ১১১-১৪০"
         }
       ]
     }

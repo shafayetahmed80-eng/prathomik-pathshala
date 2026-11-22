@@ -1482,7 +1482,7 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
     "lessonId": "c3-e-u5-l2",
     "lessonTitle": "Lesson 2: Inclusive education 2 - Rani in wheelchair",
     "title": "Rani and Her Caring Friends",
-    "sourceText": "Rani is a cheerful student of Class 3. She cannot walk with her legs, so she uses a wheelchair to move around. But Rani never feels lonely or sad at school. Her classmates are very kind and caring. Every morning, her friend Mita helps her push the wheelchair up the ramp into the classroom. During games time, their physical education teacher arranges special passing ball games so that Rani can play with everyone. Rani is very good at recitation and storytelling. In our school, every child is valued and respected equally.",
+    "sourceText": "Rani and Porshi are neighbours. Rani is a special need student. Every day, she goes to school with Porshi. They are attentive in the class. Every Sunday, students change their seats, but Rani always sits in the same chair. Sometimes, teachers give lessons outside the classroom, and Rani joins those classes in a wheelchair. Rani and her friends enjoy audio and video clips and borrow story books from the school library every Thursday.",
     "clues": [
       "wheelchair",
       "cheerful",
@@ -1512,11 +1512,11 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
         "question": "Who helps Rani push her wheelchair into class?",
         "options": [
           "Her cousin",
-          "Her friend Mita",
+          "Her friend Porshi",
           "The guard",
           "A driver"
         ],
-        "answer": "Her friend Mita"
+        "answer": "Her friend Porshi"
       },
       {
         "id": "c3e-u5l2-m3",
@@ -1571,7 +1571,7 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
       {
         "id": "c3e-u5l2-f3",
         "marks": 1,
-        "sentence": "Mita helps Rani push her wheelchair up the ________.",
+        "sentence": "Porshi helps Rani push her wheelchair up the ________.",
         "answer": "ramp"
       },
       {
@@ -1634,8 +1634,8 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
       {
         "id": "c3e-u5l2-s2",
         "marks": 2,
-        "question": "How does Mita help Rani in the morning?",
-        "answer": "Mita helps push Rani's wheelchair up the ramp into the classroom."
+        "question": "How does Porshi help Rani in the morning?",
+        "answer": "Porshi helps push Rani's wheelchair up the ramp into the classroom."
       },
       {
         "id": "c3e-u5l2-s3",
@@ -3126,4398 +3126,6 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
         "marks": 2,
         "question": "What is done on Gajjya Pajjya, the third day?",
         "answer": "It is a peaceful day of rest and visiting family elders for their blessings."
-      }
-    ]
-  },
-  {
-    "id": "seen-c4e-u2-l1",
-    "classId": "class-4",
-    "subjectKey": "english",
-    "unitNumber": 2,
-    "unitTitle": "Unit 2: From Morning Till Night (Mita's Day)",
-    "lessonId": "c4-e-u2-l1",
-    "lessonTitle": "Lesson 1: Mita's Day (A, B, C)",
-    "title": "Mita's Daily Routine",
-    "sourceText": "Mita is in Class 4. She gets up at six o'clock in the morning. She washes her face. She has breakfast at seven o'clock. Then she brushes her teeth. She leaves home for school at nine o'clock. She walks to her school. After school, at three o'clock, she visits her grandmother. Then, Mita returns home at five o'clock. In the evening, she does her homework and goes to bed at ten o'clock.",
-    "clues": [
-      "six",
-      "breakfast",
-      "brushes",
-      "nine",
-      "grandmother",
-      "homework",
-      "Class 4",
-      "returns"
-    ],
-    "mcq": [
-      {
-        "id": "c4e-u2l1-m1",
-        "marks": 1,
-        "question": "What class is Mita in?",
-        "options": [
-          "Class 3",
-          "Class 4",
-          "Class 5",
-          "Class 2"
-        ],
-        "answer": "Class 4"
-      },
-      {
-        "id": "c4e-u2l1-m2",
-        "marks": 1,
-        "question": "When does Mita get up in the morning?",
-        "options": [
-          "At five o'clock",
-          "At six o'clock",
-          "At seven o'clock",
-          "At eight o'clock"
-        ],
-        "answer": "At six o'clock"
-      },
-      {
-        "id": "c4e-u2l1-m3",
-        "marks": 1,
-        "question": "What time does Mita have breakfast?",
-        "options": [
-          "At six o'clock",
-          "At seven o'clock",
-          "At eight o'clock",
-          "At nine o'clock"
-        ],
-        "answer": "At seven o'clock"
-      },
-      {
-        "id": "c4e-u2l1-m4",
-        "marks": 1,
-        "question": "How does Mita go to school?",
-        "options": [
-          "By bus",
-          "By rickshaw",
-          "She walks",
-          "By bicycle"
-        ],
-        "answer": "She walks"
-      },
-      {
-        "id": "c4e-u2l1-m5",
-        "marks": 1,
-        "question": "Who does Mita visit at three o'clock?",
-        "options": [
-          "Her aunt",
-          "Her grandmother",
-          "Her teacher",
-          "Her friend"
-        ],
-        "answer": "Her grandmother"
-      }
-    ],
-    "fillInTheBlanks": [
-      {
-        "id": "c4e-u2l1-f1",
-        "marks": 1,
-        "sentence": "Mita is a student of ________.",
-        "answer": "Class 4"
-      },
-      {
-        "id": "c4e-u2l1-f2",
-        "marks": 1,
-        "sentence": "She gets up at ________ o'clock in the morning.",
-        "answer": "six"
-      },
-      {
-        "id": "c4e-u2l1-f3",
-        "marks": 1,
-        "sentence": "After having breakfast, she ________ her teeth.",
-        "answer": "brushes"
-      },
-      {
-        "id": "c4e-u2l1-f4",
-        "marks": 1,
-        "sentence": "Mita visits her ________ after school.",
-        "answer": "grandmother"
-      },
-      {
-        "id": "c4e-u2l1-f5",
-        "marks": 1,
-        "sentence": "In the evening, Mita does her ________.",
-        "answer": "homework"
-      }
-    ],
-    "trueFalse": [
-      {
-        "id": "c4e-u2l1-t1",
-        "marks": 1,
-        "statement": "Mita gets up at seven o'clock.",
-        "isTrue": false,
-        "answer": "False (She gets up at six o'clock in the morning.)"
-      },
-      {
-        "id": "c4e-u2l1-t2",
-        "marks": 1,
-        "statement": "Mita brushes her teeth after breakfast.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c4e-u2l1-t3",
-        "marks": 1,
-        "statement": "Mita goes to school by bus.",
-        "isTrue": false,
-        "answer": "False (She walks to her school.)"
-      },
-      {
-        "id": "c4e-u2l1-t4",
-        "marks": 1,
-        "statement": "Mita returns home at five o'clock.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c4e-u2l1-t5",
-        "marks": 1,
-        "statement": "She goes to bed at ten o'clock.",
-        "isTrue": true,
-        "answer": "True"
-      }
-    ],
-    "shortQuestions": [
-      {
-        "id": "c4e-u2l1-s1",
-        "marks": 2,
-        "question": "When does Mita wake up?",
-        "answer": "Mita wakes up at six o'clock in the morning."
-      },
-      {
-        "id": "c4e-u2l1-s2",
-        "marks": 2,
-        "question": "What does Mita do after having breakfast?",
-        "answer": "She brushes her teeth after having breakfast."
-      },
-      {
-        "id": "c4e-u2l1-s3",
-        "marks": 2,
-        "question": "When does Mita leave for school and how does she go?",
-        "answer": "She leaves home at nine o'clock and walks to school."
-      },
-      {
-        "id": "c4e-u2l1-s4",
-        "marks": 2,
-        "question": "What does Mita do at three o'clock after school?",
-        "answer": "She visits her grandmother at three o'clock."
-      },
-      {
-        "id": "c4e-u2l1-s5",
-        "marks": 2,
-        "question": "When does Mita do her homework and go to sleep?",
-        "answer": "She does homework in the evening and goes to bed at ten o'clock."
-      }
-    ]
-  },
-  {
-    "id": "seen-c4e-u3-l1",
-    "classId": "class-4",
-    "subjectKey": "english",
-    "unitNumber": 3,
-    "unitTitle": "Unit 3: Family (Sagar and His Family)",
-    "lessonId": "c4-e-u3-l1",
-    "lessonTitle": "Lesson 1: Sagar and His Family (A, B, C)",
-    "title": "Sagar and His Family",
-    "sourceText": "Hi! I'm Sagar. I'm in Class 4. I'm nine years old. I have a little sister named Keya. She is only three years old. My father is a lawyer and my mother is a homemaker. My grandfather was a school teacher, but he doesn't work now. My grandfather helps me with my homework and plays with me. My grandmother works at home. She makes the best pithes in the world! She also helps my mother in the garden. My mother has a wonderful garden. She grows the best tomatoes and cucumbers in the neighborhood. They are delicious!",
-    "clues": [
-      "nine",
-      "sister",
-      "lawyer",
-      "homemaker",
-      "teacher",
-      "pithes",
-      "garden",
-      "cucumbers"
-    ],
-    "mcq": [
-      {
-        "id": "c4e-u3l1-m1",
-        "marks": 1,
-        "question": "How old is Sagar?",
-        "options": [
-          "Eight years old",
-          "Nine years old",
-          "Ten years old",
-          "Seven years old"
-        ],
-        "answer": "Nine years old"
-      },
-      {
-        "id": "c4e-u3l1-m2",
-        "marks": 1,
-        "question": "How old is Sagar's sister Keya?",
-        "options": [
-          "Two years old",
-          "Three years old",
-          "Four years old",
-          "Five years old"
-        ],
-        "answer": "Three years old"
-      },
-      {
-        "id": "c4e-u3l1-m3",
-        "marks": 1,
-        "question": "What does Sagar's father do?",
-        "options": [
-          "He is a teacher",
-          "He is a lawyer",
-          "He is a doctor",
-          "He is a banker"
-        ],
-        "answer": "He is a lawyer"
-      },
-      {
-        "id": "c4e-u3l1-m4",
-        "marks": 1,
-        "question": "What was Sagar's grandfather?",
-        "options": [
-          "A school teacher",
-          "A police officer",
-          "A farmer",
-          "A merchant"
-        ],
-        "answer": "A school teacher"
-      },
-      {
-        "id": "c4e-u3l1-m5",
-        "marks": 1,
-        "question": "What vegetables does Sagar's mother grow?",
-        "options": [
-          "Potatoes and cabbages",
-          "Tomatoes and cucumbers",
-          "Carrots and beans",
-          "Pumpkins"
-        ],
-        "answer": "Tomatoes and cucumbers"
-      }
-    ],
-    "fillInTheBlanks": [
-      {
-        "id": "c4e-u3l1-f1",
-        "marks": 1,
-        "sentence": "Sagar is ________ years old.",
-        "answer": "nine"
-      },
-      {
-        "id": "c4e-u3l1-f2",
-        "marks": 1,
-        "sentence": "Keya is Sagar's little ________.",
-        "answer": "sister"
-      },
-      {
-        "id": "c4e-u3l1-f3",
-        "marks": 1,
-        "sentence": "Sagar's father is a ________.",
-        "answer": "lawyer"
-      },
-      {
-        "id": "c4e-u3l1-f4",
-        "marks": 1,
-        "sentence": "Grandmother makes the best ________ in the world.",
-        "answer": "pithes"
-      },
-      {
-        "id": "c4e-u3l1-f5",
-        "marks": 1,
-        "sentence": "Mother grows tomatoes and ________ in her garden.",
-        "answer": "cucumbers"
-      }
-    ],
-    "trueFalse": [
-      {
-        "id": "c4e-u3l1-t1",
-        "marks": 1,
-        "statement": "Sagar is in Class 5.",
-        "isTrue": false,
-        "answer": "False (Sagar is in Class 4.)"
-      },
-      {
-        "id": "c4e-u3l1-t2",
-        "marks": 1,
-        "statement": "Keya is three years old.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c4e-u3l1-t3",
-        "marks": 1,
-        "statement": "Sagar's grandfather still works as a teacher.",
-        "isTrue": false,
-        "answer": "False (He was a teacher, but doesn't work now.)"
-      },
-      {
-        "id": "c4e-u3l1-t4",
-        "marks": 1,
-        "statement": "Grandfather helps Sagar with his homework.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c4e-u3l1-t5",
-        "marks": 1,
-        "statement": "Sagar's mother has a wonderful garden.",
-        "isTrue": true,
-        "answer": "True"
-      }
-    ],
-    "shortQuestions": [
-      {
-        "id": "c4e-u3l1-s1",
-        "marks": 2,
-        "question": "What class is Sagar in and how old is he?",
-        "answer": "Sagar is in Class 4 and he is nine years old."
-      },
-      {
-        "id": "c4e-u3l1-s2",
-        "marks": 2,
-        "question": "What do Sagar's parents do?",
-        "answer": "His father is a lawyer and his mother is a homemaker."
-      },
-      {
-        "id": "c4e-u3l1-s3",
-        "marks": 2,
-        "question": "How does Sagar's grandfather help him?",
-        "answer": "His grandfather helps him with his homework and plays with him."
-      },
-      {
-        "id": "c4e-u3l1-s4",
-        "marks": 2,
-        "question": "What does Sagar's grandmother make best?",
-        "answer": "She makes the best pithes in the world."
-      },
-      {
-        "id": "c4e-u3l1-s5",
-        "marks": 2,
-        "question": "What does Sagar's mother grow in her garden?",
-        "answer": "She grows the best and delicious tomatoes and cucumbers."
-      }
-    ]
-  },
-  {
-    "id": "seen-c4e-u3-l2",
-    "classId": "class-4",
-    "subjectKey": "english",
-    "unitNumber": 3,
-    "unitTitle": "Unit 3: Family (Sagar and His Family)",
-    "lessonId": "c4-e-u3-l2",
-    "lessonTitle": "Lesson 2: Sagar's Week",
-    "title": "Sagar's Weekly Routine",
-    "sourceText": "On weekdays, Sagar gets up at 6:00 in the morning. He first says his morning prayers. Then he goes to his grandfather and studies Bangla and English with him. He has breakfast at 8:00 am. Sagar puts on his uniform and leaves for school at 9:00 am because school starts at 10:00 am. In the evening, Sagar does his homework. He loves Bangla. It's his favourite subject. After doing homework, he spends time with his grandparents. He watches TV with his family and goes to bed at 11:00 pm. On weekends, Sagar visits his aunt and uncle in the afternoon. He and Keya play in the park with their cousins.",
-    "clues": [
-      "weekdays",
-      "prayers",
-      "grandfather",
-      "uniform",
-      "favourite",
-      "grandparents",
-      "weekends",
-      "park"
-    ],
-    "mcq": [
-      {
-        "id": "c4e-u3l2-m1",
-        "marks": 1,
-        "question": "What does Sagar do first after waking up?",
-        "options": [
-          "Plays football",
-          "Says morning prayers",
-          "Eats breakfast",
-          "Watches TV"
-        ],
-        "answer": "Says morning prayers"
-      },
-      {
-        "id": "c4e-u3l2-m2",
-        "marks": 1,
-        "question": "Who does Sagar study Bangla and English with?",
-        "options": [
-          "His teacher",
-          "His grandfather",
-          "His mother",
-          "His uncle"
-        ],
-        "answer": "His grandfather"
-      },
-      {
-        "id": "c4e-u3l2-m3",
-        "marks": 1,
-        "question": "What is Sagar's favourite subject?",
-        "options": [
-          "Math",
-          "English",
-          "Bangla",
-          "Science"
-        ],
-        "answer": "Bangla"
-      },
-      {
-        "id": "c4e-u3l2-m4",
-        "marks": 1,
-        "question": "When does school start for Sagar?",
-        "options": [
-          "At 9:00 am",
-          "At 10:00 am",
-          "At 8:00 am",
-          "At 11:00 am"
-        ],
-        "answer": "At 10:00 am"
-      },
-      {
-        "id": "c4e-u3l2-m5",
-        "marks": 1,
-        "question": "Where do Sagar and Keya play on weekends?",
-        "options": [
-          "In the river",
-          "In the park with cousins",
-          "On the street",
-          "At school"
-        ],
-        "answer": "In the park with cousins"
-      }
-    ],
-    "fillInTheBlanks": [
-      {
-        "id": "c4e-u3l2-f1",
-        "marks": 1,
-        "sentence": "On weekdays, Sagar gets up at ________ in the morning.",
-        "answer": "6:00"
-      },
-      {
-        "id": "c4e-u3l2-f2",
-        "marks": 1,
-        "sentence": "He says his morning ________ first.",
-        "answer": "prayers"
-      },
-      {
-        "id": "c4e-u3l2-f3",
-        "marks": 1,
-        "sentence": "Sagar puts on his school ________ at 9:00 am.",
-        "answer": "uniform"
-      },
-      {
-        "id": "c4e-u3l2-f4",
-        "marks": 1,
-        "sentence": "Bangla is Sagar's ________ subject.",
-        "answer": "favourite"
-      },
-      {
-        "id": "c4e-u3l2-f5",
-        "marks": 1,
-        "sentence": "On weekends, Sagar and Keya play in the ________.",
-        "answer": "park"
-      }
-    ],
-    "trueFalse": [
-      {
-        "id": "c4e-u3l2-t1",
-        "marks": 1,
-        "statement": "Sagar gets up at 8:00 am on weekdays.",
-        "isTrue": false,
-        "answer": "False (He gets up at 6:00 in the morning.)"
-      },
-      {
-        "id": "c4e-u3l2-t2",
-        "marks": 1,
-        "statement": "Sagar leaves for school at 9:00 am.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c4e-u3l2-t3",
-        "marks": 1,
-        "statement": "English is Sagar's favourite subject.",
-        "isTrue": false,
-        "answer": "False (Bangla is his favourite subject.)"
-      },
-      {
-        "id": "c4e-u3l2-t4",
-        "marks": 1,
-        "statement": "Sagar spends time with his grandparents in the evening.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c4e-u3l2-t5",
-        "marks": 1,
-        "statement": "Sagar visits his aunt and uncle on weekends.",
-        "isTrue": true,
-        "answer": "True"
-      }
-    ],
-    "shortQuestions": [
-      {
-        "id": "c4e-u3l2-s1",
-        "marks": 2,
-        "question": "When does Sagar wake up on weekdays?",
-        "answer": "Sagar wakes up at 6:00 in the morning on weekdays."
-      },
-      {
-        "id": "c4e-u3l2-s2",
-        "marks": 2,
-        "question": "What subjects does Sagar study with his grandfather?",
-        "answer": "He studies Bangla and English with his grandfather."
-      },
-      {
-        "id": "c4e-u3l2-s3",
-        "marks": 2,
-        "question": "What is Sagar's favourite subject?",
-        "answer": "Bangla is Sagar's favourite subject."
-      },
-      {
-        "id": "c4e-u3l2-s4",
-        "marks": 2,
-        "question": "When does Sagar go to bed at night?",
-        "answer": "He goes to bed at 11:00 pm."
-      },
-      {
-        "id": "c4e-u3l2-s5",
-        "marks": 2,
-        "question": "What does Sagar do on weekends?",
-        "answer": "On weekends, he visits his aunt and uncle and plays with cousins in the park."
-      }
-    ]
-  },
-  {
-    "id": "seen-c4e-u6-l1",
-    "classId": "class-4",
-    "subjectKey": "english",
-    "unitNumber": 6,
-    "unitTitle": "Unit 6: At the Shop and Healthy Food",
-    "lessonId": "c4-e-u6-l1",
-    "lessonTitle": "Lesson 1: At the stationery shop",
-    "title": "At the Stationery Shop",
-    "sourceText": "Tania wants to buy some school stationery. She goes to a nearby stationery shop with her father. The shopkeeper greets them politely and asks, 'Can I help you?' Tania says, 'Yes, please. I need two pencils, an eraser and a notebook.' The shopkeeper shows her the items and says, 'The pencils are ten taka each, the eraser is five taka and the notebook is thirty taka.' Tania's father hands over a fifty taka note and a five taka coin to the shopkeeper. The shopkeeper gives them the items packed neatly with a bright smile.",
-    "clues": [
-      "stationery",
-      "shopkeeper",
-      "pencils",
-      "eraser",
-      "notebook",
-      "thirty",
-      "fifty",
-      "politely"
-    ],
-    "mcq": [
-      {
-        "id": "c4e-u6l1-m1",
-        "marks": 1,
-        "question": "Where does Tania go with her father?",
-        "options": [
-          "To a toy shop",
-          "To a stationery shop",
-          "To a pharmacy",
-          "To a bakery"
-        ],
-        "answer": "To a stationery shop"
-      },
-      {
-        "id": "c4e-u6l1-m2",
-        "marks": 1,
-        "question": "How many pencils does Tania want to buy?",
-        "options": [
-          "One",
-          "Two",
-          "Three",
-          "Four"
-        ],
-        "answer": "Two"
-      },
-      {
-        "id": "c4e-u6l1-m3",
-        "marks": 1,
-        "question": "What is the price of each pencil?",
-        "options": [
-          "Five taka",
-          "Ten taka",
-          "Fifteen taka",
-          "Twenty taka"
-        ],
-        "answer": "Ten taka"
-      },
-      {
-        "id": "c4e-u6l1-m4",
-        "marks": 1,
-        "question": "How much does the notebook cost?",
-        "options": [
-          "Twenty taka",
-          "Twenty-five taka",
-          "Thirty taka",
-          "Forty taka"
-        ],
-        "answer": "Thirty taka"
-      },
-      {
-        "id": "c4e-u6l1-m5",
-        "marks": 1,
-        "question": "How much total money does Tania's father give?",
-        "options": [
-          "Forty taka",
-          "Fifty-five taka",
-          "Sixty taka",
-          "Fifty taka"
-        ],
-        "answer": "Fifty-five taka"
-      }
-    ],
-    "fillInTheBlanks": [
-      {
-        "id": "c4e-u6l1-f1",
-        "marks": 1,
-        "sentence": "Tania goes to a nearby ________ shop.",
-        "answer": "stationery"
-      },
-      {
-        "id": "c4e-u6l1-f2",
-        "marks": 1,
-        "sentence": "The shopkeeper greets them ________.",
-        "answer": "politely"
-      },
-      {
-        "id": "c4e-u6l1-f3",
-        "marks": 1,
-        "sentence": "Tania needs two ________ and an eraser.",
-        "answer": "pencils"
-      },
-      {
-        "id": "c4e-u6l1-f4",
-        "marks": 1,
-        "sentence": "The notebook costs ________ taka.",
-        "answer": "thirty"
-      },
-      {
-        "id": "c4e-u6l1-f5",
-        "marks": 1,
-        "sentence": "The shopkeeper packs the items with a ________ smile.",
-        "answer": "bright"
-      }
-    ],
-    "trueFalse": [
-      {
-        "id": "c4e-u6l1-t1",
-        "marks": 1,
-        "statement": "Tania went to the shop alone.",
-        "isTrue": false,
-        "answer": "False (She went with her father.)"
-      },
-      {
-        "id": "c4e-u6l1-t2",
-        "marks": 1,
-        "statement": "The eraser costs five taka.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c4e-u6l1-t3",
-        "marks": 1,
-        "statement": "Two pencils cost twenty taka in total.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c4e-u6l1-t4",
-        "marks": 1,
-        "statement": "The shopkeeper was rude and angry.",
-        "isTrue": false,
-        "answer": "False (The shopkeeper greeted them politely with a bright smile.)"
-      },
-      {
-        "id": "c4e-u6l1-t5",
-        "marks": 1,
-        "statement": "Tania bought a storybook.",
-        "isTrue": false,
-        "answer": "False (She bought pencils, an eraser and a notebook.)"
-      }
-    ],
-    "shortQuestions": [
-      {
-        "id": "c4e-u6l1-s1",
-        "marks": 2,
-        "question": "Where did Tania go and who was with her?",
-        "answer": "Tania went to a stationery shop with her father."
-      },
-      {
-        "id": "c4e-u6l1-s2",
-        "marks": 2,
-        "question": "What stationery items did Tania want to buy?",
-        "answer": "She wanted to buy two pencils, an eraser and a notebook."
-      },
-      {
-        "id": "c4e-u6l1-s3",
-        "marks": 2,
-        "question": "How much did each pencil and the eraser cost?",
-        "answer": "Each pencil cost ten taka and the eraser cost five taka."
-      },
-      {
-        "id": "c4e-u6l1-s4",
-        "marks": 2,
-        "question": "What was the total cost of all the items?",
-        "answer": "The total cost was 55 taka (20 + 5 + 30 = 55 taka)."
-      },
-      {
-        "id": "c4e-u6l1-s5",
-        "marks": 2,
-        "question": "How did the shopkeeper behave with them?",
-        "answer": "The shopkeeper greeted them politely and packed the items with a smile."
-      }
-    ]
-  },
-  {
-    "id": "seen-c4e-u7-l1",
-    "classId": "class-4",
-    "subjectKey": "english",
-    "unitNumber": 7,
-    "unitTitle": "Unit 7: Traffic Rules and Safety",
-    "lessonId": "c4-e-u7-l1",
-    "lessonTitle": "Lesson 1: Traffic lights & signals",
-    "title": "Traffic Lights and Road Safety",
-    "sourceText": "In modern cities and towns, traffic lights control the movement of vehicles and keep roads safe for everyone. A traffic light has three distinct coloured lights: red, yellow and green. When the red light is on, all cars, buses and trucks must stop immediately. When the yellow light appears, drivers must slow down and wait. When the green light shines, vehicles can go safely. Pedestrians should always cross the busy road using the zebra crossing or foot overbridge. We must never run across a busy road. Following traffic rules saves human lives.",
-    "clues": [
-      "traffic",
-      "vehicles",
-      "red",
-      "yellow",
-      "green",
-      "zebra",
-      "overbridge",
-      "rules"
-    ],
-    "mcq": [
-      {
-        "id": "c4e-u7l1-m1",
-        "marks": 1,
-        "question": "How many coloured lights does a traffic light have?",
-        "options": [
-          "Two",
-          "Three",
-          "Four",
-          "Five"
-        ],
-        "answer": "Three"
-      },
-      {
-        "id": "c4e-u7l1-m2",
-        "marks": 1,
-        "question": "What must drivers do when the red light turns on?",
-        "options": [
-          "Speed up",
-          "Stop immediately",
-          "Turn left",
-          "Honk loudly"
-        ],
-        "answer": "Stop immediately"
-      },
-      {
-        "id": "c4e-u7l1-m3",
-        "marks": 1,
-        "question": "What does the yellow light indicate?",
-        "options": [
-          "Go fast",
-          "Slow down and wait",
-          "Turn around",
-          "Sleep"
-        ],
-        "answer": "Slow down and wait"
-      },
-      {
-        "id": "c4e-u7l1-m4",
-        "marks": 1,
-        "question": "Where should pedestrians cross a busy road?",
-        "options": [
-          "Anywhere",
-          "Using zebra crossing or foot overbridge",
-          "In front of trucks",
-          "Between cars"
-        ],
-        "answer": "Using zebra crossing or foot overbridge"
-      },
-      {
-        "id": "c4e-u7l1-m5",
-        "marks": 1,
-        "question": "Why must we follow traffic rules?",
-        "options": [
-          "To waste time",
-          "To save human lives and stay safe",
-          "For fashion",
-          "To make noise"
-        ],
-        "answer": "To save human lives and stay safe"
-      }
-    ],
-    "fillInTheBlanks": [
-      {
-        "id": "c4e-u7l1-f1",
-        "marks": 1,
-        "sentence": "Traffic lights control the movement of ________.",
-        "answer": "vehicles"
-      },
-      {
-        "id": "c4e-u7l1-f2",
-        "marks": 1,
-        "sentence": "The ________ light means stop immediately.",
-        "answer": "red"
-      },
-      {
-        "id": "c4e-u7l1-f3",
-        "marks": 1,
-        "sentence": "The ________ light means get ready and wait.",
-        "answer": "yellow"
-      },
-      {
-        "id": "c4e-u7l1-f4",
-        "marks": 1,
-        "sentence": "Pedestrians should use the ________ crossing to cross roads.",
-        "answer": "zebra"
-      },
-      {
-        "id": "c4e-u7l1-f5",
-        "marks": 1,
-        "sentence": "Following traffic ________ protects human lives.",
-        "answer": "rules"
-      }
-    ],
-    "trueFalse": [
-      {
-        "id": "c4e-u7l1-t1",
-        "marks": 1,
-        "statement": "Green light means vehicles must stop.",
-        "isTrue": false,
-        "answer": "False (Green light means vehicles can go.)"
-      },
-      {
-        "id": "c4e-u7l1-t2",
-        "marks": 1,
-        "statement": "A traffic light has three coloured lights.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c4e-u7l1-t3",
-        "marks": 1,
-        "statement": "Children should run across busy roads.",
-        "isTrue": false,
-        "answer": "False (We must never run across a busy road.)"
-      },
-      {
-        "id": "c4e-u7l1-t4",
-        "marks": 1,
-        "statement": "Zebra crossings are safe places for pedestrians to cross.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c4e-u7l1-t5",
-        "marks": 1,
-        "statement": "Traffic lights keep roads safe for everyone.",
-        "isTrue": true,
-        "answer": "True"
-      }
-    ],
-    "shortQuestions": [
-      {
-        "id": "c4e-u7l1-s1",
-        "marks": 2,
-        "question": "What is the purpose of traffic lights?",
-        "answer": "Traffic lights control vehicles and keep roads safe for everyone."
-      },
-      {
-        "id": "c4e-u7l1-s2",
-        "marks": 2,
-        "question": "What do the three colours of traffic lights mean?",
-        "answer": "Red means stop, yellow means wait/slow down, and green means go."
-      },
-      {
-        "id": "c4e-u7l1-s3",
-        "marks": 2,
-        "question": "How should pedestrians cross a busy road safely?",
-        "answer": "Pedestrians should use a zebra crossing or foot overbridge."
-      },
-      {
-        "id": "c4e-u7l1-s4",
-        "marks": 2,
-        "question": "Why should we never run across a road?",
-        "answer": "Running across a road is dangerous and can cause serious accidents."
-      },
-      {
-        "id": "c4e-u7l1-s5",
-        "marks": 2,
-        "question": "Why is obeying traffic rules essential?",
-        "answer": "Obeying traffic rules prevents accidents and saves human lives."
-      }
-    ]
-  },
-  {
-    "id": "seen-c4e-u8-l2",
-    "classId": "class-4",
-    "subjectKey": "english",
-    "unitNumber": 8,
-    "unitTitle": "Unit 8: A Fire and a Firefighter (Raju)",
-    "lessonId": "c4-e-u8-l2",
-    "lessonTitle": "Lesson 2: Raju the Firefighter",
-    "title": "Raju the Firefighter",
-    "sourceText": "A long time ago, when Raju was in Class 5, there was a sudden fire in his school. Everyone was very afraid, but no one panicked. The teachers helped the students leave the school building quietly and safely. Soon the firefighters came and put out the fire. Raju watched the brave firefighters from the school yard. He thought about the fire and the firefighters for a long time. After college, Raju joined a volunteer fire department. Now, Raju is a full-time firefighter. It is his job, so he earns money for it, but most of the time his work is volunteer. When there is a fire, Raju helps put it out. He also teaches young people about fire safety.",
-    "clues": [
-      "Class 5",
-      "fire",
-      "teachers",
-      "firefighters",
-      "volunteer",
-      "college",
-      "money",
-      "safety"
-    ],
-    "mcq": [
-      {
-        "id": "c4e-u8l2-m1",
-        "marks": 1,
-        "question": "What class was Raju in when there was a fire in his school?",
-        "options": [
-          "Class 4",
-          "Class 5",
-          "Class 6",
-          "Class 3"
-        ],
-        "answer": "Class 5"
-      },
-      {
-        "id": "c4e-u8l2-m2",
-        "marks": 1,
-        "question": "Who helped the students leave the building safely?",
-        "options": [
-          "The police",
-          "The teachers",
-          "The guard",
-          "The doctors"
-        ],
-        "answer": "The teachers"
-      },
-      {
-        "id": "c4e-u8l2-m3",
-        "marks": 1,
-        "question": "What did Raju join after college?",
-        "options": [
-          "The army",
-          "A volunteer fire department",
-          "A bank",
-          "A school"
-        ],
-        "answer": "A volunteer fire department"
-      },
-      {
-        "id": "c4e-u8l2-m4",
-        "marks": 1,
-        "question": "What is Raju's profession now?",
-        "options": [
-          "Police officer",
-          "Full-time firefighter",
-          "Doctor",
-          "Pilot"
-        ],
-        "answer": "Full-time firefighter"
-      },
-      {
-        "id": "c4e-u8l2-m5",
-        "marks": 1,
-        "question": "What does Raju teach young people?",
-        "options": [
-          "Drawing",
-          "Fire safety",
-          "Swimming",
-          "Driving"
-        ],
-        "answer": "Fire safety"
-      }
-    ],
-    "fillInTheBlanks": [
-      {
-        "id": "c4e-u8l2-f1",
-        "marks": 1,
-        "sentence": "There was a fire when Raju was in ________.",
-        "answer": "Class 5"
-      },
-      {
-        "id": "c4e-u8l2-f2",
-        "marks": 1,
-        "sentence": "The ________ helped students leave safely.",
-        "answer": "teachers"
-      },
-      {
-        "id": "c4e-u8l2-f3",
-        "marks": 1,
-        "sentence": "Soon the brave ________ came and put out the fire.",
-        "answer": "firefighters"
-      },
-      {
-        "id": "c4e-u8l2-f4",
-        "marks": 1,
-        "sentence": "Raju is now a full-time ________.",
-        "answer": "firefighter"
-      },
-      {
-        "id": "c4e-u8l2-f5",
-        "marks": 1,
-        "sentence": "Raju teaches young people about fire ________.",
-        "answer": "safety"
-      }
-    ],
-    "trueFalse": [
-      {
-        "id": "c4e-u8l2-t1",
-        "marks": 1,
-        "statement": "Students panicked and jumped out of windows during the fire.",
-        "isTrue": false,
-        "answer": "False (No one panicked; they left quietly and safely.)"
-      },
-      {
-        "id": "c4e-u8l2-t2",
-        "marks": 1,
-        "statement": "Raju watched the firefighters from the school yard.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c4e-u8l2-t3",
-        "marks": 1,
-        "statement": "Raju joined the fire department after college.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c4e-u8l2-t4",
-        "marks": 1,
-        "statement": "Raju is an engineer now.",
-        "isTrue": false,
-        "answer": "False (Raju is a full-time firefighter.)"
-      },
-      {
-        "id": "c4e-u8l2-t5",
-        "marks": 1,
-        "statement": "Raju trains people how to prevent fires.",
-        "isTrue": true,
-        "answer": "True"
-      }
-    ],
-    "shortQuestions": [
-      {
-        "id": "c4e-u8l2-s1",
-        "marks": 2,
-        "question": "What happened when Raju was a student of Class 5?",
-        "answer": "A sudden fire broke out in his school building."
-      },
-      {
-        "id": "c4e-u8l2-s2",
-        "marks": 2,
-        "question": "How did the teachers react during the fire incident?",
-        "answer": "The teachers did not panic and helped students leave safely."
-      },
-      {
-        "id": "c4e-u8l2-s3",
-        "marks": 2,
-        "question": "What did Raju do after finishing college?",
-        "answer": "After college, Raju joined a volunteer fire department."
-      },
-      {
-        "id": "c4e-u8l2-s4",
-        "marks": 2,
-        "question": "What is Raju's job now?",
-        "answer": "Raju is now a full-time professional firefighter."
-      },
-      {
-        "id": "c4e-u8l2-s5",
-        "marks": 2,
-        "question": "What does Raju teach young people in his free time?",
-        "answer": "He teaches young people how to prevent fires and stay safe."
-      }
-    ]
-  },
-  {
-    "id": "seen-c4e-u10-l1",
-    "classId": "class-4",
-    "subjectKey": "english",
-    "unitNumber": 10,
-    "unitTitle": "Unit 10: Beautiful Places in Bangladesh",
-    "lessonId": "c4-e-u10-l1",
-    "lessonTitle": "Lesson 1: Sreemangal - The Land of Tea",
-    "title": "Sreemangal: The Tea Capital of Bangladesh",
-    "sourceText": "Sreemangal is known as the tea capital of Bangladesh. It is located in the Moulvibazar district under Sylhet division. Sreemangal is famous for its miles after miles of lush green tea gardens on rolling hill slopes. Women tea pluckers with large bamboo baskets tied to their backs pluck fresh tender tea leaves with skillful hands. Near the tea gardens lies the Lawachara National Park, home to rare monkeys, deer and colorful birds. Many tourists visit Sreemangal to enjoy its refreshing cool breeze and peaceful green nature.",
-    "clues": [
-      "Sreemangal",
-      "capital",
-      "gardens",
-      "pluckers",
-      "baskets",
-      "Lawachara",
-      "tourists",
-      "breeze"
-    ],
-    "mcq": [
-      {
-        "id": "c4e-u10l1-m1",
-        "marks": 1,
-        "question": "What is Sreemangal known as?",
-        "options": [
-          "The city of mosques",
-          "The tea capital of Bangladesh",
-          "The port city",
-          "The silk city"
-        ],
-        "answer": "The tea capital of Bangladesh"
-      },
-      {
-        "id": "c4e-u10l1-m2",
-        "marks": 1,
-        "question": "In which district is Sreemangal located?",
-        "options": [
-          "Sylhet",
-          "Moulvibazar",
-          "Habiganj",
-          "Sunamganj"
-        ],
-        "answer": "Moulvibazar"
-      },
-      {
-        "id": "c4e-u10l1-m3",
-        "marks": 1,
-        "question": "What do women tea pluckers carry on their backs?",
-        "options": [
-          "Plastic bags",
-          "Large bamboo baskets",
-          "Clay pots",
-          "Ropes"
-        ],
-        "answer": "Large bamboo baskets"
-      },
-      {
-        "id": "c4e-u10l1-m4",
-        "marks": 1,
-        "question": "Which national park is situated near Sreemangal?",
-        "options": [
-          "Sundarbans",
-          "Lawachara National Park",
-          "Bhawal National Park",
-          "Himchari"
-        ],
-        "answer": "Lawachara National Park"
-      },
-      {
-        "id": "c4e-u10l1-m5",
-        "marks": 1,
-        "question": "Why do tourists visit Sreemangal?",
-        "options": [
-          "To shop in malls",
-          "To enjoy cool breeze and green nature",
-          "To see skyscrapers",
-          "To ride trains"
-        ],
-        "answer": "To enjoy cool breeze and green nature"
-      }
-    ],
-    "fillInTheBlanks": [
-      {
-        "id": "c4e-u10l1-f1",
-        "marks": 1,
-        "sentence": "Sreemangal is the tea ________ of Bangladesh.",
-        "answer": "capital"
-      },
-      {
-        "id": "c4e-u10l1-f2",
-        "marks": 1,
-        "sentence": "It is famous for lush green tea ________.",
-        "answer": "gardens"
-      },
-      {
-        "id": "c4e-u10l1-f3",
-        "marks": 1,
-        "sentence": "Women pluckers carry large bamboo ________.",
-        "answer": "baskets"
-      },
-      {
-        "id": "c4e-u10l1-f4",
-        "marks": 1,
-        "sentence": "________ National Park is located near Sreemangal.",
-        "answer": "Lawachara"
-      },
-      {
-        "id": "c4e-u10l1-f5",
-        "marks": 1,
-        "sentence": "Many ________ visit Sreemangal every year.",
-        "answer": "tourists"
-      }
-    ],
-    "trueFalse": [
-      {
-        "id": "c4e-u10l1-t1",
-        "marks": 1,
-        "statement": "Sreemangal is located in Chittagong division.",
-        "isTrue": false,
-        "answer": "False (It is in Moulvibazar district under Sylhet division.)"
-      },
-      {
-        "id": "c4e-u10l1-t2",
-        "marks": 1,
-        "statement": "Sreemangal is famous for tea gardens.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c4e-u10l1-t3",
-        "marks": 1,
-        "statement": "Tea leaves are plucked with skillful hands.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c4e-u10l1-t4",
-        "marks": 1,
-        "statement": "Lawachara is a desert park.",
-        "isTrue": false,
-        "answer": "False (Lawachara is a rain forest national park.)"
-      },
-      {
-        "id": "c4e-u10l1-t5",
-        "marks": 1,
-        "statement": "Tourists enjoy the green nature in Sreemangal.",
-        "isTrue": true,
-        "answer": "True"
-      }
-    ],
-    "shortQuestions": [
-      {
-        "id": "c4e-u10l1-s1",
-        "marks": 2,
-        "question": "What is Sreemangal famous for?",
-        "answer": "Sreemangal is famous for being the tea capital and its lush tea gardens."
-      },
-      {
-        "id": "c4e-u10l1-s2",
-        "marks": 2,
-        "question": "Where is Sreemangal located?",
-        "answer": "It is located in Moulvibazar district under Sylhet division."
-      },
-      {
-        "id": "c4e-u10l1-s3",
-        "marks": 2,
-        "question": "How do tea pluckers collect tea leaves?",
-        "answer": "They pluck tender tea leaves with skillful hands and put them in bamboo baskets."
-      },
-      {
-        "id": "c4e-u10l1-s4",
-        "marks": 2,
-        "question": "What animals live in Lawachara National Park?",
-        "answer": "Rare monkeys, deer and colorful birds live in Lawachara National Park."
-      },
-      {
-        "id": "c4e-u10l1-s5",
-        "marks": 2,
-        "question": "Why do visitors love visiting Sreemangal?",
-        "answer": "Visitors love Sreemangal for its refreshing cool breeze and peaceful nature."
-      }
-    ]
-  },
-  {
-    "id": "seen-c4e-u11-l1",
-    "classId": "class-4",
-    "subjectKey": "english",
-    "unitNumber": 11,
-    "unitTitle": "Unit 11: Working People (Reshma the Garments Worker)",
-    "lessonId": "c4-e-u11-l1",
-    "lessonTitle": "Lesson 1: Reshma's Story",
-    "title": "Reshma: The Garments Worker",
-    "sourceText": "Reshma is eighteen years old. She is a dedicated garment worker in Mirpur, Dhaka. Eight years ago, river erosion in Kurigram took away her family's home and farmland. So her family came to Dhaka in search of work. Reshma's uncle helped her find a job in a garment factory. She works hard from 8:00 am to 5:00 pm every day. Sometimes she does overtime work to earn extra money. She sends money to her parents in the village and supports her younger brother Babul's education in school. Reshma is proud to earn her own living with dignity.",
-    "clues": [
-      "eighteen",
-      "garment",
-      "Mirpur",
-      "erosion",
-      "Kurigram",
-      "overtime",
-      "Babul",
-      "dignity"
-    ],
-    "mcq": [
-      {
-        "id": "c4e-u11l1-m1",
-        "marks": 1,
-        "question": "How old is Reshma?",
-        "options": [
-          "Sixteen",
-          "Seventeen",
-          "Eighteen",
-          "Nineteen"
-        ],
-        "answer": "Eighteen"
-      },
-      {
-        "id": "c4e-u11l1-m2",
-        "marks": 1,
-        "question": "What is Reshma's profession?",
-        "options": [
-          "Doctor",
-          "Garment worker",
-          "Teacher",
-          "Nurse"
-        ],
-        "answer": "Garment worker"
-      },
-      {
-        "id": "c4e-u11l1-m3",
-        "marks": 1,
-        "question": "Why did Reshma's family leave Kurigram?",
-        "options": [
-          "For vacation",
-          "Because river erosion took their home",
-          "To buy a car",
-          "To study in college"
-        ],
-        "answer": "Because river erosion took their home"
-      },
-      {
-        "id": "c4e-u11l1-m4",
-        "marks": 1,
-        "question": "Where is the garment factory located?",
-        "options": [
-          "In Dhanmondi",
-          "In Mirpur, Dhaka",
-          "In Uttara",
-          "In Gulshan"
-        ],
-        "answer": "In Mirpur, Dhaka"
-      },
-      {
-        "id": "c4e-u11l1-m5",
-        "marks": 1,
-        "question": "Who does Reshma support in school?",
-        "options": [
-          "Her sister",
-          "Her younger brother Babul",
-          "Her cousin",
-          "Her friend"
-        ],
-        "answer": "Her younger brother Babul"
-      }
-    ],
-    "fillInTheBlanks": [
-      {
-        "id": "c4e-u11l1-f1",
-        "marks": 1,
-        "sentence": "Reshma is ________ years old.",
-        "answer": "eighteen"
-      },
-      {
-        "id": "c4e-u11l1-f2",
-        "marks": 1,
-        "sentence": "She works in a ________ factory in Mirpur.",
-        "answer": "garment"
-      },
-      {
-        "id": "c4e-u11l1-f3",
-        "marks": 1,
-        "sentence": "River ________ took away their home in Kurigram.",
-        "answer": "erosion"
-      },
-      {
-        "id": "c4e-u11l1-f4",
-        "marks": 1,
-        "sentence": "She supports her brother ________ in school.",
-        "answer": "Babul"
-      },
-      {
-        "id": "c4e-u11l1-f5",
-        "marks": 1,
-        "sentence": "Reshma earns her living with ________.",
-        "answer": "dignity"
-      }
-    ],
-    "trueFalse": [
-      {
-        "id": "c4e-u11l1-t1",
-        "marks": 1,
-        "statement": "Reshma was born in Dhaka.",
-        "isTrue": false,
-        "answer": "False (Her home was in Kurigram before river erosion.)"
-      },
-      {
-        "id": "c4e-u11l1-t2",
-        "marks": 1,
-        "statement": "Reshma works in a garment factory in Mirpur.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c4e-u11l1-t3",
-        "marks": 1,
-        "statement": "Reshma does overtime work to earn extra money.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c4e-u11l1-t4",
-        "marks": 1,
-        "statement": "Reshma's brother Babul does not go to school.",
-        "isTrue": false,
-        "answer": "False (She supports Babul's school education.)"
-      },
-      {
-        "id": "c4e-u11l1-t5",
-        "marks": 1,
-        "statement": "Reshma is proud to earn her living honestly.",
-        "isTrue": true,
-        "answer": "True"
-      }
-    ],
-    "shortQuestions": [
-      {
-        "id": "c4e-u11l1-s1",
-        "marks": 2,
-        "question": "Who is Reshma and what does she do?",
-        "answer": "Reshma is an eighteen-year-old garment worker in Mirpur, Dhaka."
-      },
-      {
-        "id": "c4e-u11l1-s2",
-        "marks": 2,
-        "question": "Why did Reshma's family move from Kurigram to Dhaka?",
-        "answer": "River erosion destroyed their home and farmland in Kurigram."
-      },
-      {
-        "id": "c4e-u11l1-s3",
-        "marks": 2,
-        "question": "What are Reshma's working hours?",
-        "answer": "She works from 8:00 am to 5:00 pm, and sometimes does overtime."
-      },
-      {
-        "id": "c4e-u11l1-s4",
-        "marks": 2,
-        "question": "How does Reshma spend the money she earns?",
-        "answer": "She sends money to her parents and pays for her brother Babul's schooling."
-      },
-      {
-        "id": "c4e-u11l1-s5",
-        "marks": 2,
-        "question": "How does Reshma feel about her work?",
-        "answer": "She feels proud to earn her own living with honesty and dignity."
-      }
-    ]
-  },
-  {
-    "id": "seen-c4e-u12-l1",
-    "classId": "class-4",
-    "subjectKey": "english",
-    "unitNumber": 12,
-    "unitTitle": "Unit 12: Fables and Stories",
-    "lessonId": "c4-e-u12-l1",
-    "lessonTitle": "Lesson 1: Story: The Lion and the Mouse",
-    "title": "The Lion and the Mouse",
-    "sourceText": "Once upon a time, a mighty lion was sleeping peacefully in a deep jungle. A tiny mouse began playing nearby and ran over the lion's nose. The lion woke up angrily and caught the little mouse in his huge paw. The mouse pleaded, 'O King of the jungle! Please forgive me this time. I will never forget your kindness. Maybe one day I can help you!' The lion laughed at the idea of a tiny mouse helping him, but let him go. A few days later, the lion was caught in a hunter's strong rope net. He roared loudly in helplessness. Hearing the roar, the little mouse ran quickly to the spot. Using his sharp little teeth, the mouse chewed through the heavy ropes and set the lion free. From that day on, the lion and the mouse became lifelong friends.",
-    "clues": [
-      "mighty",
-      "mouse",
-      "paw",
-      "forgive",
-      "kindness",
-      "hunter",
-      "chewed",
-      "friends"
-    ],
-    "mcq": [
-      {
-        "id": "c4e-u12l1-m1",
-        "marks": 1,
-        "question": "What was the lion doing in the jungle?",
-        "options": [
-          "Hunting deer",
-          "Sleeping peacefully",
-          "Drinking water",
-          "Roaring"
-        ],
-        "answer": "Sleeping peacefully"
-      },
-      {
-        "id": "c4e-u12l1-m2",
-        "marks": 1,
-        "question": "What did the tiny mouse run over?",
-        "options": [
-          "The lion's tail",
-          "The lion's nose",
-          "The lion's ear",
-          "The lion's paw"
-        ],
-        "answer": "The lion's nose"
-      },
-      {
-        "id": "c4e-u12l1-m3",
-        "marks": 1,
-        "question": "What did the lion do when the mouse pleaded?",
-        "options": [
-          "Ate the mouse",
-          "Laughed and let him go",
-          "Threw him away",
-          "Locked him up"
-        ],
-        "answer": "Laughed and let him go"
-      },
-      {
-        "id": "c4e-u12l1-m4",
-        "marks": 1,
-        "question": "Who caught the lion in a rope net?",
-        "options": [
-          "Another lion",
-          "A hunter",
-          "The mouse",
-          "A tiger"
-        ],
-        "answer": "A hunter"
-      },
-      {
-        "id": "c4e-u12l1-m5",
-        "marks": 1,
-        "question": "How did the mouse free the lion?",
-        "options": [
-          "By calling an elephant",
-          "By cutting the ropes with sharp teeth",
-          "By untying knots",
-          "With a knife"
-        ],
-        "answer": "By cutting the ropes with sharp teeth"
-      }
-    ],
-    "fillInTheBlanks": [
-      {
-        "id": "c4e-u12l1-f1",
-        "marks": 1,
-        "sentence": "A ________ lion was sleeping in the deep jungle.",
-        "answer": "mighty"
-      },
-      {
-        "id": "c4e-u12l1-f2",
-        "marks": 1,
-        "sentence": "The lion caught the mouse in his huge ________.",
-        "answer": "paw"
-      },
-      {
-        "id": "c4e-u12l1-f3",
-        "marks": 1,
-        "sentence": "The mouse asked the lion to ________ him.",
-        "answer": "forgive"
-      },
-      {
-        "id": "c4e-u12l1-f4",
-        "marks": 1,
-        "sentence": "The lion was caught in a ________'s net.",
-        "answer": "hunter"
-      },
-      {
-        "id": "c4e-u12l1-f5",
-        "marks": 1,
-        "sentence": "The mouse ________ through the ropes with sharp teeth.",
-        "answer": "chewed"
-      }
-    ],
-    "trueFalse": [
-      {
-        "id": "c4e-u12l1-t1",
-        "marks": 1,
-        "statement": "The lion killed the mouse immediately.",
-        "isTrue": false,
-        "answer": "False (The lion laughed and let the mouse go.)"
-      },
-      {
-        "id": "c4e-u12l1-t2",
-        "marks": 1,
-        "statement": "The lion was trapped in a hunter's net.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c4e-u12l1-t3",
-        "marks": 1,
-        "statement": "The mouse ran away after hearing the lion roar.",
-        "isTrue": false,
-        "answer": "False (The mouse ran to help and cut the net.)"
-      },
-      {
-        "id": "c4e-u12l1-t4",
-        "marks": 1,
-        "statement": "Even a small creature can help a big friend.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c4e-u12l1-t5",
-        "marks": 1,
-        "statement": "The lion and the mouse became lifelong friends.",
-        "isTrue": true,
-        "answer": "True"
-      }
-    ],
-    "shortQuestions": [
-      {
-        "id": "c4e-u12l1-s1",
-        "marks": 2,
-        "question": "Why did the lion wake up angrily?",
-        "answer": "A tiny mouse was playing and ran over the lion's nose."
-      },
-      {
-        "id": "c4e-u12l1-s2",
-        "marks": 2,
-        "question": "What did the mouse promise the lion?",
-        "answer": "The mouse promised that one day he might be able to help the lion."
-      },
-      {
-        "id": "c4e-u12l1-s3",
-        "marks": 2,
-        "question": "What danger did the lion face later?",
-        "answer": "The lion was trapped in a hunter's strong rope net."
-      },
-      {
-        "id": "c4e-u12l1-s4",
-        "marks": 2,
-        "question": "How did the mouse save the lion's life?",
-        "answer": "The mouse chewed through the heavy ropes with his sharp teeth and freed the lion."
-      },
-      {
-        "id": "c4e-u12l1-s5",
-        "marks": 2,
-        "question": "What is the moral of this famous fable?",
-        "answer": "Even the smallest friend can be of great help, and kindness is never wasted."
-      }
-    ]
-  },
-  {
-    "id": "seen-c4e-u12-l2",
-    "classId": "class-4",
-    "subjectKey": "english",
-    "unitNumber": 12,
-    "unitTitle": "Unit 12: Fables and Stories",
-    "lessonId": "c4-e-u12-l2",
-    "lessonTitle": "Lesson 2: Story: The Clever Crow",
-    "title": "The Clever Crow",
-    "sourceText": "On a scorching summer afternoon, a thirsty crow was flying all over the village in search of water. At last, he saw a tall clay pitcher under a shady tree. The crow flew down happily and looked inside. There was a little water at the very bottom of the pitcher, but his beak could not reach it. The crow tried to overturn the pitcher, but it was too heavy. Then he noticed small pebbles scattered on the ground. The clever crow took pebbles one by one in his beak and dropped them into the pitcher. Slowly, the water level rose to the brim. The crow drank the refreshing cool water happily and flew away with joy.",
-    "clues": [
-      "thirsty",
-      "pitcher",
-      "bottom",
-      "beak",
-      "pebbles",
-      "scattered",
-      "clever",
-      "brim"
-    ],
-    "mcq": [
-      {
-        "id": "c4e-u12l2-m1",
-        "marks": 1,
-        "question": "Why was the crow flying all over the village?",
-        "options": [
-          "In search of food",
-          "In search of water",
-          "To play",
-          "To find a friend"
-        ],
-        "answer": "In search of water"
-      },
-      {
-        "id": "c4e-u12l2-m2",
-        "marks": 1,
-        "question": "Where was the clay pitcher placed?",
-        "options": [
-          "On a roof",
-          "Under a shady tree",
-          "In a pond",
-          "Inside a house"
-        ],
-        "answer": "Under a shady tree"
-      },
-      {
-        "id": "c4e-u12l2-m3",
-        "marks": 1,
-        "question": "Why couldn't the crow drink water at first?",
-        "options": [
-          "The water was hot",
-          "The water was at the bottom and beak could not reach it",
-          "The water was salty",
-          "The pitcher was closed"
-        ],
-        "answer": "The water was at the bottom and beak could not reach it"
-      },
-      {
-        "id": "c4e-u12l2-m4",
-        "marks": 1,
-        "question": "What did the clever crow drop into the pitcher?",
-        "options": [
-          "Leaves",
-          "Small pebbles",
-          "Seeds",
-          "Sand"
-        ],
-        "answer": "Small pebbles"
-      },
-      {
-        "id": "c4e-u12l2-m5",
-        "marks": 1,
-        "question": "What happened when pebbles were dropped?",
-        "options": [
-          "The pitcher broke",
-          "The water level rose to the brim",
-          "The water dried up",
-          "The water spilled"
-        ],
-        "answer": "The water level rose to the brim"
-      }
-    ],
-    "fillInTheBlanks": [
-      {
-        "id": "c4e-u12l2-f1",
-        "marks": 1,
-        "sentence": "A ________ crow was flying in search of water.",
-        "answer": "thirsty"
-      },
-      {
-        "id": "c4e-u12l2-f2",
-        "marks": 1,
-        "sentence": "The crow saw a clay ________ under a tree.",
-        "answer": "pitcher"
-      },
-      {
-        "id": "c4e-u12l2-f3",
-        "marks": 1,
-        "sentence": "His ________ could not reach the water at the bottom.",
-        "answer": "beak"
-      },
-      {
-        "id": "c4e-u12l2-f4",
-        "marks": 1,
-        "sentence": "The crow dropped small ________ into the pitcher.",
-        "answer": "pebbles"
-      },
-      {
-        "id": "c4e-u12l2-f5",
-        "marks": 1,
-        "sentence": "The water level rose to the ________.",
-        "answer": "brim"
-      }
-    ],
-    "trueFalse": [
-      {
-        "id": "c4e-u12l2-t1",
-        "marks": 1,
-        "statement": "The crow was hungry for meat.",
-        "isTrue": false,
-        "answer": "False (The crow was very thirsty for water.)"
-      },
-      {
-        "id": "c4e-u12l2-t2",
-        "marks": 1,
-        "statement": "The pitcher had water at the very bottom.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c4e-u12l2-t3",
-        "marks": 1,
-        "statement": "The crow was foolish and gave up easily.",
-        "isTrue": false,
-        "answer": "False (The crow was clever and found a smart solution.)"
-      },
-      {
-        "id": "c4e-u12l2-t4",
-        "marks": 1,
-        "statement": "Dropping pebbles made the water level rise.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c4e-u12l2-t5",
-        "marks": 1,
-        "statement": "The crow quenched his thirst and flew away happily.",
-        "isTrue": true,
-        "answer": "True"
-      }
-    ],
-    "shortQuestions": [
-      {
-        "id": "c4e-u12l2-s1",
-        "marks": 2,
-        "question": "What problem did the thirsty crow face?",
-        "answer": "The water was at the bottom of the pitcher and his beak could not reach it."
-      },
-      {
-        "id": "c4e-u12l2-s2",
-        "marks": 2,
-        "question": "What did the crow try to do first?",
-        "answer": "He tried to overturn the pitcher, but it was too heavy."
-      },
-      {
-        "id": "c4e-u12l2-s3",
-        "marks": 2,
-        "question": "What idea came to the clever crow's mind?",
-        "answer": "He decided to pick up pebbles and drop them into the pitcher."
-      },
-      {
-        "id": "c4e-u12l2-s4",
-        "marks": 2,
-        "question": "What happened when pebbles were dropped one by one?",
-        "answer": "The water level rose to the brim of the pitcher."
-      },
-      {
-        "id": "c4e-u12l2-s5",
-        "marks": 2,
-        "question": "What moral lesson do we learn from this story?",
-        "answer": "Where there is a will, there is a way; intelligence solves difficult problems."
-      }
-    ]
-  },
-  {
-    "id": "seen-c5e-u1-l1",
-    "classId": "class-5",
-    "subjectKey": "english",
-    "unitNumber": 1,
-    "unitTitle": "Unit 1: Hello!",
-    "lessonId": "c5-e-u1-l1",
-    "lessonTitle": "Unit 1: Hello! - Sima and Jessica at Railway Station",
-    "title": "Sima and Jessica at Railway Station",
-    "sourceText": "Sima and Jessica are at the railway station. They are talking. Sima is going to Sylhet with her family. Jessica is from the United Kingdom. She is on holiday in Bangladesh with her father. Her train is leaving in 10 minutes. Sima and Jessica wish each other a good journey and a good time in Bangladesh. Jessica says she is having a great time in Bangladesh and she likes the people very much. They say goodbye politely as their trains arrive at the platform.",
-    "clues": [
-      "railway",
-      "holiday",
-      "Sylhet",
-      "United Kingdom",
-      "journey",
-      "father"
-    ],
-    "mcq": [
-      {
-        "id": "c5e-u1-m1",
-        "question": "Where are Sima and Jessica talking?",
-        "options": [
-          "At a bus terminal",
-          "At the railway station",
-          "At an airport",
-          "At a school library"
-        ],
-        "answer": "At the railway station",
-        "marks": 1
-      },
-      {
-        "id": "c5e-u1-m2",
-        "question": "Where is Sima going with her family?",
-        "options": [
-          "Dhaka",
-          "Sylhet",
-          "Chattogram",
-          "Rajshahi"
-        ],
-        "answer": "Sylhet",
-        "marks": 1
-      },
-      {
-        "id": "c5e-u1-m3",
-        "question": "Where is Jessica from?",
-        "options": [
-          "United States",
-          "United Kingdom",
-          "Australia",
-          "Canada"
-        ],
-        "answer": "United Kingdom",
-        "marks": 1
-      },
-      {
-        "id": "c5e-u1-m4",
-        "question": "Who is Jessica traveling with in Bangladesh?",
-        "options": [
-          "Her mother",
-          "Her father",
-          "Her teacher",
-          "Her brother"
-        ],
-        "answer": "Her father",
-        "marks": 1
-      },
-      {
-        "id": "c5e-u1-m5",
-        "question": "When is Jessica's train leaving?",
-        "options": [
-          "In 5 minutes",
-          "In 10 minutes",
-          "In 30 minutes",
-          "In an hour"
-        ],
-        "answer": "In 10 minutes",
-        "marks": 1
-      }
-    ],
-    "fillInTheBlanks": [
-      {
-        "id": "c5e-u1-f1",
-        "marks": 1,
-        "sentence": "Sima and Jessica are meeting at the ____ station.",
-        "answer": "railway"
-      },
-      {
-        "id": "c5e-u1-f2",
-        "marks": 1,
-        "sentence": "Jessica has come to Bangladesh on ____ with her father.",
-        "answer": "holiday"
-      },
-      {
-        "id": "c5e-u1-f3",
-        "marks": 1,
-        "sentence": "Sima is traveling to ____ with her family members.",
-        "answer": "Sylhet"
-      },
-      {
-        "id": "c5e-u1-f4",
-        "marks": 1,
-        "sentence": "Jessica lives in the ____.",
-        "answer": "United Kingdom"
-      },
-      {
-        "id": "c5e-u1-f5",
-        "marks": 1,
-        "sentence": "They wished each other a safe and pleasant ____.",
-        "answer": "journey"
-      }
-    ],
-    "trueFalse": [
-      {
-        "id": "c5e-u1-tf1",
-        "marks": 1,
-        "statement": "Sima and Jessica are at an airport departure lounge.",
-        "isTrue": false,
-        "answer": "False (They are at a railway station)"
-      },
-      {
-        "id": "c5e-u1-tf2",
-        "marks": 1,
-        "statement": "Jessica is visiting Bangladesh for work.",
-        "isTrue": false,
-        "answer": "False (She is on holiday with her father)"
-      },
-      {
-        "id": "c5e-u1-tf3",
-        "marks": 1,
-        "statement": "Sima is going to Sylhet.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c5e-u1-tf4",
-        "marks": 1,
-        "statement": "Jessica's train leaves in ten minutes.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c5e-u1-tf5",
-        "marks": 1,
-        "statement": "Jessica likes the people of Bangladesh very much.",
-        "isTrue": true,
-        "answer": "True"
-      }
-    ],
-    "shortQuestions": [
-      {
-        "id": "c5e-u1-s1",
-        "question": "Where are Sima and Jessica meeting?",
-        "answer": "They are meeting and talking at the railway station.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-u1-s2",
-        "question": "Where is Sima going and who is she going with?",
-        "answer": "Sima is going to Sylhet with her family.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-u1-s3",
-        "question": "Why has Jessica come to Bangladesh?",
-        "answer": "Jessica has come to Bangladesh on holiday with her father.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-u1-s4",
-        "question": "Where is Jessica from?",
-        "answer": "Jessica is from the United Kingdom.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-u1-s5",
-        "question": "What does Jessica think of the people of Bangladesh?",
-        "answer": "Jessica thinks the people of Bangladesh are very nice and friendly.",
-        "marks": 2
-      }
-    ]
-  },
-  {
-    "id": "seen-c5e-u3-l1",
-    "classId": "class-5",
-    "subjectKey": "english",
-    "unitNumber": 3,
-    "unitTitle": "Unit 3: Saikat's Family",
-    "lessonId": "c5-e-u3-l1",
-    "lessonTitle": "Unit 3: Saikat's Family - Life in Bogura",
-    "title": "Life in Bogura",
-    "sourceText": "Saikat Islam lives with his parents in an apartment in Bogura. His father Mr. Rashidul Islam is a banker. But in his free time, Mr. Islam writes stories and listens to music. Saikat's mother is Mrs. Monwara Islam. She is a housewife. In her free time, she enjoys sewing. She makes dresses. She often gets orders from her friends and neighbours. Saikat is in Class 5. He is a good student. He wants to improve his English, so he watches cartoons on TV every day. He also reads English books. He likes books about animals, especially tigers and lions.",
-    "clues": [
-      "Bogura",
-      "banker",
-      "housewife",
-      "sewing",
-      "cartoons",
-      "animals"
-    ],
-    "mcq": [
-      {
-        "id": "c5e-u3-m1",
-        "question": "Where does Saikat Islam live with his family?",
-        "options": [
-          "Dhaka",
-          "Bogura",
-          "Khulna",
-          "Sylhet"
-        ],
-        "answer": "Bogura",
-        "marks": 1
-      },
-      {
-        "id": "c5e-u3-m2",
-        "question": "What is Saikat's father's profession?",
-        "options": [
-          "A teacher",
-          "A doctor",
-          "A banker",
-          "A lawyer"
-        ],
-        "answer": "A banker",
-        "marks": 1
-      },
-      {
-        "id": "c5e-u3-m3",
-        "question": "What does Saikat's mother enjoy doing in her free time?",
-        "options": [
-          "Gardening",
-          "Sewing and making dresses",
-          "Watching sports",
-          "Singing"
-        ],
-        "answer": "Sewing and making dresses",
-        "marks": 1
-      },
-      {
-        "id": "c5e-u3-m4",
-        "question": "Which class does Saikat study in?",
-        "options": [
-          "Class 3",
-          "Class 4",
-          "Class 5",
-          "Class 6"
-        ],
-        "answer": "Class 5",
-        "marks": 1
-      },
-      {
-        "id": "c5e-u3-m5",
-        "question": "What kind of books does Saikat like to read?",
-        "options": [
-          "History books",
-          "Books about animals",
-          "Science fiction",
-          "Comics only"
-        ],
-        "answer": "Books about animals",
-        "marks": 1
-      }
-    ],
-    "fillInTheBlanks": [
-      {
-        "id": "c5e-u3-f1",
-        "marks": 1,
-        "sentence": "Saikat's family lives in an apartment in ____.",
-        "answer": "Bogura"
-      },
-      {
-        "id": "c5e-u3-f2",
-        "marks": 1,
-        "sentence": "Mr. Rashidul Islam is a ____ by profession.",
-        "answer": "banker"
-      },
-      {
-        "id": "c5e-u3-f3",
-        "marks": 1,
-        "sentence": "Mrs. Monwara Islam is a caring ____.",
-        "answer": "housewife"
-      },
-      {
-        "id": "c5e-u3-f4",
-        "marks": 1,
-        "sentence": "In her leisure time, Saikat's mother enjoys ____.",
-        "answer": "sewing"
-      },
-      {
-        "id": "c5e-u3-f5",
-        "marks": 1,
-        "sentence": "Saikat watches English ____ on TV to improve his language skills.",
-        "answer": "cartoons"
-      }
-    ],
-    "trueFalse": [
-      {
-        "id": "c5e-u3-tf1",
-        "marks": 1,
-        "statement": "Saikat Islam lives in an independent bungalow in Dhaka.",
-        "isTrue": false,
-        "answer": "False (He lives in an apartment in Bogura)"
-      },
-      {
-        "id": "c5e-u3-tf2",
-        "marks": 1,
-        "statement": "Mr. Rashidul Islam writes stories in his free time.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c5e-u3-tf3",
-        "marks": 1,
-        "statement": "Saikat's mother gets dress orders from neighbours.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c5e-u3-tf4",
-        "marks": 1,
-        "statement": "Saikat watches TV all day without studying.",
-        "isTrue": false,
-        "answer": "False (He is a good student in Class 5)"
-      },
-      {
-        "id": "c5e-u3-tf5",
-        "marks": 1,
-        "statement": "Saikat especially loves books about tigers and lions.",
-        "isTrue": true,
-        "answer": "True"
-      }
-    ],
-    "shortQuestions": [
-      {
-        "id": "c5e-u3-s1",
-        "question": "Where does Saikat live and which class does he read in?",
-        "answer": "Saikat lives in an apartment in Bogura and reads in Class 5.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-u3-s2",
-        "question": "What do Saikat's parents do for a living?",
-        "answer": "His father is a banker and his mother is a housewife.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-u3-s3",
-        "question": "What does Mr. Rashidul Islam do in his leisure time?",
-        "answer": "In his leisure time, he writes stories and listens to music.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-u3-s4",
-        "question": "What does Saikat's mother do in her free time?",
-        "answer": "She enjoys sewing and making dresses for her friends and neighbours.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-u3-s5",
-        "question": "How does Saikat try to improve his English?",
-        "answer": "He watches cartoons on TV every day and reads English books about animals.",
-        "marks": 2
-      }
-    ]
-  },
-  {
-    "id": "seen-c5e-u6-l1",
-    "classId": "class-5",
-    "subjectKey": "english",
-    "unitNumber": 6,
-    "unitTitle": "Unit 6: Eat Healthy",
-    "lessonId": "c5-e-u6-l1",
-    "lessonTitle": "Unit 6: Eat Healthy - The Food Pyramid",
-    "title": "The Food Pyramid",
-    "sourceText": "What food is good food? Sometimes the food we like to eat isn't the healthiest food for us. The Food Pyramid helps us understand the different food groups, and it tells us how much of each food group we should eat. Look at the bottom of the Food Pyramid. These are foods made from grain, for example, rice, ruti and bread. Potatoes are not grains, but they are similar. Grains give us energy. Fruit and vegetables are in the next level. These are also very important for us. They have vitamins. They help our eyes and our health. On the next level, there are fish, meat, dairy products, beans and lentils. Meat, fish and chicken have protein. Beans and lentils do, too! Dairy products are things like milk and egg. They help our teeth and bones. Fat and oil are at the top of the Food Pyramid. These make food delicious, but our body does not need very much of them.",
-    "clues": [
-      "Food Pyramid",
-      "grains",
-      "energy",
-      "vitamins",
-      "protein",
-      "fat"
-    ],
-    "mcq": [
-      {
-        "id": "c5e-u6-m1",
-        "question": "What does the Food Pyramid tell us?",
-        "options": [
-          "How to cook food",
-          "How much of each food group we should eat",
-          "How to plant crops",
-          "The cost of grocery items"
-        ],
-        "answer": "How much of each food group we should eat",
-        "marks": 1
-      },
-      {
-        "id": "c5e-u6-m2",
-        "question": "Which food group is at the bottom (base) of the Food Pyramid?",
-        "options": [
-          "Fat and oil",
-          "Fish and meat",
-          "Foods made from grain",
-          "Sweets and candy"
-        ],
-        "answer": "Foods made from grain",
-        "marks": 1
-      },
-      {
-        "id": "c5e-u6-m3",
-        "question": "What do grain foods provide to our body?",
-        "options": [
-          "Water",
-          "Energy",
-          "Medicine",
-          "Calcium only"
-        ],
-        "answer": "Energy",
-        "marks": 1
-      },
-      {
-        "id": "c5e-u6-m4",
-        "question": "Why are fruits and vegetables important for us?",
-        "options": [
-          "They contain vitamins and help our eyes",
-          "They are sweet",
-          "They have lots of oil",
-          "They replace all grains"
-        ],
-        "answer": "They contain vitamins and help our eyes",
-        "marks": 1
-      },
-      {
-        "id": "c5e-u6-m5",
-        "question": "Which foods are at the very top of the Food Pyramid?",
-        "options": [
-          "Rice and bread",
-          "Milk and eggs",
-          "Fat and oil",
-          "Lentils and beans"
-        ],
-        "answer": "Fat and oil",
-        "marks": 1
-      }
-    ],
-    "fillInTheBlanks": [
-      {
-        "id": "c5e-u6-f1",
-        "marks": 1,
-        "sentence": "The ____ helps us understand different food groups.",
-        "answer": "Food Pyramid"
-      },
-      {
-        "id": "c5e-u6-f2",
-        "marks": 1,
-        "sentence": "Foods made of ____ form the base of the pyramid.",
-        "answer": "grains"
-      },
-      {
-        "id": "c5e-u6-f3",
-        "marks": 1,
-        "sentence": "Rice, ruti and bread provide our body with ____.",
-        "answer": "energy"
-      },
-      {
-        "id": "c5e-u6-f4",
-        "marks": 1,
-        "sentence": "Fresh fruits and vegetables are rich in ____.",
-        "answer": "vitamins"
-      },
-      {
-        "id": "c5e-u6-f5",
-        "marks": 1,
-        "sentence": "Meat, fish and lentils provide essential ____.",
-        "answer": "protein"
-      }
-    ],
-    "trueFalse": [
-      {
-        "id": "c5e-u6-tf1",
-        "marks": 1,
-        "statement": "The food we like the most is always the healthiest food.",
-        "isTrue": false,
-        "answer": "False (Sometimes foods we like aren't the healthiest)"
-      },
-      {
-        "id": "c5e-u6-tf2",
-        "marks": 1,
-        "statement": "Grains are at the bottom of the Food Pyramid.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c5e-u6-tf3",
-        "marks": 1,
-        "statement": "Dairy products like milk help our teeth and bones.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c5e-u6-tf4",
-        "marks": 1,
-        "statement": "Our body needs large amounts of fat and oil daily.",
-        "isTrue": false,
-        "answer": "False (Our body needs very little fat and oil)"
-      },
-      {
-        "id": "c5e-u6-tf5",
-        "marks": 1,
-        "statement": "Beans and lentils provide protein to our body.",
-        "isTrue": true,
-        "answer": "True"
-      }
-    ],
-    "shortQuestions": [
-      {
-        "id": "c5e-u6-s1",
-        "question": "What is the Food Pyramid?",
-        "answer": "The Food Pyramid is a chart that shows different food groups and how much of each we should eat.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-u6-s2",
-        "question": "Which foods are at the bottom level of the pyramid and what do they do?",
-        "answer": "Grains like rice, ruti and bread are at the bottom, and they give our body energy.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-u6-s3",
-        "question": "Why do we need fruits and vegetables?",
-        "answer": "They contain vitamins that protect our health and keep our eyes strong.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-u6-s4",
-        "question": "Which foods help our bones and teeth?",
-        "answer": "Dairy products such as milk and eggs help build strong teeth and bones.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-u6-s5",
-        "question": "Why should we eat very little fat and oil?",
-        "answer": "Because while they make food tasty, our body only needs a small amount to function.",
-        "marks": 2
-      }
-    ]
-  },
-  {
-    "id": "seen-c5e-u8-l1",
-    "classId": "class-5",
-    "subjectKey": "english",
-    "unitNumber": 8,
-    "unitTitle": "Unit 8: Write to Me Soon!",
-    "lessonId": "c5-e-u8-l1",
-    "lessonTitle": "Unit 8: Write to Me Soon! - Doctor's Advice for Sima",
-    "title": "Doctor's Advice for Sima",
-    "sourceText": "Sima is at home today. She didn't go to school because she is ill. She has a cough and a sore throat. She also feels very warm because she has a fever. She has the flu. The doctor visited Sima last night. He said she needs some medicine. He also told her what to do in order to get well soon. The doctor's advice: Eat food that gives your body energy. Try to eat, even if you aren't hungry. You need to be strong. Rest! Stay at home. Don't go to school or work. Drink a lot of water or juice. These are better than soft drinks. Are you coughing or sneezing? Cover your mouth and nose! Use a tissue, not your hand! Wash your hands regularly. Use your own plate, cup and glass. Other people can catch your illness from these things.",
-    "clues": [
-      "school",
-      "fever",
-      "flu",
-      "energy",
-      "tissue",
-      "hands"
-    ],
-    "mcq": [
-      {
-        "id": "c5e-u8-m1",
-        "question": "Why didn't Sima go to school today?",
-        "options": [
-          "It is a holiday",
-          "She is ill with the flu",
-          "She went to a wedding",
-          "The school is closed"
-        ],
-        "answer": "She is ill with the flu",
-        "marks": 1
-      },
-      {
-        "id": "c5e-u8-m2",
-        "question": "What symptoms does Sima have?",
-        "options": [
-          "Broken leg",
-          "Cough, sore throat and fever",
-          "Toothache",
-          "Ear pain"
-        ],
-        "answer": "Cough, sore throat and fever",
-        "marks": 1
-      },
-      {
-        "id": "c5e-u8-m3",
-        "question": "What should Sima drink according to the doctor?",
-        "options": [
-          "Cold soft drinks",
-          "Ice cream shake",
-          "A lot of water or juice",
-          "Tea with chili"
-        ],
-        "answer": "A lot of water or juice",
-        "marks": 1
-      },
-      {
-        "id": "c5e-u8-m4",
-        "question": "What should Sima use when coughing or sneezing?",
-        "options": [
-          "Her bare hand",
-          "A tissue",
-          "Her friend's scarf",
-          "Nothing"
-        ],
-        "answer": "A tissue",
-        "marks": 1
-      },
-      {
-        "id": "c5e-u8-m5",
-        "question": "Why should Sima use her own plate, cup and glass?",
-        "options": [
-          "They are colorful",
-          "To prevent spreading illness to others",
-          "Her brother broke them",
-          "They are very expensive"
-        ],
-        "answer": "To prevent spreading illness to others",
-        "marks": 1
-      }
-    ],
-    "fillInTheBlanks": [
-      {
-        "id": "c5e-u8-f1",
-        "marks": 1,
-        "sentence": "Sima stayed home and could not attend ____.",
-        "answer": "school"
-      },
-      {
-        "id": "c5e-u8-f2",
-        "marks": 1,
-        "sentence": "Sima feels very warm because of a high ____.",
-        "answer": "fever"
-      },
-      {
-        "id": "c5e-u8-f3",
-        "marks": 1,
-        "sentence": "The doctor diagnosed that Sima has the ____.",
-        "answer": "flu"
-      },
-      {
-        "id": "c5e-u8-f4",
-        "marks": 1,
-        "sentence": "She should eat food that gives her body ____.",
-        "answer": "energy"
-      },
-      {
-        "id": "c5e-u8-f5",
-        "marks": 1,
-        "sentence": "When sneezing, she must cover her mouth with a ____.",
-        "answer": "tissue"
-      }
-    ],
-    "trueFalse": [
-      {
-        "id": "c5e-u8-tf1",
-        "marks": 1,
-        "statement": "Sima went to school because she felt energetic.",
-        "isTrue": false,
-        "answer": "False (She stayed home because she was ill)"
-      },
-      {
-        "id": "c5e-u8-tf2",
-        "marks": 1,
-        "statement": "The doctor advised Sima to drink soft drinks.",
-        "isTrue": false,
-        "answer": "False (He advised water or juice instead of soft drinks)"
-      },
-      {
-        "id": "c5e-u8-tf3",
-        "marks": 1,
-        "statement": "Sima should use a tissue when coughing or sneezing.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c5e-u8-tf4",
-        "marks": 1,
-        "statement": "Other family members can catch flu from shared cups.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c5e-u8-tf5",
-        "marks": 1,
-        "statement": "The doctor visited Sima last night.",
-        "isTrue": true,
-        "answer": "True"
-      }
-    ],
-    "shortQuestions": [
-      {
-        "id": "c5e-u8-s1",
-        "question": "Why is Sima at home today?",
-        "answer": "Sima is at home because she is ill with a cough, sore throat and fever.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-u8-s2",
-        "question": "What illness does Sima have?",
-        "answer": "Sima has the flu.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-u8-s3",
-        "question": "What kind of drinks did the doctor suggest Sima should have?",
-        "answer": "The doctor suggested drinking plenty of water or fruit juice rather than soft drinks.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-u8-s4",
-        "question": "How should Sima cover her mouth and nose when coughing?",
-        "answer": "She should cover her mouth and nose with a tissue, not her bare hands.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-u8-s5",
-        "question": "Why should sick people use their own plates and glasses?",
-        "answer": "Because other family members can easily catch the contagious illness from shared utensils.",
-        "marks": 2
-      }
-    ]
-  },
-  {
-    "id": "seen-c5e-u9-l1",
-    "classId": "class-5",
-    "subjectKey": "english",
-    "unitNumber": 9,
-    "unitTitle": "Unit 9: Occupations",
-    "lessonId": "c5-e-u9-l1",
-    "lessonTitle": "Unit 9: Occupations - Raju the Firefighter",
-    "title": "Raju the Firefighter",
-    "sourceText": "A long time ago, when Raju was in Class 5, there was a fire in his school. Everyone was very afraid, but no one panicked. The teachers helped the students to leave the building quietly and safely. Soon the firefighters came and put out the fire. Raju watched the firefighters from the school yard. He thought about the fire and the firefighters for a long time. After college, Raju joined a volunteer fire department. As a volunteer, he didn't get any money for his work. But Raju didn't mind. Now Raju is a full-time firefighter. It is his job, so he earns money for it. Most of the time his work is putting out fires, but he also teaches new firefighters about safety. He likes teaching very much. In his free time, Raju visits schools. He talks to students about fire safety. He tells them what to do if there is a fire. They shouldn't panic. They should listen to their teachers and leave the building quietly.",
-    "clues": [
-      "fire",
-      "quietly",
-      "volunteer",
-      "full-time",
-      "safety",
-      "panic"
-    ],
-    "mcq": [
-      {
-        "id": "c5e-u9-m1",
-        "question": "Which class was Raju in when a fire broke out in his school?",
-        "options": [
-          "Class 3",
-          "Class 4",
-          "Class 5",
-          "Class 6"
-        ],
-        "answer": "Class 5",
-        "marks": 1
-      },
-      {
-        "id": "c5e-u9-m2",
-        "question": "How did the students leave the school building?",
-        "options": [
-          "Running and shouting",
-          "Jumping out of windows",
-          "Quietly and safely",
-          "Pushing each other"
-        ],
-        "answer": "Quietly and safely",
-        "marks": 1
-      },
-      {
-        "id": "c5e-u9-m3",
-        "question": "What kind of firefighter was Raju right after finishing college?",
-        "options": [
-          "A full-time firefighter",
-          "A volunteer firefighter",
-          "A chief officer",
-          "A fire engineer"
-        ],
-        "answer": "A volunteer firefighter",
-        "marks": 1
-      },
-      {
-        "id": "c5e-u9-m4",
-        "question": "What is Raju's present occupation?",
-        "options": [
-          "A volunteer",
-          "A full-time firefighter",
-          "A school teacher",
-          "A police officer"
-        ],
-        "answer": "A full-time firefighter",
-        "marks": 1
-      },
-      {
-        "id": "c5e-u9-m5",
-        "question": "What does Raju tell students during school visits?",
-        "options": [
-          "To panic loudly",
-          "To never play sports",
-          "To listen to teachers and not panic",
-          "To buy fire trucks"
-        ],
-        "answer": "To listen to teachers and not panic",
-        "marks": 1
-      }
-    ],
-    "fillInTheBlanks": [
-      {
-        "id": "c5e-u9-f1",
-        "marks": 1,
-        "sentence": "When Raju was in Class 5, a ____ broke out in his school.",
-        "answer": "fire"
-      },
-      {
-        "id": "c5e-u9-f2",
-        "marks": 1,
-        "sentence": "Teachers helped students leave the building safely and ____.",
-        "answer": "quietly"
-      },
-      {
-        "id": "c5e-u9-f3",
-        "marks": 1,
-        "sentence": "Raju first served as an unpaid ____ firefighter.",
-        "answer": "volunteer"
-      },
-      {
-        "id": "c5e-u9-f4",
-        "marks": 1,
-        "sentence": "Today Raju is a dedicated ____ firefighter.",
-        "answer": "full-time"
-      },
-      {
-        "id": "c5e-u9-f5",
-        "marks": 1,
-        "sentence": "He visits schools to teach young students about fire ____.",
-        "answer": "safety"
-      }
-    ],
-    "trueFalse": [
-      {
-        "id": "c5e-u9-tf1",
-        "marks": 1,
-        "statement": "Students panicked and screamed when the fire broke out.",
-        "isTrue": false,
-        "answer": "False (Everyone was afraid, but no one panicked)"
-      },
-      {
-        "id": "c5e-u9-tf2",
-        "marks": 1,
-        "statement": "Raju watched the brave firefighters from the school yard.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c5e-u9-tf3",
-        "marks": 1,
-        "statement": "Raju earned a large salary as a volunteer firefighter.",
-        "isTrue": false,
-        "answer": "False (Volunteers do not get money for their work)"
-      },
-      {
-        "id": "c5e-u9-tf4",
-        "marks": 1,
-        "statement": "Now Raju earns money because he is a full-time firefighter.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c5e-u9-tf5",
-        "marks": 1,
-        "statement": "Raju enjoys visiting schools and teaching students.",
-        "isTrue": true,
-        "answer": "True"
-      }
-    ],
-    "shortQuestions": [
-      {
-        "id": "c5e-u9-s1",
-        "question": "What happened when Raju was in Class 5?",
-        "answer": "When Raju was in Class 5, a fire broke out in his school building.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-u9-s2",
-        "question": "How did the teachers help during the school fire?",
-        "answer": "Teachers helped all the students leave the building quietly and safely.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-u9-s3",
-        "question": "What did Raju do after finishing college?",
-        "answer": "After college, Raju joined a volunteer fire department.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-u9-s4",
-        "question": "What is Raju's current job?",
-        "answer": "Raju is currently a full-time firefighter.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-u9-s5",
-        "question": "What advice does Raju give to students about fire safety?",
-        "answer": "He tells them never to panic, listen to their teachers, and leave quietly.",
-        "marks": 2
-      }
-    ]
-  },
-  {
-    "id": "seen-c5e-u10-l1",
-    "classId": "class-5",
-    "subjectKey": "english",
-    "unitNumber": 10,
-    "unitTitle": "Unit 10: My Home District",
-    "lessonId": "c5-e-u10-l1",
-    "lessonTitle": "Unit 10: My Home District - Kishoreganj",
-    "title": "Kishoreganj",
-    "sourceText": "My home district is Kishoreganj. It is about 145 kilometres from Dhaka. It is an administrative district. The district has 8 municipalities, 13 upazilas, 108 unions and 1745 villages. The name Kishoreganj comes from the name of an old landlord known as Brojosundor Roy or Brojokishore Roy. The area of Kishoreganj municipality is about 10 square kilometres. The river Narasunda flows through the town. Kishoreganj is a small town, but there are many important places in and around it. The largest Eid fairgrounds, called Solakia Eid Ground, and the well-known Pagla Mosque are in this district. Outside the town, you can visit the fort of Isah Khan at Jangalbari. You can also see the Shah Muhammad Mosque at Egaroshindhur. Kishoreganj is also the birthplace of some famous people. Chandrabati, the first woman poet of Bangla literature, was born here. Two writers of children's literature, Upendrakishore Roy Chowdhury and Sukumar Ray, were also from here. The great painter Zainul Abedin comes from Kishoreganj, too. Syed Nazrul Islam, the first acting President of Bangladesh, is also from here. I love my home district!",
-    "clues": [
-      "Dhaka",
-      "Narasunda",
-      "Solakia",
-      "Brojokishore",
-      "Chandrabati",
-      "Zainul Abedin"
-    ],
-    "mcq": [
-      {
-        "id": "c5e-u10-m1",
-        "question": "How far is Kishoreganj from Dhaka?",
-        "options": [
-          "About 100 km",
-          "About 145 km",
-          "About 200 km",
-          "About 250 km"
-        ],
-        "answer": "About 145 km",
-        "marks": 1
-      },
-      {
-        "id": "c5e-u10-m2",
-        "question": "Which river flows through Kishoreganj town?",
-        "options": [
-          "The Padma",
-          "The Meghna",
-          "The Narasunda",
-          "The Jamuna"
-        ],
-        "answer": "The Narasunda",
-        "marks": 1
-      },
-      {
-        "id": "c5e-u10-m3",
-        "question": "What is the name of the largest Eid fairground located in Kishoreganj?",
-        "options": [
-          "National Eidgah",
-          "Solakia Eid Ground",
-          "Suvra Eid Maidan",
-          "Gor-e-Shaheed Maidan"
-        ],
-        "answer": "Solakia Eid Ground",
-        "marks": 1
-      },
-      {
-        "id": "c5e-u10-m4",
-        "question": "Who was Chandrabati?",
-        "options": [
-          "A freedom fighter",
-          "The first woman poet of Bangla literature",
-          "A famous doctor",
-          "A painter"
-        ],
-        "answer": "The first woman poet of Bangla literature",
-        "marks": 1
-      },
-      {
-        "id": "c5e-u10-m5",
-        "question": "Which internationally renowned painter was born in Kishoreganj?",
-        "options": [
-          "S.M. Sultan",
-          "Zainul Abedin",
-          "Quamrul Hassan",
-          "Hashem Khan"
-        ],
-        "answer": "Zainul Abedin",
-        "marks": 1
-      }
-    ],
-    "fillInTheBlanks": [
-      {
-        "id": "c5e-u10-f1",
-        "marks": 1,
-        "sentence": "Kishoreganj is situated about 145 kilometres away from ____.",
-        "answer": "Dhaka"
-      },
-      {
-        "id": "c5e-u10-f2",
-        "marks": 1,
-        "sentence": "The river ____ flows gracefully through Kishoreganj town.",
-        "answer": "Narasunda"
-      },
-      {
-        "id": "c5e-u10-f3",
-        "marks": 1,
-        "sentence": "The historic ____ Eid Ground hosts the largest Eid congregation.",
-        "answer": "Solakia"
-      },
-      {
-        "id": "c5e-u10-f4",
-        "marks": 1,
-        "sentence": "The town got its name from landlord Brojosundor or ____ Roy.",
-        "answer": "Brojokishore"
-      },
-      {
-        "id": "c5e-u10-f5",
-        "marks": 1,
-        "sentence": "Pioneering artist Shilpacharya ____ was born in this district.",
-        "answer": "Zainul Abedin"
-      }
-    ],
-    "trueFalse": [
-      {
-        "id": "c5e-u10-tf1",
-        "marks": 1,
-        "statement": "Kishoreganj is located right inside Dhaka city.",
-        "isTrue": false,
-        "answer": "False (It is about 145 kilometres away from Dhaka)"
-      },
-      {
-        "id": "c5e-u10-tf2",
-        "marks": 1,
-        "statement": "Solakia is the largest Eid fairground in Bangladesh.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c5e-u10-tf3",
-        "marks": 1,
-        "statement": "The river Jamuna flows through the heart of Kishoreganj town.",
-        "isTrue": false,
-        "answer": "False (The river Narasunda flows through it)"
-      },
-      {
-        "id": "c5e-u10-tf4",
-        "marks": 1,
-        "statement": "Sukumar Ray and Upendrakishore Roy Chowdhury were born in Kishoreganj.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c5e-u10-tf5",
-        "marks": 1,
-        "statement": "Syed Nazrul Islam was the first acting President of Bangladesh.",
-        "isTrue": true,
-        "answer": "True"
-      }
-    ],
-    "shortQuestions": [
-      {
-        "id": "c5e-u10-s1",
-        "question": "How far is Kishoreganj from Dhaka and which river flows through it?",
-        "answer": "Kishoreganj is about 145 km from Dhaka, and the river Narasunda flows through it.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-u10-s2",
-        "question": "How did Kishoreganj get its name?",
-        "answer": "The name comes from an old landlord named Brojosundor Roy or Brojokishore Roy.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-u10-s3",
-        "question": "Name two famous religious or historical places in Kishoreganj.",
-        "answer": "Two famous places are Solakia Eid Ground and the historic Pagla Mosque.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-u10-s4",
-        "question": "Who was Chandrabati?",
-        "answer": "Chandrabati was the first woman poet of Bangla literature.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-u10-s5",
-        "question": "Name two great personalities associated with Kishoreganj.",
-        "answer": "Shilpacharya Zainul Abedin and Syed Nazrul Islam, first acting President of Bangladesh.",
-        "marks": 2
-      }
-    ]
-  },
-  {
-    "id": "seen-c5e-u12-l1",
-    "classId": "class-5",
-    "subjectKey": "english",
-    "unitNumber": 12,
-    "unitTitle": "Unit 12: How Far is Saint Martin's?",
-    "lessonId": "c5-e-u12-l1",
-    "lessonTitle": "Unit 12: How Far is Saint Martin's? - Coral Island",
-    "title": "Coral Island",
-    "sourceText": "Saint Martin's Island is a special place in Bangladesh. It is the only coral island in Bangladesh, and you can see coral in different shapes and colours. The water in the Bay of Bengal is very clean and blue! You can also see the turtles on the island. The turtles make their nests on the beach and then they lay their eggs in them. You can see many fish, too. You can go on a wooden boat or a sea truck to get there. The journeys from Teknaf to Saint Martin's Island are exciting. You can see the green hills of Myanmar on one side and the blue sea on the other. It takes about two to two and a half hours to reach the island. You can drink sweet coconut water and eat delicious sea fish there. The island is peaceful and clean.",
-    "clues": [
-      "coral",
-      "Bay of Bengal",
-      "turtles",
-      "Teknaf",
-      "sea truck",
-      "coconut"
-    ],
-    "mcq": [
-      {
-        "id": "c5e-u12-m1",
-        "question": "What kind of island is Saint Martin's Island?",
-        "options": [
-          "A river island",
-          "The only coral island in Bangladesh",
-          "A mangrove island",
-          "A desert island"
-        ],
-        "answer": "The only coral island in Bangladesh",
-        "marks": 1
-      },
-      {
-        "id": "c5e-u12-m2",
-        "question": "Where do sea turtles lay their eggs on Saint Martin's?",
-        "options": [
-          "In tree branches",
-          "On the sandy beach",
-          "Inside coral reefs",
-          "In freshwater ponds"
-        ],
-        "answer": "On the sandy beach",
-        "marks": 1
-      },
-      {
-        "id": "c5e-u12-m3",
-        "question": "From which town do sea trucks and boats depart for Saint Martin's?",
-        "options": [
-          "Cox's Bazar",
-          "Teknaf",
-          "Chattogram",
-          "Khulna"
-        ],
-        "answer": "Teknaf",
-        "marks": 1
-      },
-      {
-        "id": "c5e-u12-m4",
-        "question": "What can you see on one side during the journey from Teknaf?",
-        "options": [
-          "Himalayan mountains",
-          "Green hills of Myanmar",
-          "Desert dunes",
-          "Factories"
-        ],
-        "answer": "Green hills of Myanmar",
-        "marks": 1
-      },
-      {
-        "id": "c5e-u12-m5",
-        "question": "How long does it take by sea truck from Teknaf to reach Saint Martin's?",
-        "options": [
-          "30 minutes",
-          "About 2 to 2.5 hours",
-          "5 hours",
-          "All day"
-        ],
-        "answer": "About 2 to 2.5 hours",
-        "marks": 1
-      }
-    ],
-    "fillInTheBlanks": [
-      {
-        "id": "c5e-u12-f1",
-        "marks": 1,
-        "sentence": "Saint Martin's is the only ____ island in Bangladesh.",
-        "answer": "coral"
-      },
-      {
-        "id": "c5e-u12-f2",
-        "marks": 1,
-        "sentence": "The sparkling water in the ____ of Bengal is crystal blue.",
-        "answer": "Bay"
-      },
-      {
-        "id": "c5e-u12-f3",
-        "marks": 1,
-        "sentence": "Sea ____ build nests in the soft sand and lay eggs.",
-        "answer": "turtles"
-      },
-      {
-        "id": "c5e-u12-f4",
-        "marks": 1,
-        "sentence": "Visitors take a boat or a sea truck from ____.",
-        "answer": "Teknaf"
-      },
-      {
-        "id": "c5e-u12-f5",
-        "marks": 1,
-        "sentence": "Tourists enjoy refreshing green ____ water on the island.",
-        "answer": "coconut"
-      }
-    ],
-    "trueFalse": [
-      {
-        "id": "c5e-u12-tf1",
-        "marks": 1,
-        "statement": "Saint Martin's Island is located in the middle of the Padma river.",
-        "isTrue": false,
-        "answer": "False (It is located in the Bay of Bengal)"
-      },
-      {
-        "id": "c5e-u12-tf2",
-        "marks": 1,
-        "statement": "Saint Martin's is the only coral island in Bangladesh.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c5e-u12-tf3",
-        "marks": 1,
-        "statement": "Sea turtles lay their eggs in deep sea trenches.",
-        "isTrue": false,
-        "answer": "False (They lay eggs in nests on the sandy beach)"
-      },
-      {
-        "id": "c5e-u12-tf4",
-        "marks": 1,
-        "statement": "You can see green hills of Myanmar during the journey from Teknaf.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c5e-u12-tf5",
-        "marks": 1,
-        "statement": "The island journey takes about two to two and a half hours.",
-        "isTrue": true,
-        "answer": "True"
-      }
-    ],
-    "shortQuestions": [
-      {
-        "id": "c5e-u12-s1",
-        "question": "What is special about Saint Martin's Island?",
-        "answer": "It is the only coral island in Bangladesh, surrounded by clean blue water.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-u12-s2",
-        "question": "Where do sea turtles lay their eggs?",
-        "answer": "Sea turtles make nests on the sandy beach and lay their eggs in them.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-u12-s3",
-        "question": "How can tourists travel from Teknaf to Saint Martin's Island?",
-        "answer": "They can travel by wooden boats or by modern sea trucks.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-u12-s4",
-        "question": "What scenery can you enjoy during the sea journey?",
-        "answer": "You can see the blue sea on one side and the green hills of Myanmar on the other.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-u12-s5",
-        "question": "What do visitors enjoy drinking and eating on the island?",
-        "answer": "They enjoy drinking sweet green coconut water and eating fresh sea fish.",
-        "marks": 2
-      }
-    ]
-  },
-  {
-    "id": "seen-c5e-u14-l1",
-    "classId": "class-5",
-    "subjectKey": "english",
-    "unitNumber": 14,
-    "unitTitle": "Unit 14: Story: The Hare and the Tortoise",
-    "lessonId": "c5-e-u14-l1",
-    "lessonTitle": "Unit 14: Story: The Hare and the Tortoise",
-    "title": "Unit 14: Story: The Hare and the Tortoise",
-    "sourceText": "One day, a hare was walking in the forest when he saw a tortoise. The hare was the fastest animal in the forest. The tortoise was the slowest animal in the forest. The hare called out to the tortoise, \"Hurry up! You are so slow! Can't you walk faster? Can't you run?\" The tortoise felt angry and said, \"Why don't we have a race? Maybe I can win!\" The hare laughed and laughed. \"Sure! I will win!\" the hare said. They agreed to start next to a big tree and finish at the river. Then they began their race. The hare ran as fast as he could. In a few minutes the hare was out of sight. The hare said to himself, \"The tortoise is very far behind. I can walk a bit, and then I can have a nap.\" Soon the hare was asleep under a tree next to the path. The tortoise walked steadily on and on. He didn't stop. Soon, he passed the sleeping hare. The hare slept for an hour. When he woke up, he looked at the finish line. He could not believe his eyes! The tortoise was almost at the finish line! The hare ran as fast as he could, but it was too late. The tortoise crossed the finish line and won the competition. The tortoise looked back at the hare and smiled. \"Slow and steady wins the race,\" he said.",
-    "clues": [
-      "fastest",
-      "slowest",
-      "race",
-      "nap",
-      "steadily",
-      "won"
-    ],
-    "mcq": [
-      {
-        "id": "c5e-u14-m1",
-        "question": "Who was the fastest animal in the forest?",
-        "options": [
-          "The tortoise",
-          "The hare",
-          "The deer",
-          "The fox"
-        ],
-        "answer": "The hare",
-        "marks": 1
-      },
-      {
-        "id": "c5e-u14-m2",
-        "question": "Where was the finish line of the race?",
-        "options": [
-          "At the hilltop",
-          "At the river",
-          "At the hunter's house",
-          "At the big banyan tree"
-        ],
-        "answer": "At the river",
-        "marks": 1
-      },
-      {
-        "id": "c5e-u14-m3",
-        "question": "What did the hare do while the tortoise was far behind?",
-        "options": [
-          "He drank water",
-          "He took a nap under a tree",
-          "He ran back home",
-          "He climbed a tree"
-        ],
-        "answer": "He took a nap under a tree",
-        "marks": 1
-      },
-      {
-        "id": "c5e-u14-m4",
-        "question": "How long did the boastful hare sleep?",
-        "options": [
-          "Ten minutes",
-          "For an hour",
-          "All night",
-          "Two days"
-        ],
-        "answer": "For an hour",
-        "marks": 1
-      },
-      {
-        "id": "c5e-u14-m5",
-        "question": "Who crossed the finish line first and won the race?",
-        "options": [
-          "The hare",
-          "The tortoise",
-          "Both arrived together",
-          "No one"
-        ],
-        "answer": "The tortoise",
-        "marks": 1
-      }
-    ],
-    "fillInTheBlanks": [
-      {
-        "id": "c5e-u14-f1",
-        "marks": 1,
-        "sentence": "The hare bragged that he was the ____ animal in the woods.",
-        "answer": "fastest"
-      },
-      {
-        "id": "c5e-u14-f2",
-        "marks": 1,
-        "sentence": "The patient tortoise was the ____ creature.",
-        "answer": "slowest"
-      },
-      {
-        "id": "c5e-u14-f3",
-        "marks": 1,
-        "sentence": "The two animals decided to compete in a running ____.",
-        "answer": "race"
-      },
-      {
-        "id": "c5e-u14-f4",
-        "marks": 1,
-        "sentence": "The careless hare decided to take a short ____ under a shady tree.",
-        "answer": "nap"
-      },
-      {
-        "id": "c5e-u14-f5",
-        "marks": 1,
-        "sentence": "The tortoise walked ____ on without taking any break.",
-        "answer": "steadily"
-      }
-    ],
-    "trueFalse": [
-      {
-        "id": "c5e-u14-tf1",
-        "marks": 1,
-        "statement": "The tortoise challenged the proud hare to a race.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c5e-u14-tf2",
-        "marks": 1,
-        "statement": "The race began at the river and finished at a big tree.",
-        "isTrue": false,
-        "answer": "False (It started at the big tree and finished at the river)"
-      },
-      {
-        "id": "c5e-u14-tf3",
-        "marks": 1,
-        "statement": "The hare stayed awake and won the race easily.",
-        "isTrue": false,
-        "answer": "False (The hare fell asleep and lost)"
-      },
-      {
-        "id": "c5e-u14-tf4",
-        "marks": 1,
-        "statement": "The tortoise walked steadily and did not stop until the end.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c5e-u14-tf5",
-        "marks": 1,
-        "statement": "The moral of the story is 'Slow and steady wins the race.'",
-        "isTrue": true,
-        "answer": "True"
-      }
-    ],
-    "shortQuestions": [
-      {
-        "id": "c5e-u14-s1",
-        "question": "Why did the hare laugh at the tortoise in the beginning?",
-        "answer": "The hare laughed because the tortoise was the slowest animal in the forest.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-u14-s2",
-        "question": "Where did the race start and where was the finish line?",
-        "answer": "The race started next to a big tree and finished at the river.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-u14-s3",
-        "question": "Why did the hare decide to take a nap?",
-        "answer": "He thought the tortoise was very far behind and could never catch up.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-u14-s4",
-        "question": "What did the tortoise do while the hare was sleeping?",
-        "answer": "The tortoise walked steadily on and on without stopping until he passed the hare.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-u14-s5",
-        "question": "What is the moral of the fable 'The Hare and the Tortoise'?",
-        "answer": "Slow and steady wins the race.",
-        "marks": 2
-      }
-    ]
-  },
-  {
-    "id": "seen-c5e-u15-l1",
-    "classId": "class-5",
-    "subjectKey": "english",
-    "unitNumber": 15,
-    "unitTitle": "Unit 15: Happy Birthday!",
-    "lessonId": "c5-e-u15-l1",
-    "lessonTitle": "Unit 15: Happy Birthday! - Traditions and Celebrations",
-    "title": "Traditions and Celebrations",
-    "sourceText": "A person's birthday is a special day. This is the date on which the person was born. People around the world celebrate birthdays in different ways. In many countries, people celebrate with a cake. There are candles on the cake. There is one candle for each year of the person's life. People sing a song for the person. At the end of the song, the person blows out the candles. In most countries, there is a party for the child's birthday. The child's friends come to the home. There is special food, like sweets. The children play games and sing. The friends often bring a birthday gift for the child. The gifts are wrapped in colourful paper. The gift may be a toy, a book or some clothes. In some countries, the friends don't bring gifts. The most important thing is to enjoy the day and spend time with friends and family.",
-    "clues": [
-      "birthday",
-      "cake",
-      "candles",
-      "song",
-      "gifts",
-      "family"
-    ],
-    "mcq": [
-      {
-        "id": "c5e-u15-m1",
-        "question": "What is a birthday?",
-        "options": [
-          "A national holiday",
-          "The date on which a person was born",
-          "A school sports day",
-          "The first day of the year"
-        ],
-        "answer": "The date on which a person was born",
-        "marks": 1
-      },
-      {
-        "id": "c5e-u15-m2",
-        "question": "How many candles are placed on a birthday cake?",
-        "options": [
-          "Always five",
-          "One candle for each year of life",
-          "Ten candles",
-          "One hundred candles"
-        ],
-        "answer": "One candle for each year of life",
-        "marks": 1
-      },
-      {
-        "id": "c5e-u15-m3",
-        "question": "What does the birthday child do at the end of the birthday song?",
-        "options": [
-          "Cuts the tree",
-          "Blows out the candles",
-          "Runs outside",
-          "Goes to sleep"
-        ],
-        "answer": "Blows out the candles",
-        "marks": 1
-      },
-      {
-        "id": "c5e-u15-m4",
-        "question": "What are birthday gifts usually wrapped in?",
-        "options": [
-          "Newspaper",
-          "Colourful wrapping paper",
-          "Plastic foil",
-          "Cloth sacks"
-        ],
-        "answer": "Colourful wrapping paper",
-        "marks": 1
-      },
-      {
-        "id": "c5e-u15-m5",
-        "question": "What is the most important thing about a birthday celebration?",
-        "options": [
-          "Buying expensive toys",
-          "Eating too many chocolates",
-          "Enjoying the day with friends and family",
-          "Wearing brand new sunglasses"
-        ],
-        "answer": "Enjoying the day with friends and family",
-        "marks": 1
-      }
-    ],
-    "fillInTheBlanks": [
-      {
-        "id": "c5e-u15-f1",
-        "marks": 1,
-        "sentence": "A person's ____ marks the memorable day they were born.",
-        "answer": "birthday"
-      },
-      {
-        "id": "c5e-u15-f2",
-        "marks": 1,
-        "sentence": "In many nations, people celebrate birthdays with a delicious ____.",
-        "answer": "cake"
-      },
-      {
-        "id": "c5e-u15-f3",
-        "marks": 1,
-        "sentence": "There is one burning ____ for each completed year of life.",
-        "answer": "candle"
-      },
-      {
-        "id": "c5e-u15-f4",
-        "marks": 1,
-        "sentence": "Friends gather together and sing the celebratory 'Happy Birthday' ____.",
-        "answer": "song"
-      },
-      {
-        "id": "c5e-u15-f5",
-        "marks": 1,
-        "sentence": "The most vital element is sharing warmth with loved ones and ____.",
-        "answer": "family"
-      }
-    ],
-    "trueFalse": [
-      {
-        "id": "c5e-u15-tf1",
-        "marks": 1,
-        "statement": "A birthday is celebrated in the exact same way all over the world.",
-        "isTrue": false,
-        "answer": "False (People celebrate birthdays in different ways)"
-      },
-      {
-        "id": "c5e-u15-tf2",
-        "marks": 1,
-        "statement": "There is one candle for each year of the person's life.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c5e-u15-tf3",
-        "marks": 1,
-        "statement": "The birthday child lights the candles at the end of the song.",
-        "isTrue": false,
-        "answer": "False (The person blows out the candles)"
-      },
-      {
-        "id": "c5e-u15-tf4",
-        "marks": 1,
-        "statement": "Birthday gifts can be toys, books or nice clothes.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c5e-u15-tf5",
-        "marks": 1,
-        "statement": "Spending time with family and friends is the most important part of a birthday.",
-        "isTrue": true,
-        "answer": "True"
-      }
-    ],
-    "shortQuestions": [
-      {
-        "id": "c5e-u15-s1",
-        "question": "What is a birthday?",
-        "answer": "A birthday is the date on which a person was born.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-u15-s2",
-        "question": "Why are candles put on a birthday cake?",
-        "answer": "There is one candle for each year of the birthday person's life.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-u15-s3",
-        "question": "What do guests do before the child blows out the candles?",
-        "answer": "Guests sing the 'Happy Birthday' song together.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-u15-s4",
-        "question": "What kinds of gifts do friends bring to a birthday party?",
-        "answer": "Friends often bring wrapped gifts such as toys, books or clothes.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-u15-s5",
-        "question": "What is the most important aspect of celebrating a birthday?",
-        "answer": "The most important thing is to enjoy the day and spend time with loved ones.",
-        "marks": 2
-      }
-    ]
-  },
-  {
-    "id": "seen-c5e-u19-l1",
-    "classId": "class-5",
-    "subjectKey": "english",
-    "unitNumber": 19,
-    "unitTitle": "Unit 19: The Liberation War Museum",
-    "lessonId": "c5-e-u19-l1",
-    "lessonTitle": "Unit 19: The Liberation War Museum - A Field Trip",
-    "title": "A Field Trip",
-    "sourceText": "On 14 December, our class went on a field trip to the Liberation War Museum at Segunbagicha, Dhaka. The trip was planned as part of our Bangladesh and Global Studies course. Our bus reached the museum at 10 a.m. A guide was waiting for us. He welcomed us warmly and took us on a quick tour of the different galleries. At first we watched a video clip on our liberation war and our independence. There were four permanent galleries that exhibited rare photographs, documents and newspaper clippings, and objects used by the freedom fighters and the martyrs of our liberation war. At 'Gallery 2 - Our Rights, Our Sacrifices', our teacher read out to us the Declaration of Independence by Bangabandhu Sheikh Mujibur Rahman. Some other visitors also stopped and listened attentively. As we went inside 'Gallery 4 - Our Victory, Our Values', we fell silent. We were sad as we looked at the personal belongings of some of our martyred intellectuals and freedom fighters - a pair of glasses, a pen, a notebook, a money-bag, a soiled shirt and other such things. We left the museum at 12:30 p.m. It was an experience we would never forget.",
-    "clues": [
-      "14 December",
-      "Segunbagicha",
-      "galleries",
-      "Bangabandhu",
-      "Declaration",
-      "belongings"
-    ],
-    "mcq": [
-      {
-        "id": "c5e-u19-m1",
-        "question": "On which date did the students visit the Liberation War Museum?",
-        "options": [
-          "26 March",
-          "16 December",
-          "14 December",
-          "21 February"
-        ],
-        "answer": "14 December",
-        "marks": 1
-      },
-      {
-        "id": "c5e-u19-m2",
-        "question": "Where was the Liberation War Museum located during their visit?",
-        "options": [
-          "Dhanmondi",
-          "Segunbagicha, Dhaka",
-          "Mirpur",
-          "Agargaon"
-        ],
-        "answer": "Segunbagicha, Dhaka",
-        "marks": 1
-      },
-      {
-        "id": "c5e-u19-m3",
-        "question": "How many permanent galleries were there in the museum?",
-        "options": [
-          "Two",
-          "Three",
-          "Four",
-          "Six"
-        ],
-        "answer": "Four",
-        "marks": 1
-      },
-      {
-        "id": "c5e-u19-m4",
-        "question": "Whose Declaration of Independence did the teacher read out in Gallery 2?",
-        "options": [
-          "Syed Nazrul Islam",
-          "Tajuddin Ahmad",
-          "Bangabandhu Sheikh Mujibur Rahman",
-          "General M.A.G. Osmani"
-        ],
-        "answer": "Bangabandhu Sheikh Mujibur Rahman",
-        "marks": 1
-      },
-      {
-        "id": "c5e-u19-m5",
-        "question": "What personal relics in Gallery 4 made the students feel sad and silent?",
-        "options": [
-          "Guns and cannons",
-          "Martyred intellectuals' glasses, pen and notebook",
-          "Old flags",
-          "Gold medals"
-        ],
-        "answer": "Martyred intellectuals' glasses, pen and notebook",
-        "marks": 1
-      }
-    ],
-    "fillInTheBlanks": [
-      {
-        "id": "c5e-u19-f1",
-        "marks": 1,
-        "sentence": "The educational tour took place on ____ (Martyred Intellectuals Day).",
-        "answer": "14 December"
-      },
-      {
-        "id": "c5e-u19-f2",
-        "marks": 1,
-        "sentence": "The Liberation War Museum was located at ____, Dhaka.",
-        "answer": "Segunbagicha"
-      },
-      {
-        "id": "c5e-u19-f3",
-        "marks": 1,
-        "sentence": "There were four permanent ____ displaying historical artifacts.",
-        "answer": "galleries"
-      },
-      {
-        "id": "c5e-u19-f4",
-        "marks": 1,
-        "sentence": "The teacher read out the historic ____ of Independence.",
-        "answer": "Declaration"
-      },
-      {
-        "id": "c5e-u19-f5",
-        "marks": 1,
-        "sentence": "Students saw the moving personal ____ of martyred heroes.",
-        "answer": "belongings"
-      }
-    ],
-    "trueFalse": [
-      {
-        "id": "c5e-u19-tf1",
-        "marks": 1,
-        "statement": "The students visited the museum on 21 February.",
-        "isTrue": false,
-        "answer": "False (They visited on 14 December)"
-      },
-      {
-        "id": "c5e-u19-tf2",
-        "marks": 1,
-        "statement": "A guide welcomed the students and showed them the galleries.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c5e-u19-tf3",
-        "marks": 1,
-        "statement": "Gallery 2 displayed the Declaration of Independence by Bangabandhu.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c5e-u19-tf4",
-        "marks": 1,
-        "statement": "The students laughed loudly in Gallery 4.",
-        "isTrue": false,
-        "answer": "False (They fell silent with deep sorrow)"
-      },
-      {
-        "id": "c5e-u19-tf5",
-        "marks": 1,
-        "statement": "The visit to the museum was an unforgettable experience.",
-        "isTrue": true,
-        "answer": "True"
-      }
-    ],
-    "shortQuestions": [
-      {
-        "id": "c5e-u19-s1",
-        "question": "When and where did the class go on their field trip?",
-        "answer": "On 14 December, the class visited the Liberation War Museum at Segunbagicha, Dhaka.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-u19-s2",
-        "question": "How many permanent galleries were in the museum?",
-        "answer": "There were four permanent galleries in the museum.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-u19-s3",
-        "question": "What did the teacher read out in Gallery 2?",
-        "answer": "The teacher read out the Declaration of Independence by Bangabandhu Sheikh Mujibur Rahman.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-u19-s4",
-        "question": "Why did the students fall silent in Gallery 4?",
-        "answer": "Because they saw the personal belongings of martyred intellectuals and freedom fighters.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-u19-s5",
-        "question": "Name some personal items of the martyrs displayed in Gallery 4.",
-        "answer": "A pair of glasses, a pen, a notebook, a money-bag, and a soiled shirt.",
-        "marks": 2
-      }
-    ]
-  },
-  {
-    "id": "seen-c5e-u20-l1",
-    "classId": "class-5",
-    "subjectKey": "english",
-    "unitNumber": 20,
-    "unitTitle": "Unit 20: Life is Beautiful",
-    "lessonId": "c5-e-u20-l1",
-    "lessonTitle": "Unit 20: Life is Beautiful - Maria's Inspiring Story",
-    "title": "Maria's Inspiring Story",
-    "sourceText": "It's a beautiful spring day. Maria wakes up early. She feels happy. She knows that it is a nice day because she puts her hand on the window glass. It is very warm. She opens the window and the singing of the birds fills the room. She can smell the flowers outside her home. They smell sweet and fresh. After Maria gets dressed and has her breakfast, she puts her books in her bag. She is ready for school. Maria is a lot like any other students in her neighbourhood. She goes to school and likes to be with her friends. But Maria cannot see the beautiful spring day. She cannot see the lovely flowers, the blue sky, or the singing birds. She cannot see the new green leaves on the trees. She cannot see these because she is visually impaired. She has been unable to see since she was born. But Maria is happy. She goes to school every day. She can learn the information because she reads Braille. Braille is a script that uses raised dots. Each letter is made from dots. People move their fingers across the raised dots to read. Maria learned to read Braille as a young child. She wants to go to university one day. Her teachers think that she can. Maria wants to set up a school of her own so that she can teach visually impaired children. Before this, Maria wants to be a writer. She wants to write a book about her feelings and experiences.",
-    "clues": [
-      "spring",
-      "warm",
-      "Braille",
-      "visually impaired",
-      "dots",
-      "school"
-    ],
-    "mcq": [
-      {
-        "id": "c5e-u20-m1",
-        "question": "How does Maria know that it is a warm day outside?",
-        "options": [
-          "By listening to the news",
-          "By putting her hand on the window glass",
-          "Her mother told her",
-          "Looking at the calendar"
-        ],
-        "answer": "By putting her hand on the window glass",
-        "marks": 1
-      },
-      {
-        "id": "c5e-u20-m2",
-        "question": "Why can't Maria see the flowers and the green leaves?",
-        "options": [
-          "She is blindfolded",
-          "She is visually impaired since birth",
-          "It is dark outside",
-          "She forgot her glasses"
-        ],
-        "answer": "She is visually impaired since birth",
-        "marks": 1
-      },
-      {
-        "id": "c5e-u20-m3",
-        "question": "What script does Maria use to read her school books?",
-        "options": [
-          "Latin",
-          "Braille",
-          "Hieroglyphics",
-          "Morse code"
-        ],
-        "answer": "Braille",
-        "marks": 1
-      },
-      {
-        "id": "c5e-u20-m4",
-        "question": "What is Braille made of?",
-        "options": [
-          "Coloured ink",
-          "Raised dots",
-          "Punched paper holes",
-          "Plastic threads"
-        ],
-        "answer": "Raised dots",
-        "marks": 1
-      },
-      {
-        "id": "c5e-u20-m5",
-        "question": "What does Maria want to do in the future?",
-        "options": [
-          "Become a pilot",
-          "Become a writer and set up a school for visually impaired children",
-          "Open a fashion store",
-          "Work in a factory"
-        ],
-        "answer": "Become a writer and set up a school for visually impaired children",
-        "marks": 1
-      }
-    ],
-    "fillInTheBlanks": [
-      {
-        "id": "c5e-u20-f1",
-        "marks": 1,
-        "sentence": "Maria wakes up early on a warm ____ morning.",
-        "answer": "spring"
-      },
-      {
-        "id": "c5e-u20-f2",
-        "marks": 1,
-        "sentence": "Maria cannot see because she is ____ impaired since birth.",
-        "answer": "visually"
-      },
-      {
-        "id": "c5e-u20-f3",
-        "marks": 1,
-        "sentence": "She reads books printed in the tactile ____ script.",
-        "answer": "Braille"
-      },
-      {
-        "id": "c5e-u20-f4",
-        "marks": 1,
-        "sentence": "In Braille, letters are formed from patterns of raised ____.",
-        "answer": "dots"
-      },
-      {
-        "id": "c5e-u20-f5",
-        "marks": 1,
-        "sentence": "Maria aspires to establish a dedicated ____ for visually impaired children.",
-        "answer": "school"
-      }
-    ],
-    "trueFalse": [
-      {
-        "id": "c5e-u20-tf1",
-        "marks": 1,
-        "statement": "Maria became visually impaired due to an accident in Class 3.",
-        "isTrue": false,
-        "answer": "False (She has been unable to see since birth)"
-      },
-      {
-        "id": "c5e-u20-tf2",
-        "marks": 1,
-        "statement": "Maria enjoys the smell of flowers and the singing of birds.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c5e-u20-tf3",
-        "marks": 1,
-        "statement": "Braille script uses raised dots that fingers can feel.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c5e-u20-tf4",
-        "marks": 1,
-        "statement": "Maria feels sad and refuses to go to school.",
-        "isTrue": false,
-        "answer": "False (Maria is cheerful and goes to school every day)"
-      },
-      {
-        "id": "c5e-u20-tf5",
-        "marks": 1,
-        "statement": "Maria dreams of writing a book about her life and experiences.",
-        "isTrue": true,
-        "answer": "True"
-      }
-    ],
-    "shortQuestions": [
-      {
-        "id": "c5e-u20-s1",
-        "question": "How does Maria know that it is a beautiful warm spring day?",
-        "answer": "She feels the warmth on the window glass, smells sweet flowers, and hears birds singing.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-u20-s2",
-        "question": "Why is Maria unable to see?",
-        "answer": "Maria is unable to see because she has been visually impaired since she was born.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-u20-s3",
-        "question": "What is Braille and how does someone read it?",
-        "answer": "Braille is a script of raised dots; people read it by moving their fingers across the dots.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-u20-s4",
-        "question": "What kind of student is Maria?",
-        "answer": "Maria is a happy, regular student who loves learning and being with her classmates.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-u20-s5",
-        "question": "What are Maria's future dreams?",
-        "answer": "She wants to write a book about her feelings and start a school for visually impaired children.",
-        "marks": 2
-      }
-    ]
-  },
-  {
-    "id": "seen-c5e-u21-l1",
-    "classId": "class-5",
-    "subjectKey": "english",
-    "unitNumber": 21,
-    "unitTitle": "Unit 21: It Was a Great Day!",
-    "lessonId": "c5-e-u21-l1",
-    "lessonTitle": "Unit 21: It Was a Great Day! - Cub Camporee in Sreemangal",
-    "title": "Cub Camporee in Sreemangal",
-    "sourceText": "Last January, I went to a cub camporee. It was my first visit to a camporee and it was my first time away from home! A camporee is a gathering of cubs from different parts of Bangladesh. Cubs all over the world have their own camporees. The cub camporee took place in Sreemangal, under Moulvibazar district. To get there, we travelled from Sylhet to Sreemangal by train. We arrived in the morning, so the weather was nice. We walked to our camp from the train station. There were 10 of us in our group, plus two leaders. We were a big group, so we didn't take any rickshaws. We walked together in our group. It wasn't very far. At the camp, we cleaned up the area, set up our tents and prepared our breakfast. For breakfast, we cooked eggs and khichuri. After breakfast, we played games with cubs from other parts of Bangladesh. Then we had lunch. We cooked rice and chicken. In the afternoon and evening, we sang songs and recited poems. It was great fun! At night, we slept in our tents.",
-    "clues": [
-      "camporee",
-      "Sreemangal",
-      "train",
-      "tents",
-      "khichuri",
-      "campfire"
-    ],
-    "mcq": [
-      {
-        "id": "c5e-u21-m1",
-        "question": "What is a camporee?",
-        "options": [
-          "A cricket tournament",
-          "A gathering of cub scouts",
-          "A book fair",
-          "A science exhibition"
-        ],
-        "answer": "A gathering of cub scouts",
-        "marks": 1
-      },
-      {
-        "id": "c5e-u21-m2",
-        "question": "Where did the cub camporee take place?",
-        "options": [
-          "Bandarban",
-          "Sreemangal in Moulvibazar",
-          "Cox's Bazar",
-          "Sundarbans"
-        ],
-        "answer": "Sreemangal in Moulvibazar",
-        "marks": 1
-      },
-      {
-        "id": "c5e-u21-m3",
-        "question": "How did the scouts travel from Sylhet to Sreemangal?",
-        "options": [
-          "By bus",
-          "By boat",
-          "By train",
-          "By airplane"
-        ],
-        "answer": "By train",
-        "marks": 1
-      },
-      {
-        "id": "c5e-u21-m4",
-        "question": "What did the cubs prepare for their breakfast at the camp?",
-        "options": [
-          "Bread and butter",
-          "Eggs and khichuri",
-          "Noodles",
-          "Fruit salad"
-        ],
-        "answer": "Eggs and khichuri",
-        "marks": 1
-      },
-      {
-        "id": "c5e-u21-m5",
-        "question": "Where did the cubs sleep at night?",
-        "options": [
-          "In a luxury hotel",
-          "In their tents",
-          "At the train station",
-          "In a school hall"
-        ],
-        "answer": "In their tents",
-        "marks": 1
-      }
-    ],
-    "fillInTheBlanks": [
-      {
-        "id": "c5e-u21-f1",
-        "marks": 1,
-        "sentence": "A ____ brings together cub scouts from different places.",
-        "answer": "camporee"
-      },
-      {
-        "id": "c5e-u21-f2",
-        "marks": 1,
-        "sentence": "The camporee took place in the scenic town of ____.",
-        "answer": "Sreemangal"
-      },
-      {
-        "id": "c5e-u21-f3",
-        "marks": 1,
-        "sentence": "The group traveled by ____ from Sylhet in the morning.",
-        "answer": "train"
-      },
-      {
-        "id": "c5e-u21-f4",
-        "marks": 1,
-        "sentence": "The scouts set up their own ____ for living at the campsite.",
-        "answer": "tents"
-      },
-      {
-        "id": "c5e-u21-f5",
-        "marks": 1,
-        "sentence": "For breakfast, the cubs cooked eggs and warm ____.",
-        "answer": "khichuri"
-      }
-    ],
-    "trueFalse": [
-      {
-        "id": "c5e-u21-tf1",
-        "marks": 1,
-        "statement": "The narrator had attended ten camporees before this one.",
-        "isTrue": false,
-        "answer": "False (It was their first visit to a camporee)"
-      },
-      {
-        "id": "c5e-u21-tf2",
-        "marks": 1,
-        "statement": "The scouts took twenty rickshaws from the train station.",
-        "isTrue": false,
-        "answer": "False (They walked together from the station)"
-      },
-      {
-        "id": "c5e-u21-tf3",
-        "marks": 1,
-        "statement": "The scouts cooked eggs and khichuri for breakfast.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c5e-u21-tf4",
-        "marks": 1,
-        "statement": "Cubs from different parts of Bangladesh played games together.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c5e-u21-tf5",
-        "marks": 1,
-        "statement": "In the evening, the cubs sang songs and recited poems.",
-        "isTrue": true,
-        "answer": "True"
-      }
-    ],
-    "shortQuestions": [
-      {
-        "id": "c5e-u21-s1",
-        "question": "What is a cub camporee?",
-        "answer": "A camporee is a gathering of cub scouts from different parts of a country or the world.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-u21-s2",
-        "question": "Where was the camporee held and how did the cubs travel there?",
-        "answer": "It was held in Sreemangal; the cubs traveled from Sylhet by train.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-u21-s3",
-        "question": "How many members and leaders were in the narrator's group?",
-        "answer": "There were 10 cubs and two leaders in the group.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-u21-s4",
-        "question": "What activities did the cubs do after reaching the campsite?",
-        "answer": "They cleaned the area, set up tents, cooked breakfast, and played games.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-u21-s5",
-        "question": "What fun events did the cubs enjoy in the afternoon and evening?",
-        "answer": "They sang scout songs, recited poems, and enjoyed campfire performances.",
-        "marks": 2
-      }
-    ]
-  },
-  {
-    "id": "seen-c3b-u2",
-    "classId": "class-3",
-    "subjectKey": "bangla",
-    "unitNumber": 2,
-    "unitTitle": "অধ্যায় ২: লোককাহিনী - রাজা ও তাঁর তিন কন্যা",
-    "lessonId": "c3-b-l3",
-    "lessonTitle": "রাজার প্রশ্ন ও পারুলের জবাব",
-    "title": "রাজা ও তাঁর তিন কন্যা",
-    "sourceText": "অনেক দিন আগের কথা। এক দেশে ছিল এক রাজা। রাজার ছিল তিন কন্যা—শিমুল, বকুল ও পারুল। একদিন রাজা তিন কন্যাকে ডেকে জিজ্ঞেস করলেন, 'তোমরা কে আমাকে কেমন ভালোবাসো?' বড় কন্যা শিমুল বলল, 'বাবা, আমি তোমাকে চিনির মতো ভালোবাসি।' মেজ কন্যা বকুল বলল, 'আমি তোমাকে মিষ্টির মতো ভালোবাসি।' ছোট কন্যা পারুল বলল, 'বাবা, আমি তোমাকে নুনের মতো ভালোবাসি।' এ কথা শুনে রাজা খুব রেগে গেলেন। পারুলকে বনবাসে পাঠিয়ে দিলেন। গভীর বনে পরীরা পারুলকে যত্ন করল। একদিন রাজা শিকারে গিয়ে পথ হারিয়ে ফেললেন এবং খুব ক্ষুধার্ত হলেন। পরীরা রাজাকে নানান পদের সুস্বাদু রান্না পরিবেশন করল। কিন্তু কোনো খাবারে নুন দেওয়া ছিল না। রাজা কোনো খাবারই খেতে পারলেন না। তখন রাজার ভুল ভাঙল এবং তিনি বুঝলেন, নুন ছাড়া কোনো খাবারই ভালো লাগে না। রাজা পারুলকে পরম স্নেহে বুকে জড়িয়ে নিলেন।",
-    "clues": [
-      "শিমুল",
-      "বকুল",
-      "পারুল",
-      "চিনির",
-      "মিষ্টির",
-      "নুনের",
-      "বনবাসে",
-      "পরীরা"
-    ],
-    "mcq": [
-      {
-        "id": "c3b-u2-m1",
-        "marks": 1,
-        "question": "রাজার ছোট কন্যার নাম কী ছিল?",
-        "options": [
-          "শিমুল",
-          "বকুল",
-          "পারুল",
-          "চম্পা"
-        ],
-        "answer": "পারুল"
-      },
-      {
-        "id": "c3b-u2-m2",
-        "marks": 1,
-        "question": "পারুল রাজাকে কিসের মতো ভালোবাসত?",
-        "options": [
-          "চিনির মতো",
-          "মিষ্টির মতো",
-          "নুনের মতো",
-          "মধুর মতো"
-        ],
-        "answer": "নুনের মতো"
-      },
-      {
-        "id": "c3b-u2-m3",
-        "marks": 1,
-        "question": "রাজা পারুলকে কোথায় পাঠিয়ে দিলেন?",
-        "options": [
-          "নানির বাড়ি",
-          "বনবাসে",
-          "পাঠশালায়",
-          "রাজপ্রাসাদে"
-        ],
-        "answer": "বনবাসে"
-      },
-      {
-        "id": "c3b-u2-m4",
-        "marks": 1,
-        "question": "গভীর বনে পারুলকে কারা আদর-যত্ন করল?",
-        "options": [
-          "রাক্ষসেরা",
-          "পরীরা",
-          "বানরেরা",
-          "বাঘেরা"
-        ],
-        "answer": "পরীরা"
-      },
-      {
-        "id": "c3b-u2-m5",
-        "marks": 1,
-        "question": "খাবারে কী না থাকলে কোনো স্বাদ পাওয়া যায় না?",
-        "options": [
-          "চিনি",
-          "নুন",
-          "তেল",
-          "ঘি"
-        ],
-        "answer": "নুন"
-      }
-    ],
-    "fillInTheBlanks": [
-      {
-        "id": "c3b-u2-f1",
-        "marks": 1,
-        "sentence": "রাজার ছোট কন্যার নাম ____।",
-        "answer": "পারুল"
-      },
-      {
-        "id": "c3b-u2-f2",
-        "marks": 1,
-        "sentence": "বড় কন্যা শিমুল রাজাকে ____ মতো ভালোবাসত।",
-        "answer": "চিনির"
-      },
-      {
-        "id": "c3b-u2-f3",
-        "marks": 1,
-        "sentence": "পারুলের জবাবে রাজা রেগে তাকে ____ পাঠিয়ে দিলেন।",
-        "answer": "বনবাসে"
-      },
-      {
-        "id": "c3b-u2-f4",
-        "marks": 1,
-        "sentence": "গভীর বনে ____ পারুলকে ভালোবাসা ও আশ্রয় দিল।",
-        "answer": "পরীরা"
-      },
-      {
-        "id": "c3b-u2-f5",
-        "marks": 1,
-        "sentence": "নুন ছাড়া খাবার মুখে দিয়ে রাজা তাঁর ____ বুঝতে পারলেন।",
-        "answer": "ভুল"
-      }
-    ],
-    "trueFalse": [
-      {
-        "id": "c3b-u2-tf1",
-        "marks": 1,
-        "statement": "রাজার মেজ কন্যার নাম ছিল পারুল।",
-        "isTrue": false,
-        "answer": "False"
-      },
-      {
-        "id": "c3b-u2-tf2",
-        "marks": 1,
-        "statement": "পারুল রাজাকে নুনের মতো ভালোবাসার কথা বলেছিল।",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c3b-u2-tf3",
-        "marks": 1,
-        "statement": "রাজা পারুলকে একটি সুন্দর প্রাসাদ উপহার দিয়েছিলেন।",
-        "isTrue": false,
-        "answer": "False"
-      },
-      {
-        "id": "c3b-u2-tf4",
-        "marks": 1,
-        "statement": "নুন ছাড়া কোনো খাবারই সুস্বাদু হয় না।",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c3b-u2-tf5",
-        "marks": 1,
-        "statement": "পরিশেষে রাজা তাঁর ভুল বুঝতে পেরে পারুলকে বুকে টেনে নেন।",
-        "isTrue": true,
-        "answer": "True"
-      }
-    ],
-    "shortQuestions": [
-      {
-        "id": "c3b-u2-sq1",
-        "marks": 2,
-        "question": "রাজার কয়টি কন্যা ছিল ও তাদের নাম কী কী?",
-        "answer": "রাজার তিনটি কন্যা ছিল: শিমুল, বকুল ও পারুল।"
-      },
-      {
-        "id": "c3b-u2-sq2",
-        "marks": 2,
-        "question": "পারুলের জবাবে রাজা রেগে গিয়েছিলেন কেন?",
-        "answer": "পারুল রাজাকে নুনের মতো ভালোবাসে বলায় রাজা ভেবেছিলেন নুন তো সামান্য ও নোনতা জিনিস, তাই তিনি রেগে যান।"
-      },
-      {
-        "id": "c3b-u2-sq3",
-        "marks": 2,
-        "question": "বনে পারুলের দিন কীভাবে কেটেছিল?",
-        "answer": "গভীর বনে পরীরা পারুলের জন্য সুন্দর বাড়ি বানিয়ে দিয়েছিল এবং পরম যত্নে রেখেছিল।"
-      },
-      {
-        "id": "c3b-u2-sq4",
-        "marks": 2,
-        "question": "রাজা কীভাবে তাঁর ভুল বুঝতে পেরেছিলেন?",
-        "answer": "পরীদের দেওয়া নুনবিহীন খাবার মুখে দিয়ে রাজা বুঝতে পারেন নুন ছাড়া কোনো খাবারই খাওয়া যায় না এবং পারুলের ভালোবাসা ছিল অকৃত্রিম।"
-      },
-      {
-        "id": "c3b-u2-sq5",
-        "marks": 2,
-        "question": "গল্পটি থেকে আমরা কী শিক্ষা পাই?",
-        "answer": "বাইরের চাকচিক্য বা মিষ্টতার চেয়ে আসল প্রয়োজনীয় ও অকৃত্রিম গুণের মূল্য অনেক বেশি।"
-      }
-    ]
-  },
-  {
-    "id": "seen-c3b-u6",
-    "classId": "class-3",
-    "subjectKey": "bangla",
-    "unitNumber": 6,
-    "unitTitle": "অধ্যায় ৬: মুক্তিযুদ্ধ - একাই একটি দুর্গ",
-    "lessonId": "c3-b-l11",
-    "lessonTitle": "দরুইন গ্রামে মুক্তিযোদ্ধাদের প্রতিরোধ",
-    "title": "একাই একটি দুর্গ (বীরশ্রেষ্ঠ মোস্তফা কামাল)",
-    "sourceText": "১৯৭১ সালের ১৮ই এপ্রিল। ব্রাহ্মণবাড়িয়ার দরুইন গ্রামে পাকিস্তানি সেনারা মুক্তিযোদ্ধাদের ওপর অতর্কিত আক্রমণ করল। পাকিস্তানি বাহিনীর ভারী গোলাবর্ষণ ও আধুনিক অস্ত্রের মুখে মুক্তিযোদ্ধারা কোণঠাসা হয়ে পড়লেন। মুক্তিযোদ্ধাদের সামনে তখন একটাই পথ—পিছু হটে নিরাপদ আশ্রয়ে যাওয়া। কিন্তু পিছু হটতে গেলেও কাউকে না কাউকে সমানে গুলি চালিয়ে শত্রুদের ঠেকিয়ে রাখতে হবে। এই মরণপণ দায়িত্ব একাই নিজের কাঁধে তুলে নিলেন তরুণ মুক্তিযোদ্ধা ল্যান্স নায়েক মোস্তফা কামাল। তিনি সহযোদ্ধাদের বললেন, 'তোমরা দ্রুত পিছু হটো, আমি ওদের আটকে রাখছি।' তিনি একাই ট্রেঞ্চে বসে অবিরাম মেশিনগান চালাতে লাগলেন। তাঁর প্রচণ্ড আক্রমণের মুখে পাকিস্তানি সেনারা থমকে গেল এবং এই সুযোগে সকল সহযোদ্ধা নিরাপদে পিছু হটতে পারলেন। কিন্তু একসময় মোস্তফা কামালের সব গুলি শেষ হয়ে গেল। পাকিস্তানি বাহিনীর বুলেটে তিনি শহীদ হলেন। নিজের জীবন বিলিয়ে দিয়ে তিনি বাঁচিয়েছিলেন বহু সহযোদ্ধার প্রাণ।",
-    "clues": [
-      "১৯৭১",
-      "দরুইন",
-      "মোস্তফা কামাল",
-      "মেশিনগান",
-      "ট্রেঞ্চে",
-      "সহযোদ্ধাদের",
-      "শহীদ",
-      "বীরশ্রেষ্ঠ"
-    ],
-    "mcq": [
-      {
-        "id": "c3b-u6-m1",
-        "marks": 1,
-        "question": "দরুইন গ্রামে যুদ্ধটি কোন সালে হয়েছিল?",
-        "options": [
-          "১৯৫২ সালে",
-          "১৯৬৯ সালে",
-          "১৯৭১ সালে",
-          "১৯৯০ সালে"
-        ],
-        "answer": "১৯৭১ সালে"
-      },
-      {
-        "id": "c3b-u6-m2",
-        "marks": 1,
-        "question": "বীরশ্রেষ্ঠ মোস্তফা কামাল কোন পদে ছিলেন?",
-        "options": [
-          "মেজর",
-          "ক্যাপ্টেন",
-          "ল্যান্স নায়েক",
-          "সুবেদার"
-        ],
-        "answer": "ল্যান্স নায়েক"
-      },
-      {
-        "id": "c3b-u6-m3",
-        "marks": 1,
-        "question": "মোস্তফা কামাল কোন অস্ত্র দিয়ে একাকী লড়াই করেছিলেন?",
-        "options": [
-          "রাইফেল",
-          "মেশিনগান",
-          "তলোয়ার",
-          "পিস্তল"
-        ],
-        "answer": "মেশিনগান"
-      },
-      {
-        "id": "c3b-u6-m4",
-        "marks": 1,
-        "question": "মোস্তফা কামালের আত্মত্যাগে কারা নিরাপদে সরে যেতে পেরেছিলেন?",
-        "options": [
-          "পাকিস্তানি সেনারা",
-          "সহযোদ্ধা মুক্তিযোদ্ধারা",
-          "রাজাকাররা",
-          "বিদেশি সাংবাদিকরা"
-        ],
-        "answer": "সহযোদ্ধা মুক্তিযোদ্ধারা"
-      },
-      {
-        "id": "c3b-u6-m5",
-        "marks": 1,
-        "question": "মোস্তফা কামাল বাংলাদেশের কোন খেতাবে ভূষিত হন?",
-        "options": [
-          "বীরপ্রতীক",
-          "বীরউত্তম",
-          "বীরশ্রেষ্ঠ",
-          "বীরবিক্রম"
-        ],
-        "answer": "বীরশ্রেষ্ঠ"
-      }
-    ],
-    "fillInTheBlanks": [
-      {
-        "id": "c3b-u6-f1",
-        "marks": 1,
-        "sentence": "১৯৭১ সালের ১৮ই এপ্রিল ব্রাহ্মণবাড়িয়ার ____ গ্রামে আক্রমণ হয়।",
-        "answer": "দরুইন"
-      },
-      {
-        "id": "c3b-u6-f2",
-        "marks": 1,
-        "sentence": "মোস্তফা কামাল একাই ____ বসে মেশিনগান চালিয়েছিলেন।",
-        "answer": "ট্রেঞ্চে"
-      },
-      {
-        "id": "c3b-u6-f3",
-        "marks": 1,
-        "sentence": "সহযোদ্ধাদের জীবন বাঁচাতে মোস্তফা কামাল নিজের ____ বিলিয়ে দেন।",
-        "answer": "জীবন"
-      },
-      {
-        "id": "c3b-u6-f4",
-        "marks": 1,
-        "sentence": "মোস্তফা কামালকে জাতি সর্বোচ্চ সামরিক খেতাব ____ উপাধিতে ভূষিত করে।",
-        "answer": "বীরশ্রেষ্ঠ"
-      },
-      {
-        "id": "c3b-u6-f5",
-        "marks": 1,
-        "sentence": "একাই একটি দুর্গের মতো শত্রুদের ঠেকিয়ে রেখেছিলেন বীর মুক্তিযোদ্ধা ____।",
-        "answer": "মোস্তফা কামাল"
-      }
-    ],
-    "trueFalse": [
-      {
-        "id": "c3b-u6-tf1",
-        "marks": 1,
-        "statement": "মোস্তফা কামাল যুদ্ধক্ষেত্র থেকে সবার আগে পালিয়ে গিয়েছিলেন।",
-        "isTrue": false,
-        "answer": "False"
-      },
-      {
-        "id": "c3b-u6-tf2",
-        "marks": 1,
-        "statement": "মোস্তফা কামাল মেশিনগান চালিয়ে সহযোদ্ধাদের রক্ষা করেছিলেন।",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c3b-u6-tf3",
-        "marks": 1,
-        "statement": "দরুইন গ্রামটি ব্রাহ্মণবাড়িয়া জেলায় অবস্থিত।",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c3b-u6-tf4",
-        "marks": 1,
-        "statement": "বীরশ্রেষ্ঠ মোস্তফা কামালের আত্মত্যাগ আমাদের চিরন্তন অহংকার।",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c3b-u6-tf5",
-        "marks": 1,
-        "statement": "যুদ্ধটি হয়েছিল ১৯৫২ সালের ভাষা আন্দোলনে।",
-        "isTrue": false,
-        "answer": "False"
-      }
-    ],
-    "shortQuestions": [
-      {
-        "id": "c3b-u6-sq1",
-        "marks": 2,
-        "question": "দরুইন গ্রামে মুক্তিযোদ্ধাদের কী কঠিন পরিস্থিতির মুখোমুখি হতে হয়েছিল?",
-        "answer": "পাকিস্তানি বাহিনীর আধুনিক ভারী অস্ত্রের মুখে মুক্তিযোদ্ধারা টিকে থাকতে না পেরে পিছু হটার সিদ্ধান্ত নিতে বাধ্য হন।"
-      },
-      {
-        "id": "c3b-u6-sq2",
-        "marks": 2,
-        "question": "মোস্তফা কামাল সহযোদ্ধাদের কী বলেছিলেন?",
-        "answer": "মোস্তফা কামাল সহযোদ্ধাদের দ্রুত পিছু হটতে বলেছিলেন এবং তিনি নিজে একা শত্রুদের ঠেকিয়ে রাখার দায়িত্ব নেন।"
-      },
-      {
-        "id": "c3b-u6-sq3",
-        "marks": 2,
-        "question": "মোস্তফা কামাল কীভাবে শহীদ হলেন?",
-        "answer": "একাকী অনবরত গুলি চালানোর পর গুলি শেষ হয়ে গেলে পাকিস্তানি বাহিনীর গুলিতে তিনি বীরের মতো শহীদ হন।"
-      },
-      {
-        "id": "c3b-u6-sq4",
-        "marks": 2,
-        "question": "তাঁকে কেন 'একাই একটি দুর্গ' বলা হয়েছে?",
-        "answer": "একটি দুর্গের মতো তিনি একাই সারা পাকিস্তানি বাহিনীকে পরাক্রমের সাথে আটকে রেখে সহযোদ্ধাদের প্রাণ বাঁচিয়েছিলেন।"
-      },
-      {
-        "id": "c3b-u6-sq5",
-        "marks": 2,
-        "question": "মুক্তিযোদ্ধাদের প্রতি আমাদের দায়িত্ব কী?",
-        "answer": "মুক্তিযোদ্ধাদের অসীম ত্যাগকে শ্রদ্ধাভরে স্মরণ করা এবং তাঁদের স্বপ্নের সোনার বাংলা গড়ে তোলা।"
       }
     ]
   },
@@ -10602,6 +6210,2414 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
         "marks": 2,
         "question": "কবিতাটির মূল বার্তা কী?",
         "answer": "শিক্ষক সমাজের শ্রেষ্ঠ পথপ্রদর্শক এবং রাষ্ট্র ও নাগরিক নির্বিশেষে শিক্ষককে সর্বোচ্চ মর্যাদা দেওয়া উচিত।"
+      }
+    ]
+  },
+  {
+    "id": "seen-c3b-l7",
+    "classId": "class-3",
+    "subjectKey": "bangla",
+    "unitNumber": 7,
+    "unitTitle": "পাঠ ৭: ঘাসফড়িং আর পিঁপড়ার গল্প",
+    "lessonId": "c3-b-l7",
+    "lessonTitle": "ঘাসফড়িং আর পিঁপড়ার গল্প",
+    "title": "ঘাসফড়িং আর পিঁপড়ার গল্প",
+    "sourceText": "শরতের এক দুপুর। চারপাশে রোদ ঝলমল করছে। তখন একটি ঘাসফড়িং ঘাসের উপর তিড়িং বিড়িং করে খেলা করছিল। ঘাসফড়িংটি দেখতে পেল, একটি পিঁপড়া রোদের মধ্যে বড়ো একটা বোঝা টেনে নিয়ে যাচ্ছে। ঘাসফড়িং পিঁপড়াকে খেলার জন্য ডাকল, কিন্তু পিঁপড়া বলল, ‘শীঘ্রই শীতকাল এসে যাবে। আমি তখন ঘর থেকে বের হতে পারব না। তাই গরমকাল থাকতেই খাবার সঞ্চয় করছি।’ ঘাসফড়িং ভাবল পিঁপড়া খুব বোকা, তাই সে খেলা আর গান গেয়ে সময় কাটাল। দেখতে দেখতে শীতকাল এসে গেল। চারপাশ কুয়াশায় ভরে গেল। তখন ঘাসফড়িং আর খাবার খুঁজে পেল না এবং ক্ষুধার্ত হয়ে পিঁপড়ার বাসায় খাবার চাইতে গেল। পিঁপড়া বলল, সময়ের কাজ সময়ে না করলে কষ্ট পেতেই হয়।",
+    "clues": [
+      "শরতের",
+      "রোদ",
+      "তিড়িং বিড়িং",
+      "সঞ্চয়",
+      "শীতকাল",
+      "কুয়াশায়",
+      "সময়ের",
+      "কষ্ট"
+    ],
+    "mcq": [
+      {
+        "id": "c3bl7-m1",
+        "marks": 1,
+        "question": "কোন ঋতুর দুপুরে ঘাসফড়িং খেলা করছিল?",
+        "options": [
+          "গ্রীষ্মের",
+          "শরতের",
+          "বর্ষার",
+          "শীতের"
+        ],
+        "answer": "শরতের"
+      },
+      {
+        "id": "c3bl7-m2",
+        "marks": 1,
+        "question": "পিঁপড়া গরমকাল থাকতেই কী সঞ্চয় করছিল?",
+        "options": [
+          "খেলনা",
+          "কাঠ",
+          "খাবার",
+          "পাতা"
+        ],
+        "answer": "খাবার"
+      },
+      {
+        "id": "c3bl7-m3",
+        "marks": 1,
+        "question": "ঘাসফড়িং সারাক্ষণ কী করে সময় কাটিয়েছিল?",
+        "options": [
+          "পড়াশোনা করে",
+          "কাজ করে",
+          "খেলা আর গান গেয়ে",
+          "ঘুমিয়ে"
+        ],
+        "answer": "খেলা আর গান গেয়ে"
+      },
+      {
+        "id": "c3bl7-m4",
+        "marks": 1,
+        "question": "‘সঞ্চয়’ শব্দের অর্থ কী?",
+        "options": [
+          "খরচ",
+          "জমা",
+          "নষ্ট",
+          "দান"
+        ],
+        "answer": "জমা"
+      },
+      {
+        "id": "c3bl7-m5",
+        "marks": 1,
+        "question": "গল্পটি থেকে আমরা কী শিক্ষা পাই?",
+        "options": [
+          "সারাদিন খেলা করা",
+          "সময়ের কাজ সময়ে করা",
+          "অন্যকে বোকা ভাবা",
+          "ঘর থেকে না বের হওয়া"
+        ],
+        "answer": "সময়ের কাজ সময়ে করা"
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "c3bl7-f1",
+        "marks": 1,
+        "sentence": "শরতের এক দুপুরে চারপাশে ____ ঝলমল করছে।",
+        "answer": "রোদ"
+      },
+      {
+        "id": "c3bl7-f2",
+        "marks": 1,
+        "sentence": "পিঁপড়া রোদের মধ্যে বড়ো একটা ____ টেনে নিয়ে যাচ্ছিল।",
+        "answer": "বোঝা"
+      },
+      {
+        "id": "c3bl7-f3",
+        "marks": 1,
+        "sentence": "গরমকাল থাকতেই পিঁপড়া শীতকালের জন্য ____ সঞ্চয় করছিল।",
+        "answer": "খাবার"
+      },
+      {
+        "id": "c3bl7-f4",
+        "marks": 1,
+        "sentence": "শীতকালে সূর্যের তাপ কমে চারপাশ ____ ভরে গেল।",
+        "answer": "কুয়াশায়"
+      },
+      {
+        "id": "c3bl7-f5",
+        "marks": 1,
+        "sentence": "সময়ের কাজ সময়ে না করলে ____ পেতেই হয়।",
+        "answer": "কষ্ট"
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "c3bl7-tf1",
+        "marks": 1,
+        "statement": "পিঁপড়া ঘাসফড়িংয়ের সাথে মাঠে খেলা করতে গেল।",
+        "isTrue": false,
+        "answer": "মিথ্যা (পিঁপড়া খাবার সঞ্চয় করার কাজ করছিল)"
+      },
+      {
+        "id": "c3bl7-tf2",
+        "marks": 1,
+        "statement": "ভাদ্র ও আশ্বিন মাস মিলে শরৎকাল হয়।",
+        "isTrue": true,
+        "answer": "সত্য"
+      },
+      {
+        "id": "c3bl7-tf3",
+        "marks": 1,
+        "statement": "শীতকালে ঘাসফড়িং খুব আনন্দে গান গেয়ে বেড়াতে পারল।",
+        "isTrue": false,
+        "answer": "মিথ্যা (শীতকালে খাবার না পেয়ে ঘাসফড়িং কষ্ট পেয়েছিল)"
+      },
+      {
+        "id": "c3bl7-tf4",
+        "marks": 1,
+        "statement": "সঞ্চয় শব্দের অর্থ হলো জমা করা।",
+        "isTrue": true,
+        "answer": "সত্য"
+      },
+      {
+        "id": "c3bl7-tf5",
+        "marks": 1,
+        "statement": "সময়ের কাজ সময়ে করা উচিত।",
+        "isTrue": true,
+        "answer": "সত্য"
+      }
+    ],
+    "shortQuestions": [
+      {
+        "id": "c3bl7-s1",
+        "marks": 2,
+        "question": "পিঁপড়া কেন গরমকাল থাকতেই খাবার সঞ্চয় করছিল?",
+        "answer": "কারণ শীতকালে সে ঘর থেকে বের হতে পারবে না, তাই শীতকালের জন্য খাবার জমা করছিল।"
+      },
+      {
+        "id": "c3bl7-s2",
+        "marks": 2,
+        "question": "শীতকাল এলে ঘাসফড়িংয়ের কী অবস্থা হয়েছিল?",
+        "answer": "শীতকালে খাবার খুঁজে না পেয়ে ঘাসফড়িং খুব ক্ষুধার্ত ও অসহায় হয়ে পড়েছিল।"
+      },
+      {
+        "id": "c3bl7-s3",
+        "marks": 2,
+        "question": "পিঁপড়া ঘাসফড়িংকে শেষে কী উপদেশ দিয়েছিল?",
+        "answer": "পিঁপড়া বলেছিল, সময়ের কাজ সময়ে না করলে কষ্ট পেতেই হয়।"
+      }
+    ]
+  },
+  {
+    "id": "seen-c3b-l20",
+    "classId": "class-3",
+    "subjectKey": "bangla",
+    "unitNumber": 20,
+    "unitTitle": "পাঠ ২০: ঢাকাই মসলিন",
+    "lessonId": "c3-b-l20",
+    "lessonTitle": "ঢাকাই মসলিন",
+    "title": "ফিরে এলো ঢাকাই মসলিন",
+    "sourceText": "বাংলার পুরোনো একটি ঐতিহ্যবাহী কাপড়ের নাম মসলিন। এই কাপড় খুব মিহি সুতায় বোনা হতো এবং এটি অত্যন্ত স্বচ্ছ ও সূক্ষ্ম ছিল। মসলিন শাড়ি অনায়াসে একটি আংটির ভেতর দিয়ে গলানো যেত। মসলিন কাপড়ের সুতা তৈরি হতো ফুটি তুলা থেকে। চরকা কেটে তুলা থেকে সুতা বানানো হতো এবং তাঁতিরা তাঁতে তা বুনতেন। মসলিন তৈরির জন্য ঢাকার সোনারগাঁ অঞ্চল এবং শীতলক্ষ্যা নদীর পানি ও বাতাস ছিল বিশেষ উপযোগী। আরব, ইরান ও চীন থেকে বণিকেরা মসলিন কিনতে আসতেন। বর্তমানে গবেষক ও বিজ্ঞানীরা মিলে আবার নতুন করে ঢাকাই মসলিন তৈরি করেছেন। মসলিন আমাদের গর্বের ঐতিহ্য।",
+    "clues": [
+      "মিহি",
+      "আংটির",
+      "ফুটি তুলা",
+      "সোনারগাঁ",
+      "শীতলক্ষ্যা",
+      "তাঁতিরা",
+      "ঐতিহ্য",
+      "স্বচ্ছ"
+    ],
+    "mcq": [
+      {
+        "id": "c3bl20-m1",
+        "marks": 1,
+        "question": "মসলিন কাপড়ের সুতা কোন তুলা থেকে তৈরি হতো?",
+        "options": [
+          "শিমুল তুলা",
+          "ফুটি তুলা",
+          "রেশম সুতা",
+          "পাট তন্তু"
+        ],
+        "answer": "ফুটি তুলা"
+      },
+      {
+        "id": "c3bl20-m2",
+        "marks": 1,
+        "question": "মসলিন তৈরির জন্য ঢাকার কোন অঞ্চল বিখ্যাত ছিল?",
+        "options": [
+          "মিরপুর",
+          "সোনারগাঁ",
+          "উত্তরা",
+          "সাভার"
+        ],
+        "answer": "সোনারগাঁ"
+      },
+      {
+        "id": "c3bl20-m3",
+        "marks": 1,
+        "question": "কোন নদীর পানি ও বাতাস মসলিন তৈরির উপযোগী ছিল?",
+        "options": [
+          "পদ্মা",
+          "মেঘনা",
+          "শীতলক্ষ্যা",
+          "যমুনা"
+        ],
+        "answer": "শীতলক্ষ্যা"
+      },
+      {
+        "id": "c3bl20-m4",
+        "marks": 1,
+        "question": "মসলিন শাড়ি কিসের ভেতর দিয়ে অনায়াসে গলানো যেত?",
+        "options": [
+          "চাবির ছিদ্র",
+          "আংটির ভেতর",
+          "সুইয়ের ছিদ্র",
+          "পাইপের ভেতর"
+        ],
+        "answer": "আংটির ভেতর"
+      },
+      {
+        "id": "c3bl20-m5",
+        "marks": 1,
+        "question": "‘স্বচ্ছ’ শব্দের অর্থ কী?",
+        "options": [
+          "ময়লা",
+          "মোটা",
+          "পরিষ্কার বা নির্মল",
+          "কালো"
+        ],
+        "answer": "পরিষ্কার বা নির্মল"
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "c3bl20-f1",
+        "marks": 1,
+        "sentence": "মসলিন খুব স্বচ্ছ ও ____ কাপড়।",
+        "answer": "সূক্ষ্ম"
+      },
+      {
+        "id": "c3bl20-f2",
+        "marks": 1,
+        "sentence": "মসলিনের সুতা তৈরি হতো ____ তুলা থেকে।",
+        "answer": "ফুটি"
+      },
+      {
+        "id": "c3bl20-f3",
+        "marks": 1,
+        "sentence": "____ কেটে তুলা থেকে সুতা বানানো হতো।",
+        "answer": "চরকা"
+      },
+      {
+        "id": "c3bl20-f4",
+        "marks": 1,
+        "sentence": "আরব, ইরান ও ____ থেকে বণিকেরা মসলিন কিনতে আসতেন।",
+        "answer": "চীন"
+      },
+      {
+        "id": "c3bl20-f5",
+        "marks": 1,
+        "sentence": "ঢাকাই মসলিন আমাদের দেশের গর্বিত ____।",
+        "answer": "ঐতিহ্য"
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "c3bl20-tf1",
+        "marks": 1,
+        "statement": "মসলিন কাপড় খুব মোটা সুতা দিয়ে তৈরি হতো।",
+        "isTrue": false,
+        "answer": "মিথ্যা (খুব মিহি সুতায় বোনা হতো)"
+      },
+      {
+        "id": "c3bl20-tf2",
+        "marks": 1,
+        "statement": "শীতলক্ষ্যা নদীর পানি ও বাতাস মসলিন তৈরির জন্য উপযোগী ছিল।",
+        "isTrue": true,
+        "answer": "সত্য"
+      },
+      {
+        "id": "c3bl20-tf3",
+        "marks": 1,
+        "statement": "ফুটি তুলা থেকে মসলিনের সুতা তৈরি হতো।",
+        "isTrue": true,
+        "answer": "সত্য"
+      },
+      {
+        "id": "c3bl20-tf4",
+        "marks": 1,
+        "statement": "মসলিন কাপড়ের জন্য চট্টগ্রাম বিশ্ববিখ্যাত ছিল।",
+        "isTrue": false,
+        "answer": "মিথ্যা (ঢাকা বিশ্ববিখ্যাত ছিল)"
+      },
+      {
+        "id": "c3bl20-tf5",
+        "marks": 1,
+        "statement": "গবেষক ও বিজ্ঞানীরা মিলে আবারও ঢাকাই মসলিন ফিরিয়ে এনেছেন।",
+        "isTrue": true,
+        "answer": "সত্য"
+      }
+    ],
+    "shortQuestions": [
+      {
+        "id": "c3bl20-s1",
+        "marks": 2,
+        "question": "মসলিন কী দিয়ে এবং কারা তৈরি করতেন?",
+        "answer": "ফুটি তুলা থেকে চরকায় কাটা মিহি সুতা দিয়ে তাঁতিরা তাঁতে বুনে মসলিন তৈরি করতেন।"
+      },
+      {
+        "id": "c3bl20-s2",
+        "marks": 2,
+        "question": "কোন কোন দেশ থেকে বণিকেরা মসলিন কিনতে আসতেন?",
+        "answer": "আরব, ইরান ও চীন থেকে বণিকেরা মসলিন কিনতে আসতেন।"
+      },
+      {
+        "id": "c3bl20-s3",
+        "marks": 2,
+        "question": "কীভাবে বোঝা যায় মসলিন কতটা সূক্ষ্ম ছিল?",
+        "answer": "পুরো একটি মসলিন শাড়ি অনায়াসে একটি আংটির ভেতর দিয়ে গলানো যেত।"
+      }
+    ]
+  },
+  {
+    "id": "seen-c4e-2026-u4",
+    "classId": "class-4",
+    "subjectKey": "english",
+    "unitNumber": 4,
+    "unitTitle": "Unit 4: Enjoying Annual Sports",
+    "lessonId": "c4-e-u4-l1",
+    "lessonTitle": "Enjoying Annual Sports",
+    "title": "Annual Sports Day at School",
+    "sourceText": "It is a bright sunny morning at school. Today is the annual sports day. Students are very happy and excited. Rahat and Ripa are talking about the events. Rahat wants to take part in the 100-metre race and the long jump. Ripa enjoys skipping with a rope and wants to join the skipping race. Teachers blow the whistle and cheer for all participants. Ripa wishes Rahat good luck before his race begins.",
+    "clues": [
+      "sports",
+      "excited",
+      "100-metre",
+      "long jump",
+      "skipping",
+      "whistle",
+      "luck",
+      "sunny"
+    ],
+    "mcq": [
+      {
+        "id": "c4e26u4-m1",
+        "marks": 1,
+        "question": "What event is happening at school today?",
+        "options": [
+          "Book Fair",
+          "Annual Sports Day",
+          "Science Exhibition",
+          "Art Contest"
+        ],
+        "answer": "Annual Sports Day"
+      },
+      {
+        "id": "c4e26u4-m2",
+        "marks": 1,
+        "question": "Which two events does Rahat want to join?",
+        "options": [
+          "Cricket and chess",
+          "100-metre race and long jump",
+          "Swimming and cycling",
+          "Football and skipping"
+        ],
+        "answer": "100-metre race and long jump"
+      },
+      {
+        "id": "c4e26u4-m3",
+        "marks": 1,
+        "question": "What event does Ripa enjoy?",
+        "options": [
+          "High jump",
+          "Shot put",
+          "Skipping with a rope",
+          "Relay race"
+        ],
+        "answer": "Skipping with a rope"
+      },
+      {
+        "id": "c4e26u4-m4",
+        "marks": 1,
+        "question": "How do the students feel on annual sports day?",
+        "options": [
+          "Sleepy",
+          "Happy and excited",
+          "Afraid",
+          "Bored"
+        ],
+        "answer": "Happy and excited"
+      },
+      {
+        "id": "c4e26u4-m5",
+        "marks": 1,
+        "question": "What does Ripa wish Rahat before his race?",
+        "options": [
+          "Good night",
+          "Good luck",
+          "Safe journey",
+          "Happy birthday"
+        ],
+        "answer": "Good luck"
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "c4e26u4-f1",
+        "marks": 1,
+        "sentence": "Rahat and Ripa are talking about their annual ____.",
+        "answer": "sports"
+      },
+      {
+        "id": "c4e26u4-f2",
+        "marks": 1,
+        "sentence": "Rahat wants to participate in the 100-metre ____ and long jump.",
+        "answer": "race"
+      },
+      {
+        "id": "c4e26u4-f3",
+        "marks": 1,
+        "sentence": "Ripa enjoys ____ with a rope.",
+        "answer": "skipping"
+      },
+      {
+        "id": "c4e26u4-f4",
+        "marks": 1,
+        "sentence": "Teachers blow the ____ and cheer for participants.",
+        "answer": "whistle"
+      },
+      {
+        "id": "c4e26u4-f5",
+        "marks": 1,
+        "sentence": "Ripa wishes good ____ to Rahat.",
+        "answer": "luck"
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "c4e26u4-tf1",
+        "marks": 1,
+        "statement": "Rahat and Ripa are upset about annual sports day.",
+        "isTrue": false,
+        "answer": "False (They are very happy and excited)"
+      },
+      {
+        "id": "c4e26u4-tf2",
+        "marks": 1,
+        "statement": "Rahat wants to take part in the 100-metre race.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "c4e26u4-tf3",
+        "marks": 1,
+        "statement": "Ripa likes participating in skipping.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "c4e26u4-tf4",
+        "marks": 1,
+        "statement": "Teachers stay inside the library during the races.",
+        "isTrue": false,
+        "answer": "False (Teachers blow the whistle and cheer)"
+      },
+      {
+        "id": "c4e26u4-tf5",
+        "marks": 1,
+        "statement": "Annual sports make students energetic and cheerful.",
+        "isTrue": true,
+        "answer": "True"
+      }
+    ],
+    "shortQuestions": [
+      {
+        "id": "c4e26u4-s1",
+        "marks": 2,
+        "question": "What sports events does Rahat want to participate in?",
+        "answer": "Rahat wants to participate in the 100-metre race and the long jump."
+      },
+      {
+        "id": "c4e26u4-s2",
+        "marks": 2,
+        "question": "Which game does Ripa enjoy playing?",
+        "answer": "Ripa enjoys skipping with a rope."
+      },
+      {
+        "id": "c4e26u4-s3",
+        "marks": 2,
+        "question": "Why do students look excited on annual sports day?",
+        "answer": "Because they enjoy taking part in races and cheering for their friends."
+      }
+    ]
+  },
+  {
+    "id": "seen-c4e-2026-u9",
+    "classId": "class-4",
+    "subjectKey": "english",
+    "unitNumber": 9,
+    "unitTitle": "Unit 9: Gardening",
+    "lessonId": "c4-e-u9-l1",
+    "lessonTitle": "My Little Garden",
+    "title": "Gardening in Front of Our House",
+    "sourceText": "I have a beautiful garden in front of my house. I love gardening very much because plants make our surroundings green and fresh. In my garden, I grow flower plants like rose and marigold, as well as vegetable plants like tomato and bean. For gardening, I use seeds, rich soil, cow dung, a spade, a tub, and a watering pot. Every morning, I dig the soil lightly, remove weeds, and water the plants gently with my watering pot. Seeing blooming flowers gives me great joy.",
+    "clues": [
+      "garden",
+      "marigold",
+      "tomato",
+      "spade",
+      "watering pot",
+      "seeds",
+      "weeds",
+      "soil"
+    ],
+    "mcq": [
+      {
+        "id": "c4e26u9-m1",
+        "marks": 1,
+        "question": "Where is the garden situated?",
+        "options": [
+          "Behind the market",
+          "In front of the house",
+          "Beside a highway",
+          "Inside a shop"
+        ],
+        "answer": "In front of the house"
+      },
+      {
+        "id": "c4e26u9-m2",
+        "marks": 1,
+        "question": "Which flowers grow in the garden?",
+        "options": [
+          "Lotus and lily",
+          "Rose and marigold",
+          "Daisy and orchid",
+          "Tulip and dahlia"
+        ],
+        "answer": "Rose and marigold"
+      },
+      {
+        "id": "c4e26u9-m3",
+        "marks": 1,
+        "question": "Which tool is used to water the plants?",
+        "options": [
+          "Hammer",
+          "Watering pot",
+          "Scissors",
+          "Ruler"
+        ],
+        "answer": "Watering pot"
+      },
+      {
+        "id": "c4e26u9-m4",
+        "marks": 1,
+        "question": "What natural fertilizer is added to the soil?",
+        "options": [
+          "Plastic",
+          "Cow dung",
+          "Sand",
+          "Oil"
+        ],
+        "answer": "Cow dung"
+      },
+      {
+        "id": "c4e26u9-m5",
+        "marks": 1,
+        "question": "Which vegetables are grown in the garden?",
+        "options": [
+          "Potato and onion",
+          "Tomato and bean",
+          "Carrot and radish",
+          "Pea and cabbage"
+        ],
+        "answer": "Tomato and bean"
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "c4e26u9-f1",
+        "marks": 1,
+        "sentence": "Plants make our surroundings green and ____.",
+        "answer": "fresh"
+      },
+      {
+        "id": "c4e26u9-f2",
+        "marks": 1,
+        "sentence": "We use a ____ to dig the soil for planting seeds.",
+        "answer": "spade"
+      },
+      {
+        "id": "c4e26u9-f3",
+        "marks": 1,
+        "sentence": "Every morning I water the plants with my ____ pot.",
+        "answer": "watering"
+      },
+      {
+        "id": "c4e26u9-f4",
+        "marks": 1,
+        "sentence": "Rose and marigold are popular ____ plants.",
+        "answer": "flower"
+      },
+      {
+        "id": "c4e26u9-f5",
+        "marks": 1,
+        "sentence": "Removing ____ helps garden plants grow healthy.",
+        "answer": "weeds"
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "c4e26u9-tf1",
+        "marks": 1,
+        "statement": "The garden has both flowers and vegetables.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "c4e26u9-tf2",
+        "marks": 1,
+        "statement": "A spade is used to paint pictures.",
+        "isTrue": false,
+        "answer": "False (A spade is used for digging soil)"
+      },
+      {
+        "id": "c4e26u9-tf3",
+        "marks": 1,
+        "statement": "Tomato and bean plants are grown in the garden.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "c4e26u9-tf4",
+        "marks": 1,
+        "statement": "We should never water garden plants.",
+        "isTrue": false,
+        "answer": "False (Plants need regular watering)"
+      },
+      {
+        "id": "c4e26u9-tf5",
+        "marks": 1,
+        "statement": "Cow dung helps make the garden soil fertile.",
+        "isTrue": true,
+        "answer": "True"
+      }
+    ],
+    "shortQuestions": [
+      {
+        "id": "c4e26u9-s1",
+        "marks": 2,
+        "question": "Name three tools or items used for gardening.",
+        "answer": "Seeds, a spade, and a watering pot (also tubs and cow dung)."
+      },
+      {
+        "id": "c4e26u9-s2",
+        "marks": 2,
+        "question": "What flowers and vegetables are grown in the garden?",
+        "answer": "Rose and marigold flowers, and tomato and bean vegetables."
+      },
+      {
+        "id": "c4e26u9-s3",
+        "marks": 2,
+        "question": "How do you take care of your garden every morning?",
+        "answer": "By removing weeds, digging soil gently, and watering the plants."
+      }
+    ]
+  },
+  {
+    "id": "seen-c4e-2026-u11",
+    "classId": "class-4",
+    "subjectKey": "english",
+    "unitNumber": 11,
+    "unitTitle": "Unit 11: A Holiday Trip",
+    "lessonId": "c4-e-u11-l1",
+    "lessonTitle": "Tourist Places of Bangladesh",
+    "title": "A Holiday Trip Across Bangladesh",
+    "sourceText": "Bangladesh has many beautiful historical and natural places to visit during holidays. Last winter, I went on a holiday trip with my family. First, we visited the National Martyrs' Memorial at Savar, built in memory of the martyrs of our Liberation War in 1971. Next, we travelled to Bagerhat to see the famous Shat Gambuj Mosque with its many domes built by Khan Jahan Ali. Later, we saw the lush green tea gardens in Sylhet and finally enjoyed the sunset at Cox's Bazar, the longest natural sea beach in the world.",
+    "clues": [
+      "Savar",
+      "1971",
+      "Shat Gambuj",
+      "Bagerhat",
+      "Sylhet",
+      "tea",
+      "Cox's Bazar",
+      "beach"
+    ],
+    "mcq": [
+      {
+        "id": "c4e26u11-m1",
+        "marks": 1,
+        "question": "Where is the National Martyrs' Memorial located?",
+        "options": [
+          "Bagerhat",
+          "Savar",
+          "Sylhet",
+          "Cox's Bazar"
+        ],
+        "answer": "Savar"
+      },
+      {
+        "id": "c4e26u11-m2",
+        "marks": 1,
+        "question": "Who built the Shat Gambuj Mosque in Bagerhat?",
+        "options": [
+          "Isa Khan",
+          "Khan Jahan Ali",
+          "Shaista Khan",
+          "Mir Jumla"
+        ],
+        "answer": "Khan Jahan Ali"
+      },
+      {
+        "id": "c4e26u11-m3",
+        "marks": 1,
+        "question": "What is Sylhet famous for?",
+        "options": [
+          "Snow mountains",
+          "Lush green tea gardens",
+          "Coral reefs",
+          "Desert dunes"
+        ],
+        "answer": "Lush green tea gardens"
+      },
+      {
+        "id": "c4e26u11-m4",
+        "marks": 1,
+        "question": "Which place has the longest natural sea beach in the world?",
+        "options": [
+          "Kuakata",
+          "Patenga",
+          "Cox's Bazar",
+          "Teknaf"
+        ],
+        "answer": "Cox's Bazar"
+      },
+      {
+        "id": "c4e26u11-m5",
+        "marks": 1,
+        "question": "In which year did our Liberation War take place?",
+        "options": [
+          "1952",
+          "1969",
+          "1971",
+          "1990"
+        ],
+        "answer": "1971"
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "c4e26u11-f1",
+        "marks": 1,
+        "sentence": "The National Martyrs' Memorial at Savar honours the martyrs of ____.",
+        "answer": "1971"
+      },
+      {
+        "id": "c4e26u11-f2",
+        "marks": 1,
+        "sentence": "Shat Gambuj Mosque in Bagerhat has many ____.",
+        "answer": "domes"
+      },
+      {
+        "id": "c4e26u11-f3",
+        "marks": 1,
+        "sentence": "Sylhet is well known for its green ____ gardens.",
+        "answer": "tea"
+      },
+      {
+        "id": "c4e26u11-f4",
+        "marks": 1,
+        "sentence": "Cox's Bazar is the longest natural sea ____ in the world.",
+        "answer": "beach"
+      },
+      {
+        "id": "c4e26u11-f5",
+        "marks": 1,
+        "sentence": "Our family went on the holiday trip last ____.",
+        "answer": "winter"
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "c4e26u11-tf1",
+        "marks": 1,
+        "statement": "The National Martyrs' Memorial is situated in Bagerhat.",
+        "isTrue": false,
+        "answer": "False (It is situated in Savar)"
+      },
+      {
+        "id": "c4e26u11-tf2",
+        "marks": 1,
+        "statement": "Khan Jahan Ali built the famous Shat Gambuj Mosque.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "c4e26u11-tf3",
+        "marks": 1,
+        "statement": "Cox's Bazar is the longest natural sea beach in the world.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "c4e26u11-tf4",
+        "marks": 1,
+        "statement": "Sylhet is covered in sandy deserts instead of tea gardens.",
+        "isTrue": false,
+        "answer": "False (Sylhet has lush green tea gardens)"
+      },
+      {
+        "id": "c4e26u11-tf5",
+        "marks": 1,
+        "statement": "Visiting historical places teaches us about our heritage.",
+        "isTrue": true,
+        "answer": "True"
+      }
+    ],
+    "shortQuestions": [
+      {
+        "id": "c4e26u11-s1",
+        "marks": 2,
+        "question": "Why was the National Martyrs' Memorial at Savar built?",
+        "answer": "It was built in memory of the martyrs of our Liberation War in 1971."
+      },
+      {
+        "id": "c4e26u11-s2",
+        "marks": 2,
+        "question": "Where is Shat Gambuj Mosque located and who built it?",
+        "answer": "It is located in Bagerhat and was built by Khan Jahan Ali."
+      },
+      {
+        "id": "c4e26u11-s3",
+        "marks": 2,
+        "question": "What natural wonders can tourists see in Sylhet and Cox's Bazar?",
+        "answer": "Green tea gardens in Sylhet and the longest natural sea beach in Cox's Bazar."
+      }
+    ]
+  },
+  {
+    "id": "seen-c4e-2026-u13",
+    "classId": "class-4",
+    "subjectKey": "english",
+    "unitNumber": 13,
+    "unitTitle": "Unit 13: Planning to Visit the Book Fair",
+    "lessonId": "c4-e-u13-l1",
+    "lessonTitle": "A Weekend Plan for the Book Fair",
+    "title": "Planning to Visit the Book Fair",
+    "sourceText": "Last Friday, Rajib and his friends planned to visit the Ekushey Book Fair on the weekend. They were very excited because there were many colourful stalls displaying storybooks, science books, and poetry collections. Using clear sequence words, Rajib explained their plan. First, they would meet at the school gate at 3:00 PM. Next, they would enter the fairground together and visit the children's corner. Then, each friend would buy two storybooks. After that, they would take some snacks and share what books they picked. Finally, they would return home safely before evening.",
+    "clues": [
+      "Book Fair",
+      "First",
+      "Next",
+      "Then",
+      "After that",
+      "Finally",
+      "stalls",
+      "storybooks"
+    ],
+    "mcq": [
+      {
+        "id": "c4e26u13-m1",
+        "marks": 1,
+        "question": "Where did Rajib and his friends plan to go on the weekend?",
+        "options": [
+          "To the zoo",
+          "To the book fair",
+          "To a stadium",
+          "To a cinema"
+        ],
+        "answer": "To the book fair"
+      },
+      {
+        "id": "c4e26u13-m2",
+        "marks": 1,
+        "question": "What words did Rajib use to show the order of activities?",
+        "options": [
+          "Past verbs",
+          "Sequence words like First, Next, Finally",
+          "Only adjectives",
+          "Names of months"
+        ],
+        "answer": "Sequence words like First, Next, Finally"
+      },
+      {
+        "id": "c4e26u13-m3",
+        "marks": 1,
+        "question": "Where would they meet first at 3:00 PM?",
+        "options": [
+          "At the bus stand",
+          "At the school gate",
+          "Inside a library",
+          "At a restaurant"
+        ],
+        "answer": "At the school gate"
+      },
+      {
+        "id": "c4e26u13-m4",
+        "marks": 1,
+        "question": "How many storybooks would each friend buy?",
+        "options": [
+          "One",
+          "Two",
+          "Five",
+          "Ten"
+        ],
+        "answer": "Two"
+      },
+      {
+        "id": "c4e26u13-m5",
+        "marks": 1,
+        "question": "Why were they excited about the book fair?",
+        "options": [
+          "Free toys",
+          "Many colourful stalls of books",
+          "Loud music",
+          "Sports races"
+        ],
+        "answer": "Many colourful stalls of books"
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "c4e26u13-f1",
+        "marks": 1,
+        "sentence": "Rajib and his friends planned to visit the ____ fair on the weekend.",
+        "answer": "book"
+      },
+      {
+        "id": "c4e26u13-f2",
+        "marks": 1,
+        "sentence": "____, they would meet at the school gate at 3:00 PM.",
+        "answer": "First"
+      },
+      {
+        "id": "c4e26u13-f3",
+        "marks": 1,
+        "sentence": "Each friend wanted to buy two ____ from the children's corner.",
+        "answer": "storybooks"
+      },
+      {
+        "id": "c4e26u13-f4",
+        "marks": 1,
+        "sentence": "Many stalls displayed storybooks, science books, and ____ collections.",
+        "answer": "poetry"
+      },
+      {
+        "id": "c4e26u13-f5",
+        "marks": 1,
+        "sentence": "____, they would return home safely before evening.",
+        "answer": "Finally"
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "c4e26u13-tf1",
+        "marks": 1,
+        "statement": "Rajib planned the book fair trip alone without any friends.",
+        "isTrue": false,
+        "answer": "False (He planned it with his friends)"
+      },
+      {
+        "id": "c4e26u13-tf2",
+        "marks": 1,
+        "statement": "Words like First, Next, Then, After that, Finally describe sequence.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "c4e26u13-tf3",
+        "marks": 1,
+        "statement": "They decided to meet at the school gate at 3:00 PM.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "c4e26u13-tf4",
+        "marks": 1,
+        "statement": "No storybooks were available at the fair.",
+        "isTrue": false,
+        "answer": "False (Many stalls displayed storybooks)"
+      },
+      {
+        "id": "c4e26u13-tf5",
+        "marks": 1,
+        "statement": "They planned to return home safely before evening.",
+        "isTrue": true,
+        "answer": "True"
+      }
+    ],
+    "shortQuestions": [
+      {
+        "id": "c4e26u13-s1",
+        "marks": 2,
+        "question": "Which five sequence words did Rajib use to describe the plan?",
+        "answer": "First, Next, Then, After that, and Finally."
+      },
+      {
+        "id": "c4e26u13-s2",
+        "marks": 2,
+        "question": "Why were Rajib and his friends excited about visiting the book fair?",
+        "answer": "Because there were many stalls with storybooks, science books, and poetry collections."
+      },
+      {
+        "id": "c4e26u13-s3",
+        "marks": 2,
+        "question": "What would they do after visiting the children's corner?",
+        "answer": "Each friend would buy two storybooks and then share snacks together."
+      }
+    ]
+  },
+  {
+    "id": "seen-c4e-2026-u17",
+    "classId": "class-4",
+    "subjectKey": "english",
+    "unitNumber": 17,
+    "unitTitle": "Unit 17: The Land of Mountains",
+    "lessonId": "c4-e-u17-l1",
+    "lessonTitle": "Exploring Nepal",
+    "title": "The Land of Mountains: Nepal",
+    "sourceText": "Nepal is our friendly neighbouring country in South Asia, famously known as the Land of Mountains. It has some of the highest peaks in the world, including Mount Everest, Mount Daulagiri, Mount Annapurna, and Mount Manaslu. Tourists love visiting Phewa Lake in Pokhara to enjoy calm waters reflecting the snowy peaks. Wildlife lovers explore Chitwan National Park, home to elephants, one-horned rhinos, tigers, and colourful birds. In Kathmandu, the capital city, visitors admire old buildings, palaces, and colourful temples.",
+    "clues": [
+      "Nepal",
+      "Everest",
+      "Pokhara",
+      "Phewa Lake",
+      "Chitwan",
+      "Kathmandu",
+      "rhinos",
+      "temples"
+    ],
+    "mcq": [
+      {
+        "id": "c4e26u17-m1",
+        "marks": 1,
+        "question": "Which country is known as 'The Land of Mountains'?",
+        "options": [
+          "Bhutan",
+          "Nepal",
+          "Sri Lanka",
+          "Maldives"
+        ],
+        "answer": "Nepal"
+      },
+      {
+        "id": "c4e26u17-m2",
+        "marks": 1,
+        "question": "Where is Phewa Lake situated?",
+        "options": [
+          "In Chitwan",
+          "In Pokhara",
+          "In Dhaka",
+          "In Sylhet"
+        ],
+        "answer": "In Pokhara"
+      },
+      {
+        "id": "c4e26u17-m3",
+        "marks": 1,
+        "question": "Which national park in Nepal has elephants, rhinos, and tigers?",
+        "options": [
+          "Sundarbans",
+          "Chitwan National Park",
+          "Lawachara",
+          "Kaziranga"
+        ],
+        "answer": "Chitwan National Park"
+      },
+      {
+        "id": "c4e26u17-m4",
+        "marks": 1,
+        "question": "What is the capital city of Nepal?",
+        "options": [
+          "Pokhara",
+          "Kathmandu",
+          "Thimphu",
+          "Patna"
+        ],
+        "answer": "Kathmandu"
+      },
+      {
+        "id": "c4e26u17-m5",
+        "marks": 1,
+        "question": "Which is the highest mountain peak mentioned in the text?",
+        "options": [
+          "Mount Annapurna",
+          "Mount Everest",
+          "Mount Daulagiri",
+          "Keokradong"
+        ],
+        "answer": "Mount Everest"
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "c4e26u17-f1",
+        "marks": 1,
+        "sentence": "Nepal has high peaks like Mount Everest and Mount ____.",
+        "answer": "Daulagiri"
+      },
+      {
+        "id": "c4e26u17-f2",
+        "marks": 1,
+        "sentence": "Tourists enjoy boating on ____ Lake in Pokhara.",
+        "answer": "Phewa"
+      },
+      {
+        "id": "c4e26u17-f3",
+        "marks": 1,
+        "sentence": "Elephants, rhinos, and tigers can be seen in ____ National Park.",
+        "answer": "Chitwan"
+      },
+      {
+        "id": "c4e26u17-f4",
+        "marks": 1,
+        "sentence": "Old palaces and colourful ____ attract visitors to Kathmandu.",
+        "answer": "temples"
+      },
+      {
+        "id": "c4e26u17-f5",
+        "marks": 1,
+        "sentence": "Phewa Lake reflects the ____ mountain peaks.",
+        "answer": "snowy"
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "c4e26u17-tf1",
+        "marks": 1,
+        "statement": "Mount Everest and Mount Annapurna are mountains in Nepal.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "c4e26u17-tf2",
+        "marks": 1,
+        "statement": "Phewa Lake is located inside Chitwan National Park.",
+        "isTrue": false,
+        "answer": "False (Phewa Lake is in Pokhara)"
+      },
+      {
+        "id": "c4e26u17-tf3",
+        "marks": 1,
+        "statement": "Chitwan National Park is famous for wildlife like rhinos and tigers.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "c4e26u17-tf4",
+        "marks": 1,
+        "statement": "Kathmandu is the capital city of Nepal.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "c4e26u17-tf5",
+        "marks": 1,
+        "statement": "Nepal is surrounded by huge oceans.",
+        "isTrue": false,
+        "answer": "False (Nepal is a land of mountains)"
+      }
+    ],
+    "shortQuestions": [
+      {
+        "id": "c4e26u17-s1",
+        "marks": 2,
+        "question": "Name two high mountain peaks located in Nepal.",
+        "answer": "Mount Everest and Mount Daulagiri (or Mount Annapurna / Mount Manaslu)."
+      },
+      {
+        "id": "c4e26u17-s2",
+        "marks": 2,
+        "question": "What animals can be seen in Chitwan National Park?",
+        "answer": "Elephants, one-horned rhinos, tigers, and colourful birds."
+      },
+      {
+        "id": "c4e26u17-s3",
+        "marks": 2,
+        "question": "Why do tourists visit Kathmandu and Pokhara?",
+        "answer": "Tourists visit Kathmandu for its old palaces and temples, and Pokhara for beautiful Phewa Lake."
+      }
+    ]
+  },
+  {
+    "id": "seen-c5e-2026-u2",
+    "classId": "class-5",
+    "subjectKey": "english",
+    "unitNumber": 2,
+    "unitTitle": "Unit 2: Our School Garden",
+    "lessonId": "c5-e-u2-l1",
+    "lessonTitle": "Our School Garden",
+    "title": "Our School Garden",
+    "sourceText": "Our school has a lovely garden in front of the big playground. A fence encloses the garden. In the garden, there are many beautiful flowers like roses, sunflowers, jasmines and marigolds. A swarm of butterflies dances on the flowers. There is a ditch near the corner of the garden where a group of frogs live. Sometimes, we see a flock of birds sitting on the nearby trees, singing sweet songs. On a selected day, students from each class work together to clean the garden using a set of gardening tools like spades, rakes, and sickles. We also water the plants, remove weeds, and add compost to the soil for making it fertile.",
+    "clues": [
+      "garden",
+      "fence",
+      "butterflies",
+      "frogs",
+      "flock",
+      "spades",
+      "compost",
+      "fertile"
+    ],
+    "mcq": [
+      {
+        "id": "c5e26u2-m1",
+        "marks": 1,
+        "question": "Where is the school garden located?",
+        "options": [
+          "Behind the library",
+          "In front of the big playground",
+          "Next to the market",
+          "On the school roof"
+        ],
+        "answer": "In front of the big playground"
+      },
+      {
+        "id": "c5e26u2-m2",
+        "marks": 1,
+        "question": "Which collective noun is used for butterflies in the text?",
+        "options": [
+          "A flock",
+          "A herd",
+          "A swarm",
+          "A set"
+        ],
+        "answer": "A swarm"
+      },
+      {
+        "id": "c5e26u2-m3",
+        "marks": 1,
+        "question": "Where do a group of frogs live?",
+        "options": [
+          "Inside the classroom",
+          "In a ditch near the corner",
+          "On tall branches",
+          "Under a bench"
+        ],
+        "answer": "In a ditch near the corner"
+      },
+      {
+        "id": "c5e26u2-m4",
+        "marks": 1,
+        "question": "What do students add to the soil to make it fertile?",
+        "options": [
+          "Salt",
+          "Sand",
+          "Compost",
+          "Plastic"
+        ],
+        "answer": "Compost"
+      },
+      {
+        "id": "c5e26u2-m5",
+        "marks": 1,
+        "question": "Which tools are used by students to clean the garden?",
+        "options": [
+          "Spades, rakes, and sickles",
+          "Pens and rulers",
+          "Brooms only",
+          "Saws and hammers"
+        ],
+        "answer": "Spades, rakes, and sickles"
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "c5e26u2-f1",
+        "marks": 1,
+        "sentence": "A ____ encloses our school garden.",
+        "answer": "fence"
+      },
+      {
+        "id": "c5e26u2-f2",
+        "marks": 1,
+        "sentence": "A ____ of birds sits on the nearby trees singing sweet songs.",
+        "answer": "flock"
+      },
+      {
+        "id": "c5e26u2-f3",
+        "marks": 1,
+        "sentence": "Students use a ____ of gardening tools like spades, rakes, and sickles.",
+        "answer": "set"
+      },
+      {
+        "id": "c5e26u2-f4",
+        "marks": 1,
+        "sentence": "We remove ____ regularly so the flower plants grow well.",
+        "answer": "weeds"
+      },
+      {
+        "id": "c5e26u2-f5",
+        "marks": 1,
+        "sentence": "Adding ____ makes the garden soil rich and fertile.",
+        "answer": "compost"
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "c5e26u2-tf1",
+        "marks": 1,
+        "statement": "The garden has roses, sunflowers, jasmines, and marigolds.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "c5e26u2-tf2",
+        "marks": 1,
+        "statement": "No fence surrounds the school garden.",
+        "isTrue": false,
+        "answer": "False (A fence encloses the garden)"
+      },
+      {
+        "id": "c5e26u2-tf3",
+        "marks": 1,
+        "statement": "Students work together to clean the garden and water the plants.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "c5e26u2-tf4",
+        "marks": 1,
+        "statement": "A flock of frogs lives inside the teachers' room.",
+        "isTrue": false,
+        "answer": "False (A group of frogs lives in a ditch near the corner)"
+      },
+      {
+        "id": "c5e26u2-tf5",
+        "marks": 1,
+        "statement": "The garden is full of plants and flowers that give joy and happiness.",
+        "isTrue": true,
+        "answer": "True"
+      }
+    ],
+    "shortQuestions": [
+      {
+        "id": "c5e26u2-s1",
+        "marks": 2,
+        "question": "Name four kinds of flowers that grow in the school garden.",
+        "answer": "Roses, sunflowers, jasmines, and marigolds."
+      },
+      {
+        "id": "c5e26u2-s2",
+        "marks": 2,
+        "question": "What tools do the students use to care for the garden?",
+        "answer": "They use spades, rakes, and sickles."
+      },
+      {
+        "id": "c5e26u2-s3",
+        "marks": 2,
+        "question": "How do the students keep the soil fertile and the plants healthy?",
+        "answer": "They water the plants, remove weeds regularly, and add compost to the soil."
+      }
+    ]
+  },
+  {
+    "id": "seen-c5e-2026-u4",
+    "classId": "class-5",
+    "subjectKey": "english",
+    "unitNumber": 4,
+    "unitTitle": "Unit 4: My Home District",
+    "lessonId": "c5-e-u4-l1",
+    "lessonTitle": "Fatiha's Article: My Home District",
+    "title": "My Home District: Kishoreganj",
+    "sourceText": "Fatiha has written a small article about her home district, Kishoreganj, with help from her grandfather. Kishoreganj is one of the largest districts in northeastern Bangladesh. It has 8 municipalities and 13 upazilas, covering a total area of 2,688 square kilometres. Several rivers flow through it, including the Old Brahmaputra, the Meghna, the Kaalni, the Suti, and the Narasunda, which runs right through Kishoreganj town. The district enriched Bangla folk literature through Maimansingha Gitika and is proud of Chandrabati, Upendrakishore Roy, Sukumar Roy, and famous painter Zainul Abedin. Solakia, the largest Eidgah in the country, is also located in Kishoreganj Sadar.",
+    "clues": [
+      "Kishoreganj",
+      "municipalities",
+      "Narasunda",
+      "Chandrabati",
+      "Zainul Abedin",
+      "Solakia",
+      "13 upazilas",
+      "folk"
+    ],
+    "mcq": [
+      {
+        "id": "c5e26u4-m1",
+        "marks": 1,
+        "question": "Who helped Fatiha collect information about Kishoreganj?",
+        "options": [
+          "Her uncle",
+          "Her grandfather",
+          "Her cousin",
+          "Her neighbour"
+        ],
+        "answer": "Her grandfather"
+      },
+      {
+        "id": "c5e26u4-m2",
+        "marks": 1,
+        "question": "How many municipalities and upazilas are in Kishoreganj district?",
+        "options": [
+          "5 municipalities and 10 upazilas",
+          "8 municipalities and 13 upazilas",
+          "6 municipalities and 12 upazilas",
+          "10 municipalities and 8 upazilas"
+        ],
+        "answer": "8 municipalities and 13 upazilas"
+      },
+      {
+        "id": "c5e26u4-m3",
+        "marks": 1,
+        "question": "Which river flows through Kishoreganj town?",
+        "options": [
+          "The Padma",
+          "The Narasunda",
+          "The Karnaphuli",
+          "The Teesta"
+        ],
+        "answer": "The Narasunda"
+      },
+      {
+        "id": "c5e26u4-m4",
+        "marks": 1,
+        "question": "Who was the first female poet of Bangla literature from Kishoreganj?",
+        "options": [
+          "Begum Rokeya",
+          "Chandrabati",
+          "Sufia Kamal",
+          "Kamini Roy"
+        ],
+        "answer": "Chandrabati"
+      },
+      {
+        "id": "c5e26u4-m5",
+        "marks": 1,
+        "question": "What is Solakia in Kishoreganj Sadar famous for?",
+        "options": [
+          "Deepest lake",
+          "Largest Eidgah of the country",
+          "Highest bridge",
+          "Oldest port"
+        ],
+        "answer": "Largest Eidgah of the country"
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "c5e26u4-f1",
+        "marks": 1,
+        "sentence": "Kishoreganj is situated in the ____ part of Bangladesh.",
+        "answer": "northeastern"
+      },
+      {
+        "id": "c5e26u4-f2",
+        "marks": 1,
+        "sentence": "The total area of Kishoreganj district is ____ square kilometres.",
+        "answer": "2,688"
+      },
+      {
+        "id": "c5e26u4-f3",
+        "marks": 1,
+        "sentence": "Most of the lyrics of Maimansingha ____ were composed in this land.",
+        "answer": "Gitika"
+      },
+      {
+        "id": "c5e26u4-f4",
+        "marks": 1,
+        "sentence": "Famous painter ____ Abedin also comes from Kishoreganj.",
+        "answer": "Zainul"
+      },
+      {
+        "id": "c5e26u4-f5",
+        "marks": 1,
+        "sentence": "____, the largest Eidgah of the country, is in Kishoreganj Sadar.",
+        "answer": "Solakia"
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "c5e26u4-tf1",
+        "marks": 1,
+        "statement": "Fatiha wrote a small article on Kishoreganj with help from her grandfather.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "c5e26u4-tf2",
+        "marks": 1,
+        "statement": "Kishoreganj has 8 municipalities and 13 upazilas.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "c5e26u4-tf3",
+        "marks": 1,
+        "statement": "The Jamuna river flows through Kishoreganj town.",
+        "isTrue": false,
+        "answer": "False (The Narasunda flows through the town)"
+      },
+      {
+        "id": "c5e26u4-tf4",
+        "marks": 1,
+        "statement": "Upendrakishore Roy and Sukumar Roy are famous for children's literature.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "c5e26u4-tf5",
+        "marks": 1,
+        "statement": "Chandrabati was the first female poet of Bangla literature.",
+        "isTrue": true,
+        "answer": "True"
+      }
+    ],
+    "shortQuestions": [
+      {
+        "id": "c5e26u4-s1",
+        "marks": 2,
+        "question": "Which rivers run through Kishoreganj district?",
+        "answer": "The Old Brahmaputra, the Meghna, the Kaalni, the Suti, and the Narasunda."
+      },
+      {
+        "id": "c5e26u4-s2",
+        "marks": 2,
+        "question": "Name three famous cultural or literary figures from Kishoreganj.",
+        "answer": "Chandrabati, Upendrakishore Roy, Sukumar Roy, and painter Zainul Abedin."
+      },
+      {
+        "id": "c5e26u4-s3",
+        "marks": 2,
+        "question": "What is Solakia and where is it located?",
+        "answer": "Solakia is the largest Eidgah in the country, located in Kishoreganj Sadar."
+      }
+    ]
+  },
+  {
+    "id": "seen-c5e-2026-u6",
+    "classId": "class-5",
+    "subjectKey": "english",
+    "unitNumber": 6,
+    "unitTitle": "Unit 6: An Email from Indonesia",
+    "lessonId": "c5-e-u6-l1",
+    "lessonTitle": "An Email from Indonesia",
+    "title": "About My Country Indonesia",
+    "sourceText": "Intan wrote an email from Jakarta to his friend Shahin about his country, Indonesia. Indonesia is a big island nation made up of more than 17,000 islands. Some of its main islands are Bali, Java, Sumatra, and Kalimantan. Bali is one of the most popular sea beaches in the world, and the weather is usually warm and sunny. Intan lives in Jakarta, the capital city of Indonesia. The national language is Indonesian, though many people speak local languages too. One favourite traditional dish is nasi goreng, which is like fried rice, and people joyfully celebrate festivals such as Eid-ul-Fitr and Independence Day.",
+    "clues": [
+      "Indonesia",
+      "17,000",
+      "Bali",
+      "Jakarta",
+      "nasi goreng",
+      "Indonesian",
+      "Shahin",
+      "Intan"
+    ],
+    "mcq": [
+      {
+        "id": "c5e26u6-m1",
+        "marks": 1,
+        "question": "Who sent the email about Indonesia to Shahin?",
+        "options": [
+          "Rina",
+          "Intan",
+          "Adiba",
+          "Sadia"
+        ],
+        "answer": "Intan"
+      },
+      {
+        "id": "c5e26u6-m2",
+        "marks": 1,
+        "question": "About how many islands make up Indonesia?",
+        "options": [
+          "Over 500",
+          "Over 2,000",
+          "More than 17,000",
+          "Only 100"
+        ],
+        "answer": "More than 17,000"
+      },
+      {
+        "id": "c5e26u6-m3",
+        "marks": 1,
+        "question": "What is the capital city of Indonesia?",
+        "options": [
+          "Bali",
+          "Jakarta",
+          "Sumatra",
+          "Bandung"
+        ],
+        "answer": "Jakarta"
+      },
+      {
+        "id": "c5e26u6-m4",
+        "marks": 1,
+        "question": "What is 'nasi goreng' similar to?",
+        "options": [
+          "Sweet soup",
+          "Fried rice",
+          "Baked cake",
+          "Noodle salad"
+        ],
+        "answer": "Fried rice"
+      },
+      {
+        "id": "c5e26u6-m5",
+        "marks": 1,
+        "question": "Which island is famous as one of the world's most popular sea beaches?",
+        "options": [
+          "Kalimantan",
+          "Bali",
+          "Java",
+          "Sumatra"
+        ],
+        "answer": "Bali"
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "c5e26u6-f1",
+        "marks": 1,
+        "sentence": "Indonesia is made up of more than ____ islands.",
+        "answer": "17,000"
+      },
+      {
+        "id": "c5e26u6-f2",
+        "marks": 1,
+        "sentence": "Intan lives in ____, the capital city of Indonesia.",
+        "answer": "Jakarta"
+      },
+      {
+        "id": "c5e26u6-f3",
+        "marks": 1,
+        "sentence": "The weather in Bali is usually warm and ____.",
+        "answer": "sunny"
+      },
+      {
+        "id": "c5e26u6-f4",
+        "marks": 1,
+        "sentence": "One favourite traditional food of Indonesia is ____ goreng.",
+        "answer": "nasi"
+      },
+      {
+        "id": "c5e26u6-f5",
+        "marks": 1,
+        "sentence": "Indonesians celebrate Eid-ul-Fitr and ____ Day.",
+        "answer": "Independence"
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "c5e26u6-tf1",
+        "marks": 1,
+        "statement": "Intan wrote an email from Jakarta to his friend Shahin.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "c5e26u6-tf2",
+        "marks": 1,
+        "statement": "Bali is the capital city of Indonesia.",
+        "isTrue": false,
+        "answer": "False (Jakarta is the capital city)"
+      },
+      {
+        "id": "c5e26u6-tf3",
+        "marks": 1,
+        "statement": "Indonesia has more than 17,000 islands including Java and Sumatra.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "c5e26u6-tf4",
+        "marks": 1,
+        "statement": "Indonesian is the national language of Indonesia.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "c5e26u6-tf5",
+        "marks": 1,
+        "statement": "No festivals are celebrated in Indonesia.",
+        "isTrue": false,
+        "answer": "False (They celebrate Eid-ul-Fitr and Independence Day)"
+      }
+    ],
+    "shortQuestions": [
+      {
+        "id": "c5e26u6-s1",
+        "marks": 2,
+        "question": "Name three main islands of Indonesia.",
+        "answer": "Bali, Java, Sumatra, and Kalimantan."
+      },
+      {
+        "id": "c5e26u6-s2",
+        "marks": 2,
+        "question": "What is Indonesia famous for according to Intan's email?",
+        "answer": "Its traditional dances, music, warm sunny beaches like Bali, and traditional food like nasi goreng."
+      },
+      {
+        "id": "c5e26u6-s3",
+        "marks": 2,
+        "question": "What language do people speak in Indonesia?",
+        "answer": "Their national language is Indonesian, and many people also speak local languages."
+      }
+    ]
+  },
+  {
+    "id": "seen-c5e-2026-u8",
+    "classId": "class-5",
+    "subjectKey": "english",
+    "unitNumber": 8,
+    "unitTitle": "Unit 8: A Field Trip to Remember",
+    "lessonId": "c5-e-u8-l1",
+    "lessonTitle": "Visiting the Liberation War Museum",
+    "title": "A Field Trip to Remember",
+    "sourceText": "Farhana's school planned a field trip for the students of class five to the Liberation War Museum at Agargaon, Dhaka. First, the students filled out a registration form for the trip. On a sunny morning, their class teacher Mr. Khan went with them by bus at 9 a.m. Farhana sat next to her friend Rabeya, and they sang songs together. They reached the museum at 10 a.m., where the guide Mr. Kamal greeted them warmly. First, they watched a short documentary showing the bravery of the freedom fighters. Around half past ten, they visited the galleries displaying old photographs of war, handwritten letters, and weapons of our brave freedom fighters.",
+    "clues": [
+      "Farhana",
+      "Agargaon",
+      "Mr. Khan",
+      "Rabeya",
+      "Mr. Kamal",
+      "9 a.m.",
+      "documentary",
+      "galleries"
+    ],
+    "mcq": [
+      {
+        "id": "c5e26u8-m1",
+        "marks": 1,
+        "question": "Where is the Liberation War Museum located?",
+        "options": [
+          "Gulshan, Dhaka",
+          "Agargaon, Dhaka",
+          "Motijheel, Dhaka",
+          "Uttara, Dhaka"
+        ],
+        "answer": "Agargaon, Dhaka"
+      },
+      {
+        "id": "c5e26u8-m2",
+        "marks": 1,
+        "question": "Who was the class teacher accompanying the students?",
+        "options": [
+          "Mr. Kamal",
+          "Mr. Khan",
+          "Mr. Rakib",
+          "Mr. Hasan"
+        ],
+        "answer": "Mr. Khan"
+      },
+      {
+        "id": "c5e26u8-m3",
+        "marks": 1,
+        "question": "At what time did the bus reach the museum?",
+        "options": [
+          "8 a.m.",
+          "9 a.m.",
+          "10 a.m.",
+          "11 a.m."
+        ],
+        "answer": "10 a.m."
+      },
+      {
+        "id": "c5e26u8-m4",
+        "marks": 1,
+        "question": "Who greeted the students and guided them around the museum?",
+        "options": [
+          "Mr. Kamal",
+          "Farhana",
+          "Rabeya",
+          "Sumon"
+        ],
+        "answer": "Mr. Kamal"
+      },
+      {
+        "id": "c5e26u8-m5",
+        "marks": 1,
+        "question": "What did the students watch first at the museum?",
+        "options": [
+          "A puppet show",
+          "A short documentary on freedom fighters",
+          "A magic trick",
+          "A cricket match"
+        ],
+        "answer": "A short documentary on freedom fighters"
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "c5e26u8-f1",
+        "marks": 1,
+        "sentence": "Students filled out a ____ form before going on the field trip.",
+        "answer": "registration"
+      },
+      {
+        "id": "c5e26u8-f2",
+        "marks": 1,
+        "sentence": "They started from school by bus at ____ a.m.",
+        "answer": "9"
+      },
+      {
+        "id": "c5e26u8-f3",
+        "marks": 1,
+        "sentence": "Farhana sat next to her friend ____ during the bus ride.",
+        "answer": "Rabeya"
+      },
+      {
+        "id": "c5e26u8-f4",
+        "marks": 1,
+        "sentence": "The museum guide, Mr. ____, welcomed the students warmly.",
+        "answer": "Kamal"
+      },
+      {
+        "id": "c5e26u8-f5",
+        "marks": 1,
+        "sentence": "The galleries displayed photographs, weapons, and handwritten ____.",
+        "answer": "letters"
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "c5e26u8-tf1",
+        "marks": 1,
+        "statement": "The class five students visited the Liberation War Museum in Agargaon.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "c5e26u8-tf2",
+        "marks": 1,
+        "statement": "Mr. Kamal was their bus driver.",
+        "isTrue": false,
+        "answer": "False (Mr. Kamal was the museum guide)"
+      },
+      {
+        "id": "c5e26u8-tf3",
+        "marks": 1,
+        "statement": "Farhana and Rabeya sang songs together on the bus.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "c5e26u8-tf4",
+        "marks": 1,
+        "statement": "They arrived at the museum at 2 p.m.",
+        "isTrue": false,
+        "answer": "False (They reached at 10 a.m.)"
+      },
+      {
+        "id": "c5e26u8-tf5",
+        "marks": 1,
+        "statement": "The bravery and sacrifice of the freedom fighters inspired the students.",
+        "isTrue": true,
+        "answer": "True"
+      }
+    ],
+    "shortQuestions": [
+      {
+        "id": "c5e26u8-s1",
+        "marks": 2,
+        "question": "When did the students start from school and when did they arrive?",
+        "answer": "They started from school at 9 a.m. and reached the museum at 10 a.m."
+      },
+      {
+        "id": "c5e26u8-s2",
+        "marks": 2,
+        "question": "What items were displayed in the museum galleries?",
+        "answer": "Old photographs of war, handwritten letters of freedom fighters, and their weapons."
+      },
+      {
+        "id": "c5e26u8-s3",
+        "marks": 2,
+        "question": "How did the documentary affect Farhana and her classmates?",
+        "answer": "The bravery, patriotism, and sacrifice of the freedom fighters deeply inspired them."
+      }
+    ]
+  },
+  {
+    "id": "seen-c5e-2026-u13",
+    "classId": "class-5",
+    "subjectKey": "english",
+    "unitNumber": 13,
+    "unitTitle": "Unit 13: Quality Time Together",
+    "lessonId": "c5-e-u13-l1",
+    "lessonTitle": "Naima and Masuk's Lesson",
+    "title": "Quality Time Together",
+    "sourceText": "Naima and Masuk were twins in Class Five. Naima loved playing badminton and Masuk loved playing football, and their parents Naeem Hasan and Mina Begum played with them in their free time. One day, a relative named Mr. Rakib sent a black tablet from Italy. Soon, the twins spent too much time watching videos and playing games instead of going outside when their friend Rana called. They stopped sleeping properly and became tired and grumpy. When their dad explained softly that screens were taking away their sleep, study, and friendships, the twins felt ashamed and promised never to use the tablet without permission. Soon they started sharing stories with family every weekend and playing outdoors again.",
+    "clues": [
+      "twins",
+      "badminton",
+      "tablet",
+      "Italy",
+      "grumpy",
+      "sleep",
+      "permission",
+      "outdoors"
+    ],
+    "mcq": [
+      {
+        "id": "c5e26u13-m1",
+        "marks": 1,
+        "question": "Which sports did the twins Naima and Masuk originally love?",
+        "options": [
+          "Chess and cricket",
+          "Badminton and football",
+          "Tennis and hockey",
+          "Cycling and swimming"
+        ],
+        "answer": "Badminton and football"
+      },
+      {
+        "id": "c5e26u13-m2",
+        "marks": 1,
+        "question": "Who sent the black tablet to them from Italy?",
+        "options": [
+          "Their friend Rana",
+          "Their close relative Mr. Rakib",
+          "Their school teacher",
+          "Their grandfather"
+        ],
+        "answer": "Their close relative Mr. Rakib"
+      },
+      {
+        "id": "c5e26u13-m3",
+        "marks": 1,
+        "question": "How did spending too much time on the tablet affect the twins?",
+        "options": [
+          "Made them healthier",
+          "Made them tired, sleepy, and grumpy",
+          "Improved their football",
+          "Made them run faster"
+        ],
+        "answer": "Made them tired, sleepy, and grumpy"
+      },
+      {
+        "id": "c5e26u13-m4",
+        "marks": 1,
+        "question": "Who called Naima and Masuk from the gate to play outside?",
+        "options": [
+          "Rana",
+          "Shahin",
+          "Bidhan",
+          "Mamun"
+        ],
+        "answer": "Rana"
+      },
+      {
+        "id": "c5e26u13-m5",
+        "marks": 1,
+        "question": "What did the twins promise at the end of the story?",
+        "options": [
+          "To buy another tablet",
+          "Not to use the tablet without parents' permission",
+          "To stay indoors forever",
+          "To stop going to school"
+        ],
+        "answer": "Not to use the tablet without parents' permission"
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "c5e26u13-f1",
+        "marks": 1,
+        "sentence": "Naima and Masuk were ____ who studied in Class Five.",
+        "answer": "twins"
+      },
+      {
+        "id": "c5e26u13-f2",
+        "marks": 1,
+        "sentence": "A special black ____ arrived from their relative in Italy.",
+        "answer": "tablet"
+      },
+      {
+        "id": "c5e26u13-f3",
+        "marks": 1,
+        "sentence": "Spending too much time on screens made them tired and ____.",
+        "answer": "grumpy"
+      },
+      {
+        "id": "c5e26u13-f4",
+        "marks": 1,
+        "sentence": "Excessive screen time began taking away their ____ and affecting schoolwork.",
+        "answer": "sleep"
+      },
+      {
+        "id": "c5e26u13-f5",
+        "marks": 1,
+        "sentence": "Every weekend, the family sat together and shared funny ____.",
+        "answer": "stories"
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "c5e26u13-tf1",
+        "marks": 1,
+        "statement": "Naeem Hasan and Mina Begum were happy when the twins became glued to screens.",
+        "isTrue": false,
+        "answer": "False (They were worried and unhappy)"
+      },
+      {
+        "id": "c5e26u13-tf2",
+        "marks": 1,
+        "statement": "Mr. Rakib sent the gift box from Italy.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "c5e26u13-tf3",
+        "marks": 1,
+        "statement": "Overusing the tablet harmed the twins' sleep and outdoor playtime.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "c5e26u13-tf4",
+        "marks": 1,
+        "statement": "Their friend Rana encouraged them to watch more videos indoors.",
+        "isTrue": false,
+        "answer": "False (Rana called them to play outside)"
+      },
+      {
+        "id": "c5e26u13-tf5",
+        "marks": 1,
+        "statement": "Spending quality family time without screens made their home joyful again.",
+        "isTrue": true,
+        "answer": "True"
+      }
+    ],
+    "shortQuestions": [
+      {
+        "id": "c5e26u13-s1",
+        "marks": 2,
+        "question": "Why did Naima and Masuk's parents become worried?",
+        "answer": "Because the twins spent too much time on the tablet, slept poorly, and became grumpy."
+      },
+      {
+        "id": "c5e26u13-s2",
+        "marks": 2,
+        "question": "What problems did overuse of the tablet cause according to their father?",
+        "answer": "It wasted precious time, took away sleep, affected schoolwork, and kept them away from friends."
+      },
+      {
+        "id": "c5e26u13-s3",
+        "marks": 2,
+        "question": "How did the family make their home full of joy again?",
+        "answer": "The twins stopped using the tablet without permission, played outdoors, and shared family stories every weekend."
+      }
+    ]
+  },
+  {
+    "id": "seen-c5e-2026-u14",
+    "classId": "class-5",
+    "subjectKey": "english",
+    "unitNumber": 14,
+    "unitTitle": "Unit 14: The Champion Girl",
+    "lessonId": "c5-e-u14-l1",
+    "lessonTitle": "Lipi: The Champion Girl",
+    "title": "The Champion Girl",
+    "sourceText": "Lipi lives with her grandparents in a small village and studies at a nearby primary school. Although she has a bright smile and wins everyone's heart, Lipi cannot walk like her friends and uses a wheelchair to move. Her classmates help her sit at the front bench and move around school, and her class teacher Ms. Anita arranges her table so she can clearly see the blackboard. Lipi loves drawing, listening to stories, and playing chess. When her school arranged a chess competition, Lipi stayed focused throughout the game and finally won. She received a crest and a wooden chess set. Inspired by Ms. Anita, Lipi dreams of becoming a teacher and opening a school for local children.",
+    "clues": [
+      "Lipi",
+      "wheelchair",
+      "Ms. Anita",
+      "chess",
+      "crest",
+      "grandparents",
+      "teacher",
+      "special needs"
+    ],
+    "mcq": [
+      {
+        "id": "c5e26u14-m1",
+        "marks": 1,
+        "question": "What does Lipi use to move around at school?",
+        "options": [
+          "Crutches",
+          "A bicycle",
+          "A wheelchair",
+          "Skates"
+        ],
+        "answer": "A wheelchair"
+      },
+      {
+        "id": "c5e26u14-m2",
+        "marks": 1,
+        "question": "Who arranged Lipi's table so she could see the blackboard clearly?",
+        "options": [
+          "Her grandfather",
+          "Ms. Anita",
+          "Her friend",
+          "A doctor"
+        ],
+        "answer": "Ms. Anita"
+      },
+      {
+        "id": "c5e26u14-m3",
+        "marks": 1,
+        "question": "Which indoor game does Lipi love playing and win a competition in?",
+        "options": [
+          "Carrom",
+          "Ludo",
+          "Chess",
+          "Checkers"
+        ],
+        "answer": "Chess"
+      },
+      {
+        "id": "c5e26u14-m4",
+        "marks": 1,
+        "question": "What prize did Lipi receive at the prize-giving ceremony?",
+        "options": [
+          "A football",
+          "A crest and a wooden chess set",
+          "A bicycle",
+          "A trophy cup only"
+        ],
+        "answer": "A crest and a wooden chess set"
+      },
+      {
+        "id": "c5e26u14-m5",
+        "marks": 1,
+        "question": "What does Lipi want to become in the future?",
+        "options": [
+          "A pilot",
+          "A doctor",
+          "A teacher",
+          "A singer"
+        ],
+        "answer": "A teacher"
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "c5e26u14-f1",
+        "marks": 1,
+        "sentence": "Lipi uses a ____ to move around comfortably.",
+        "answer": "wheelchair"
+      },
+      {
+        "id": "c5e26u14-f2",
+        "marks": 1,
+        "sentence": "Her classmates help her sit at the ____ bench in class.",
+        "answer": "front"
+      },
+      {
+        "id": "c5e26u14-f3",
+        "marks": 1,
+        "sentence": "Lipi loves drawing pictures and playing ____.",
+        "answer": "chess"
+      },
+      {
+        "id": "c5e26u14-f4",
+        "marks": 1,
+        "sentence": "Ms. ____ is Lipi's caring class teacher and inspiration.",
+        "answer": "Anita"
+      },
+      {
+        "id": "c5e26u14-f5",
+        "marks": 1,
+        "sentence": "Lipi believes people with ____ needs can achieve amazing things.",
+        "answer": "special"
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "c5e26u14-tf1",
+        "marks": 1,
+        "statement": "Lipi lives with her grandparents in a small village.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "c5e26u14-tf2",
+        "marks": 1,
+        "statement": "Her classmates leave Lipi alone and refuse to help her.",
+        "isTrue": false,
+        "answer": "False (Her classmates help her sit in front and invite her to join)"
+      },
+      {
+        "id": "c5e26u14-tf3",
+        "marks": 1,
+        "statement": "Lipi won the school chess competition by staying focused and attentive.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "c5e26u14-tf4",
+        "marks": 1,
+        "statement": "Lipi wants to become a teacher and set up a school for local children.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "c5e26u14-tf5",
+        "marks": 1,
+        "statement": "Lipi dislikes going to school because she uses a wheelchair.",
+        "isTrue": false,
+        "answer": "False (School is her favourite place)"
+      }
+    ],
+    "shortQuestions": [
+      {
+        "id": "c5e26u14-s1",
+        "marks": 2,
+        "question": "How do Lipi's classmates and teacher support her at school?",
+        "answer": "Classmates help her move around and sit at the front bench, and Ms. Anita arranges her table to face the blackboard clearly."
+      },
+      {
+        "id": "c5e26u14-s2",
+        "marks": 2,
+        "question": "What prize did Lipi win at the chess competition?",
+        "answer": "She won a crest and a set of beautiful wooden chess pieces."
+      },
+      {
+        "id": "c5e26u14-s3",
+        "marks": 2,
+        "question": "What is Lipi's dream for the future?",
+        "answer": "Inspired by Ms. Anita, she wants to become a teacher and establish a school for local children."
+      }
+    ]
+  },
+  {
+    "id": "seen-c5e-2026-u19",
+    "classId": "class-5",
+    "subjectKey": "english",
+    "unitNumber": 19,
+    "unitTitle": "Unit 19: The Wind and the Sun",
+    "lessonId": "c5-e-u19-l1",
+    "lessonTitle": "The Wind and the Sun",
+    "title": "The Wind and the Sun",
+    "sourceText": "Once, the Wind and the Sun had an argument about who was stronger. The Wind boasted that he could blow trees to the ground, push ships across oceans, and create tornadoes. Seeing a man walking along the road in a winter jacket, they held a contest: whoever could make the man remove his jacket first would be the winner. The Wind went first and blew a freezing gust, turning rain into a heavy storm. However, the shivering man only zipped his jacket tighter up to his nose. When the Sun took its turn, it gently parted the clouds, stopped the storm, and warmed the air calmly. Soon, feeling pleasantly warm on a sunny day, the man removed his jacket on his own.",
+    "clues": [
+      "argument",
+      "stronger",
+      "jacket",
+      "contest",
+      "storm",
+      "zipped",
+      "gently",
+      "warm"
+    ],
+    "mcq": [
+      {
+        "id": "c5e26u19-m1",
+        "marks": 1,
+        "question": "What were the Wind and the Sun arguing about?",
+        "options": [
+          "Who was brighter",
+          "Who was stronger",
+          "Who was taller",
+          "Who could rain more"
+        ],
+        "answer": "Who was stronger"
+      },
+      {
+        "id": "c5e26u19-m2",
+        "marks": 1,
+        "question": "What was the goal of their contest?",
+        "options": [
+          "To blow away a house",
+          "To make a man remove his jacket",
+          "To sink a boat",
+          "To freeze a lake"
+        ],
+        "answer": "To make a man remove his jacket"
+      },
+      {
+        "id": "c5e26u19-m3",
+        "marks": 1,
+        "question": "What did the man do when the Wind blew its strongest gust?",
+        "options": [
+          "Threw his jacket away",
+          "Zipped his jacket higher to his nose",
+          "Jumped into a river",
+          "Fell asleep"
+        ],
+        "answer": "Zipped his jacket higher to his nose"
+      },
+      {
+        "id": "c5e26u19-m4",
+        "marks": 1,
+        "question": "How did the Sun win the contest?",
+        "options": [
+          "With a storm",
+          "By shining gently and warming the air",
+          "By blowing clouds",
+          "By shouting loudly"
+        ],
+        "answer": "By shining gently and warming the air"
+      },
+      {
+        "id": "c5e26u19-m5",
+        "marks": 1,
+        "question": "What moral does this story teach?",
+        "options": [
+          "Force beats everything",
+          "Kindness and gentleness succeed better than force",
+          "Storms help travellers",
+          "Never wear a jacket"
+        ],
+        "answer": "Kindness and gentleness succeed better than force"
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "c5e26u19-f1",
+        "marks": 1,
+        "sentence": "The Wind and the Sun held a ____ over a traveller walking along the road.",
+        "answer": "contest"
+      },
+      {
+        "id": "c5e26u19-f2",
+        "marks": 1,
+        "sentence": "The traveller was wearing a warm winter ____.",
+        "answer": "jacket"
+      },
+      {
+        "id": "c5e26u19-f3",
+        "marks": 1,
+        "sentence": "When the freezing storm blew, the man ____ up his jacket tightly.",
+        "answer": "zipped"
+      },
+      {
+        "id": "c5e26u19-f4",
+        "marks": 1,
+        "sentence": "The Sun pulled the clouds apart and shone ____ down on the man.",
+        "answer": "gently"
+      },
+      {
+        "id": "c5e26u19-f5",
+        "marks": 1,
+        "sentence": "Warm kindness achieves what harsh ____ cannot.",
+        "answer": "force"
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "c5e26u19-tf1",
+        "marks": 1,
+        "statement": "The Wind easily blew off the traveller's jacket during the storm.",
+        "isTrue": false,
+        "answer": "False (The man held and zipped his jacket tighter)"
+      },
+      {
+        "id": "c5e26u19-tf2",
+        "marks": 1,
+        "statement": "The Wind boasted that he could push ships and make tornadoes.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "c5e26u19-tf3",
+        "marks": 1,
+        "statement": "The Sun increased the temperature gently after stopping the rain.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "c5e26u19-tf4",
+        "marks": 1,
+        "statement": "Gentleness and warmth helped the Sun win the contest.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "c5e26u19-tf5",
+        "marks": 1,
+        "statement": "The traveller never took off his winter jacket.",
+        "isTrue": false,
+        "answer": "False (He took it off when the Sun warmed him)"
+      }
+    ],
+    "shortQuestions": [
+      {
+        "id": "c5e26u19-s1",
+        "marks": 2,
+        "question": "What contest did the Wind and the Sun agree upon?",
+        "answer": "Whoever could make a walking man take off his winter jacket first would win."
+      },
+      {
+        "id": "c5e26u19-s2",
+        "marks": 2,
+        "question": "Why did the Wind fail to remove the man's jacket?",
+        "answer": "Because the cold storm made the man shiver and zip his jacket even tighter."
+      },
+      {
+        "id": "c5e26u19-s3",
+        "marks": 2,
+        "question": "How did the Sun succeed where the Wind failed?",
+        "answer": "The Sun gently cleared the clouds and warmed the air so the man took off his jacket willingly."
       }
     ]
   }

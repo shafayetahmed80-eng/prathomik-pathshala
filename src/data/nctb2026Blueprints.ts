@@ -651,8 +651,21 @@ export const NCTB_2026_BLUEPRINTS: Record<string, NctbExamBlueprint> = {
 /**
  * সহকারী ফাংশন: যেকোনো শ্রেণি ও বিষয়ের জন্য এনসিটিবি ২০২৬ ব্লুপ্রিন্ট খুঁজে বের করা
  */
+function getReligionSubjectTitle(subjectKey: string, fallback: string): string {
+  if (subjectKey === "islamic") return "ইসলাম ও নৈতিক শিক্ষা";
+  if (subjectKey === "hindu") return "হিন্দুধর্ম ও নৈতিক শিক্ষা";
+  if (subjectKey === "buddhist") return "বৌদ্ধধর্ম ও নৈতিক শিক্ষা";
+  if (subjectKey === "christian") return "খ্রিষ্টধর্ম ও নৈতিক শিক্ষা";
+  return fallback;
+}
+
 export function getNctb2026Blueprint(classId: string, subjectKey: string): NctbExamBlueprint {
-  const normalizedSubject = (subjectKey === "islamic" || subjectKey === "hindu") ? "religion" : subjectKey;
+  const isReligion =
+    subjectKey === "islamic" ||
+    subjectKey === "hindu" ||
+    subjectKey === "buddhist" ||
+    subjectKey === "christian";
+  const normalizedSubject = isReligion ? "religion" : subjectKey;
   const specificKey = `${classId}-${subjectKey}`;
   if (NCTB_2026_BLUEPRINTS[specificKey]) {
     return NCTB_2026_BLUEPRINTS[specificKey];
@@ -664,7 +677,7 @@ export function getNctb2026Blueprint(classId: string, subjectKey: string): NctbE
     return {
       ...base,
       subjectKey: subjectKey as any,
-      subjectName: subjectKey === "islamic" ? "ইসলাম ও নৈতিক শিক্ষা" : (subjectKey === "hindu" ? "হিন্দুধর্ম ও নৈতিক শিক্ষা" : base.subjectName)
+      subjectName: getReligionSubjectTitle(subjectKey, base.subjectName)
     };
   }
 
@@ -677,7 +690,7 @@ export function getNctb2026Blueprint(classId: string, subjectKey: string): NctbE
       ...NCTB_2026_BLUEPRINTS[fallbackKey],
       classId: classId as any,
       subjectKey: subjectKey as any,
-      subjectName: subjectKey === "islamic" ? "ইসলাম ও নৈতিক শিক্ষা" : (subjectKey === "hindu" ? "হিন্দুধর্ম ও নৈতিক শিক্ষা" : NCTB_2026_BLUEPRINTS[fallbackKey].subjectName)
+      subjectName: getReligionSubjectTitle(subjectKey, NCTB_2026_BLUEPRINTS[fallbackKey].subjectName)
     };
   }
 
