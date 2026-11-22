@@ -100,8 +100,8 @@ export function SegmentedControl<T extends string>({
   const itemRole = roleMode === "tablist" ? "tab" : "radio";
   const heightClass =
     size === "md"
-      ? "h-10 px-4 text-sm pt-[1px]"
-      : "h-9 px-3 sm:px-3.5 text-xs pt-[1px]";
+      ? "h-10 px-2.5 sm:px-3.5 text-xs sm:text-sm pt-[1px]"
+      : "h-9 px-2.5 sm:px-3 text-xs pt-[1px]";
 
   return (
     <div

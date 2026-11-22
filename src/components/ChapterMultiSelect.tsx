@@ -257,7 +257,10 @@ export default function ChapterMultiSelect({
 
       {/* Hierarchical Popover Menu */}
       {isOpen && (
-        <div className="absolute left-0 right-0 top-full mt-1.5 z-50 bg-white rounded-2xl shadow-2xl border border-slate-200 p-3 text-xs text-slate-800 space-y-2.5 animate-in fade-in zoom-in-95 duration-150 min-w-[320px] max-w-[460px]">
+        <div
+          data-floating-menu="true"
+          className="absolute left-0 right-0 top-full mt-1.5 z-50 bg-white rounded-2xl shadow-2xl border border-slate-200 p-3 text-xs text-slate-800 space-y-2.5 animate-in fade-in zoom-in-95 duration-150 min-w-[320px] max-w-[460px]"
+        >
           
           {/* Global Quick Action Bar */}
           <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-100 px-0.5">

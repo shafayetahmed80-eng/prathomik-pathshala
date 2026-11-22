@@ -184,6 +184,10 @@ html.glass-dark-mode .scroll-fade-edge-r {
   background: linear-gradient(to left, rgba(15, 23, 42, 0.95), transparent);
 }
 
+html.glass-light-mode .scroll-fade-edge-r {
+  background: linear-gradient(to left, rgba(226, 236, 238, 0.95), transparent);
+}
+
 html.paper-mode .scroll-fade-edge-r {
   background: linear-gradient(to left, rgba(236, 225, 206, 0.95), transparent);
 }
@@ -339,22 +343,134 @@ html.glass-light-mode .bg-white\/95,
 html.glass-light-mode .bg-white\/90,
 html.glass-light-mode .bg-white\/85,
 html.glass-light-mode .bg-white\/80,
+html.glass-light-mode .bg-white\/70,
+html.glass-light-mode .bg-white\/60,
 html.glass-light-mode .bg-slate-50,
 html.glass-light-mode .bg-slate-50\/50,
+html.glass-light-mode .bg-slate-50\/60,
+html.glass-light-mode .bg-slate-50\/70,
+html.glass-light-mode .bg-slate-50\/80,
+html.glass-light-mode .bg-gray-50,
+html.glass-light-mode .bg-\[\#F8FAFC\],
+html.glass-light-mode .bg-\[\#F8FAFC\]\/60,
+html.glass-light-mode .bg-\[\#FFFFFF\],
 html.glass-light-mode [data-paper-card="true"],
 html.glass-light-mode [data-paper-inner="true"] {
-  background-color: rgba(242, 247, 248, 0.78) !important;
+  background-color: rgba(245, 249, 250, 0.84) !important;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border-color: rgba(255, 255, 255, 0.85) !important;
-  box-shadow: 0 10px 28px -12px rgba(27, 44, 50, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  box-shadow: 0 10px 28px -12px rgba(27, 44, 50, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+/* Elevate any card hosting an open floating popover above subsequent sibling backdrop-filter stacking contexts */
+.bg-white:has([data-floating-menu="true"]),
+.bg-slate-50:has([data-floating-menu="true"]),
+[data-paper-card="true"]:has([data-floating-menu="true"]),
+[data-paper-inner="true"]:has([data-floating-menu="true"]) {
+  position: relative !important;
+  z-index: 30 !important;
+}
+
+/* High-opacity floating dropdowns, popovers & modal dialogs in Light & Dark Glass (zero text bleed-through) */
+html.glass-light-mode [data-floating-menu="true"],
+html.glass-light-mode .absolute.z-50.bg-white,
+html.glass-light-mode [role="dialog"] > .bg-white {
+  background-color: #f7fbfc !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-color: rgba(100, 126, 138, 0.42) !important;
+  box-shadow: 0 22px 44px -12px rgba(15, 23, 42, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.98) !important;
+}
+
+html.glass-dark-mode [data-floating-menu="true"],
+html.glass-dark-mode .absolute.z-50.bg-white,
+html.glass-dark-mode [role="dialog"] > .bg-white {
+  background-color: #18282e !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-color: rgba(198, 208, 207, 0.34) !important;
+}
+
+/* Neutral borders in Light Glass (leaves active semantic green/amber/crimson borders intact!) */
+html.glass-light-mode .border-slate-100,
+html.glass-light-mode .border-slate-200,
+html.glass-light-mode .border-slate-200\/60,
+html.glass-light-mode .border-slate-200\/80,
+html.glass-light-mode .border-slate-200\/90,
+html.glass-light-mode .border-slate-300,
+html.glass-light-mode .border-\[\#D5DCE4\],
+html.glass-light-mode .border-\[\#E2E8F0\],
+html.glass-light-mode .border-\[\#C3CCD7\] {
+  border-color: rgba(100, 126, 138, 0.28) !important;
 }
 
 html.glass-light-mode .bg-slate-100,
 html.glass-light-mode .bg-slate-100\/90,
-html.glass-light-mode .bg-slate-100\/80 {
-  background-color: rgba(203, 217, 221, 0.72) !important;
-  border-color: rgba(148, 163, 184, 0.34) !important;
+html.glass-light-mode .bg-slate-100\/80,
+html.glass-light-mode .bg-slate-200,
+html.glass-light-mode .bg-slate-200\/60,
+html.glass-light-mode .bg-slate-200\/80,
+html.glass-light-mode .bg-gray-100,
+html.glass-light-mode .bg-\[\#F1F5F9\] {
+  background-color: rgba(203, 217, 221, 0.76) !important;
+  border-color: rgba(100, 126, 138, 0.32) !important;
+}
+
+/* Soft-Solid 2.0 Tinted Surfaces & Active Highlights in Light Glass (distinct against #f5f9fa glass) */
+html.glass-light-mode .bg-\[\#EEF8F3\],
+html.glass-light-mode .bg-\[\#EEF8F3\]\/70,
+html.glass-light-mode .bg-\[\#EEF8F3\]\/60,
+html.glass-light-mode .bg-\[\#EEF8F3\]\/40,
+html.glass-light-mode .bg-\[\#EEF8F3\]\/30,
+html.glass-light-mode .bg-\[\#E0F2E9\] {
+  background-color: rgba(16, 185, 129, 0.16) !important;
+}
+
+html.glass-light-mode .border-\[\#006A4E\].bg-\[\#EEF8F3\],
+html.glass-light-mode .border-\[\#006A4E\].bg-\[\#EEF8F3\]\/70,
+html.glass-light-mode .border-\[\#10956A\].bg-\[\#EEF8F3\],
+html.glass-light-mode .border-\[\#10956A\].bg-\[\#EEF8F3\]\/70 {
+  background-color: rgba(16, 185, 129, 0.22) !important;
+  border-color: #006a4e !important;
+}
+
+html.glass-light-mode .border-\[\#CBE5D8\],
+html.glass-light-mode .border-\[\#CBEADB\] {
+  border-color: rgba(0, 106, 78, 0.34) !important;
+}
+
+html.glass-light-mode .bg-\[\#FFFBEB\],
+html.glass-light-mode .bg-\[\#FFF4DC\] {
+  background-color: rgba(245, 158, 11, 0.16) !important;
+}
+
+html.glass-light-mode .bg-\[\#FFF5F5\],
+html.glass-light-mode .bg-\[\#FEF2F1\] {
+  background-color: rgba(239, 68, 68, 0.14) !important;
+}
+
+html.glass-light-mode .border-\[\#F4C7C3\] {
+  border-color: rgba(220, 38, 38, 0.34) !important;
+}
+
+/* Crisp Muted Slate Typography Contrast on Silver-Sage Frosted Glass */
+html.glass-light-mode .text-slate-700,
+html.glass-light-mode .text-gray-700 {
+  color: #1e293b !important;
+}
+
+html.glass-light-mode .text-slate-600,
+html.glass-light-mode .text-gray-600 {
+  color: #334155 !important;
+}
+
+html.glass-light-mode .text-slate-500,
+html.glass-light-mode .text-gray-500 {
+  color: #475569 !important;
+}
+
+html.glass-light-mode .text-slate-400 {
+  color: #526277 !important;
 }
 
 html.glass-light-mode nav .bg-white,
@@ -364,6 +480,18 @@ html.glass-light-mode [role="radiogroup"] .bg-white {
   border-color: rgba(83, 162, 201, 0.45) !important;
 }
 
+/* Theme Switcher Active Pill Clarity in Light Glass */
+html.glass-light-mode [data-theme-switcher="true"] {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  border-color: rgba(100, 126, 138, 0.32) !important;
+}
+html.glass-light-mode [data-theme-switcher="true"] [data-theme-option="glass-light"][aria-checked="true"] {
+  background-color: #0369a1 !important;
+  color: #ffffff !important;
+  border-color: #0284c7 !important;
+  box-shadow: 0 2px 6px rgba(3, 105, 161, 0.28) !important;
+}
+
 html.glass-light-mode h1 .bg-clip-text {
   background-image: linear-gradient(90deg, #0c4a6e 0%, #0e7490 50%, #905a04 100%) !important;
 }
@@ -371,18 +499,81 @@ html.glass-light-mode h1 .bg-clip-text {
 html.glass-light-mode input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
 html.glass-light-mode select,
 html.glass-light-mode textarea {
-  background-color: rgba(255, 255, 255, 0.9) !important;
-  border-color: rgba(100, 116, 139, 0.35) !important;
+  background-color: rgba(255, 255, 255, 0.94) !important;
+  border-color: rgba(100, 116, 139, 0.38) !important;
+  color: #0f172a !important;
 }
 
+html.glass-light-mode input::placeholder,
+html.glass-light-mode textarea::placeholder {
+  color: #526277 !important;
+  opacity: 1 !important;
+}
+
+/* Protect Interactive Drawing Canvases & A4 Printable Paper Sheets in Light Glass Mode */
 html.glass-light-mode main canvas:not([data-bornomala-ink="true"]),
+html.glass-light-mode .bg-white:has(> canvas:not([data-bornomala-ink="true"])),
 html.glass-light-mode #printable-exam-sheet,
 html.glass-light-mode .worksheet-print-area,
 html.glass-light-mode .certificate-print-area,
 html.glass-light-mode .lesson-plan-print-area {
   background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
+}
+
+html.glass-light-mode .certificate-print-area.cert-print-area {
+  background-image: linear-gradient(135deg, #fffbeb 0%, #ffffff 50%, #fdf2f8 100%) !important;
+  border-color: #fbbf24 !important;
+}
+
+html.glass-light-mode #printable-exam-sheet .bg-white,
+html.glass-light-mode #printable-exam-sheet .bg-white\/80,
+html.glass-light-mode .worksheet-print-area .bg-white,
+html.glass-light-mode .worksheet-print-area .bg-white\/80,
+html.glass-light-mode .certificate-print-area .bg-white,
+html.glass-light-mode .lesson-plan-print-area .bg-white,
+html.glass-light-mode #printable-exam-sheet input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html.glass-light-mode #printable-exam-sheet textarea,
+html.glass-light-mode #printable-exam-sheet select {
+  background-color: #ffffff !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+html.glass-light-mode #printable-exam-sheet .bg-slate-50,
+html.glass-light-mode #printable-exam-sheet .bg-slate-50\/50,
+html.glass-light-mode .worksheet-print-area .bg-slate-50,
+html.glass-light-mode .worksheet-print-area .bg-slate-50\/40,
+html.glass-light-mode .certificate-print-area .bg-slate-50,
+html.glass-light-mode .lesson-plan-print-area .bg-slate-50,
+html.glass-light-mode .lesson-plan-print-area .bg-slate-50\/60 {
+  background-color: #f8fafc !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+html.glass-light-mode #printable-exam-sheet .bg-slate-100,
+html.glass-light-mode .worksheet-print-area .bg-slate-100,
+html.glass-light-mode .certificate-print-area .bg-slate-100,
+html.glass-light-mode .lesson-plan-print-area .bg-slate-100 {
+  background-color: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+html.glass-light-mode #printable-exam-sheet .bg-\[\#EEF8F3\],
+html.glass-light-mode .lesson-plan-print-area .bg-\[\#EEF8F3\] {
+  background-color: #ecfdf5 !important;
+}
+
+html.glass-light-mode #printable-exam-sheet .bg-\[\#FEF2F1\] {
+  background-color: #fff1f2 !important;
 }
 
 /* =====================================================================
@@ -1732,7 +1923,52 @@ html.glass-dark-mode .lesson-plan-print-area .text-amber-600 {
   100% { transform: scale(1); }
 }
 
-/* Soft-Solid 2.0 Theme Overrides (Glass Dark & Classic Paper) */
+/* Soft-Solid 2.0 Theme Overrides (Glass Light, Glass Dark & Classic Paper) */
+html.glass-light-mode {
+  --pp-disabled-bg: rgba(188, 203, 208, 0.72);
+  --pp-disabled-text: #475569;
+}
+
+html.glass-light-mode .pp-btn--secondary {
+  background-color: rgba(255, 255, 255, 0.90) !important;
+  border-color: rgba(100, 126, 138, 0.34) !important;
+  color: #0f172a !important;
+}
+
+html.glass-light-mode .pp-btn--tonal {
+  background-color: rgba(16, 185, 129, 0.16) !important;
+  color: #00563f !important;
+  border-color: rgba(0, 106, 78, 0.30) !important;
+}
+
+html.glass-light-mode .pp-btn--ghost {
+  color: #1e293b !important;
+}
+
+html.glass-light-mode .pp-seg {
+  background-color: rgba(196, 211, 216, 0.78) !important;
+  border-color: rgba(100, 126, 138, 0.30) !important;
+}
+
+html.glass-light-mode .pp-seg-thumb {
+  background-color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(83, 162, 201, 0.35) !important;
+}
+
+html.glass-light-mode .pp-seg-item {
+  color: #334155 !important;
+}
+
+html.glass-light-mode .pp-seg-item[aria-selected="true"],
+html.glass-light-mode .pp-seg-item[aria-checked="true"] {
+  color: #0f172a !important;
+}
+
+html.glass-light-mode .pp-audio-btn {
+  background-color: rgba(16, 185, 129, 0.16) !important;
+  color: #00563f !important;
+}
+
 html.glass-dark-mode {
   --pp-focus-ring: #6EE7B7;
   --pp-disabled-bg: rgba(255, 255, 255, 0.06);

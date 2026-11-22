@@ -941,7 +941,7 @@ export default function AudioRhymesCorner() {
             onChange={handleClassFilter}
             ariaLabel="শ্রেণি নির্বাচন"
             roleMode="tablist"
-            size="md"
+            size="sm"
             options={GRADE_OPTIONS.map((grade) => ({
               value: grade.id,
               label: `${grade.icon} ${grade.label}`,
