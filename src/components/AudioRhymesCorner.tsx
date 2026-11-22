@@ -15,7 +15,11 @@ import {
   Zap, 
   Drama, 
   Radio, 
-  Trash2
+  Trash2,
+  Search,
+  X,
+  ChevronLeft,
+  ChevronRight
 } from "lucide-react";
 import confetti from "canvas-confetti";
 import { RHYMES_STORIES_DATA, AudioRhymeStory } from "@/data/rhymesData";
@@ -185,50 +189,127 @@ export function detectDuetSpeaker(
   line: string,
   lineIndex: number,
   basePersona: string,
-  title: string
+  title: string,
+  language: "bn-BD" | "en-US" = "bn-BD"
 ): DuetSpeaker {
   const cleanLine = line.trim();
 
-  // 1. Explicit character dialogue prefixes
-  if (/^(মা|আম্মু|জননী)\s*[:—\-]/i.test(cleanLine)) {
-    return { persona: "didimoni", name: "স্নেহময়ী মা", avatar: "👩‍🍼", colorClass: "text-rose-600 bg-rose-50 border-rose-200" };
+  // 0. English rhymes, dialogues & fables MUST stay strictly on English neural voices
+  if (language === "en-US") {
+    const englishBase =
+      basePersona === "buddy" || basePersona === "ana" || basePersona === "guy"
+        ? basePersona
+        : "buddy";
+    if (/^Abid\s*:/i.test(cleanLine)) {
+      return { persona: "guy", name: "Abid", avatar: "🧑", colorClass: "text-blue-600 bg-blue-50 border-blue-200" };
+    }
+    if (/^Neelima\s*:/i.test(cleanLine)) {
+      return { persona: "neerja", name: "Neelima", avatar: "👧", colorClass: "text-rose-600 bg-rose-50 border-rose-200" };
+    }
+    if (/^Wind\s*:/i.test(cleanLine)) {
+      return { persona: "prabhat", name: "The Wind", avatar: "🌬️", colorClass: "text-sky-700 bg-sky-50 border-sky-200" };
+    }
+    if (/^Sun\s*:/i.test(cleanLine)) {
+      return { persona: "ana", name: "The Sun", avatar: "☀️", colorClass: "text-amber-600 bg-amber-50 border-amber-200" };
+    }
+    if (/^Man\s*:/i.test(cleanLine)) {
+      return { persona: "guy", name: "Traveller", avatar: "🧥", colorClass: "text-emerald-700 bg-emerald-50 border-emerald-200" };
+    }
+    if (lineIndex % 2 === 1) {
+      return {
+        persona: englishBase === "guy" ? "ana" : "guy",
+        name: "Co-Narrator",
+        avatar: "👧",
+        colorClass: "text-indigo-600 bg-indigo-50 border-indigo-200",
+      };
+    }
+    return {
+      persona: englishBase,
+      name: "Storyteller",
+      avatar: "🎙️",
+      colorClass: "text-slate-700 bg-slate-50 border-slate-200",
+    };
   }
-  if (/^(খোকন|খোকা|বাচ্চা|শিশু|মেয়ে|খুকু)\s*[:—\-]/i.test(cleanLine)) {
-    return { persona: "khukumoni", name: "ছোট্ট খোকন", avatar: "👶", colorClass: "text-amber-600 bg-amber-50 border-amber-200" };
+
+  // 1. Explicit Bengali character dialogue prefixes
+  if (/^(মা|আম্মু|জননী|ময়ূর|শিয়ালনী|মা-চিল)\s*[:—\-]/i.test(cleanLine)) {
+    const label = cleanLine.match(/^([^\s:—\-]+)/)?.[1] || "স্নেহময়ী মা";
+    return {
+      persona: "didimoni",
+      name: label === "ময়ূর" ? "ময়ূর" : label,
+      avatar: label === "ময়ূর" ? "🦚" : "👩‍🍼",
+      colorClass: "text-rose-600 bg-rose-50 border-rose-200",
+    };
   }
-  if (/^(রাখাল|কিশোর|ছেলে|বালক)\s*[:—\-]/i.test(cleanLine)) {
-    return { persona: "kishor", name: "চঞ্চল রাখাল", avatar: "👦", colorClass: "text-blue-600 bg-blue-50 border-blue-200" };
+  if (/^(খোকন|খোকা|বাচ্চা|শিশু|মেয়ে|মেয়েটি|খুকু|অমল|রেবা|খরগোশ|পিঁপড়া|ব্যাঙ্গমি|ইঁদুর|বিড়াল|পাখি|তোতা|দোয়েল)\s*[:—\-]/i.test(cleanLine)) {
+    const label = cleanLine.match(/^([^\s:—\-]+)/)?.[1] || "ছোট্ট খোকন";
+    return {
+      persona: "khukumoni",
+      name: label,
+      avatar: label === "খরগোশ" ? "🐇" : label === "অমল" ? "🧒" : label === "রেবা" ? "👧" : "👶",
+      colorClass: "text-amber-700 bg-amber-50 border-amber-200",
+    };
   }
-  if (/^(দাদু|নানা|বৃদ্ধ)\s*[:—\-]/i.test(cleanLine)) {
-    return { persona: "dadu", name: "গল্পের দাদু", avatar: "👴", colorClass: "text-emerald-700 bg-emerald-50 border-emerald-200" };
+  if (/^(রাখাল|কিশোর|ছেলে|বালক|ঘাসফড়িং|ব্যাঙ্গমা|হরিণ)\s*[:—\-]/i.test(cleanLine)) {
+    const label = cleanLine.match(/^([^\s:—\-]+)/)?.[1] || "চঞ্চল রাখাল";
+    return {
+      persona: "kishor",
+      name: label,
+      avatar: label === "ঘাসফড়িং" ? "🦗" : label === "হরিণ" ? "🦌" : "👦",
+      colorClass: "text-blue-600 bg-blue-50 border-blue-200",
+    };
   }
-  if (/^(শিক্ষক|মাস্টার মশাই|গ্রামবাসী|শিকারি)\s*[:—\-]/i.test(cleanLine)) {
-    return { persona: "shikkhok", name: "শিক্ষক মশাই", avatar: "👨‍🏫", colorClass: "text-indigo-600 bg-indigo-50 border-indigo-200" };
+  if (/^(দাদু|নানা|বৃদ্ধ|দইওয়ালা|মোষ|বাঘ|সিংহ|ভাল্লুক)\s*[:—\-]/i.test(cleanLine)) {
+    const label = cleanLine.match(/^([^\s:—\-]+)/)?.[1] || "গল্পের দাদু";
+    return {
+      persona: "dadu",
+      name: label === "দইওয়ালা" ? "দইওয়ালা" : label === "মোষ" ? "সভাপতি মোষ" : label,
+      avatar: label === "দইওয়ালা" ? "🏺" : label === "মোষ" ? "🐃" : label === "বাঘ" ? "🐯" : "👴",
+      colorClass: "text-emerald-700 bg-emerald-50 border-emerald-200",
+    };
   }
-  if (/^(বাঘ|সিংহ|শেয়াল|ভাল্লুক)\s*[:—\-]/i.test(cleanLine)) {
-    return { persona: "dadu", name: "বনের রাজা", avatar: "🦁", colorClass: "text-orange-700 bg-orange-50 border-orange-200" };
-  }
-  if (/^(ইঁদুর|বিড়াল|খরগোশ|পাখি|তোতা|দোয়েল)\s*[:—\-]/i.test(cleanLine)) {
-    return { persona: "khukumoni", name: "ছোট্ট জীব", avatar: "🐭", colorClass: "text-teal-600 bg-teal-50 border-teal-200" };
+  if (/^(শিক্ষক|মাস্টার মশাই|হারুন মামা|হারুন চাচা|শজারু|শেয়াল|শিয়াল|একজন ক্রেতা|গ্রামবাসী|শিকারি)\s*[:—\-]/i.test(cleanLine)) {
+    const label = cleanLine.match(/^([^:—\-]+)/)?.[1]?.trim() || "শিক্ষক মশাই";
+    return {
+      persona: "shikkhok",
+      name: label,
+      avatar: label.includes("শেয়াল") || label.includes("শিয়াল") ? "🦊" : label === "শজারু" ? "🦔" : label.includes("হারুন") ? "🛒" : "👨‍🏫",
+      colorClass: "text-indigo-600 bg-indigo-50 border-indigo-200",
+    };
   }
 
   // 2. Specific Antiphonal Poems & Fables by title/content
-  if (title.includes("খোকন") || cleanLine.includes("খোকন")) {
+  if (title.includes("রাখাল ছেলে")) {
+    if (cleanLine.includes("রাখাল ছেলে!")) {
+      return { persona: "didimoni", name: "কবির আহ্বান", avatar: "🌿", colorClass: "text-rose-600 bg-rose-50 border-rose-200" };
+    }
+    return { persona: "kishor", name: "রাখাল ছেলে", avatar: "👦", colorClass: "text-blue-600 bg-blue-50 border-blue-200" };
+  }
+
+  if (title.includes("আমি হব")) {
+    if (cleanLine.includes("মা বলবেন রেগে")) {
+      return { persona: "didimoni", name: "স্নেহময়ী মা", avatar: "👩‍🍼", colorClass: "text-rose-600 bg-rose-50 border-rose-200" };
+    }
+    return { persona: "kishor", name: "খোকা", avatar: "🐤", colorClass: "text-amber-700 bg-amber-50 border-amber-200" };
+  }
+
+  if (title.includes("ভয় পেয়ো না")) {
+    return {
+      persona: lineIndex % 2 === 0 ? "dadu" : "shikkhok",
+      name: "মজার দৈত্য",
+      avatar: "👹",
+      colorClass: "text-purple-700 bg-purple-50 border-purple-200",
+    };
+  }
+
+  if (title.includes("খোকন")) {
     if (lineIndex % 4 === 0) return { persona: "didimoni", name: "স্নেহময়ী মা", avatar: "👩‍🍼", colorClass: "text-rose-600 bg-rose-50 border-rose-200" };
     if (lineIndex % 4 === 1) return { persona: "dadu", name: "গল্পের দাদু", avatar: "👴", colorClass: "text-emerald-700 bg-emerald-50 border-emerald-200" };
     if (lineIndex % 4 === 2) return { persona: "didimoni", name: "স্নেহময়ী মা", avatar: "👩‍🍼", colorClass: "text-rose-600 bg-rose-50 border-rose-200" };
     return { persona: "khukumoni", name: "ছোট্ট খোকন", avatar: "👶", colorClass: "text-amber-600 bg-amber-50 border-amber-200" };
   }
 
-  if (title.includes("কাঠবিড়ালী")) {
-    if (lineIndex % 2 === 0) {
-      return { persona: "khukumoni", name: "ছোট্ট খুকু", avatar: "👧", colorClass: "text-amber-600 bg-amber-50 border-amber-200" };
-    } else {
-      return { persona: "didimoni", name: "কাঠবিড়ালী / বউদিদি", avatar: "🐿️", colorClass: "text-orange-600 bg-orange-50 border-orange-200" };
-    }
-  }
-
-  if (title.includes("রাখাল") || title.includes("বাঘ")) {
+  if (title.includes("বাঘ ও রাখাল")) {
     if (cleanLine.includes("বাঘ")) {
       return { persona: "kishor", name: "রাখাল বালক", avatar: "👦", colorClass: "text-blue-600 bg-blue-50 border-blue-200" };
     }
@@ -263,18 +344,31 @@ export function detectDuetSpeaker(
 }
 
 export function hasDialogueLines(item: AudioRhymeStory): boolean {
-  if (
-    item.title.includes("খোকন") ||
-    item.title.includes("কাঠবিড়ালী") ||
-    item.title.includes("রাখাল") ||
-    item.title.includes("বাঘ") ||
-    item.title.includes("সিংহ") ||
-    item.title.includes("ইঁদুর")
-  ) {
+  const dialogueTitles = [
+    "খোকন",
+    "রাখাল ছেলে",
+    "বাঘ ও রাখাল",
+    "সিংহ",
+    "ইঁদুর",
+    "কুপোকাত",
+    "অমল ও দইওয়ালা",
+    "ময়লার বাকসো",
+    "ঘাসফড়িং",
+    "বাঘখেকো",
+    "আমি হব",
+    "কাজলা দিদি",
+    "শিক্ষাগুরুর মর্যাদা",
+    "Caring for Others",
+    "The Wind and the Sun",
+    "The Giving Tree",
+    "The boys and the frogs",
+    "The Ant and the Grasshopper",
+  ];
+  if (dialogueTitles.some((t) => item.title.includes(t))) {
     return true;
   }
   return item.lines.some((line) =>
-    /^(মা|আম্মু|খোকন|খোকা|রাখাল|দাদু|শিক্ষক|বাঘ|সিংহ|ইঁদুর|ছেলে)\s*[:—\-]/i.test(line.trim())
+    /^(মা|আম্মু|খোকন|খোকা|রাখাল|দাদু|শিক্ষক|বাঘ|সিংহ|ইঁদুর|ছেলে|অমল|দইওয়ালা|মোষ|শেয়াল|শিয়াল|খরগোশ|শজারু|ময়ূর|হরিণ|রেবা|হারুন মামা|Abid|Neelima|Wind|Sun|Man)\s*[:—\-]/i.test(line.trim())
   );
 }
 
@@ -304,7 +398,12 @@ const SPEED_OPTIONS = [
 export default function AudioRhymesCorner() {
   const [selectedClassId, setSelectedClassId] = useState<string>("all");
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
+  const [searchQuery, setSearchQuery] = useState<string>("");
   const [selectedItem, setSelectedItem] = useState<AudioRhymeStory>(RHYMES_STORIES_DATA[0]);
+
+  const lineButtonRefs = useRef<Record<number, HTMLButtonElement | null>>({});
+  const carouselNavRef = useRef<HTMLElement | null>(null);
+  const carouselItemRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [currentLineIndex, setCurrentLineIndex] = useState<number>(-1);
@@ -457,12 +556,12 @@ export default function AudioRhymesCorner() {
     // ⚡ Pre-buffer first two lines immediately so playback begins with ZERO delay
     if (item.lines.length > 0) {
       const baseVoice = isEng ? "buddy" : selectedPersona;
-      const firstDuet = isDuetMode ? detectDuetSpeaker(item.lines[0], 0, baseVoice, item.title) : null;
+      const firstDuet = isDuetMode ? detectDuetSpeaker(item.lines[0], 0, baseVoice, item.title, item.language) : null;
       const voice = firstDuet ? firstDuet.persona : baseVoice;
       const rate = getEffectiveRate();
       preloadSpeech(item.lines[0], { lang: item.language, rate, voice });
       if (item.lines.length > 1) {
-        const secondDuet = isDuetMode ? detectDuetSpeaker(item.lines[1], 1, baseVoice, item.title) : null;
+        const secondDuet = isDuetMode ? detectDuetSpeaker(item.lines[1], 1, baseVoice, item.title, item.language) : null;
         preloadSpeech(item.lines[1], { lang: item.language, rate, voice: secondDuet ? secondDuet.persona : voice });
       }
     }
@@ -530,37 +629,81 @@ export default function AudioRhymesCorner() {
     });
   };
 
-  // Filtered dataset based on Grade and Category
-  const filteredItems = RHYMES_STORIES_DATA.filter((item) => {
-    const matchClass = selectedClassId === "all" || item.classId === selectedClassId;
-    const matchCat = selectedCategory === "all" || item.category === selectedCategory;
-    return matchClass && matchCat;
-  });
+  // Smoothly keep the currently spoken line visible inside long poems & stories
+  useEffect(() => {
+    if (currentLineIndex >= 0) {
+      const el = lineButtonRefs.current[currentLineIndex];
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+  }, [currentLineIndex]);
+
+  // Horizontally scroll ONLY the carousel strip so switching items never jumps the main viewport vertically
+  useEffect(() => {
+    const nav = carouselNavRef.current;
+    const el = carouselItemRefs.current[selectedItem.id];
+    if (nav && el) {
+      const targetLeft = el.offsetLeft - nav.clientWidth / 2 + el.clientWidth / 2;
+      nav.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+    }
+  }, [selectedItem.id]);
+
+  // Filtered dataset based on Grade, Category and Search query
+  const filterBy = (classId: string, catId: string, query: string) => {
+    const q = query.trim().toLowerCase();
+    return RHYMES_STORIES_DATA.filter((item) => {
+      const matchClass = classId === "all" || item.classId === classId;
+      const matchCat =
+        catId === "all" ||
+        item.category === catId ||
+        (catId === "English Rhymes" && item.language === "en-US");
+      if (!matchClass || !matchCat) return false;
+      if (!q) return true;
+      return (
+        item.title.toLowerCase().includes(q) ||
+        item.author.toLowerCase().includes(q) ||
+        item.gradeName.toLowerCase().includes(q) ||
+        item.category.toLowerCase().includes(q) ||
+        item.moralOrTheme.toLowerCase().includes(q)
+      );
+    });
+  };
+
+  const filteredItems = filterBy(selectedClassId, selectedCategory, searchQuery);
 
   const handleClassFilter = (classId: string) => {
     stopAudio();
     setSelectedClassId(classId);
-    const nextFiltered = RHYMES_STORIES_DATA.filter((item) => {
-      const matchClass = classId === "all" || item.classId === classId;
-      const matchCat = selectedCategory === "all" || item.category === selectedCategory;
-      return matchClass && matchCat;
-    });
+    const nextFiltered = filterBy(classId, selectedCategory, searchQuery);
     if (nextFiltered.length > 0 && !nextFiltered.some((i) => i.id === selectedItem.id)) {
-      setSelectedItem(nextFiltered[0]);
+      handleSelectItem(nextFiltered[0]);
     }
   };
 
   const handleCategoryFilter = (catId: string) => {
     stopAudio();
     setSelectedCategory(catId);
-    const nextFiltered = RHYMES_STORIES_DATA.filter((item) => {
-      const matchClass = selectedClassId === "all" || item.classId === selectedClassId;
-      const matchCat = catId === "all" || item.category === catId;
-      return matchClass && matchCat;
-    });
+    const nextFiltered = filterBy(selectedClassId, catId, searchQuery);
     if (nextFiltered.length > 0 && !nextFiltered.some((i) => i.id === selectedItem.id)) {
-      setSelectedItem(nextFiltered[0]);
+      handleSelectItem(nextFiltered[0]);
     }
+  };
+
+  const handleSearchChange = (q: string) => {
+    setSearchQuery(q);
+    const nextFiltered = filterBy(selectedClassId, selectedCategory, q);
+    if (nextFiltered.length > 0 && !nextFiltered.some((i) => i.id === selectedItem.id)) {
+      handleSelectItem(nextFiltered[0]);
+    }
+  };
+
+  const currentFilteredIdx = filteredItems.findIndex((i) => i.id === selectedItem.id);
+  const handleStepItem = (delta: -1 | 1) => {
+    if (filteredItems.length <= 1) return;
+    const baseIdx = currentFilteredIdx >= 0 ? currentFilteredIdx : 0;
+    const nextIdx = (baseIdx + delta + filteredItems.length) % filteredItems.length;
+    handleSelectItem(filteredItems[nextIdx]);
   };
 
   // Mood and Speed combined playback rate
@@ -728,7 +871,7 @@ export default function AudioRhymesCorner() {
 
     // 🎭 Dynamic Duet Speaker determination
     const activeDuet = isDuetMode
-      ? detectDuetSpeaker(lineText, index, effectiveVoice, selectedItem.title)
+      ? detectDuetSpeaker(lineText, index, effectiveVoice, selectedItem.title, selectedItem.language)
       : null;
     const currentVoice = activeDuet ? activeDuet.persona : effectiveVoice;
     setCurrentDuetSpeaker(activeDuet);
@@ -737,7 +880,7 @@ export default function AudioRhymesCorner() {
     if (index + 1 < selectedItem.lines.length) {
       const nextLine = selectedItem.lines[index + 1];
       const nextDuet = isDuetMode
-        ? detectDuetSpeaker(nextLine, index + 1, effectiveVoice, selectedItem.title)
+        ? detectDuetSpeaker(nextLine, index + 1, effectiveVoice, selectedItem.title, selectedItem.language)
         : null;
       const nextVoice = nextDuet ? nextDuet.persona : effectiveVoice;
       preloadSpeech(nextLine, {
@@ -966,14 +1109,74 @@ export default function AudioRhymesCorner() {
         </div>
       </div>
 
+      {/* 🔍 Search & Quick Navigation Toolbar */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-[#F8FAFC] px-3 py-2.5 rounded-2xl border border-slate-200/80">
+        <div className="relative flex-1 max-w-md">
+          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
+          <input
+            type="text"
+            inputMode="search"
+            value={searchQuery}
+            onChange={(e) => handleSearchChange(e.target.value)}
+            placeholder="ছড়া, কবিতা, গল্প বা কবির নাম খুঁজুন..."
+            aria-label="ছড়া, কবিতা বা গল্প খুঁজুন"
+            className="w-full h-9 pl-9 pr-8 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#006A4E] focus:ring-2 focus:ring-[#006A4E]/15 transition-all"
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => handleSearchChange("")}
+              aria-label="খোঁজা মুছে ফেলুন"
+              className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          )}
+        </div>
+
+        <div className="flex items-center justify-between sm:justify-end gap-2">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EEF8F3] text-[#00563F] border border-[#CBE5D8] text-xs font-bold">
+            মোট {filteredItems.length}টি পাঠ
+            {filteredItems.length > 0 && currentFilteredIdx >= 0 && (
+              <span className="text-slate-500 font-medium">({currentFilteredIdx + 1}/{filteredItems.length})</span>
+            )}
+          </span>
+          {filteredItems.length > 1 && (
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={() => handleStepItem(-1)}
+                aria-label="পূর্ববর্তী পাঠ"
+                title="পূর্ববর্তী পাঠ"
+                className="h-8 w-8 rounded-lg bg-white border border-slate-200 hover:border-[#006A4E] hover:text-[#006A4E] flex items-center justify-center text-slate-600 transition-colors cursor-pointer"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => handleStepItem(1)}
+                aria-label="পরবর্তী পাঠ"
+                title="পরবর্তী পাঠ"
+                className="h-8 w-8 rounded-lg bg-white border border-slate-200 hover:border-[#006A4E] hover:text-[#006A4E] flex items-center justify-center text-slate-600 transition-colors cursor-pointer"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+
       {/* 🎶 Filtered Rhymes / Stories Carousel Bar */}
       {filteredItems.length > 0 ? (
-        <nav aria-label="ছড়া ও গল্প তালিকা" className="flex items-center gap-2.5 overflow-x-auto pb-2 no-scrollbar">
+        <nav ref={carouselNavRef} aria-label="ছড়া ও গল্প তালিকা" className="flex items-center gap-2.5 overflow-x-auto pb-2 no-scrollbar relative">
           {filteredItems.map((item) => {
             const isSelected = selectedItem.id === item.id;
             return (
               <button
                 key={item.id}
+                ref={(el) => {
+                  carouselItemRefs.current[item.id] = el;
+                }}
                 type="button"
                 onClick={() => handleSelectItem(item)}
                 aria-pressed={isSelected}
@@ -1001,8 +1204,11 @@ export default function AudioRhymesCorner() {
             variant="primary"
             size="sm"
             onClick={() => {
-              handleClassFilter("all");
-              handleCategoryFilter("all");
+              stopAudio();
+              setSearchQuery("");
+              setSelectedClassId("all");
+              setSelectedCategory("all");
+              handleSelectItem(RHYMES_STORIES_DATA[0]);
             }}
           >
             সব ফিল্টার রিসেট করুন
@@ -1216,9 +1422,13 @@ export default function AudioRhymesCorner() {
             return (
               <button
                 key={idx}
+                ref={(el) => {
+                  lineButtonRefs.current[idx] = el;
+                }}
                 type="button"
                 onClick={() => {
                   stopAudio();
+                  setIsPlaying(true);
                   speakLine(idx);
                 }}
                 aria-label={`লাইন ${idx + 1}: ${line} - শুনতে বা অনুশীলন করতে ট্যাপ করুন`}
