@@ -1940,7 +1940,9 @@ export default function BanglaBornomalaLab() {
                       >
                         <span
                           className={`w-7 h-7 sm:w-7 sm:h-7 rounded-full block shadow-2xs transition-transform ${
-                            brushColor === c.hex ? "scale-110 ring-2 ring-[#0F172A] ring-offset-2" : "hover:scale-105"
+                            brushColor === c.hex
+                              ? "scale-110 ring-2 ring-[#0F172A] dark:ring-white ring-offset-2"
+                              : "ring-1 ring-slate-400/50 hover:scale-105"
                           }`}
                           style={{ backgroundColor: c.hex }}
                         />
