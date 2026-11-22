@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { GraduationCap, Sparkles, X, ArrowRight } from "lucide-react";
 import BookReaderModal from "@/components/BookReaderModal";
@@ -27,7 +27,7 @@ interface FeatureCardItem {
 const STUDENT_FEATURES: FeatureCardItem[] = [
   {
     id: "books",
-    href: "/books",
+    href: "/books?mode=student",
     label: "পাঠ্যবই লাইব্রেরি",
     mobileLabel: "পাঠ্যবই",
     icon: "📚",
@@ -119,13 +119,13 @@ const TEACHER_FEATURES: FeatureCardItem[] = [
     zone: "teacher",
   },
   {
-    id: "guides",
-    href: "/books?tab=guides",
-    label: "শিক্ষক সহায়িকা লাইব্রেরি",
-    mobileLabel: "শিক্ষক সহায়িকা",
-    icon: "📗",
-    badge: "৪৬টি অফিশিয়াল গাইড",
-    description: "এনসিটিবি অনুমোদিত সকল শ্রেণির বিষয়ভিত্তিক শিক্ষক সহায়িকা ও গাইড",
+    id: "books-and-guides",
+    href: "/books?mode=teacher",
+    label: "পাঠ্যবই ও শিক্ষক সহায়িকা",
+    mobileLabel: "বই ও সহায়িকা",
+    icon: "📚",
+    badge: "৯২টি বই ও গাইড",
+    description: "সকল শ্রেণির ৪৬টি মূল পাঠ্যবই ও ৪৬টি এনসিটিবি শিক্ষক সহায়িকা এক জায়গায়",
     zone: "teacher",
   },
   {
@@ -143,6 +143,16 @@ const TEACHER_FEATURES: FeatureCardItem[] = [
 export default function HomePage() {
   const [role, setRole] = useState<UserRole>("student");
   const [showSearch, setShowSearch] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    try {
+      const savedRole = window.localStorage.getItem("pp_user_role");
+      if (savedRole === "teacher" || savedRole === "student") {
+        queueMicrotask(() => setRole(savedRole));
+      }
+    } catch {}
+  }, []);
 
   // Active book for the in-browser interactive PDF reader
   const [readerBook, setReaderBook] = useState<{
@@ -201,7 +211,7 @@ export default function HomePage() {
           {/* Quick Metrics Bar */}
           <div className="mt-4 sm:mt-5 flex items-center justify-center gap-2 sm:gap-4 flex-wrap text-[11px] sm:text-xs font-semibold text-slate-600">
             <span className="px-3 py-1 rounded-full bg-white border border-slate-200 shadow-2xs">
-              📚 ৯২টি সরকারি বই ও সহায়িকা
+              {role === "student" ? "📚 ৪৬টি সরকারি পাঠ্যবই" : "📚 ৯২টি সরকারি বই ও সহায়িকা"}
             </span>
             <span className="px-3 py-1 rounded-full bg-white border border-slate-200 shadow-2xs">
               📽️ ক্লাসরুম মাল্টিমিডিয়া স্লাইড
@@ -222,6 +232,9 @@ export default function HomePage() {
               onChange={(nextRole) => {
                 setRole(nextRole);
                 setShowSearch(false);
+                try {
+                  window.localStorage.setItem("pp_user_role", nextRole);
+                } catch {}
               }}
               options={[
                 { value: "student", label: "শিক্ষার্থী মোড", shortLabel: "শিক্ষার্থী", icon: <span className="text-base leading-none">🎈</span> },
@@ -372,7 +385,7 @@ export default function HomePage() {
                 </Button>
               </div>
 
-              <GlobalNCTBSearch onOpenBook={setReaderBook} />
+              <GlobalNCTBSearch mode={role} onOpenBook={setReaderBook} />
             </div>
           )}
         </section>
