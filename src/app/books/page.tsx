@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { BookOpen, GraduationCap } from "lucide-react";
 import { CLASSES_DATA, ClassGrade } from "@/data/curriculum";
 import BookReaderModal from "@/components/BookReaderModal";
@@ -12,6 +12,14 @@ import { toBnDigits } from "@/utils/bnDigits";
 export default function BooksPage() {
   const [selectedClassId, setSelectedClassId] = useState<string>("class-1");
   const [activeTab, setActiveTab] = useState<"textbooks" | "teachersGuides">("textbooks");
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const tabParam = new URLSearchParams(window.location.search).get("tab");
+    if (tabParam === "guides") {
+      queueMicrotask(() => setActiveTab("teachersGuides"));
+    }
+  }, []);
   const [readerBook, setReaderBook] = useState<{
     name: string;
     classId: string;
