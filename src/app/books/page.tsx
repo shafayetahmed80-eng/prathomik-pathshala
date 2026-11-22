@@ -11,14 +11,32 @@ import { toBnDigits } from "@/utils/bnDigits";
 
 export default function BooksPage() {
   const [selectedClassId, setSelectedClassId] = useState<string>("class-1");
+  const [viewMode, setViewMode] = useState<"student" | "teacher">("student");
   const [activeTab, setActiveTab] = useState<"textbooks" | "teachersGuides">("textbooks");
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const tabParam = new URLSearchParams(window.location.search).get("tab");
-    if (tabParam === "guides") {
-      queueMicrotask(() => setActiveTab("teachersGuides"));
-    }
+    const params = new URLSearchParams(window.location.search);
+    const modeParam = params.get("mode");
+    const tabParam = params.get("tab");
+    let savedRole: string | null = null;
+    try {
+      savedRole = window.localStorage.getItem("pp_user_role");
+    } catch {}
+
+    const isTeacher =
+      modeParam === "teacher" ||
+      tabParam === "guides" ||
+      (modeParam !== "student" && savedRole === "teacher");
+
+    queueMicrotask(() => {
+      setViewMode(isTeacher ? "teacher" : "student");
+      if (isTeacher && tabParam === "guides") {
+        setActiveTab("teachersGuides");
+      } else if (!isTeacher) {
+        setActiveTab("textbooks");
+      }
+    });
   }, []);
   const [readerBook, setReaderBook] = useState<{
     name: string;
@@ -30,17 +48,23 @@ export default function BooksPage() {
   } | null>(null);
 
   const currentClass: ClassGrade = CLASSES_DATA.find((c) => c.id === selectedClassId) || CLASSES_DATA[1];
+  const totalTextbooks = CLASSES_DATA.reduce((acc, c) => acc + c.textbooks.length, 0);
   const totalBooks = CLASSES_DATA.reduce((acc, c) => acc + c.textbooks.length + c.teachersGuides.length, 0);
+  const effectiveTab = viewMode === "student" ? "textbooks" : activeTab;
 
   return (
     <div className="min-h-screen flex flex-col bg-gradient-to-b from-sky-50 via-white to-amber-50/40 text-slate-900 w-full overflow-x-clip">
       {/* 🌟 Universal Responsive Header with Global Navigation */}
       <SiteHeader
-        pageTitle="এনসিটিবি পাঠ্যবই ও সহায়িকা"
-        pageSubtitle="প্রাক-প্রাথমিক থেকে ৫ম শ্রেণির সকল বোর্ড বই"
+        pageTitle={viewMode === "student" ? "এনসিটিবি পাঠ্যবই লাইব্রেরি" : "এনসিটিবি পাঠ্যবই ও সহায়িকা"}
+        pageSubtitle={
+          viewMode === "student"
+            ? "প্রাক-প্রাথমিক থেকে ৫ম শ্রেণির সকল সরকারি বোর্ড বই"
+            : "প্রাক-প্রাথমিক থেকে ৫ম শ্রেণির সকল বোর্ড বই ও শিক্ষক সহায়িকা"
+        }
         rightActions={
           <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 hidden 2xl:inline-block whitespace-nowrap">
-            {toBnDigits(totalBooks)}টি বই
+            {viewMode === "student" ? `${toBnDigits(totalTextbooks)}টি পাঠ্যবই` : `${toBnDigits(totalBooks)}টি বই ও গাইড`}
           </span>
         }
       />
@@ -91,37 +115,46 @@ export default function BooksPage() {
               </div>
             </div>
 
-            {/* Toggle Tabs (Soft-Solid 2.0 Sliding SegmentedControl) */}
-            <div className="self-start md:self-auto">
-              <SegmentedControl
-                value={activeTab}
-                onChange={setActiveTab}
-                ariaLabel="বই ও সহায়িকা প্রকারভেদ"
-                roleMode="tablist"
-                size="md"
-                options={[
-                  {
-                    value: "textbooks",
-                    label: `পাঠ্যবই (${toBnDigits(currentClass.textbooks.length)})`,
-                    icon: <BookOpen className="w-4 h-4" />,
-                  },
-                  {
-                    value: "teachersGuides",
-                    label: `শিক্ষক সহায়িকা (${toBnDigits(currentClass.teachersGuides.length)})`,
-                    icon: <GraduationCap className="w-4 h-4" />,
-                  },
-                ]}
-              />
-            </div>
+            {/* Toggle Tabs (Teacher Mode: Textbooks + Teachers Guides | Student Mode: Textbooks Only) */}
+            {viewMode === "teacher" ? (
+              <div className="self-start md:self-auto">
+                <SegmentedControl
+                  value={activeTab}
+                  onChange={setActiveTab}
+                  ariaLabel="বই ও সহায়িকা প্রকারভেদ"
+                  roleMode="tablist"
+                  size="md"
+                  options={[
+                    {
+                      value: "textbooks",
+                      label: `পাঠ্যবই (${toBnDigits(currentClass.textbooks.length)})`,
+                      icon: <BookOpen className="w-4 h-4" />,
+                    },
+                    {
+                      value: "teachersGuides",
+                      label: `শিক্ষক সহায়িকা (${toBnDigits(currentClass.teachersGuides.length)})`,
+                      icon: <GraduationCap className="w-4 h-4" />,
+                    },
+                  ]}
+                />
+              </div>
+            ) : (
+              <div className="self-start md:self-auto">
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#EEF8F3] border border-[#CBEADB] text-[#00563F] text-xs sm:text-sm font-semibold">
+                  <BookOpen className="w-4 h-4 text-[#006A4E]" aria-hidden="true" />
+                  <span>পাঠ্যবই ({toBnDigits(currentClass.textbooks.length)}টি)</span>
+                </span>
+              </div>
+            )}
           </div>
 
           {/* Minimalist One-Tap Book Tiles Grid */}
           <div 
             role="region" 
-            aria-label={activeTab === "textbooks" ? "পাঠ্যবই তালিকা" : "শিক্ষক সহায়িকা তালিকা"}
+            aria-label={effectiveTab === "textbooks" ? "পাঠ্যবই তালিকা" : "শিক্ষক সহায়িকা তালিকা"}
             className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4 pt-6 sm:pt-8"
           >
-            {activeTab === "textbooks" ? (
+            {effectiveTab === "textbooks" ? (
               currentClass.textbooks.map((book) => (
                 <button
                   key={book.id}

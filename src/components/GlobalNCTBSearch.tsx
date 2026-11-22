@@ -12,6 +12,7 @@ import { Button, IconButton, SegmentedControl } from "@/components/ui";
 import { toBnDigits } from "@/utils/bnDigits";
 
 interface GlobalNCTBSearchProps {
+  mode?: "student" | "teacher";
   onOpenBook: (bookInfo: {
     name: string;
     classId: string;
@@ -52,7 +53,7 @@ const SUGGESTED_TAGS = [
   "স্বরবর্ণ"
 ];
 
-export default function GlobalNCTBSearch({ onOpenBook }: GlobalNCTBSearchProps) {
+export default function GlobalNCTBSearch({ mode = "teacher", onOpenBook }: GlobalNCTBSearchProps) {
   const [searchTerm, setSearchTerm] = useState<string>("");
   const [selectedGrade, setSelectedGrade] = useState<string>("all");
   const [selectedSubject, setSelectedSubject] = useState<string>("সকল বিষয়");
@@ -61,6 +62,11 @@ export default function GlobalNCTBSearch({ onOpenBook }: GlobalNCTBSearchProps) 
     const term = searchTerm.trim().toLowerCase();
 
     return NCTB_SEARCH_INDEX.filter((item) => {
+      // Role filter: Student Mode hides Teacher's Guides
+      if (mode === "student" && item.type !== "textbook") {
+        return false;
+      }
+
       // Grade filter
       if (selectedGrade !== "all" && item.classId !== selectedGrade) {
         return false;
@@ -83,7 +89,7 @@ export default function GlobalNCTBSearch({ onOpenBook }: GlobalNCTBSearchProps) 
 
       return matchesTitle || matchesChapter || matchesSnippet || matchesSubject || matchesBook || matchesKeywords;
     });
-  }, [searchTerm, selectedGrade, selectedSubject]);
+  }, [mode, searchTerm, selectedGrade, selectedSubject]);
 
   const handleTagClick = (tag: string) => {
     setSearchTerm(tag);
@@ -114,7 +120,9 @@ export default function GlobalNCTBSearch({ onOpenBook }: GlobalNCTBSearchProps) 
               স্মার্ট এনসিটিবি পাঠ্যক্রম সার্চ ও ইনডেক্সিং
             </h3>
             <p className="text-xs text-slate-500 mt-0.5">
-              ৯২টি সরকারি পাঠ্যবই ও শিক্ষক সহায়িকার যেকোনো অধ্যায়, কবিতা, ব্যাকরণ বা বিষয় এক ক্লিকে খুঁজুন
+              {mode === "student"
+                ? "৪৬টি সরকারি পাঠ্যবইয়ের যেকোনো অধ্যায়, কবিতা, ব্যাকরণ বা বিষয় এক ক্লিকে খুঁজো"
+                : "৯২টি সরকারি পাঠ্যবই ও শিক্ষক সহায়িকার যেকোনো অধ্যায়, কবিতা, ব্যাকরণ বা বিষয় এক ক্লিকে খুঁজুন"}
             </p>
           </div>
         </div>
