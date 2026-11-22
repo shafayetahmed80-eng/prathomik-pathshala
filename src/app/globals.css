@@ -455,18 +455,44 @@ html.glass-dark-mode [data-paper-inner="true"] {
   box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.10);
 }
 
-/* Neutralize light pastel gradients in modals, drawers & info panels under Dark Glass */
+/* Neutralize light pastel gradients in modals, drawers, arcade headers & info panels under Dark Glass */
+html.glass-dark-mode .from-sky-50,
 html.glass-dark-mode .from-sky-50\/70,
 html.glass-dark-mode .from-emerald-50,
+html.glass-dark-mode .from-emerald-50\/70,
+html.glass-dark-mode .from-emerald-100,
 html.glass-dark-mode .from-purple-50,
+html.glass-dark-mode .from-pink-50,
 html.glass-dark-mode .from-pink-50\/70,
+html.glass-dark-mode .from-rose-50,
+html.glass-dark-mode .from-blue-50,
 html.glass-dark-mode .from-blue-50\/70,
+html.glass-dark-mode .from-teal-50,
+html.glass-dark-mode .from-indigo-50,
+html.glass-dark-mode .from-indigo-50\/70,
+html.glass-dark-mode .from-amber-50,
+html.glass-dark-mode .from-amber-50\/40,
+html.glass-dark-mode .from-amber-50\/70,
+html.glass-dark-mode .from-amber-50\/80,
+html.glass-dark-mode .from-amber-50\/90,
+html.glass-dark-mode .from-amber-100,
+html.glass-dark-mode .from-amber-100\/80,
+html.glass-dark-mode .from-slate-50,
+html.glass-dark-mode .from-slate-50\/80,
+html.glass-dark-mode .from-slate-100,
 html.glass-dark-mode .from-white {
   background-image: none !important;
   background-color: rgba(25, 42, 48, 0.92) !important;
 }
 
+/* Deep twilight sky tint for outdoor visual stages in Dark Glass so light text stays readable */
+html.glass-dark-mode .from-sky-100,
+html.glass-dark-mode .from-sky-200 {
+  background-image: linear-gradient(180deg, rgba(24, 52, 68, 0.95) 0%, rgba(19, 36, 46, 0.95) 100%) !important;
+}
+
 /* Darker recessed wells & pill groups */
+html.glass-dark-mode .bg-slate-50\/40,
 html.glass-dark-mode .bg-slate-100,
 html.glass-dark-mode .bg-slate-100\/90,
 html.glass-dark-mode .bg-slate-100\/80,
@@ -482,37 +508,66 @@ html.glass-dark-mode .bg-\[\#F1F5F9\] {
 /* Soft-Solid 2.0 Tinted Surfaces & Borders in Dark Glass */
 html.glass-dark-mode .bg-\[\#EEF8F3\],
 html.glass-dark-mode .bg-\[\#EEF8F3\]\/70,
+html.glass-dark-mode .bg-\[\#EEF8F3\]\/60,
 html.glass-dark-mode .bg-\[\#EEF8F3\]\/40,
 html.glass-dark-mode .bg-\[\#EEF8F3\]\/30,
 html.glass-dark-mode .bg-\[\#E0F2E9\],
 html.glass-dark-mode .bg-emerald-50\/50,
 html.glass-dark-mode .bg-emerald-50\/60,
-html.glass-dark-mode .bg-emerald-50\/70 {
+html.glass-dark-mode .bg-emerald-50\/70,
+html.glass-dark-mode .bg-emerald-50\/80,
+html.glass-dark-mode .bg-emerald-100\/50,
+html.glass-dark-mode .bg-emerald-100\/80,
+html.glass-dark-mode .bg-emerald-200,
+html.glass-dark-mode .bg-teal-50\/80,
+html.glass-dark-mode .bg-teal-100\/60,
+html.glass-dark-mode .bg-teal-100\/80 {
   background-color: rgba(16, 185, 129, 0.18) !important;
 }
 
 html.glass-dark-mode .bg-\[\#FFFBEB\],
 html.glass-dark-mode .bg-\[\#FFF4DC\],
+html.glass-dark-mode .bg-amber-50\/30,
 html.glass-dark-mode .bg-amber-50\/60,
 html.glass-dark-mode .bg-amber-50\/70,
-html.glass-dark-mode .bg-amber-50\/90 {
+html.glass-dark-mode .bg-amber-50\/80,
+html.glass-dark-mode .bg-amber-50\/90,
+html.glass-dark-mode .bg-amber-100\/90,
+html.glass-dark-mode .bg-amber-200\/80,
+html.glass-dark-mode .bg-yellow-50\/70,
+html.glass-dark-mode .bg-orange-50,
+html.glass-dark-mode .bg-orange-100,
+html.glass-dark-mode .bg-orange-100\/80 {
   background-color: rgba(217, 138, 0, 0.18) !important;
 }
 
 html.glass-dark-mode .bg-\[\#FFF5F5\],
-html.glass-dark-mode .bg-\[\#FEF2F1\] {
+html.glass-dark-mode .bg-\[\#FEF2F1\],
+html.glass-dark-mode .bg-rose-50\/30,
+html.glass-dark-mode .bg-rose-50\/70,
+html.glass-dark-mode .bg-rose-100\/80 {
   background-color: rgba(239, 68, 68, 0.18) !important;
 }
 
+html.glass-dark-mode .bg-sky-50\/40,
 html.glass-dark-mode .bg-sky-50\/60,
 html.glass-dark-mode .bg-sky-50\/70,
-html.glass-dark-mode .bg-blue-50\/90 {
+html.glass-dark-mode .bg-sky-50\/80,
+html.glass-dark-mode .bg-sky-100\/80,
+html.glass-dark-mode .bg-sky-200,
+html.glass-dark-mode .bg-blue-50\/80,
+html.glass-dark-mode .bg-blue-50\/90,
+html.glass-dark-mode .bg-cyan-100,
+html.glass-dark-mode .bg-cyan-100\/80,
+html.glass-dark-mode .bg-indigo-50\/60 {
   background-color: rgba(56, 189, 248, 0.16) !important;
 }
 
 html.glass-dark-mode .bg-purple-50\/60,
 html.glass-dark-mode .bg-purple-50\/70,
-html.glass-dark-mode .bg-purple-50\/80 {
+html.glass-dark-mode .bg-purple-50\/80,
+html.glass-dark-mode .bg-purple-100\/80,
+html.glass-dark-mode .bg-fuchsia-50 {
   background-color: rgba(168, 85, 247, 0.18) !important;
 }
 
@@ -563,9 +618,14 @@ html.glass-dark-mode .text-\[\#334155\] {
 
 html.glass-dark-mode .text-\[\#006A4E\],
 html.glass-dark-mode .text-\[\#00563F\],
+html.glass-dark-mode .text-\[\#10956A\],
 html.glass-dark-mode .hover\:text-\[\#00563F\]:hover,
 html.glass-dark-mode .group:hover .group-hover\:text-\[\#00563F\] {
   color: #6ee7b7 !important;
+}
+
+html.glass-dark-mode .text-\[\#D98A00\] {
+  color: #fbbf24 !important;
 }
 
 html.glass-dark-mode .text-\[\#3A2300\]:not(.bg-\[\#FFB020\]):not(.pp-btn--play-marigold) {
@@ -573,7 +633,8 @@ html.glass-dark-mode .text-\[\#3A2300\]:not(.bg-\[\#FFB020\]):not(.pp-btn--play-
 }
 
 html.glass-dark-mode .text-\[\#A1271F\],
-html.glass-dark-mode .text-\[\#C0362C\] {
+html.glass-dark-mode .text-\[\#C0362C\],
+html.glass-dark-mode .text-\[\#E5484D\] {
   color: #fca5a5 !important;
 }
 
@@ -682,24 +743,26 @@ html.glass-dark-mode .text-gray-700 {
 
 html.glass-dark-mode .text-slate-600,
 html.glass-dark-mode .text-gray-600 {
-  color: #b8c7d1 !important;
+  color: #cbd5e1 !important;
 }
 
 html.glass-dark-mode .text-slate-500,
 html.glass-dark-mode .text-gray-500 {
-  color: #9fb3be !important;
+  color: #b6c6d1 !important;
 }
 
 html.glass-dark-mode .text-slate-400 {
-  color: #8fa5b2 !important;
+  color: #a3b6c3 !important;
 }
 
-/* Preserve dark ink on bright gold/amber CTA buttons & badges */
+/* Preserve dark ink on bright gold/amber CTA buttons, badges & game wagons */
 html.glass-dark-mode .bg-amber-300,
 html.glass-dark-mode .bg-amber-400,
 html.glass-dark-mode .bg-amber-500,
 html.glass-dark-mode .bg-yellow-300,
-html.glass-dark-mode .bg-yellow-400 {
+html.glass-dark-mode .bg-yellow-400,
+html.glass-dark-mode .from-amber-400,
+html.glass-dark-mode .from-yellow-400 {
   color: #0f172a !important;
 }
 
@@ -729,6 +792,7 @@ html.glass-dark-mode .text-teal-600,
 html.glass-dark-mode .text-teal-700,
 html.glass-dark-mode .text-teal-800,
 html.glass-dark-mode .text-teal-900,
+html.glass-dark-mode .text-teal-950,
 html.glass-dark-mode .hover\:text-teal-700:hover,
 html.glass-dark-mode .hover\:text-teal-900:hover,
 html.glass-dark-mode .group:hover .group-hover\:text-teal-700 {
@@ -754,21 +818,31 @@ html.glass-dark-mode .border-indigo-200 {
 html.glass-dark-mode .text-sky-600,
 html.glass-dark-mode .text-sky-700,
 html.glass-dark-mode .text-sky-800,
+html.glass-dark-mode .text-sky-900,
 html.glass-dark-mode .text-blue-600,
 html.glass-dark-mode .text-blue-700,
+html.glass-dark-mode .text-blue-700\/80,
+html.glass-dark-mode .text-blue-800,
+html.glass-dark-mode .text-blue-900,
+html.glass-dark-mode .text-blue-950,
+html.glass-dark-mode .text-cyan-700,
+html.glass-dark-mode .text-cyan-800,
+html.glass-dark-mode .text-cyan-950,
 html.glass-dark-mode .hover\:text-sky-700:hover,
 html.glass-dark-mode .hover\:text-blue-700:hover,
 html.glass-dark-mode .group:hover .group-hover\:text-sky-700 {
-  color: #7dd3fc !important;
+  color: #bae6fd !important;
 }
 html.glass-dark-mode .text-indigo-600,
 html.glass-dark-mode .text-indigo-700,
 html.glass-dark-mode .text-indigo-800,
 html.glass-dark-mode .text-indigo-900,
+html.glass-dark-mode .text-indigo-900\/85,
+html.glass-dark-mode .text-indigo-950,
 html.glass-dark-mode .hover\:text-indigo-600:hover,
 html.glass-dark-mode .hover\:text-indigo-900:hover,
 html.glass-dark-mode .group:hover .group-hover\:text-indigo-700 {
-  color: #a5b4fc !important;
+  color: #c7d2fe !important;
 }
 
 html.glass-dark-mode .bg-amber-50,
@@ -784,15 +858,21 @@ html.glass-dark-mode .border-amber-300 {
 }
 html.glass-dark-mode .text-amber-600,
 html.glass-dark-mode .text-amber-700,
+html.glass-dark-mode .text-amber-700\/60,
 html.glass-dark-mode .text-amber-800,
+html.glass-dark-mode .text-amber-800\/60,
+html.glass-dark-mode .text-amber-800\/70,
 html.glass-dark-mode .text-amber-900,
 html.glass-dark-mode .text-amber-950,
+html.glass-dark-mode .text-orange-600,
+html.glass-dark-mode .text-orange-700,
+html.glass-dark-mode .text-orange-800,
 html.glass-dark-mode .hover\:text-amber-600:hover,
 html.glass-dark-mode .hover\:text-amber-700:hover,
 html.glass-dark-mode .hover\:text-amber-800:hover,
 html.glass-dark-mode .hover\:text-amber-950:hover,
 html.glass-dark-mode .group:hover .group-hover\:text-amber-700 {
-  color: #e5ca8a !important;
+  color: #fde68a !important;
 }
 
 html.glass-dark-mode .bg-purple-50,
@@ -810,12 +890,14 @@ html.glass-dark-mode .text-purple-700,
 html.glass-dark-mode .text-purple-800,
 html.glass-dark-mode .text-purple-900,
 html.glass-dark-mode .text-purple-950,
+html.glass-dark-mode .text-fuchsia-700,
+html.glass-dark-mode .text-fuchsia-800,
 html.glass-dark-mode .hover\:text-purple-600:hover,
 html.glass-dark-mode .hover\:text-purple-700:hover,
 html.glass-dark-mode .hover\:text-purple-900:hover,
 html.glass-dark-mode .hover\:text-purple-950:hover,
 html.glass-dark-mode .group:hover .group-hover\:text-purple-700 {
-  color: #d8b4fe !important;
+  color: #e9d5ff !important;
 }
 
 html.glass-dark-mode .bg-rose-50,
@@ -837,16 +919,18 @@ html.glass-dark-mode .text-rose-600,
 html.glass-dark-mode .text-rose-700,
 html.glass-dark-mode .text-rose-800,
 html.glass-dark-mode .text-rose-900,
+html.glass-dark-mode .text-rose-950,
 html.glass-dark-mode .text-pink-600,
 html.glass-dark-mode .text-pink-700,
 html.glass-dark-mode .text-pink-800,
 html.glass-dark-mode .text-pink-900,
+html.glass-dark-mode .text-red-700,
 html.glass-dark-mode .hover\:text-rose-600:hover,
 html.glass-dark-mode .hover\:text-rose-700:hover,
 html.glass-dark-mode .hover\:text-pink-700:hover,
 html.glass-dark-mode .group:hover .group-hover\:text-rose-700,
 html.glass-dark-mode .group:hover .group-hover\:text-pink-700 {
-  color: #fda4af !important;
+  color: #fecdd3 !important;
 }
 
 /* Dark Glass Form Controls */
@@ -856,6 +940,12 @@ html.glass-dark-mode textarea {
   background-color: rgba(18, 30, 35, 0.88) !important;
   color: #f1f5f9 !important;
   border-color: rgba(198, 208, 207, 0.28) !important;
+}
+
+html.glass-dark-mode input::placeholder,
+html.glass-dark-mode textarea::placeholder {
+  color: #94a3b8 !important;
+  opacity: 1 !important;
 }
 
 html.glass-dark-mode select option {
@@ -896,21 +986,40 @@ html.glass-dark-mode [data-theme-switcher="true"] [data-theme-option="glass-dark
   border-color: rgba(99, 179, 237, 0.7) !important;
 }
 
-/* Protect A4 Printable Mockup Sheets (Exam Papers, Worksheets & Certificates stay paper-white on screen) */
+/* Protect A4 Printable Mockup Sheets (Exam Papers, Worksheets, Lesson Plans & Certificates stay paper-white on screen) */
 html.glass-dark-mode #printable-exam-sheet,
 html.glass-dark-mode .worksheet-print-area,
 html.glass-dark-mode .certificate-print-area,
 html.glass-dark-mode .lesson-plan-print-area {
   background-color: #ffffff !important;
+  background-image: none !important;
   color: #0f172a !important;
   border-color: #cbd5e1 !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
 
-html.glass-dark-mode .certificate-print-area {
+html.glass-dark-mode .certificate-print-area.cert-print-area {
   background-image: linear-gradient(135deg, #fffbeb 0%, #ffffff 50%, #fdf2f8 100%) !important;
   border-color: #fbbf24 !important;
+}
+
+/* Protect Edit-Mode Inputs & Textareas inside A4 Printable Sheets (never white text on white input!) */
+html.glass-dark-mode #printable-exam-sheet input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html.glass-dark-mode #printable-exam-sheet textarea,
+html.glass-dark-mode #printable-exam-sheet select,
+html.glass-dark-mode .worksheet-print-area input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html.glass-dark-mode .worksheet-print-area textarea,
+html.glass-dark-mode .certificate-print-area input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html.glass-dark-mode .lesson-plan-print-area input:not([type="checkbox"]):not([type="radio"]):not([type="range"]) {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #94a3b8 !important;
+}
+
+html.glass-dark-mode #printable-exam-sheet input::placeholder,
+html.glass-dark-mode #printable-exam-sheet textarea::placeholder {
+  color: #64748b !important;
 }
 
 html.glass-dark-mode #printable-exam-sheet .bg-white,
@@ -927,6 +1036,7 @@ html.glass-dark-mode #printable-exam-sheet .bg-slate-50,
 html.glass-dark-mode #printable-exam-sheet .bg-slate-50\/50,
 html.glass-dark-mode #printable-exam-sheet .bg-slate-100,
 html.glass-dark-mode .worksheet-print-area .bg-slate-50,
+html.glass-dark-mode .worksheet-print-area .bg-slate-50\/40,
 html.glass-dark-mode .worksheet-print-area .bg-slate-100,
 html.glass-dark-mode .certificate-print-area .bg-slate-50,
 html.glass-dark-mode .certificate-print-area .bg-slate-100,
@@ -937,12 +1047,18 @@ html.glass-dark-mode .lesson-plan-print-area .bg-slate-100 {
   backdrop-filter: none !important;
 }
 
+html.glass-dark-mode #printable-exam-sheet .bg-\[\#EEF8F3\],
 html.glass-dark-mode .certificate-print-area .bg-emerald-50\/60,
+html.glass-dark-mode .certificate-print-area .bg-emerald-50\/20,
+html.glass-dark-mode .certificate-print-area .bg-emerald-50\/15,
 html.glass-dark-mode .lesson-plan-print-area .bg-\[\#EEF8F3\] {
   background-color: #ecfdf5 !important;
 }
 
+html.glass-dark-mode #printable-exam-sheet .bg-\[\#FEF2F1\],
 html.glass-dark-mode .certificate-print-area .bg-rose-50\/60,
+html.glass-dark-mode .certificate-print-area .bg-rose-50\/20,
+html.glass-dark-mode .certificate-print-area .bg-rose-50\/15,
 html.glass-dark-mode .worksheet-print-area .bg-pink-50\/40,
 html.glass-dark-mode .worksheet-print-area .bg-pink-100 {
   background-color: #fff1f2 !important;
@@ -952,8 +1068,15 @@ html.glass-dark-mode .lesson-plan-print-area .bg-sky-50 {
   background-color: #f0f9ff !important;
 }
 
+html.glass-dark-mode .lesson-plan-print-area .bg-indigo-100 {
+  background-color: #e0e7ff !important;
+}
+
 html.glass-dark-mode .lesson-plan-print-area .bg-amber-50,
+html.glass-dark-mode .certificate-print-area .bg-amber-50\/15,
+html.glass-dark-mode .certificate-print-area .bg-amber-50\/10,
 html.glass-dark-mode #printable-exam-sheet .bg-amber-50\/20,
+html.glass-dark-mode #printable-exam-sheet .bg-amber-50\/30,
 html.glass-dark-mode #printable-exam-sheet .bg-amber-50\/50 {
   background-color: #fffbeb !important;
 }
@@ -968,6 +1091,7 @@ html.glass-dark-mode .certificate-print-footer {
 html.glass-dark-mode #printable-exam-sheet h1,
 html.glass-dark-mode #printable-exam-sheet h2,
 html.glass-dark-mode #printable-exam-sheet h3,
+html.glass-dark-mode #printable-exam-sheet h4,
 html.glass-dark-mode #printable-exam-sheet .text-slate-900,
 html.glass-dark-mode #printable-exam-sheet .text-slate-950,
 html.glass-dark-mode #printable-exam-sheet .text-slate-800,
@@ -975,11 +1099,14 @@ html.glass-dark-mode #printable-exam-sheet .text-\[\#0F172A\],
 html.glass-dark-mode .worksheet-print-area h1,
 html.glass-dark-mode .worksheet-print-area h2,
 html.glass-dark-mode .worksheet-print-area h3,
+html.glass-dark-mode .worksheet-print-area h4,
 html.glass-dark-mode .worksheet-print-area .text-slate-900,
+html.glass-dark-mode .worksheet-print-area .text-slate-950,
 html.glass-dark-mode .worksheet-print-area .text-slate-800,
 html.glass-dark-mode .certificate-print-area h1,
 html.glass-dark-mode .certificate-print-area h2,
 html.glass-dark-mode .certificate-print-area h3,
+html.glass-dark-mode .certificate-print-area h4,
 html.glass-dark-mode .certificate-print-area .text-slate-900,
 html.glass-dark-mode .certificate-print-area .text-slate-950,
 html.glass-dark-mode .certificate-print-area .text-slate-800,
@@ -994,7 +1121,6 @@ html.glass-dark-mode .lesson-plan-print-area .text-slate-900,
 html.glass-dark-mode .lesson-plan-print-area .text-slate-950,
 html.glass-dark-mode .lesson-plan-print-area .text-slate-800,
 html.glass-dark-mode .lesson-plan-print-area .text-\[\#0F172A\],
-html.glass-dark-mode .lesson-plan-print-area .text-\[\#00563F\],
 html.glass-dark-mode .lesson-plan-print-area .text-amber-950,
 html.glass-dark-mode .lesson-plan-print-area .text-sky-900,
 html.glass-dark-mode .lesson-plan-print-area .text-indigo-950 {
@@ -1003,7 +1129,6 @@ html.glass-dark-mode .lesson-plan-print-area .text-indigo-950 {
 
 html.glass-dark-mode #printable-exam-sheet .text-slate-700,
 html.glass-dark-mode #printable-exam-sheet .text-slate-600,
-html.glass-dark-mode #printable-exam-sheet .text-slate-500,
 html.glass-dark-mode .worksheet-print-area .text-slate-700,
 html.glass-dark-mode .worksheet-print-area .text-slate-600,
 html.glass-dark-mode .worksheet-print-area .text-pink-900,
@@ -1014,35 +1139,76 @@ html.glass-dark-mode .lesson-plan-print-area .text-slate-600 {
   color: #334155 !important;
 }
 
-html.glass-dark-mode #printable-exam-sheet .border-slate-900 {
+html.glass-dark-mode #printable-exam-sheet .text-slate-500,
+html.glass-dark-mode #printable-exam-sheet .text-slate-400,
+html.glass-dark-mode .worksheet-print-area .text-slate-500,
+html.glass-dark-mode .worksheet-print-area .text-slate-400,
+html.glass-dark-mode .certificate-print-area .text-slate-500,
+html.glass-dark-mode .certificate-print-area .text-slate-400,
+html.glass-dark-mode .lesson-plan-print-area .text-slate-500,
+html.glass-dark-mode .lesson-plan-print-area .text-slate-400 {
+  color: #475569 !important;
+}
+
+html.glass-dark-mode #printable-exam-sheet .border-slate-900,
+html.glass-dark-mode .lesson-plan-print-area .border-slate-900,
+html.glass-dark-mode .lesson-plan-print-area .border-slate-800 {
   border-color: #0f172a !important;
 }
 
 html.glass-dark-mode #printable-exam-sheet .border-slate-300,
 html.glass-dark-mode #printable-exam-sheet .border-slate-200,
 html.glass-dark-mode .worksheet-print-area .border-slate-300,
-html.glass-dark-mode .worksheet-print-area .border-slate-200 {
+html.glass-dark-mode .worksheet-print-area .border-slate-200,
+html.glass-dark-mode .lesson-plan-print-area .border-slate-200,
+html.glass-dark-mode .lesson-plan-print-area .border-slate-300 {
   border-color: #cbd5e1 !important;
 }
 
 html.glass-dark-mode #printable-exam-sheet .bg-emerald-50 {
   background-color: #ecfdf5 !important;
 }
-html.glass-dark-mode #printable-exam-sheet .text-emerald-800 {
+html.glass-dark-mode #printable-exam-sheet .text-\[\#00563F\],
+html.glass-dark-mode #printable-exam-sheet .text-\[\#006A4E\],
+html.glass-dark-mode #printable-exam-sheet .text-emerald-700,
+html.glass-dark-mode #printable-exam-sheet .text-emerald-800,
+html.glass-dark-mode .certificate-print-area .text-emerald-800,
+html.glass-dark-mode .certificate-print-area .text-emerald-900,
+html.glass-dark-mode .lesson-plan-print-area .text-\[\#00563F\],
+html.glass-dark-mode .lesson-plan-print-area .text-\[\#006A4E\],
+html.glass-dark-mode .lesson-plan-print-area .text-emerald-600 {
   color: #065f46 !important;
+}
+html.glass-dark-mode .lesson-plan-print-area .text-sky-600 {
+  color: #0284c7 !important;
+}
+html.glass-dark-mode .lesson-plan-print-area .text-indigo-600,
+html.glass-dark-mode .lesson-plan-print-area .text-indigo-800,
+html.glass-dark-mode .certificate-print-area .text-indigo-900\/85 {
+  color: #3730a3 !important;
 }
 html.glass-dark-mode #printable-exam-sheet .bg-rose-50,
 html.glass-dark-mode .worksheet-print-area .bg-pink-50 {
   background-color: #fff1f2 !important;
 }
+html.glass-dark-mode #printable-exam-sheet .text-\[\#A1271F\],
 html.glass-dark-mode #printable-exam-sheet .text-rose-800,
-html.glass-dark-mode .worksheet-print-area .text-pink-800 {
+html.glass-dark-mode .worksheet-print-area .text-pink-800,
+html.glass-dark-mode .certificate-print-area .text-rose-800,
+html.glass-dark-mode .certificate-print-area .text-rose-900 {
   color: #9f1239 !important;
 }
-html.glass-dark-mode #printable-exam-sheet .bg-amber-50,
+html.glass-dark-mode .certificate-print-area .text-pink-600 {
+  color: #db2777 !important;
+}
+html.glass-dark-mode #printable-exam-sheet .bg-amber-50 {
+  background-color: #fffbeb !important;
+}
+html.glass-dark-mode .certificate-print-area .text-amber-700,
 html.glass-dark-mode .certificate-print-area .text-amber-800,
-html.glass-dark-mode .certificate-print-area .text-amber-900 {
-  color: #78350f !important;
+html.glass-dark-mode .certificate-print-area .text-amber-900,
+html.glass-dark-mode .lesson-plan-print-area .text-amber-600 {
+  color: #92400e !important;
 }
 
 /* =====================================================================
@@ -1573,30 +1739,33 @@ html.glass-dark-mode {
   --pp-disabled-text: #7C93A1;
 }
 
-html.glass-dark-mode .pp-btn--primary {
-  background-color: #10B981 !important;
-  color: #052E22 !important;
+html.glass-dark-mode .pp-btn--primary,
+html.glass-dark-mode .pp-btn--ink {
+  background-color: #047857 !important;
+  color: #ffffff !important;
+  border-color: rgba(52, 211, 153, 0.45) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.30),
-    0 4px 12px -4px rgba(16, 185, 129, 0.35);
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 4px 12px -4px rgba(4, 120, 87, 0.50);
 }
 
-html.glass-dark-mode .pp-btn--ink {
-  background-color: #10B981 !important;
-  color: #052E22 !important;
+html.glass-dark-mode .pp-btn--primary:hover:not(:disabled),
+html.glass-dark-mode .pp-btn--ink:hover:not(:disabled) {
+  background-color: #059669 !important;
+  color: #ffffff !important;
 }
 
 html.glass-dark-mode .pp-btn--secondary {
-  background-color: rgba(255, 255, 255, 0.06) !important;
-  border-color: rgba(255, 255, 255, 0.14) !important;
-  color: #E2E8F0 !important;
+  background-color: rgba(255, 255, 255, 0.09) !important;
+  border-color: rgba(226, 232, 240, 0.24) !important;
+  color: #f8fafc !important;
   backdrop-filter: blur(8px);
 }
 
 html.glass-dark-mode .pp-btn--tonal {
-  background-color: rgba(16, 185, 129, 0.14) !important;
+  background-color: rgba(16, 185, 129, 0.18) !important;
   color: #6EE7B7 !important;
-  border-color: rgba(110, 231, 183, 0.22) !important;
+  border-color: rgba(110, 231, 183, 0.28) !important;
 }
 
 /* Crisp light-on-dark modifier for ghost icon buttons inside #0F172A modal headers */
@@ -1618,13 +1787,13 @@ html.glass-dark-mode .pp-btn--tonal {
 }
 
 html.glass-dark-mode .pp-btn--ghost {
-  color: #CBD5E1 !important;
+  color: #e2e8f0 !important;
 }
 
 html.glass-dark-mode .pp-btn--danger-tonal {
-  background-color: rgba(239, 68, 68, 0.18) !important;
-  color: #FCA5A5 !important;
-  border-color: rgba(248, 113, 113, 0.36) !important;
+  background-color: rgba(239, 68, 68, 0.20) !important;
+  color: #fecaca !important;
+  border-color: rgba(248, 113, 113, 0.42) !important;
 }
 
 html.glass-dark-mode .pp-seg {
@@ -1638,22 +1807,22 @@ html.glass-dark-mode .pp-seg-thumb {
 }
 
 html.glass-dark-mode .pp-seg-item {
-  color: #9FB3BE !important;
+  color: #cbd5e1 !important;
 }
 
 html.glass-dark-mode .pp-seg-item[aria-selected="true"],
 html.glass-dark-mode .pp-seg-item[aria-checked="true"] {
-  color: #F1F5F9 !important;
+  color: #ffffff !important;
 }
 
 html.glass-dark-mode .pp-audio-btn {
-  background-color: rgba(16, 185, 129, 0.16) !important;
+  background-color: rgba(16, 185, 129, 0.18) !important;
   color: #6EE7B7 !important;
 }
 
 html.glass-dark-mode .pp-audio-btn[data-playing="true"] {
-  background-color: #10B981 !important;
-  color: #052E22 !important;
+  background-color: #047857 !important;
+  color: #ffffff !important;
 }
 
 html.paper-mode .pp-btn--primary {
