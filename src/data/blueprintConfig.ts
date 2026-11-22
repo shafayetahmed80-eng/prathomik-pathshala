@@ -22,13 +22,13 @@ export const ALL_CATEGORIES_META: CategoryMeta[] = [
 
   // 📖 ভাষা ও ব্যাকরণ ক্যাটাগরি (Language & Grammar - বাংলা ও ইংরেজি)
   { key: "rearrange", label: "শব্দ/বাক্য পুনর্বিন্যাস (Rearrange)", defaultMarks: 1, applicableSubjects: ["english", "bangla"], description: "এলোমেলো শব্দ সাজিয়ে অর্থপূর্ণ বাক্য গঠন", group: "language" },
-  { key: "wordMeaning", label: "শব্দার্থ ও বাক্য রচনা (Word Meanings)", defaultMarks: 2, applicableSubjects: ["bangla", "english", "combined"], description: "শব্দের অর্থ লিখে বাক্য তৈরি", group: "language" },
+  { key: "wordMeaning", label: "শব্দার্থ লিখন (Word Meanings)", defaultMarks: 1, applicableSubjects: ["bangla", "english", "combined"], description: "প্রদত্ত শব্দের সঠিক অর্থ লেখা", group: "language" },
   { key: "oppositeWords", label: "বিপরীত শব্দ লিখন (Opposite Words)", defaultMarks: 1, applicableSubjects: ["bangla", "english"], description: "প্রদত্ত শব্দের বিপরীত শব্দ লেখা", group: "language" },
   { key: "oneWord", label: "এক কথায় প্রকাশ (One Word Substitution)", defaultMarks: 1, applicableSubjects: ["bangla", "english"], description: "বাক্য বা বাক্যাংশকে এক কথায় প্রকাশ", group: "language" },
   { key: "synonyms", label: "সমার্থক শব্দ / প্রতিশব্দ (Synonyms)", defaultMarks: 1, applicableSubjects: ["bangla", "english"], description: "শব্দের একই অর্থের ভিন্ন শব্দ লেখা", group: "language" },
-  { key: "punctuation", label: "যতিচিহ্ন ও বড় হাতের অক্ষরের ব্যবহার (Punctuation)", defaultMarks: 1, applicableSubjects: ["english", "bangla"], description: "সঠিক স্থানে কমা, দাড়ি ও ক্যাপিটাল লেটার বসানো", group: "language" },
+  { key: "punctuation", label: "যতিচিহ্ন / বিরামচিহ্নের ব্যবহার (Punctuation)", defaultMarks: 1, applicableSubjects: ["english", "bangla"], description: "সঠিক স্থানে দাড়ি, কমা, প্রশ্নবোধক চিহ্ন বসানো (ইংরেজিতে Capital Letter সহ)", group: "language" },
   { key: "whQuestions", label: "Wh-Questions তৈরি করা (Making Questions)", defaultMarks: 2, applicableSubjects: ["english"], description: "Who, What, Where ইত্যাদি দিয়ে প্রশ্ন গঠন", group: "language" },
-  { key: "translation", label: "অনুবাদ (Translation: বাংলা ↔ ইংরেজি)", defaultMarks: 2, applicableSubjects: ["english", "bangla"], description: "সহজ বাক্যের ইংরেজি বা বাংলা অনুবাদ", group: "language" },
+  { key: "translation", label: "অনুবাদ (Translation: বাংলা ↔ ইংরেজি)", defaultMarks: 2, applicableSubjects: ["english"], description: "সহজ বাক্যের ইংরেজি বা বাংলা অনুবাদ", group: "language" },
   { key: "spelling", label: "বানান শুদ্ধিকরণ (Spelling Correction)", defaultMarks: 1, applicableSubjects: ["bangla", "english"], description: "ভুল বানান থেকে সঠিক বানান চিহ্নিত ও সংশোধন", group: "language" },
   { key: "dialogue", label: "কথোপকথন বা সংলাপ পূরণ (Dialogue)", defaultMarks: 3, applicableSubjects: ["english", "bangla"], description: "দুই জনের কথোপকথনের শূন্যস্থান পূরণ", group: "language" },
   { key: "formFillup", label: "ফরম ও কার্ড পূরণ (Form & Card Fill-up)", defaultMarks: 5, applicableSubjects: ["english", "bangla"], description: "লাইব্রেরি কার্ড বা ফরম ব্যক্তিগত তথ্য দিয়ে পূরণ", group: "language" },

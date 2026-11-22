@@ -19,6 +19,7 @@ export interface FillBlankQuestion extends QuestionBase {
 export interface MatchingQuestion extends QuestionBase {
   left: string[];
   right: string[];
+  answers?: string[];
 }
 
 export interface ShortQuestion extends QuestionBase {
@@ -847,7 +848,7 @@ export const EXAM_DATABASE: Record<string, ExamQuestionItem> = {
     subject: "বাংলা",
     mcq: [
       { id: "c4b-m1", chapterId: "c4-b-l1", question: "বাংলাদেশে কয়টি মাস মিলে একটি ঋতু গঠিত হয়?", options: ["একটি", "দুইটি", "তিনটি", "চারটি"], answer: "দুইটি", marks: 1 },
-      { id: "c4b-m2", chapterId: "c4-b-l2", question: "‘কেমন বড়াই’ গল্পের লেখক কে?", options: ["হাবীবুর রহমান", "সুকুমার রায়", "রবীন্দ্রনাথ ঠাকুর", "কাজী নজরুল ইসলাম"], answer: "হাবীবুর রহমান", marks: 1 },
+      { id: "c4b-m2", chapterId: "c4-b-l2", question: "‘কেমন বড়াই’ ছড়ার লেখক কে?", options: ["হাবীবুর রহমান", "সুকুমার রায়", "রবীন্দ্রনাথ ঠাকুর", "কাজী নজরুল ইসলাম"], answer: "হাবীবুর রহমান", marks: 1 },
       { id: "c4b-m3", chapterId: "c4-b-l6", question: "আমাদের জাতীয় পাখি দোয়েল সাধারণত কোথায় বাসা বাঁধে?", options: ["গাছের কোটরে বা ঘরের ফাঁকে", "মাটিতে গর্ত করে", "পুকুরের পানিতে", "পাহাড়ের চূড়ায়"], answer: "গাছের কোটরে বা ঘরের ফাঁকে", marks: 1 },
       { id: "c4b-m4", chapterId: "c4-b-l10", question: "ঐতিহাসিক শালবন বিহার কোন জেলায় অবস্থিত?", options: ["কুমিল্লা", "ঢাকা", "বগুড়া", "চট্টগ্রাম"], answer: "কুমিল্লা", marks: 1 },
       { id: "c4b-m5", chapterId: "c4-b-l18", question: "মহীয়সী বেগম রোকেয়া কোন জেলায় জন্মগ্রহণ করেন?", options: ["রংপুর", "ঢাকা", "যশোর", "খুলনা"], answer: "রংপুর", marks: 1 }
@@ -862,9 +863,16 @@ export const EXAM_DATABASE: Record<string, ExamQuestionItem> = {
     matching: {
       id: "c4b-mat1",
       chapterId: "c4-b-l1",
-      left: ["গ্রীষ্মকাল", "বর্ষাকাল", "শরৎকাল", "বসন্তকাল"],
-      right: ["আম ও লিচু পাকে", "কদম ও কেয়া ফোটে", "সাদা মেঘ ও কাশফুল", "কোকিলের কুহু কুহু ডাক"],
-      marks: 4
+      left: ["গ্রীষ্মকাল", "বর্ষাকাল", "শরৎকাল", "শীতকাল", "বসন্তকাল"],
+      right: ["সাদা মেঘ ও কাশফুল", "কোকিলের কুহু কুহু ডাক", "আম ও লিচু পাকে", "কুয়াশা ও পিঠা-পুলি", "কদম ও কেয়া ফোটে"],
+      answers: [
+        "(1) গ্রীষ্মকাল + (c) আম ও লিচু পাকে",
+        "(2) বর্ষাকাল + (e) কদম ও কেয়া ফোটে",
+        "(3) শরৎকাল + (a) সাদা মেঘ ও কাশফুল",
+        "(4) শীতকাল + (d) কুয়াশা ও পিঠা-পুলি",
+        "(5) বসন্তকাল + (b) কোকিলের কুহু কুহু ডাক"
+      ],
+      marks: 5
     },
     shortQuestions: [
       { id: "c4b-s1", chapterId: "c4-b-l1", question: "বাংলাদেশে ষড়ঋতু বলতে কী বোঝায়? ঋতুগুলোর নাম লেখো।", answer: "বাংলাদেশে বছরে ছয়টি ঋতু পর্যায়ক্রমে আসে বলে বাংলাদেশকে ষড়ঋতুর দেশ বলা হয়। ঋতু ছয়টি হলো: গ্রীষ্ম, বর্ষা, শরৎ, হেমন্ত, শীত ও বসন্ত।", marks: 3 },

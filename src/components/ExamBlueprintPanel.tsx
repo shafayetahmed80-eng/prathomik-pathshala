@@ -123,7 +123,9 @@ export default function ExamBlueprintPanel({
     const current = blueprint[key];
     if (!current) return;
     const nextEnabled = !current.enabled;
-    const nextCount = nextEnabled && current.count === 0 ? 5 : current.count;
+    const singleItemKeys = ["matching", "poemCompletion", "formFillup", "dialogue", "classification", "differences", "causeEffect"];
+    const defaultAddCount = singleItemKeys.includes(key) ? 1 : key === "broadQuestions" ? 2 : 5;
+    const nextCount = nextEnabled && current.count === 0 ? defaultAddCount : current.count;
     
     onChange({
       ...blueprint,
@@ -615,6 +617,14 @@ export default function ExamBlueprintPanel({
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-3">
               {filteredCategories.map((cat) => {
                 const subtotal = cat.enabled ? cat.count * cat.marksPerQuestion : 0;
+                const displayLabel =
+                  subjectKey !== "english" && cat.key === "punctuation"
+                    ? "বিরামচিহ্ন / যতিচিহ্নের ব্যবহার (Punctuation)"
+                    : cat.label;
+                const displayDesc =
+                  subjectKey !== "english" && cat.key === "punctuation"
+                    ? "সঠিক স্থানে দাড়ি, কমা, প্রশ্নবোধক, বিস্ময় ও উদ্ধৃতিচিহ্ন বসানো"
+                    : cat.description;
                 return (
                   <div
                     key={cat.key}
@@ -629,7 +639,7 @@ export default function ExamBlueprintPanel({
                       type="button"
                       role="checkbox"
                       aria-checked={cat.enabled}
-                      aria-label={`${cat.label} ${cat.enabled ? "বাদ দিন" : "যুক্ত করুন"}`}
+                      aria-label={`${displayLabel} ${cat.enabled ? "বাদ দিন" : "যুক্ত করুন"}`}
                       onClick={() => handleToggleCategory(cat.key)}
                       className="flex items-center gap-2.5 cursor-pointer select-none flex-1 min-w-0 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E] rounded-lg p-1"
                     >
@@ -644,11 +654,11 @@ export default function ExamBlueprintPanel({
                         <span className={`text-xs font-semibold block ${
                           cat.enabled ? "text-slate-800" : "text-slate-500 line-through"
                         }`}>
-                          {cat.label}
+                          {displayLabel}
                         </span>
-                        {cat.description && (
-                          <span className="text-[10px] text-slate-500 block truncate" title={cat.description}>
-                            {cat.description}
+                        {displayDesc && (
+                          <span className="text-[10px] text-slate-500 block truncate" title={displayDesc}>
+                            {displayDesc}
                           </span>
                         )}
                       </div>

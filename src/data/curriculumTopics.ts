@@ -2834,7 +2834,7 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "id": "c4-b-l2",
           "chapterNumber": 2,
           "name": "পাঠ ২: কেমন বড়াই",
-          "description": "অহংকার বর্জনের শিক্ষণীয় নীতিগল্প",
+          "description": "উইঢিবিতে ঘুসি মেরে বিপদে পড়া এক বড়াই করা লোকের মজার ছড়া (হাবীবুর রহমান)",
           "pageRange": "পৃষ্ঠা ৭-১০"
         },
         {
@@ -2876,14 +2876,14 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "id": "c4-b-l8",
           "chapterNumber": 8,
           "name": "পাঠ ৮: চিল ও বিড়াল",
-          "description": "পশুপাখির পারস্পরিক বুদ্ধিমত্তা ও মজার উপাখ্যান",
+          "description": "চিলের তিনটি বাচ্চা, কোকিলের গান ও চালাক বিড়ালের শিক্ষণীয় গল্প",
           "pageRange": "পৃষ্ঠা ৩৮-৪৩"
         },
         {
           "id": "c4-b-l9",
           "chapterNumber": 9,
           "name": "পাঠ ৯: বৃষ্টির ছড়া",
-          "description": "বর্ষাকালের বৃষ্টি ও কদম ফুলের রূপ নিয়ে ছড়া",
+          "description": "বর্ষাকালের বৃষ্টি, কাশবন, মেঘ ও কেয়া ফুলের রূপ নিয়ে ফররুখ আহমদের ছড়া",
           "pageRange": "পৃষ্ঠা ৪৪-৪৭"
         },
         {
@@ -2925,7 +2925,7 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "id": "c4-b-l15",
           "chapterNumber": 15,
           "name": "পাঠ ১৫: প্রিয় স্বাধীনতা",
-          "description": "১৯৭১ সালের মহান মুক্তিযুদ্ধ ও স্বাধীন বাংলাদেশের গৌরব",
+          "description": "মেঘনা নদী পাড়ি দিয়ে পাড়াতলি গাঁয়ে ফিরে যাওয়া ও শৈশবের স্বাধীন আনন্দের কবিতা (শামসুর রাহমান)",
           "pageRange": "পৃষ্ঠা ৭৯-৮২"
         },
         {
@@ -2953,7 +2953,7 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "id": "c4-b-l19",
           "chapterNumber": 19,
           "name": "পাঠ ১৯: লাল জামা",
-          "description": "সহানুভূতি, সুবিধাবঞ্চিত বন্ধুদের সাহায্য ও ভালোবাসার গল্প",
+          "description": "২০২৪ সালের ২১শে জুলাই ছাত্র-জনতার আন্দোলন, টুকি ও তার ভাই রতনের আত্মত্যাগের গল্প",
           "pageRange": "পৃষ্ঠা ৯৯-১০৩"
         },
         {

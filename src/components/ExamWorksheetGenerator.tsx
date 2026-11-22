@@ -602,7 +602,7 @@ export default function ExamWorksheetGenerator() {
 
     if (activeExam.matching.left.length > 0) {
       questionsText += `\n${secIndex++}. বাম পাশের সাথে ডান পাশ মিল করো:\n` +
-        activeExam.matching.left.map((l, i) => `(${i + 1}) ${l}  <--->  ${activeExam.matching.right[i]}`).join("\n") + "\n";
+        activeExam.matching.left.map((l, i) => `(${i + 1}) ${l}  |  (${String.fromCharCode(97 + i)}) ${activeExam.matching.right[i]}`).join("\n") + "\n";
     }
 
     if (activeExam.wordMeaning && activeExam.wordMeaning.length > 0) {
@@ -1627,6 +1627,21 @@ ${questionsText.trim()}
                   ))}
                 </div>
               )}
+              {showAnswerKey && (
+                <div className={`mt-2 p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 ${!printTeacherCopy ? "print:hidden" : ""}`}>
+                  <p className="font-bold mb-1">💡 {isEnglish ? "Matching Answer Key:" : "মিলকরণের সঠিক উত্তর:"}</p>
+                  <div className="flex flex-wrap gap-2">
+                    {(activeExam.matching.answers && activeExam.matching.answers.length > 0
+                      ? activeExam.matching.answers
+                      : activeExam.matching.left.map((l, i) => `(${i + 1}) ${l} + (${String.fromCharCode(97 + i)}) ${activeExam.matching.right[i]}`)
+                    ).map((ans, aIdx) => (
+                      <span key={aIdx} className="bg-white px-2 py-0.5 rounded border border-emerald-200 font-semibold">
+                        {ans}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
             </section>
           )}
 
@@ -2103,11 +2118,11 @@ ${questionsText.trim()}
             </section>
           )}
 
-          {/* যতিচিহ্ন ও ক্যাপিটালাইজেশন */}
+          {/* যতিচিহ্ন / বিরামচিহ্ন ও ক্যাপিটালাইজেশন */}
           {activeExam.punctuation && activeExam.punctuation.length > 0 && (
             <section aria-labelledby="sec-punctuation" className="space-y-3 break-inside-avoid mb-6">
               <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
-                <h4 id="sec-punctuation">{questionSectionCounter++}. {isEnglish ? "Rewrite the sentences using capital letters and correct punctuation marks:" : "সঠিক যতিচিহ্ন ও বড় হাতের অক্ষর ব্যবহার করে বাক্যগুলো পুনরায় লেখো:"}</h4>
+                <h4 id="sec-punctuation">{questionSectionCounter++}. {isEnglish ? "Rewrite the sentences using capital letters and correct punctuation marks:" : "সঠিক বিরামচিহ্ন (যতিচিহ্ন) ব্যবহার করে বাক্য বা অনুচ্ছেদটি পুনরায় লেখো:"}</h4>
                 <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
                   {(activeExam.punctuation[0]?.marks || 1)} × {activeExam.punctuation.length} = {puncMarks}
                 </span>
@@ -2202,7 +2217,12 @@ ${questionsText.trim()}
                   <div className="space-y-1.5 pl-2 border-l-2 border-sky-400">
                     {d.conversation.map((line, li) => (
                       <p key={li} className="text-xs sm:text-sm font-medium">
-                        <strong>{line.speaker}:</strong> {line.isBlank ? (paperMode === "worksheet" ? "________________________________" : "[ . . . . . . . . . . . . . . . . . ]") : line.text}
+                        <strong>{line.speaker}:</strong>{" "}
+                        {line.isBlank
+                          ? showAnswerKey
+                            ? <span className="text-emerald-700 font-bold underline decoration-dotted">{line.text}</span>
+                            : (paperMode === "worksheet" ? "________________________________" : "[ . . . . . . . . . . . . . . . . . ]")
+                          : line.text}
                       </p>
                     ))}
                   </div>
@@ -2226,8 +2246,12 @@ ${questionsText.trim()}
                   <div className="space-y-2.5 text-xs sm:text-sm">
                     {f.fields.map((field, fi) => (
                       <div key={fi} className="flex items-center gap-2">
-                        <span className="w-32 font-bold text-slate-700">{field.label}:</span>
-                        <div className="flex-1 border-b border-dashed border-slate-400 h-5"></div>
+                        <span className="w-36 shrink-0 font-bold text-slate-700">{field.label}:</span>
+                        <div className="flex-1 border-b border-dashed border-slate-400 min-h-[20px] flex items-end pb-0.5">
+                          {showAnswerKey && (field.value || field.placeholder) && (
+                            <span className="text-xs font-semibold text-emerald-700">{field.value || field.placeholder}</span>
+                          )}
+                        </div>
                       </div>
                     ))}
                   </div>
