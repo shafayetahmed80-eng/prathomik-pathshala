@@ -5,7 +5,6 @@ import Link from "next/link";
 import { GraduationCap, Sparkles, X, ArrowRight } from "lucide-react";
 import BookReaderModal from "@/components/BookReaderModal";
 import GlobalNCTBSearch from "@/components/GlobalNCTBSearch";
-import InstallAppButton from "@/components/InstallAppButton";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { Button, SegmentedControl } from "@/components/ui";
@@ -219,7 +218,6 @@ export default function HomePage() {
             <span className="px-3 py-1 rounded-full bg-white border border-slate-200 shadow-2xs">
               📝 ১-ক্লিক প্রশ্নপত্র জেনারেটর
             </span>
-            <InstallAppButton variant="hero" />
           </div>
 
           {/* 🎛️ Primary Role Switcher (Student / Teacher Soft-Solid Segmented Control) */}
