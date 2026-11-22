@@ -14,6 +14,8 @@ import {
   ZoomIn,
   ZoomOut,
   RotateCcw,
+  MoveHorizontal,
+  Square,
 } from "lucide-react";
 import type { PDFDocumentProxy, RenderTask } from "pdfjs-dist";
 import { safeSpeak, stopSpeech } from "@/utils/mobileSpeech";
@@ -35,8 +37,8 @@ type DocLoadState =
   | { key: string; status: "ready"; doc: PDFDocumentProxy; numPages: number }
   | { key: string; status: "error"; errorCode: string | null };
 
-const MIN_ZOOM = 0.75;
-const MAX_ZOOM = 2.25;
+const MIN_ZOOM = 0.5;
+const MAX_ZOOM = 2.5;
 const ZOOM_STEP = 0.25;
 
 export default function BookReaderModal({
@@ -50,6 +52,7 @@ export default function BookReaderModal({
   icon,
 }: BookReaderModalProps) {
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [fitMode, setFitMode] = useState<"width" | "page">("width");
   const [retryToken, setRetryToken] = useState(0);
   const [docState, setDocState] = useState<DocLoadState | null>(null);
   const [pageSelection, setPageSelection] = useState<{ key: string; page: number }>({
@@ -60,7 +63,10 @@ export default function BookReaderModal({
     null
   );
   const [zoom, setZoom] = useState(1);
-  const [containerWidth, setContainerWidth] = useState(0);
+  const [viewportSize, setViewportSize] = useState<{ width: number; height: number }>({
+    width: 0,
+    height: 0,
+  });
   const [renderedPageKey, setRenderedPageKey] = useState("");
   const [isPageRendering, setIsPageRendering] = useState(false);
 
@@ -89,7 +95,7 @@ export default function BookReaderModal({
       ? pageInputDraft.value
       : String(currentPage);
 
-  const currentRenderId = `${requestKey}::${currentPage}::${zoom}::${containerWidth}`;
+  const currentRenderId = `${requestKey}::${currentPage}::${fitMode}::${zoom}::${viewportSize.width}x${viewportSize.height}`;
   const isInitialLoading = !hasError && (!isDocReady || renderedPageKey === "");
 
   const goToPage = (target: number) => {
@@ -208,26 +214,36 @@ export default function BookReaderModal({
     };
   }, [isOpen, pdfUrl, requestKey]);
 
-  // Measure viewport width cleanly (adapts to mobile rotation & fullscreen toggle)
+  // Measure viewport dimensions cleanly (adapts to laptop/mobile resize & fullscreen toggle)
   useEffect(() => {
     if (!isOpen) return;
     const el = viewportRef.current;
     if (!el) return;
 
-    const updateWidth = () => {
-      setContainerWidth(el.clientWidth);
+    const updateSize = () => {
+      const nextW = Math.floor(el.clientWidth);
+      const nextH = Math.floor(el.clientHeight);
+      if (nextW > 0 && nextH > 0) {
+        setViewportSize((prev) =>
+          prev.width === nextW && prev.height === nextH ? prev : { width: nextW, height: nextH }
+        );
+      }
     };
-    updateWidth();
+    updateSize();
 
     if (typeof ResizeObserver === "undefined") {
-      window.addEventListener("resize", updateWidth);
-      return () => window.removeEventListener("resize", updateWidth);
+      window.addEventListener("resize", updateSize);
+      return () => window.removeEventListener("resize", updateSize);
     }
 
     const observer = new ResizeObserver((entries) => {
-      const width = entries[0]?.contentRect.width;
-      if (width && width > 0) {
-        setContainerWidth(Math.floor(width));
+      const rect = entries[0]?.contentRect;
+      if (rect && rect.width > 0 && rect.height > 0) {
+        const nextW = Math.floor(rect.width);
+        const nextH = Math.floor(rect.height);
+        setViewportSize((prev) =>
+          prev.width === nextW && prev.height === nextH ? prev : { width: nextW, height: nextH }
+        );
       }
     });
     observer.observe(el);
@@ -269,7 +285,7 @@ export default function BookReaderModal({
 
   // Render active PDF page into HiDPI canvas
   useEffect(() => {
-    if (!isOpen || !activeDoc || containerWidth <= 0) return;
+    if (!isOpen || !activeDoc || viewportSize.width <= 0 || viewportSize.height <= 0) return;
 
     let renderCancelled = false;
     const startTimer = setTimeout(() => {
@@ -294,9 +310,18 @@ export default function BookReaderModal({
         if (!ctx) return;
 
         const baseViewport = page.getViewport({ scale: 1 });
-        const horizontalPadding = window.innerWidth < 640 ? 16 : 48;
-        const availWidth = Math.max(260, containerWidth - horizontalPadding);
-        const fitScale = availWidth / baseViewport.width;
+        const horizontalPadding = window.innerWidth < 640 ? 16 : 32;
+        const verticalPadding = window.innerWidth < 640 ? 16 : 28;
+        const availWidth = Math.max(260, viewportSize.width - horizontalPadding);
+        const availHeight = Math.max(260, viewportSize.height - verticalPadding);
+
+        const widthScale = availWidth / baseViewport.width;
+        const heightScale = availHeight / baseViewport.height;
+        const fitScale =
+          fitMode === "page"
+            ? Math.min(widthScale, heightScale)
+            : Math.min(widthScale, (isFullscreen ? 1120 : 960) / baseViewport.width);
+
         const cssScale = fitScale * zoom;
         const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
         const renderViewport = page.getViewport({ scale: cssScale * dpr });
@@ -346,7 +371,7 @@ export default function BookReaderModal({
         renderTaskRef.current = null;
       }
     };
-  }, [isOpen, activeDoc, currentPage, zoom, containerWidth, currentRenderId]);
+  }, [isOpen, activeDoc, currentPage, fitMode, zoom, viewportSize, isFullscreen, currentRenderId]);
 
   if (!isOpen) return null;
 
@@ -375,20 +400,22 @@ export default function BookReaderModal({
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-1 sm:p-4 animate-fade-in w-full max-w-[100vw] overflow-x-hidden"
+      className={`fixed inset-0 z-50 flex items-center justify-center bg-slate-900/55 backdrop-blur-sm animate-fade-in w-full max-w-[100vw] overflow-x-hidden ${
+        isFullscreen ? "p-0" : "p-1 sm:p-2"
+      }`}
     >
       <div
         data-paper-card="true"
-        className={`bg-white rounded-2xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden border border-slate-200 transition-all w-full max-w-full ${
+        className={`bg-white shadow-2xl flex flex-col overflow-hidden border border-slate-200 transition-all w-full ${
           isFullscreen
-            ? "w-full h-full rounded-none"
-            : "max-w-6xl h-[95vh] sm:h-[92vh]"
+            ? "h-dvh max-w-none rounded-none border-0"
+            : "max-w-[96vw] 2xl:max-w-7xl h-[96dvh] rounded-2xl sm:rounded-3xl"
         }`}
       >
-        {/* Header Bar - Eye-Friendly Soft Light Theme */}
+        {/* Header Bar - Compact Eye-Friendly Soft Light Theme */}
         <header
           data-paper-inner="true"
-          className="min-h-14 sm:min-h-16 py-2 px-3 sm:px-6 bg-white text-slate-900 flex items-center justify-between border-b border-slate-200 shrink-0 gap-2 shadow-xs transition-colors"
+          className="min-h-12 sm:min-h-13 py-1.5 px-3 sm:px-5 bg-white text-slate-900 flex items-center justify-between border-b border-slate-200 shrink-0 gap-2 shadow-xs transition-colors"
         >
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <span
@@ -506,7 +533,7 @@ export default function BookReaderModal({
               }
             }
           }}
-          className="relative flex-1 bg-slate-200/80 overflow-auto p-2 sm:p-6 flex flex-col items-center touch-pan-x touch-pan-y w-full max-w-full"
+          className="relative flex-1 min-h-0 bg-slate-200/80 overflow-auto p-2 sm:p-3 touch-pan-x touch-pan-y w-full"
         >
           {hasError ? (
             <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-slate-50 gap-4 p-6 text-center animate-fade-in">
@@ -584,12 +611,14 @@ export default function BookReaderModal({
                 </div>
               )}
 
-              <div className="my-auto shadow-xl rounded-lg overflow-hidden bg-white border border-slate-300/80 max-w-full">
-                <canvas
-                  ref={canvasRef}
-                  aria-label={`${bookName} - পৃষ্ঠা ${currentPage}`}
-                  className="block max-w-full h-auto"
-                />
+              <div className="min-h-full min-w-full w-fit h-fit flex items-center justify-center">
+                <div className="shrink-0 shadow-xl rounded-lg overflow-hidden bg-white border border-slate-300/80">
+                  <canvas
+                    ref={canvasRef}
+                    aria-label={`${bookName} - পৃষ্ঠা ${currentPage}`}
+                    className="block"
+                  />
+                </div>
               </div>
             </>
           )}
@@ -599,7 +628,7 @@ export default function BookReaderModal({
         {!hasError && (
           <footer
             data-paper-inner="true"
-            className="px-3 sm:px-6 py-2.5 bg-white border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0 text-xs"
+            className="px-3 sm:px-5 py-2 bg-white border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0 text-xs"
           >
             {/* Prev / Page Input / Next */}
             <div className="flex items-center gap-1.5 sm:gap-2 mx-auto sm:mx-0">
@@ -654,8 +683,33 @@ export default function BookReaderModal({
               </Button>
             </div>
 
-            {/* Zoom Controls */}
+            {/* Fit Mode & Zoom Controls */}
             <div className="flex items-center gap-1.5 mx-auto sm:mx-0" role="group" aria-label="বই জুম কন্ট্রোল">
+              <Button
+                variant={fitMode === "page" ? "tonal" : "secondary"}
+                size="sm"
+                leftIcon={
+                  fitMode === "page" ? (
+                    <MoveHorizontal className="w-3.5 h-3.5" />
+                  ) : (
+                    <Square className="w-3.5 h-3.5" />
+                  )
+                }
+                onClick={() => {
+                  setFitMode((m) => (m === "width" ? "page" : "width"));
+                  setZoom(1);
+                }}
+                disabled={!isDocReady}
+                className="hidden sm:inline-flex"
+                title={
+                  fitMode === "width"
+                    ? "সম্পূর্ণ পাতা এক স্ক্রিনে দেখুন"
+                    : "প্রস্থ অনুযায়ী বড় করে পড়ুন"
+                }
+              >
+                {fitMode === "width" ? "সম্পূর্ণ পাতা" : "প্রস্থ ফিট"}
+              </Button>
+
               <IconButton
                 icon={<ZoomOut className="w-4 h-4" />}
                 ariaLabel="জুম কমান"
