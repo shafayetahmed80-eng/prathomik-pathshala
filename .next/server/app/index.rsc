@@ -4,7 +4,7 @@
 5:I[6626,[],""]
 6:I[7632,[],""]
 b:I[2410,[],"default",1]
-:HL["/_next/static/css/7dcc271257a016ca.css","style"]
+:HL["/_next/static/css/c36ee9c7f3de7f37.css","style"]
 :HL["https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700&family=Atma:wght@400;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Mina:wght@400;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Serif+Bengali:wght@400;600;700&display=swap","style"]
 2:T6aa,
               try {
@@ -35,36 +35,26 @@ b:I[2410,[],"default",1]
                 if (s && sizeMap[s]) document.documentElement.style.setProperty('--font-scale', sizeMap[s]);
               } catch (e) {}
             8:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$L9","p":false,"v":null}}]]
-0:{"P":null,"c":["",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/7dcc271257a016ca.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"bn","className":"scroll-smooth","suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","link",null,{"rel":"preconnect","href":"https://fonts.googleapis.com"}],["$","link",null,{"rel":"preconnect","href":"https://fonts.gstatic.com","crossOrigin":"anonymous"}],["$","link",null,{"href":"https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700&family=Atma:wght@400;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Mina:wght@400;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Serif+Bengali:wght@400;600;700&display=swap","rel":"stylesheet"}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}]]}],["$","body",null,{"className":"min-h-screen bg-slate-50 text-slate-800 antialiased","suppressHydrationWarning":true,"children":[["$","$L4",null,{}],["$","$L5",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],"$L7"]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}]]}]]}],"p":false,"v":null},"c":"$Q8"},"h":{"r":"$La","p":false,"v":null}},"m":"$undefined","G":["$b",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"CxY6Q6vCmcRBmSCTG9E7n"}
+0:{"P":null,"c":["",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/c36ee9c7f3de7f37.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"bn","className":"scroll-smooth","suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","link",null,{"rel":"preconnect","href":"https://fonts.googleapis.com"}],["$","link",null,{"rel":"preconnect","href":"https://fonts.gstatic.com","crossOrigin":"anonymous"}],["$","link",null,{"href":"https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700&family=Atma:wght@400;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Mina:wght@400;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Serif+Bengali:wght@400;600;700&display=swap","rel":"stylesheet"}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}]]}],["$","body",null,{"className":"min-h-screen bg-slate-50 text-slate-800 antialiased","suppressHydrationWarning":true,"children":[["$","$L4",null,{}],["$","$L5",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],"$L7"]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}]]}]]}],"p":false,"v":null},"c":"$Q8"},"h":{"r":"$La","p":false,"v":null}},"m":"$undefined","G":["$b",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"EXamJj4THaFRju217iChu"}
 c:I[4659,[],"ClientPageRoot"]
 d:"static/chunks/102-24becac7ca9f25b8.js"
-e:"static/chunks/887-ec6711fa490a312e.js"
-f:"static/chunks/991-5d756acd102ae46b.js"
-10:"static/chunks/597-b37c9ae539cdd567.js"
-11:"static/chunks/595-fdb9a4aafc2a56bf.js"
-12:"static/chunks/234-aea766af078a86b5.js"
-13:"static/chunks/865-c9a1fc5f4f4e64e4.js"
-14:"static/chunks/438-ae018f5dea665a8b.js"
-15:"static/chunks/666-e4b908250f6b9267.js"
-16:"static/chunks/557-64ec722b188ba621.js"
-17:"static/chunks/276-928888485f5d8c10.js"
-18:"static/chunks/322-58dbf40083abf664.js"
-19:"static/chunks/857-43286a238670b65f.js"
-1a:"static/chunks/767-8be72847fad155f9.js"
-1b:"static/chunks/app/page-f755bb014fd90d0a.js"
-1c:I[2677,["102","$d","887","$e","991","$f","597","$10","595","$11","234","$12","865","$13","438","$14","666","$15","557","$16","276","$17","322","$18","857","$19","767","$1a","974","$1b"],"default"]
-1f:I[4395,[],"OutletBoundary"]
-20:"$Sreact.suspense"
-22:"ViewportBoundary"
-23:I[4395,[],"$22"]
-25:"MetadataBoundary"
-26:I[4395,[],"$25"]
+e:"static/chunks/597-b37c9ae539cdd567.js"
+f:"static/chunks/595-fdb9a4aafc2a56bf.js"
+10:"static/chunks/717-3ac1cb50c72f92c3.js"
+11:"static/chunks/app/page-ae6f4c600ec06b36.js"
+12:I[4261,["102","$d","597","$e","595","$f","717","$10","974","$11"],"default"]
+15:I[4395,[],"OutletBoundary"]
+16:"$Sreact.suspense"
+18:"ViewportBoundary"
+19:I[4395,[],"$18"]
+1b:"MetadataBoundary"
+1c:I[4395,[],"$1b"]
 7:["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]
-9:["$","$1","c",{"children":[["$","$Lc",null,{"Component":"$1c","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@1d","$@1e"]}}],null,["$","$L1f",null,{"children":["$","$20",null,{"name":"Next.MetadataOutlet","children":"$@21"}]}]]}]
-a:["$","$1","h",{"children":[null,["$","$L23",null,{"children":"$L24"}],["$","$L26",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$20",null,{"name":"Next.Metadata","children":"$L27"}]}],null]}],null]}]
-1d:{}
-1e:"$9:props:children:0:props:serverProvidedParams:params"
-24:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, maximum-scale=5"}],["$","meta","2",{"name":"theme-color","content":"#059669"}]]
-28:I[466,[],"IconMark"]
-21:null
-27:[["$","title","0",{"children":"প্রাথমিক পাঠশালা | Prathomik Pathshala"}],["$","meta","1",{"name":"description","content":"বাংলাদেশের প্রাক-প্রাথমিক থেকে ৫ম শ্রেণির শিক্ষার্থী ও শিক্ষকদের জন্য আধুনিক, ইন্টারঅ্যাক্টিভ ও আনন্দময় শিক্ষামূলক প্ল্যাটফর্ম।"}],["$","meta","2",{"name":"application-name","content":"প্রাথমিক পাঠশালা"}],["$","link","3",{"rel":"manifest","href":"/manifest.webmanifest","crossOrigin":"$undefined"}],["$","meta","4",{"name":"mobile-web-app-capable","content":"yes"}],["$","meta","5",{"name":"apple-mobile-web-app-title","content":"প্রাথমিক পাঠশালা"}],["$","meta","6",{"name":"apple-mobile-web-app-status-bar-style","content":"default"}],["$","link","7",{"rel":"icon","href":"/favicon.ico?7161ee1d105bc9c7","type":"image/x-icon","sizes":"48x48"}],["$","link","8",{"rel":"icon","href":"/pwa-192x192.png","sizes":"192x192","type":"image/png"}],["$","link","9",{"rel":"icon","href":"/pwa-512x512.png","sizes":"512x512","type":"image/png"}],["$","link","10",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png","sizes":"180x180","type":"image/png"}],["$","$L28","11",{}]]
+9:["$","$1","c",{"children":[["$","$Lc",null,{"Component":"$12","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@13","$@14"]}}],null,["$","$L15",null,{"children":["$","$16",null,{"name":"Next.MetadataOutlet","children":"$@17"}]}]]}]
+a:["$","$1","h",{"children":[null,["$","$L19",null,{"children":"$L1a"}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$16",null,{"name":"Next.Metadata","children":"$L1d"}]}],null]}],null]}]
+13:{}
+14:"$9:props:children:0:props:serverProvidedParams:params"
+1a:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, maximum-scale=5"}],["$","meta","2",{"name":"theme-color","content":"#059669"}]]
+1e:I[466,[],"IconMark"]
+17:null
+1d:[["$","title","0",{"children":"প্রাথমিক পাঠশালা | Prathomik Pathshala"}],["$","meta","1",{"name":"description","content":"বাংলাদেশের প্রাক-প্রাথমিক থেকে ৫ম শ্রেণির শিক্ষার্থী ও শিক্ষকদের জন্য আধুনিক, ইন্টারঅ্যাক্টিভ ও আনন্দময় শিক্ষামূলক প্ল্যাটফর্ম।"}],["$","meta","2",{"name":"application-name","content":"প্রাথমিক পাঠশালা"}],["$","link","3",{"rel":"manifest","href":"/manifest.webmanifest","crossOrigin":"$undefined"}],["$","meta","4",{"name":"mobile-web-app-capable","content":"yes"}],["$","meta","5",{"name":"apple-mobile-web-app-title","content":"প্রাথমিক পাঠশালা"}],["$","meta","6",{"name":"apple-mobile-web-app-status-bar-style","content":"default"}],["$","link","7",{"rel":"icon","href":"/favicon.ico?7161ee1d105bc9c7","type":"image/x-icon","sizes":"48x48"}],["$","link","8",{"rel":"icon","href":"/pwa-192x192.png","sizes":"192x192","type":"image/png"}],["$","link","9",{"rel":"icon","href":"/pwa-512x512.png","sizes":"512x512","type":"image/png"}],["$","link","10",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png","sizes":"180x180","type":"image/png"}],["$","$L1e","11",{}]]
