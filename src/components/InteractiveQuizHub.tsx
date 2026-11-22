@@ -316,33 +316,30 @@ export default function InteractiveQuizHub() {
       </div>
 
       {/* Subject Filter Pills */}
-      <div className="flex items-center justify-between gap-2 flex-wrap pt-1 border-t border-slate-100">
-        <div className="relative max-w-full flex-1 min-w-0">
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 pr-6 sm:pr-0 no-scrollbar text-xs">
-            {SUBJECT_FILTERS.map((s) => {
-              const isSelected = selectedSubject === s.id;
-              return (
-                <button
-                  key={s.id}
-                  type="button"
-                  onClick={() => handleSubjectChange(s.id)}
-                  aria-pressed={isSelected}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full font-semibold shrink-0 transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E] min-h-[38px] cursor-pointer touch-manipulation ${
-                    isSelected
-                      ? "bg-[#006A4E] text-white"
-                      : "bg-[#F8FAFC] text-slate-700 hover:bg-[#EEF8F3] hover:text-[#00563F] border border-[#D5DCE4]"
-                  }`}
-                >
-                  <span aria-hidden="true" className="text-sm">{s.icon}</span>
-                  <span>{s.label}</span>
-                </button>
-              );
-            })}
-          </div>
-          <span className="scroll-fade-edge-r sm:hidden" aria-hidden="true" />
+      <div className="flex items-center justify-between gap-2.5 flex-wrap pt-1 border-t border-slate-100">
+        <div className="flex items-center gap-1.5 flex-wrap text-xs">
+          {SUBJECT_FILTERS.map((s) => {
+            const isSelected = selectedSubject === s.id;
+            return (
+              <button
+                key={s.id}
+                type="button"
+                onClick={() => handleSubjectChange(s.id)}
+                aria-pressed={isSelected}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full font-semibold shrink-0 transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E] min-h-[36px] cursor-pointer touch-manipulation ${
+                  isSelected
+                    ? "bg-[#006A4E] text-white"
+                    : "bg-[#F8FAFC] text-slate-700 hover:bg-[#EEF8F3] hover:text-[#00563F] border border-[#D5DCE4]"
+                }`}
+              >
+                <span aria-hidden="true" className="text-sm">{s.icon}</span>
+                <span>{s.label}</span>
+              </button>
+            );
+          })}
         </div>
 
-        <div className="text-[11px] text-slate-500 font-semibold flex items-center gap-1 shrink-0">
+        <div className="text-[11px] text-slate-500 font-semibold flex items-center gap-1 shrink-0 ml-auto">
           <Sparkles className="w-3.5 h-3.5 text-[#006A4E]" />
           <span>উপলব্ধ: <strong>{toBnDigits(fullPool.length)}</strong>টি প্রশ্ন</span>
         </div>
