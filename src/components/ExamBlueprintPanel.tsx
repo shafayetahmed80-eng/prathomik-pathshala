@@ -298,13 +298,13 @@ export default function ExamBlueprintPanel({
                     type="button"
                     aria-pressed={isSelected}
                     onClick={() => onSelectPreset(opt.id)}
-                    className={`min-w-0 px-3 py-2.5 rounded-[12px] border text-left transition-all cursor-pointer flex flex-col justify-between touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E] ${
+                    className={`min-w-0 px-3 py-2.5 rounded-[12px] border text-left transition-all cursor-pointer flex items-center touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E] ${
                       isSelected
                         ? "bg-[#0F172A] border-[#0F172A] text-white shadow-xs"
                         : "bg-white hover:bg-[#F8FAFC] border-[#D5DCE4] hover:border-[#94A3B8] text-[#0F172A]"
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-1 mb-1 flex-wrap">
+                    <div className="flex items-center justify-between gap-1.5 w-full flex-wrap">
                       <span className="font-semibold text-xs leading-snug">{opt.label}</span>
                       <span className={`text-[10px] font-semibold px-1.5 py-0.5 rounded-md whitespace-nowrap shrink-0 ${
                         isSelected ? "bg-[#006A4E] text-white" : "bg-[#EEF8F3] text-[#00563F]"
@@ -314,11 +314,6 @@ export default function ExamBlueprintPanel({
                           : opt.marksBadge}
                       </span>
                     </div>
-                    <span className={`text-[10px] line-clamp-1 ${
-                      isSelected ? "text-slate-300" : "text-slate-500"
-                    }`}>
-                      {opt.subLabel}
-                    </span>
                   </button>
                 );
               })}
@@ -621,17 +616,13 @@ export default function ExamBlueprintPanel({
                   subjectKey !== "english" && cat.key === "punctuation"
                     ? "বিরামচিহ্ন / যতিচিহ্নের ব্যবহার (Punctuation)"
                     : cat.label;
-                const displayDesc =
-                  subjectKey !== "english" && cat.key === "punctuation"
-                    ? "সঠিক স্থানে দাড়ি, কমা, প্রশ্নবোধক, বিস্ময় ও উদ্ধৃতিচিহ্ন বসানো"
-                    : cat.description;
                 return (
                   <div
                     key={cat.key}
                     className={`p-3 rounded-xl border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 ${
                       cat.enabled
                         ? "bg-white border-slate-300 shadow-2xs ring-1 ring-[#006A4E]/10"
-                        : "bg-slate-50/70 border-slate-200 opacity-60"
+                        : "bg-slate-50/70 border-slate-200 opacity-75"
                     }`}
                   >
                     {/* Left: Checkbox + Label */}
@@ -652,15 +643,10 @@ export default function ExamBlueprintPanel({
                       </span>
                       <div className="flex-1 min-w-0">
                         <span className={`text-xs font-semibold block ${
-                          cat.enabled ? "text-slate-800" : "text-slate-500 line-through"
+                          cat.enabled ? "text-slate-800" : "text-slate-500"
                         }`}>
                           {displayLabel}
                         </span>
-                        {displayDesc && (
-                          <span className="text-[10px] text-slate-500 block truncate" title={displayDesc}>
-                            {displayDesc}
-                          </span>
-                        )}
                       </div>
                     </button>
 

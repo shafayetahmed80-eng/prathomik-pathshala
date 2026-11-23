@@ -42,6 +42,18 @@ import {
   SeenPassageItem
 } from "@/data/examQuestions";
 
+const EXAM_TIME_OPTIONS = [
+  "১০ মিনিট",
+  "২০ মিনিট",
+  "৩০ মিনিট",
+  "৪০ মিনিট",
+  "৫০ মিনিট",
+  "১ ঘণ্টা",
+  "১ ঘণ্টা ৩০ মিনিট",
+  "২ ঘণ্টা",
+  "২ ঘণ্টা ৩০ মিনিট",
+] as const;
+
 export default function ExamWorksheetGenerator() {
   const [schoolName, setSchoolName] = useState<string>("মডেল সরকারি প্রাথমিক বিদ্যালয়");
   const [selectedClassId, setSelectedClassId] = useState<string>("class-3");
@@ -246,7 +258,7 @@ export default function ExamWorksheetGenerator() {
         const parsed = JSON.parse(saved);
         if (parsed.schoolName) setSchoolName(parsed.schoolName);
         if (parsed.examType) setExamType(parsed.examType);
-        if (parsed.examTime) setExamTime(parsed.examTime);
+        if (parsed.examTime) setExamTime(String(parsed.examTime).replace(/ঘন্টা/g, "ঘণ্টা"));
         if (parsed.activeExam) setActiveExam(parsed.activeExam);
         showToast("সংরক্ষিত ড্রাফট সফলভাবে লোড করা হয়েছে!");
       } else {
@@ -920,13 +932,21 @@ ${questionsText.trim()}
           <label htmlFor="time-input" className="block mb-1.5 text-slate-800 font-bold">
             নির্ধারিত সময়
           </label>
-          <input
+          <select
             id="time-input"
-            type="text"
             value={examTime}
             onChange={(e) => setExamTime(e.target.value)}
             className="w-full h-10 px-3 py-2 rounded-xl border border-slate-300 bg-white text-base sm:text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
-          />
+          >
+            {!EXAM_TIME_OPTIONS.includes(examTime as (typeof EXAM_TIME_OPTIONS)[number]) && (
+              <option value={examTime}>{examTime}</option>
+            )}
+            {EXAM_TIME_OPTIONS.map((opt) => (
+              <option key={opt} value={opt}>
+                {opt}
+              </option>
+            ))}
+          </select>
         </div>
 
         <div className="xl:col-span-2">
