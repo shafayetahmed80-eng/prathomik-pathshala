@@ -61,6 +61,7 @@ export interface OppositeWordQuestion extends QuestionBase {
 }
 
 export interface PoemCompletionQuestion extends QuestionBase {
+  poet?: string;
   title: string;
   prompt: string;
   lines: string[];

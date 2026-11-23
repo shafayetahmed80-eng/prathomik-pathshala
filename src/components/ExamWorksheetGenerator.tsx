@@ -655,6 +655,68 @@ ${questionsText.trim()}
   }[fontSize];
 
   let questionSectionCounter = seenPassage ? 5 : 1;
+  const isBanglaSubject = selectedSubjectKey === "bangla";
+  const isEarlyBanglaRhyme = selectedClassId === "pre-primary" || selectedClassId === "class-1";
+
+  const banglaFillClues = isBanglaSubject
+    ? Array.from(
+        new Set(
+          activeExam.fillInTheBlanks
+            .map((f) => String(f.answer || "").split(/\s*\/\s*|\s+বা\s+/)[0].replace(/[।,]+$/g, "").trim())
+            .filter(Boolean)
+        )
+      ).sort((a, b) => a.localeCompare(b, "bn"))
+    : [];
+
+  const renderPoemSection = () => {
+    if (!activeExam.poemCompletion || activeExam.poemCompletion.length === 0) return null;
+    return (
+      <section aria-labelledby="sec-poem" className="space-y-3 break-inside-avoid mb-6">
+        <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
+          <div className="flex items-center gap-2">
+            <h4 id="sec-poem">
+              {questionSectionCounter++}. {isEnglish ? "Write the lines of the rhyme/poem from memory:" : isEarlyBanglaRhyme ? "ছড়াটি মুখস্থ লেখো:" : "কবিতা ও কবির নামসহ প্রথম ৮ লাইন লেখো:"}
+            </h4>
+          </div>
+          <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
+            {(activeExam.poemCompletion[0]?.marks || 5)} × {activeExam.poemCompletion.length} = {poemMarks}
+          </span>
+        </div>
+        <div className="space-y-3">
+          {activeExam.poemCompletion.map((p, idx) => {
+            const totalWorksheetLines = Math.max(p.lines?.length || 4, isEarlyBanglaRhyme || isEnglish ? 4 : 8) + (p.poet ? 2 : 0);
+            return (
+              <div key={p.id || idx} className="p-3 rounded-lg border border-slate-200 bg-slate-50/50 space-y-2">
+                <p className="font-bold text-slate-800">({idx + 1}) {p.prompt}</p>
+                {paperMode === "worksheet" && (
+                  <div className="space-y-2 pt-1">
+                    {Array.from({ length: totalWorksheetLines }).map((_, lineIdx) => (
+                      <div key={lineIdx} className="border-b border-dashed border-slate-400 h-4 w-full"></div>
+                    ))}
+                  </div>
+                )}
+                {showAnswerKey && (
+                  <div className={`text-xs text-emerald-800 ${!printTeacherCopy ? "print:hidden" : ""} font-medium mt-2 bg-emerald-50/60 p-2.5 rounded border border-emerald-200 space-y-0.5`}>
+                    {(p.title || p.poet) && (
+                      <div className="not-italic font-bold text-emerald-900 pb-1 border-b border-emerald-200/70 mb-1">
+                        {p.title && <p>কবিতার নাম: {p.title}</p>}
+                        {p.poet && <p>কবি: {p.poet}</p>}
+                      </div>
+                    )}
+                    <div className="italic">
+                      {p.lines.map((l, li) => (
+                        <p key={li}>{l}</p>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </section>
+    );
+  };
 
   return (
     <article 
@@ -1125,7 +1187,7 @@ ${questionsText.trim()}
                     {seenPassage.mcq.map((m, idx) => (
                       <li key={m.id || idx} className="space-y-1">
                         <p className="font-semibold">{m.question}</p>
-                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-0.5 text-xs">
+                        <div className="grid grid-cols-2 sm:grid-cols-4 print:grid-cols-4 gap-2 pt-0.5 text-xs">
                           {m.options.map((opt, oIdx) => {
                             const roman = oIdx === 0 ? "i" : oIdx === 1 ? "ii" : oIdx === 2 ? "iii" : "iv";
                             return (
@@ -1266,6 +1328,9 @@ ${questionsText.trim()}
             </div>
           )}
           
+          {/* বাংলা বিষয়ে ১ নম্বরে কবিতা ও কবির নামসহ প্রথম ৮ লাইন */}
+          {isBanglaSubject && renderPoemSection()}
+
           {/* ১. বহুনির্বাচনি প্রশ্ন (MCQ) */}
           {activeExam.mcq.length > 0 && (
             <section aria-labelledby="sec-mcq" className="space-y-3 break-inside-avoid mb-6">
@@ -1340,7 +1405,7 @@ ${questionsText.trim()}
                     </div>
 
                     {/* MCQ Options */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-0.5 text-xs">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 print:grid-cols-4 gap-x-2 gap-y-1.5 pt-0.5 text-xs">
                       {m.options.map((opt, oIdx) => {
                         const prefix = isEnglish 
                           ? String.fromCharCode(97 + oIdx) 
@@ -1389,7 +1454,7 @@ ${questionsText.trim()}
               <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
                 <div className="flex items-center gap-2">
                   <h4 id="sec-fill">
-                    {questionSectionCounter++}. {isEnglish ? "Fill in the blanks with suitable words:" : "উপযুক্ত শব্দ দিয়ে শূন্যস্থান পূরণ করো:"}
+                    {questionSectionCounter++}. {isEnglish ? "Fill in the blanks with suitable words:" : isBanglaSubject && banglaFillClues.length > 0 ? "বক্স থেকে উপযুক্ত শব্দ নিয়ে শূন্যস্থান পূরণ করো:" : "উপযুক্ত শব্দ দিয়ে শূন্যস্থান পূরণ করো:"}
                   </h4>
                   {isEditMode && (
                     <button
@@ -1405,6 +1470,21 @@ ${questionsText.trim()}
                   {(activeExam.fillInTheBlanks[0]?.marks || 2)} × {activeExam.fillInTheBlanks.length} = {fillMarks}
                 </span>
               </div>
+              {isBanglaSubject && banglaFillClues.length > 0 && (
+                <div
+                  data-testid="bangla-fill-clues"
+                  className="p-2 sm:p-2.5 bg-amber-50/30 print:bg-white border-2 border-dashed border-amber-300 print:border print:border-solid print:border-slate-500 rounded-xl flex items-center justify-center gap-2 sm:gap-3 flex-wrap text-xs font-semibold text-slate-900"
+                >
+                  {banglaFillClues.map((clue, cIdx) => (
+                    <span
+                      key={cIdx}
+                      className="bg-amber-50/80 print:bg-white border border-amber-200 print:border-slate-400 px-2.5 py-0.5 rounded-md"
+                    >
+                      {clue}
+                    </span>
+                  ))}
+                </div>
+              )}
               <ol className="space-y-2.5 pl-6 list-decimal">
                 {activeExam.fillInTheBlanks.map((f, idx) => (
                   <li key={f.id || idx} className="space-y-1">
@@ -1457,7 +1537,7 @@ ${questionsText.trim()}
 
                     {/* Answer Key Display */}
                     {showAnswerKey && (
-                      <span className="ml-2 text-xs text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded-md inline-block">
+                      <span className={`ml-2 text-xs text-emerald-700 ${!printTeacherCopy ? "print:hidden" : ""} font-bold bg-emerald-50 px-2 py-0.5 rounded-md inline-block`}>
                         [ {isEnglish ? "Ans: " : "উত্তর: "}{f.answer} ]
                       </span>
                     )}
@@ -1847,43 +1927,8 @@ ${questionsText.trim()}
             </section>
           )}
 
-          {/* ৮. ছড়া বা কবিতার স্তবক লিখন (যদি থাকে) */}
-          {activeExam.poemCompletion && activeExam.poemCompletion.length > 0 && (
-            <section aria-labelledby="sec-poem" className="space-y-3 break-inside-avoid mb-6">
-              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
-                <div className="flex items-center gap-2">
-                  <h4 id="sec-poem">
-                    {questionSectionCounter++}. {isEnglish ? "Write the lines of the rhyme/poem from memory:" : "মুখস্থ ছড়া বা কবিতার স্তবক লেখো:"}
-                  </h4>
-                </div>
-                <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
-                  {(activeExam.poemCompletion[0]?.marks || 5)} × {activeExam.poemCompletion.length} = {poemMarks}
-                </span>
-              </div>
-              <div className="space-y-3">
-                {activeExam.poemCompletion.map((p, idx) => (
-                  <div key={p.id || idx} className="p-3 rounded-lg border border-slate-200 bg-slate-50/50 space-y-2">
-                    <p className="font-bold text-slate-800">({idx + 1}) {p.prompt}</p>
-                    {paperMode === "worksheet" && (
-                      <div className="space-y-2 pt-1">
-                        <div className="border-b border-dashed border-slate-400 h-4 w-full"></div>
-                        <div className="border-b border-dashed border-slate-400 h-4 w-full"></div>
-                        <div className="border-b border-dashed border-slate-400 h-4 w-full"></div>
-                        <div className="border-b border-dashed border-slate-400 h-4 w-full"></div>
-                      </div>
-                    )}
-                    {showAnswerKey && (
-                      <div className="text-xs text-emerald-800 font-medium italic mt-2 bg-emerald-50/60 p-2 rounded border border-emerald-200">
-                        {p.lines.map((l, li) => (
-                          <p key={li}>{l}</p>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </section>
-          )}
+          {/* ৮. ছড়া বা কবিতার স্তবক লিখন (অন্যান্য বিষয়ের জন্য নিচে) */}
+          {!isBanglaSubject && renderPoemSection()}
 
           {/* ৬. সংক্ষিপ্ত প্রশ্ন */}
           {activeExam.shortQuestions.length > 0 && (

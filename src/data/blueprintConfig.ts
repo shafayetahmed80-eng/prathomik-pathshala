@@ -33,7 +33,7 @@ export const ALL_CATEGORIES_META: CategoryMeta[] = [
   { key: "dialogue", label: "কথোপকথন বা সংলাপ পূরণ (Dialogue)", defaultMarks: 3, applicableSubjects: ["english", "bangla"], description: "দুই জনের কথোপকথনের শূন্যস্থান পূরণ", group: "language" },
   { key: "formFillup", label: "ফরম ও কার্ড পূরণ (Form & Card Fill-up)", defaultMarks: 5, applicableSubjects: ["english", "bangla"], description: "লাইব্রেরি কার্ড বা ফরম ব্যক্তিগত তথ্য দিয়ে পূরণ", group: "language" },
   { key: "yuktaborno", label: "যুক্তবর্ণ ভাঙা ও বাক্যে প্রয়োগ", defaultMarks: 3, applicableSubjects: ["bangla"], description: "যুক্তবর্ণ ভেঙে শব্দ ও বাক্য তৈরি", group: "language" },
-  { key: "poemCompletion", label: "ছড়া/কবিতার স্তবক লিখন (Poem / Rhyme)", defaultMarks: 5, applicableSubjects: ["bangla", "english", "combined"], description: "ছড়া বা কবিতার প্রথম ৪-৬ লাইন মুখস্থ লেখা", group: "language" },
+  { key: "poemCompletion", label: "কবিতা ও কবির নামসহ প্রথম ৮ লাইন (Poem)", defaultMarks: 5, applicableSubjects: ["bangla", "english", "combined"], description: "কবিতা ও কবির নামসহ প্রথম ৮ লাইন (অথবা ছড়ার প্রথম ৪-৬ লাইন) মুখস্থ লেখা", group: "language" },
 
   // 🧮 গণিত বিশেষ ক্যাটাগরি (Mathematics Specialized)
   { key: "mentalMath", label: "সংক্ষেপে উত্তর / মুখে মুখে গণনা (Mental Math)", defaultMarks: 1, applicableSubjects: ["math"], description: "সংক্ষিপ্ত গণনা ও মৌলিক প্রশ্নের সরাসরি উত্তর", group: "math" },
@@ -185,13 +185,14 @@ export function getDefaultBlueprint(
           if (blueprint["shortQuestions"]) { blueprint["shortQuestions"].enabled = true; blueprint["shortQuestions"].count = 5; blueprint["shortQuestions"].marksPerQuestion = 2; } // 10
           if (blueprint["broadQuestions"]) { blueprint["broadQuestions"].enabled = true; blueprint["broadQuestions"].count = 1; blueprint["broadQuestions"].marksPerQuestion = 10; } // 10
         } else {
-          // ২য় শ্রেণি
+          // ২য় শ্রেণি (৫০ নম্বর)
+          if (blueprint["poemCompletion"]) { blueprint["poemCompletion"].enabled = true; blueprint["poemCompletion"].count = 1; blueprint["poemCompletion"].marksPerQuestion = 5; } // 5
           if (blueprint["yuktaborno"]) { blueprint["yuktaborno"].enabled = true; blueprint["yuktaborno"].count = 5; blueprint["yuktaborno"].marksPerQuestion = 2; } // 10
           if (blueprint["wordMeaning"]) { blueprint["wordMeaning"].enabled = true; blueprint["wordMeaning"].count = 5; blueprint["wordMeaning"].marksPerQuestion = 2; } // 10
           if (blueprint["fillInTheBlanks"]) { blueprint["fillInTheBlanks"].enabled = true; blueprint["fillInTheBlanks"].count = 5; blueprint["fillInTheBlanks"].marksPerQuestion = 1; } // 5
           if (blueprint["rearrange"]) { blueprint["rearrange"].enabled = true; blueprint["rearrange"].count = 5; blueprint["rearrange"].marksPerQuestion = 1; } // 5
           if (blueprint["shortQuestions"]) { blueprint["shortQuestions"].enabled = true; blueprint["shortQuestions"].count = 5; blueprint["shortQuestions"].marksPerQuestion = 2; } // 10
-          if (blueprint["broadQuestions"]) { blueprint["broadQuestions"].enabled = true; blueprint["broadQuestions"].count = 1; blueprint["broadQuestions"].marksPerQuestion = 10; } // 10
+          if (blueprint["broadQuestions"]) { blueprint["broadQuestions"].enabled = true; blueprint["broadQuestions"].count = 1; blueprint["broadQuestions"].marksPerQuestion = 5; } // 5
         }
       }
     } else {
