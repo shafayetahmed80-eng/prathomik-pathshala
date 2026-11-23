@@ -11,7 +11,6 @@ import {
   ArrowUp,
   ArrowDown,
   RotateCcw,
-  FileDown,
   Columns2,
   FileText,
   Pencil,
@@ -505,66 +504,6 @@ export default function ExamWorksheetGenerator() {
     }, 60);
   };
 
-  // High-Fidelity MS Word (.doc) Exporter
-  const handleExportWord = () => {
-    const sheetEl = document.getElementById("printable-exam-sheet");
-    if (!sheetEl) return;
-
-    // Clone element to sanitize for Word without affecting live React DOM
-    const clone = sheetEl.cloneNode(true) as HTMLElement;
-
-    // 1. Remove interactive buttons, edit toolbars, delete icons
-    clone.querySelectorAll("button, .print\\:hidden, svg, [aria-hidden='true']").forEach(el => el.remove());
-
-    // 2. If in edit mode, replace input/textarea elements with their textual values
-    clone.querySelectorAll("input, textarea").forEach((el: any) => {
-      const span = document.createElement("span");
-      span.innerText = el.value || "";
-      el.parentNode?.replaceChild(span, el);
-    });
-
-    // 3. Remove answers if showAnswerKey is false
-    if (!showAnswerKey) {
-      clone.querySelectorAll(".bg-emerald-50, .text-emerald-700, .text-emerald-800").forEach(el => el.remove());
-    }
-
-    const contentHtml = clone.innerHTML;
-    const wordDocument = `
-      <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
-      <head>
-        <meta charset='utf-8'>
-        <title>${schoolName} - ${classLabelText} - ${selectedSubjectName}</title>
-        <style>
-          @page { size: 21cm 29.7cm; margin: 1.5cm 1.5cm 1.5cm 1.5cm; mso-page-orientation: portrait; }
-          body { font-family: 'Kalpurush', 'SolaimanLipi', 'SutonnyMJ', 'Nirmala UI', 'Arial', sans-serif; font-size: 11pt; line-height: 1.45; color: #111; }
-          h2 { font-size: 16pt; font-weight: bold; margin: 0; padding: 0; text-align: center; }
-          h3 { font-size: 13pt; font-weight: bold; margin: 4px 0; text-align: center; }
-          p { margin: 4px 0; }
-          .header { text-align: center; border-bottom: 2px solid #000; padding-bottom: 8px; margin-bottom: 12px; }
-          table { width: 100%; border-collapse: collapse; margin-top: 6px; margin-bottom: 8px; }
-          th, td { border: 1px solid #444; padding: 6px; font-size: 10.5pt; text-align: left; vertical-align: top; }
-          .dotted { border-bottom: 1px dashed #777; height: 18px; margin-top: 6px; margin-bottom: 6px; }
-          .box-drawing { border: 2px dashed #999; height: 130px; text-align: center; padding-top: 50px; color: #777; margin: 8px 0; }
-        </style>
-      </head>
-      <body>
-        ${contentHtml}
-      </body>
-      </html>
-    `;
-
-    const blob = new Blob(["\ufeff" + wordDocument], { type: "application/msword;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `${schoolName}_${classLabelText}_${selectedSubjectName}_প্রশ্নপত্র.doc`.replace(/\s+/g, "_");
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
-    showToast("MS Word (.doc) ফাইল সফলভাবে প্রস্তুত হয়েছে!");
-  };
-
   // Copy Plain Text
   const handleCopy = () => {
     let secIndex = (hasSeenSubject && activeExam.seenPassage) ? 5 : 1;
@@ -722,11 +661,11 @@ ${questionsText.trim()}
     <article 
       id="exam-paper-container"
       aria-labelledby="exam-maker-heading"
-      className="bg-white rounded-3xl p-4 sm:p-8 lg:p-10 border border-slate-200 shadow-xl space-y-6 sm:space-y-8 print:p-0 print:border-none print:shadow-none w-full pb-36 md:pb-10"
+      className="bg-white rounded-3xl p-4 sm:p-8 lg:p-10 border border-slate-200 shadow-xl space-y-6 sm:space-y-8 print:p-0 print:border-none print:shadow-none w-full"
     >
-      {/* Toast Notification (positioned cleanly above mobile sticky action bar) */}
+      {/* Toast Notification (positioned cleanly above sticky footer action bar) */}
       {toastMessage && (
-        <div className="print:hidden fixed bottom-20 md:bottom-6 right-4 md:right-6 z-50 flex items-center gap-2 bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-2xl shadow-2xl border border-slate-700 animate-in fade-in slide-in-from-bottom-3 duration-300">
+        <div className="print:hidden fixed bottom-20 right-4 md:right-6 z-50 flex items-center gap-2 bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-2xl shadow-2xl border border-slate-700 animate-in fade-in slide-in-from-bottom-3 duration-300">
           <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
           <span>{toastMessage}</span>
         </div>
@@ -756,7 +695,7 @@ ${questionsText.trim()}
           </div>
         </div>
 
-        {/* Primary Action Controls (Soft-Solid 2.0: Max 1 Primary Ink CTA) */}
+        {/* Primary Authoring Controls (Answer Key & Print live in the footer bar) */}
         <div className="flex items-center gap-2 self-start lg:self-auto flex-wrap">
           <Button
             variant="tonal"
@@ -778,26 +717,6 @@ ${questionsText.trim()}
           </Button>
 
           <Button
-            variant={showAnswerKey ? "tonal" : "secondary"}
-            size="sm"
-            leftIcon={showAnswerKey ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-            onClick={() => setShowAnswerKey(!showAnswerKey)}
-            aria-pressed={showAnswerKey}
-          >
-            {showAnswerKey ? "উত্তরমালা লুকান" : "উত্তরমালা"}
-          </Button>
-
-          <Button
-            variant="secondary"
-            size="sm"
-            leftIcon={<FileDown className="w-3.5 h-3.5 text-[#006A4E]" />}
-            onClick={handleExportWord}
-            title="মাইক্রোসফট ওয়ার্ড (.doc) ফাইল ডাউনলোড করুন"
-          >
-            Word (.doc)
-          </Button>
-
-          <Button
             variant={copied ? "tonal" : "secondary"}
             size="sm"
             state={copied ? "success" : "idle"}
@@ -806,25 +725,6 @@ ${questionsText.trim()}
             onClick={handleCopy}
           >
             কপি
-          </Button>
-
-          <Button
-            variant="secondary"
-            size="sm"
-            onClick={() => handlePrint(true)}
-            title="উত্তরমালাসহ শিক্ষকের সমাধান কপি প্রিন্ট করুন"
-          >
-            + উত্তরমালাসহ প্রিন্ট
-          </Button>
-
-          <Button
-            variant="ink"
-            size="sm"
-            leftIcon={<Printer className="w-3.5 h-3.5" />}
-            onClick={() => handlePrint(false)}
-            title="শিক্ষার্থীদের জন্য পরিষ্কার প্রশ্নপত্র প্রিন্ট বা PDF করুন"
-          >
-            প্রিন্ট / PDF
           </Button>
         </div>
       </div>
@@ -2560,49 +2460,55 @@ ${questionsText.trim()}
         onExamGenerated={handleAiExamGenerated}
       />
 
-      {/* 📱 Mobile Floating Sticky Bottom Action Bar (WCAG & Mobile Ergonomics) */}
-      <nav 
-        aria-label="মোবাইল কুইক অ্যাকশন কন্ট্রোল"
-        className="md:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-slate-200/90 z-40 p-2.5 px-3 pb-[max(0.625rem,env(safe-area-inset-bottom))] flex items-center justify-between shadow-2xl gap-2 print:hidden"
+      {/* Sticky Footer Action Bar (Answer Key & Print Controls for Desktop + Mobile) */}
+      <nav
+        aria-label="প্রশ্নপত্র উত্তরমালা ও প্রিন্ট ফুটার কন্ট্রোল"
+        className="sticky bottom-3 z-40 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/90 p-2.5 sm:p-3 px-3 sm:px-4 flex flex-wrap sm:flex-nowrap items-center justify-between shadow-2xl gap-2 print:hidden"
       >
         <Button
-          variant="ink"
-          size="md"
-          leftIcon={<Printer className="w-4 h-4" />}
-          onClick={() => handlePrint(false)}
-          className="flex-1"
-          aria-label="প্রশ্নপত্র প্রিন্ট বা PDF হিসেবে সংরক্ষণ"
-        >
-          প্রিন্ট/PDF
-        </Button>
-
-        <Button
-          variant="secondary"
-          size="md"
-          leftIcon={<FileDown className="w-4 h-4 text-[#006A4E]" />}
-          onClick={handleExportWord}
-          aria-label="Microsoft Word (.doc) ফরম্যাটে ডাউনলোড"
-        >
-          Word
-        </Button>
-
-        <Button
           variant={showAnswerKey ? "tonal" : "secondary"}
-          size="md"
+          size="sm"
           leftIcon={showAnswerKey ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
           onClick={() => setShowAnswerKey(!showAnswerKey)}
           aria-label={showAnswerKey ? "উত্তরমালা লুকান" : "উত্তরমালা দেখুন"}
           aria-pressed={showAnswerKey}
+          className="order-1"
         >
-          উত্তরমালা
+          {showAnswerKey ? "উত্তরমালা লুকান" : "উত্তরমালা"}
         </Button>
+
+        <div className="order-3 sm:order-2 flex items-center gap-2 w-full sm:w-auto sm:ml-auto">
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={() => handlePrint(true)}
+            title="উত্তরমালাসহ শিক্ষকের সমাধান কপি প্রিন্ট করুন"
+            aria-label="উত্তরমালাসহ প্রিন্ট"
+            className="flex-1 sm:flex-initial whitespace-nowrap"
+          >
+            + উত্তরমালাসহ প্রিন্ট
+          </Button>
+
+          <Button
+            variant="ink"
+            size="sm"
+            leftIcon={<Printer className="w-4 h-4" />}
+            onClick={() => handlePrint(false)}
+            title="শিক্ষার্থীদের জন্য পরিষ্কার প্রশ্নপত্র প্রিন্ট বা PDF করুন"
+            aria-label="প্রশ্নপত্র প্রিন্ট বা PDF হিসেবে সংরক্ষণ"
+            className="flex-1 sm:flex-initial whitespace-nowrap"
+          >
+            প্রিন্ট / PDF
+          </Button>
+        </div>
 
         <IconButton
           icon={<ArrowUp className="w-4 h-4" />}
           ariaLabel="পৃষ্ঠার শুরুতে স্ক্রোল করুন"
           variant="secondary"
-          size="md"
+          size="sm"
           showTooltip={false}
+          className="order-2 sm:order-3"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         />
       </nav>
