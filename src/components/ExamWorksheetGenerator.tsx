@@ -56,7 +56,7 @@ const EXAM_TIME_OPTIONS = [
 ] as const;
 
 export default function ExamWorksheetGenerator() {
-  const [schoolName, setSchoolName] = useState<string>("মডেল সরকারি প্রাথমিক বিদ্যালয়");
+  const [schoolName, setSchoolName] = useState<string>("নারান্দিয়া সরকারি প্রাথমিক বিদ্যালয়");
   const [selectedClassId, setSelectedClassId] = useState<string>("class-3");
   const [selectedSubjectKey, setSelectedSubjectKey] = useState<string>("bangla");
   const [examType, setExamType] = useState<string>("১ম/২য়/৩য় প্রান্তিক সামষ্টিক মূল্যায়ন ২০২৬");
@@ -413,7 +413,7 @@ export default function ExamWorksheetGenerator() {
       breakdown: "ক + ষ",
       word: "শিক্ষক",
       sentence: "শিক্ষক আমাদের আদর্শ পথ দেখান।",
-      marks: 3
+      marks: 1
     };
     setActiveExam({ ...activeExam, yuktaborno: [...(activeExam.yuktaborno || []), newY] });
   };
@@ -2103,10 +2103,28 @@ ${questionsText.trim()}
               </div>
               <ol className="space-y-3 pl-6 list-decimal">
                 {activeExam.punctuation.map((p, idx) => (
-                  <li key={p.id || idx} className="space-y-1">
-                    <p className="font-mono text-slate-800 bg-white p-1.5 rounded border border-slate-200 inline-block">{p.unpunctuated}</p>
-                    {paperMode === "worksheet" && <div className="border-b border-dashed border-slate-400 h-5 w-full mt-1"></div>}
-                    {showAnswerKey && <p className="text-xs text-emerald-700 font-bold mt-1">সঠিক: {p.punctuated}</p>}
+                  <li key={p.id || idx} className="space-y-1.5">
+                    <p
+                      className={
+                        isEnglish
+                          ? "font-mono text-slate-800 bg-white p-1.5 rounded border border-slate-200 inline-block"
+                          : "text-slate-800 bg-white p-2.5 sm:p-3 rounded-lg border border-slate-200 block leading-relaxed whitespace-pre-line"
+                      }
+                    >
+                      {p.unpunctuated}
+                    </p>
+                    {paperMode === "worksheet" && (
+                      <div className="space-y-2 pt-1">
+                        {Array.from({ length: isEnglish ? 1 : 4 }).map((_, lineIdx) => (
+                          <div key={lineIdx} className="border-b border-dashed border-slate-400 h-5 w-full" />
+                        ))}
+                      </div>
+                    )}
+                    {showAnswerKey && (
+                      <p className="text-xs text-emerald-700 font-bold mt-1 leading-relaxed whitespace-pre-line">
+                        সঠিক: {p.punctuated}
+                      </p>
+                    )}
                   </li>
                 ))}
               </ol>
@@ -2182,7 +2200,7 @@ ${questionsText.trim()}
               <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
                 <h4 id="sec-dialogue">{questionSectionCounter++}. {isEnglish ? "Complete the conversation:" : "কথোপকথনটির খালি অংশ পূরণ করো:"}</h4>
                 <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
-                  {(activeExam.dialogue[0]?.marks || 3)} × {activeExam.dialogue.length} = {dialMarks}
+                  {(activeExam.dialogue[0]?.marks || 5)} × {activeExam.dialogue.length} = {dialMarks}
                 </span>
               </div>
               {activeExam.dialogue.map((d, idx) => (

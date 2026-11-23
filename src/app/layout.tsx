@@ -33,7 +33,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="bn" className="scroll-smooth" suppressHydrationWarning>
+    <html lang="bn" className="scroll-smooth glass-light-mode" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -47,12 +47,13 @@ export default function RootLayout({
               try {
                 var t = localStorage.getItem('pp_theme_mode');
                 if (!t && localStorage.getItem('pp_paper_mode') === 'true') t = 'paper';
+                if (!t) t = 'glass-light';
                 var root = document.documentElement;
                 root.classList.remove('paper-mode', 'glass-light-mode', 'glass-dark-mode');
                 if (t === 'paper') root.classList.add('paper-mode');
                 else if (t === 'glass-light') root.classList.add('glass-light-mode');
                 else if (t === 'glass-dark') root.classList.add('glass-dark-mode');
-                var f = localStorage.getItem('pp_active_font_id');
+                var f = localStorage.getItem('pp_active_font_id') || 'anek-bangla';
                 var s = localStorage.getItem('pp_active_font_size_id');
                 var fontMap = {
                   'hind-siliguri': "'Hind Siliguri', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",

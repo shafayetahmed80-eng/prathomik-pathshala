@@ -30,9 +30,9 @@ export const ALL_CATEGORIES_META: CategoryMeta[] = [
   { key: "whQuestions", label: "Wh-Questions তৈরি করা (Making Questions)", defaultMarks: 2, applicableSubjects: ["english"], description: "Who, What, Where ইত্যাদি দিয়ে প্রশ্ন গঠন", group: "language" },
   { key: "translation", label: "অনুবাদ (Translation: বাংলা ↔ ইংরেজি)", defaultMarks: 2, applicableSubjects: ["english"], description: "সহজ বাক্যের ইংরেজি বা বাংলা অনুবাদ", group: "language" },
   { key: "spelling", label: "বানান শুদ্ধিকরণ (Spelling Correction)", defaultMarks: 1, applicableSubjects: ["bangla", "english"], description: "ভুল বানান থেকে সঠিক বানান চিহ্নিত ও সংশোধন", group: "language" },
-  { key: "dialogue", label: "কথোপকথন বা সংলাপ পূরণ (Dialogue)", defaultMarks: 3, applicableSubjects: ["english", "bangla"], description: "দুই জনের কথোপকথনের শূন্যস্থান পূরণ", group: "language" },
+  { key: "dialogue", label: "কথোপকথন বা সংলাপ পূরণ (Dialogue)", defaultMarks: 5, applicableSubjects: ["english", "bangla"], description: "দুই জনের কথোপকথনের শূন্যস্থান পূরণ", group: "language" },
   { key: "formFillup", label: "ফরম ও কার্ড পূরণ (Form & Card Fill-up)", defaultMarks: 5, applicableSubjects: ["english", "bangla"], description: "লাইব্রেরি কার্ড বা ফরম ব্যক্তিগত তথ্য দিয়ে পূরণ", group: "language" },
-  { key: "yuktaborno", label: "যুক্তবর্ণ ভাঙা ও বাক্যে প্রয়োগ", defaultMarks: 3, applicableSubjects: ["bangla"], description: "যুক্তবর্ণ ভেঙে শব্দ ও বাক্য তৈরি", group: "language" },
+  { key: "yuktaborno", label: "যুক্তবর্ণ ভাঙা ও বাক্যে প্রয়োগ", defaultMarks: 1, applicableSubjects: ["bangla"], description: "যুক্তবর্ণ ভেঙে শব্দ ও বাক্য তৈরি", group: "language" },
   { key: "poemCompletion", label: "কবিতা ও কবির নামসহ প্রথম ৮ লাইন (Poem)", defaultMarks: 5, applicableSubjects: ["bangla", "english", "combined"], description: "কবিতা ও কবির নামসহ প্রথম ৮ লাইন (অথবা ছড়ার প্রথম ৪-৬ লাইন) মুখস্থ লেখা", group: "language" },
 
   // 🧮 গণিত বিশেষ ক্যাটাগরি (Mathematics Specialized)
@@ -187,10 +187,11 @@ export function getDefaultBlueprint(
         } else {
           // ২য় শ্রেণি (৫০ নম্বর)
           if (blueprint["poemCompletion"]) { blueprint["poemCompletion"].enabled = true; blueprint["poemCompletion"].count = 1; blueprint["poemCompletion"].marksPerQuestion = 5; } // 5
-          if (blueprint["yuktaborno"]) { blueprint["yuktaborno"].enabled = true; blueprint["yuktaborno"].count = 5; blueprint["yuktaborno"].marksPerQuestion = 2; } // 10
+          if (blueprint["yuktaborno"]) { blueprint["yuktaborno"].enabled = true; blueprint["yuktaborno"].count = 5; blueprint["yuktaborno"].marksPerQuestion = 1; } // 5
           if (blueprint["wordMeaning"]) { blueprint["wordMeaning"].enabled = true; blueprint["wordMeaning"].count = 5; blueprint["wordMeaning"].marksPerQuestion = 2; } // 10
           if (blueprint["fillInTheBlanks"]) { blueprint["fillInTheBlanks"].enabled = true; blueprint["fillInTheBlanks"].count = 5; blueprint["fillInTheBlanks"].marksPerQuestion = 1; } // 5
           if (blueprint["rearrange"]) { blueprint["rearrange"].enabled = true; blueprint["rearrange"].count = 5; blueprint["rearrange"].marksPerQuestion = 1; } // 5
+          if (blueprint["punctuation"]) { blueprint["punctuation"].enabled = true; blueprint["punctuation"].count = 1; blueprint["punctuation"].marksPerQuestion = 5; } // 5
           if (blueprint["shortQuestions"]) { blueprint["shortQuestions"].enabled = true; blueprint["shortQuestions"].count = 5; blueprint["shortQuestions"].marksPerQuestion = 2; } // 10
           if (blueprint["broadQuestions"]) { blueprint["broadQuestions"].enabled = true; blueprint["broadQuestions"].count = 1; blueprint["broadQuestions"].marksPerQuestion = 5; } // 5
         }
@@ -226,12 +227,13 @@ export function getDefaultBlueprint(
         if (blueprint["trueFalse"]) { blueprint["trueFalse"].enabled = true; blueprint["trueFalse"].count = 5; blueprint["trueFalse"].marksPerQuestion = 1; } // 5
         if (blueprint["matching"]) { blueprint["matching"].enabled = true; blueprint["matching"].count = 1; blueprint["matching"].marksPerQuestion = 5; } // 5
         if (blueprint["wordMeaning"]) { blueprint["wordMeaning"].enabled = true; blueprint["wordMeaning"].count = 5; blueprint["wordMeaning"].marksPerQuestion = 1; } // 5
-        if (blueprint["yuktaborno"]) { blueprint["yuktaborno"].enabled = true; blueprint["yuktaborno"].count = 5; blueprint["yuktaborno"].marksPerQuestion = 2; } // 10
+        if (blueprint["yuktaborno"]) { blueprint["yuktaborno"].enabled = true; blueprint["yuktaborno"].count = 5; blueprint["yuktaborno"].marksPerQuestion = 1; } // 5
         if (blueprint["oppositeWords"]) { blueprint["oppositeWords"].enabled = true; blueprint["oppositeWords"].count = 5; blueprint["oppositeWords"].marksPerQuestion = 1; } // 5
         if (blueprint["punctuation"]) { blueprint["punctuation"].enabled = true; blueprint["punctuation"].count = 1; blueprint["punctuation"].marksPerQuestion = 5; } // 5
+        if (blueprint["dialogue"]) { blueprint["dialogue"].enabled = true; blueprint["dialogue"].count = 1; blueprint["dialogue"].marksPerQuestion = 5; } // 5
         if (blueprint["shortQuestions"]) { blueprint["shortQuestions"].enabled = true; blueprint["shortQuestions"].count = 5; blueprint["shortQuestions"].marksPerQuestion = 2; } // 10
         if (blueprint["poemCompletion"]) { blueprint["poemCompletion"].enabled = true; blueprint["poemCompletion"].count = 1; blueprint["poemCompletion"].marksPerQuestion = 5; } // 5
-        if (blueprint["broadQuestions"]) { blueprint["broadQuestions"].enabled = true; blueprint["broadQuestions"].count = 1; blueprint["broadQuestions"].marksPerQuestion = 10; } // 10
+        if (blueprint["broadQuestions"]) { blueprint["broadQuestions"].enabled = true; blueprint["broadQuestions"].count = 2; blueprint["broadQuestions"].marksPerQuestion = 5; } // 10
       }
     }
   }

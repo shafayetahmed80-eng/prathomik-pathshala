@@ -350,7 +350,7 @@ export default function TeacherLessonPlanner() {
 
   // Official Metadata for Print & PDF
   const [teacherName, setTeacherName] = useState<string>("সহকারী শিক্ষক / শিক্ষিকা");
-  const [schoolName, setSchoolName] = useState<string>("মডেল সরকারি প্রাথমিক বিদ্যালয়");
+  const [schoolName, setSchoolName] = useState<string>("নারান্দিয়া সরকারি প্রাথমিক বিদ্যালয়");
   const [lessonDate, setLessonDate] = useState<string>(() => {
     try {
       return new Intl.DateTimeFormat("bn-BD", { dateStyle: "long" }).format(new Date());
