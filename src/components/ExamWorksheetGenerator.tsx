@@ -55,11 +55,33 @@ const EXAM_TIME_OPTIONS = [
   "২ ঘণ্টা ৩০ মিনিট",
 ] as const;
 
+const EXAM_TYPE_OPTIONS_BANGLA = [
+  "১ম প্রান্তিক মূল্যায়ন ২০২৬",
+  "২য় প্রান্তিক মূল্যায়ন ২০২৬",
+  "৩য় প্রান্তিক মূল্যায়ন ২০২৬",
+  "অর্ধবার্ষিক পরীক্ষা ২০২৬",
+  "বার্ষিক পরীক্ষা ২০২৬",
+  "ধারাবাহিক শিখনকালীন মূল্যায়ন ও কার্যপত্র ২০২৬",
+  "ধারাবাহিক মূল্যায়ন ও ক্লাস টেস্ট",
+  "দৈনিক অনুশীলন ওয়ার্কশিট",
+] as const;
+
+const EXAM_TYPE_OPTIONS_ENGLISH = [
+  "1st Terminal Summative Assessment 2026",
+  "2nd Terminal Summative Assessment 2026",
+  "3rd Terminal Summative Assessment 2026",
+  "Half-Yearly Examination 2026",
+  "Annual Examination 2026",
+  "Continuous Learning Assessment & Worksheet 2026",
+  "Continuous Assessment & Class Test",
+  "Daily Practice Worksheet",
+] as const;
+
 export default function ExamWorksheetGenerator() {
   const [schoolName, setSchoolName] = useState<string>("নারান্দিয়া সরকারি প্রাথমিক বিদ্যালয়");
   const [selectedClassId, setSelectedClassId] = useState<string>("class-3");
   const [selectedSubjectKey, setSelectedSubjectKey] = useState<string>("bangla");
-  const [examType, setExamType] = useState<string>("১ম/২য়/৩য় প্রান্তিক সামষ্টিক মূল্যায়ন ২০২৬");
+  const [examType, setExamType] = useState<string>("১ম প্রান্তিক মূল্যায়ন ২০২৬");
   const [examTime, setExamTime] = useState<string>("২ ঘণ্টা ৩০ মিনিট");
   const [selectedPreset, setSelectedPreset] = useState<PresetType>("nctb_summative");
   const [blueprint, setBlueprint] = useState<ExamBlueprintConfig>(() => 
@@ -125,18 +147,26 @@ export default function ExamWorksheetGenerator() {
     if (preset === "nctb_summative") {
       setExamTime(isClass1Or2 ? "১ ঘণ্টা" : "২ ঘণ্টা ৩০ মিনিট");
       setPaperMode(isClass1Or2 ? "worksheet" : "exam");
-      setExamType(prev => isClass1Or2 ? "ধারাবাহিক শিখনকালীন মূল্যায়ন ও কার্যপত্র ২০২৬" : (prev.includes("প্রান্তিক") || prev.includes("অর্ধবার্ষিক") ? prev : "১ম প্রান্তিক মূল্যায়ন ২০২৬"));
+      setExamType(prev => {
+        if (isClass1Or2) {
+          return selectedSubjectKey === "english" ? "Continuous Learning Assessment & Worksheet 2026" : "ধারাবাহিক শিখনকালীন মূল্যায়ন ও কার্যপত্র ২০২৬";
+        }
+        if (prev.includes("প্রান্তিক") || prev.includes("Terminal") || prev.includes("অর্ধবার্ষিক") || prev.includes("Half-Yearly")) {
+          return prev;
+        }
+        return selectedSubjectKey === "english" ? "1st Terminal Summative Assessment 2026" : "১ম প্রান্তিক মূল্যায়ন ২০২৬";
+      });
     } else if (preset === "class_test") {
       setExamTime(isClass1Or2 ? "৩০ মিনিট" : "২০ মিনিট");
-      setExamType("ধারাবাহিক মূল্যায়ন ও ক্লাস টেস্ট");
+      setExamType(selectedSubjectKey === "english" ? "Continuous Assessment & Class Test" : "ধারাবাহিক মূল্যায়ন ও ক্লাস টেস্ট");
     } else if (preset === "quiz") {
       setExamTime("২০ মিনিট");
-      setExamType("দৈনিক অনুশীলন ওয়ার্কশিট");
+      setExamType(selectedSubjectKey === "english" ? "Daily Practice Worksheet" : "দৈনিক অনুশীলন ওয়ার্কশিট");
     } else if (preset === "annual") {
       setExamTime("২ ঘণ্টা ৩০ মিনিট");
-      setExamType("বার্ষিক পরীক্ষা ২০২৬");
+      setExamType(selectedSubjectKey === "english" ? "Annual Examination 2026" : "বার্ষিক পরীক্ষা ২০২৬");
     } else if (preset === "custom") {
-      setExamType("কাস্টম মূল্যায়ন পরীক্ষা");
+      setExamType(selectedSubjectKey === "english" ? "Custom Assessment Examination" : "কাস্টম মূল্যায়ন পরীক্ষা");
     }
 
     const newBp = getDefaultBlueprint(selectedClassId, selectedSubjectKey, preset);
@@ -168,9 +198,12 @@ export default function ExamWorksheetGenerator() {
       setExamTime(isClass1Or2 ? "১ ঘণ্টা" : "২ ঘণ্টা ৩০ মিনিট");
       setPaperMode(isClass1Or2 ? "worksheet" : "exam");
       if (isClass1Or2) {
-        setExamType("ধারাবাহিক শিখনকালীন মূল্যায়ন ও কার্যপত্র ২০২৬");
+        setExamType(selectedSubjectKey === "english" ? "Continuous Learning Assessment & Worksheet 2026" : "ধারাবাহিক শিখনকালীন মূল্যায়ন ও কার্যপত্র ২০২৬");
       } else {
-        setExamType("১ম/২য়/৩য় প্রান্তিক সামষ্টিক মূল্যায়ন ২০২৬");
+        setExamType(prev => {
+          if (prev.includes("প্রান্তিক") || prev.includes("Terminal") || prev.includes("অর্ধবার্ষিক") || prev.includes("Half-Yearly")) return prev;
+          return selectedSubjectKey === "english" ? "1st Terminal Summative Assessment 2026" : "১ম প্রান্তিক মূল্যায়ন ২০২৬";
+        });
       }
     } else if (selectedPreset === "class_test") {
       setExamTime(isClass1Or2 ? "৩০ মিনিট" : "২০ মিনিট");
@@ -196,10 +229,28 @@ export default function ExamWorksheetGenerator() {
     setSelectedChapterIds([]);
     setSelectedLessonIds([]);
 
-    if (newSubKey === "english" && examType === "১ম/২য়/৩য় প্রান্তিক সামষ্টিক মূল্যায়ন ২০২৬") {
-      setExamType("Terminal Summative Assessment 2026");
-    } else if (newSubKey !== "english" && examType === "Terminal Summative Assessment 2026") {
-      setExamType("১ম/২য়/৩য় প্রান্তিক সামষ্টিক মূল্যায়ন ২০২৬");
+    if (newSubKey === "english") {
+      setExamType(prev => {
+        if (prev.includes("২য়") || prev.includes("2nd")) return "2nd Terminal Summative Assessment 2026";
+        if (prev.includes("৩য়") || prev.includes("3rd")) return "3rd Terminal Summative Assessment 2026";
+        if (prev.includes("অর্ধবার্ষিক") || prev.includes("Half-Yearly")) return "Half-Yearly Examination 2026";
+        if (prev.includes("বার্ষিক") || prev.includes("Annual")) return "Annual Examination 2026";
+        if (prev.includes("শিখনকালীন") || prev.includes("Continuous Learning")) return "Continuous Learning Assessment & Worksheet 2026";
+        if (prev.includes("ক্লাস টেস্ট") || prev.includes("Class Test")) return "Continuous Assessment & Class Test";
+        if (prev.includes("ওয়ার্কশিট") || prev.includes("Worksheet")) return "Daily Practice Worksheet";
+        return "1st Terminal Summative Assessment 2026";
+      });
+    } else {
+      setExamType(prev => {
+        if (prev.includes("2nd") || prev.includes("২য়")) return "২য় প্রান্তিক মূল্যায়ন ২০২৬";
+        if (prev.includes("3rd") || prev.includes("৩য়")) return "৩য় প্রান্তিক মূল্যায়ন ২০২৬";
+        if (prev.includes("Half-Yearly") || prev.includes("অর্ধবার্ষিক")) return "অর্ধবার্ষিক পরীক্ষা ২০২৬";
+        if (prev.includes("Annual") || prev.includes("বার্ষিক")) return "বার্ষিক পরীক্ষা ২০২৬";
+        if (prev.includes("Continuous Learning") || prev.includes("শিখনকালীন")) return "ধারাবাহিক শিখনকালীন মূল্যায়ন ও কার্যপত্র ২০২৬";
+        if (prev.includes("Class Test") || prev.includes("ক্লাস টেস্ট")) return "ধারাবাহিক মূল্যায়ন ও ক্লাস টেস্ট";
+        if (prev.includes("Worksheet") || prev.includes("ওয়ার্কশিট")) return "দৈনিক অনুশীলন ওয়ার্কশিট";
+        return "১ম প্রান্তিক মূল্যায়ন ২০২৬";
+      });
     }
     const newBp = getDefaultBlueprint(selectedClassId, newSubKey, selectedPreset);
     const newSeen = getDefaultSeenConfig(selectedClassId, newSubKey, selectedPreset);
@@ -258,7 +309,12 @@ export default function ExamWorksheetGenerator() {
       if (saved) {
         const parsed = JSON.parse(saved);
         if (parsed.schoolName) setSchoolName(parsed.schoolName);
-        if (parsed.examType) setExamType(parsed.examType);
+        if (parsed.examType) {
+          const cleanExamType = parsed.examType === "১ম/২য়/৩য় প্রান্তিক সামষ্টিক মূল্যায়ন ২০২৬"
+            ? "১ম প্রান্তিক মূল্যায়ন ২০২৬"
+            : parsed.examType;
+          setExamType(cleanExamType);
+        }
         if (parsed.examTime) setExamTime(String(parsed.examTime).replace(/ঘন্টা/g, "ঘণ্টা"));
         if (parsed.activeExam) setActiveExam(parsed.activeExam);
         showToast("সংরক্ষিত ড্রাফট সফলভাবে লোড করা হয়েছে!");
@@ -908,27 +964,26 @@ ${questionsText.trim()}
             onChange={(e) => {
               const val = e.target.value;
               setExamType(val);
-              if (val.includes("১ম প্রান্তিক") || val.includes("প্রান্তিক") || val.includes("অর্ধবার্ষিক")) {
-                handleApplyPreset("nctb_summative");
-              } else if (val.includes("বার্ষিক")) {
-                handleApplyPreset("annual");
-              } else if (val.includes("ক্লাস টেস্ট") || val.includes("ধারাবাহিক")) {
+              if ((val.includes("ক্লাস টেস্ট") || val.includes("Class Test")) && selectedPreset !== "class_test") {
                 handleApplyPreset("class_test");
-              } else if (val.includes("ওয়ার্কশিট") || val.includes("অনুশীলন")) {
+              } else if ((val.includes("ওয়ার্কশিট") || val.includes("Worksheet") || val.includes("অনুশীলন")) && selectedPreset !== "quiz") {
                 handleApplyPreset("quiz");
-              } else {
+              } else if ((val.includes("বার্ষিক") || val.includes("Annual")) && selectedPreset !== "annual") {
+                handleApplyPreset("annual");
+              } else if ((val.includes("প্রান্তিক") || val.includes("Terminal") || val.includes("অর্ধবার্ষিক") || val.includes("Half-Yearly")) && selectedPreset !== "nctb_summative" && selectedPreset !== "custom") {
                 handleApplyPreset("nctb_summative");
               }
             }}
             className="w-full h-10 px-3 py-2 rounded-xl border border-slate-300 bg-white text-base sm:text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
           >
-            <option value="১ম প্রান্তিক মূল্যায়ন ২০২৬">১ম প্রান্তিক মূল্যায়ন ২০২৬</option>
-            <option value="২য় প্রান্তিক মূল্যায়ন ২০২৬">২য় প্রান্তিক মূল্যায়ন ২০২৬</option>
-            <option value="৩য় প্রান্তিক মূল্যায়ন ২০২৬">৩য় প্রান্তিক মূল্যায়ন ২০২৬</option>
-            <option value="অর্ধবার্ষিক পরীক্ষা ২০২৬">অর্ধবার্ষিক পরীক্ষা ২০২৬</option>
-            <option value="বার্ষিক পরীক্ষা ২০২৬">বার্ষিক পরীক্ষা ২০২৬</option>
-            <option value="ধারাবাহিক মূল্যায়ন ও ক্লাস টেস্ট">ধারাবাহিক মূল্যায়ন ও ক্লাস টেস্ট</option>
-            <option value="দৈনিক অনুশীলন ওয়ার্কশিট">দৈনিক অনুশীলন ওয়ার্কশিট</option>
+            {!(selectedSubjectKey === "english" ? EXAM_TYPE_OPTIONS_ENGLISH : EXAM_TYPE_OPTIONS_BANGLA).includes(examType as (typeof EXAM_TYPE_OPTIONS_BANGLA)[number] & (typeof EXAM_TYPE_OPTIONS_ENGLISH)[number]) && (
+              <option value={examType}>{examType}</option>
+            )}
+            {(selectedSubjectKey === "english" ? EXAM_TYPE_OPTIONS_ENGLISH : EXAM_TYPE_OPTIONS_BANGLA).map((opt) => (
+              <option key={opt} value={opt}>
+                {opt}
+              </option>
+            ))}
           </select>
         </div>
 
