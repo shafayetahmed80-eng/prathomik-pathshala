@@ -26,6 +26,7 @@ import { NCTB_CURRICULUM_TOPICS } from "@/data/curriculumTopics";
 import { buildRichExamFromPool, buildNctb2026ExamFromPool, buildDynamicExamFromPool } from "@/data/questionPool";
 import { getNctb2026Blueprint } from "@/data/nctb2026Blueprints";
 import { getDefaultBlueprint, getDefaultSeenConfig, PresetType, calculateBlueprintTotal } from "@/data/blueprintConfig";
+import { toBnDigits } from "@/utils/bnDigits";
 import { 
   EXAM_DATABASE, 
   CLASS_SUBJECTS_MAP, 
@@ -499,6 +500,9 @@ export default function ExamWorksheetGenerator() {
   const seenTotalMarks = seenMcqMarks + seenFillMarks + seenTfMarks + seenShortMarks;
 
   const calculatedTotalMarks = (seenPassage ? seenTotalMarks : 0) + mcqMarks + fillMarks + tfMarks + matchMarks + yuktaMarks + wordMarks + shortMarks + broadMarks + rearrangeMarks + oppositeMarks + poemMarks + oneWordMarks + synonymMarks + puncMarks + whMarks + transMarks + spellMarks + dialMarks + formMarks + mentalMarks + relationMarks + placeValMarks + inWordsMarks + geomMarks + timeMeasMarks + classMarks + diffMarks + causeMarks;
+
+  // Dynamic selected marks & question count from active blueprint (always live while selecting/customizing)
+  const { totalQuestions: blueprintTotalQuestions, totalMarks: blueprintTotalMarks } = calculateBlueprintTotal(blueprint, seenConfig);
 
   const classLabelText = 
     selectedClassId === "pre-primary" ? (isEnglish ? "Pre-Primary (4+ & 5+ Combined)" : "প্রাক-প্রাথমিক (৪+ ও ৫+ সমন্বিত)") :
@@ -2480,24 +2484,51 @@ ${questionsText.trim()}
         onExamGenerated={handleAiExamGenerated}
       />
 
-      {/* Sticky Footer Action Bar (Answer Key & Print Controls for Desktop + Mobile) */}
+      {/* Sticky Footer Action Bar (Live Marks, Answer Key & Print Controls for Desktop + Mobile) */}
       <nav
         aria-label="প্রশ্নপত্র উত্তরমালা ও প্রিন্ট ফুটার কন্ট্রোল"
-        className="sticky bottom-3 z-40 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/90 p-2.5 sm:p-3 px-3 sm:px-4 flex flex-wrap sm:flex-nowrap items-center justify-between shadow-2xl gap-2 print:hidden"
+        className="sticky bottom-3 z-40 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/90 p-2.5 sm:p-3 px-3 sm:px-4 flex flex-col sm:flex-row sm:items-center justify-between shadow-2xl gap-2 print:hidden"
       >
-        <Button
-          variant={showAnswerKey ? "tonal" : "secondary"}
-          size="sm"
-          leftIcon={showAnswerKey ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-          onClick={() => setShowAnswerKey(!showAnswerKey)}
-          aria-label={showAnswerKey ? "উত্তরমালা লুকান" : "উত্তরমালা দেখুন"}
-          aria-pressed={showAnswerKey}
-          className="order-1"
-        >
-          {showAnswerKey ? "উত্তরমালা লুকান" : "উত্তরমালা"}
-        </Button>
+        <div className="flex items-center justify-between sm:justify-start gap-2 w-full sm:w-auto">
+          <div className="flex items-center gap-2 flex-wrap">
+            <Button
+              variant={showAnswerKey ? "tonal" : "secondary"}
+              size="sm"
+              leftIcon={showAnswerKey ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+              onClick={() => setShowAnswerKey(!showAnswerKey)}
+              aria-label={showAnswerKey ? "উত্তরমালা লুকান" : "উত্তরমালা দেখুন"}
+              aria-pressed={showAnswerKey}
+            >
+              {showAnswerKey ? "উত্তরমালা লুকান" : "উত্তরমালা"}
+            </Button>
 
-        <div className="order-3 sm:order-2 flex items-center gap-2 w-full sm:w-auto sm:ml-auto">
+            <div
+              data-testid="footer-selected-marks"
+              aria-live="polite"
+              className="px-2.5 py-1.5 rounded-xl bg-[#EEF8F3] border border-[#CBE5D8] text-[#00563F] text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap"
+              title="বর্তমানে নির্বাচিত প্রশ্নের মোট নম্বর ও প্রশ্ন সংখ্যা"
+            >
+              <span className="hidden sm:inline text-[#006A4E]">নির্বাচিত:</span>
+              <strong className="font-bold">{toBnDigits(blueprintTotalMarks)} নম্বর</strong>
+              <span className="text-[11px] text-[#006A4E] font-medium">
+                ({toBnDigits(blueprintTotalQuestions)}টি প্রশ্ন)
+              </span>
+            </div>
+          </div>
+
+          <span className="sm:hidden shrink-0">
+            <IconButton
+              icon={<ArrowUp className="w-4 h-4" />}
+              ariaLabel="পৃষ্ঠার শুরুতে স্ক্রোল করুন"
+              variant="secondary"
+              size="sm"
+              showTooltip={false}
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            />
+          </span>
+        </div>
+
+        <div className="flex items-center gap-2 w-full sm:w-auto sm:ml-auto">
           <Button
             variant="secondary"
             size="sm"
@@ -2520,17 +2551,18 @@ ${questionsText.trim()}
           >
             প্রিন্ট / PDF
           </Button>
-        </div>
 
-        <IconButton
-          icon={<ArrowUp className="w-4 h-4" />}
-          ariaLabel="পৃষ্ঠার শুরুতে স্ক্রোল করুন"
-          variant="secondary"
-          size="sm"
-          showTooltip={false}
-          className="order-2 sm:order-3"
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-        />
+          <span className="hidden sm:inline-flex shrink-0">
+            <IconButton
+              icon={<ArrowUp className="w-4 h-4" />}
+              ariaLabel="পৃষ্ঠার শুরুতে স্ক্রোল করুন"
+              variant="secondary"
+              size="sm"
+              showTooltip={false}
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            />
+          </span>
+        </div>
       </nav>
     </article>
   );
