@@ -2485,11 +2485,18 @@ ${questionsText.trim()}
           )}
         </div>
 
-        {/* Paper Footer for Print */}
-        <footer className="mt-8 pt-4 border-t border-slate-300 text-center text-xs text-slate-500 flex justify-between items-center print:flex">
-          <span>প্রাথমিক পাঠশালা স্মার্ট এডুকেশন পোর্টাল</span>
-          <span>পৃষ্ঠা: ১/১</span>
-          <span>{paperMode === "worksheet" ? "শিক্ষকের স্বাক্ষর: ____________" : "শুভকামনা রইল 🌟"}</span>
+        {/* Paper Footer for Print (Minimal) */}
+        <footer className="mt-4 pt-2 border-t border-slate-200 text-[10px] text-slate-400 flex justify-between items-center print:mt-3 print:pt-1.5 print:flex">
+          <span>প্রাথমিক পাঠশালা</span>
+          <span>
+            {paperMode === "worksheet"
+              ? isEnglish
+                ? "Teacher's Signature: ____________"
+                : "শিক্ষকের স্বাক্ষর: ____________"
+              : isEnglish
+              ? "— End —"
+              : "— সমাপ্ত —"}
+          </span>
         </footer>
       </section>
 
