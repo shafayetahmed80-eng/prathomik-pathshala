@@ -498,6 +498,7 @@ export default function ExamWorksheetGenerator() {
 
   // Browser Print (Student Copy vs Teacher Solution Copy)
   const handlePrint = (withAnswers: boolean = false) => {
+    setToastMessage(null);
     setPrintTeacherCopy(withAnswers);
     setTimeout(() => {
       window.print();
@@ -663,7 +664,7 @@ ${questionsText.trim()}
     >
       {/* Toast Notification (positioned cleanly above mobile sticky action bar) */}
       {toastMessage && (
-        <div className="fixed bottom-20 md:bottom-6 right-4 md:right-6 z-50 flex items-center gap-2 bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-2xl shadow-2xl border border-slate-700 animate-in fade-in slide-in-from-bottom-3 duration-300">
+        <div className="print:hidden fixed bottom-20 md:bottom-6 right-4 md:right-6 z-50 flex items-center gap-2 bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-2xl shadow-2xl border border-slate-700 animate-in fade-in slide-in-from-bottom-3 duration-300">
           <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
           <span>{toastMessage}</span>
         </div>
@@ -1202,7 +1203,9 @@ ${questionsText.trim()}
                       <li key={tf.id || idx} className="space-y-1">
                         <div className="flex items-center justify-between w-full">
                           <p className="font-semibold">{tf.statement}</p>
-                          <span className="text-slate-400 font-mono tracking-wider ml-2 shrink-0">................</span>
+                          {isEnglish && (
+                            <span className="text-slate-400 font-mono tracking-wider ml-2 shrink-0">................</span>
+                          )}
                         </div>
                         {showAnswerKey && (
                           <span className={`text-xs text-emerald-700 ${!printTeacherCopy ? "print:hidden" : ""} font-bold bg-emerald-50 px-2 py-0.5 rounded-md inline-block`}>
@@ -1510,7 +1513,9 @@ ${questionsText.trim()}
                       ) : (
                         <div className="flex items-center justify-between w-full">
                           <p className="font-semibold">{tf.statement}</p>
-                          <span className="text-slate-400 font-mono tracking-wider ml-2 shrink-0">................</span>
+                          {isEnglish && (
+                            <span className="text-slate-400 font-mono tracking-wider ml-2 shrink-0">................</span>
+                          )}
                         </div>
                       )}
 
