@@ -1244,9 +1244,6 @@ ${questionsText.trim()}
                       <li key={tf.id || idx} className="space-y-1">
                         <div className="flex items-center justify-between w-full">
                           <p className="font-semibold">{tf.statement}</p>
-                          {isEnglish && (
-                            <span className="text-slate-400 font-mono tracking-wider ml-2 shrink-0">................</span>
-                          )}
                         </div>
                         {showAnswerKey && (
                           <span className={`text-xs text-emerald-700 ${!printTeacherCopy ? "print:hidden" : ""} font-bold bg-emerald-50 px-2 py-0.5 rounded-md inline-block`}>
@@ -1572,9 +1569,6 @@ ${questionsText.trim()}
                       ) : (
                         <div className="flex items-center justify-between w-full">
                           <p className="font-semibold">{tf.statement}</p>
-                          {isEnglish && (
-                            <span className="text-slate-400 font-mono tracking-wider ml-2 shrink-0">................</span>
-                          )}
                         </div>
                       )}
 
