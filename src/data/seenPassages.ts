@@ -1123,6 +1123,7 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
       "seven",
       "February",
       "holidays",
+      "twelfth",
       "months"
     ],
     "mcq": [
@@ -2962,6 +2963,7 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
       "flowers",
       "Phool",
       "Pachan",
+      "three",
       "harmony",
       "peace"
     ],
@@ -4445,6 +4447,18 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
           "Watching cartoons"
         ],
         "answer": "Football and reading storybooks"
+      },
+      {
+        "id": "c4e-26u1-m5",
+        "marks": 1,
+        "question": "Who does Tanvir live with in Dhaka?",
+        "options": [
+          "Only his uncle",
+          "His parents and younger sister",
+          "His grandparents",
+          "His friend Raju"
+        ],
+        "answer": "His parents and younger sister"
       }
     ],
     "fillInTheBlanks": [
@@ -4471,6 +4485,12 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
         "marks": 1,
         "sentence": "Mrs. _____ Begum is their English teacher.",
         "answer": "Fatema"
+      },
+      {
+        "id": "c4e-26u1-f5",
+        "marks": 1,
+        "sentence": "Raju loves playing _____ and reading storybooks.",
+        "answer": "football"
       }
     ],
     "trueFalse": [
@@ -4501,6 +4521,13 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
         "statement": "Raju dislikes playing football.",
         "isTrue": false,
         "answer": "False"
+      },
+      {
+        "id": "c4e-26u1-t5",
+        "marks": 1,
+        "statement": "Today is Tanvir's first day in the new class.",
+        "isTrue": true,
+        "answer": "True"
       }
     ],
     "shortQuestions": [
@@ -4527,6 +4554,12 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
         "marks": 2,
         "question": "What are Raju's hobbies?",
         "answer": "Raju loves playing football and reading storybooks."
+      },
+      {
+        "id": "c4e-26u1-s5",
+        "marks": 2,
+        "question": "How did Mrs. Fatema Begum greet the students on the first day?",
+        "answer": "She welcomed them warmly and asked each student to introduce themselves."
       }
     ]
   },
@@ -4598,6 +4631,18 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
           "Dr. Mitu"
         ],
         "answer": "Dr. Anis"
+      },
+      {
+        "id": "c4e-26u5-m5",
+        "marks": 1,
+        "question": "How should we keep our fingernails according to the team?",
+        "options": [
+          "Long and painted",
+          "Short and clean",
+          "Dirty and sharp",
+          "Long and thick"
+        ],
+        "answer": "Short and clean"
       }
     ],
     "fillInTheBlanks": [
@@ -4624,6 +4669,12 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
         "marks": 1,
         "sentence": "Dr. _____ visits our school once a year.",
         "answer": "Anis"
+      },
+      {
+        "id": "c4e-26u5-f5",
+        "marks": 1,
+        "sentence": "They tell us to keep our _____ short and clean.",
+        "answer": "fingernails"
       }
     ],
     "trueFalse": [
@@ -4654,6 +4705,13 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
         "statement": "Washing hands with soap prevents diseases.",
         "isTrue": true,
         "answer": "True"
+      },
+      {
+        "id": "c4e-26u5-t5",
+        "marks": 1,
+        "statement": "Dr. Anis visits the school every week.",
+        "isTrue": false,
+        "answer": "False"
       }
     ],
     "shortQuestions": [
@@ -4680,6 +4738,12 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
         "marks": 2,
         "question": "Who trains the Little Doctor Team?",
         "answer": "Dr. Anis visits the school once a year to train the Little Doctor Team."
+      },
+      {
+        "id": "c4e-26u5-s5",
+        "marks": 2,
+        "question": "What healthy habits do the little doctors teach students?",
+        "answer": "They teach students to wash hands with soap before meals and after using the toilet, and to keep fingernails short and clean."
       }
     ]
   },
@@ -4751,6 +4815,18 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
           "She is a shopkeeper"
         ],
         "answer": "She is a doctor at the health complex"
+      },
+      {
+        "id": "c4e-26u8-m5",
+        "marks": 1,
+        "question": "When does Alvi's mother help him and Arif with their studies?",
+        "options": [
+          "In the morning",
+          "In the afternoon",
+          "In the evening",
+          "At midnight"
+        ],
+        "answer": "In the evening"
       }
     ],
     "fillInTheBlanks": [
@@ -4777,6 +4853,12 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
         "marks": 1,
         "sentence": "On weekends they visit their grandparents in the _____.",
         "answer": "village"
+      },
+      {
+        "id": "c4e-26u8-f5",
+        "marks": 1,
+        "sentence": "Alvi's father is an _____ teacher in a high school.",
+        "answer": "English"
       }
     ],
     "trueFalse": [
@@ -4807,6 +4889,13 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
         "statement": "The family visits grandparents on weekends.",
         "isTrue": true,
         "answer": "True"
+      },
+      {
+        "id": "c4e-26u8-t5",
+        "marks": 1,
+        "statement": "Alvi's family lives in Dhaka.",
+        "isTrue": false,
+        "answer": "False"
       }
     ],
     "shortQuestions": [
@@ -4833,6 +4922,12 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
         "marks": 2,
         "question": "What does the family do on weekends?",
         "answer": "On weekends, the family visits their grandparents in their village."
+      },
+      {
+        "id": "c4e-26u8-s5",
+        "marks": 2,
+        "question": "What does Alvi's father love doing?",
+        "answer": "Alvi's father loves teaching grammar and reading poems."
       }
     ]
   },
@@ -4854,7 +4949,8 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
       "noise",
       "trees",
       "rubbish",
-      "health"
+      "health",
+      "water"
     ],
     "mcq": [
       {
@@ -4904,6 +5000,18 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
           "By using more plastic"
         ],
         "answer": "By planting trees and using waste bins"
+      },
+      {
+        "id": "c4e-26u15-m5",
+        "marks": 1,
+        "question": "What kind of bags should we use instead of polythene?",
+        "options": [
+          "Plastic bags",
+          "Paper bags",
+          "Iron bags",
+          "Glass bags"
+        ],
+        "answer": "Paper bags"
       }
     ],
     "fillInTheBlanks": [
@@ -4930,6 +5038,12 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
         "marks": 1,
         "sentence": "We can protect our nature by planting more _____.",
         "answer": "trees"
+      },
+      {
+        "id": "c4e-26u15-f5",
+        "marks": 1,
+        "sentence": "We should throw _____ into waste bins.",
+        "answer": "rubbish"
       }
     ],
     "trueFalse": [
@@ -4960,6 +5074,13 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
         "statement": "A clean environment gives us good health.",
         "isTrue": true,
         "answer": "True"
+      },
+      {
+        "id": "c4e-26u15-t5",
+        "marks": 1,
+        "statement": "Using loud horns and microphones causes noise pollution.",
+        "isTrue": true,
+        "answer": "True"
       }
     ],
     "shortQuestions": [
@@ -4986,6 +5107,12 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
         "marks": 2,
         "question": "Mention two ways we can prevent pollution.",
         "answer": "We can prevent pollution by planting more trees and throwing rubbish into waste bins."
+      },
+      {
+        "id": "c4e-26u15-s5",
+        "marks": 2,
+        "question": "What causes noise pollution according to the passage?",
+        "answer": "Loud horns and microphones cause noise pollution."
       }
     ]
   },
@@ -5007,7 +5134,8 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
       "membership",
       "Shafiq",
       "history",
-      "borrowed"
+      "borrowed",
+      "librarian"
     ],
     "mcq": [
       {
@@ -5057,6 +5185,18 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
           "A comic book"
         ],
         "answer": "A book on the history of Bangladesh"
+      },
+      {
+        "id": "c5e-26u1-m5",
+        "marks": 1,
+        "question": "What kind of book did Rony borrow?",
+        "options": [
+          "History book",
+          "Science fiction book",
+          "Poetry book",
+          "Dictionary"
+        ],
+        "answer": "Science fiction book"
       }
     ],
     "fillInTheBlanks": [
@@ -5083,6 +5223,12 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
         "marks": 1,
         "sentence": "Lima filled out a _____ form to get her card.",
         "answer": "membership"
+      },
+      {
+        "id": "c5e-26u1-f5",
+        "marks": 1,
+        "sentence": "Lima borrowed a book on the _____ of Bangladesh.",
+        "answer": "history"
       }
     ],
     "trueFalse": [
@@ -5113,6 +5259,13 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
         "statement": "Books can be kept for six months.",
         "isTrue": false,
         "answer": "False"
+      },
+      {
+        "id": "c5e-26u1-t5",
+        "marks": 1,
+        "statement": "Lima and Rony were happy to become library members.",
+        "isTrue": true,
+        "answer": "True"
       }
     ],
     "shortQuestions": [
@@ -5139,6 +5292,12 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
         "marks": 2,
         "question": "Which books did Lima and Rony choose?",
         "answer": "Lima chose a book on Bangladesh history, while Rony chose a science fiction book."
+      },
+      {
+        "id": "c5e-26u1-s5",
+        "marks": 2,
+        "question": "How did Mr. Shafiq welcome Lima and Rony?",
+        "answer": "Mr. Shafiq welcomed them warmly and explained the library rules."
       }
     ]
   },
@@ -5210,6 +5369,18 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
           "Kangaroo"
         ],
         "answer": "Royal Bengal Tiger"
+      },
+      {
+        "id": "c5e-26u7-m5",
+        "marks": 1,
+        "question": "What do many local people collect from the Sundarbans?",
+        "options": [
+          "Gold and silver",
+          "Honey, fish, and Golpata",
+          "Coal and oil",
+          "Apples and grapes"
+        ],
+        "answer": "Honey, fish, and Golpata"
       }
     ],
     "fillInTheBlanks": [
@@ -5236,6 +5407,12 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
         "marks": 1,
         "sentence": "In 1997, _____ declared it a World Heritage Site.",
         "answer": "UNESCO"
+      },
+      {
+        "id": "c5e-26u7-f5",
+        "marks": 1,
+        "sentence": "We must _____ the Sundarbans from deforestation and poachers.",
+        "answer": "protect"
       }
     ],
     "trueFalse": [
@@ -5266,6 +5443,13 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
         "statement": "We should destroy the forest for building factories.",
         "isTrue": false,
         "answer": "False"
+      },
+      {
+        "id": "c5e-26u7-t5",
+        "marks": 1,
+        "statement": "The Sundarbans is crisscrossed by tidal rivers, canals, and streams.",
+        "isTrue": true,
+        "answer": "True"
       }
     ],
     "shortQuestions": [
@@ -5292,6 +5476,12 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
         "marks": 2,
         "question": "Why must we protect the Sundarbans?",
         "answer": "We must protect it to preserve its unique biodiversity, prevent climate disaster, and save endangered wildlife."
+      },
+      {
+        "id": "c5e-26u7-s5",
+        "marks": 2,
+        "question": "How do local people depend on the Sundarbans for their livelihood?",
+        "answer": "Many local people depend on the forest for collecting honey, fish, and Golpata."
       }
     ]
   },
@@ -5313,7 +5503,9 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
       "sturdy",
       "house",
       "stump",
-      "selflessly"
+      "selflessly",
+      "boy",
+      "apples"
     ],
     "mcq": [
       {
@@ -5363,6 +5555,18 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
           "Delicious food"
         ],
         "answer": "Its quiet stump to sit and rest"
+      },
+      {
+        "id": "c5e-26u16-m5",
+        "marks": 1,
+        "question": "What did the little boy do with the tree's branches as a child?",
+        "options": [
+          "Burned them",
+          "Swung from them",
+          "Sold them",
+          "Painted them"
+        ],
+        "answer": "Swung from them"
       }
     ],
     "fillInTheBlanks": [
@@ -5389,6 +5593,12 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
         "marks": 1,
         "sentence": "The old man sat on the tree's _____ to rest.",
         "answer": "stump"
+      },
+      {
+        "id": "c5e-26u16-f5",
+        "marks": 1,
+        "sentence": "The tree gave gifts _____ to the boy it loved.",
+        "answer": "selflessly"
       }
     ],
     "trueFalse": [
@@ -5419,6 +5629,13 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
         "statement": "The tree was happy giving selflessly.",
         "isTrue": true,
         "answer": "True"
+      },
+      {
+        "id": "c5e-26u16-t5",
+        "marks": 1,
+        "statement": "At the end, the old man sat on the tree's stump to rest.",
+        "isTrue": true,
+        "answer": "True"
       }
     ],
     "shortQuestions": [
@@ -5445,6 +5662,12 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
         "marks": 2,
         "question": "What moral lesson does the story teach us?",
         "answer": "It teaches us unconditional love, selflessness, and the generous gifts that nature provides us."
+      },
+      {
+        "id": "c5e-26u16-s5",
+        "marks": 2,
+        "question": "Why did the old man need the tree's stump at the end?",
+        "answer": "Because he was old and tired and needed a quiet place to sit and rest."
       }
     ]
   },
@@ -5466,7 +5689,8 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
       "threads",
       "Jasimuddin",
       "motifs",
-      "handicrafts"
+      "handicrafts",
+      "pattern"
     ],
     "mcq": [
       {
@@ -5516,6 +5740,18 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
           "Robots and computers"
         ],
         "answer": "Flowers, birds, and village life"
+      },
+      {
+        "id": "c5e-26u18-m5",
+        "marks": 1,
+        "question": "Where do rural women usually sit together to sew Nakshi Kantha?",
+        "options": [
+          "In factories",
+          "In courtyards",
+          "In markets",
+          "On boats"
+        ],
+        "answer": "In courtyards"
       }
     ],
     "fillInTheBlanks": [
@@ -5542,6 +5778,12 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
         "marks": 1,
         "sentence": "Nakshi Kanthas are exported as precious cultural _____.",
         "answer": "handicrafts"
+      },
+      {
+        "id": "c5e-26u18-f5",
+        "marks": 1,
+        "sentence": "Rural women sew intricate designs depicting flowers, birds, and folk _____.",
+        "answer": "motifs"
       }
     ],
     "trueFalse": [
@@ -5572,6 +5814,13 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
         "statement": "Nakshi Kanthas are only known inside Bangladesh.",
         "isTrue": false,
         "answer": "False"
+      },
+      {
+        "id": "c5e-26u18-t5",
+        "marks": 1,
+        "statement": "Women often sew Nakshi Kanthas on rainy afternoons.",
+        "isTrue": true,
+        "answer": "True"
       }
     ],
     "shortQuestions": [
@@ -5598,6 +5847,12 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
         "marks": 2,
         "question": "What designs are usually seen on Nakshi Kanthas?",
         "answer": "Designs of flowers, birds, foliage, rural scenes, and traditional folk motifs are commonly depicted."
+      },
+      {
+        "id": "c5e-26u18-s5",
+        "marks": 2,
+        "question": "Why are Nakshi Kanthas exported worldwide today?",
+        "answer": "They are cherished and exported worldwide as precious traditional cultural handicrafts."
       }
     ]
   },
@@ -6575,7 +6830,8 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
       "skipping",
       "whistle",
       "luck",
-      "sunny"
+      "sunny",
+      "race"
     ],
     "mcq": [
       {
@@ -6726,6 +6982,18 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
         "marks": 2,
         "question": "Why do students look excited on annual sports day?",
         "answer": "Because they enjoy taking part in races and cheering for their friends."
+      },
+      {
+        "id": "c4e26u4-s4",
+        "marks": 2,
+        "question": "What do teachers do during the sports events?",
+        "answer": "Teachers blow the whistle and cheer for all participants."
+      },
+      {
+        "id": "c4e26u4-s5",
+        "marks": 2,
+        "question": "What did Ripa wish Rahat before his race?",
+        "answer": "Ripa wished Rahat good luck before his race began."
       }
     ]
   },
@@ -6747,7 +7015,10 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
       "watering pot",
       "seeds",
       "weeds",
-      "soil"
+      "soil",
+      "fresh",
+      "watering",
+      "flower"
     ],
     "mcq": [
       {
@@ -6898,6 +7169,18 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
         "marks": 2,
         "question": "How do you take care of your garden every morning?",
         "answer": "By removing weeds, digging soil gently, and watering the plants."
+      },
+      {
+        "id": "c4e26u9-s4",
+        "marks": 2,
+        "question": "Where is the garden located and why does the speaker love gardening?",
+        "answer": "It is in front of the house, and the speaker loves it because plants make surroundings green and fresh."
+      },
+      {
+        "id": "c4e26u9-s5",
+        "marks": 2,
+        "question": "What gives great joy to the gardener?",
+        "answer": "Seeing blooming flowers in the garden gives great joy."
       }
     ]
   },
@@ -6919,7 +7202,9 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
       "Sylhet",
       "tea",
       "Cox's Bazar",
-      "beach"
+      "beach",
+      "domes",
+      "winter"
     ],
     "mcq": [
       {
@@ -7070,6 +7355,18 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
         "marks": 2,
         "question": "What natural wonders can tourists see in Sylhet and Cox's Bazar?",
         "answer": "Green tea gardens in Sylhet and the longest natural sea beach in Cox's Bazar."
+      },
+      {
+        "id": "c4e26u11-s4",
+        "marks": 2,
+        "question": "When did the speaker go on the holiday trip and with whom?",
+        "answer": "The speaker went on the holiday trip last winter with their family."
+      },
+      {
+        "id": "c4e26u11-s5",
+        "marks": 2,
+        "question": "What did the family enjoy at Cox's Bazar?",
+        "answer": "They enjoyed the sunset at Cox's Bazar, the longest natural sea beach in the world."
       }
     ]
   },
@@ -7091,7 +7388,9 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
       "After that",
       "Finally",
       "stalls",
-      "storybooks"
+      "storybooks",
+      "book",
+      "poetry"
     ],
     "mcq": [
       {
@@ -7242,6 +7541,18 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
         "marks": 2,
         "question": "What would they do after visiting the children's corner?",
         "answer": "Each friend would buy two storybooks and then share snacks together."
+      },
+      {
+        "id": "c4e26u13-s4",
+        "marks": 2,
+        "question": "Where and when did Rajib and his friends plan to meet?",
+        "answer": "They planned to meet at the school gate at 3:00 PM."
+      },
+      {
+        "id": "c4e26u13-s5",
+        "marks": 2,
+        "question": "When did they plan to return home?",
+        "answer": "They planned to return home safely before evening."
       }
     ]
   },
@@ -7263,7 +7574,10 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
       "Chitwan",
       "Kathmandu",
       "rhinos",
-      "temples"
+      "temples",
+      "Daulagiri",
+      "Phewa",
+      "snowy"
     ],
     "mcq": [
       {
@@ -7414,6 +7728,18 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
         "marks": 2,
         "question": "Why do tourists visit Kathmandu and Pokhara?",
         "answer": "Tourists visit Kathmandu for its old palaces and temples, and Pokhara for beautiful Phewa Lake."
+      },
+      {
+        "id": "c4e26u17-s4",
+        "marks": 2,
+        "question": "Where is Nepal located and what is it famously called?",
+        "answer": "Nepal is our neighbouring country in South Asia, famously called the Land of Mountains."
+      },
+      {
+        "id": "c4e26u17-s5",
+        "marks": 2,
+        "question": "What do tourists enjoy at Phewa Lake in Pokhara?",
+        "answer": "Tourists enjoy calm waters reflecting the snowy mountain peaks."
       }
     ]
   },
@@ -7435,7 +7761,9 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
       "flock",
       "spades",
       "compost",
-      "fertile"
+      "fertile",
+      "set",
+      "weeds"
     ],
     "mcq": [
       {
@@ -7586,6 +7914,18 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
         "marks": 2,
         "question": "How do the students keep the soil fertile and the plants healthy?",
         "answer": "They water the plants, remove weeds regularly, and add compost to the soil."
+      },
+      {
+        "id": "c5e26u2-s4",
+        "marks": 2,
+        "question": "Where is the school garden situated and what encloses it?",
+        "answer": "It is in front of the big playground and is enclosed by a fence."
+      },
+      {
+        "id": "c5e26u2-s5",
+        "marks": 2,
+        "question": "Which living creatures are seen in and around the garden?",
+        "answer": "A swarm of butterflies, a group of frogs in a ditch, and a flock of birds on nearby trees."
       }
     ]
   },
@@ -7607,7 +7947,11 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
       "Zainul Abedin",
       "Solakia",
       "13 upazilas",
-      "folk"
+      "folk",
+      "northeastern",
+      "2,688",
+      "Gitika",
+      "Zainul"
     ],
     "mcq": [
       {
@@ -7758,6 +8102,18 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
         "marks": 2,
         "question": "What is Solakia and where is it located?",
         "answer": "Solakia is the largest Eidgah in the country, located in Kishoreganj Sadar."
+      },
+      {
+        "id": "c5e26u4-s4",
+        "marks": 2,
+        "question": "What is the total area and administrative division of Kishoreganj?",
+        "answer": "It covers 2,688 square kilometres and has 8 municipalities and 13 upazilas."
+      },
+      {
+        "id": "c5e26u4-s5",
+        "marks": 2,
+        "question": "How did Kishoreganj enrich Bangla folk literature?",
+        "answer": "Through the traditional ballads of Maimansingha Gitika and its famous poets and writers."
       }
     ]
   },
@@ -7779,7 +8135,10 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
       "nasi goreng",
       "Indonesian",
       "Shahin",
-      "Intan"
+      "Intan",
+      "sunny",
+      "nasi",
+      "Independence"
     ],
     "mcq": [
       {
@@ -7930,6 +8289,18 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
         "marks": 2,
         "question": "What language do people speak in Indonesia?",
         "answer": "Their national language is Indonesian, and many people also speak local languages."
+      },
+      {
+        "id": "c5e26u6-s4",
+        "marks": 2,
+        "question": "Who wrote the email about Indonesia and what is its capital city?",
+        "answer": "Intan wrote the email to Shahin, and the capital city of Indonesia is Jakarta."
+      },
+      {
+        "id": "c5e26u6-s5",
+        "marks": 2,
+        "question": "Which festivals do people in Indonesia celebrate joyfully?",
+        "answer": "People joyfully celebrate festivals such as Eid-ul-Fitr and Independence Day."
       }
     ]
   },
@@ -7951,7 +8322,11 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
       "Mr. Kamal",
       "9 a.m.",
       "documentary",
-      "galleries"
+      "galleries",
+      "registration",
+      "9",
+      "Kamal",
+      "letters"
     ],
     "mcq": [
       {
@@ -8102,6 +8477,18 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
         "marks": 2,
         "question": "How did the documentary affect Farhana and her classmates?",
         "answer": "The bravery, patriotism, and sacrifice of the freedom fighters deeply inspired them."
+      },
+      {
+        "id": "c5e26u8-s4",
+        "marks": 2,
+        "question": "Who accompanied the students from school and who guided them at the museum?",
+        "answer": "Their class teacher Mr. Khan accompanied them, and Mr. Kamal guided them at the museum."
+      },
+      {
+        "id": "c5e26u8-s5",
+        "marks": 2,
+        "question": "What did the students do first before entering the galleries?",
+        "answer": "First, they watched a short documentary showing the bravery of the freedom fighters."
       }
     ]
   },
@@ -8123,7 +8510,8 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
       "grumpy",
       "sleep",
       "permission",
-      "outdoors"
+      "outdoors",
+      "stories"
     ],
     "mcq": [
       {
@@ -8274,6 +8662,18 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
         "marks": 2,
         "question": "How did the family make their home full of joy again?",
         "answer": "The twins stopped using the tablet without permission, played outdoors, and shared family stories every weekend."
+      },
+      {
+        "id": "c5e26u13-s4",
+        "marks": 2,
+        "question": "Which sports did Naima and Masuk enjoy before getting the tablet?",
+        "answer": "Naima loved playing badminton and Masuk loved playing football."
+      },
+      {
+        "id": "c5e26u13-s5",
+        "marks": 2,
+        "question": "What did the twins promise after their father explained the harm of screens?",
+        "answer": "They felt ashamed and promised never to use the tablet without permission."
       }
     ]
   },
@@ -8295,7 +8695,10 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
       "crest",
       "grandparents",
       "teacher",
-      "special needs"
+      "special needs",
+      "front",
+      "Anita",
+      "special"
     ],
     "mcq": [
       {
@@ -8446,6 +8849,18 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
         "marks": 2,
         "question": "What is Lipi's dream for the future?",
         "answer": "Inspired by Ms. Anita, she wants to become a teacher and establish a school for local children."
+      },
+      {
+        "id": "c5e26u14-s4",
+        "marks": 2,
+        "question": "Who does Lipi live with and how does she move around?",
+        "answer": "Lipi lives with her grandparents in a small village and moves around using a wheelchair."
+      },
+      {
+        "id": "c5e26u14-s5",
+        "marks": 2,
+        "question": "What activities does Lipi enjoy at school?",
+        "answer": "Lipi loves drawing, listening to stories, and playing chess."
       }
     ]
   },
@@ -8467,7 +8882,8 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
       "storm",
       "zipped",
       "gently",
-      "warm"
+      "warm",
+      "force"
     ],
     "mcq": [
       {
@@ -8618,6 +9034,18 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
         "marks": 2,
         "question": "How did the Sun succeed where the Wind failed?",
         "answer": "The Sun gently cleared the clouds and warmed the air so the man took off his jacket willingly."
+      },
+      {
+        "id": "c5e26u19-s4",
+        "marks": 2,
+        "question": "What did the Wind boast about before the contest?",
+        "answer": "The Wind boasted that he could blow trees to the ground, push ships across oceans, and create tornadoes."
+      },
+      {
+        "id": "c5e26u19-s5",
+        "marks": 2,
+        "question": "What moral lesson does the story of the Wind and the Sun teach?",
+        "answer": "It teaches that kindness and gentleness succeed better than harsh force."
       }
     ]
   }

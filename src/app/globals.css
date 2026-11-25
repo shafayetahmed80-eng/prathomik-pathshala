@@ -604,19 +604,55 @@ html.glass-dark-mode .min-h-screen {
 }
 
 html.glass-dark-mode header[data-site-header="true"] {
-  background-color: rgba(23, 39, 45, 0.85) !important;
+  background-color: rgba(20, 34, 40, 0.94) !important;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-color: rgba(198, 208, 207, 0.20) !important;
-  box-shadow: inset 0 -1px 0 rgba(208, 182, 121, 0.18), 0 8px 24px -12px rgba(0, 0, 0, 0.45) !important;
+  border-color: rgba(198, 208, 207, 0.24) !important;
+  box-shadow: inset 0 -1px 0 rgba(208, 182, 121, 0.20), 0 8px 24px -12px rgba(0, 0, 0, 0.55) !important;
+}
+
+html.glass-dark-mode header[data-site-header="true"] h1 {
+  color: #f8fafc !important;
+}
+
+html.glass-dark-mode header[data-site-header="true"] p {
+  color: #cbd5e1 !important;
+}
+
+html.glass-dark-mode header[data-site-header="true"] nav a:not(.text-white) {
+  color: #e2e8f0 !important;
+}
+
+html.glass-dark-mode header[data-site-header="true"] nav a:not(.text-white):hover {
+  color: #ffffff !important;
+  background-color: rgba(49, 77, 87, 0.92) !important;
+}
+
+html.glass-dark-mode header[data-site-header="true"] nav a.bg-\[\#0F172A\] {
+  background-color: #0369a1 !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(3, 105, 161, 0.45) !important;
 }
 
 html.glass-dark-mode footer[data-site-footer="true"] {
-  background-color: rgba(21, 36, 42, 0.90) !important;
+  background-color: rgba(19, 32, 38, 0.96) !important;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-color: rgba(198, 152, 92, 0.28) !important;
+  border-color: rgba(198, 152, 92, 0.30) !important;
   color: #e2e8f0 !important;
+}
+
+html.glass-dark-mode footer[data-site-footer="true"] .text-slate-900 {
+  color: #f8fafc !important;
+}
+
+html.glass-dark-mode footer[data-site-footer="true"] .text-slate-600,
+html.glass-dark-mode footer[data-site-footer="true"] .text-slate-500 {
+  color: #cbd5e1 !important;
+}
+
+html.glass-dark-mode footer[data-site-footer="true"] .text-slate-400 {
+  color: #94a3b8 !important;
 }
 
 /* Primary elevated glass cards & modals */
@@ -891,7 +927,8 @@ html.glass-dark-mode .hover\:bg-pink-100:hover {
   background-color: rgba(244, 63, 94, 0.28) !important;
 }
 
-html.glass-dark-mode .hover\:text-slate-900:hover {
+html.glass-dark-mode .hover\:text-slate-900:hover,
+html.glass-dark-mode .hover\:text-slate-950:hover {
   color: #ffffff !important;
 }
 
@@ -1160,8 +1197,15 @@ canvas[data-bornomala-ink="true"] {
 
 /* Protect Footer 4-Theme Mini Swatches */
 html.glass-dark-mode [data-theme-switcher="true"] {
-  background-color: rgba(18, 30, 35, 0.85) !important;
-  border-color: rgba(198, 208, 207, 0.22) !important;
+  background-color: rgba(18, 30, 35, 0.90) !important;
+  border-color: rgba(198, 208, 207, 0.24) !important;
+}
+html.glass-dark-mode [data-theme-switcher="true"] [data-theme-option][aria-checked="false"] {
+  color: #cbd5e1 !important;
+}
+html.glass-dark-mode [data-theme-switcher="true"] [data-theme-option][aria-checked="false"]:hover {
+  color: #ffffff !important;
+  background-color: rgba(49, 77, 87, 0.90) !important;
 }
 html.glass-dark-mode [data-theme-switcher="true"] [data-theme-option="glass-light"][aria-checked="true"] {
   background-color: #d5e1e4 !important;

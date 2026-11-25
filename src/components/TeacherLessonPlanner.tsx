@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import {
   Sparkles,
   Printer,
@@ -340,6 +340,20 @@ function buildCurriculumLessonPlan(gradeId: string, subject: string, customTopic
   };
 }
 
+const noopSubscribe = () => () => {};
+let cachedTodayBnDate: string | null = null;
+function getClientTodayBnDate(): string {
+  if (cachedTodayBnDate === null) {
+    try {
+      cachedTodayBnDate = new Intl.DateTimeFormat("bn-BD", { dateStyle: "long" }).format(new Date());
+    } catch {
+      cachedTodayBnDate = "১৮ নভেম্বর ২০২৬";
+    }
+  }
+  return cachedTodayBnDate;
+}
+const getServerDefaultDate = (): string => "আজকের তারিখ";
+
 export default function TeacherLessonPlanner() {
   const [selectedGrade, setSelectedGrade] = useState<string>("class-3");
   const [selectedSubject, setSelectedSubject] = useState<string>("গণিত");
@@ -351,13 +365,13 @@ export default function TeacherLessonPlanner() {
   // Official Metadata for Print & PDF
   const [teacherName, setTeacherName] = useState<string>("সহকারী শিক্ষক / শিক্ষিকা");
   const [schoolName, setSchoolName] = useState<string>("নারান্দিয়া সরকারি প্রাথমিক বিদ্যালয়");
-  const [lessonDate, setLessonDate] = useState<string>(() => {
-    try {
-      return new Intl.DateTimeFormat("bn-BD", { dateStyle: "long" }).format(new Date());
-    } catch {
-      return "১৮ নভেম্বর ২০২৬";
-    }
-  });
+  const defaultLessonDate = useSyncExternalStore(
+    noopSubscribe,
+    getClientTodayBnDate,
+    getServerDefaultDate
+  );
+  const [customLessonDate, setCustomLessonDate] = useState<string | null>(null);
+  const lessonDate = customLessonDate ?? defaultLessonDate;
   const [period, setPeriod] = useState<string>("২য় পিরিয়ড");
   const [showMetadataEditor, setShowMetadataEditor] = useState<boolean>(false);
   const [isTableView, setIsTableView] = useState<boolean>(false);
@@ -601,7 +615,7 @@ ${currentPlan.homework}
                 <input
                   type="text"
                   value={lessonDate}
-                  onChange={(e) => setLessonDate(e.target.value)}
+                  onChange={(e) => setCustomLessonDate(e.target.value)}
                   className="w-full px-3 py-2.5 min-h-[44px] rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#006A4E]"
                 />
               </div>
@@ -657,7 +671,7 @@ ${currentPlan.homework}
             </div>
             <div>
               <span className="text-slate-500 block text-[10px] font-bold">তারিখ ও সময়:</span>
-              <span className="text-slate-900 font-bold text-xs">{lessonDate} • {period} ({currentPlan.duration})</span>
+              <span className="text-slate-900 font-bold text-xs">{lessonDate || "আজকের তারিখ"} • {period} ({currentPlan.duration})</span>
             </div>
           </div>
         </div>
@@ -803,7 +817,7 @@ ${currentPlan.homework}
           <div className="space-y-1.5 min-w-0">
             <div className="w-full max-w-[14rem] mx-auto border-b border-dashed border-slate-800 pb-1" />
             <span className="block text-slate-900">শ্রেণি শিক্ষক / বিষয় শিক্ষকের স্বাক্ষর</span>
-            <span className="text-[11px] text-slate-600 font-normal">তারিখ: {lessonDate}</span>
+            <span className="text-[11px] text-slate-600 font-normal">তারিখ: {lessonDate || "আজকের তারিখ"}</span>
           </div>
           <div className="space-y-1.5 min-w-0">
             <div className="w-full max-w-[14rem] mx-auto border-b border-dashed border-slate-800 pb-1" />

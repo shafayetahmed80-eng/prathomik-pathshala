@@ -9735,14 +9735,14 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c1m-ex-m1b",
         "chapterId": "c1-m-u1",
         "lessonId": "c1-m-u1-l1",
-        "question": "‘তুলনা করি’ অধ্যায়ের একটি সঠিক হিসাব: ১+২ — উত্তর কোনটি?",
+        "question": "একটি হাতি ও একটি বিড়ালের মধ্যে কোন প্রাণীটি আকারে ছোটো?",
         "options": [
-          "ছোটো",
-          "ভারী",
-          "সাদা",
-          "গোল"
+          "হাতি",
+          "বিড়াল",
+          "গরু",
+          "ঘোড়া"
         ],
-        "answer": "ছোটো",
+        "answer": "বিড়াল",
         "marks": 1
       },
       {
@@ -9763,14 +9763,14 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c1m-ex-m2b",
         "chapterId": "c1-m-u2",
         "lessonId": "c1-m-u2-l1",
-        "question": "‘গণনা’ অধ্যায়ের একটি সঠিক হিসাব: ৫টি — উত্তর কোনটি?",
+        "question": "এক হাতে কয়টি আঙুল থাকে?",
         "options": [
-          "৪",
-          "৫",
-          "৬",
-          "৩"
+          "৪টি",
+          "৫টি",
+          "৬টি",
+          "১০টি"
         ],
-        "answer": "৫",
+        "answer": "৫টি",
         "marks": 1
       },
       {
@@ -9791,14 +9791,14 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c1m-ex-m3b",
         "chapterId": "c1-m-u3",
         "lessonId": "c1-m-u3-l1",
-        "question": "‘সংখ্যা (১ থেকে ১০)’ অধ্যায়ের একটি সঠিক হিসাব: ৭ — উত্তর কোনটি?",
+        "question": "৪-এর ঠিক পরের সংখ্যাটি কোনটি?",
         "options": [
+          "৩",
           "৫",
-          "৭",
-          "৯",
-          "১০"
+          "৬",
+          "৮"
         ],
-        "answer": "৭",
+        "answer": "৫",
         "marks": 1
       },
       {
@@ -9819,14 +9819,14 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c1m-ex-m4b",
         "chapterId": "c1-m-u4",
         "lessonId": "c1-m-u4-l1",
-        "question": "‘যোগের ধারণা’ অধ্যায়ের একটি সঠিক হিসাব: ৭ — উত্তর কোনটি?",
+        "question": "৫টি ফুল ও ২টি ফুল একসাথে করলে মোট কয়টি ফুল হয়?",
         "options": [
-          "৫",
-          "৬",
-          "৭",
-          "৮"
+          "৬টি",
+          "৭টি",
+          "৮টি",
+          "৩টি"
         ],
-        "answer": "৭",
+        "answer": "৭টি",
         "marks": 1
       },
       {
@@ -9847,14 +9847,14 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c1m-ex-m5b",
         "chapterId": "c1-m-u5",
         "lessonId": "c1-m-u5-l1",
-        "question": "‘বিয়োগের ধারণা’ অধ্যায়ের একটি সঠিক হিসাব: ৫ — উত্তর কোনটি?",
+        "question": "৮টি পেন্সিল থেকে ৩টি পেন্সিল সরিয়ে নিলে আর কয়টি থাকে?",
         "options": [
-          "৩",
-          "৪",
-          "৫",
-          "৬"
+          "৪টি",
+          "৫টি",
+          "৬টি",
+          "১১টি"
         ],
-        "answer": "৫",
+        "answer": "৫টি",
         "marks": 1
       },
       {
@@ -9875,14 +9875,14 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c1m-ex-m6b",
         "chapterId": "c1-m-u6",
         "lessonId": "c1-m-u6-l1",
-        "question": "‘সংখ্যা : ১১ থেকে ২০’ অধ্যায়ের একটি সঠিক হিসাব: ১৬ — উত্তর কোনটি?",
+        "question": "১৯-এর ঠিক আগের সংখ্যাটি কোনটি?",
         "options": [
-          "১৪",
-          "১৬",
           "১৭",
-          "১২"
+          "১৮",
+          "২০",
+          "১৬"
         ],
-        "answer": "১৬",
+        "answer": "১৮",
         "marks": 1
       },
       {
@@ -9903,14 +9903,14 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c1m-ex-m7b",
         "chapterId": "c1-m-u7",
         "lessonId": "c1-m-u7-l1",
-        "question": "‘যোগ (১১ থেকে ২০)’ অধ্যায়ের একটি সঠিক হিসাব: ১৬ — উত্তর কোনটি?",
+        "question": "১২ + ৭ = কত?",
         "options": [
-          "১৪",
-          "১৫",
-          "১৬",
-          "১৭"
+          "১৭",
+          "১৮",
+          "১৯",
+          "২০"
         ],
-        "answer": "১৬",
+        "answer": "১৯",
         "marks": 1
       },
       {
@@ -9931,14 +9931,14 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c1m-ex-m8b",
         "chapterId": "c1-m-u8",
         "lessonId": "c1-m-u8-l1",
-        "question": "‘বিয়োগ (১১ থেকে ২০)’ অধ্যায়ের একটি সঠিক হিসাব: ১৩ — উত্তর কোনটি?",
+        "question": "১৬ - ৪ = কত?",
         "options": [
+          "১১",
           "১২",
           "১৩",
-          "১৪",
-          "১৫"
+          "২০"
         ],
-        "answer": "১৩",
+        "answer": "১২",
         "marks": 1
       },
       {
@@ -9959,14 +9959,14 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c1m-ex-m9b",
         "chapterId": "c1-m-u9",
         "lessonId": "c1-m-u9-l1",
-        "question": "‘সংখ্যা (২১ থেকে ৪০)’ অধ্যায়ের একটি সঠিক হিসাব: ৩০ — উত্তর কোনটি?",
+        "question": "৩৫-এর ঠিক পরের সংখ্যা কোনটি?",
         "options": [
-          "২৮",
-          "৩০",
-          "৩১",
-          "৩৯"
+          "৩৪",
+          "৩৬",
+          "৩৭",
+          "২৫"
         ],
-        "answer": "৩০",
+        "answer": "৩৬",
         "marks": 1
       },
       {
@@ -9987,14 +9987,14 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c1m-ex-m10b",
         "chapterId": "c1-m-u10",
         "lessonId": "c1-m-u10-l1",
-        "question": "‘স্থানীয় মান’ অধ্যায়ের একটি সঠিক হিসাব: ২০ — উত্তর কোনটি?",
+        "question": "৩৪ সংখ্যাটিতে কয়টি দশ ও কয়টি একক আছে?",
         "options": [
-          "২টি দশ বা ২০",
-          "২টি একক",
-          "৫টি দশ",
-          "১০"
+          "৩টি দশ ও ৪টি একক",
+          "৪টি দশ ও ৩টি একক",
+          "৩টি একক",
+          "৭টি দশ"
         ],
-        "answer": "২টি দশ বা ২০",
+        "answer": "৩টি দশ ও ৪টি একক",
         "marks": 1
       },
       {
@@ -10015,14 +10015,14 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c1m-ex-m11b",
         "chapterId": "c1-m-u11",
         "lessonId": "c1-m-u11-l1",
-        "question": "‘নিজে করি (১)’ অধ্যায়ের একটি সঠিক হিসাব: ১২ — উত্তর কোনটি?",
+        "question": "৮ + ৭ - ৪ = কত?",
         "options": [
           "১০",
           "১১",
           "১২",
-          "১৪"
+          "১৫"
         ],
-        "answer": "১২",
+        "answer": "১১",
         "marks": 1
       },
       {
@@ -10043,14 +10043,14 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c1m-ex-m12b",
         "chapterId": "c1-m-u12",
         "lessonId": "c1-m-u12-l1",
-        "question": "‘জ্যামিতি’ অধ্যায়ের একটি সঠিক হিসাব: ৩টি — উত্তর কোনটি?",
+        "question": "একটি ত্রিভুজের কয়টি বাহু (পাশ) থাকে?",
         "options": [
-          "গোল",
-          "তিনকোনা (ত্রিভুজ)",
-          "চারকোনা",
-          "তারা"
+          "২টি",
+          "৩টি",
+          "৪টি",
+          "৫টি"
         ],
-        "answer": "তিনকোনা (ত্রিভুজ)",
+        "answer": "৩টি",
         "marks": 1
       },
       {
@@ -10071,14 +10071,14 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c1m-ex-m13b",
         "chapterId": "c1-m-u13",
         "lessonId": "c1-m-u13-l1",
-        "question": "‘প্যাটার্ন’ অধ্যায়ের একটি সঠিক হিসাব: ৮ — উত্তর কোনটি?",
+        "question": "৫, ১০, ১৫, ____ — পরবর্তী সংখ্যাটি কত?",
         "options": [
-          "৭",
-          "৮",
-          "৯",
-          "১০"
+          "১৬",
+          "১৮",
+          "২০",
+          "২৫"
         ],
-        "answer": "৮",
+        "answer": "২০",
         "marks": 1
       },
       {
@@ -10099,14 +10099,14 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c1m-ex-m14b",
         "chapterId": "c1-m-u14",
         "lessonId": "c1-m-u14-l1",
-        "question": "‘সংখ্যা (৪১ থেকে ১০০)’ অধ্যায়ের একটি সঠিক হিসাব: ১০০ — উত্তর কোনটি?",
+        "question": "৫০-এর ঠিক আগের সংখ্যাটি কোনটি?",
         "options": [
-          "৯৮",
-          "১০০",
-          "৯০",
-          "৮৯"
+          "৪৮",
+          "৪৯",
+          "৫১",
+          "৬০"
         ],
-        "answer": "১০০",
+        "answer": "৪৯",
         "marks": 1
       },
       {
@@ -10127,14 +10127,14 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c1m-ex-m15b",
         "chapterId": "c1-m-u15",
         "lessonId": "c1-m-u15-l1",
-        "question": "‘যোগ (দুই অঙ্ক)’ অধ্যায়ের একটি সঠিক হিসাব: ৩৮ — উত্তর কোনটি?",
+        "question": "২৪ + ৩২ = কত?",
         "options": [
-          "৩৬",
-          "৩৭",
-          "৩৮",
-          "৩৯"
+          "৫৪",
+          "৫৬",
+          "৫৮",
+          "৪৬"
         ],
-        "answer": "৩৮",
+        "answer": "৫৬",
         "marks": 1
       },
       {
@@ -10155,14 +10155,14 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c1m-ex-m16b",
         "chapterId": "c1-m-u16",
         "lessonId": "c1-m-u16-l1",
-        "question": "‘বিয়োগ (দুই অঙ্ক)’ অধ্যায়ের একটি সঠিক হিসাব: ২৫ — উত্তর কোনটি?",
+        "question": "৫৮ - ২৪ = কত?",
         "options": [
-          "২৪",
-          "২৫",
-          "২৬",
-          "১৫"
+          "৩২",
+          "৩৪",
+          "৩৬",
+          "৪৪"
         ],
-        "answer": "২৫",
+        "answer": "৩৪",
         "marks": 1
       },
       {
@@ -10183,14 +10183,14 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c1m-ex-m17b",
         "chapterId": "c1-m-u17",
         "lessonId": "c1-m-u17-l1",
-        "question": "‘বাংলাদেশি মুদ্রা’ অধ্যায়ের একটি সঠিক হিসাব: ১৫ টাকা — উত্তর কোনটি?",
+        "question": "একটি ২০ টাকার নোট ও একটি ১০ টাকার নোট মিলে মোট কত টাকা?",
         "options": [
-          "১২ টাকা",
-          "১৫ টাকা",
-          "২০ টাকা",
+          "২৫ টাকা",
+          "৩০ টাকা",
+          "৪০ টাকা",
           "৫০ টাকা"
         ],
-        "answer": "১৫ টাকা",
+        "answer": "৩০ টাকা",
         "marks": 1
       },
       {
@@ -10211,14 +10211,14 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c1m-ex-m18b",
         "chapterId": "c1-m-u18",
         "lessonId": "c1-m-u18-l1",
-        "question": "‘নিজে করি (২)’ অধ্যায়ের একটি সঠিক হিসাব: ৪০ — উত্তর কোনটি?",
+        "question": "৫০ + ২০ - ১৫ = কত?",
         "options": [
-          "৩০",
-          "৪০",
-          "৫০",
-          "৬০"
+          "৪৫",
+          "৫৫",
+          "৬৫",
+          "৭৫"
         ],
-        "answer": "৪০",
+        "answer": "৫৫",
         "marks": 1
       }
     ],
