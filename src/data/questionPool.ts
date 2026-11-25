@@ -101,6 +101,15 @@ function randInt(min: number, max: number): number {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
+function toBnDigits(val: number | string): string {
+  const bn = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+  return String(val).replace(/[0-9]/g, d => bn[Number(d)]);
+}
+
+function bnPossessive(word: string): string {
+  return /[ািীুূেৈোৌ]$/.test(word) ? `${word}র` : `${word}ের`;
+}
+
 export function generateDynamicMathProblems(
   classId: string, 
   count: number, 
@@ -111,17 +120,17 @@ export function generateDynamicMathProblems(
   const broadMark = targetMark && targetMark > 0 ? targetMark : defaultMarkForClass;
   const problems: BroadQuestion[] = [];
   const chIds = selectedChapterIds || [];
+  const hasCh = (...ids: string[]) => ids.some(id => chIds.includes(id));
 
   for (let i = 0; i < count; i++) {
     const name1 = pickRandom(NAMES);
-    const name2 = pickRandom(NAMES.filter(n => n !== name1));
     const fruit = pickRandom(FRUITS);
     const item = pickRandom(STATIONERY);
 
-    // If geometry chapter is selected
-    const isGeometry = chIds.some(id => id.includes("-4"));
-    // If fractions or measurement is selected
-    const isFractionOrMeasurement = chIds.some(id => id.includes("-3"));
+    const isGeometry = hasCh("c3-m-u12", "c4-m-ch10", "c5-m-u9");
+    const isMeasurement = hasCh("c3-m-u11", "c4-m-ch9", "c5-m-u8");
+    const isFraction = hasCh("c3-m-u9", "c4-m-ch7", "c5-m-u4");
+    const isPercent = hasCh("c5-m-u6");
 
     if (classId === "class-1") {
       if (isGeometry) {
@@ -137,8 +146,8 @@ export function generateDynamicMathProblems(
         const total = c1 + c2;
         problems.push({
           id: `math-dyn-c1-${Date.now()}-${i}`,
-          question: `একটি ঝুড়িতে ${c1}টি ${fruit} ছিল। ${name1} বাজার থেকে আরও ${c2}টি ${fruit} এনে ঝুড়িতে রাখল। এখন ঝুড়িতে মোট কতটি ${fruit} হলো? গাণিতিক বাক্যে লেখো ও হিসাব করো।`,
-          answer: `গাণিতিক বাক্য: ${c1} + ${c2} = ${total}। অতএব, ঝুড়িতে মোট ${total}টি ${fruit} হলো।`,
+          question: `একটি ঝুড়িতে ${toBnDigits(c1)}টি ${fruit} ছিল। ${name1} বাজার থেকে আরও ${toBnDigits(c2)}টি ${fruit} এনে ঝুড়িতে রাখল। এখন ঝুড়িতে মোট কতটি ${fruit} হলো? গাণিতিক বাক্যে লেখো ও হিসাব করো।`,
+          answer: `গাণিতিক বাক্য: ${toBnDigits(c1)} + ${toBnDigits(c2)} = ${toBnDigits(total)}। অতএব, ঝুড়িতে মোট ${toBnDigits(total)}টি ${fruit} হলো।`,
           marks: broadMark
         });
       }
@@ -156,20 +165,39 @@ export function generateDynamicMathProblems(
         const remaining = startMoney - itemPrice;
         problems.push({
           id: `math-dyn-c2-${Date.now()}-${i}`,
-          question: `${name1}-এর কাছে ${startMoney} টাকা ছিল। সে দোকান থেকে ${itemPrice} টাকার একটি ${item} কিনল। ${name1}-এর কাছে আর কত টাকা অবশিষ্ট রইল?`,
-          answer: `${name1}-এর মোট টাকা = ${startMoney} টাকা। ${item}-এর দাম = ${itemPrice} টাকা। অবশিষ্ট টাকা = ${startMoney} - ${itemPrice} = ${remaining} টাকা।`,
+          question: `${bnPossessive(name1)} কাছে ${toBnDigits(startMoney)} টাকা ছিল। সে দোকান থেকে ${toBnDigits(itemPrice)} টাকার একটি ${item} কিনল। ${bnPossessive(name1)} কাছে আর কত টাকা অবশিষ্ট রইল?`,
+          answer: `${bnPossessive(name1)} মোট টাকা = ${toBnDigits(startMoney)} টাকা। ${bnPossessive(item)} দাম = ${toBnDigits(itemPrice)} টাকা। অবশিষ্ট টাকা = ${toBnDigits(startMoney)} - ${toBnDigits(itemPrice)} = ${toBnDigits(remaining)} টাকা।`,
           marks: broadMark
         });
       }
     } else if (classId === "class-3") {
-      if (isFractionOrMeasurement) {
+      if (isGeometry) {
+        problems.push({
+          id: `math-dyn-c3-geo-${Date.now()}-${i}`,
+          question: `চিত্রসহ আয়ত ও বর্গের সংজ্ঞা লেখো এবং উভয়ের ২টি করে বৈশিষ্ট্য উল্লেখ করো।`,
+          answer: `আয়ত: যে চতুর্ভুজের বিপরীত বাহুগুলো সমান এবং চারটি কোণই সমকোণ তাকে আয়ত বলে। বর্গ: যে চতুর্ভুজের চারটি বাহুই সমান এবং চারটি কোণই সমকোণ তাকে বর্গ বলে।`,
+          marks: broadMark
+        });
+      } else if (isMeasurement) {
         const totalKg = randInt(15, 30);
         const usedKg = randInt(5, 12);
         const remainKg = totalKg - usedKg;
         problems.push({
           id: `math-dyn-c3-meas-${Date.now()}-${i}`,
-          question: `${name1}-এর পরিবারে মাসে ${totalKg} কিলোগ্রাম চাল কেনা হয়েছিল। প্রথম সপ্তাহে ${usedKg} কেজি চাল রান্না করা হলো। আর কত কিলোগ্রাম চাল রইল? যদি ১ কেজিতে ১০০০ গ্রাম হয়, তবে অবশিষ্ট চাল কত গ্রাম?`,
-          answer: `অবশিষ্ট চাল = ${totalKg} - ${usedKg} = ${remainKg} কিলোগ্রাম। গ্রামে রূপান্তর: ${remainKg} × ১০০০ = ${(remainKg * 1000).toLocaleString("bn-BD")} গ্রাম।`,
+          question: `${bnPossessive(name1)} পরিবারে মাসে ${toBnDigits(totalKg)} কিলোগ্রাম চাল কেনা হয়েছিল। প্রথম সপ্তাহে ${toBnDigits(usedKg)} কেজি চাল রান্না করা হলো। আর কত কিলোগ্রাম চাল রইল? যদি ১ কেজিতে ১০০০ গ্রাম হয়, তবে অবশিষ্ট চাল কত গ্রাম?`,
+          answer: `অবশিষ্ট চাল = ${toBnDigits(totalKg)} - ${toBnDigits(usedKg)} = ${toBnDigits(remainKg)} কিলোগ্রাম। গ্রামে রূপান্তর: ${toBnDigits(remainKg)} × ১০০০ = ${toBnDigits(remainKg * 1000)} গ্রাম।`,
+          marks: broadMark
+        });
+      } else if (isFraction) {
+        const totalParts = pickRandom([7, 8, 9, 10]);
+        const a = randInt(3, 4);
+        const b = randInt(1, 2);
+        const sumNum = a + b;
+        const diffNum = a - b;
+        problems.push({
+          id: `math-dyn-c3-frac-${Date.now()}-${i}`,
+          question: `${name1} একটি ফিতার ${toBnDigits(a)}/${toBnDigits(totalParts)} অংশ লাল রং ও ${toBnDigits(b)}/${toBnDigits(totalParts)} অংশ নীল রং করল। (ক) ফিতাটির মোট কত অংশ রং করা হলো? (খ) কোন রঙের অংশ কত বেশি?`,
+          answer: `(ক) মোট রং করা অংশ = ${toBnDigits(a)}/${toBnDigits(totalParts)} + ${toBnDigits(b)}/${toBnDigits(totalParts)} = ${toBnDigits(sumNum)}/${toBnDigits(totalParts)} অংশ। (খ) লাল রং বেশি করা হয়েছে (${toBnDigits(a)}/${toBnDigits(totalParts)} - ${toBnDigits(b)}/${toBnDigits(totalParts)} = ${toBnDigits(diffNum)}/${toBnDigits(totalParts)} অংশ)।`,
           marks: broadMark
         });
       } else {
@@ -180,8 +208,8 @@ export function generateDynamicMathProblems(
         const empty = totalCapacity - present;
         problems.push({
           id: `math-dyn-c3-${Date.now()}-${i}`,
-          question: `একটি শ্রেণিকক্ষে ${rows}টি বেঞ্চ আছে। প্রতি বেঞ্চে ${perRow} জন করে শিক্ষার্থী বসতে পারে। আজ শ্রেণিকক্ষে মোট ${present} জন শিক্ষার্থী উপস্থিত আছে। আর কতজন শিক্ষার্থী এলে সবগুলো বেঞ্চ পূর্ণ হবে?`,
-          answer: `শ্রেণিকক্ষে মোট ধারণক্ষমতা = ${rows} × ${perRow} = ${totalCapacity} জন। উপস্থিত শিক্ষার্থী = ${present} জন। অতএব, খালি আসন রয়েছে = ${totalCapacity} - ${present} = ${empty}টি। অর্থাৎ আরও ${empty} জন শিক্ষার্থী এলে সবগুলো বেঞ্চ পূর্ণ হবে।`,
+          question: `একটি শ্রেণিকক্ষে ${toBnDigits(rows)}টি বেঞ্চ আছে। প্রতি বেঞ্চে ${toBnDigits(perRow)} জন করে শিক্ষার্থী বসতে পারে। আজ শ্রেণিকক্ষে মোট ${toBnDigits(present)} জন শিক্ষার্থী উপস্থিত আছে। আর কতজন শিক্ষার্থী এলে সবগুলো বেঞ্চ পূর্ণ হবে?`,
+          answer: `শ্রেণিকক্ষে মোট ধারণক্ষমতা = ${toBnDigits(rows)} × ${toBnDigits(perRow)} = ${toBnDigits(totalCapacity)} জন। উপস্থিত শিক্ষার্থী = ${toBnDigits(present)} জন। অতএব, খালি আসন রয়েছে = ${toBnDigits(totalCapacity)} - ${toBnDigits(present)} = ${toBnDigits(empty)}টি। অর্থাৎ আরও ${toBnDigits(empty)} জন শিক্ষার্থী এলে সবগুলো বেঞ্চ পূর্ণ হবে।`,
           marks: broadMark
         });
       }
@@ -189,59 +217,60 @@ export function generateDynamicMathProblems(
       if (isGeometry) {
         problems.push({
           id: `math-dyn-c4-geo-${Date.now()}-${i}`,
-          question: `চাদার সাহায্যে ৯০° (সমকোণ) এবং ৬০° (সূক্ষ্মকোণ) এর দুটি কোণ অঙ্কন করো এবং এদের প্রধান বৈশিষ্ট্য লেখো।`,
-          answer: `৯০° কোণকে সমকোণ বলে এবং ৯০° অপেক্ষা ছোট কোণকে সূক্ষ্মকোণ বলে। চাদার সাহায্যে কোণ দুটি আঁকা হয়েছে।`,
+          question: `চাঁদার সাহায্যে ৯০° (সমকোণ) এবং ৬০° (সূক্ষ্মকোণ) এর দুটি কোণ অঙ্কন করো এবং এদের প্রধান বৈশিষ্ট্য লেখো।`,
+          answer: `৯০° কোণকে সমকোণ বলে এবং ৯০° অপেক্ষা ছোট কোণকে সূক্ষ্মকোণ বলে। চাঁদার সাহায্যে কোণ দুটি আঁকা হয়েছে।`,
           marks: broadMark
         });
       } else {
-        const trees = randInt(15, 30);
-        const perTreeYield = randInt(35, 60);
+        const trees = randInt(12, 22);
+        const packetSize = randInt(10, 18);
+        const basketsPerTree = randInt(2, 4);
+        const perTreeYield = packetSize * basketsPerTree;
         const totalYield = trees * perTreeYield;
-        const packetSize = randInt(10, 20);
-        const totalPackets = Math.floor(totalYield / packetSize);
+        const totalPackets = trees * basketsPerTree;
         problems.push({
           id: `math-dyn-c4-${Date.now()}-${i}`,
-          question: `${name1}-এর একটি ফলের বাগানে ${trees}টি গাছ আছে। প্রতিটি গাছ থেকে গড়ে ${perTreeYield}টি করে ${fruit} পাড়া হলো। (ক) বাগানে মোট কতটি ${fruit} পাওয়া গেল? (খ) যদি প্রতি ঝুড়িতে ${packetSize}টি করে রাখা হয়, তবে কতটি ঝুড়ির প্রয়োজন হবে?`,
-          answer: `(ক) মোট ${fruit} = ${trees} × ${perTreeYield} = ${totalYield.toLocaleString("bn-BD")}টি। (খ) প্রয়োজনীয় ঝুড়ির সংখ্যা = ${totalYield} ÷ ${packetSize} = ${totalPackets.toLocaleString("bn-BD")}টি ঝুড়ি।`,
+          question: `${bnPossessive(name1)} একটি ফলের বাগানে ${toBnDigits(trees)}টি গাছ আছে। প্রতিটি গাছ থেকে ${toBnDigits(perTreeYield)}টি করে ${fruit} পাড়া হলো। (ক) বাগানে মোট কতটি ${fruit} পাওয়া গেল? (খ) যদি প্রতি ঝুড়িতে ${toBnDigits(packetSize)}টি করে রাখা হয়, তবে মোট কতটি ঝুড়ির প্রয়োজন হবে?`,
+          answer: `(ক) মোট ${fruit} = ${toBnDigits(trees)} × ${toBnDigits(perTreeYield)} = ${toBnDigits(totalYield)}টি। (খ) প্রয়োজনীয় ঝুড়ির সংখ্যা = ${toBnDigits(totalYield)} ÷ ${toBnDigits(packetSize)} = ${toBnDigits(totalPackets)}টি ঝুড়ি।`,
           marks: broadMark
         });
       }
     } else {
       if (isGeometry) {
+        const base = randInt(5, 9);
+        const height = randInt(3, 6);
+        const area = base * height;
         problems.push({
           id: `math-dyn-c5-geo-${Date.now()}-${i}`,
-          question: `একটি সামান্তরিকের চিত্র আঁকো যার ভূমি ৬ সেমি এবং উচ্চতা ৪ সেমি। এর ক্ষেত্রফল নির্ণয় করো এবং সামান্তরিকের ৩টি বৈশিষ্ট্য লেখো।`,
-          answer: `সামান্তরিকের ক্ষেত্রফল = ভূমি × উচ্চতা = ৬ × ৪ = ২৪ বর্গ সেন্টিমিটার। বৈশিষ্ট্য: ১. বিপরীত বাহুগুলো পরস্পর সমান ও সমান্তরাল। ২. বিপরীত কোণগুলো পরস্পর সমান। ৩. কর্ণদ্বয় পরস্পরকে সমদ্বিখণ্ডিত করে।`,
+          question: `একটি সামান্তরিকের চিত্র আঁকো যার ভূমি ${toBnDigits(base)} সেমি এবং উচ্চতা ${toBnDigits(height)} সেমি। এর ক্ষেত্রফল নির্ণয় করো এবং সামান্তরিকের ৩টি বৈশিষ্ট্য লেখো।`,
+          answer: `সামান্তরিকের ক্ষেত্রফল = ভূমি × উচ্চতা = ${toBnDigits(base)} × ${toBnDigits(height)} = ${toBnDigits(area)} বর্গ সেন্টিমিটার। বৈশিষ্ট্য: ১. বিপরীত বাহুগুলো পরস্পর সমান ও সমান্তরাল। ২. বিপরীত কোণগুলো পরস্পর সমান। ৩. কর্ণদ্বয় পরস্পরকে সমদ্বিখণ্ডিত করে।`,
+          marks: broadMark
+        });
+      } else if (isPercent || i % 2 === 1) {
+        const principal = randInt(4, 10) * 1000;
+        const rate = randInt(6, 10);
+        const years = randInt(2, 4);
+        const annualProfit = (principal * rate) / 100;
+        const totalProfit = annualProfit * years;
+        const totalPayment = principal + totalProfit;
+        problems.push({
+          id: `math-dyn-c5-i-${Date.now()}-${i}`,
+          question: `একজন কৃষক বার্ষিক ${toBnDigits(rate)}% সরল মুনাফায় একটি কৃষি ব্যাংক থেকে ${toBnDigits(principal)} টাকা ঋণ নিলেন। (ক) ১ বছরের মুনাফা কত টাকা? (খ) ${toBnDigits(years)} বছর পর তাঁকে মোট কত টাকা মুনাফা-আসল পরিশোধ করতে হবে?`,
+          answer: `(ক) ১ বছরের মুনাফা = (${toBnDigits(principal)} × ${toBnDigits(rate)}) ÷ ১০০ = ${toBnDigits(annualProfit)} টাকা। (খ) ${toBnDigits(years)} বছরের মুনাফা = ${toBnDigits(annualProfit)} × ${toBnDigits(years)} = ${toBnDigits(totalProfit)} টাকা। মোট পরিশোধ করতে হবে (মুনাফা-আসল) = ${toBnDigits(principal)} + ${toBnDigits(totalProfit)} = ${toBnDigits(totalPayment)} টাকা।`,
           marks: broadMark
         });
       } else {
-        const mode = i % 2;
-        if (mode === 0) {
-          const count1 = randInt(4, 8);
-          const unitPrice = randInt(15, 35);
-          const price1 = count1 * unitPrice;
-          const count2 = randInt(9, 15);
-          const price2 = count2 * unitPrice;
-          problems.push({
-            id: `math-dyn-c5-u-${Date.now()}-${i}`,
-            question: `${count1}টি ${item}-এর দাম ${price1} টাকা। এরূপ ${count2}টি ${item}-এর দাম কত হবে তা ঐকিক নিয়মে সমাধান করো।`,
-            answer: `১টি ${item}-এর দাম = ${price1} ÷ ${count1} = ${unitPrice} টাকা। অতএব, ${count2}টি ${item}-এর দাম = ${unitPrice} × ${count2} = ${price2} টাকা। উত্তর: ${price2} টাকা।`,
-            marks: broadMark
-          });
-        } else {
-          const principal = randInt(4, 10) * 1000;
-          const rate = randInt(6, 10);
-          const years = randInt(2, 4);
-          const annualProfit = (principal * rate) / 100;
-          const totalProfit = annualProfit * years;
-          const totalPayment = principal + totalProfit;
-          problems.push({
-            id: `math-dyn-c5-i-${Date.now()}-${i}`,
-            question: `একজন কৃষক বার্ষিক ${rate}% সরল মুনাফায় একটি কৃষি ব্যাংক থেকে ${principal.toLocaleString("bn-BD")} টাকা ঋণ নিলেন। (ক) ১ বছরের মুনাফা কত টাকা? (খ) ${years} বছর পর তাঁকে মোট কত টাকা মুনাফা-আসল পরিশোধ করতে হবে?`,
-            answer: `(ক) ১ বছরের মুনাফা = (${principal} × ${rate}) ÷ ১০০ = ${annualProfit} টাকা। (খ) ${years} বছরের মুনাফা = ${annualProfit} × ${years} = ${totalProfit} টাকা। মোট পরিশোধ করতে হবে (মুনাফা-আসল) = ${principal} + ${totalProfit} = ${totalPayment.toLocaleString("bn-BD")} টাকা।`,
-            marks: broadMark
-          });
-        }
+        const count1 = randInt(4, 8);
+        const unitPrice = randInt(15, 35);
+        const price1 = count1 * unitPrice;
+        const count2 = randInt(9, 15);
+        const price2 = count2 * unitPrice;
+        problems.push({
+          id: `math-dyn-c5-u-${Date.now()}-${i}`,
+          question: `${toBnDigits(count1)}টি ${bnPossessive(item)} দাম ${toBnDigits(price1)} টাকা। এরূপ ${toBnDigits(count2)}টি ${bnPossessive(item)} দাম কত হবে তা ঐকিক নিয়মে সমাধান করো।`,
+          answer: `১টি ${bnPossessive(item)} দাম = ${toBnDigits(price1)} ÷ ${toBnDigits(count1)} = ${toBnDigits(unitPrice)} টাকা। অতএব, ${toBnDigits(count2)}টি ${bnPossessive(item)} দাম = ${toBnDigits(unitPrice)} × ${toBnDigits(count2)} = ${toBnDigits(price2)} টাকা। উত্তর: ${toBnDigits(price2)} টাকা।`,
+          marks: broadMark
+        });
       }
     }
   }
@@ -13263,14 +13292,14 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c3m-m15",
         "chapterId": "c3-m-u12",
         "lessonId": "c3-m-l20",
-        "question": "বৃত্তের কেন্দ্র থেকে পরিধি পর্যন্ত দূরত্বকে কী বলে?",
+        "question": "কোন চতুর্ভুজের চারটি বাহুই সমান এবং চারটি কোণই সমকোণ?",
         "options": [
-          "ব্যাস",
-          "ব্যাসার্ধ",
-          "জ্যা",
-          "পরিধি"
+          "আয়ত",
+          "বর্গ",
+          "ত্রিভুজ",
+          "চতুর্ভুজ"
         ],
-        "answer": "ব্যাসার্ধ",
+        "answer": "বর্গ",
         "marks": 1
       },
       {
@@ -13580,6 +13609,1215 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         ],
         "answer": "||||̵ ||",
         "marks": 1
+      },
+      {
+        "id": "c3m-tb-u1m1",
+        "chapterId": "c3-m-u1",
+        "marks": 1,
+        "question": "এক অযুত কত অঙ্ক বিশিষ্ট সংখ্যা?",
+        "options": [
+          "তিন অঙ্ক",
+          "চার অঙ্ক",
+          "পাঁচ অঙ্ক",
+          "ছয় অঙ্ক"
+        ],
+        "answer": "পাঁচ অঙ্ক"
+      },
+      {
+        "id": "c3m-tb-u1m2",
+        "chapterId": "c3-m-u1",
+        "marks": 1,
+        "question": "নিচের কোনটি বৃহত্তম সংখ্যা?",
+        "options": [
+          "৭৮২৯",
+          "৭৮৯২",
+          "৭৯৮২",
+          "৭৯২৮"
+        ],
+        "answer": "৭৯৮২"
+      },
+      {
+        "id": "c3m-tb-u1m3",
+        "chapterId": "c3-m-u1",
+        "marks": 1,
+        "question": "২৫৯৭, ২৫৭৯, ২৭৫৭, ২৭৭৫ সংখ্যাগুলোকে বড় থেকে ছোট ক্রমে সাজালে সঠিক ক্রম কোনটি?",
+        "options": [
+          "২৭৭৫ > ২৭৫৭ > ২৫৯৭ > ২৫৭৯",
+          "২৭৭৫ > ২৭৫৭ > ২৫৭৯ > ২৫৯৭",
+          "২৭৭৫ > ২৫৯৭ > ২৭৫৭ > ২৫৭৯",
+          "২৭৫৭ > ২৭৭৫ > ২৫৯৭ > ২৫৭৯"
+        ],
+        "answer": "২৭৭৫ > ২৭৫৭ > ২৫৯৭ > ২৫৭৯"
+      },
+      {
+        "id": "c3m-tb-u1m4",
+        "chapterId": "c3-m-u1",
+        "marks": 1,
+        "question": "৫, ১০, ১৫, ২০, ২৫, ৩০, ... প্যাটার্নটির নিয়ম কী?",
+        "options": [
+          "প্রতি ক্ষেত্রে ৫ বৃদ্ধি",
+          "প্রতি ক্ষেত্রে ১০ বৃদ্ধি",
+          "প্রতি ক্ষেত্রে ৫ কম",
+          "প্রতি ক্ষেত্রে ১০ কম"
+        ],
+        "answer": "প্রতি ক্ষেত্রে ৫ বৃদ্ধি"
+      },
+      {
+        "id": "c3m-tb-u1m5",
+        "chapterId": "c3-m-u1",
+        "marks": 1,
+        "question": "৭, ১১, [ ], ১৯, [ ], ২৭ প্যাটার্নটির খালি ঘরের সংখ্যাগুলো কত হবে?",
+        "options": [
+          "১২, ২০",
+          "১৮, ২৬",
+          "১৫, ২৩",
+          "১৫, ২০"
+        ],
+        "answer": "১৫, ২৩"
+      },
+      {
+        "id": "c3m-tb-u1m6",
+        "chapterId": "c3-m-u1",
+        "marks": 1,
+        "question": "‘ত্রিশ হাজার ছয় শত পাঁচ’ অঙ্কে লিখলে কত হবে?",
+        "options": [
+          "৩০৬৫",
+          "৩০৬০৫",
+          "৩৬০৫",
+          "৩০৬৫০"
+        ],
+        "answer": "৩০৬০৫"
+      },
+      {
+        "id": "c3m-tb-u1m7",
+        "chapterId": "c3-m-u1",
+        "marks": 1,
+        "question": "৮টি দশ হাজার ও ৪টি এক হাজার দ্বারা গঠিত সংখ্যা কোনটি?",
+        "options": [
+          "৮০৪০০",
+          "৮৪০০০",
+          "৮৪০০",
+          "৪৮০০০"
+        ],
+        "answer": "৮৪০০০"
+      },
+      {
+        "id": "c3m-tb-u1m8",
+        "chapterId": "c3-m-u1",
+        "marks": 1,
+        "question": "পাঁচ অঙ্কের বৃহত্তম সংখ্যা কত?",
+        "options": [
+          "১০০০০",
+          "৯৯৯৯",
+          "৯৯৯৯৯",
+          "৯০০০০"
+        ],
+        "answer": "৯৯৯৯৯"
+      },
+      {
+        "id": "c3m-tb-u2m1",
+        "chapterId": "c3-m-u2",
+        "marks": 1,
+        "question": "২০০০ + ৩০০০০ + ৪০০০ = কত?",
+        "options": [
+          "৩৬০০",
+          "৯০০০",
+          "৩৬০০০",
+          "৯০০০০"
+        ],
+        "answer": "৩৬০০০"
+      },
+      {
+        "id": "c3m-tb-u2m2",
+        "chapterId": "c3-m-u2",
+        "marks": 1,
+        "question": "২০৩০০ + ৫০০৯০ + ৯০৭ = ৭১২□৭ হলে, খালি ঘরে কোন অঙ্কটি বসবে?",
+        "options": [
+          "০",
+          "৩",
+          "৭",
+          "৯"
+        ],
+        "answer": "৯"
+      },
+      {
+        "id": "c3m-tb-u2m3",
+        "chapterId": "c3-m-u2",
+        "marks": 1,
+        "question": "নিচের কোন সংখ্যাগুলোর যোগফল ৯০০০০ হবে?",
+        "options": [
+          "৪৫০০০ + ৩৫০০০ + ৫০০০",
+          "১০০০০ + ৬০০০০ + ২০০০",
+          "৭৫০০০ + ১০০০০ + ৫০০০",
+          "৫৫০০০ + ১৫০০০ + ২০০০"
+        ],
+        "answer": "৭৫০০০ + ১০০০০ + ৫০০০"
+      },
+      {
+        "id": "c3m-tb-u2m4",
+        "chapterId": "c3-m-u2",
+        "marks": 1,
+        "question": "৩৭৯ + ৯□৫ = ১৩৪৪ যোগটির খালি ঘরে কোন অঙ্কটি বসবে?",
+        "options": [
+          "৮",
+          "৭",
+          "৬",
+          "৫"
+        ],
+        "answer": "৬"
+      },
+      {
+        "id": "c3m-tb-u2m5",
+        "chapterId": "c3-m-u2",
+        "marks": 1,
+        "question": "রুহি বইমেলা থেকে ১০৫০ টাকার গল্পের বই, ১২০০ টাকা দিয়ে দুটি অভিধান এবং ৯০০ টাকা দিয়ে একটি ব্যাগ কিনল। সে মোট কত টাকা খরচ করল?",
+        "options": [
+          "২১৫০ টাকা",
+          "৩১৫০ টাকা",
+          "১১২৫০ টাকা",
+          "২১১৫০ টাকা"
+        ],
+        "answer": "৩১৫০ টাকা"
+      },
+      {
+        "id": "c3m-tb-u2m6",
+        "chapterId": "c3-m-u2",
+        "marks": 1,
+        "question": "সুমির কাছে ৬৬৮ টাকা আছে। তাঁর বাবা তাকে আরও ৭১৫ টাকা দিলে তার মোট কত টাকা হবে?",
+        "options": [
+          "১৩৭৩ টাকা",
+          "১৩৮৩ টাকা",
+          "৩৮১৩ টাকা",
+          "১৩৭১৩ টাকা"
+        ],
+        "answer": "১৩৮৩ টাকা"
+      },
+      {
+        "id": "c3m-tb-u3m1",
+        "chapterId": "c3-m-u3",
+        "marks": 1,
+        "question": "দুটি সংখ্যার মধ্যে যে সংখ্যাটি থেকে বিয়োগ করা হয় তাকে কী বলে?",
+        "options": [
+          "বিয়োজ্য",
+          "বিয়োজন",
+          "বিয়োগফল",
+          "বিয়োগ"
+        ],
+        "answer": "বিয়োজন"
+      },
+      {
+        "id": "c3m-tb-u3m2",
+        "chapterId": "c3-m-u3",
+        "marks": 1,
+        "question": "আনাবিয়ার কাছে ১৫০০ টাকা ও লিয়ার কাছে ৯৫০ টাকা আছে। আনাবিয়ার কত টাকা বেশি আছে বের করতে কী করতে হবে?",
+        "options": [
+          "যোগ",
+          "বিয়োগ",
+          "গুণ",
+          "ভাগ"
+        ],
+        "answer": "বিয়োগ"
+      },
+      {
+        "id": "c3m-tb-u3m3",
+        "chapterId": "c3-m-u3",
+        "marks": 1,
+        "question": "রানীর কাছে ১২০০ টাকা ও সঙ্গীতার কাছে ৬০০ টাকা আছে। দুইজনের টাকার পার্থক্য বের করতে কোনটি সঠিক?",
+        "options": [
+          "১২০০ + ৬০০",
+          "১২০০ - ৬০০",
+          "১২০০ × ৬০০",
+          "১২০০ ÷ ৬০০"
+        ],
+        "answer": "১২০০ - ৬০০"
+      },
+      {
+        "id": "c3m-tb-u3m4",
+        "chapterId": "c3-m-u3",
+        "marks": 1,
+        "question": "১০২০ - ১১১ = কত?",
+        "options": [
+          "১০৯",
+          "৯০৯",
+          "৯১৯",
+          "৯৪৯"
+        ],
+        "answer": "৯০৯"
+      },
+      {
+        "id": "c3m-tb-u3m5",
+        "chapterId": "c3-m-u3",
+        "marks": 1,
+        "question": "রিয়াজ ১৮৫০ টাকার ইলিশ মাছ কিনে বিক্রেতাকে ২০০০ টাকা দিল। বিক্রেতা কত টাকা ফেরত দেবেন?",
+        "options": [
+          "১৫০ টাকা",
+          "২৫০ টাকা",
+          "১১৫০ টাকা",
+          "১২৫০ টাকা"
+        ],
+        "answer": "১৫০ টাকা"
+      },
+      {
+        "id": "c3m-tb-u3m6",
+        "chapterId": "c3-m-u3",
+        "marks": 1,
+        "question": "১০০০ - ৩৫৬ = কত?",
+        "options": [
+          "৬৪৪",
+          "৬৫৪",
+          "৭৪৪",
+          "৬৩৪"
+        ],
+        "answer": "৬৪৪"
+      },
+      {
+        "id": "c3m-tb-u3m7",
+        "chapterId": "c3-m-u3",
+        "marks": 1,
+        "question": "৪৬২৪ - ২২৩০ = কত?",
+        "options": [
+          "২৩৯৪",
+          "২৪৯৪",
+          "২৩৮৪",
+          "২২৯৪"
+        ],
+        "answer": "২৩৯৪"
+      },
+      {
+        "id": "c3m-tb-u3m8",
+        "chapterId": "c3-m-u3",
+        "marks": 1,
+        "question": "১০০০ থেকে ১০১ বাদ দিলে কত থাকবে?",
+        "options": [
+          "৯০০",
+          "৮৯৯",
+          "৯০১",
+          "৮৯৮"
+        ],
+        "answer": "৮৯৯"
+      },
+      {
+        "id": "c3m-tb-u4m1",
+        "chapterId": "c3-m-u4",
+        "marks": 1,
+        "question": "৩০ + □ = ৭৫ হলে খালি ঘরে কোন সংখ্যাটি বসবে?",
+        "options": [
+          "৩০",
+          "৪৫",
+          "৭৫",
+          "১০৫"
+        ],
+        "answer": "৪৫"
+      },
+      {
+        "id": "c3m-tb-u4m2",
+        "chapterId": "c3-m-u4",
+        "marks": 1,
+        "question": "নিচের কোন সম্পর্কটি সঠিক নয়?",
+        "options": [
+          "বিয়োজন - বিয়োজ্য = বিয়োগফল",
+          "বিয়োগফল + বিয়োজ্য = বিয়োজন",
+          "বিয়োজন + বিয়োগফল = বিয়োজ্য",
+          "বিয়োজন - বিয়োগফল = বিয়োজ্য"
+        ],
+        "answer": "বিয়োজন + বিয়োগফল = বিয়োজ্য"
+      },
+      {
+        "id": "c3m-tb-u4m3",
+        "chapterId": "c3-m-u4",
+        "marks": 1,
+        "question": "৩৮২৯১ + ১৬২৭০ = ৫৪৫□১ হলে খালি ঘরে কত বসবে?",
+        "options": [
+          "৯",
+          "৮",
+          "৭",
+          "৬"
+        ],
+        "answer": "৬"
+      },
+      {
+        "id": "c3m-tb-u4m4",
+        "chapterId": "c3-m-u4",
+        "marks": 1,
+        "question": "২৬৮৭৪ + □ = ৫৯৩০০ হলে খালি ঘরে কত বসবে?",
+        "options": [
+          "৩২৪২৬",
+          "৩২৪৩৬",
+          "৩১৪২৬",
+          "৩৩৪২৬"
+        ],
+        "answer": "৩২৪২৬"
+      },
+      {
+        "id": "c3m-tb-u4m5",
+        "chapterId": "c3-m-u4",
+        "marks": 1,
+        "question": "৩০০৪ - □ = ২৬৫৫ হলে খালি ঘরে কত বসবে?",
+        "options": [
+          "৩৪৯",
+          "৩৫৯",
+          "৪৪৯",
+          "৩৩৯"
+        ],
+        "answer": "৩৪৯"
+      },
+      {
+        "id": "c3m-tb-u4m6",
+        "chapterId": "c3-m-u4",
+        "marks": 1,
+        "question": "□ - ৬৪৮৩ = ৩৫১৭ হলে খালি ঘরের সংখ্যাটি কত?",
+        "options": [
+          "১০০০০",
+          "৯৯০০",
+          "২৯৬৬",
+          "১০১০০"
+        ],
+        "answer": "১০০০০"
+      },
+      {
+        "id": "c3m-tb-u4m7",
+        "chapterId": "c3-m-u4",
+        "marks": 1,
+        "question": "৫৩৭২ + ১৬৭ + ২৬৮৩ = কত?",
+        "options": [
+          "৮২২২",
+          "৮১২২",
+          "৮৩২২",
+          "৭২২২"
+        ],
+        "answer": "৮২২২"
+      },
+      {
+        "id": "c3m-tb-u5m1",
+        "chapterId": "c3-m-u5",
+        "marks": 1,
+        "question": "৫০০ × ৩০ এর গুণফল নিচের কোনটি?",
+        "options": [
+          "১৫০",
+          "১৫০০",
+          "১৫০০০",
+          "১৫০০০০"
+        ],
+        "answer": "১৫০০০"
+      },
+      {
+        "id": "c3m-tb-u5m2",
+        "chapterId": "c3-m-u5",
+        "marks": 1,
+        "question": "১৭২ × ৫০ এর গুণফল নিচের কোনটি?",
+        "options": [
+          "৫৫০০",
+          "৮৫০০",
+          "৮৬০০",
+          "১৭২৫০"
+        ],
+        "answer": "৮৬০০"
+      },
+      {
+        "id": "c3m-tb-u5m3",
+        "chapterId": "c3-m-u5",
+        "marks": 1,
+        "question": "নিচের কোনটির গুণফল ৭০ × ৫০ এর সমান?",
+        "options": [
+          "৭ × ৫",
+          "৭ × ৫০",
+          "৭০ × ৫",
+          "৫০ × ৭০"
+        ],
+        "answer": "৫০ × ৭০"
+      },
+      {
+        "id": "c3m-tb-u5m4",
+        "chapterId": "c3-m-u5",
+        "marks": 1,
+        "question": "৪টিতে ১ হালি হয়। ৫ হালিতে কতগুলো হবে?",
+        "options": [
+          "৯টি",
+          "১৬টি",
+          "২০টি",
+          "২৫টি"
+        ],
+        "answer": "২০টি"
+      },
+      {
+        "id": "c3m-tb-u5m5",
+        "chapterId": "c3-m-u5",
+        "marks": 1,
+        "question": "এক গুচ্ছে ৬টি ফুল থাকলে এরকম ৮ গুচ্ছে কয়টি ফুল থাকবে?",
+        "options": [
+          "১৪টি",
+          "৪২টি",
+          "৪৮টি",
+          "৫৪টি"
+        ],
+        "answer": "৪৮টি"
+      },
+      {
+        "id": "c3m-tb-u5m6",
+        "chapterId": "c3-m-u5",
+        "marks": 1,
+        "question": "তাসকিয়া প্রতিদিন ৪ ঘণ্টা করে বই পড়ে। এক সপ্তাহে সে কত ঘণ্টা বই পড়ে?",
+        "options": [
+          "২৪ ঘণ্টা",
+          "২৮ ঘণ্টা",
+          "৩২ ঘণ্টা",
+          "১১ ঘণ্টা"
+        ],
+        "answer": "২৮ ঘণ্টা"
+      },
+      {
+        "id": "c3m-tb-u5m7",
+        "chapterId": "c3-m-u5",
+        "marks": 1,
+        "question": "এক দিস্তা কাগজে ২৪ তা থাকে। ১২ দিস্তায় কত তা কাগজ থাকবে?",
+        "options": [
+          "২৬৮ তা",
+          "২৮৮ তা",
+          "২৪০ তা",
+          "২৮৪ তা"
+        ],
+        "answer": "২৮৮ তা"
+      },
+      {
+        "id": "c3m-tb-u5m8",
+        "chapterId": "c3-m-u5",
+        "marks": 1,
+        "question": "১৫ × ৫ = কত?",
+        "options": [
+          "৬৫",
+          "৭০",
+          "৭৫",
+          "৮৫"
+        ],
+        "answer": "৭৫"
+      },
+      {
+        "id": "c3m-tb-u6m1",
+        "chapterId": "c3-m-u6",
+        "marks": 1,
+        "question": "২৬ ÷ ৫ এর ক্ষেত্রে ভাগশেষ কত?",
+        "options": [
+          "২৫",
+          "১",
+          "২৬",
+          "৫"
+        ],
+        "answer": "১"
+      },
+      {
+        "id": "c3m-tb-u6m2",
+        "chapterId": "c3-m-u6",
+        "marks": 1,
+        "question": "ভাগের ক্ষেত্রে নিচের কোনটি সঠিক?",
+        "options": [
+          "ভাগশেষ > ভাজক",
+          "ভাগশেষ = ভাজক",
+          "ভাগশেষ < ভাজক",
+          "ভাজক < ভাগশেষ"
+        ],
+        "answer": "ভাগশেষ < ভাজক"
+      },
+      {
+        "id": "c3m-tb-u6m3",
+        "chapterId": "c3-m-u6",
+        "marks": 1,
+        "question": "৭ ) ৪৩ ( ৬ এবং ভাগশেষ ১; এই ভাগটিতে ভাজ্য কত?",
+        "options": [
+          "১",
+          "৬",
+          "৭",
+          "৪৩"
+        ],
+        "answer": "৪৩"
+      },
+      {
+        "id": "c3m-tb-u6m4",
+        "chapterId": "c3-m-u6",
+        "marks": 1,
+        "question": "১২৫ ÷ ৫ = কত?",
+        "options": [
+          "২১",
+          "২৫",
+          "১২০",
+          "১৩০"
+        ],
+        "answer": "২৫"
+      },
+      {
+        "id": "c3m-tb-u6m5",
+        "chapterId": "c3-m-u6",
+        "marks": 1,
+        "question": "একটি বেঞ্চে ৫ জন বসে। ৪৫ জনের জন্য কয়টি বেঞ্চের প্রয়োজন হবে?",
+        "options": [
+          "৮টি",
+          "৯টি",
+          "১০টি",
+          "৭টি"
+        ],
+        "answer": "৯টি"
+      },
+      {
+        "id": "c3m-tb-u6m6",
+        "chapterId": "c3-m-u6",
+        "marks": 1,
+        "question": "নাফিদ ৪০ টাকা দিয়ে কিছু কোয়েল পাখির ডিম কিনল। ১টি ডিমের দাম ৫ টাকা হলে সে কয়টি ডিম কিনেছে?",
+        "options": [
+          "৬টি",
+          "৭টি",
+          "৮টি",
+          "৯টি"
+        ],
+        "answer": "৮টি"
+      },
+      {
+        "id": "c3m-tb-u6m7",
+        "chapterId": "c3-m-u6",
+        "marks": 1,
+        "question": "৭২ জন শিক্ষার্থীকে ৮ জন করে দলে ভাগ করলে কয়টি দল হবে?",
+        "options": [
+          "৭টি",
+          "৮টি",
+          "৯টি",
+          "১০টি"
+        ],
+        "answer": "৯টি"
+      },
+      {
+        "id": "c3m-tb-u6m8",
+        "chapterId": "c3-m-u6",
+        "marks": 1,
+        "question": "সাদিদ প্রতিদিন ৬ পৃষ্ঠা পড়লে ৫৪ পৃষ্ঠার বই পড়ে শেষ করতে কত দিন লাগবে?",
+        "options": [
+          "৭ দিন",
+          "৮ দিন",
+          "৯ দিন",
+          "১০ দিন"
+        ],
+        "answer": "৯ দিন"
+      },
+      {
+        "id": "c3m-tb-u7m1",
+        "chapterId": "c3-m-u7",
+        "marks": 1,
+        "question": "২টি প্যাকেটের প্রতিটিতে ১০টি কলম আছে। কলমগুলো ৫ জন শিক্ষার্থীকে সমানভাবে ভাগ করে দেওয়ার সঠিক প্রক্রিয়া কোনটি?",
+        "options": [
+          "প্যাকেট সংখ্যা × কলম সংখ্যা ÷ শিক্ষার্থীর সংখ্যা",
+          "প্যাকেট সংখ্যা × শিক্ষার্থীর সংখ্যা ÷ কলম সংখ্যা",
+          "কলম সংখ্যা × শিক্ষার্থীর সংখ্যা ÷ প্যাকেট সংখ্যা",
+          "কলম সংখ্যা × প্যাকেট সংখ্যা × শিক্ষার্থীর সংখ্যা"
+        ],
+        "answer": "প্যাকেট সংখ্যা × কলম সংখ্যা ÷ শিক্ষার্থীর সংখ্যা"
+      },
+      {
+        "id": "c3m-tb-u7m2",
+        "chapterId": "c3-m-u7",
+        "marks": 1,
+        "question": "৭ + ৭ + ৭ + ৭ + ৭ + ৭ + ৭ + ৭ কে গুণ আকারে প্রকাশ করলে কোনটি সঠিক?",
+        "options": [
+          "৭ + ৮",
+          "৮ × ৭",
+          "৭ × ৮",
+          "৭ × ৭"
+        ],
+        "answer": "৭ × ৮"
+      },
+      {
+        "id": "c3m-tb-u7m3",
+        "chapterId": "c3-m-u7",
+        "marks": 1,
+        "question": "৩০ জন শিক্ষার্থীর প্রত্যেকের নিকট থেকে ৮ টাকা করে সংগ্রহ করে ২ জন বন্ধুকে সমানভাবে দিলে প্রত্যেকে কত টাকা পাবে?",
+        "options": [
+          "২৪০ টাকা",
+          "১২০ টাকা",
+          "৬০ টাকা",
+          "৩০ টাকা"
+        ],
+        "answer": "১২০ টাকা"
+      },
+      {
+        "id": "c3m-tb-u7m4",
+        "chapterId": "c3-m-u7",
+        "marks": 1,
+        "question": "ময়না একদিনের (২৪ ঘণ্টার) ৮ ভাগের ২ ভাগ সময় পড়ালেখা করে। সে সারাদিনে কত ঘণ্টা পড়ালেখা করে?",
+        "options": [
+          "৩ ঘণ্টা",
+          "৪ ঘণ্টা",
+          "৬ ঘণ্টা",
+          "৮ ঘণ্টা"
+        ],
+        "answer": "৬ ঘণ্টা"
+      },
+      {
+        "id": "c3m-tb-u7m5",
+        "chapterId": "c3-m-u7",
+        "marks": 1,
+        "question": "১৮ ÷ ৬ × ৭ = কত?",
+        "options": [
+          "২০",
+          "২১",
+          "২৪",
+          "২৮"
+        ],
+        "answer": "২১"
+      },
+      {
+        "id": "c3m-tb-u7m6",
+        "chapterId": "c3-m-u7",
+        "marks": 1,
+        "question": "৪২ ÷ ৭ × ৮ = কত?",
+        "options": [
+          "৪২",
+          "৪৮",
+          "৫৪",
+          "৫৬"
+        ],
+        "answer": "৪৮"
+      },
+      {
+        "id": "c3m-tb-u7m7",
+        "chapterId": "c3-m-u7",
+        "marks": 1,
+        "question": "৭২ ÷ ৮ × ১০ = কত?",
+        "options": [
+          "৮০",
+          "৯০",
+          "১০০",
+          "৭২"
+        ],
+        "answer": "৯০"
+      },
+      {
+        "id": "c3m-tb-u8m1",
+        "chapterId": "c3-m-u8",
+        "marks": 1,
+        "question": "নাহিদ ৩০টি আম পেড়ে ১০টি রেখে বাকি আমগুলো ৫ জন বন্ধুর মধ্যে সমানভাবে ভাগ করে দিল। প্রত্যেক বন্ধু কয়টি করে আম পেল?",
+        "options": [
+          "৩টি",
+          "৪টি",
+          "৬টি",
+          "২০টি"
+        ],
+        "answer": "৪টি"
+      },
+      {
+        "id": "c3m-tb-u8m2",
+        "chapterId": "c3-m-u8",
+        "marks": 1,
+        "question": "বাবার কাছ থেকে ১৫০ টাকা ও মায়ের কাছ থেকে ৬০ টাকা নিয়ে ৩ জন বন্ধুকে সমানভাবে ভাগ করে দিলে প্রত্যেকে কত টাকা পাবে?",
+        "options": [
+          "১৫০ টাকা",
+          "৯০ টাকা",
+          "৭০ টাকা",
+          "৬০ টাকা"
+        ],
+        "answer": "৭০ টাকা"
+      },
+      {
+        "id": "c3m-tb-u8m3",
+        "chapterId": "c3-m-u8",
+        "marks": 1,
+        "question": "১টি পেনসিলের দাম ২০ টাকা ও ১টি খাতার দাম ৩০ টাকা। ৩টি পেনসিল ও ১টি খাতার দাম কত?",
+        "options": [
+          "৩০ টাকা",
+          "৫০ টাকা",
+          "৬০ টাকা",
+          "৯০ টাকা"
+        ],
+        "answer": "৯০ টাকা"
+      },
+      {
+        "id": "c3m-tb-u8m4",
+        "chapterId": "c3-m-u8",
+        "marks": 1,
+        "question": "১ ডজন ডিমের দাম ১২০ টাকা হলে ৪টি ডিমের দাম কত?",
+        "options": [
+          "১০ টাকা",
+          "৩০ টাকা",
+          "৪০ টাকা",
+          "৪৮ টাকা"
+        ],
+        "answer": "৪০ টাকা"
+      },
+      {
+        "id": "c3m-tb-u8m5",
+        "chapterId": "c3-m-u8",
+        "marks": 1,
+        "question": "৬টি গাছের প্রতিটি থেকে ৮টি করে আম পেড়ে ৪ জনের মধ্যে সমানভাবে ভাগ করে দিলে সমাধানের গাণিতিক বাক্য কোনটি?",
+        "options": [
+          "৮ × ৬ ÷ ৪",
+          "৮ ÷ ৪ × ৬",
+          "৬ ÷ ৪ × ৮",
+          "৬ × ৮ ÷ ৪"
+        ],
+        "answer": "৬ × ৮ ÷ ৪"
+      },
+      {
+        "id": "c3m-tb-u8m6",
+        "chapterId": "c3-m-u8",
+        "marks": 1,
+        "question": "রাইসা তার ৫ বন্ধুকে ৪টি করে চকলেট দিয়ে ২টি নিজের জন্য রাখল। মোট চকলেট নির্ণয়ের সঠিক বাক্য কোনটি?",
+        "options": [
+          "৫ ÷ ৪ × ২",
+          "৫ × ৪ + ২",
+          "৪ × ৫ ÷ ২",
+          "৪ ÷ ৫ × ২"
+        ],
+        "answer": "৫ × ৪ + ২"
+      },
+      {
+        "id": "c3m-tb-u8m7",
+        "chapterId": "c3-m-u8",
+        "marks": 1,
+        "question": "১টি তাকে ৪২টি বই রাখা যায়। এরূপ ২টি তাকভর্তি বই ও আরও ৮টি বই থাকলে মোট কতগুলো বই আছে?",
+        "options": [
+          "৮৪টি",
+          "৯২টি",
+          "৯০টি",
+          "৫০টি"
+        ],
+        "answer": "৯২টি"
+      },
+      {
+        "id": "c3m-tb-u9m1",
+        "chapterId": "c3-m-u9",
+        "marks": 1,
+        "question": "নিচের কোনটি সঠিক সম্পর্ক?",
+        "options": [
+          "৫/৯ > ২/৯",
+          "৫/৯ < ২/৯",
+          "২/৯ > ৪/৯",
+          "৫/৯ = ২/৯"
+        ],
+        "answer": "৫/৯ > ২/৯"
+      },
+      {
+        "id": "c3m-tb-u9m2",
+        "chapterId": "c3-m-u9",
+        "marks": 1,
+        "question": "৮/৯ [ ] ৩/৯ = ৫/৯, খালি ঘরে নিচের কোন প্রতীক বসবে?",
+        "options": [
+          "+",
+          "-",
+          "×",
+          "÷"
+        ],
+        "answer": "-"
+      },
+      {
+        "id": "c3m-tb-u9m3",
+        "chapterId": "c3-m-u9",
+        "marks": 1,
+        "question": "নিচের কোন ভগ্নাংশগুলো ৩/৪ এর সমতুল?",
+        "options": [
+          "৩/৮, ৬/১২, ৯/১৬",
+          "৬/৮, ৯/১২, ১২/১৬",
+          "৬/৮, ৮/১২, ১২/১৬",
+          "৬/৮, ৯/১২, ১৫/১৬"
+        ],
+        "answer": "৬/৮, ৯/১২, ১২/১৬"
+      },
+      {
+        "id": "c3m-tb-u9m4",
+        "chapterId": "c3-m-u9",
+        "marks": 1,
+        "question": "নিচের কোন ভগ্নাংশটি ১-এর সমান?",
+        "options": [
+          "৪/৬",
+          "৩/৫",
+          "৩/৪",
+          "৩/৩"
+        ],
+        "answer": "৩/৩"
+      },
+      {
+        "id": "c3m-tb-u9m5",
+        "chapterId": "c3-m-u9",
+        "marks": 1,
+        "question": "বিদ্যালয় থেকে রাশেদের বাড়ি ৩/৮ কিমি পশ্চিমে এবং মিলির বাড়ি ২/৮ কিমি পূর্বে অবস্থিত। রাশেদের বাড়ি থেকে মিলির বাড়ির দূরত্ব কত?",
+        "options": [
+          "১/৮ কিমি",
+          "২/৮ কিমি",
+          "৩/৮ কিমি",
+          "৫/৮ কিমি"
+        ],
+        "answer": "৫/৮ কিমি"
+      },
+      {
+        "id": "c3m-tb-u9m6",
+        "chapterId": "c3-m-u9",
+        "marks": 1,
+        "question": "রাসেল ৪/৫ লিটার এবং রিয়া ৩/৫ লিটার পানি পান করল। রিয়া অপেক্ষা রাসেল কত লিটার পানি বেশি পান করল?",
+        "options": [
+          "৪/৫ লিটার",
+          "৩/৫ লিটার",
+          "২/৫ লিটার",
+          "১/৫ লিটার"
+        ],
+        "answer": "১/৫ লিটার"
+      },
+      {
+        "id": "c3m-tb-u9m7",
+        "chapterId": "c3-m-u9",
+        "marks": 1,
+        "question": "১ - ১/৩ = কত?",
+        "options": [
+          "১/৩",
+          "২/৩",
+          "৩/৩",
+          "০"
+        ],
+        "answer": "২/৩"
+      },
+      {
+        "id": "c3m-tb-u10m1",
+        "chapterId": "c3-m-u10",
+        "marks": 1,
+        "question": "৪৫ টাকা ৭৫ পয়সা + ৩৫ টাকা ৮০ পয়সা = কত?",
+        "options": [
+          "৮০ টাকা ৫৫ পয়সা",
+          "৮১ টাকা ৫৫ পয়সা",
+          "৮১ টাকা ২৫ পয়সা",
+          "৮২ টাকা ৫৫ পয়সা"
+        ],
+        "answer": "৮১ টাকা ৫৫ পয়সা"
+      },
+      {
+        "id": "c3m-tb-u10m2",
+        "chapterId": "c3-m-u10",
+        "marks": 1,
+        "question": "৩৭ টাকা ২০ পয়সা - ২১ টাকা ৭০ পয়সা = কত?",
+        "options": [
+          "১৬ টাকা ৫০ পয়সা",
+          "১৫ টাকা ৫০ পয়সা",
+          "১৫ টাকা ৪০ পয়সা",
+          "১৬ টাকা ৪০ পয়সা"
+        ],
+        "answer": "১৫ টাকা ৫০ পয়সা"
+      },
+      {
+        "id": "c3m-tb-u10m3",
+        "chapterId": "c3-m-u10",
+        "marks": 1,
+        "question": "জুবায়ের ৭৮ টাকা ২৫ পয়সা দিয়ে খেলনা কিনে ১০০ টাকা দিলে দোকানদার কত টাকা ফেরত দেবেন?",
+        "options": [
+          "২২ টাকা ৭৫ পয়সা",
+          "২১ টাকা ৭৫ পয়সা",
+          "২১ টাকা ২৫ পয়সা",
+          "২২ টাকা ২৫ পয়সা"
+        ],
+        "answer": "২১ টাকা ৭৫ পয়সা"
+      },
+      {
+        "id": "c3m-tb-u10m4",
+        "chapterId": "c3-m-u10",
+        "marks": 1,
+        "question": "তামান্না ৩৫ টাকা ৭৫ পয়সা দিয়ে বিস্কুট কিনে ৫০ টাকার নোট দিলে দোকানদার কত টাকা ফেরত দেবেন?",
+        "options": [
+          "১৫ টাকা ২৫ পয়সা",
+          "১৪ টাকা ৭৫ পয়সা",
+          "১৪ টাকা ২৫ পয়সা",
+          "১৫ টাকা ৭৫ পয়সা"
+        ],
+        "answer": "১৪ টাকা ২৫ পয়সা"
+      },
+      {
+        "id": "c3m-tb-u10m5",
+        "chapterId": "c3-m-u10",
+        "marks": 1,
+        "question": "রিয়া ১০০ টাকা নিয়ে ৬৯ টাকা ৭৫ পয়সা দিয়ে একটি বই কিনল। তার কাছে আর কত টাকা রইল?",
+        "options": [
+          "৩০ টাকা ২৫ পয়সা",
+          "৩১ টাকা ২৫ পয়সা",
+          "৩০ টাকা ৭৫ পয়সা",
+          "২৯ টাকা ২৫ পয়সা"
+        ],
+        "answer": "৩০ টাকা ২৫ পয়সা"
+      },
+      {
+        "id": "c3m-tb-u10m6",
+        "chapterId": "c3-m-u10",
+        "marks": 1,
+        "question": "রতন ৪৫ টাকা ৫০ পয়সার চানাচুর কিনে ১০০ টাকার নোট দিলে কত টাকা ফেরত পাবে?",
+        "options": [
+          "৫৫ টাকা ৫০ পয়সা",
+          "৫৪ টাকা ৫০ পয়সা",
+          "৫৪ টাকা ২৫ পয়সা",
+          "৪৫ টাকা ৫০ পয়সা"
+        ],
+        "answer": "৫৪ টাকা ৫০ পয়সা"
+      },
+      {
+        "id": "c3m-tb-u11m1",
+        "chapterId": "c3-m-u11",
+        "marks": 1,
+        "question": "একটি কলমের নিপ পরিমাপ করতে কোন এককটি সুবিধাজনক?",
+        "options": [
+          "কিলোমিটার",
+          "মিটার",
+          "সেন্টিমিটার",
+          "মিলিমিটার"
+        ],
+        "answer": "মিলিমিটার"
+      },
+      {
+        "id": "c3m-tb-u11m2",
+        "chapterId": "c3-m-u11",
+        "marks": 1,
+        "question": "একটি পেনসিলের দৈর্ঘ্য পরিমাপ করতে সাধারণত কোন একক ব্যবহার করা হয়?",
+        "options": [
+          "মিটার",
+          "সেন্টিমিটার",
+          "মিলিমিটার",
+          "কিলোমিটার"
+        ],
+        "answer": "সেন্টিমিটার"
+      },
+      {
+        "id": "c3m-tb-u11m3",
+        "chapterId": "c3-m-u11",
+        "marks": 1,
+        "question": "নিচের কোনটি সঠিক?",
+        "options": [
+          "১ কিলোগ্রাম = ১০ গ্রাম",
+          "১ কিলোগ্রাম = ১০০ গ্রাম",
+          "১ কিলোগ্রাম = ১০০০ গ্রাম",
+          "১ কিলোগ্রাম = ১০০০০ গ্রাম"
+        ],
+        "answer": "১ কিলোগ্রাম = ১০০০ গ্রাম"
+      },
+      {
+        "id": "c3m-tb-u11m4",
+        "chapterId": "c3-m-u11",
+        "marks": 1,
+        "question": "৩ কেজি ২২০ গ্রাম ওজন পরিমাপে কোন আদর্শ বাটখারাগুলো লাগবে?",
+        "options": [
+          "১ কেজি + ২ কেজি + ২০০ গ্রা + ২০ গ্রা",
+          "৩ কেজি + ২০০ গ্রা + ১০ গ্রা + ১০ গ্রা",
+          "২ কেজি + ১ কেজি + ২২০ গ্রা",
+          "৩ কেজি + ২০০ গ্রা + ২০ গ্রা"
+        ],
+        "answer": "১ কেজি + ২ কেজি + ২০০ গ্রা + ২০ গ্রা"
+      },
+      {
+        "id": "c3m-tb-u11m5",
+        "chapterId": "c3-m-u11",
+        "marks": 1,
+        "question": "রিমার শ্রেণিকক্ষের দৈর্ঘ্য ২০ মিটার হলে ২৫ সেমি দৈর্ঘ্যের স্কেল কতবার রেখে দৈর্ঘ্য মাপা যাবে?",
+        "options": [
+          "৪০ বার",
+          "৮০ বার",
+          "১৬০ বার",
+          "৩২০ বার"
+        ],
+        "answer": "৮০ বার"
+      },
+      {
+        "id": "c3m-tb-u11m6",
+        "chapterId": "c3-m-u11",
+        "marks": 1,
+        "question": "নিপা প্রতি ১০ মিনিটে ৫০০ মিটার হাঁটে। ৩ কিমি দূরের দাদাবাড়িতে পৌঁছাতে তার কত সময় লাগবে?",
+        "options": [
+          "৩০ মিনিট",
+          "৫০ মিনিট",
+          "৬০ মিনিট",
+          "৭০ মিনিট"
+        ],
+        "answer": "৬০ মিনিট"
+      },
+      {
+        "id": "c3m-tb-u11m7",
+        "chapterId": "c3-m-u11",
+        "marks": 1,
+        "question": "দুপুর ১২:৩০টায় বৃষ্টি শুরু হয়ে ২ ঘণ্টা ৪৫ মিনিট বৃষ্টি হয়েছিল। কখন বৃষ্টি থেমেছিল?",
+        "options": [
+          "৩:১৫ টায়",
+          "৩:৩০ টায়",
+          "৪:৪৫ টায়",
+          "৫:১৫ টায়"
+        ],
+        "answer": "৩:১৫ টায়"
+      },
+      {
+        "id": "c3m-tb-u12m1",
+        "chapterId": "c3-m-u12",
+        "marks": 1,
+        "question": "নিচের কোনটিকে সরলরেখার উদাহরণ হিসেবে ব্যবহার করা যায়?",
+        "options": [
+          "একটি গোলকের পৃষ্ঠ",
+          "একটি টেবিলের প্রান্ত",
+          "একটি আঁকাবাঁকা রাস্তা",
+          "একটি বলের পৃষ্ঠ"
+        ],
+        "answer": "একটি টেবিলের প্রান্ত"
+      },
+      {
+        "id": "c3m-tb-u12m2",
+        "chapterId": "c3-m-u12",
+        "marks": 1,
+        "question": "একটি সরলকোণ গঠিত হয়—",
+        "options": [
+          "দুটি সমকোণ দিয়ে",
+          "দুটি সূক্ষ্মকোণ দিয়ে",
+          "দুটি স্থূলকোণ দিয়ে",
+          "একটি সমকোণ ও একটি স্থূলকোণ দিয়ে"
+        ],
+        "answer": "দুটি সমকোণ দিয়ে"
+      },
+      {
+        "id": "c3m-tb-u12m3",
+        "chapterId": "c3-m-u12",
+        "marks": 1,
+        "question": "একটি কাগজ আড়াআড়িভাবে দুবার ভাঁজ করলে ভাঁজরেখায় কয়টি সমকোণ পাওয়া যায়?",
+        "options": [
+          "এক সমকোণ",
+          "দুটি সূক্ষ্মকোণ",
+          "চার সমকোণ",
+          "এক স্থূলকোণ"
+        ],
+        "answer": "চার সমকোণ"
+      },
+      {
+        "id": "c3m-tb-u12m4",
+        "chapterId": "c3-m-u12",
+        "marks": 1,
+        "question": "আয়তের ক্ষেত্রে নিচের কোন শর্তটি আবশ্যিক?",
+        "options": [
+          "চারটি সমান বাহু",
+          "চারটি কোণ সমকোণ",
+          "বিভিন্ন দৈর্ঘ্যের চারটি বাহু",
+          "শুধু একটি কোণ সমকোণ"
+        ],
+        "answer": "চারটি কোণ সমকোণ"
+      },
+      {
+        "id": "c3m-tb-u12m5",
+        "chapterId": "c3-m-u12",
+        "marks": 1,
+        "question": "নিচের কোনটি প্যাটার্ন নয়?",
+        "options": [
+          "মৌচাকের গঠন",
+          "বর্গাকার টাইলসের দেয়াল",
+          "এলোমেলো বিন্দু",
+          "একটি দাবার ছক"
+        ],
+        "answer": "এলোমেলো বিন্দু"
+      },
+      {
+        "id": "c3m-tb-u12m6",
+        "chapterId": "c3-m-u12",
+        "marks": 1,
+        "question": "নিচের কোন বাক্যটি সঠিক নয়?",
+        "options": [
+          "সূক্ষ্মকোণ এক সমকোণ অপেক্ষা ছোট",
+          "সরলকোণ দুই সমকোণের সমান",
+          "স্থূলকোণ দুই সমকোণ অপেক্ষা বড়",
+          "সকল বর্গই আয়ত"
+        ],
+        "answer": "স্থূলকোণ দুই সমকোণ অপেক্ষা বড়"
+      },
+      {
+        "id": "c3m-tb-u12m7",
+        "chapterId": "c3-m-u12",
+        "marks": 1,
+        "question": "দুটি সরলরেখা পরস্পরকে সমকোণে অতিক্রম করলে কয়টি সমকোণ গঠিত হয়?",
+        "options": [
+          "১টি",
+          "২টি",
+          "৪টি",
+          "৬টি"
+        ],
+        "answer": "৪টি"
+      },
+      {
+        "id": "c3m-tb-u13m1",
+        "chapterId": "c3-m-u13",
+        "marks": 1,
+        "question": "চিত্রলেখে যদি ৮টি গাড়ি বোঝাতে ৪টি প্রতীক আঁকা হয়, তবে প্রতিটি প্রতীক কতটি যানবাহন বোঝায়?",
+        "options": [
+          "১টি",
+          "২টি",
+          "৪টি",
+          "৮টি"
+        ],
+        "answer": "২টি"
+      },
+      {
+        "id": "c3m-tb-u13m2",
+        "chapterId": "c3-m-u13",
+        "marks": 1,
+        "question": "প্রতিটি তারা চিহ্ন = ৪ জন শিক্ষার্থী হলে, ৬টি তারা চিহ্নে কতজন শিক্ষার্থী বোঝাবে?",
+        "options": [
+          "১০ জন",
+          "২০ জন",
+          "২৪ জন",
+          "২৮ জন"
+        ],
+        "answer": "২৪ জন"
+      },
+      {
+        "id": "c3m-tb-u13m3",
+        "chapterId": "c3-m-u13",
+        "marks": 1,
+        "question": "একটি চিত্রলেখে প্রতিটি প্রতীক = ৫ জন শিক্ষার্থী। তাহলে ২০ জন শিক্ষার্থী বোঝাতে কয়টি প্রতীক আঁকতে হবে?",
+        "options": [
+          "৩টি",
+          "৪টি",
+          "৫টি",
+          "১০টি"
+        ],
+        "answer": "৪টি"
+      },
+      {
+        "id": "c3m-tb-u13m4",
+        "chapterId": "c3-m-u13",
+        "marks": 1,
+        "question": "একটি গ্রন্থাগারের চিত্রলেখে প্রতিটি আয়ত = ১০টি বই। গণিত বইয়ের সারিতে ৫টি আয়ত থাকলে গণিত বই কয়টি?",
+        "options": [
+          "১৫টি",
+          "৩০টি",
+          "৪০টি",
+          "৫০টি"
+        ],
+        "answer": "৫০টি"
+      },
+      {
+        "id": "c3m-tb-u13m5",
+        "chapterId": "c3-m-u13",
+        "marks": 1,
+        "question": "গ্রন্থাগারে বাংলা বই ৩০টি, গণিত ৫০টি, ইংরেজি ৪০টি ও সামাজিক বিজ্ঞান ২০টি হলে মোট বই কতটি?",
+        "options": [
+          "১২০টি",
+          "১৩০টি",
+          "১৪০টি",
+          "১৫০টি"
+        ],
+        "answer": "১৪০টি"
+      },
+      {
+        "id": "c3m-tb-u13m6",
+        "chapterId": "c3-m-u13",
+        "marks": 1,
+        "question": "১২ জন শিক্ষার্থী বোঝাতে ট্যালি চিহ্নে ৫-এর কয়টি পূর্ণ বান্ডিল ও কয়টি খাড়া দাগ দিতে হবে?",
+        "options": [
+          "১টি বান্ডিল ও ৭টি দাগ",
+          "২টি বান্ডিল ও ২টি দাগ",
+          "২টি বান্ডিল ও ৩টি দাগ",
+          "৩টি বান্ডিল"
+        ],
+        "answer": "২টি বান্ডিল ও ২টি দাগ"
+      },
+      {
+        "id": "c3m-tb-u13m7",
+        "chapterId": "c3-m-u13",
+        "marks": 1,
+        "question": "তৃতীয় শ্রেণির গণিত বইয়ে উপাত্তকে ছবি বা প্রতীকের মাধ্যমে সাজিয়ে দেখানোকে কী বলে?",
+        "options": [
+          "রেখাচিত্র",
+          "চিত্রলেখ",
+          "বাক্সলেখ",
+          "সংখ্যালেখ"
+        ],
+        "answer": "চিত্রলেখ"
       }
     ],
     "fillInTheBlanks": [
@@ -13635,7 +14873,7 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c3m-f7",
         "chapterId": "c3-m-u11",
         "lessonId": "c3-m-l16",
-        "sentence": "১ মেট্রিক টন = [       ] কিলোগ্রাম।",
+        "sentence": "১ কিলোগ্রাম = [       ] গ্রাম।",
         "answer": "১০০০",
         "marks": 2
       },
@@ -13659,8 +14897,8 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c3m-f10",
         "chapterId": "c3-m-u12",
         "lessonId": "c3-m-l20",
-        "sentence": "ত্রিভুজের তিন কোণের সমষ্টি সর্বদা [       ] ডিগ্রি।",
-        "answer": "১৮০°",
+        "sentence": "একটি চতুর্ভুজের [       ]টি বাহু ও চারটি কোণ আছে।",
+        "answer": "চার",
         "marks": 2
       },
       {
@@ -13859,8 +15097,8 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c3m-tp-u13f1",
         "chapterId": "c3-m-u13",
         "lessonId": "c3-m-u13-l1",
-        "sentence": "ট্যালি চিহ্নে প্রতি ____টি দাগ দিয়ে একটি দল বা আঁটি বাঁধা হয়।",
-        "answer": "৫",
+        "sentence": "উপাত্তগুলোকে সারণিতে সাজিয়ে উপস্থাপন করলে তথ্য সহজে [       ] যায়।",
+        "answer": "বোঝা",
         "marks": 1
       },
       {
@@ -13870,6 +15108,209 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "sentence": "উপাত্তগুলোকে মানের ক্রমানুসারে সাজানোকে উপাত্ত ____ বলে।",
         "answer": "বিন্যস্তকরণ",
         "marks": 1
+      },
+      {
+        "id": "c3m-tb-u1f1",
+        "chapterId": "c3-m-u1",
+        "marks": 2,
+        "sentence": "৩ হাজার ৫ শতক ০ দশক ৫ একক = [       ]।",
+        "answer": "৩৫০৫"
+      },
+      {
+        "id": "c3m-tb-u1f2",
+        "chapterId": "c3-m-u1",
+        "marks": 2,
+        "sentence": "১২২ শত সংখ্যাটি হলো [       ]।",
+        "answer": "১২২০০"
+      },
+      {
+        "id": "c3m-tb-u1f3",
+        "chapterId": "c3-m-u1",
+        "marks": 2,
+        "sentence": "১২৯৯৯ থেকে ১ বেশি সংখ্যাটি হলো [       ]।",
+        "answer": "১৩০০০"
+      },
+      {
+        "id": "c3m-tb-u1f4",
+        "chapterId": "c3-m-u1",
+        "marks": 2,
+        "sentence": "১০০০০ থেকে ১০ কম সংখ্যাটি হলো [       ]।",
+        "answer": "৯৯৯০"
+      },
+      {
+        "id": "c3m-tb-u2f1",
+        "chapterId": "c3-m-u2",
+        "marks": 2,
+        "sentence": "১৫০৪ + ৬২৮২ = [       ]।",
+        "answer": "৭৭৮৬"
+      },
+      {
+        "id": "c3m-tb-u2f2",
+        "chapterId": "c3-m-u2",
+        "marks": 2,
+        "sentence": "৫২০০ + ১৯২০ + ২৭৮০ = [       ]।",
+        "answer": "৯৯০০"
+      },
+      {
+        "id": "c3m-tb-u3f1",
+        "chapterId": "c3-m-u3",
+        "marks": 2,
+        "sentence": "৫০০০০ - ৩৮৪২৭ = [       ]।",
+        "answer": "১১৫৭৩"
+      },
+      {
+        "id": "c3m-tb-u4f1",
+        "chapterId": "c3-m-u4",
+        "marks": 2,
+        "sentence": "৬৪৮৯ - ৩২৮১ = [       ]।",
+        "answer": "৩২০৮"
+      },
+      {
+        "id": "c3m-tb-u4f2",
+        "chapterId": "c3-m-u4",
+        "marks": 2,
+        "sentence": "৮৯৪২০ - ৫৩২৮০ = [       ]।",
+        "answer": "৩৬১৪০"
+      },
+      {
+        "id": "c3m-tb-u5f1",
+        "chapterId": "c3-m-u5",
+        "marks": 2,
+        "sentence": "১৮ × ৯ = [       ]।",
+        "answer": "১৬২"
+      },
+      {
+        "id": "c3m-tb-u5f2",
+        "chapterId": "c3-m-u5",
+        "marks": 2,
+        "sentence": "২১ × ৩১ = [       ]।",
+        "answer": "৬৫১"
+      },
+      {
+        "id": "c3m-tb-u5f3",
+        "chapterId": "c3-m-u5",
+        "marks": 2,
+        "sentence": "১০০ পয়সায় ১ টাকা হলে ১০ টাকায় [       ] পয়সা হবে।",
+        "answer": "১০০০"
+      },
+      {
+        "id": "c3m-tb-u5f4",
+        "chapterId": "c3-m-u5",
+        "marks": 2,
+        "sentence": "৩০৫ × ৭ = [       ]।",
+        "answer": "২১৩৫"
+      },
+      {
+        "id": "c3m-tb-u6f1",
+        "chapterId": "c3-m-u6",
+        "marks": 2,
+        "sentence": "৫৪ ÷ ৯ = [       ]।",
+        "answer": "৬"
+      },
+      {
+        "id": "c3m-tb-u6f2",
+        "chapterId": "c3-m-u6",
+        "marks": 2,
+        "sentence": "৩৫ ÷ ৫ = [       ]।",
+        "answer": "৭"
+      },
+      {
+        "id": "c3m-tb-u7f1",
+        "chapterId": "c3-m-u7",
+        "marks": 2,
+        "sentence": "১৫ × ৫ ÷ ৩ = [       ]।",
+        "answer": "২৫"
+      },
+      {
+        "id": "c3m-tb-u7f2",
+        "chapterId": "c3-m-u7",
+        "marks": 2,
+        "sentence": "ভাজক × ভাগফল + ভাগশেষ = [       ]।",
+        "answer": "ভাজ্য"
+      },
+      {
+        "id": "c3m-tb-u8f1",
+        "chapterId": "c3-m-u8",
+        "marks": 2,
+        "sentence": "(২০ + ৩০) ÷ ৫ = [       ]।",
+        "answer": "১০"
+      },
+      {
+        "id": "c3m-tb-u8f2",
+        "chapterId": "c3-m-u8",
+        "marks": 2,
+        "sentence": "৪৮ ÷ ৬ + ১০ = [       ]।",
+        "answer": "১৮"
+      },
+      {
+        "id": "c3m-tb-u9f1",
+        "chapterId": "c3-m-u9",
+        "marks": 2,
+        "sentence": "১/৩ + ২/৩ = [       ]।",
+        "answer": "১"
+      },
+      {
+        "id": "c3m-tb-u9f2",
+        "chapterId": "c3-m-u9",
+        "marks": 2,
+        "sentence": "১ - ১/৭ = [       ]।",
+        "answer": "৬/৭"
+      },
+      {
+        "id": "c3m-tb-u10f1",
+        "chapterId": "c3-m-u10",
+        "marks": 2,
+        "sentence": "১০০ পয়সা সমান [       ] টাকা।",
+        "answer": "১"
+      },
+      {
+        "id": "c3m-tb-u10f2",
+        "chapterId": "c3-m-u10",
+        "marks": 2,
+        "sentence": "৭ টাকা ২৫ পয়সা = [       ] পয়সা।",
+        "answer": "৭২৫"
+      },
+      {
+        "id": "c3m-tb-u11f1",
+        "chapterId": "c3-m-u11",
+        "marks": 2,
+        "sentence": "৪ সেন্টিমিটার = [       ] মিলিমিটার।",
+        "answer": "৪০"
+      },
+      {
+        "id": "c3m-tb-u11f2",
+        "chapterId": "c3-m-u11",
+        "marks": 2,
+        "sentence": "৩০০ সেন্টিমিটার = [       ] মিটার।",
+        "answer": "৩"
+      },
+      {
+        "id": "c3m-tb-u12f1",
+        "chapterId": "c3-m-u12",
+        "marks": 2,
+        "sentence": "দুটি সমকোণ মিলে একটি [       ] গঠিত হয়।",
+        "answer": "সরলকোণ"
+      },
+      {
+        "id": "c3m-tb-u12f2",
+        "chapterId": "c3-m-u12",
+        "marks": 2,
+        "sentence": "যে চতুর্ভুজের চারটি বাহুই সমান এবং কোণগুলো সমকোণ তাকে [       ] বলে।",
+        "answer": "বর্গ"
+      },
+      {
+        "id": "c3m-tb-u13f1",
+        "chapterId": "c3-m-u13",
+        "marks": 2,
+        "sentence": "তৃতীয় শ্রেণিতে সংগৃহীত তথ্য ছবি বা প্রতীকের মাধ্যমে দেখানোকে [       ] বলে।",
+        "answer": "চিত্রলেখ"
+      },
+      {
+        "id": "c3m-tb-u13f2",
+        "chapterId": "c3-m-u13",
+        "marks": 2,
+        "sentence": "সংখ্যা গণনার সুবিধার জন্য ব্যবহৃত খাড়া ও আড়াআড়ি দাগগুলোকে [       ] চিহ্ন বলে।",
+        "answer": "ট্যালি"
       }
     ],
     "matching": [
@@ -13940,18 +15381,18 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
           "(ঙ) ত্রিভুজ"
         ],
         "right": [
-          "(i) ৯০° অপেক্ষা বড় কিন্তু ১৮০° অপেক্ষা ছোট",
-          "(ii) তিনটি বাহু দ্বারা আবদ্ধ আকৃতি",
-          "(iii) ৯০° এর সমান",
-          "(iv) ৯০° অপেক্ষা ছোট",
-          "(v) ১৮০° এর সমান"
+          "(i) সমকোণ অপেক্ষা বড় ও সরলকোণ অপেক্ষা ছোট",
+          "(ii) তিনটি রেখাংশ দ্বারা আবদ্ধ আকৃতি",
+          "(iii) কাগজ ভাঁজে তৈরি ৯০° কোণ",
+          "(iv) সমকোণ অপেক্ষা ছোট কোণ",
+          "(v) দুই সমকোণের সমান (১৮০°)"
         ],
         "answers": [
-          "(ক) সমকোণ — (iii) ৯০° এর সমান",
-          "(খ) সূক্ষ্মকোণ — (iv) ৯০° অপেক্ষা ছোট",
-          "(গ) স্থূলকোণ — (i) ৯০° অপেক্ষা বড় কিন্তু ১৮০° অপেক্ষা ছোট",
-          "(ঘ) সরলকোণ — (v) ১৮০° এর সমান",
-          "(ঙ) ত্রিভুজ — (ii) তিনটি বাহু দ্বারা আবদ্ধ আকৃতি"
+          "(ক) সমকোণ — (iii) কাগজ ভাঁজে তৈরি ৯০° কোণ",
+          "(খ) সূক্ষ্মকোণ — (iv) সমকোণ অপেক্ষা ছোট কোণ",
+          "(গ) স্থূলকোণ — (i) সমকোণ অপেক্ষা বড় ও সরলকোণ অপেক্ষা ছোট",
+          "(ঘ) সরলকোণ — (v) দুই সমকোণের সমান (১৮০°)",
+          "(ঙ) ত্রিভুজ — (ii) তিনটি রেখাংশ দ্বারা আবদ্ধ আকৃতি"
         ]
       },
       {
@@ -13961,24 +15402,24 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "left": [
           "(ক) বিয়োজন",
           "(খ) ভাজ্য",
-          "(গ) লব",
-          "(ঘ) ১০০ পয়সা",
-          "(ঙ) ট্যালি চিহ্ন"
+          "(গ) বিয়োজ্য",
+          "(ঘ) ১ টাকা",
+          "(ঙ) বিয়োগফল"
         ],
         "right": [
-          "(i) ভগ্নাংশের উপরের সংখ্যা",
-          "(ii) তথ্য বা উপাত্ত গণনায় ব্যবহৃত হয়",
-          "(iii) বিয়োজ্য + বিয়োগফল",
-          "(iv) ভাজক × ভাগফল + ভাগশেষ",
-          "(v) ১ টাকা"
+          "(i) ভাজক × ভাগফল + ভাগশেষ",
+          "(ii) ১০০ পয়সা",
+          "(iii) বিয়োজন - বিয়োজ্য",
+          "(iv) বিয়োজ্য + বিয়োগফল",
+          "(v) বিয়োজন - বিয়োগফল"
         ],
         "marks": 5,
         "answers": [
-          "(ক) বিয়োজন — (iii) বিয়োজ্য + বিয়োগফল",
-          "(খ) ভাজ্য — (iv) ভাজক × ভাগফল + ভাগশেষ",
-          "(গ) লব — (i) ভগ্নাংশের উপরের সংখ্যা",
-          "(ঘ) ১০০ পয়সা — (v) ১ টাকা",
-          "(ঙ) ট্যালি চিহ্ন — (ii) তথ্য বা উপাত্ত গণনায় ব্যবহৃত হয়"
+          "(ক) বিয়োজন — (iv) বিয়োজ্য + বিয়োগফল",
+          "(খ) ভাজ্য — (i) ভাজক × ভাগফল + ভাগশেষ",
+          "(গ) বিয়োজ্য — (v) বিয়োজন - বিয়োগফল",
+          "(ঘ) ১ টাকা — (ii) ১০০ পয়সা",
+          "(ঙ) বিয়োগফল — (iii) বিয়োজন - বিয়োজ্য"
         ]
       },
       {
@@ -13990,12 +15431,12 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
           "(খ) ১ কেজি",
           "(গ) ১ লিটার",
           "(ঘ) ১ দিন",
-          "(ঙ) সমকোণ"
+          "(ঙ) ১ ঘণ্টা"
         ],
         "right": [
           "(i) ১০০০ গ্রাম",
           "(ii) ২৪ ঘণ্টা",
-          "(iii) ৯০ ডিগ্রি কোণ",
+          "(iii) ৬০ মিনিট",
           "(iv) ১০০ সেন্টিমিটার",
           "(v) ১০০০ মিলিলিটার"
         ],
@@ -14005,7 +15446,7 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
           "(খ) ১ কেজি — (i) ১০০০ গ্রাম",
           "(গ) ১ লিটার — (v) ১০০০ মিলিলিটার",
           "(ঘ) ১ দিন — (ii) ২৪ ঘণ্টা",
-          "(ঙ) সমকোণ — (iii) ৯০ ডিগ্রি কোণ"
+          "(ঙ) ১ ঘণ্টা — (iii) ৬০ মিনিট"
         ]
       }
     ],
@@ -14273,6 +15714,685 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "question": "উপাত্ত সংগ্রহ করে তা সারণিতে প্রকাশের ১টি সুবিধা লেখো।",
         "answer": "তথ্যগুলো খুব সহজে দেখে বুঝতে ও তুলনা করতে পারা যায়।",
         "marks": 2
+      },
+      {
+        "id": "c3m-tb-u1s1",
+        "chapterId": "c3-m-u1",
+        "marks": 1,
+        "question": "অঙ্কে লেখো: সাতাশি হাজার সাত।",
+        "answer": "৮৭০০৭"
+      },
+      {
+        "id": "c3m-tb-u1s2",
+        "chapterId": "c3-m-u1",
+        "marks": 1,
+        "question": "৩৯ শত সংখ্যাটি কত?",
+        "answer": "৩৯০০"
+      },
+      {
+        "id": "c3m-tb-u1s3",
+        "chapterId": "c3-m-u1",
+        "marks": 1,
+        "question": "২৯০০-এ কয়টি শত আছে?",
+        "answer": "২৯টি শত"
+      },
+      {
+        "id": "c3m-tb-u1s4",
+        "chapterId": "c3-m-u1",
+        "marks": 1,
+        "question": "৯১০০০-এ কয়টি শত আছে?",
+        "answer": "৯১০টি শত"
+      },
+      {
+        "id": "c3m-tb-u1s5",
+        "chapterId": "c3-m-u1",
+        "marks": 1,
+        "question": "একটি সংখ্যা ৩০০০০ থেকে ১ কম। সংখ্যাটি কত?",
+        "answer": "২৯৯৯৯"
+      },
+      {
+        "id": "c3m-tb-u1s6",
+        "chapterId": "c3-m-u1",
+        "marks": 1,
+        "question": "একটি সংখ্যা ৪৯৯৯০ থেকে ১০ বেশি। সংখ্যাটি কত?",
+        "answer": "৫০০০০"
+      },
+      {
+        "id": "c3m-tb-u1s7",
+        "chapterId": "c3-m-u1",
+        "marks": 1,
+        "question": "একটি সংখ্যা ৭৯৯০০ থেকে ১০০ বেশি। সংখ্যাটি কত?",
+        "answer": "৮০০০০"
+      },
+      {
+        "id": "c3m-tb-u1s8",
+        "chapterId": "c3-m-u1",
+        "marks": 1,
+        "question": "প্রতীক বসাও (< বা >): ১৭৭৭৯ [ ] ১৭৮৭৯",
+        "answer": "১৭৭৭৯ < ১৭৮৭৯"
+      },
+      {
+        "id": "c3m-tb-u1s9",
+        "chapterId": "c3-m-u1",
+        "marks": 1,
+        "question": "৭ হাজার, ১ শতক, ৪ দশক ও ৫ একক দিয়ে গঠিত সংখ্যাটি কত?",
+        "answer": "৭১৪৫"
+      },
+      {
+        "id": "c3m-tb-u2s1",
+        "chapterId": "c3-m-u2",
+        "marks": 1,
+        "question": "যোগ করো: ৭৬২৭ + ১৪৩৮",
+        "answer": "৯০৬৫"
+      },
+      {
+        "id": "c3m-tb-u2s2",
+        "chapterId": "c3-m-u2",
+        "marks": 1,
+        "question": "যোগ করো: ২৫৩৯ + ৬৭২",
+        "answer": "৩২১১"
+      },
+      {
+        "id": "c3m-tb-u2s3",
+        "chapterId": "c3-m-u2",
+        "marks": 1,
+        "question": "যোগ করো: ১১১ + ৯৯৮৮৯",
+        "answer": "১০০০০০"
+      },
+      {
+        "id": "c3m-tb-u2s4",
+        "chapterId": "c3-m-u2",
+        "marks": 1,
+        "question": "যোগ করো: ২৫৩১ + ৪০১২ + ১২৫৪",
+        "answer": "৭৭৯৭"
+      },
+      {
+        "id": "c3m-tb-u2s5",
+        "chapterId": "c3-m-u2",
+        "marks": 1,
+        "question": "লিমা ২৬১ পৃষ্ঠা, ২৭৫ পৃষ্ঠা ও ৩৫০ পৃষ্ঠার তিনটি গল্পের বই এক মাসে পড়েছে। সে মোট কত পৃষ্ঠা পড়েছে?",
+        "answer": "২৬১ + ২৭৫ + ৩৫০ = ৮৮৬ পৃষ্ঠা"
+      },
+      {
+        "id": "c3m-tb-u2s6",
+        "chapterId": "c3-m-u2",
+        "marks": 1,
+        "question": "রাজন ক্রীড়া প্রতিযোগিতায় ৮০০ মিটার, ১০০০ মিটার ও ৪০০ মিটার দৌড়ায়। সে মোট কত মিটার দৌড়ায়?",
+        "answer": "৮০০ + ১০০০ + ৪০০ = ২২০০ মিটার"
+      },
+      {
+        "id": "c3m-tb-u2s7",
+        "chapterId": "c3-m-u2",
+        "marks": 1,
+        "question": "একটি গ্রামে ৪৫৩৬ জন নারী ও ৪৮৭৯ জন পুরুষ বাস করেন। ঐ গ্রামে মোট কতজন লোক বাস করেন?",
+        "answer": "৪৫৩৬ + ৪৮৭৯ = ৯৪১৫ জন"
+      },
+      {
+        "id": "c3m-tb-u2s8",
+        "chapterId": "c3-m-u2",
+        "marks": 1,
+        "question": "যোগ করো: ৯৯ + ৪৩২২",
+        "answer": "৪৪২১"
+      },
+      {
+        "id": "c3m-tb-u3s1",
+        "chapterId": "c3-m-u3",
+        "marks": 1,
+        "question": "বিয়োগের সময় কোন স্থানীয় মান থেকে বিয়োগ করা শুরু করতে হয়?",
+        "answer": "এককের স্থান (ডান দিক) থেকে"
+      },
+      {
+        "id": "c3m-tb-u3s2",
+        "chapterId": "c3-m-u3",
+        "marks": 1,
+        "question": "বিয়োজন কী?",
+        "answer": "দুটি সংখ্যার মধ্যে যে সংখ্যাটি থেকে বিয়োগ করা হয় তাকে বিয়োজন বলে।"
+      },
+      {
+        "id": "c3m-tb-u3s3",
+        "chapterId": "c3-m-u3",
+        "marks": 1,
+        "question": "বিয়োগ করো: ৭৬৮২ - ৩৯৫৮",
+        "answer": "৩৭২৪"
+      },
+      {
+        "id": "c3m-tb-u3s4",
+        "chapterId": "c3-m-u3",
+        "marks": 1,
+        "question": "বিয়োগ করো: ৬৩১৫ - ৪৩২৯",
+        "answer": "১৯৮৬"
+      },
+      {
+        "id": "c3m-tb-u3s5",
+        "chapterId": "c3-m-u3",
+        "marks": 1,
+        "question": "হাসান সাহেব বইমেলায় প্রথম দিন ৫৬২০ টাকা ও দ্বিতীয় দিন ৬৩৮৫ টাকার বই বিক্রি করেন। দ্বিতীয় দিন কত টাকার বই বেশি বিক্রি করেন?",
+        "answer": "৬৩৮৫ - ৫৬২০ = ৭৬৫ টাকা"
+      },
+      {
+        "id": "c3m-tb-u3s6",
+        "chapterId": "c3-m-u3",
+        "marks": 1,
+        "question": "নাজমা বেগম ১৫৬০ টাকা নিয়ে বাজারে গিয়ে ৯৭৫ টাকা খরচ করলে আর কত টাকা অবশিষ্ট রইল?",
+        "answer": "১৫৬০ - ৯৭৫ = ৫৮৫ টাকা"
+      },
+      {
+        "id": "c3m-tb-u3s7",
+        "chapterId": "c3-m-u3",
+        "marks": 1,
+        "question": "লিমার ৩৪৭০ টাকা ও রাহুলের ২৬৪৫ টাকা আছে। লিমার কত টাকা বেশি আছে?",
+        "answer": "৩৪৭০ - ২৬৪৫ = ৮২৫ টাকা"
+      },
+      {
+        "id": "c3m-tb-u4s1",
+        "chapterId": "c3-m-u4",
+        "marks": 1,
+        "question": "খালি ঘর পূরণ করো: ৯৮ + □ + ৩৬০৭ + ২৬৫৯ = ৭৪৫৩",
+        "answer": "৭৪৫৩ - (৯৮ + ৩৬০৭ + ২৬৫৯) = ৭৪৫৩ - ৬৩৬৪ = ১০৮৯"
+      },
+      {
+        "id": "c3m-tb-u4s2",
+        "chapterId": "c3-m-u4",
+        "marks": 1,
+        "question": "যোগ করো: ১৯৪ + ৭০৪",
+        "answer": "৮৯৮"
+      },
+      {
+        "id": "c3m-tb-u4s3",
+        "chapterId": "c3-m-u4",
+        "marks": 1,
+        "question": "বিয়োগ করো: ৭৩০৯ - ৫৪৮",
+        "answer": "৬৭৬১"
+      },
+      {
+        "id": "c3m-tb-u4s4",
+        "chapterId": "c3-m-u4",
+        "marks": 1,
+        "question": "বিয়োগ করো: ৮৯০২ - ৪৫২৯",
+        "answer": "৪৩৭৩"
+      },
+      {
+        "id": "c3m-tb-u4s5",
+        "chapterId": "c3-m-u4",
+        "marks": 1,
+        "question": "পাশাপাশি হিসাব করো: ৫৩৭২ + ১৬৭ + ২৬৮৩",
+        "answer": "৮২২২"
+      },
+      {
+        "id": "c3m-tb-u4s6",
+        "chapterId": "c3-m-u4",
+        "marks": 1,
+        "question": "একটি নার্সারিতে ৯৫০টি চারাগাছ ছিল। ৫৩২টি বিক্রি করে আরও ৪২০টি আনা হলো। এখন কতটি চারা আছে?",
+        "answer": "৯৫০ - ৫৩২ + ৪২০ = ৮৩৮টি"
+      },
+      {
+        "id": "c3m-tb-u4s7",
+        "chapterId": "c3-m-u4",
+        "marks": 1,
+        "question": "বিয়োগফল ৬৫ ও বিয়োজ্য ৩৫ হলে বিয়োজন কত?",
+        "answer": "৬৫ + ৩৫ = ১০০"
+      },
+      {
+        "id": "c3m-tb-u5s1",
+        "chapterId": "c3-m-u5",
+        "marks": 1,
+        "question": "গুণ করো: ৫৩ × ৮",
+        "answer": "৪২৪"
+      },
+      {
+        "id": "c3m-tb-u5s2",
+        "chapterId": "c3-m-u5",
+        "marks": 1,
+        "question": "গুণ করো: ৭৫ × ৬",
+        "answer": "৪৫০"
+      },
+      {
+        "id": "c3m-tb-u5s3",
+        "chapterId": "c3-m-u5",
+        "marks": 1,
+        "question": "গুণ করো: ১২১ × ৩১",
+        "answer": "৩৭৫১"
+      },
+      {
+        "id": "c3m-tb-u5s4",
+        "chapterId": "c3-m-u5",
+        "marks": 1,
+        "question": "গুণ করো: ২১০ × ২০",
+        "answer": "৪২০০"
+      },
+      {
+        "id": "c3m-tb-u5s5",
+        "chapterId": "c3-m-u5",
+        "marks": 1,
+        "question": "গুণ করো: ৪৮৬ × ৯",
+        "answer": "৪৩৭৪"
+      },
+      {
+        "id": "c3m-tb-u5s6",
+        "chapterId": "c3-m-u5",
+        "marks": 1,
+        "question": "১০০ পয়সায় ১ টাকা হয়। ১০ টাকায় কত পয়সা হবে?",
+        "answer": "১০০ × ১০ = ১০০০ পয়সা"
+      },
+      {
+        "id": "c3m-tb-u5s7",
+        "chapterId": "c3-m-u5",
+        "marks": 1,
+        "question": "একটি ইলিশ মাছের দাম ৭৫০ টাকা। এরূপ ২০টি ইলিশ মাছের দাম কত?",
+        "answer": "৭৫০ × ২০ = ১৫০০০ টাকা"
+      },
+      {
+        "id": "c3m-tb-u5s8",
+        "chapterId": "c3-m-u5",
+        "marks": 1,
+        "question": "গুণ করো: ৯০ × ৫",
+        "answer": "৪৫০"
+      },
+      {
+        "id": "c3m-tb-u6s1",
+        "chapterId": "c3-m-u6",
+        "marks": 1,
+        "question": "৮টি আম দুইজনকে সমানভাবে ভাগ করে দিলে প্রত্যেকে কয়টি করে আম পাবে?",
+        "answer": "৮ ÷ ২ = ৪টি"
+      },
+      {
+        "id": "c3m-tb-u6s2",
+        "chapterId": "c3-m-u6",
+        "marks": 1,
+        "question": "২৪টি লজেন্স ৪ জনকে সমানভাবে ভাগ করে দিলে প্রত্যেকে কয়টি করে পাবে?",
+        "answer": "২৪ ÷ ৪ = ৬টি"
+      },
+      {
+        "id": "c3m-tb-u6s3",
+        "chapterId": "c3-m-u6",
+        "marks": 1,
+        "question": "২৭ টাকা ৩ জনকে সমানভাবে ভাগ করে দিলে প্রত্যেকে কত টাকা করে পাবে?",
+        "answer": "২৭ ÷ ৩ = ৯ টাকা"
+      },
+      {
+        "id": "c3m-tb-u6s4",
+        "chapterId": "c3-m-u6",
+        "marks": 1,
+        "question": "একটি প্যাকেটে ৮টি বিস্কুট আছে। একজন বালিকা বিস্কুটের ২টি প্যাকেট কিনলে মোট কতটি বিস্কুট কিনল?",
+        "answer": "৮ × ২ = ১৬টি"
+      },
+      {
+        "id": "c3m-tb-u6s5",
+        "chapterId": "c3-m-u6",
+        "marks": 1,
+        "question": "ভাগফল ও ভাগশেষ নির্ণয় করো: ৩৭ ÷ ৫",
+        "answer": "ভাগফল ৭, ভাগশেষ ২"
+      },
+      {
+        "id": "c3m-tb-u6s6",
+        "chapterId": "c3-m-u6",
+        "marks": 1,
+        "question": "ভাগফল ও ভাগশেষ নির্ণয় করো: ৫২ ÷ ৭",
+        "answer": "ভাগফল ৭, ভাগশেষ ৩"
+      },
+      {
+        "id": "c3m-tb-u6s7",
+        "chapterId": "c3-m-u6",
+        "marks": 1,
+        "question": "একটি শ্রেণিতে ৪৫ জন শিক্ষার্থী আছে। প্রতি বেঞ্চে ৩ জন বসতে পারলে কয়টি বেঞ্চের প্রয়োজন?",
+        "answer": "৪৫ ÷ ৩ = ১৫টি বেঞ্চ"
+      },
+      {
+        "id": "c3m-tb-u6s8",
+        "chapterId": "c3-m-u6",
+        "marks": 1,
+        "question": "৪৮টি পেয়ারা ৬ জনের মধ্যে সমানভাবে বিতরণ করলে প্রত্যেকে কয়টি করে পাবে?",
+        "answer": "৪৮ ÷ ৬ = ৮টি"
+      },
+      {
+        "id": "c3m-tb-u7s1",
+        "chapterId": "c3-m-u7",
+        "marks": 1,
+        "question": "একই সংখ্যা বারবার যোগ করাকে কী বলে?",
+        "answer": "গুণ"
+      },
+      {
+        "id": "c3m-tb-u7s2",
+        "chapterId": "c3-m-u7",
+        "marks": 1,
+        "question": "৪ + ৪ + ৪ + ৪ + ৪ কে গুণ আকারে প্রকাশ করো।",
+        "answer": "৪ × ৫ = ২০"
+      },
+      {
+        "id": "c3m-tb-u7s3",
+        "chapterId": "c3-m-u7",
+        "marks": 1,
+        "question": "একই সংখ্যা বারবার বিয়োগ করাকে কী বলে?",
+        "answer": "ভাগ"
+      },
+      {
+        "id": "c3m-tb-u7s4",
+        "chapterId": "c3-m-u7",
+        "marks": 1,
+        "question": "১৩৬ থেকে কতবার ৪ বিয়োগ করা যায়?",
+        "answer": "১৩৬ ÷ ৪ = ৩৪ বার"
+      },
+      {
+        "id": "c3m-tb-u7s5",
+        "chapterId": "c3-m-u7",
+        "marks": 1,
+        "question": "৭ কে ২৫ বার যোগ করাকে বিকল্প রূপে প্রকাশ করো।",
+        "answer": "৭ × ২৫ = ১৭৫"
+      },
+      {
+        "id": "c3m-tb-u7s6",
+        "chapterId": "c3-m-u7",
+        "marks": 1,
+        "question": "৯৯ টাকার ৯ ভাগের ৪ ভাগ কত টাকা?",
+        "answer": "(৯৯ ÷ ৯) × ৪ = ১১ × ৪ = ৪৪ টাকা"
+      },
+      {
+        "id": "c3m-tb-u7s7",
+        "chapterId": "c3-m-u7",
+        "marks": 1,
+        "question": "হেলেন একটি ১০৪ মিটার লম্বা ফিতার ১৩ ভাগের ৫ ভাগ রিফাতকে দিল। রিফাত কত মিটার ফিতা পেল?",
+        "answer": "(১০৪ ÷ ১৩) × ৫ = ৮ × ৫ = ৪০ মিটার"
+      },
+      {
+        "id": "c3m-tb-u8s1",
+        "chapterId": "c3-m-u8",
+        "marks": 1,
+        "question": "১টি বই ও ৩টি কলমের মূল্য একত্রে ৯৫ টাকা। ১টি কলমের মূল্য ২০ টাকা হলে ১টি বইয়ের মূল্য কত?",
+        "answer": "৯৫ - (২০ × ৩) = ৯৫ - ৬০ = ৩৫ টাকা"
+      },
+      {
+        "id": "c3m-tb-u8s2",
+        "chapterId": "c3-m-u8",
+        "marks": 1,
+        "question": "১টি পেনসিলের দাম ২০ টাকা ও ৫টি খাতার দাম ১৫০ টাকা। ৫টি পেনসিল ও ৫টি খাতা কিনতে কত টাকা লাগবে?",
+        "answer": "(২০ × ৫) + ১৫০ = ১০০ + ১৫০ = ২৫০ টাকা"
+      },
+      {
+        "id": "c3m-tb-u8s3",
+        "chapterId": "c3-m-u8",
+        "marks": 1,
+        "question": "একটি ঝুড়িতে ৭৪টি ও অন্য ঝুড়িতে ৭০টি লিচু আছে। একত্র করে ৮ জনকে দিলে প্রত্যেকে কয়টি পাবে?",
+        "answer": "(৭৪ + ৭০) ÷ ৮ = ১৪৪ ÷ ৮ = ১৮টি"
+      },
+      {
+        "id": "c3m-tb-u8s4",
+        "chapterId": "c3-m-u8",
+        "marks": 1,
+        "question": "৩ × ১৫ - ২৫ = কত?",
+        "answer": "৪৫ - ২৫ = ২০"
+      },
+      {
+        "id": "c3m-tb-u8s5",
+        "chapterId": "c3-m-u8",
+        "marks": 1,
+        "question": "৪৮ ÷ ৬ + ১২ = কত?",
+        "answer": "৮ + ১২ = ২০"
+      },
+      {
+        "id": "c3m-tb-u8s6",
+        "chapterId": "c3-m-u8",
+        "marks": 1,
+        "question": "(৪৫ + ১৫) ÷ ৬ = কত?",
+        "answer": "৬০ ÷ ৬ = ১০"
+      },
+      {
+        "id": "c3m-tb-u8s7",
+        "chapterId": "c3-m-u8",
+        "marks": 1,
+        "question": "বন্যায় সাহায্যের জন্য ৪০ জন শিক্ষার্থীর প্রত্যেকে ৮০ টাকা করে দিলে মোট কত টাকা জমা হবে?",
+        "answer": "৪০ × ৮০ = ৩২০০ টাকা"
+      },
+      {
+        "id": "c3m-tb-u9s1",
+        "chapterId": "c3-m-u9",
+        "marks": 1,
+        "question": "লব ৭ ও হর ১৩ হলে ভগ্নাংশটি লেখো।",
+        "answer": "৭/১৩"
+      },
+      {
+        "id": "c3m-tb-u9s2",
+        "chapterId": "c3-m-u9",
+        "marks": 1,
+        "question": "হর ১১ ও লব ৭ হলে ভগ্নাংশটি লেখো।",
+        "answer": "৭/১১"
+      },
+      {
+        "id": "c3m-tb-u9s3",
+        "chapterId": "c3-m-u9",
+        "marks": 1,
+        "question": "১/২ এর ৩টি সমতুল ভগ্নাংশ লেখো।",
+        "answer": "২/৪, ৩/৬, ৪/৮"
+      },
+      {
+        "id": "c3m-tb-u9s4",
+        "chapterId": "c3-m-u9",
+        "marks": 1,
+        "question": "যোগ করো: ৪/৭ + ৩/৭",
+        "answer": "৭/৭ = ১"
+      },
+      {
+        "id": "c3m-tb-u9s5",
+        "chapterId": "c3-m-u9",
+        "marks": 1,
+        "question": "বিয়োগ করো: ৫/৬ - ১/৬",
+        "answer": "৪/৬ বা ২/৩"
+      },
+      {
+        "id": "c3m-tb-u9s6",
+        "chapterId": "c3-m-u9",
+        "marks": 1,
+        "question": "বিয়োগ করো: ১ - ৫/৮",
+        "answer": "৮/৮ - ৫/৮ = ৩/৮"
+      },
+      {
+        "id": "c3m-tb-u9s7",
+        "chapterId": "c3-m-u9",
+        "marks": 1,
+        "question": "যদি একটি কেকের ৪/৭ অংশ রেজাকে এবং ৩/৭ অংশ রনিকে দেওয়া হয়, তবে রেজা কত অংশ বেশি পেল?",
+        "answer": "৪/৭ - ৩/৭ = ১/৭ অংশ"
+      },
+      {
+        "id": "c3m-tb-u10s1",
+        "chapterId": "c3-m-u10",
+        "marks": 1,
+        "question": "উষার ৬৫ টাকা ৭৫ পয়সা ছিল। তার মা তাকে আরও ৮২ টাকা ৭৫ পয়সা দিলে এখন কত টাকা হলো?",
+        "answer": "১৪৮ টাকা ৫০ পয়সা"
+      },
+      {
+        "id": "c3m-tb-u10s2",
+        "chapterId": "c3-m-u10",
+        "marks": 1,
+        "question": "৬৯ টাকা ৩৫ পয়সা ও ৩৭ টাকা ৭৭ পয়সা যোগ করো।",
+        "answer": "১০৭ টাকা ১২ পয়সা"
+      },
+      {
+        "id": "c3m-tb-u10s3",
+        "chapterId": "c3-m-u10",
+        "marks": 1,
+        "question": "৭৮ টাকা ৫০ পয়সা থেকে ৪২ টাকা ৭৫ পয়সা বিয়োগ করো।",
+        "answer": "৩৫ টাকা ৭৫ পয়সা"
+      },
+      {
+        "id": "c3m-tb-u10s4",
+        "chapterId": "c3-m-u10",
+        "marks": 1,
+        "question": "২০০ টাকা ২০ পয়সা থেকে ১০ টাকা ৪০ পয়সা বিয়োগ করো।",
+        "answer": "১৮৯ টাকা ৮০ পয়সা"
+      },
+      {
+        "id": "c3m-tb-u10s5",
+        "chapterId": "c3-m-u10",
+        "marks": 1,
+        "question": "মিতুর ১৩৫ টাকা ২৫ পয়সা ছিল। বাবা আরও ৬৫ টাকা ৭৫ পয়সা দিলে মোট কত টাকা হলো?",
+        "answer": "২০১ টাকা"
+      },
+      {
+        "id": "c3m-tb-u10s6",
+        "chapterId": "c3-m-u10",
+        "marks": 1,
+        "question": "১২৮ টাকা ৫০ পয়সা - ৭৭ টাকা ২৫ পয়সা = কত?",
+        "answer": "৫১ টাকা ২৫ পয়সা"
+      },
+      {
+        "id": "c3m-tb-u10s7",
+        "chapterId": "c3-m-u10",
+        "marks": 1,
+        "question": "৮৯ টাকা ৪২ পয়সা ও ৪৫ টাকা ৮৯ পয়সার যোগফল কত?",
+        "answer": "১৩৫ টাকা ৩১ পয়সা"
+      },
+      {
+        "id": "c3m-tb-u11s1",
+        "chapterId": "c3-m-u11",
+        "marks": 1,
+        "question": "৫ কিলোমিটার ৩২০ মিটারকে মিটারে প্রকাশ করো।",
+        "answer": "৫ × ১০০০ + ৩২০ = ৫৩২০ মিটার"
+      },
+      {
+        "id": "c3m-tb-u11s2",
+        "chapterId": "c3-m-u11",
+        "marks": 1,
+        "question": "৩ মিটার ১০ সেন্টিমিটারকে মিলিমিটারে প্রকাশ করো।",
+        "answer": "৩১০ × ১০ = ৩১০০ মিলিমিটার"
+      },
+      {
+        "id": "c3m-tb-u11s3",
+        "chapterId": "c3-m-u11",
+        "marks": 1,
+        "question": "৯০০০ গ্রাম = কত কিলোগ্রাম?",
+        "answer": "৯০০০ ÷ ১০০০ = ৯ কিলোগ্রাম"
+      },
+      {
+        "id": "c3m-tb-u11s4",
+        "chapterId": "c3-m-u11",
+        "marks": 1,
+        "question": "১৩ মিনিট কত সেকেন্ডের সমান?",
+        "answer": "১৩ × ৬০ = ৭৮০ সেকেন্ড"
+      },
+      {
+        "id": "c3m-tb-u11s5",
+        "chapterId": "c3-m-u11",
+        "marks": 1,
+        "question": "সকাল ১১:০০টায় বৃষ্টি শুরু হয়ে দুপুর ১২:৩০টায় থেমেছিল। কতক্ষণ বৃষ্টি হয়েছিল?",
+        "answer": "১ ঘণ্টা ৩০ মিনিট"
+      },
+      {
+        "id": "c3m-tb-u11s6",
+        "chapterId": "c3-m-u11",
+        "marks": 1,
+        "question": "রফিক ১০:২০-এ বন্ধুর বাসায় গিয়ে ১২:৫০-এ ফিরে এল। সে কতক্ষণ বাড়ির বাইরে ছিল?",
+        "answer": "২ ঘণ্টা ৩০ মিনিট"
+      },
+      {
+        "id": "c3m-tb-u11s7",
+        "chapterId": "c3-m-u11",
+        "marks": 1,
+        "question": "১ দিন সমান কত মিনিট?",
+        "answer": "২৪ × ৬০ = ১৪৪০ মিনিট"
+      },
+      {
+        "id": "c3m-tb-u12s1",
+        "chapterId": "c3-m-u12",
+        "marks": 1,
+        "question": "ইমা তার বইগুলোকে V-আকৃতিতে সাজিয়েছে। গঠিত কোণ ৯০° অপেক্ষা কম হলে সেটি কোন ধরনের কোণ?",
+        "answer": "সূক্ষ্মকোণ"
+      },
+      {
+        "id": "c3m-tb-u12s2",
+        "chapterId": "c3-m-u12",
+        "marks": 1,
+        "question": "একটি চতুর্ভুজকে কখন বর্গ বলতে পারি?",
+        "answer": "যখন চতুর্ভুজটির চারটি বাহুই সমান এবং চারটি কোণই সমকোণ (৯০°) হয়।"
+      },
+      {
+        "id": "c3m-tb-u12s3",
+        "chapterId": "c3-m-u12",
+        "marks": 1,
+        "question": "রেখা ও রশ্মির মধ্যে ১টি পার্থক্য লেখো।",
+        "answer": "রেখার কোনো প্রান্তবিন্দু নেই, কিন্তু রশ্মির ১টি প্রান্তবিন্দু আছে।"
+      },
+      {
+        "id": "c3m-tb-u12s4",
+        "chapterId": "c3-m-u12",
+        "marks": 1,
+        "question": "স্থূলকোণ কাকে বলে?",
+        "answer": "যে কোণ এক সমকোণ (৯০°) অপেক্ষা বড় কিন্তু দুই সমকোণ (১৮০°) অপেক্ষা ছোট তাকে স্থূলকোণ বলে।"
+      },
+      {
+        "id": "c3m-tb-u12s5",
+        "chapterId": "c3-m-u12",
+        "marks": 1,
+        "question": "আয়তের বিপরীত বাহুগুলো কেমন হয়?",
+        "answer": "পরস্পর সমান ও সমান্তরাল"
+      },
+      {
+        "id": "c3m-tb-u12s6",
+        "chapterId": "c3-m-u12",
+        "marks": 1,
+        "question": "সমতল ও বক্রতলের ১টি করে উদাহরণ দাও।",
+        "answer": "সমতল: টেবিলের উপরিভাগ; বক্রতল: ফুটবলের বাইরের পৃষ্ঠ।"
+      },
+      {
+        "id": "c3m-tb-u12s7",
+        "chapterId": "c3-m-u12",
+        "marks": 1,
+        "question": "বর্গ, ত্রিভুজ, বর্গ, ত্রিভুজ, ___ — শূন্যস্থানে কোন আকৃতি বসবে?",
+        "answer": "বর্গ"
+      },
+      {
+        "id": "c3m-tb-u12s8",
+        "chapterId": "c3-m-u12",
+        "marks": 1,
+        "question": "১২ সেমি দৈর্ঘ্য ও ৮ সেমি প্রস্থের আয়তাকার কাগজকে একবার দৈর্ঘ্য বরাবর ও একবার প্রস্থ বরাবর সমান অর্ধেকে ভাঁজ করলে নতুন আয়তটির দৈর্ঘ্য ও প্রস্থ কত হবে?",
+        "answer": "দৈর্ঘ্য ৬ সেমি ও প্রস্থ ৪ সেমি"
+      },
+      {
+        "id": "c3m-tb-u13s1",
+        "chapterId": "c3-m-u13",
+        "marks": 1,
+        "question": "চিত্রলেখে প্রতিটি তারা = ৪ জন শিক্ষার্থী হলে ৩টি তারা সমান কতজন শিক্ষার্থী?",
+        "answer": "৩ × ৪ = ১২ জন"
+      },
+      {
+        "id": "c3m-tb-u13s2",
+        "chapterId": "c3-m-u13",
+        "marks": 1,
+        "question": "চিত্রলেখে প্রতিটি প্রতীক = ৫ জন শিক্ষার্থী। তাহলে ৩০ জন শিক্ষার্থী বোঝাতে কয়টি প্রতীক লাগবে?",
+        "answer": "৩০ ÷ ৫ = ৬টি"
+      },
+      {
+        "id": "c3m-tb-u13s3",
+        "chapterId": "c3-m-u13",
+        "marks": 1,
+        "question": "ট্যালি চিহ্নে ১৪ সংখ্যাটি লিখতে ৫-এর কয়টি আঁটি ও কয়টি খাড়া দাগ দিতে হয়?",
+        "answer": "২টি পূর্ণ আঁটি ও ৪টি খাড়া দাগ (||||̵ ||||̵ ||||)"
+      },
+      {
+        "id": "c3m-tb-u13s4",
+        "chapterId": "c3-m-u13",
+        "marks": 1,
+        "question": "একটি গ্রন্থাগারে ৩০টি বাংলা ও ৪০টি ইংরেজি বই থাকলে বাংলা বইয়ের চেয়ে ইংরেজি বই কতটি বেশি?",
+        "answer": "৪০ - ৩০ = ১০টি"
+      },
+      {
+        "id": "c3m-tb-u13s5",
+        "chapterId": "c3-m-u13",
+        "marks": 1,
+        "question": "রিকশা ও মোটরসাইকেল সমসংখ্যক ১২টি করে থাকলে সাইকেল ৬টি তার চেয়ে কতটি কম?",
+        "answer": "১২ - ৬ = ৬টি কম"
+      },
+      {
+        "id": "c3m-tb-u13s6",
+        "chapterId": "c3-m-u13",
+        "marks": 1,
+        "question": "উপাত্ত কাকে বলে?",
+        "answer": "কোনো নির্দিষ্ট বিষয়ের সংখ্যাবাচক তথ্যকে উপাত্ত বলে।"
+      },
+      {
+        "id": "c3m-tb-u13s7",
+        "chapterId": "c3-m-u13",
+        "marks": 1,
+        "question": "১টি শ্রেণিতে ৮ জন ইলিশ, ১২ জন রুই ও ২৪ জন চিংড়ি মাছ পছন্দ করলে মোট শিক্ষার্থী কতজন?",
+        "answer": "৮ + ১২ + ২৪ = ৪৪ জন"
       }
     ],
     "broadQuestions": [
@@ -14312,8 +16432,8 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c3m-b5",
         "chapterId": "c3-m-u12",
         "lessonId": "c3-m-l19",
-        "question": "চাঁদা ও স্কেল ব্যবহার করে একটি সমকোণ (৯০°) আঁকো এবং এর ৩টি প্রধান বৈশিষ্ট্য লেখো।",
-        "answer": "চিত্র: ৯০° সমকোণ অঙ্কন সম্পন্ন।\nবৈশিষ্ট্য:\n১. এই কোণের পরিমাপ ঠিক ৯০°।\n২. এর দুটি বাহু পরস্পরের ওপর লম্বভাবে অবস্থান করে।\n৩. সমকোণী ত্রিভুজের একটি কোণ সমকোণ হয়।",
+        "question": "স্কেলের সাহায্যে একটি আয়ত ও একটি বর্গ আঁকো এবং এদের ২টি করে বৈশিষ্ট্য লেখো।",
+        "answer": "আয়ত: যে চতুর্ভুজের বিপরীত বাহুগুলো সমান ও সমান্তরাল এবং চারটি কোণই সমকোণ।\nবৈশিষ্ট্য: ১. বিপরীত বাহু সমান। ২. চারটি কোণই সমকোণ।\nবর্গ: যে চতুর্ভুজের চারটি বাহুই সমান এবং চারটি কোণই সমকোণ।\nবৈশিষ্ট্য: ১. চারটি বাহুই সমান। ২. চারটি কোণই সমকোণ।",
         "marks": 5
       },
       {
@@ -14371,6 +16491,377 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "question": "তৃতীয় শ্রেণির ২০ জন শিক্ষার্থীর প্রিয় ফল যথাক্রমে আম (৮ জন), কাঁঠাল (৫ জন), লিচু (৪ জন) ও কলা (৩ জন)। এই উপাত্তগুলো ট্যালি চিহ্ন ব্যবহার করে সারণিতে দেখাও এবং কোন ফলটি সবচেয়ে বেশি জনপ্রিয় তা লেখো।",
         "answer": "সারণি: আম (||||̵ |||, ৮), কাঁঠাল (||||̵, ৫), লিচু (||||, ৪), কলা (|||, ৩)। মোট = ২০। সবচেয়ে বেশি জনপ্রিয় ফল হলো আম।",
         "marks": 5
+      },
+      {
+        "id": "c3m-tb-u1b1",
+        "chapterId": "c3-m-u1",
+        "marks": 6,
+        "question": "নিচের সংখ্যাগুলো অঙ্কে লেখো: (ক) ত্রিশ হাজার ছয় শত পাঁচ, (খ) সাতান্ন হাজার পাঁচ শত তেষট্টি, (গ) সাতাশি হাজার সাত।",
+        "answer": "(ক) ৩০৬০৫, (খ) ৫৭৫৬৩, (গ) ৮৭০০৭।"
+      },
+      {
+        "id": "c3m-tb-u1b2",
+        "chapterId": "c3-m-u1",
+        "marks": 6,
+        "question": "সংখ্যা গঠন করো: (ক) ৮টি ১০ হাজার ও ৪টি ১ হাজার দ্বারা গঠিত সংখ্যা কত? (খ) ৮টি ১০ হাজার, ৯টি ১ হাজার ও ৯টি ১ দ্বারা গঠিত সংখ্যা কত? (গ) ৯টি ১০ হাজার, ৯টি ১ হাজার, ৯টি ১ শত, ৯টি ১০ ও ৯টি ১ দ্বারা গঠিত সংখ্যাটি লেখো।",
+        "answer": "(ক) ৮৪০০০, (খ) ৮৯০০৯, (গ) ৯৯৯৯৯।"
+      },
+      {
+        "id": "c3m-tb-u1b3",
+        "chapterId": "c3-m-u1",
+        "marks": 6,
+        "question": "উত্তর লেখো: (ক) একটি সংখ্যা ১২৯৯৯ থেকে ১ বেশি, সংখ্যাটি কত? (খ) একটি সংখ্যা ৩০০০০ থেকে ১ কম, সংখ্যাটি কত? (গ) একটি সংখ্যা ৪৯৯৯০ থেকে ১০ বেশি, সংখ্যাটি কত?",
+        "answer": "(ক) ১২৯৯৯ + ১ = ১৩০০০, (খ) ৩০০০০ - ১ = ২৯৯৯৯, (গ) ৪৯৯৯০ + ১০ = ৫০০০০।"
+      },
+      {
+        "id": "c3m-tb-u1b4",
+        "chapterId": "c3-m-u1",
+        "marks": 6,
+        "question": "৫৪০০৯ সংখ্যাটিকে অযুত, হাজার, শতক, দশক ও এককে আলাদা করে স্থানীয় মান নির্ণয় করো এবং ৪৩৭৫ সংখ্যাটিকেও অনুরূপভাবে প্রকাশ করো।",
+        "answer": "৫৪০০৯ = ৫ অযুত, ৪ হাজার, ০ শতক, ০ দশক, ৯ একক।\n৪৩৭৫ = ৪ হাজার, ৩ শতক, ৭ দশক, ৫ একক।"
+      },
+      {
+        "id": "c3m-tb-u1b5",
+        "chapterId": "c3-m-u1",
+        "marks": 6,
+        "question": "খালি ঘরে < বা > প্রতীক বসাও ও ছোট থেকে বড় ক্রমে সাজাও: ২৫৯৭, ২৫৭৯, ২৭৫৭, ২৭৭৫।",
+        "answer": "ছোট থেকে বড়: ২৫৭৯ < ২৫৯৭ < ২৭৫৭ < ২৭৭৫।"
+      },
+      {
+        "id": "c3m-tb-u2b1",
+        "chapterId": "c3-m-u2",
+        "marks": 6,
+        "question": "লিজন বইমেলায় প্রথম দিনে ১২৫০ টাকা, দ্বিতীয় দিনে ১৪৬০ টাকা, তৃতীয় দিনে ১৫৭৫ টাকা ও চতুর্থ দিনে ২০০০ টাকার বই বিক্রি করে। চার দিনে সে মোট কত টাকার বই বিক্রি করেছে?",
+        "answer": "মোট বিক্রি = ১২৫০ + ১৪৬০ + ১৫৭৫ + ২০০০ = ৬২৮৫ টাকা।"
+      },
+      {
+        "id": "c3m-tb-u2b2",
+        "chapterId": "c3-m-u2",
+        "marks": 6,
+        "question": "একটি গুদামে ৮৩৭৫ বস্তা চিনি, ১১৮৬০ বস্তা গম ও ১২৭২০ বস্তা চাল আছে। ঐ গুদামে মোট কত বস্তা জিনিস আছে?",
+        "answer": "মোট জিনিস = ৮৩৭৫ + ১১৮৬০ + ১২৭২০ = ৩২৯৫৫ বস্তা।"
+      },
+      {
+        "id": "c3m-tb-u2b3",
+        "chapterId": "c3-m-u2",
+        "marks": 6,
+        "question": "একটি নার্সারিতে ৭২৫টি গোলাপ, ৮৪০টি জবা ও ৯৪৫টি গাঁদা ফুলের চারা আছে। (ক) গোলাপ ও জবা ফুলের চারা একত্রে কতটি? (খ) ঐ নার্সারিতে মোট কতগুলো চারাগাছ আছে?",
+        "answer": "(ক) ৭২৫ + ৮৪০ = ১৫৬৫টি। (খ) মোট চারাগাছ = ১৫৬৫ + ৯৪৫ = ২৫১০টি।"
+      },
+      {
+        "id": "c3m-tb-u3b1",
+        "chapterId": "c3-m-u3",
+        "marks": 6,
+        "question": "বিজয় বাবু ৩৫৪৬৫ টাকা দিয়ে একটি সাইকেল এবং ৪৫৭২২ টাকা দিয়ে একটি টিভি কিনলেন। তিনি কত টাকা বেশি দিয়ে টিভি কিনলেন?",
+        "answer": "বেশি দিয়েছেন = ৪৫৭২২ - ৩৫৪৬৫ = ১০২৫৭ টাকা।"
+      },
+      {
+        "id": "c3m-tb-u3b2",
+        "chapterId": "c3-m-u3",
+        "marks": 6,
+        "question": "আবিদের মায়ের কাছে ২০৫০০ টাকা ছিল। তিনি আবিদকে ৩৬৮৫ টাকা বাজার করার জন্য দিলেন। এখন আবিদের মায়ের কাছে আর কত টাকা রইল?",
+        "answer": "অবশিষ্ট টাকা = ২০৫০০ - ৩৬৮৫ = ১৬৮১৫ টাকা।"
+      },
+      {
+        "id": "c3m-tb-u3b3",
+        "chapterId": "c3-m-u3",
+        "marks": 6,
+        "question": "নাসিমা বেগম বছরে ১০০০০০ টাকা আয় করেন এবং ৮৮৯৭৫ টাকা ব্যয় করেন। তাঁর বছরে কত টাকা জমা থাকে?",
+        "answer": "জমা থাকে = ১০০০০০ - ৮৮৯৭৫ = ১১০২৫ টাকা।"
+      },
+      {
+        "id": "c3m-tb-u3b4",
+        "chapterId": "c3-m-u3",
+        "marks": 6,
+        "question": "একটি ট্রেনে ২১৬৫ জন যাত্রী আছেন। একটি স্টেশনে ৭৯৬ জন যাত্রী নেমে গেলেন। এখন ট্রেনে আর কতজন যাত্রী আছেন?",
+        "answer": "বর্তমান যাত্রী = ২১৬৫ - ৭৯৬ = ১৩৬৯ জন।"
+      },
+      {
+        "id": "c3m-tb-u4b1",
+        "chapterId": "c3-m-u4",
+        "marks": 6,
+        "question": "গীতা অপেক্ষা সীতার ৪৯০ টাকা বেশি আছে। আবির অপেক্ষা গীতার ৫২০ টাকা কম আছে। আবিরের কাছে ৯৬৫ টাকা আছে। গীতা ও সীতার কাছে কত টাকা আছে?",
+        "answer": "গীতার টাকা = ৯৬৫ - ৫২০ = ৪৪৫ টাকা।\nসীতার টাকা = ৪৪৫ + ৪৯০ = ৯৩৫ টাকা।"
+      },
+      {
+        "id": "c3m-tb-u4b2",
+        "chapterId": "c3-m-u4",
+        "marks": 6,
+        "question": "রাজীবের মায়ের কাছে ৫৫৮০ টাকা ছিল। বাজারে যাওয়ার আগে তিনি রাজীবের বাবার কাছ থেকে আরও ৩৪২০ টাকা নিলেন। কেনাকাটায় তিনি ৭৮৩০ টাকা ব্যয় করলে এখন তাঁর কাছে কত টাকা অবশিষ্ট আছে?",
+        "answer": "মোট টাকা = ৫৫৮০ + ৩৪২০ = ৯০০০ টাকা।\nঅবশিষ্ট টাকা = ৯০০০ - ৭৮৩০ = ১১৭০ টাকা।"
+      },
+      {
+        "id": "c3m-tb-u4b3",
+        "chapterId": "c3-m-u4",
+        "marks": 6,
+        "question": "রতন ৮৫০০০ টাকা দিয়ে একটি মোটরসাইকেল কিনলেন। মোটরসাইকেলটির রেজিস্ট্রেশন বাবদ ২৫০০ টাকা ও মেরামত বাবদ ১২০০ টাকা খরচ হলো। তিনি যদি মোটরসাইকেলটি ৯৮০০০ টাকায় বিক্রি করেন, তবে তাঁর কত টাকা লাভ হবে?",
+        "answer": "মোট খরচ = ৮৫০০০ + ২৫০০ + ১২০০ = ৮৮৭০০ টাকা।\nলাভ = ৯৮০০০ - ৮৮৭০০ = ৯৩০০ টাকা।"
+      },
+      {
+        "id": "c3m-tb-u4b4",
+        "chapterId": "c3-m-u4",
+        "marks": 6,
+        "question": "বার্ষিক ক্রীড়া প্রতিযোগিতার জন্য ১২০০০ টাকার প্রয়োজন। সরকারি অনুদান হিসেবে ৫৫০০ টাকা এবং বিদ্যালয়ের তহবিল থেকে ৩৭০০ টাকা দেওয়া হয়েছে। প্রতিযোগিতাটি করার জন্য আর কত টাকার প্রয়োজন?",
+        "answer": "মোট প্রাপ্তি = ৫৫০০ + ৩৭০০ = ৯২০০ টাকা।\nআরও প্রয়োজন = ১২০০০ - ৯২০০ = ২৮০০ টাকা।"
+      },
+      {
+        "id": "c3m-tb-u5b1",
+        "chapterId": "c3-m-u5",
+        "marks": 6,
+        "question": "একটি বইয়ে ১৩০ পৃষ্ঠা আছে। এরূপ ২৮টি বইয়ে মোট কত পৃষ্ঠা আছে?",
+        "answer": "মোট পৃষ্ঠা = ১৩০ × ২৮ = ৩৬৪০ পৃষ্ঠা।"
+      },
+      {
+        "id": "c3m-tb-u5b2",
+        "chapterId": "c3-m-u5",
+        "marks": 6,
+        "question": "মিলির টাকার ১৪ গুণ টাকা মুন্নীর কাছে আছে। মিলির কাছে যদি ২২৫ টাকা থাকে, তবে মুন্নীর কাছে কত টাকা আছে?",
+        "answer": "মুন্নীর টাকা = ২২৫ × ১৪ = ৩১৫০ টাকা।"
+      },
+      {
+        "id": "c3m-tb-u5b3",
+        "chapterId": "c3-m-u5",
+        "marks": 6,
+        "question": "একটি ইলিশ মাছের দাম ৭৫০ টাকা। এরূপ ২০টি ইলিশ মাছ কিনতে কত টাকা লাগবে?",
+        "answer": "মোট দাম = ৭৫০ × ২০ = ১৫০০০ টাকা।"
+      },
+      {
+        "id": "c3m-tb-u5b4",
+        "chapterId": "c3-m-u5",
+        "marks": 6,
+        "question": "এক দিস্তা কাগজে ২৪ তা থাকে। ১২ দিস্তা কাগজে মোট কত তা কাগজ থাকবে? প্রতিটি তা-র দাম ২ টাকা হলে মোট দাম কত হবে?",
+        "answer": "মোট কাগজ = ২৪ × ১২ = ২৮৮ তা।\nমোট দাম = ২৮৮ × ২ = ৫৭৬ টাকা।"
+      },
+      {
+        "id": "c3m-tb-u6b1",
+        "chapterId": "c3-m-u6",
+        "marks": 6,
+        "question": "একটি শ্রেণিতে ৪৫ জন শিক্ষার্থী আছে। প্রতি বেঞ্চে ৩ জন করে শিক্ষার্থী বসতে পারে। (ক) তাদের বসার জন্য কয়টি বেঞ্চের প্রয়োজন? (খ) যদি প্রতি বেঞ্চে ৫ জন করে বসে, তবে কয়টি বেঞ্চ লাগবে?",
+        "answer": "(ক) ৪৫ ÷ ৩ = ১৫টি বেঞ্চ। (খ) ৪৫ ÷ ৫ = ৯টি বেঞ্চ।"
+      },
+      {
+        "id": "c3m-tb-u6b2",
+        "chapterId": "c3-m-u6",
+        "marks": 6,
+        "question": "সাদিদ ৫৪ পৃষ্ঠার একটি বই পড়ছে। যদি সে প্রতিদিন ৬ পৃষ্ঠা করে পড়ে, তবে বইটি পড়ে শেষ করতে তার কত দিন লাগবে?",
+        "answer": "সময় লাগবে = ৫৪ ÷ ৬ = ৯ দিন।"
+      },
+      {
+        "id": "c3m-tb-u6b3",
+        "chapterId": "c3-m-u6",
+        "marks": 6,
+        "question": "৭২ জন শিক্ষার্থীকে ৮ জন করে দলে ভাগ করলে কয়টি দল হবে? আবার ৪৮টি পেয়ারা ৬ জনের মধ্যে সমানভাবে ভাগ করলে প্রত্যেকে কয়টি পাবে?",
+        "answer": "দলের সংখ্যা = ৭২ ÷ ৮ = ৯টি দল।\nপ্রত্যেকে পেয়ারা পাবে = ৪৮ ÷ ৬ = ৮টি।"
+      },
+      {
+        "id": "c3m-tb-u6b4",
+        "chapterId": "c3-m-u6",
+        "marks": 6,
+        "question": "ভাগফল ও ভাগশেষ নির্ণয় করো এবং ভাজক ও ভাগশেষের তুলনা করো: (ক) ৫২ ÷ ৭, (খ) ২৩ ÷ ৮, (গ) ৭৩ ÷ ১০।",
+        "answer": "(ক) ভাগফল ৭, ভাগশেষ ৩ (৩ < ৭); (খ) ভাগফল ২, ভাগশেষ ৭ (৭ < ৮); (গ) ভাগফল ৭, ভাগশেষ ৩ (৩ < ১০)।"
+      },
+      {
+        "id": "c3m-tb-u7b1",
+        "chapterId": "c3-m-u7",
+        "marks": 6,
+        "question": "১২ জন বন্ধু প্রত্যেকে কত করে টাকা দিলে ২২ টাকা দামের ১৮টি খাতা কিনতে পারবে?",
+        "answer": "১৮টি খাতার দাম = ২২ × ১৮ = ৩৯৬ টাকা।\nপ্রত্যেকে দেবে = ৩৯৬ ÷ ১২ = ৩৩ টাকা।"
+      },
+      {
+        "id": "c3m-tb-u7b2",
+        "chapterId": "c3-m-u7",
+        "marks": 6,
+        "question": "৫০০ টাকার ৩টি নোট ১৫ জনের মধ্যে সমানভাবে ভাগ করে দিলে প্রত্যেকে কত টাকা করে পাবে?",
+        "answer": "মোট টাকা = ৫০০ × ৩ = ১৫০০ টাকা।\nপ্রত্যেকে পাবে = ১৫০০ ÷ ১৫ = ১০০ টাকা।"
+      },
+      {
+        "id": "c3m-tb-u7b3",
+        "chapterId": "c3-m-u7",
+        "marks": 6,
+        "question": "৬৩ জন বন্ধু ৫০ টাকা হারে চাঁদা তুলে ৯টি অসহায় পরিবারের মধ্যে বিতরণ করলে প্রত্যেক পরিবার কত টাকা করে পাবে?",
+        "answer": "মোট চাঁদা = ৬৩ × ৫০ = ৩১৫০ টাকা।\nপ্রতি পরিবার পাবে = ৩১৫০ ÷ ৯ = ৩৫০ টাকা।"
+      },
+      {
+        "id": "c3m-tb-u7b4",
+        "chapterId": "c3-m-u7",
+        "marks": 6,
+        "question": "সালমা ১১২ কিলোমিটার পথের ১৪ ভাগের ১৩ ভাগ বাসে যায় এবং বাকি পথ হেঁটে যায়। (ক) সে কত কিলোমিটার পথ বাসে যায়? (খ) সে কত কিলোমিটার পথ হেঁটে যায়?",
+        "answer": "(ক) বাসে যায় = (১১২ ÷ ১৪) × ১৩ = ৮ × ১৩ = ১০৪ কিলোমিটার।\n(খ) হেঁটে যায় = ১১২ - ১০৪ = ৮ কিলোমিটার।"
+      },
+      {
+        "id": "c3m-tb-u8b1",
+        "chapterId": "c3-m-u8",
+        "marks": 6,
+        "question": "ফয়সাল প্রতি মাসে ১২০ টাকা বৃত্তি পায়। তার ১২ মাসের বৃত্তির টাকা থেকে সে তার বোন রিনাকে ১২০ টাকা দেয়। এখন তার কাছে কত টাকা অবশিষ্ট আছে?",
+        "answer": "১২ মাসের বৃত্তি = ১২০ × ১২ = ১৪৪০ টাকা।\nঅবশিষ্ট টাকা = ১৪৪০ - ১২০ = ১৩২০ টাকা।"
+      },
+      {
+        "id": "c3m-tb-u8b2",
+        "chapterId": "c3-m-u8",
+        "marks": 6,
+        "question": "সুরমা প্রতি ডজন ১২০ টাকা দরে ৬ ডজন ডিম বিক্রি করে এবং তা থেকে সে ৯৫ টাকা খরচ করে। বাকি টাকা সে ব্যাংকে জমা রাখলে কত টাকা ব্যাংকে জমা রাখে?",
+        "answer": "মোট বিক্রয়মূল্য = ১২০ × ৬ = ৭২০ টাকা।\nব্যাংকে জমা রাখে = ৭২০ - ৯৫ = ৬২৫ টাকা।"
+      },
+      {
+        "id": "c3m-tb-u8b3",
+        "chapterId": "c3-m-u8",
+        "marks": 6,
+        "question": "বন্যায় ক্ষতিগ্রস্তদের সাহায্যের জন্য ৪০ জন শিক্ষার্থীর প্রত্যেকে ৮০ টাকা করে দেয় এবং মোট টাকা ১০ জন পরিবারের মধ্যে সমানভাবে ভাগ করে দেওয়া হয়। প্রত্যেক পরিবার কত টাকা করে পান?",
+        "answer": "মোট সাহায্য = ৪০ × ৮০ = ৩২০০ টাকা।\nপ্রতি পরিবার পায় = ৩২০০ ÷ ১০ = ৩২০ টাকা।"
+      },
+      {
+        "id": "c3m-tb-u8b4",
+        "chapterId": "c3-m-u8",
+        "marks": 6,
+        "question": "লুনা বছরে ১৮০০ টাকা বৃত্তি পায়। সে বৃত্তির টাকা থেকে প্রতি মাসে ৫৫ টাকা হিসাবে মাটির ব্যাংকে জমা রাখে এবং বাকি টাকা খরচ করে। সে মাসে কত টাকা খরচ করে?",
+        "answer": "মাসিক বৃত্তি = ১৮০০ ÷ ১২ = ১৫০ টাকা।\nমাসে খরচ করে = ১৫০ - ৫৫ = ৯৫ টাকা।"
+      },
+      {
+        "id": "c3m-tb-u9b1",
+        "chapterId": "c3-m-u9",
+        "marks": 6,
+        "question": "মনির বাড়ি বিদ্যালয় থেকে ৭/১০ কিলোমিটার উত্তরে এবং ফাহিমের বাড়ি বিদ্যালয় থেকে ৩/১০ কিলোমিটার দক্ষিণে অবস্থিত। মনির বাড়ি থেকে ফাহিমের বাড়ির দূরত্ব কত?",
+        "answer": "মোট দূরত্ব = ৭/১০ + ৩/১০ = ১০/১০ = ১ কিলোমিটার।"
+      },
+      {
+        "id": "c3m-tb-u9b2",
+        "chapterId": "c3-m-u9",
+        "marks": 6,
+        "question": "বিদ্যালয় থেকে সামির বাড়ির দূরত্ব ৫/৭ কিলোমিটার এবং মিনার বাড়ির দূরত্ব ৩/৭ কিলোমিটার। বিদ্যালয় থেকে কার বাড়ির দূরত্ব বেশি এবং কত কিলোমিটার বেশি?",
+        "answer": "৫/৭ > ৩/৭; তাই সামির বাড়ির দূরত্ব বেশি।\nবেশি দূরত্ব = ৫/৭ - ৩/৭ = ২/৭ কিলোমিটার।"
+      },
+      {
+        "id": "c3m-tb-u9b3",
+        "chapterId": "c3-m-u9",
+        "marks": 6,
+        "question": "একটি কেকের ৪/৭ অংশ রেজাকে এবং ৩/৭ অংশ রনিকে দেওয়া হলো। রেজাকে রনি অপেক্ষা কত অংশ কেক বেশি দেওয়া হলো?",
+        "answer": "বেশি দেওয়া হলো = ৪/৭ - ৩/৭ = ১/৭ অংশ কেক।"
+      },
+      {
+        "id": "c3m-tb-u9b4",
+        "chapterId": "c3-m-u9",
+        "marks": 6,
+        "question": "ভগ্নাংশের যোগ ও বিয়োগ করো: (ক) ১/৮ + ৫/৮, (খ) ৪/৭ + ৩/৭, (গ) ১ - ৩/৫।",
+        "answer": "(ক) ৬/৮ (বা ৩/৪), (খ) ৭/৭ = ১, (গ) ৫/৫ - ৩/৫ = ২/৫।"
+      },
+      {
+        "id": "c3m-tb-u10b1",
+        "chapterId": "c3-m-u10",
+        "marks": 6,
+        "question": "দুইটি খাতার দাম ৮০ টাকা এবং একটি কলমের দাম ২৫ টাকা ৭৫ পয়সা। আরিশা দোকানদারকে এই জিনিসগুলো কেনার জন্য ২০০ টাকার একটি নোট দিল। দোকানদার আরিশাকে কত টাকা ফেরত দেবেন?",
+        "answer": "মোট দাম = ৮০ টাকা + ২৫ টাকা ৭৫ পয়সা = ১০৫ টাকা ৭৫ পয়সা।\nফেরত দেবেন = ২০০ টাকা - ১০৫ টাকা ৭৫ পয়সা = ৯৪ টাকা ২৫ পয়সা।"
+      },
+      {
+        "id": "c3m-tb-u10b2",
+        "chapterId": "c3-m-u10",
+        "marks": 6,
+        "question": "শিমুল ৮৫ টাকা ৭৫ পয়সার চাল এবং ৪৫ টাকা ৫৫ পয়সার সবজি কেনে। সে মোট কত টাকা খরচ করে?",
+        "answer": "মোট খরচ = ৮৫ টাকা ৭৫ পয়সা + ৪৫ টাকা ৫৫ পয়সা = ১৩১ টাকা ৩০ পয়সা।"
+      },
+      {
+        "id": "c3m-tb-u10b3",
+        "chapterId": "c3-m-u10",
+        "marks": 6,
+        "question": "লিলি ৩০০ টাকা নিয়ে দোকানে গেল। সে ১২০ টাকা ৯৫ পয়সা দিয়ে একজোড়া জুতা কিনলে তার কাছে আর কত টাকা রইল?",
+        "answer": "অবশিষ্ট টাকা = ৩০০ টাকা - ১২০ টাকা ৯৫ পয়সা = ১৭৯ টাকা ৫ পয়সা।"
+      },
+      {
+        "id": "c3m-tb-u10b4",
+        "chapterId": "c3-m-u10",
+        "marks": 6,
+        "question": "ডেভিডের ৫৪২ টাকা ৭৮ পয়সা আছে। তার মামা তাকে আরও ৩০০ টাকা ৫৫ পয়সা দিলে এখন ডেভিডের মোট কত টাকা হলো?",
+        "answer": "মোট টাকা = ৫৪২ টাকা ৭৮ পয়সা + ৩০০ টাকা ৫৫ পয়সা = ৮৪৩ টাকা ৩৩ পয়সা।"
+      },
+      {
+        "id": "c3m-tb-u11b1",
+        "chapterId": "c3-m-u11",
+        "marks": 6,
+        "question": "মিজান প্রতিদিন সকালে ১ ঘণ্টা ৩০ মিনিট ও বিকালে ২ ঘণ্টা ১০ মিনিট হাঁটে। সে প্রতিদিন মোট কত সময় হাঁটে এবং উক্ত সময়কে মিনিটে প্রকাশ করো।",
+        "answer": "মোট সময় = ১ ঘণ্টা ৩০ মিনিট + ২ ঘণ্টা ১০ মিনিট = ৩ ঘণ্টা ৪০ মিনিট।\nমিনিটে প্রকাশ: (৩ × ৬০) + ৪০ = ১৮০ + ৪০ = ২২০ মিনিট।"
+      },
+      {
+        "id": "c3m-tb-u11b2",
+        "chapterId": "c3-m-u11",
+        "marks": 6,
+        "question": "বিদ্যালয় থেকে বাড়ি যেতে কাব্যের ৩৫ মিনিট সময় লাগে। যদি সে বিকেল ৪:৫৫-এ বাড়ি পৌঁছায়, তবে কোন সময় সে বিদ্যালয় ত্যাগ করে?",
+        "answer": "বিদ্যালয় ত্যাগের সময় = ৪ ঘণ্টা ৫৫ মিনিট - ৩৫ মিনিট = ৪:২০ মিনিট।"
+      },
+      {
+        "id": "c3m-tb-u11b3",
+        "chapterId": "c3-m-u11",
+        "marks": 6,
+        "question": "এক ব্যাগ আলুর ওজন ৩ কেজি ২০০ গ্রাম। (ক) ওজনটি মোট কত গ্রাম? (খ) এটি ওজন করতে কমপক্ষে কী কী আদর্শ বাটখারা লাগতে পারে?",
+        "answer": "(ক) ৩ × ১০০০ + ২০০ = ৩২০০ গ্রাম।\n(খ) ২ কেজি + ১ কেজি + ২০০ গ্রাম = ৩টি বাটখারা।"
+      },
+      {
+        "id": "c3m-tb-u11b4",
+        "chapterId": "c3-m-u11",
+        "marks": 6,
+        "question": "মিলিমিটার ও মিটারে রূপান্তর করো: (ক) ৪ মিটার ২৩ সেন্টিমিটার ৩ মিলিমিটার = কত মিলিমিটার? (খ) ৭ কিলোমিটার ৫৭০ মিটার = কত মিটার?",
+        "answer": "(ক) (৪ × ১০০০) + (২৩ × ১০) + ৩ = ৪২৩৩ মিলিমিটার।\n(খ) (৭ × ১০০০) + ৫৭০ = ৭৫৭০ মিটার।"
+      },
+      {
+        "id": "c3m-tb-u11b5",
+        "chapterId": "c3-m-u11",
+        "marks": 6,
+        "question": "নিপার বাড়ি থেকে তার দাদাবাড়ির দূরত্ব ৩ কিলোমিটার। সে প্রতি ১০ মিনিটে ৫০০ মিটার হাঁটলে তার দাদাবাড়িতে পৌঁছাতে কত মিনিট বা কত ঘণ্টা সময় লাগবে?",
+        "answer": "৩ কিমি = ৩০০০ মিটার।\n৫০০ মিটার যায় ১০ মিনিটে, ৩০০০ মিটার যেতে সময় = (৩০০০ ÷ ৫০০) × ১০ = ৬ × ১০ = ৬০ মিনিট = ১ ঘণ্টা।"
+      },
+      {
+        "id": "c3m-tb-u12b1",
+        "chapterId": "c3-m-u12",
+        "marks": 6,
+        "question": "চিত্রসহ সংজ্ঞা লেখো: (ক) সূক্ষ্মকোণ, (খ) সমকোণ, (গ) স্থূলকোণ।",
+        "answer": "(ক) সূক্ষ্মকোণ: এক সমকোণ অপেক্ষা ছোট কোণ।\n(খ) সমকোণ: কাগজ ভাঁজ করে তৈরি ৯০° কোণ।\n(গ) স্থূলকোণ: এক সমকোণ অপেক্ষা বড় কিন্তু সরলকোণ অপেক্ষা ছোট কোণ।"
+      },
+      {
+        "id": "c3m-tb-u12b2",
+        "chapterId": "c3-m-u12",
+        "marks": 6,
+        "question": "তুমি একটি আয়তাকার কাগজ দুটি সমান অর্ধেকে ভাঁজ করলে এবং তারপর আবার সমান অর্ধেকে (চতুর্থাংশে) ভাঁজ করলে। মূল আয়তটির দৈর্ঘ্য ১২ সেমি ও প্রস্থ ৮ সেমি হলে, দ্বিতীয় ভাঁজের পরে নতুন আয়তটির দৈর্ঘ্য ও প্রস্থ কত হবে?",
+        "answer": "১ম ভাঁজে দৈর্ঘ্য ১২ ÷ ২ = ৬ সেমি ও প্রস্থ ৮ সেমি।\n২য় ভাঁজে দৈর্ঘ্য ৬ সেমি ও প্রস্থ ৮ ÷ ২ = ৪ সেমি।"
+      },
+      {
+        "id": "c3m-tb-u12b3",
+        "chapterId": "c3-m-u12",
+        "marks": 6,
+        "question": "পার্থক্য লেখো: (ক) সরলরেখা ও বক্ররেখা, (খ) রেখা, রেখাংশ ও রশ্মি।",
+        "answer": "(ক) সরলরেখা সোজা পথে চলে, বক্ররেখা বাঁকা পথে চলে।\n(খ) রেখার প্রান্তবিন্দু নেই, রেখাংশের ২টি প্রান্তবিন্দু এবং রশ্মির ১টি প্রান্তবিন্দু আছে।"
+      },
+      {
+        "id": "c3m-tb-u12b4",
+        "chapterId": "c3-m-u12",
+        "marks": 6,
+        "question": "ত্রিভুজ ও চতুর্ভুজ কাকে বলে? একটি চতুর্ভুজকে কখন বর্গ বলা যায় এবং সকল বর্গই কি আয়ত?",
+        "answer": "তিনটি রেখাংশ দিয়ে আবদ্ধ চিত্রকে ত্রিভুজ এবং চারটি রেখাংশ দিয়ে আবদ্ধ চিত্রকে চতুর্ভুজ বলে। চতুর্ভুজের চারটি বাহু সমান ও চারটি কোণ সমকোণ হলে তাকে বর্গ বলে। হ্যাঁ, সকল বর্গই আয়ত কারণ বর্গের বিপরীত বাহু সমান ও সব কোণ সমকোণ।"
+      },
+      {
+        "id": "c3m-tb-u13b1",
+        "chapterId": "c3-m-u13",
+        "marks": 6,
+        "question": "একটি চিত্রলেখে পছন্দের মাছ দেখানো হয়েছে (প্রতিটি তারা = ৪ জন শিক্ষার্থী): ইলিশ ৪টি তারা, চিংড়ি ৬টি তারা, বোয়াল ২টি তারা, রুই ৩টি তারা। (ক) কোন মাছটি সবচেয়ে বেশি শিক্ষার্থী পছন্দ করে ও কতজন? (খ) ইলিশ মাছ পছন্দকারী ১৬ জনের মধ্যে ৯ জন ছেলে হলে কতজন মেয়ে ইলিশ মাছ পছন্দ করে?",
+        "answer": "(ক) চিংড়ি মাছ সবচেয়ে বেশি (৬ × ৪ = ২৪ জন) পছন্দ করে।\n(খ) মোট ইলিশ পছন্দকারী = ৪ × ৪ = ১৬ জন; মেয়ে = ১৬ - ৯ = ৭ জন।"
+      },
+      {
+        "id": "c3m-tb-u13b2",
+        "chapterId": "c3-m-u13",
+        "marks": 6,
+        "question": "একটি গ্রন্থাগারের বইয়ের চিত্রলেখে (প্রতিটি আয়ত = ১০টি বই): বাংলা ৩টি আয়ত, গণিত ৫টি আয়ত, ইংরেজি ৪টি আয়ত ও সামাজিক বিজ্ঞান ২টি আয়ত। (ক) প্রতিটি বিষয়ে কতটি করে বই আছে সারণিতে দেখাও। (খ) মোট বইয়ের সংখ্যা কত?",
+        "answer": "(ক) বাংলা = ৩০টি, গণিত = ৫০টি, ইংরেজি = ৪০টি, সামাজিক বিজ্ঞান = ২০টি।\n(খ) মোট বই = ৩০ + ৫০ + ৪০ + ২০ = ১৪০টি।"
+      },
+      {
+        "id": "c3m-tb-u13b3",
+        "chapterId": "c3-m-u13",
+        "marks": 6,
+        "question": "ফলের জুসের পছন্দের চিত্রলেখে (প্রতিটি প্রতীক = ৫ জন শিক্ষার্থী): কমলার জুস ৫টি, আমের জুস ৬টি, আঙুরের জুস ২টি এবং আপেলের জুস ৪টি প্রতীক আছে। (ক) আমের জুস ও আঙুরের জুস কতজন করে পছন্দ করে? (খ) মোট কতজন শিক্ষার্থীর তথ্য নেওয়া হয়েছে?",
+        "answer": "(ক) আমের জুস = ৬ × ৫ = ৩০ জন, আঙুরের জুস = ২ × ৫ = ১০ জন।\n(খ) মোট শিক্ষার্থী = (৫ + ৬ + ২ + ৪) × ৫ = ১৭ × ৫ = ৮৫ জন।"
+      },
+      {
+        "id": "c3m-tb-u13b4",
+        "chapterId": "c3-m-u13",
+        "marks": 6,
+        "question": "চিড়িয়াখানা ভ্রমণে শিক্ষার্থীরা গাড়ি, মোটরসাইকেল, রিকশা, দোতলা বাস ও সাইকেল দেখল। (প্রতিটি প্রতীক = ২টি যানবাহন) গাড়ি ৪টি প্রতীক, মোটরসাইকেল ৬টি, রিকশা ৬টি, দোতলা বাস ৩টি ও সাইকেল ৪টি প্রতীক। (ক) কোন দুটি যানবাহন সবচেয়ে বেশি ও সমান দেখা হয়েছে? (খ) মোটরসাইকেলের চেয়ে সাইকেল কতটি কম ছিল?",
+        "answer": "(ক) মোটরসাইকেল ও রিকশা (৬ × ২ = ১২টি করে)।\n(খ) মোটরসাইকেল ১২টি ও সাইকেল (৪ × ২ = ৮টি); কম ছিল ১২ - ৮ = ৪টি।"
       }
     ],
     "mentalMath": [
@@ -14568,8 +17059,8 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "chapterId": "c3-m-u12",
         "lessonId": "c3-m-l19",
         "term": "সমকোণ",
-        "definition": "যে কোণের পরিমাপ ৯০ ডিগ্রি তাকে সমকোণ বলে।",
-        "drawInstruction": "চাঁদা দিয়ে একটি ৯০° সমকোণ আঁকো।",
+        "definition": "দুটি সরলরেখা খাড়াভাবে মিলিত হলে যে কোণ উৎপন্ন হয় এবং যার পরিমাপ ৯০° তাকে সমকোণ বলে।",
+        "drawInstruction": "কাগজ ভাঁজ করে ও স্কেলের সাহায্যে একটি সমকোণ আঁকো।",
         "marks": 5
       },
       {
@@ -14585,9 +17076,9 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c3m-geo3",
         "chapterId": "c3-m-u12",
         "lessonId": "c3-m-l20",
-        "term": "বৃত্ত",
-        "definition": "একটি নির্দিষ্ট বিন্দু থেকে সমদূরবর্তী বিন্দুগুলো দ্বারা গঠিত আবদ্ধ বক্ররেখাকে বৃত্ত বলে।",
-        "drawInstruction": "কম্পাস দিয়ে একটি সুন্দর বৃত্ত আঁকো।",
+        "term": "বর্গ",
+        "definition": "যে চতুর্ভুজের চারটি বাহুই সমান এবং চারটি কোণই সমকোণ তাকে বর্গ বলে।",
+        "drawInstruction": "স্কেলের সাহায্যে ৪ সেমি বাহুবিশিষ্ট একটি বর্গ আঁকো।",
         "marks": 5
       }
     ],
@@ -62118,6 +64609,864 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         ],
         "answer": "উপাত্ত সংগ্রহ ও বিন্যস্তকরণ",
         "marks": 1
+      },
+      {
+        "id": "c4m-tb-ch1m1",
+        "chapterId": "c4-m-ch1",
+        "marks": 1,
+        "question": "৭২৫১০ সংখ্যাটিতে ‘২’ এর স্থানীয় মান কোনটি?",
+        "options": [
+          "দশক",
+          "শতক",
+          "হাজার",
+          "অযুত"
+        ],
+        "answer": "হাজার"
+      },
+      {
+        "id": "c4m-tb-ch1m2",
+        "chapterId": "c4-m-ch1",
+        "marks": 1,
+        "question": "০, ৯, ৮, ৩ অঙ্কগুলো দ্বারা গঠিত বৃহত্তম সংখ্যায় ৮-এর স্থানীয় মান কত?",
+        "options": [
+          "৮",
+          "৮০",
+          "৮০০",
+          "৮০০০"
+        ],
+        "answer": "৮০০"
+      },
+      {
+        "id": "c4m-tb-ch1m3",
+        "chapterId": "c4-m-ch1",
+        "marks": 1,
+        "question": "২৭,০০,৫৩৪ সংখ্যাটি কত অঙ্কের?",
+        "options": [
+          "৫",
+          "৬",
+          "৭",
+          "৮"
+        ],
+        "answer": "৭"
+      },
+      {
+        "id": "c4m-tb-ch1m4",
+        "chapterId": "c4-m-ch1",
+        "marks": 1,
+        "question": "পাঁচ অঙ্কের ক্ষুদ্রতম সংখ্যার ঠিক আগের সংখ্যাটি কত?",
+        "options": [
+          "১০০০১",
+          "৯৯৯৯৯",
+          "৯৯৯৮",
+          "৯৯৯৯"
+        ],
+        "answer": "৯৯৯৯"
+      },
+      {
+        "id": "c4m-tb-ch1m5",
+        "chapterId": "c4-m-ch1",
+        "marks": 1,
+        "question": "০, ৭, ৭, ১৪, ২১, ... প্যাটার্নটির পরবর্তী সংখ্যা কত?",
+        "options": [
+          "২৮",
+          "৩৫",
+          "৪২",
+          "৪৯"
+        ],
+        "answer": "৩৫"
+      },
+      {
+        "id": "c4m-tb-ch1m6",
+        "chapterId": "c4-m-ch1",
+        "marks": 1,
+        "question": "‘৮৪০৫৭৩১’ সংখ্যাটি আন্তর্জাতিক গণনা রীতিতে কীভাবে লেখা হয়?",
+        "options": [
+          "৮৪,০৫,৭৩১",
+          "৮,৪০৫,৭৩১",
+          "৮৪০,৫৭,৩১",
+          "৮,৪০,৫৭,৩১"
+        ],
+        "answer": "৮,৪০৫,৭৩১"
+      },
+      {
+        "id": "c4m-tb-ch2m1",
+        "chapterId": "c4-m-ch2",
+        "marks": 1,
+        "question": "বিয়োগের ক্ষেত্রে নিচের কোন সূত্রটি সঠিক?",
+        "options": [
+          "বিয়োজ্য - বিয়োজন = বিয়োগফল",
+          "বিয়োজন - বিয়োজ্য = বিয়োগফল",
+          "বিয়োজন + বিয়োজ্য = বিয়োগফল",
+          "বিয়োজ্য + বিয়োগফল = বিয়োগ"
+        ],
+        "answer": "বিয়োজন - বিয়োজ্য = বিয়োগফল"
+      },
+      {
+        "id": "c4m-tb-ch2m2",
+        "chapterId": "c4-m-ch2",
+        "marks": 1,
+        "question": "১১৩২০ - ৭০১৯ = কত?",
+        "options": [
+          "৪২০১",
+          "৪৩০১",
+          "৪৩১১",
+          "৪২০৯"
+        ],
+        "answer": "৪৩০১"
+      },
+      {
+        "id": "c4m-tb-ch2m3",
+        "chapterId": "c4-m-ch2",
+        "marks": 1,
+        "question": "১২৮২০ + ১১৩৮০ = কত?",
+        "options": [
+          "২৪১০০",
+          "২৩২০০",
+          "২৪২০০",
+          "২৪৩০০"
+        ],
+        "answer": "২৪২০০"
+      },
+      {
+        "id": "c4m-tb-ch2m4",
+        "chapterId": "c4-m-ch2",
+        "marks": 1,
+        "question": "৭৯৯ + ২০১ = কত?",
+        "options": [
+          "৯৯০",
+          "৯৯৯",
+          "১০০১",
+          "১০০০"
+        ],
+        "answer": "১০০০"
+      },
+      {
+        "id": "c4m-tb-ch2m5",
+        "chapterId": "c4-m-ch2",
+        "marks": 1,
+        "question": "এমন একটি সংখ্যা নির্ণয় করো যা ৩৫৮২ থেকে ৪৭৫ বড়।",
+        "options": [
+          "৪০৪৭",
+          "৪০৫৭",
+          "৩১০৭",
+          "৪১৫৭"
+        ],
+        "answer": "৪০৫৭"
+      },
+      {
+        "id": "c4m-tb-ch2m6",
+        "chapterId": "c4-m-ch2",
+        "marks": 1,
+        "question": "ফাতিমা ১৭৫ টাকার পেনসিল বক্স ও ৪০ টাকার কলম কিনে দোকানদারকে ৫০০ টাকা দিলে কত টাকা ফেরত পাবেন?",
+        "options": [
+          "২১৫ টাকা",
+          "২৭৫ টাকা",
+          "২৮৫ টাকা",
+          "৩১৫ টাকা"
+        ],
+        "answer": "২৮৫ টাকা"
+      },
+      {
+        "id": "c4m-tb-ch3m1",
+        "chapterId": "c4-m-ch3",
+        "marks": 1,
+        "question": "৯৭০০ × ১০০ = কত?",
+        "options": [
+          "৯৭০০০",
+          "৯৭০০০০০",
+          "৯৭০০০০",
+          "৯৭০"
+        ],
+        "answer": "৯৭০০০০"
+      },
+      {
+        "id": "c4m-tb-ch3m2",
+        "chapterId": "c4-m-ch3",
+        "marks": 1,
+        "question": "১১২ × ১২ = ১□৪৪ হলে, ফাঁকা ঘরে কোন অঙ্কটি বসবে?",
+        "options": [
+          "১",
+          "২",
+          "৩",
+          "৪"
+        ],
+        "answer": "৩"
+      },
+      {
+        "id": "c4m-tb-ch3m3",
+        "chapterId": "c4-m-ch3",
+        "marks": 1,
+        "question": "৭৮ × ৪০ = ৩১২০; এখানে গুণ্য ও গুণকের স্থান পরিবর্তন করলে গুণফল কত হবে?",
+        "options": [
+          "৩১২০",
+          "৩১০০",
+          "৩০২০",
+          "৩২১০"
+        ],
+        "answer": "৩১২০"
+      },
+      {
+        "id": "c4m-tb-ch3m4",
+        "chapterId": "c4-m-ch3",
+        "marks": 1,
+        "question": "রিয়ার কাছে ৯৯টি ১০০ টাকার নোট আছে। তার কাছে মোট কত টাকা আছে?",
+        "options": [
+          "৯৯০ টাকা",
+          "৯০০০ টাকা",
+          "৯৯০০ টাকা",
+          "৯৯০০০ টাকা"
+        ],
+        "answer": "৯৯০০ টাকা"
+      },
+      {
+        "id": "c4m-tb-ch3m5",
+        "chapterId": "c4-m-ch3",
+        "marks": 1,
+        "question": "১৪৩২ × ৩০০ = কত?",
+        "options": [
+          "৪২৯৬০",
+          "৪২৮৬০০",
+          "৪২৯৬০০০",
+          "৪২৯৬০০"
+        ],
+        "answer": "৪২৯৬০০"
+      },
+      {
+        "id": "c4m-tb-ch3m6",
+        "chapterId": "c4-m-ch3",
+        "marks": 1,
+        "question": "একটি কলমের দাম ৬ টাকা হলে দুই ডজন কলমের দাম কত?",
+        "options": [
+          "৭২ টাকা",
+          "১২৪ টাকা",
+          "১৪৪ টাকা",
+          "১৪৮ টাকা"
+        ],
+        "answer": "১৪৪ টাকা"
+      },
+      {
+        "id": "c4m-tb-ch4m1",
+        "chapterId": "c4-m-ch4",
+        "marks": 1,
+        "question": "পাঁচ অঙ্কের ক্ষুদ্রতম সংখ্যাকে ১০০ দ্বারা ভাগ করলে ভাগফল কত হবে?",
+        "options": [
+          "১০",
+          "১০০০",
+          "১০০",
+          "১"
+        ],
+        "answer": "১০০"
+      },
+      {
+        "id": "c4m-tb-ch4m2",
+        "chapterId": "c4-m-ch4",
+        "marks": 1,
+        "question": "৬৫৭৩ ÷ ১০০ ভাগটিতে ভাগশেষ কত হবে?",
+        "options": [
+          "৭৩",
+          "৬৫",
+          "৭",
+          "৩"
+        ],
+        "answer": "৭৩"
+      },
+      {
+        "id": "c4m-tb-ch4m3",
+        "chapterId": "c4-m-ch4",
+        "marks": 1,
+        "question": "ভাজ্য ও ভাজক সমান হলে ভাগফল কত হবে?",
+        "options": [
+          "০",
+          "১",
+          "ভাজ্য",
+          "ভাজক"
+        ],
+        "answer": "১"
+      },
+      {
+        "id": "c4m-tb-ch4m4",
+        "chapterId": "c4-m-ch4",
+        "marks": 1,
+        "question": "৬২৫ ÷ □ = ২৫ হলে খালি ঘরে কত বসবে?",
+        "options": [
+          "১৫",
+          "২০",
+          "৩০",
+          "২৫"
+        ],
+        "answer": "২৫"
+      },
+      {
+        "id": "c4m-tb-ch4m5",
+        "chapterId": "c4-m-ch4",
+        "marks": 1,
+        "question": "ভাগফল ৫ এবং ভাজক ভাগফলের ৫ গুণ হলে ভাজ্য কত?",
+        "options": [
+          "২৫",
+          "৫০",
+          "১০০",
+          "১২৫"
+        ],
+        "answer": "১২৫"
+      },
+      {
+        "id": "c4m-tb-ch4m6",
+        "chapterId": "c4-m-ch4",
+        "marks": 1,
+        "question": "৩৪০ কে কোন সংখ্যা দিয়ে ভাগ করলে ভাগফল ১৭ হবে?",
+        "options": [
+          "১৫",
+          "১৮",
+          "২০",
+          "২২"
+        ],
+        "answer": "২০"
+      },
+      {
+        "id": "c4m-tb-ch5m1",
+        "chapterId": "c4-m-ch5",
+        "marks": 1,
+        "question": "৭টি পেনসিলের দাম ৮৪ টাকা। ৯টি পেনসিলের দাম কত?",
+        "options": [
+          "৯৬ টাকা",
+          "১০৮ টাকা",
+          "১২০ টাকা",
+          "১৪৪ টাকা"
+        ],
+        "answer": "১০৮ টাকা"
+      },
+      {
+        "id": "c4m-tb-ch5m2",
+        "chapterId": "c4-m-ch5",
+        "marks": 1,
+        "question": "২টি টেবিল ও ৪টি চেয়ারের মূল্য একত্রে ৮২০০ টাকা। ১টি চেয়ারের মূল্য ৮০০ টাকা হলে ১টি টেবিলের মূল্য কত?",
+        "options": [
+          "২০০০ টাকা",
+          "২৫০০ টাকা",
+          "৩০০০ টাকা",
+          "৩২০০ টাকা"
+        ],
+        "answer": "২৫০০ টাকা"
+      },
+      {
+        "id": "c4m-tb-ch5m3",
+        "chapterId": "c4-m-ch5",
+        "marks": 1,
+        "question": "সুমির উচ্চতা ১৩২ সেমি, মিতুর উচ্চতা সুমির চেয়ে ৫ সেমি বেশি এবং রিতার উচ্চতা ১৪১ সেমি। মিতু ও রিতার উচ্চতার পার্থক্য কত?",
+        "options": [
+          "২ সেমি",
+          "৪ সেমি",
+          "৫ সেমি",
+          "৯ সেমি"
+        ],
+        "answer": "৪ সেমি"
+      },
+      {
+        "id": "c4m-tb-ch5m4",
+        "chapterId": "c4-m-ch5",
+        "marks": 1,
+        "question": "নিচের কোন গাণিতিক বাক্যটি সঠিক?",
+        "options": [
+          "৮ × ৫ = ৩৫ + ৬",
+          "৪৫ ÷ ৫ = ৩ × ৩",
+          "১২ - ৪ = ৪ + ৩",
+          "৬ × ৪ = ৩০ - ৮"
+        ],
+        "answer": "৪৫ ÷ ৫ = ৩ × ৩"
+      },
+      {
+        "id": "c4m-tb-ch5m5",
+        "chapterId": "c4-m-ch5",
+        "marks": 1,
+        "question": "(৮০০০ - ৩৭৫০) ÷ ৮৫০ = কত?",
+        "options": [
+          "৪",
+          "৫",
+          "৬",
+          "৭"
+        ],
+        "answer": "৫"
+      },
+      {
+        "id": "c4m-tb-ch5m6",
+        "chapterId": "c4-m-ch5",
+        "marks": 1,
+        "question": "১২ × ১০ + ২০ = কত?",
+        "options": [
+          "১০০",
+          "১২০",
+          "১৪০",
+          "১৬০"
+        ],
+        "answer": "১৪০"
+      },
+      {
+        "id": "c4m-tb-ch6m1",
+        "chapterId": "c4-m-ch6",
+        "marks": 1,
+        "question": "নিচের কোন সংখ্যাগুলো ৫ এর গুণিতক?",
+        "options": [
+          "০, ৫, ১০",
+          "২, ৫, ১০",
+          "৫, ১২, ১৫",
+          "৫, ১৫, ২০"
+        ],
+        "answer": "৫, ১৫, ২০"
+      },
+      {
+        "id": "c4m-tb-ch6m2",
+        "chapterId": "c4-m-ch6",
+        "marks": 1,
+        "question": "৬ এর গুণনীয়ক কয়টি?",
+        "options": [
+          "২টি",
+          "৩টি",
+          "৪টি",
+          "৬টি"
+        ],
+        "answer": "৪টি"
+      },
+      {
+        "id": "c4m-tb-ch6m3",
+        "chapterId": "c4-m-ch6",
+        "marks": 1,
+        "question": "নিচের কোন জোড়ার সংখ্যা দুটিই মৌলিক সংখ্যা?",
+        "options": [
+          "২১, ২৩",
+          "২৭, ২৯",
+          "৫১, ৫৩",
+          "৫৩, ৫৯"
+        ],
+        "answer": "৫৩, ৫৯"
+      },
+      {
+        "id": "c4m-tb-ch6m4",
+        "chapterId": "c4-m-ch6",
+        "marks": 1,
+        "question": "১৮ এর গুণনীয়ক কয়টি?",
+        "options": [
+          "৪টি",
+          "৫টি",
+          "৬টি",
+          "৮টি"
+        ],
+        "answer": "৬টি"
+      },
+      {
+        "id": "c4m-tb-ch6m5",
+        "chapterId": "c4-m-ch6",
+        "marks": 1,
+        "question": "নিচের কোন গুচ্ছের সবগুলো সংখ্যা মৌলিক?",
+        "options": [
+          "১১, ১৩, ১৫, ১৭",
+          "১৭, ১৯, ২১, ২৩",
+          "১৭, ২৩, ২৯, ৩১",
+          "২, ৩, ৫, ৯"
+        ],
+        "answer": "১৭, ২৩, ২৯, ৩১"
+      },
+      {
+        "id": "c4m-tb-ch6m6",
+        "chapterId": "c4-m-ch6",
+        "marks": 1,
+        "question": "নিচের কোন সংখ্যাটি ৭ এর গুণিতক নয়?",
+        "options": [
+          "১৪",
+          "২১",
+          "২৫",
+          "৩৫"
+        ],
+        "answer": "২৫"
+      },
+      {
+        "id": "c4m-tb-ch7m1",
+        "chapterId": "c4-m-ch7",
+        "marks": 1,
+        "question": "নিচের কোন ভগ্নাংশটির মান সবচেয়ে বড়?",
+        "options": [
+          "১/৫",
+          "২/৫",
+          "৩/৫",
+          "৪/৫"
+        ],
+        "answer": "৪/৫"
+      },
+      {
+        "id": "c4m-tb-ch7m2",
+        "chapterId": "c4-m-ch7",
+        "marks": 1,
+        "question": "নিচের কোন ভগ্নাংশটির মান সবচেয়ে ছোট?",
+        "options": [
+          "৭/১০",
+          "৫/১০",
+          "৪/১০",
+          "৩/১০"
+        ],
+        "answer": "৩/১০"
+      },
+      {
+        "id": "c4m-tb-ch7m3",
+        "chapterId": "c4-m-ch7",
+        "marks": 1,
+        "question": "নিচের কোন সম্পর্কটি সঠিক?",
+        "options": [
+          "৩/৪ > ৫/৪",
+          "৩/৪ < ৫/৪",
+          "৩/৪ = ৫/৪",
+          "৩/৪ > ৪/৪"
+        ],
+        "answer": "৩/৪ < ৫/৪"
+      },
+      {
+        "id": "c4m-tb-ch7m4",
+        "chapterId": "c4-m-ch7",
+        "marks": 1,
+        "question": "১৬/৪৮ এর লঘিষ্ঠ আকার কোনটি?",
+        "options": [
+          "৮/২৪",
+          "৪/১২",
+          "২/৬",
+          "১/৩"
+        ],
+        "answer": "১/৩"
+      },
+      {
+        "id": "c4m-tb-ch7m5",
+        "chapterId": "c4-m-ch7",
+        "marks": 1,
+        "question": "২/৭ এর সমতুল ভগ্নাংশ কোনটি?",
+        "options": [
+          "৪/৭",
+          "৪/১৪",
+          "২/১৪",
+          "৬/১৪"
+        ],
+        "answer": "৪/১৪"
+      },
+      {
+        "id": "c4m-tb-ch7m6",
+        "chapterId": "c4-m-ch7",
+        "marks": 1,
+        "question": "৩/৭ + ৪/৭ + ৫/৭ = কত?",
+        "options": [
+          "১২/২১",
+          "১১/৭",
+          "১২/১৪",
+          "১২/৭"
+        ],
+        "answer": "১২/৭"
+      },
+      {
+        "id": "c4m-tb-ch8m1",
+        "chapterId": "c4-m-ch8",
+        "marks": 1,
+        "question": "‘আঠারো দশমিক তিন’ সংখ্যাটি অঙ্কে লিখলে কত হবে?",
+        "options": [
+          "১.৮৩",
+          "১৮.৩",
+          "১৮.০৩",
+          "১৮৩"
+        ],
+        "answer": "১৮.৩"
+      },
+      {
+        "id": "c4m-tb-ch8m2",
+        "chapterId": "c4-m-ch8",
+        "marks": 1,
+        "question": "১.৯ - ০.৬ = কত?",
+        "options": [
+          "১.২",
+          "১.৩",
+          "১.৪",
+          "১.৫"
+        ],
+        "answer": "১.৩"
+      },
+      {
+        "id": "c4m-tb-ch8m3",
+        "chapterId": "c4-m-ch8",
+        "marks": 1,
+        "question": "৭.৬ + ২.৮ = কত?",
+        "options": [
+          "৯.৪",
+          "১০.২",
+          "১০.৪",
+          "১১.৪"
+        ],
+        "answer": "১০.৪"
+      },
+      {
+        "id": "c4m-tb-ch8m4",
+        "chapterId": "c4-m-ch8",
+        "marks": 1,
+        "question": "নিচের ভগ্নাংশ ও দশমিকের কোন সম্পর্কটি সঠিক?",
+        "options": [
+          "২.১ < ২",
+          "৫/১০ = ০.৫",
+          "৭/১০ > ১.২",
+          "৩.৪ > ৩.৮"
+        ],
+        "answer": "৫/১০ = ০.৫"
+      },
+      {
+        "id": "c4m-tb-ch8m5",
+        "chapterId": "c4-m-ch8",
+        "marks": 1,
+        "question": "৮.১ - ৭.৯ = কত?",
+        "options": [
+          "০.১",
+          "০.২",
+          "০.৩",
+          "১.২"
+        ],
+        "answer": "০.২"
+      },
+      {
+        "id": "c4m-tb-ch8m6",
+        "chapterId": "c4-m-ch8",
+        "marks": 1,
+        "question": "০.৮ + ০.২ = কত?",
+        "options": [
+          "০.১০",
+          "১",
+          "১.২",
+          "০.৬"
+        ],
+        "answer": "১"
+      },
+      {
+        "id": "c4m-tb-ch9m1",
+        "chapterId": "c4-m-ch9",
+        "marks": 1,
+        "question": "১ মিটার ৬০ সেন্টিমিটার সমান কত সেন্টিমিটার?",
+        "options": [
+          "১৬ সেমি",
+          "৬০ সেমি",
+          "১৬০ সেমি",
+          "১৬০০ সেমি"
+        ],
+        "answer": "১৬০ সেমি"
+      },
+      {
+        "id": "c4m-tb-ch9m2",
+        "chapterId": "c4-m-ch9",
+        "marks": 1,
+        "question": "৮ কেজি = কত গ্রাম?",
+        "options": [
+          "৮০ গ্রাম",
+          "৮০০ গ্রাম",
+          "৮০০০ গ্রাম",
+          "৮০০০০ গ্রাম"
+        ],
+        "answer": "৮০০০ গ্রাম"
+      },
+      {
+        "id": "c4m-tb-ch9m3",
+        "chapterId": "c4-m-ch9",
+        "marks": 1,
+        "question": "১ লিটার = কত মিলিলিটার?",
+        "options": [
+          "১০ মিলি",
+          "১০০ মিলি",
+          "১০০০ মিলি",
+          "১০০০০ মিলি"
+        ],
+        "answer": "১০০০ মিলি"
+      },
+      {
+        "id": "c4m-tb-ch9m4",
+        "chapterId": "c4-m-ch9",
+        "marks": 1,
+        "question": "১২ মিটার দৈর্ঘ্য ও ৮ মিটার প্রস্থবিশিষ্ট একটি দেয়ালের পরিসীমা কত?",
+        "options": [
+          "২০ মিটার",
+          "৩২ মিটার",
+          "৪০ মিটার",
+          "৯৬ মিটার"
+        ],
+        "answer": "৪০ মিটার"
+      },
+      {
+        "id": "c4m-tb-ch9m5",
+        "chapterId": "c4-m-ch9",
+        "marks": 1,
+        "question": "৮ মিটার বাহুবিশিষ্ট একটি বর্গাকার মেঝের ক্ষেত্রফল কত?",
+        "options": [
+          "১৬ বর্গমিটার",
+          "৩২ বর্গমিটার",
+          "৬৪ বর্গমিটার",
+          "৪৮ বর্গমিটার"
+        ],
+        "answer": "৬৪ বর্গমিটার"
+      },
+      {
+        "id": "c4m-tb-ch9m6",
+        "chapterId": "c4-m-ch9",
+        "marks": 1,
+        "question": "নিচের কোন ক্ষেত্রটির ক্ষেত্রফল ৪০০ বর্গ সেন্টিমিটার হতে পারে?",
+        "options": [
+          "খেলার মাঠ",
+          "বইয়ের মলাট",
+          "শ্রেণিকক্ষের মেঝে",
+          "দেশের মানচিত্রের প্রকৃত আয়তন"
+        ],
+        "answer": "বইয়ের মলাট"
+      },
+      {
+        "id": "c4m-tb-ch10m1",
+        "chapterId": "c4-m-ch10",
+        "marks": 1,
+        "question": "সরল কোণের উদাহরণ কোনটি?",
+        "options": [
+          "ঘড়ির ৩টার কাঁটার কোণ",
+          "চাঁদার সরল ভূমি নির্দেশক কোণ",
+          "সমকোণী ত্রিভুজের ক্ষুদ্র কোণ",
+          "বইয়ের কোণা"
+        ],
+        "answer": "চাঁদার সরল ভূমি নির্দেশক কোণ"
+      },
+      {
+        "id": "c4m-tb-ch10m2",
+        "chapterId": "c4-m-ch10",
+        "marks": 1,
+        "question": "বিকাল ৩টার সময় ঘড়ির ঘণ্টা ও মিনিটের কাঁটা কত ডিগ্রি কোণ উৎপন্ন করে?",
+        "options": [
+          "৩০°",
+          "৬০°",
+          "৯০°",
+          "১৮০°"
+        ],
+        "answer": "৯০°"
+      },
+      {
+        "id": "c4m-tb-ch10m3",
+        "chapterId": "c4-m-ch10",
+        "marks": 1,
+        "question": "কোন ত্রিভুজের সবগুলো কোণ সমান?",
+        "options": [
+          "বিষমবাহু ত্রিভুজ",
+          "সমদ্বিবাহু ত্রিভুজ",
+          "সমবাহু ত্রিভুজ",
+          "স্থূলকোণী ত্রিভুজ"
+        ],
+        "answer": "সমবাহু ত্রিভুজ"
+      },
+      {
+        "id": "c4m-tb-ch10m4",
+        "chapterId": "c4-m-ch10",
+        "marks": 1,
+        "question": "ত্রিকোণী সেট ব্যবহার করে নিচের কোনটি আঁকা যায়?",
+        "options": [
+          "বৃত্ত",
+          "বক্ররেখা",
+          "সমান্তরাল রেখা",
+          "উপবৃত্ত"
+        ],
+        "answer": "সমান্তরাল রেখা"
+      },
+      {
+        "id": "c4m-tb-ch10m5",
+        "chapterId": "c4-m-ch10",
+        "marks": 1,
+        "question": "৪ সেমি, ৫ সেমি ও ৬ সেমি বাহুবিশিষ্ট ত্রিভুজটি কী ধরনের ত্রিভুজ?",
+        "options": [
+          "সমবাহু ত্রিভুজ",
+          "সমদ্বিবাহু ত্রিভুজ",
+          "বিষমবাহু ত্রিভুজ",
+          "সমকোণী ত্রিভুজ"
+        ],
+        "answer": "বিষমবাহু ত্রিভুজ"
+      },
+      {
+        "id": "c4m-tb-ch10m6",
+        "chapterId": "c4-m-ch10",
+        "marks": 1,
+        "question": "একটি সমকোণের একটি অংশ ৩৫° হলে অপর অংশের লুকায়িত কোণ কত ডিগ্রি?",
+        "options": [
+          "৪৫°",
+          "৫৫°",
+          "৬৫°",
+          "১৪৫°"
+        ],
+        "answer": "৫৫°"
+      },
+      {
+        "id": "c4m-tb-ch11m1",
+        "chapterId": "c4-m-ch11",
+        "marks": 1,
+        "question": "একটি বোলারের ৬ ওভারে রান: ৯, ১১, ৫, ১৫, ১০, ১৩। তিনি কোন ওভারে সবচেয়ে বেশি রান দিয়েছেন?",
+        "options": [
+          "২য় ওভারে",
+          "৩য় ওভারে",
+          "৪র্থ ওভারে",
+          "৬ষ্ঠ ওভারে"
+        ],
+        "answer": "৪র্থ ওভারে"
+      },
+      {
+        "id": "c4m-tb-ch11m2",
+        "chapterId": "c4-m-ch11",
+        "marks": 1,
+        "question": "৯, ১১, ৫, ১৫, ১০, ১৩ রানগুলোর মধ্যে কোন ওভারে সবচেয়ে কম রান দেওয়া হয়েছে?",
+        "options": [
+          "১ম ওভারে",
+          "৩য় ওভারে",
+          "৫ম ওভারে",
+          "৬ষ্ঠ ওভারে"
+        ],
+        "answer": "৩য় ওভারে"
+      },
+      {
+        "id": "c4m-tb-ch11m3",
+        "chapterId": "c4-m-ch11",
+        "marks": 1,
+        "question": "বোলারের ছয় ওভারে দেওয়া রান যথাক্রমে ৯, ১১, ৫, ১৫, ১০, ১৩ হলে মোট রান কত?",
+        "options": [
+          "৫৩ রান",
+          "৬০ রান",
+          "৬৩ রান",
+          "৬৫ রান"
+        ],
+        "answer": "৬৩ রান"
+      },
+      {
+        "id": "c4m-tb-ch11m4",
+        "chapterId": "c4-m-ch11",
+        "marks": 1,
+        "question": "কুইজে পাওয়া নম্বর: ৮, ১, ৩, ৭, ৬, ৫, ৪, ৬, ৪, ২, ৪, ৯, ৫, ৪, ৭, ৪, ৮, ৩, ৬, ৭; এখানে ‘৪’ নম্বরটি কতবার এসেছে?",
+        "options": [
+          "৩ বার",
+          "৪ বার",
+          "৫ বার",
+          "৬ বার"
+        ],
+        "answer": "৫ বার"
+      },
+      {
+        "id": "c4m-tb-ch11m5",
+        "chapterId": "c4-m-ch11",
+        "marks": 1,
+        "question": "শিক্ষার্থীদের পছন্দের বইয়ের তালিকায় রূপকথা ১২, কমিক্স ১০, ভ্রমণকাহিনি ১১ ও গোয়েন্দা ৮ হলে মোট পছন্দকারী কতজন?",
+        "options": [
+          "৩৯ জন",
+          "৪০ জন",
+          "৪১ জন",
+          "৪৮ জন"
+        ],
+        "answer": "৪১ জন"
+      },
+      {
+        "id": "c4m-tb-ch11m6",
+        "chapterId": "c4-m-ch11",
+        "marks": 1,
+        "question": "স্তম্ভলেখ দেখে কীভাবে তথ্য সহজে জানা যায়?",
+        "options": [
+          "স্তম্ভের উচ্চতা তুলনা করে",
+          "স্তম্ভের রং পরিবর্তন করে",
+          "রেখা বাঁকা করে",
+          "পৃষ্ঠা গুনে"
+        ],
+        "answer": "স্তম্ভের উচ্চতা তুলনা করে"
       }
     ],
     "fillInTheBlanks": [
@@ -62351,6 +65700,160 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "sentence": "স্তম্ভলেখে খাড়া দাগ বরাবর সাধারণত সংখ্যা বা ____ নির্দেশ করা হয়।",
         "answer": "উপাত্তের পরিমাণ",
         "marks": 1
+      },
+      {
+        "id": "c4m-tb-ch1f1",
+        "chapterId": "c4-m-ch1",
+        "marks": 2,
+        "sentence": "৮টি দশ লক্ষ, ৪টি লক্ষ ও ৫টি হাজার দ্বারা গঠিত সংখ্যাটি [       ]।",
+        "answer": "৮৪০৫০০০"
+      },
+      {
+        "id": "c4m-tb-ch1f2",
+        "chapterId": "c4-m-ch1",
+        "marks": 2,
+        "sentence": "০, ৭, ৭, ১৪, ২১, [       ], ৫৬ প্যাটার্নটির খালি ঘরে সঠিক সংখ্যা বসবে।",
+        "answer": "৩৫"
+      },
+      {
+        "id": "c4m-tb-ch2f1",
+        "chapterId": "c4-m-ch2",
+        "marks": 2,
+        "sentence": "৮৩২৯১ এর সাথে [       ] যোগ করলে যোগফল ১২৮৭৯২ হবে।",
+        "answer": "৪৫৫০১"
+      },
+      {
+        "id": "c4m-tb-ch2f2",
+        "chapterId": "c4-m-ch2",
+        "marks": 2,
+        "sentence": "১৪৮৪৫ + ১০৪৮৩ + ৬৯৫৮ = [       ]।",
+        "answer": "৩২২৮৬"
+      },
+      {
+        "id": "c4m-tb-ch3f1",
+        "chapterId": "c4-m-ch3",
+        "marks": 2,
+        "sentence": "৪৮ × [       ] = ২৪০।",
+        "answer": "৫"
+      },
+      {
+        "id": "c4m-tb-ch3f2",
+        "chapterId": "c4-m-ch3",
+        "marks": 2,
+        "sentence": "৫৬০০ × ১০ = [       ]।",
+        "answer": "৫৬০০০"
+      },
+      {
+        "id": "c4m-tb-ch4f1",
+        "chapterId": "c4-m-ch4",
+        "marks": 2,
+        "sentence": "২৪০ ÷ [       ] = ১২।",
+        "answer": "২০"
+      },
+      {
+        "id": "c4m-tb-ch4f2",
+        "chapterId": "c4-m-ch4",
+        "marks": 2,
+        "sentence": "কোনো ভাগে ভাজক ২৩, ভাগফল ১০৭ ও ভাগশেষ ১২ হলে ভাজ্য [       ]।",
+        "answer": "২৪৭৩"
+      },
+      {
+        "id": "c4m-tb-ch5f1",
+        "chapterId": "c4-m-ch5",
+        "marks": 2,
+        "sentence": "ক × ৮ = ৭২ হলে ক এর মান [       ]।",
+        "answer": "৯"
+      },
+      {
+        "id": "c4m-tb-ch5f2",
+        "chapterId": "c4-m-ch5",
+        "marks": 2,
+        "sentence": "একটি গাণিতিক বাক্য সত্য নাকি মিথ্যা তা চিহ্নের দুই পাশ [       ] করে যাচাই করা যায়।",
+        "answer": "হিসাব"
+      },
+      {
+        "id": "c4m-tb-ch6f1",
+        "chapterId": "c4-m-ch6",
+        "marks": 2,
+        "sentence": "যেসব সংখ্যার ১ ও সেই সংখ্যা ছাড়াও অন্তত একটি ভিন্ন গুণনীয়ক আছে তাদের [       ] সংখ্যা বলে।",
+        "answer": "যৌগিক"
+      },
+      {
+        "id": "c4m-tb-ch6f2",
+        "chapterId": "c4-m-ch6",
+        "marks": 2,
+        "sentence": "সংখ্যা ১ মৌলিক বা যৌগিক [       ] নয়।",
+        "answer": "কোনোটিই"
+      },
+      {
+        "id": "c4m-tb-ch7f1",
+        "chapterId": "c4-m-ch7",
+        "marks": 2,
+        "sentence": "১/৭ + ২/৭ = [       ]।",
+        "answer": "৩/৭"
+      },
+      {
+        "id": "c4m-tb-ch7f2",
+        "chapterId": "c4-m-ch7",
+        "marks": 2,
+        "sentence": "৫/৫ অংশ সমান [       ] পূর্ণ অংশ।",
+        "answer": "১"
+      },
+      {
+        "id": "c4m-tb-ch8f1",
+        "chapterId": "c4-m-ch8",
+        "marks": 2,
+        "sentence": "৭.৫ - ৪.৮ = [       ]।",
+        "answer": "২.৭"
+      },
+      {
+        "id": "c4m-tb-ch8f2",
+        "chapterId": "c4-m-ch8",
+        "marks": 2,
+        "sentence": "পাঠ্যবই অনুসারে ০.৯ - ০.৪ = [       ]।",
+        "answer": "০.৫ (পাঁচ দশমাংশ)"
+      },
+      {
+        "id": "c4m-tb-ch9f1",
+        "chapterId": "c4-m-ch9",
+        "marks": 2,
+        "sentence": "১ বছর = [       ] মাস।",
+        "answer": "১২"
+      },
+      {
+        "id": "c4m-tb-ch9f2",
+        "chapterId": "c4-m-ch9",
+        "marks": 2,
+        "sentence": "একটি আয়তক্ষেত্রের দৈর্ঘ্য ২৩ মিটার ও প্রস্থ ৫ মিটার হলে ক্ষেত্রফল [       ] বর্গমিটার।",
+        "answer": "১১৫"
+      },
+      {
+        "id": "c4m-tb-ch10f1",
+        "chapterId": "c4-m-ch10",
+        "marks": 2,
+        "sentence": "একটি ত্রিভুজের তিন বাহু অসমান হলে তাকে [       ] ত্রিভুজ বলে।",
+        "answer": "বিষমবাহু"
+      },
+      {
+        "id": "c4m-tb-ch10f2",
+        "chapterId": "c4-m-ch10",
+        "marks": 2,
+        "sentence": "দুটি সরলরেখা পরস্পর সমান্তরাল হলে তারা কখনো পরস্পরকে [       ] করে না।",
+        "answer": "ছেদ"
+      },
+      {
+        "id": "c4m-tb-ch11f1",
+        "chapterId": "c4-m-ch11",
+        "marks": 2,
+        "sentence": "ট্যালি চিহ্নে চারটি খাড়া দাগের পর পঞ্চমটি [       ] ভাবে কাটা হয়।",
+        "answer": "আড়াআড়ি"
+      },
+      {
+        "id": "c4m-tb-ch11f2",
+        "chapterId": "c4-m-ch11",
+        "marks": 2,
+        "sentence": "স্তম্ভলেখে প্রতিটি স্তম্ভের [       ] তথ্যের সংখ্যাগত মান নির্দেশ করে।",
+        "answer": "উচ্চতা"
       }
     ],
     "shortQuestions": [
@@ -62568,7 +66071,7 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c4m-ch11-s1",
         "chapterId": "c4-m-ch11",
         "question": "ট্যালি চিহ্ন ব্যবহার করে ১৩ সংখ্যাটিকে প্রকাশ করো।",
-        "answer": "|||| |||| ||| (দুটি ৫-এর ট্যালি বান্ডিল এবং তিনটি খাড়া দাগ)",
+        "answer": "||||̵ ||||̵ ||| (দুটি ৫-এর ট্যালি বান্ডিল এবং তিনটি খাড়া দাগ)",
         "marks": 3
       },
       {
@@ -62584,6 +66087,545 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "question": "উপাত্ত বলতে কী বোঝায়?",
         "answer": "সংখ্যা বা বৈশিষ্ট্যের মাধ্যমে প্রকাশিত যেকোনো নির্ভরযোগ্য তথ্য বা ফলাফলকে উপাত্ত বলে।",
         "marks": 3
+      },
+      {
+        "id": "c4m-tb-ch1s1",
+        "chapterId": "c4-m-ch1",
+        "marks": 1,
+        "question": "৭, ৫, ০, ৪, ৮, ১, ৩ সংখ্যা কার্ডগুলো দিয়ে গঠিত বৃহত্তম ও ক্ষুদ্রতম সংখ্যা দুটি লেখো।",
+        "answer": "বৃহত্তম সংখ্যা: ৮৭,৫৪,৩১০; ক্ষুদ্রতম সংখ্যা: ১০,৩৪,৫৭৮"
+      },
+      {
+        "id": "c4m-tb-ch1s2",
+        "chapterId": "c4-m-ch1",
+        "marks": 1,
+        "question": "৪৩১৮৫০৭ সংখ্যাটি দেশীয় রীতিতে কমা বসিয়ে কথায় লেখো।",
+        "answer": "৪৩,১৮,৫০৭ — তেতাল্লিশ লক্ষ আঠারো হাজার পাঁচশত সাত"
+      },
+      {
+        "id": "c4m-tb-ch1s3",
+        "chapterId": "c4-m-ch1",
+        "marks": 1,
+        "question": "৮৪০৫৭৩১ সংখ্যাটি আন্তর্জাতিক গণনা রীতিতে কথায় লেখো।",
+        "answer": "৮,৪০৫,৭৩১ — আট মিলিয়ন চারশত পাঁচ হাজার সাতশত একত্রিশ"
+      },
+      {
+        "id": "c4m-tb-ch1s4",
+        "chapterId": "c4-m-ch1",
+        "marks": 1,
+        "question": "৫৮২০৯, ১০৯২, ৮২৩০০, ৯৯৯, ২৪১০ সংখ্যাগুলোকে ছোট থেকে বড় ক্রমে প্রতীক দিয়ে সাজাও।",
+        "answer": "৯৯৯ < ১০৯২ < ২৪১০ < ৫৮২০৯ < ৮২৩০০"
+      },
+      {
+        "id": "c4m-tb-ch1s5",
+        "chapterId": "c4-m-ch1",
+        "marks": 1,
+        "question": "০ দিয়ে শুরু করে আগের সংখ্যার সাথে +৮ যোগ করে প্যাটার্নের প্রথম ৫টি সংখ্যা লেখো।",
+        "answer": "০, ৮, ১৬, ২৪, ৩২"
+      },
+      {
+        "id": "c4m-tb-ch1s6",
+        "chapterId": "c4-m-ch1",
+        "marks": 1,
+        "question": "০, ৭, ৭, ১৪, __, __, __ প্যাটার্নটির পরবর্তী তিনটি সংখ্যা লেখো।",
+        "answer": "২১, ৩৫, ৫৬"
+      },
+      {
+        "id": "c4m-tb-ch1s7",
+        "chapterId": "c4-m-ch1",
+        "marks": 1,
+        "question": "১ নিযুত সমান কত লক্ষ?",
+        "answer": "১০ লক্ষ"
+      },
+      {
+        "id": "c4m-tb-ch2s1",
+        "chapterId": "c4-m-ch2",
+        "marks": 1,
+        "question": "মিনুর কাছে ১৫৫৭০ টাকা ছিল। বড় ভাই ২২০০ টাকা দিল এবং মিনু ছোট বোনকে ১৬৮৫ টাকা দিল। এখন তার কাছে কত টাকা রইল?",
+        "answer": "১৫৫৭০ + ২২০০ - ১৬৮৫ = ১৬০৮৫ টাকা"
+      },
+      {
+        "id": "c4m-tb-ch2s2",
+        "chapterId": "c4-m-ch2",
+        "marks": 1,
+        "question": "ফাতিমা ১৭৫ টাকা দিয়ে পেনসিল বক্স ও ৪০ টাকা দিয়ে কলম কিনে দোকানদারকে ৫০০ টাকা দিলে কত টাকা ফেরত পাবেন?",
+        "answer": "৫০০ - (১৭৫ + ৪০) = ২৮৫ টাকা"
+      },
+      {
+        "id": "c4m-tb-ch2s3",
+        "chapterId": "c4-m-ch2",
+        "marks": 1,
+        "question": "৩৫৮২ থেকে ৪৭৫ বড় সংখ্যাটি কত?",
+        "answer": "৩৫৮২ + ৪৭৫ = ৪০৫৭"
+      },
+      {
+        "id": "c4m-tb-ch2s4",
+        "chapterId": "c4-m-ch2",
+        "marks": 1,
+        "question": "৮৩২৯১ এর সঙ্গে কোন সংখ্যা যোগ করলে যোগফল ১২৮৭৯২ হবে?",
+        "answer": "১২৮৭৯২ - ৮৩২৯১ = ৪৫৫০১"
+      },
+      {
+        "id": "c4m-tb-ch2s5",
+        "chapterId": "c4-m-ch2",
+        "marks": 1,
+        "question": "তিনটি সংখ্যার যোগফল ৮৯৩৪০। দুটি সংখ্যা ৩২০৭৪ ও ২০৬৮৯ হলে তৃতীয় সংখ্যাটি কত?",
+        "answer": "৮৯৩৪০ - (৩২০৭৪ + ২০৬৮৯) = ৩৬৫৭৭"
+      },
+      {
+        "id": "c4m-tb-ch2s6",
+        "chapterId": "c4-m-ch2",
+        "marks": 1,
+        "question": "৩, ৮, ৫, ০, ৬, ৪ অঙ্কগুলো একবার করে ব্যবহার করে গঠিত বৃহত্তম ও ক্ষুদ্রতম সংখ্যা লেখো।",
+        "answer": "বৃহত্তম: ৮৬৫৪৩০; ক্ষুদ্রতম: ৩০৪৫৬৮"
+      },
+      {
+        "id": "c4m-tb-ch2s7",
+        "chapterId": "c4-m-ch2",
+        "marks": 1,
+        "question": "একটি গুদামে ১৪৮৪৫ বস্তা চাল, ১০৪৮৩ বস্তা গম ও ৬৯৫৮ বস্তা ডাল আছে। মোট কত বস্তা দ্রব্য আছে?",
+        "answer": "৩২২৮৬ বস্তা"
+      },
+      {
+        "id": "c4m-tb-ch3s1",
+        "chapterId": "c4-m-ch3",
+        "marks": 1,
+        "question": "গুণফল নির্ণয়ের সূত্রটি লেখো।",
+        "answer": "গুণ্য × গুণক = গুণফল"
+      },
+      {
+        "id": "c4m-tb-ch3s2",
+        "chapterId": "c4-m-ch3",
+        "marks": 1,
+        "question": "গুণ্য এবং গুণক স্থান পরিবর্তন করলে গুণফলে কী পরিবর্তন হয়?",
+        "answer": "গুণফলের কোনো পরিবর্তন হয় না (গুণফল একই থাকে)।"
+      },
+      {
+        "id": "c4m-tb-ch3s3",
+        "chapterId": "c4-m-ch3",
+        "marks": 1,
+        "question": "একটি কলমের দাম ৬ টাকা হলে দুই ডজন কলমের দাম কত?",
+        "answer": "২৪ × ৬ = ১৪৪ টাকা"
+      },
+      {
+        "id": "c4m-tb-ch3s4",
+        "chapterId": "c4-m-ch3",
+        "marks": 1,
+        "question": "এক রিমে ৫০০ তা কাগজ থাকে। ১৬৩ রিম কাগজে কত তা কাগজ হবে?",
+        "answer": "৫০০ × ১৬৩ = ৮১৫০০ তা"
+      },
+      {
+        "id": "c4m-tb-ch3s5",
+        "chapterId": "c4-m-ch3",
+        "marks": 1,
+        "question": "৪৯টি বান্ডিলের প্রতিটিতে ৫০০টি করে ফুটবল ম্যাচের টিকেট রয়েছে। মোট কতগুলো টিকেট রয়েছে?",
+        "answer": "৫০০ × ৪৯ = ২৪৫০০টি"
+      },
+      {
+        "id": "c4m-tb-ch3s6",
+        "chapterId": "c4-m-ch3",
+        "marks": 1,
+        "question": "তোমার কাছে ২৫০ মিটার লম্বা রশি রয়েছে। এরূপ ১৭টি রশির মোট দৈর্ঘ্য কত?",
+        "answer": "২৫০ × ১৭ = ৪২৫০ মিটার"
+      },
+      {
+        "id": "c4m-tb-ch3s7",
+        "chapterId": "c4-m-ch3",
+        "marks": 1,
+        "question": "সহজ পদ্ধতিতে গুণ করো: ৯৯ × ৩৫",
+        "answer": "(১০০ - ১) × ৩৫ = ৩৫০০ - ৩৫ = ৩৪৬৫"
+      },
+      {
+        "id": "c4m-tb-ch4s1",
+        "chapterId": "c4-m-ch4",
+        "marks": 1,
+        "question": "ভাগশেষ না থাকলে ভাজ্য নির্ণয়ের সূত্র কী?",
+        "answer": "ভাজ্য = ভাজক × ভাগফল"
+      },
+      {
+        "id": "c4m-tb-ch4s2",
+        "chapterId": "c4-m-ch4",
+        "marks": 1,
+        "question": "২৪০ কে কোন সংখ্যা দিয়ে ভাগ করলে ভাগফল ১২ হবে?",
+        "answer": "২৪০ ÷ ১২ = ২০"
+      },
+      {
+        "id": "c4m-tb-ch4s3",
+        "chapterId": "c4-m-ch4",
+        "marks": 1,
+        "question": "৫০০ টাকার একটি নোট দিয়ে ২৫ টাকা মূল্যের কয়টি রং পেনসিল কেনা যাবে?",
+        "answer": "৫০০ ÷ ২৫ = ২০টি"
+      },
+      {
+        "id": "c4m-tb-ch4s4",
+        "chapterId": "c4-m-ch4",
+        "marks": 1,
+        "question": "একটি বাক্সে ২০টি পুশপিন থাকলে ৪০০টি পুশপিনের জন্য কয়টি বাক্স লাগবে?",
+        "answer": "৪০০ ÷ ২০ = ২০টি বাক্স"
+      },
+      {
+        "id": "c4m-tb-ch4s5",
+        "chapterId": "c4-m-ch4",
+        "marks": 1,
+        "question": "১ হালি ডিমের দাম ৪০ টাকা হলে ৯টি ডিমের দাম কত?",
+        "answer": "১টির দাম ৪০ ÷ ৪ = ১০ টাকা; ৯টির দাম ১০ × ৯ = ৯০ টাকা"
+      },
+      {
+        "id": "c4m-tb-ch4s6",
+        "chapterId": "c4-m-ch4",
+        "marks": 1,
+        "question": "ভাজক ২৩, ভাগফল ১০৭ ও ভাগশেষ ১২ হলে ভাজ্য কত?",
+        "answer": "(২৩ × ১০৭) + ১২ = ২৪৬১ + ১২ = ২৪৭৩"
+      },
+      {
+        "id": "c4m-tb-ch4s7",
+        "chapterId": "c4-m-ch4",
+        "marks": 1,
+        "question": "একটি দোকানে ১১৭৫টি ফুল আছে। ১টি মালায় ২৫টি ফুল লাগলে কয়টি মালা তৈরি করা যাবে?",
+        "answer": "১১৭৫ ÷ ২৫ = ৪৭টি মালা"
+      },
+      {
+        "id": "c4m-tb-ch5s1",
+        "chapterId": "c4-m-ch5",
+        "marks": 1,
+        "question": "সুমির উচ্চতা ১৩২ সেমি। মিতু সুমির চেয়ে ৫ সেমি বেশি ও রিতা ১৪১ সেমি। মিতু ও রিতার উচ্চতার পার্থক্য কত?",
+        "answer": "১৪১ - (১৩২ + ৫) = ১৪১ - ১৩৭ = ৪ সেমি"
+      },
+      {
+        "id": "c4m-tb-ch5s2",
+        "chapterId": "c4-m-ch5",
+        "marks": 1,
+        "question": "৭টি পেনসিলের দাম ৮৪ টাকা। ৯টি পেনসিলের দামের ২ গুণ টাকা দিয়ে কেনা জ্যামিতি বক্সের দাম কত?",
+        "answer": "((৮৪ ÷ ৭) × ৯) × ২ = ১০৮ × ২ = ২১৬ টাকা"
+      },
+      {
+        "id": "c4m-tb-ch5s3",
+        "chapterId": "c4-m-ch5",
+        "marks": 1,
+        "question": "২টি টেবিল ও ৪টি চেয়ারের মূল্য ৮২০০ টাকা। ১টি চেয়ারের দাম ৮০০ টাকা হলে ১টি টেবিলের দাম কত?",
+        "answer": "(৮২০০ - ৪ × ৮০০) ÷ ২ = ৫০০০ ÷ ২ = ২৫০০ টাকা"
+      },
+      {
+        "id": "c4m-tb-ch5s4",
+        "chapterId": "c4-m-ch5",
+        "marks": 1,
+        "question": "হিসাব করো: ১৮ × ৫ + ২০ ÷ ৪",
+        "answer": "৯০ + ৫ = ৯৫"
+      },
+      {
+        "id": "c4m-tb-ch5s5",
+        "chapterId": "c4-m-ch5",
+        "marks": 1,
+        "question": "সত্য না মিথ্যা যাচাই করো: ১৫ + ৫ × ২ = ২৫",
+        "answer": "সত্য (১৫ + ১০ = ২৫)"
+      },
+      {
+        "id": "c4m-tb-ch5s6",
+        "chapterId": "c4-m-ch5",
+        "marks": 1,
+        "question": "খালি ঘরে প্রক্রিয়া প্রতীক বসাও: ১৬ [ ] ৪ [ ] ২ = ৮",
+        "answer": "১৬ ÷ ৪ × ২ = ৮ (বা ১৬ - ৪ × ২ = ৮)"
+      },
+      {
+        "id": "c4m-tb-ch5s7",
+        "chapterId": "c4-m-ch5",
+        "marks": 1,
+        "question": "১২ × (১০ - ৬) ÷ ৩ = কত?",
+        "answer": "১২ × ৪ ÷ ৩ = ৪৮ ÷ ৩ = ১৬"
+      },
+      {
+        "id": "c4m-tb-ch6s1",
+        "chapterId": "c4-m-ch6",
+        "marks": 1,
+        "question": "৫ এর প্রথম ৫টি গুণিতক লেখো।",
+        "answer": "৫, ১০, ১৫, ২০, ২৫"
+      },
+      {
+        "id": "c4m-tb-ch6s2",
+        "chapterId": "c4-m-ch6",
+        "marks": 1,
+        "question": "১০ ও ১৫ এর মৌলিক গুণনীয়কগুলো লেখো।",
+        "answer": "১০ = ২ × ৫ এবং ১৫ = ৩ × ৫"
+      },
+      {
+        "id": "c4m-tb-ch6s3",
+        "chapterId": "c4-m-ch6",
+        "marks": 1,
+        "question": "কোন সংখ্যাগুলো ২, ৫ ও ১০ তিনটির দ্বারা বিভাজ্য?",
+        "answer": "যে সংখ্যার এককের অঙ্ক ০ (যেমন: ১০, ২০, ৩০)"
+      },
+      {
+        "id": "c4m-tb-ch6s4",
+        "chapterId": "c4-m-ch6",
+        "marks": 1,
+        "question": "১ থেকে ২০ এর মধ্যে মৌলিক সংখ্যাগুলো লেখো।",
+        "answer": "২, ৩, ৫, ৭, ১১, ১৩, ১৭, ১৯"
+      },
+      {
+        "id": "c4m-tb-ch6s5",
+        "chapterId": "c4-m-ch6",
+        "marks": 1,
+        "question": "রাসেলের ২৪টি চকলেট সমানভাবে কতজন বন্ধুর মধ্যে ভাগ করে দেওয়া যাবে?",
+        "answer": "২৪ এর গুণনীয়ক: ১, ২, ৩, ৪, ৬, ৮, ১২ অথবা ২৪ জন"
+      },
+      {
+        "id": "c4m-tb-ch6s6",
+        "chapterId": "c4-m-ch6",
+        "marks": 1,
+        "question": "৬, ৮, ১৪, ১৬, ২৪, ২৫, ৩০, ৩২ সংখ্যাগুলোর মধ্যে ৮ এর গুণিতক কোনগুলো?",
+        "answer": "৮, ১৬, ২৪, ৩২"
+      },
+      {
+        "id": "c4m-tb-ch6s7",
+        "chapterId": "c4-m-ch6",
+        "marks": 1,
+        "question": "১২ ও ১৮ এর গ.সা.গু. এবং ল.সা.গু. কত?",
+        "answer": "গ.সা.গু. = ৬, ল.সা.গু. = ৩৬"
+      },
+      {
+        "id": "c4m-tb-ch7s1",
+        "chapterId": "c4-m-ch7",
+        "marks": 1,
+        "question": "৩/৪ এর ৩টি সমতুল ভগ্নাংশ লেখো।",
+        "answer": "৬/৮, ৯/১২, ১২/১৬"
+      },
+      {
+        "id": "c4m-tb-ch7s2",
+        "chapterId": "c4-m-ch7",
+        "marks": 1,
+        "question": "লঘিষ্ঠ আকারে প্রকাশ করো: ১৬/৪৮",
+        "answer": "১/৩"
+      },
+      {
+        "id": "c4m-tb-ch7s3",
+        "chapterId": "c4-m-ch7",
+        "marks": 1,
+        "question": "রিমা ১/৭ মিটার ও লিমা ২/৭ মিটার রঙিন ফিতা কিনলে একত্রে কত মিটার ফিতা হলো?",
+        "answer": "১/৭ + ২/৭ = ৩/৭ মিটার"
+      },
+      {
+        "id": "c4m-tb-ch7s4",
+        "chapterId": "c4-m-ch7",
+        "marks": 1,
+        "question": "প্রিয়া একটি পিঠার ১/৫ অংশ ও রিপা ৪/৫ অংশ খেলে তারা একত্রে মোট কত অংশ খেল?",
+        "answer": "১/৫ + ৪/৫ = ৫/৫ = ১ (সম্পূর্ণ পিঠা)"
+      },
+      {
+        "id": "c4m-tb-ch7s5",
+        "chapterId": "c4-m-ch7",
+        "marks": 1,
+        "question": "প্রমির ২ মিটার ফিতা থেকে ১/৫ মিটার মিনাকে দিলে আর কত মিটার ফিতা থাকবে?",
+        "answer": "২ - ১/৫ = ৯/৫ মিটার (বা ১ ৪/৫ মিটার)"
+      },
+      {
+        "id": "c4m-tb-ch7s6",
+        "chapterId": "c4-m-ch7",
+        "marks": 1,
+        "question": "যোগ করো: ৩/৭ + ৪/৭ + ৫/৭",
+        "answer": "১২/৭ (বা ১ ৫/৭)"
+      },
+      {
+        "id": "c4m-tb-ch7s7",
+        "chapterId": "c4-m-ch7",
+        "marks": 1,
+        "question": "৩/৪ এবং ৫/৪ এর মধ্যে কোনটি বড়?",
+        "answer": "৫/৪ বড় (৩/৪ < ৫/৪)"
+      },
+      {
+        "id": "c4m-tb-ch8s1",
+        "chapterId": "c4-m-ch8",
+        "marks": 1,
+        "question": "অঙ্কে লেখো: পাঁচ দশমিক সাত ও আঠারো দশমিক তিন।",
+        "answer": "৫.৭ ও ১৮.৩"
+      },
+      {
+        "id": "c4m-tb-ch8s2",
+        "chapterId": "c4-m-ch8",
+        "marks": 1,
+        "question": "কথায় লেখো: ১.৪ ও ১৭.৬।",
+        "answer": "এক দশমিক চার ও সতেরো দশমিক ছয়"
+      },
+      {
+        "id": "c4m-tb-ch8s3",
+        "chapterId": "c4-m-ch8",
+        "marks": 1,
+        "question": "০.৮ এবং ০.২ এর যোগফল নির্ণয় করো।",
+        "answer": "১ (বা ১.০)"
+      },
+      {
+        "id": "c4m-tb-ch8s4",
+        "chapterId": "c4-m-ch8",
+        "marks": 1,
+        "question": "১.৯ এবং ০.৬ এর বিয়োগফল নির্ণয় করো।",
+        "answer": "১.৩"
+      },
+      {
+        "id": "c4m-tb-ch8s5",
+        "chapterId": "c4-m-ch8",
+        "marks": 1,
+        "question": "যোগ করো: ৭.৬ + ২.৮",
+        "answer": "১০.৪"
+      },
+      {
+        "id": "c4m-tb-ch8s6",
+        "chapterId": "c4-m-ch8",
+        "marks": 1,
+        "question": "বিয়োগ করো: ২ - ০.৬",
+        "answer": "১.৪"
+      },
+      {
+        "id": "c4m-tb-ch8s7",
+        "chapterId": "c4-m-ch8",
+        "marks": 1,
+        "question": "প্রতীক বসাও (<, > বা =): ৫/১০ [ ] ০.২",
+        "answer": "৫/১০ > ০.২"
+      },
+      {
+        "id": "c4m-tb-ch9s1",
+        "chapterId": "c4-m-ch9",
+        "marks": 1,
+        "question": "লাইজুর বয়স ১২ বছর ৭ মাস ও মাসুদের বয়স ৯ বছর ৯ মাস। তাদের বয়সের যোগফল কত?",
+        "answer": "২২ বছর ৪ মাস"
+      },
+      {
+        "id": "c4m-tb-ch9s2",
+        "chapterId": "c4-m-ch9",
+        "marks": 1,
+        "question": "একটি আয়তাকার বাগানের ক্ষেত্রফল ১১৫ বর্গমিটার এবং প্রস্থ ৫ মিটার হলে দৈর্ঘ্য কত?",
+        "answer": "১১৫ ÷ ৫ = ২৩ মিটার"
+      },
+      {
+        "id": "c4m-tb-ch9s3",
+        "chapterId": "c4-m-ch9",
+        "marks": 1,
+        "question": "একটি জমির ক্ষেত্রফল ৯৮ বর্গমিটার এবং দৈর্ঘ্য ১৪ মিটার হলে প্রস্থ কত?",
+        "answer": "৯৮ ÷ ১৪ = ৭ মিটার"
+      },
+      {
+        "id": "c4m-tb-ch9s4",
+        "chapterId": "c4-m-ch9",
+        "marks": 1,
+        "question": "লায়লার বয়স ১০ বছর ৯ মাস ও মৃদুলের বয়স ১২ বছর। তাদের বয়সের পার্থক্য কত?",
+        "answer": "১ বছর ৩ মাস"
+      },
+      {
+        "id": "c4m-tb-ch9s5",
+        "chapterId": "c4-m-ch9",
+        "marks": 1,
+        "question": "১২ মিটার দৈর্ঘ্য ও ৮ মিটার প্রস্থের দেয়ালের পরিসীমা কত?",
+        "answer": "২ × (১২ + ৮) = ৪০ মিটার"
+      },
+      {
+        "id": "c4m-tb-ch9s6",
+        "chapterId": "c4-m-ch9",
+        "marks": 1,
+        "question": "৩৮০ মিলি, ৪১০ মিলি ও ২৯০ মিলি পানির যোগফলকে লিটার ও মিলিতে লেখো।",
+        "answer": "১০৮০ মিলি = ১ লিটার ৮০ মিলি"
+      },
+      {
+        "id": "c4m-tb-ch9s7",
+        "chapterId": "c4-m-ch9",
+        "marks": 1,
+        "question": "৮ মিটার বাহুবিশিষ্ট বর্গাকার মেঝের ক্ষেত্রফল কত?",
+        "answer": "৮ × ৮ = ৬৪ বর্গমিটার"
+      },
+      {
+        "id": "c4m-tb-ch10s1",
+        "chapterId": "c4-m-ch10",
+        "marks": 1,
+        "question": "একটি সমকোণের একটি অংশ ৩৫° হলে অপর লুকায়িত কোণটি কত ডিগ্রি?",
+        "answer": "৯০° - ৩৫° = ৫৫°"
+      },
+      {
+        "id": "c4m-tb-ch10s2",
+        "chapterId": "c4-m-ch10",
+        "marks": 1,
+        "question": "সরলরেখার উপর ৩০° কোণের সম্পূরক ও বিপ্রতীপ কোণের মান কত?",
+        "answer": "সম্পূরক = ১৮০° - ৩০° = ১৫০° এবং বিপ্রতীপ = ৩০°"
+      },
+      {
+        "id": "c4m-tb-ch10s3",
+        "chapterId": "c4-m-ch10",
+        "marks": 1,
+        "question": "বিকাল ৩টার সময় ঘড়ির কাঁটা দুটির মধ্যবর্তী কোণ কত ডিগ্রি ও কোন ধরনের কোণ?",
+        "answer": "৯০° (সমকোণ)"
+      },
+      {
+        "id": "c4m-tb-ch10s4",
+        "chapterId": "c4-m-ch10",
+        "marks": 1,
+        "question": "বাহুভেদে ত্রিভুজ কত প্রকার ও কী কী?",
+        "answer": "৩ প্রকার: সমবাহু, সমদ্বিবাহু ও বিষমবাহু ত্রিভুজ"
+      },
+      {
+        "id": "c4m-tb-ch10s5",
+        "chapterId": "c4-m-ch10",
+        "marks": 1,
+        "question": "কোণভেদে ত্রিভুজ কত প্রকার ও কী কী?",
+        "answer": "৩ প্রকার: সূক্ষ্মকোণী, সমকোণী ও স্থূলকোণী ত্রিভুজ"
+      },
+      {
+        "id": "c4m-tb-ch10s6",
+        "chapterId": "c4-m-ch10",
+        "marks": 1,
+        "question": "৪ সেমি, ৫ সেমি ও ৬ সেমি বাহুবিশিষ্ট ত্রিভুজটির নাম কী?",
+        "answer": "বিষমবাহু ত্রিভুজ"
+      },
+      {
+        "id": "c4m-tb-ch10s7",
+        "chapterId": "c4-m-ch10",
+        "marks": 1,
+        "question": "লম্ব ও সমান্তরাল রেখা আঁকতে কোন জ্যামিতিক যন্ত্র ব্যবহার করা হয়?",
+        "answer": "স্কেল ও ত্রিকোণী সেট"
+      },
+      {
+        "id": "c4m-tb-ch11s1",
+        "chapterId": "c4-m-ch11",
+        "marks": 1,
+        "question": "বোলারের ৬ ওভারে রান: ৯, ১১, ৫, ১৫, ১০, ১৩। তিনি মোট কত রান দিয়েছেন?",
+        "answer": "৯ + ১১ + ৫ + ১৫ + ১০ + ১৩ = ৬৩ রান"
+      },
+      {
+        "id": "c4m-tb-ch11s2",
+        "chapterId": "c4-m-ch11",
+        "marks": 1,
+        "question": "৯, ১১, ৫, ১৫, ১০, ১৩ রানের মধ্যে সবচেয়ে বেশি ও সবচেয়ে কম রান কোন কোন ওভারে দেওয়া হয়েছে?",
+        "answer": "সবচেয়ে বেশি ৪র্থ ওভারে (১৫) ও সবচেয়ে কম ৩য় ওভারে (৫)"
+      },
+      {
+        "id": "c4m-tb-ch11s3",
+        "chapterId": "c4-m-ch11",
+        "marks": 1,
+        "question": "রূপকথা ১২, কমিক্স ১০, ভ্রমণকাহিনি ১১, গোয়েন্দা ৮, বৈজ্ঞানিক কল্পকাহিনি ৭ — কোন বই সবচেয়ে বেশি শিক্ষার্থী পছন্দ করে?",
+        "answer": "রূপকথার বই (১২ জন)"
+      },
+      {
+        "id": "c4m-tb-ch11s4",
+        "chapterId": "c4-m-ch11",
+        "marks": 1,
+        "question": "কুইজে ৮, ১, ৩, ৭, ৬, ৫, ৪, ৬, ৪, ২, ৪, ৯, ৫, ৪, ৭, ৪, ৮, ৩, ৬, ৭ নম্বরগুলোতে ‘৬’ নম্বর কতজন পেয়েছে?",
+        "answer": "৩ জন"
+      },
+      {
+        "id": "c4m-tb-ch11s5",
+        "chapterId": "c4-m-ch11",
+        "marks": 1,
+        "question": "ট্যালি চিহ্নে ১৮ সংখ্যাটি প্রকাশ করো।",
+        "answer": "||||̵ ||||̵ ||||̵ ||| (৩টি ৫-এর বান্ডিল ও ৩টি খাড়া দাগ)"
+      },
+      {
+        "id": "c4m-tb-ch11s6",
+        "chapterId": "c4-m-ch11",
+        "marks": 1,
+        "question": "উপাত্ত বিন্যস্ত করলে কী সুবিধা পাওয়া যায়?",
+        "answer": "খুব সহজে সর্বোচ্চ, সর্বনিম্ন ও নির্দিষ্ট তথ্য খুঁজে পাওয়া ও তুলনা করা যায়।"
+      },
+      {
+        "id": "c4m-tb-ch11s7",
+        "chapterId": "c4-m-ch11",
+        "marks": 1,
+        "question": "স্তম্ভলেখের উল্লম্ব ও অনুভূমিক রেখায় কী দেখানো হয়?",
+        "answer": "অনুভূমিক রেখায় শ্রেণি/বিষয় এবং উল্লম্ব রেখায় সংখ্যা বা গণসংখ্যা দেখানো হয়।"
       }
     ],
     "broadQuestions": [
@@ -62731,7 +66773,7 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c4m-ch11-b1",
         "chapterId": "c4-m-ch11",
         "question": "চতুর্থ শ্রেণির ২০ জন শিক্ষার্থীর পছন্দের বিষয়গুলো হলো: বাংলা ৪, গণিত ৭, ইংরেজি ৫, বিজ্ঞান ৪। প্রদত্ত তথ্যের আলোকে একটি ট্যালি সারণি তৈরি করো।",
-        "answer": "সারণি: বিষয় | ট্যালি চিহ্ন | শিক্ষার্থীর সংখ্যা (গণসংখ্যা) -> বাংলা: |||| (৪); গণিত: |||| || (৭); ইংরেজি: |||| (৫); বিজ্ঞান: |||| (৪)। মোট শিক্ষার্থী = ৪ + ৭ + ৫ + ৪ = ২০ জন।",
+        "answer": "সারণি: বিষয় | ট্যালি চিহ্ন | শিক্ষার্থীর সংখ্যা (গণসংখ্যা) -> বাংলা: |||| (৪); গণিত: ||||̵ || (৭); ইংরেজি: ||||̵ (৫); বিজ্ঞান: |||| (৪)। মোট শিক্ষার্থী = ৪ + ৭ + ৫ + ৪ = ২০ জন।",
         "marks": 6
       },
       {
@@ -62740,6 +66782,237 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "question": "একটি প্রাথমিক বিদ্যালয়ের বার্ষিক ক্রীড়া প্রতিযোগিতায় ১ম শ্রেণিতে ১০ জন, ২য় শ্রেণিতে ১৫ জন, ৩য় শ্রেণিতে ২০ জন, ৪র্থ শ্রেণিতে ২৫ জন এবং ৫ম শ্রেণিতে ৩০ জন পুরস্কার পেল। এই উপাত্তের সাহায্যে একটি উলম্ব স্তম্ভলেখ আঁকার ধাপগুলো বর্ণনা করো।",
         "answer": "ধাপসমূহ: ১. একটি আনুভূমিক রেখা এবং একটি খাড়া রেখা আঁকি। ২. আনুভূমিক রেখায় সমান দূরত্বে ৫টি শ্রেণি (১ম থেকে ৫ম) চিহ্নিত করি এবং স্তম্ভের প্রস্থ সমান রাখি। ৩. খাড়া রেখায় স্কেল নির্ধারণ করি: ১ ঘর = ৫ জন শিক্ষার্থী (০, ৫, ১০, ১৫, ২০, ২৫, ৩০)। ৪. প্রতিটি শ্রেণির পুরস্কারপ্রাপ্ত শিক্ষার্থীর সংখ্যা অনুযায়ী স্তম্ভগুলো রঙ বা রেখা টেনে পূর্ণ করি। ৫. লেখচিত্রের একটি স্পষ্ট শিরোনাম 'শ্রেণিভিত্তিক পুরস্কারপ্রাপ্ত শিক্ষার্থীর সংখ্যা' প্রদান করি।",
         "marks": 6
+      },
+      {
+        "id": "c4m-tb-ch1b1",
+        "chapterId": "c4-m-ch1",
+        "marks": 6,
+        "question": "৭, ৫, ০, ৪, ৮, ১, ৩ সংখ্যা কার্ডগুলো ব্যবহার করে: (ক) বৃহত্তম ও ক্ষুদ্রতম সংখ্যা তৈরি করে কমা বসাও। (খ) বৃহত্তম সংখ্যাটির প্রতিটি অঙ্কের স্থানীয় মান লেখো।",
+        "answer": "(ক) বৃহত্তম সংখ্যা: ৮৭,৫৪,৩১০; ক্ষুদ্রতম সংখ্যা: ১০,৩৪,৫৭৮।\n(খ) ৮ নিযুত (৮০০০০০০), ৭ লক্ষ (৭০০০০০), ৫ অযুত (৫০০০০), ৪ হাজার (৪০০০), ৩ শতক (৩০০), ১ দশক (১০), ০ একক (০)।"
+      },
+      {
+        "id": "c4m-tb-ch1b2",
+        "chapterId": "c4-m-ch1",
+        "marks": 6,
+        "question": "(ক) ৪৩১৮৫০৭ সংখ্যাটিকে দেশীয় রীতিতে কমা বসিয়ে কথায় লেখো। (খ) ৮৪০৫৭৩১ সংখ্যাটিকে আন্তর্জাতিক গণনা রীতিতে কমা বসিয়ে কথায় লেখো।",
+        "answer": "(ক) ৪৩,১৮,৫০৭ — তেতাল্লিশ লক্ষ আঠারো হাজার পাঁচশত সাত।\n(খ) ৮,৪০৫,৭৩১ — আট মিলিয়ন চারশত পাঁচ হাজার সাতশত একত্রিশ।"
+      },
+      {
+        "id": "c4m-tb-ch1b3",
+        "chapterId": "c4-m-ch1",
+        "marks": 6,
+        "question": "৫৮২০৯, ১০৯২, ৮২৩০০, ৯৯৯, ২৪১০ সংখ্যাগুলোকে বড় থেকে ছোট ও ছোট থেকে বড় ক্রমে প্রতীক ব্যবহার করে সাজাও এবং ‘০, ৭, ৭, ১৪, ...’ প্যাটার্নটির পরবর্তী ৩টি পদ ও নিয়ম লেখো।",
+        "answer": "বড় থেকে ছোট: ৮২৩০০ > ৫৮২০৯ > ২৪১০ > ১০৯২ > ৯৯৯।\nছোট থেকে বড়: ৯৯৯ < ১০৯২ < ২৪১০ < ৫৮২০৯ < ৮২৩০০।\nপ্যাটার্ন: ০, ৭, ৭, ১৪, ২১, ৩৫, ৫৬ (প্রতিটি পদ পূর্ববর্তী দুই পদের যোগফল)।"
+      },
+      {
+        "id": "c4m-tb-ch2b1",
+        "chapterId": "c4-m-ch2",
+        "marks": 6,
+        "question": "রনি সাহেবের পুকুরে ৯২৫টি মাছের পোনা ছাড়া হলো। রনি সাহেবের চেয়ে রাকিব সাহেবের পুকুরে ১২০টি কম এবং রেজা সাহেবের পুকুরে ১৮৭টি বেশি মাছের পোনা ছাড়া হলো। তিনজনের পুকুরে মোট কতটি মাছের পোনা ছাড়া হলো?",
+        "answer": "রাকিব সাহেবের পুকুরে = ৯২৫ - ১২০ = ৮০৫টি।\nরেজা সাহেবের পুকুরে = ৯২৫ + ১৮৭ = ১১১২টি।\nমোট পোনা = ৯২৫ + ৮০৫ + ১১১২ = ২৮৪২টি।"
+      },
+      {
+        "id": "c4m-tb-ch2b2",
+        "chapterId": "c4-m-ch2",
+        "marks": 6,
+        "question": "শিমুল অপেক্ষা শ্যামলের ৪৯০ টাকা বেশি আছে। সৈকত অপেক্ষা শিমুলের ৫০২ টাকা কম আছে। সৈকতের কাছে ৯৮০ টাকা থাকলে শিমুল, শ্যামল ও তিনজনের মোট কত টাকা আছে?",
+        "answer": "শিমুলের টাকা = ৯৮০ - ৫০২ = ৪৭৮ টাকা।\nশ্যামলের টাকা = ৪৭৮ + ৪৯০ = ৯৬৮ টাকা।\nতিনজনের মোট = ৯৮০ + ৪৭৮ + ৯৬৮ = ২৪২৬ টাকা।"
+      },
+      {
+        "id": "c4m-tb-ch2b3",
+        "chapterId": "c4-m-ch2",
+        "marks": 6,
+        "question": "১০ বছর আগে বাবা ও ছেলের বয়সের যোগফল ছিল ৭৬ বছর। বর্তমানে বাবার বয়স ৬৬ বছর হলে: (ক) বর্তমানে বাবা ও ছেলের বয়সের যোগফল কত? (খ) ৭ বছর পরে ছেলের বয়স কত হবে?",
+        "answer": "(ক) বর্তমানে দুজনের মোট বয়স = ৭৬ + ১০ + ১০ = ৯৬ বছর।\n(খ) ছেলের বর্তমান বয়স = ৯৬ - ৬৬ = ৩০ বছর। ৭ বছর পর ছেলের বয়স = ৩০ + ৭ = ৩৭ বছর।"
+      },
+      {
+        "id": "c4m-tb-ch3b1",
+        "chapterId": "c4-m-ch3",
+        "marks": 6,
+        "question": "একজন শ্রমিক প্রতিদিন ৫২৫ টাকা আয় করেন। ৩ মাস ১৮ দিনে (১ মাস = ৩০ দিন) তার মোট কত টাকা আয় হবে?",
+        "answer": "৩ মাস ১৮ দিন = (৩ × ৩০) + ১৮ = ১০৮ দিন।\nমোট আয় = ৫২৫ × ১০৮ = ৫৬৭০০ টাকা।"
+      },
+      {
+        "id": "c4m-tb-ch3b2",
+        "chapterId": "c4-m-ch3",
+        "marks": 6,
+        "question": "মুহিব সাহেব প্রতি মাসে ২৩৪৫ টাকা করে সঞ্চয় করেন। তিনি ১৬ বছরে মোট কত টাকা সঞ্চয় করবেন?",
+        "answer": "১৬ বছর = ১৬ × ১২ = ১৯২ মাস।\nমোট সঞ্চয় = ২৩৪৫ × ১৯২ = ৪৫০২৪০ টাকা।"
+      },
+      {
+        "id": "c4m-tb-ch3b3",
+        "chapterId": "c4-m-ch3",
+        "marks": 6,
+        "question": "সাবিহা সেলাই করে প্রতিদিন ৬৫০ টাকা আয় করেন। তিনি ২৩৫ দিনে কত টাকা আয় করবেন? আবার একটি বাইসাইকেলের দাম ৮৯৭৫ টাকা হলে ৪২৫টি বাইসাইকেলের দাম কত?",
+        "answer": "সাবিহার আয় = ৬৫০ × ২৩৫ = ১৫২৭৫০ টাকা।\n৪২৫টি বাইসাইকেলের দাম = ৮৯৭৫ × ৪২৫ = ৩৮১৪৩৭৫ টাকা।"
+      },
+      {
+        "id": "c4m-tb-ch4b1",
+        "chapterId": "c4-m-ch4",
+        "marks": 6,
+        "question": "৫০০টি পেনসিল থেকে প্রতি বক্সে ১২টি করে পেনসিল রাখলে কতটি বক্সের প্রয়োজন পড়বে এবং কতটি পেনসিল অবশিষ্ট থাকবে?",
+        "answer": "৫০০ ÷ ১২ -> ভাগফল ৪১, ভাগশেষ ৮।\nঅতএব, ৪১টি বক্সের প্রয়োজন পড়বে এবং ৮টি পেনসিল অবশিষ্ট থাকবে।"
+      },
+      {
+        "id": "c4m-tb-ch4b2",
+        "chapterId": "c4-m-ch4",
+        "marks": 6,
+        "question": "১৫টি খাতার দাম ৯৭৫ টাকা হলে এরূপ ৩০টি খাতার দাম কত হবে?",
+        "answer": "১টি খাতার দাম = ৯৭৫ ÷ ১৫ = ৬৫ টাকা।\n৩০টি খাতার দাম = ৬৫ × ৩০ = ১৯৫০ টাকা।"
+      },
+      {
+        "id": "c4m-tb-ch4b3",
+        "chapterId": "c4-m-ch4",
+        "marks": 6,
+        "question": "২৩০৪ মিটার লম্বা একটি তারকে ৯৬টি সমান ভাগে ভাগ করা হলে প্রতি ভাগের দৈর্ঘ্য কত মিটার হবে? এবং ৩৬ জন লোকের মধ্যে ১৮২টি লিচু বিতরণ করলে প্রত্যেকে কয়টি পাবে ও কয়টি অবশিষ্ট থাকবে?",
+        "answer": "প্রতি ভাগের দৈর্ঘ্য = ২৩০৪ ÷ ৯৬ = ২৪ মিটার।\n১৮২ ÷ ৩৬ -> ভাগফল ৫, ভাগশেষ ২; অর্থাৎ প্রত্যেকে ৫টি লিচু পাবে ও ২টি অবশিষ্ট থাকবে।"
+      },
+      {
+        "id": "c4m-tb-ch5b1",
+        "chapterId": "c4-m-ch5",
+        "marks": 6,
+        "question": "আমিনা এক প্যাকেট বেলুন কিনল। সেখান থেকে ২০টি নিজের জন্য রেখে অবশিষ্ট বেলুন ১২ জন বন্ধুকে সমানভাবে ভাগ করে দিলে প্রত্যেকে ১০টি করে বেলুন পেল। আমিনা কতটি বেলুন কিনেছিল?",
+        "answer": "গাণিতিক বাক্য: ১২ × ১০ + ২০ = ১২০ + ২০ = ১৪০টি বেলুন।"
+      },
+      {
+        "id": "c4m-tb-ch5b2",
+        "chapterId": "c4-m-ch5",
+        "marks": 6,
+        "question": "মনির সাহেব ৮০০০ টাকা নিয়ে বাজারে গেলেন। মুদি দোকান থেকে ৩৭৫০ টাকার বাজার করে অবশিষ্ট টাকা দিয়ে প্রতি কেজি ৮৫০ টাকা দরে মাংস কিনলেন। তিনি কত কেজি মাংস কিনলেন?",
+        "answer": "গাণিতিক বাক্য: (৮০০০ - ৩৭৫০) ÷ ৮৫০ = ৪২৫০ ÷ ৮৫০ = ৫ কেজি মাংস।"
+      },
+      {
+        "id": "c4m-tb-ch5b3",
+        "chapterId": "c4-m-ch5",
+        "marks": 6,
+        "question": "একজন ডিম বিক্রেতা প্রতি ডজন ১৫০ টাকা দরে ২৫ ডজন ডিম বিক্রি করে ১০৫০ টাকা বিদ্যুৎ বিল দিলেন এবং অবশিষ্ট টাকা দিয়ে ৫টি মুরগি কিনলেন। প্রতিটি মুরগির দাম কত?",
+        "answer": "গাণিতিক বাক্য: (১৫০ × ২৫ - ১০৫০) ÷ ৫ = (৩৭৫০ - ১০৫০) ÷ ৫ = ২৭০০ ÷ ৫ = ৫৪০ টাকা।"
+      },
+      {
+        "id": "c4m-tb-ch6b1",
+        "chapterId": "c4-m-ch6",
+        "marks": 6,
+        "question": "রাসেল তার জন্মদিনে ২৪টি চকলেট কিনল। সে কোনো চকলেট অবশিষ্ট না রেখে সর্বোচ্চ কতজন বন্ধুকে কী কী সংখ্যায় সমানভাবে ভাগ করে দিতে পারবে? সবগুলো সম্ভাবনা লেখো।",
+        "answer": "২৪-এর গুণনীয়কগুলো হলো ১, ২, ৩, ৪, ৬, ৮, ১২ ও ২৪। তাই সে ১, ২, ৩, ৪, ৬, ৮, ১২ অথবা ২৪ জন বন্ধুকে সমানভাবে ভাগ করে দিতে পারবে।"
+      },
+      {
+        "id": "c4m-tb-ch6b2",
+        "chapterId": "c4-m-ch6",
+        "marks": 6,
+        "question": "মলি বাগানের ৮টি গাছ থেকে ৬, ৮, ১৪, ১৬, ২৪, ২৫, ৩০ ও ৩২টি ফুল তুলল। (ক) ৮ এর গুণিতকে তোলা ফুলের সংখ্যাগুলো লেখো। (খ) উক্ত সংখ্যাগুলোর মধ্যে মৌলিক ও যৌগিক সংখ্যা আলাদা করো।",
+        "answer": "(ক) ৮ এর গুণিতক: ৮, ১৬, ২৪, ৩২।\n(খ) প্রদত্ত সংখ্যাগুলোর কোনোটিই মৌলিক নয়; সবগুলোই (৬, ৮, ১৪, ১৬, ২৪, ২৫, ৩০, ৩২) যৌগিক সংখ্যা।"
+      },
+      {
+        "id": "c4m-tb-ch6b3",
+        "chapterId": "c4-m-ch6",
+        "marks": 6,
+        "question": "১২, ১৮ ও ২৪ সংখ্যা তিনটির: (ক) সাধারণ গুণনীয়ক ও গ.সা.গু নির্ণয় করো। (খ) ১০ ও ১৫-কে মৌলিক গুণনীয়কে বিশ্লেষণ করো।",
+        "answer": "(ক) ১২, ১৮ ও ২৪-এর সাধারণ গুণনীয়ক = ১, ২, ৩, ৬; গ.সা.গু = ৬।\n(খ) ১০ = ২ × ৫ এবং ১৫ = ৩ × ৫।"
+      },
+      {
+        "id": "c4m-tb-ch7b1",
+        "chapterId": "c4-m-ch7",
+        "marks": 6,
+        "question": "প্রমির কাছে ২ মিটার ফিতা আছে। সে যদি ১/৫ মিটার ফিতা মিনাকে দেয়, তাহলে তার কাছে কত মিটার ফিতা অবশিষ্ট থাকবে?",
+        "answer": "অবশিষ্ট ফিতা = ২ - ১/৫ = ১০/৫ - ১/৫ = ৯/৫ মিটার (বা ১ ৪/৫ মিটার)।"
+      },
+      {
+        "id": "c4m-tb-ch7b2",
+        "chapterId": "c4-m-ch7",
+        "marks": 6,
+        "question": "রিমা ১/৭ মিটার এবং লিমা ২/৭ মিটার রঙিন ফিতা ক্রয় করল। তারা একত্রে কত মিটার ফিতা কিনল? আবার প্রিয়া একটি পিঠার ১/৫ অংশ ও রিপা ৪/৫ অংশ খেলে মোট কত অংশ খেল?",
+        "answer": "রিমা ও লিমার মোট ফিতা = ১/৭ + ২/৭ = ৩/৭ মিটার।\nপ্রিয়া ও রিপার মোট পিঠা = ১/৫ + ৪/৫ = ৫/৫ = ১ (সম্পূর্ণ পিঠা)।"
+      },
+      {
+        "id": "c4m-tb-ch7b3",
+        "chapterId": "c4-m-ch7",
+        "marks": 6,
+        "question": "নিচের ভগ্নাংশগুলোর যোগ ও বিয়োগ করো: (ক) ৩/৭ + ৪/৭ + ৫/৭, (খ) ২/৩ + ১/৬, (গ) ৫/৬ - ১/৩।",
+        "answer": "(ক) ১২/৭ (বা ১ ৫/৭), (খ) ৪/৬ + ১/৬ = ৫/৬, (গ) ৫/৬ - ২/৬ = ৩/৬ (বা ১/২)।"
+      },
+      {
+        "id": "c4m-tb-ch8b1",
+        "chapterId": "c4-m-ch8",
+        "marks": 6,
+        "question": "সঞ্জয়ের বাড়ি বিদ্যালয় থেকে ৩.১ কিমি পশ্চিমে এবং শম্পার বাড়ি বিদ্যালয় থেকে ২ কিমি পূর্বে অবস্থিত। (ক) সঞ্জয়ের বাড়ি থেকে শম্পার বাড়ির দূরত্ব কত কিমি? (খ) বিদ্যালয় থেকে কার বাড়ি কত কিমি বেশি দূরে?",
+        "answer": "(ক) মোট দূরত্ব = ৩.১ + ২ = ৫.১ কিমি।\n(খ) সঞ্জয়ের বাড়ি বেশি দূরে: ৩.১ - ২ = ১.১ কিমি বেশি।"
+      },
+      {
+        "id": "c4m-tb-ch8b2",
+        "chapterId": "c4-m-ch8",
+        "marks": 6,
+        "question": "দশমিক ভগ্নাংশে যোগ ও বিয়োগ করো: (ক) ৩.৭ + ২.৮, (খ) ৫.৯ + ২.৬, (গ) ৯ - ৫.৫, (ঘ) ৭.৫ - ৪.৮।",
+        "answer": "(ক) ৬.৫, (খ) ৮.৫, (গ) ৩.৫, (ঘ) ২.৭।"
+      },
+      {
+        "id": "c4m-tb-ch8b3",
+        "chapterId": "c4-m-ch8",
+        "marks": 6,
+        "question": "খালি ঘরে <, > বা = প্রতীক বসাও ও উত্তর লেখো: (ক) ২.৫ [ ] ৪.৯, (খ) ৫/১০ [ ] ০.৫, (গ) ০.৭ [ ] ৩/১০, (ঘ) ২ [ ] ১.৯।",
+        "answer": "(ক) ২.৫ < ৪.৯, (খ) ৫/১০ = ০.৫, (গ) ০.৭ > ৩/১০, (ঘ) ২ > ১.৯।"
+      },
+      {
+        "id": "c4m-tb-ch9b1",
+        "chapterId": "c4-m-ch9",
+        "marks": 6,
+        "question": "দিপুর টেবিলের দৈর্ঘ্য ৫২.৭ সেমি ও প্রস্থ ৪৩.৬ সেমি। টেবিলটির পরিসীমা ‘সেমি’ এবং ‘মিটার’-এ প্রকাশ করো।",
+        "answer": "পরিসীমা = ২ × (৫২.৭ + ৪৩.৬) = ২ × ৯৬.৩ = ১৯২.৬ সেমি।\nমিটারে: ১৯২.৬ ÷ ১০০ = ১.৯২৬ মিটার।"
+      },
+      {
+        "id": "c4m-tb-ch9b2",
+        "chapterId": "c4-m-ch9",
+        "marks": 6,
+        "question": "রেজা সাহেব পরিবারের জন্য ২.৫ কেজি ফল কিনলেন। কিছু ফল খাওয়ার পর ৯৮৫ গ্রাম অবশিষ্ট রইল। তাঁরা কতটুকু ফল খেয়েছেন এবং শান্তা সকালে ৩৮০ মিলি, দুপুরে ৪১০ মিলি ও রাতে ২৯০ মিলি পানি পান করলে মোট কত লিটার ও মিলি পানি পান করেছেন?",
+        "answer": "ফল খেয়েছেন = ২৫০০ - ৯৮৫ = ১৫১৫ গ্রাম = ১ কেজি ৫১৫ গ্রাম।\nশান্তা পানি পান করেছে = ৩৮০ + ৪১০ + ২৯০ = ১০৮০ মিলি = ১ লিটার ৮০ মিলি।"
+      },
+      {
+        "id": "c4m-tb-ch9b3",
+        "chapterId": "c4-m-ch9",
+        "marks": 6,
+        "question": "আরিফ সকালে ২ ঘণ্টা ১০ মিনিট এবং রাতে ১ ঘণ্টা ৫৫ মিনিট বই পড়ে। সে মোট কত সময় বই পড়ে তা সেকেন্ডে প্রকাশ করো। আবার লায়লার বয়স ১০ বছর ৯ মাস ও মৃদুলের বয়স ১২ বছর হলে বয়সের পার্থক্য কত?",
+        "answer": "মোট সময় = ২ ঘ ১০ মি + ১ ঘ ৫৫ মি = ৪ ঘ ৫ মি = (৪ × ৩৬০০) + (৫ × ৬০) = ১৪৪০০ + ৩০০ = ১৪৭০০ সেকেন্ড।\nবয়সের পার্থক্য = ১২ বছর - ১০ বছর ৯ মাস = ১ বছর ৩ মাস।"
+      },
+      {
+        "id": "c4m-tb-ch10b1",
+        "chapterId": "c4-m-ch10",
+        "marks": 6,
+        "question": "চাঁদার সাহায্যে ৪৫°, ৯০° ও ১২০° কোণ আঁকো এবং প্রত্যেকটির নাম লেখো। আবার সমকোণের একটি অংশ ৩৫° হলে অপর লুকায়িত কোণের মান নির্ণয় করো।",
+        "answer": "৪৫° = সূক্ষ্মকোণ, ৯০° = সমকোণ, ১২০° = স্থূলকোণ।\nলুকায়িত কোণ = ৯০° - ৩৫° = ৫৫°।"
+      },
+      {
+        "id": "c4m-tb-ch10b2",
+        "chapterId": "c4-m-ch10",
+        "marks": 6,
+        "question": "লম্ব ও সমান্তরাল রেখার সংজ্ঞাসহ চিত্র বর্ণনা করো। ৪ সেমি, ৫ সেমি ও ৬ সেমি বাহুবিশিষ্ট একটি ত্রিভুজ এঁকে বাহুভেদে এর নাম ও বৈশিষ্ট্য লেখো।",
+        "answer": "দুটি সরলরেখা ৯০° কোণে ছেদ করলে লম্ব এবং সর্বদা সমান দূরত্বে থাকলে সমান্তরাল রেখা বলে। ৪, ৫ ও ৬ সেমি বাহুবিশিষ্ট ত্রিভুজটির নাম বিষমবাহু ত্রিভুজ কারণ তিনটি বাহুই অসমান।"
+      },
+      {
+        "id": "c4m-tb-ch10b3",
+        "chapterId": "c4-m-ch10",
+        "marks": 6,
+        "question": "৩ সেমি ও ৪ সেমি বাহুবিশিষ্ট একটি আয়ত এবং ৪ সেমি বাহুবিশিষ্ট একটি বর্গ আঁকো এবং এদের ২টি করে বৈশিষ্ট্য লেখো।",
+        "answer": "আয়তের বিপরীত বাহু সমান ও চারটি কোণই সমকোণ (৯০°)।\nবর্গের চারটি বাহুই সমান ও চারটি কোণই সমকোণ (৯০°)।"
+      },
+      {
+        "id": "c4m-tb-ch11b1",
+        "chapterId": "c4-m-ch11",
+        "marks": 6,
+        "question": "কুইজ প্রতিযোগিতায় ২০ জন শিক্ষার্থী নম্বর পেল: ৮, ১, ৩, ৭, ৬, ৫, ৪, ৬, ৪, ২, ৪, ৯, ৫, ৪, ৭, ৪, ৮, ৩, ৬, ৭। উপাত্তগুলো ট্যালি চিহ্ন ও গণসংখ্যা সারণিতে সাজাও।",
+        "answer": "১: ১ জন, ২: ১ জন, ৩: ২ জন, ৪: ৫ জন (||||̵), ৫: ২ জন, ৬: ৩ জন, ৭: ৩ জন, ৮: ২ জন, ৯: ১ জন। মোট = ২০ জন।"
+      },
+      {
+        "id": "c4m-tb-ch11b2",
+        "chapterId": "c4-m-ch11",
+        "marks": 6,
+        "question": "একজন বোলারের ৬ ওভারে দেওয়া রান যথাক্রমে ৯, ১১, ৫, ১৫, ১০, ১৩। স্তম্ভলেখ বিশ্লেষণ করে উত্তর দাও: (ক) কোন ওভারে সবচেয়ে বেশি ও কোন ওভারে সবচেয়ে কম রান দিয়েছেন? (খ) ছয় ওভারে তিনি মোট কত রান দিয়েছেন?",
+        "answer": "(ক) ৪র্থ ওভারে সবচেয়ে বেশি (১৫ রান) ও ৩য় ওভারে সবচেয়ে কম (৫ রান)।\n(খ) মোট রান = ৯ + ১১ + ৫ + ১৫ + ১০ + ১৩ = ৬৩ রান।"
+      },
+      {
+        "id": "c4m-tb-ch11b3",
+        "chapterId": "c4-m-ch11",
+        "marks": 6,
+        "question": "৪র্থ শ্রেণির শিক্ষার্থীদের পছন্দের বই: রূপকথা ১২, কমিক্স ১০, ভ্রমণকাহিনি ১১, গোয়েন্দা ৮, বৈজ্ঞানিক কল্পকাহিনি ৭। (ক) মোট কতজন শিক্ষার্থীর তথ্য নেওয়া হয়েছে? (খ) স্তম্ভলেখ অঙ্কনের ধাপগুলো লেখো।",
+        "answer": "(ক) মোট শিক্ষার্থী = ১২ + ১০ + ১১ + ৮ + ৭ = ৪৮ জন।\n(খ) অনুভূমিক অক্ষে বইয়ের ধরন ও উল্লম্ব অক্ষে ১ ঘর = ১ জন ধরে যথাক্রমে ১২, ১০, ১১, ৮ ও ৭ একক উচ্চতার স্তম্ভ আঁকতে হবে।"
       }
     ],
     "matching": [
@@ -62851,8 +67124,8 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c4m-mat5",
         "chapterId": "c4-m-ch6",
         "left": [
-          "(ক) সা.গু",
-          "(খ) সা.গু",
+          "(ক) গ.সা.গু",
+          "(খ) ল.সা.গু",
           "(গ) মৌলিক সংখ্যা",
           "(ঘ) যৌগিক সংখ্যা",
           "(ঙ) সংখ্যা ১"
@@ -62866,8 +67139,8 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         ],
         "marks": 5,
         "answers": [
-          "(ক) সা.গু — (iii) গরিষ্ঠ সাধারণ গুণনীয়ক",
-          "(খ) সা.গু — (iv) লঘিষ্ঠ সাধারণ গুণিতক",
+          "(ক) গ.সা.গু — (iii) গরিষ্ঠ সাধারণ গুণনীয়ক",
+          "(খ) ল.সা.গু — (iv) লঘিষ্ঠ সাধারণ গুণিতক",
           "(গ) মৌলিক সংখ্যা — (i) যার গুণনীয়ক কেবল ১ ও সেই সংখ্যা",
           "(ঘ) যৌগিক সংখ্যা — (v) যার একের অধিক উৎপাদক থাকে",
           "(ঙ) সংখ্যা ১ — (ii) মৌলিক বা যৌগিক কোনোটিই নয়"
@@ -63134,77 +67407,77 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
       {
         "id": "c4m-iw1",
         "chapterId": "c4-m-ch1",
-        "figure": "75420",
+        "figure": "৭৫৪২০",
         "inWords": "পঁচাত্তর হাজার চারশত বিশ",
         "marks": 1
       },
       {
         "id": "c4m-iw2",
         "chapterId": "c4-m-ch1",
-        "figure": "100000",
+        "figure": "১০০০০০",
         "inWords": "এক লক্ষ",
         "marks": 1
       },
       {
         "id": "c4m-iw3",
         "chapterId": "c4-m-ch1",
-        "figure": "875420",
+        "figure": "৮৭৫৪২০",
         "inWords": "আট লক্ষ পঁচাত্তর হাজার চারশত বিশ",
         "marks": 1
       },
       {
         "id": "c4m-iw4",
         "chapterId": "c4-m-ch1",
-        "figure": "99999",
+        "figure": "৯৯৯৯৯",
         "inWords": "নিরানব্বই হাজার নয়শত নিরানব্বই",
         "marks": 1
       },
       {
         "id": "c4m-iw5",
         "chapterId": "c4-m-ch1",
-        "figure": "350400",
+        "figure": "৩৫০৪০০",
         "inWords": "তিন লক্ষ পঞ্চাশ হাজার চারশত",
         "marks": 1
       },
       {
         "id": "c4m-iw6",
         "chapterId": "c4-m-ch1",
-        "figure": "602500",
+        "figure": "৬০২৫০০",
         "inWords": "ছয় লক্ষ দুই হাজার পাঁচশত",
         "marks": 1
       },
       {
         "id": "c4m-iw7",
         "chapterId": "c4-m-ch1",
-        "figure": "45000",
+        "figure": "৪৫০০০",
         "inWords": "পঁয়তাল্লিশ হাজার",
         "marks": 1
       },
       {
         "id": "c4m-iw8",
         "chapterId": "c4-m-ch1",
-        "figure": "505050",
+        "figure": "৫০৫০৫০",
         "inWords": "পাঁচ লক্ষ পাঁচ হাজার পঞ্চাশ",
         "marks": 1
       },
       {
         "id": "c4m-iw9",
         "chapterId": "c4-m-ch8",
-        "figure": "0.7",
+        "figure": "০.৭",
         "inWords": "শূন্য দশমিক সাত",
         "marks": 1
       },
       {
         "id": "c4m-iw10",
         "chapterId": "c4-m-ch8",
-        "figure": "3.5",
+        "figure": "৩.৫",
         "inWords": "তিন দশমিক পাঁচ",
         "marks": 1
       },
       {
         "id": "c4m-iw11",
         "chapterId": "c4-m-ch1",
-        "figure": "1000000",
+        "figure": "১০০০০০০",
         "inWords": "দশ লক্ষ (বা এক মিলিয়ন)",
         "marks": 1
       }
@@ -63553,14 +67826,14 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c5m-m13",
         "chapterId": "c5-m-u10",
         "lessonId": "c5-m-l20",
-        "question": "জনসংখ্যা ঘনত্বের সূত্র কোনটি?",
+        "question": "পাই চার্টে সম্পূর্ণ বৃত্তটি মোট কত শতাংশ নির্দেশ করে?",
         "options": [
-          "জনসংখ্যা ÷ আয়তন",
-          "আয়তন ÷ জনসংখ্যা",
-          "জনসংখ্যা × আয়তন",
-          "জনসংখ্যা + আয়তন"
+          "৫০%",
+          "১০০%",
+          "১৮০%",
+          "৩৬০%"
         ],
-        "answer": "জনসংখ্যা ÷ আয়তন",
+        "answer": "১০০%",
         "marks": 1
       },
       {
@@ -63707,14 +67980,14 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c5m-ex-m9",
         "chapterId": "c5-m-u9",
         "lessonId": "c5-m-u9-l1",
-        "question": "বৃত্তের কেন্দ্রগামী বৃহত্তম জ্যা-কে কী বলে?",
+        "question": "চতুর্ভুজ ও বৃত্ত সম্পর্কে নিচের কোন বাক্যটি সত্য?",
         "options": [
-          "ব্যাসার্ধ",
-          "ব্যাস",
-          "চাপ",
-          "পরিধি"
+          "চতুর্ভুজের বাহুর সংখ্যা ৩টি",
+          "সকল রম্বসই বর্গ",
+          "সামান্তরিকের বিপরীত কোণগুলো সমান",
+          "সকল ট্রাপিজিয়ামই সামান্তরিক"
         ],
-        "answer": "ব্যাস",
+        "answer": "সামান্তরিকের বিপরীত কোণগুলো সমান",
         "marks": 1
       },
       {
@@ -63777,15 +68050,938 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c5m-tp-u7m1",
         "chapterId": "c5-m-u7",
         "lessonId": "c5-m-u7-l1",
-        "question": "৫, ১০, ১৫ ও ২০ সংখ্যা চারটির গড় কত?",
+        "question": "একজন ক্রিকেট খেলোয়াড়ের ৩টি ওয়ানডে ম্যাচের সংগৃহীত রান ৪৮, ৫২ ও ৫৩। তিনি গড়ে কত রান করেছেন?",
+        "options": [
+          "৪৯ রান",
+          "৫০ রান",
+          "৫১ রান",
+          "৫২ রান"
+        ],
+        "answer": "৫১ রান",
+        "marks": 1
+      },
+      {
+        "id": "c5m-tb-u1m1",
+        "chapterId": "c5-m-u1",
+        "marks": 1,
+        "question": "৭১৩ × ৪□; গুণফলের একক স্থানের অঙ্ক ৫ হলে খালি ঘরের অঙ্কটি কত হবে?",
+        "options": [
+          "৩",
+          "৪",
+          "৫",
+          "৬"
+        ],
+        "answer": "৫"
+      },
+      {
+        "id": "c5m-tb-u1m2",
+        "chapterId": "c5-m-u1",
+        "marks": 1,
+        "question": "০, ১ ও ২ অঙ্কগুলো একবার ব্যবহার করে গঠিত বৃহত্তম ও ক্ষুদ্রতম সংখ্যার গুণফল কত?",
+        "options": [
+          "৬৩০",
+          "২৫২০",
+          "২১৪২০",
+          "২২৬২২"
+        ],
+        "answer": "২১৪২০"
+      },
+      {
+        "id": "c5m-tb-u1m3",
+        "chapterId": "c5-m-u1",
+        "marks": 1,
+        "question": "একটি বিদ্যালয়ে ১৩৫০ জন ছাত্র-ছাত্রী প্রত্যেকে ২০০ টাকা করে দরিদ্র তহবিলে দিলে মোট কত টাকা হবে?",
+        "options": [
+          "২৭০০০ টাকা",
+          "২৭০০০০ টাকা",
+          "২৬০০০০ টাকা",
+          "২৭০০০০০ টাকা"
+        ],
+        "answer": "২৭০০০০ টাকা"
+      },
+      {
+        "id": "c5m-tb-u1m4",
+        "chapterId": "c5-m-u1",
+        "marks": 1,
+        "question": "৯৮৭৬৫ ÷ ১০০; এখানে ভাগশেষ কত হবে?",
+        "options": [
+          "৯৮",
+          "৯৮৭",
+          "৭৬৫",
+          "৬৫"
+        ],
+        "answer": "৬৫"
+      },
+      {
+        "id": "c5m-tb-u1m5",
+        "chapterId": "c5-m-u1",
+        "marks": 1,
+        "question": "ভাগের ক্ষেত্রে নিচের কোন সম্পর্কটি সত্য?",
+        "options": [
+          "ভাজক < ভাগশেষ",
+          "ভাগশেষ < ভাজক",
+          "ভাজক = ভাগশেষ",
+          "ভাজ্য < ভাগশেষ"
+        ],
+        "answer": "ভাগশেষ < ভাজক"
+      },
+      {
+        "id": "c5m-tb-u1m6",
+        "chapterId": "c5-m-u1",
+        "marks": 1,
+        "question": "২২৫ ÷ □ = ৯; ফাঁকা ঘরে কত বসবে?",
+        "options": [
+          "৯",
+          "১৫",
+          "২৫",
+          "২২৫"
+        ],
+        "answer": "২৫"
+      },
+      {
+        "id": "c5m-tb-u1m7",
+        "chapterId": "c5-m-u1",
+        "marks": 1,
+        "question": "তালেব সাহেব বছরে ৯৮৪০০ টাকা বাড়ি ভাড়ায় ব্যয় করেন। তাঁর মাসিক বাড়ি ভাড়া ব্যয় কত?",
+        "options": [
+          "৮৪০০ টাকা",
+          "৮২০০ টাকা",
+          "৮০২০ টাকা",
+          "৮২৫০ টাকা"
+        ],
+        "answer": "৮২০০ টাকা"
+      },
+      {
+        "id": "c5m-tb-u2m1",
+        "chapterId": "c5-m-u2",
+        "marks": 1,
+        "question": "(১২ - ৭) × ২ - ২ = কত?",
         "options": [
           "১০",
-          "১২.৫",
-          "১৫",
-          "৫০"
+          "৮",
+          "৫",
+          "০"
         ],
-        "answer": "১২.৫",
-        "marks": 1
+        "answer": "৮"
+      },
+      {
+        "id": "c5m-tb-u2m2",
+        "chapterId": "c5-m-u2",
+        "marks": 1,
+        "question": "কয়টি ৫০ টাকার নোট মিলে ২০০০ টাকা হয়?",
+        "options": [
+          "২০০টি",
+          "১০০টি",
+          "৫০টি",
+          "৪০টি"
+        ],
+        "answer": "৪০টি"
+      },
+      {
+        "id": "c5m-tb-u2m3",
+        "chapterId": "c5-m-u2",
+        "marks": 1,
+        "question": "জামিল ৩২ টাকা দিয়ে ৪টি কলম কিনল। ১৫টি কলম কেনার জন্য তার কত টাকা লাগবে?",
+        "options": [
+          "৫১ টাকা",
+          "৬০ টাকা",
+          "১২০ টাকা",
+          "১২৮ টাকা"
+        ],
+        "answer": "১২০ টাকা"
+      },
+      {
+        "id": "c5m-tb-u2m4",
+        "chapterId": "c5-m-u2",
+        "marks": 1,
+        "question": "১ ডজন পেনসিলের দাম ৪৮ টাকা হলে ৮টি পেনসিলের দাম কত?",
+        "options": [
+          "৩৮৪ টাকা",
+          "৫৬ টাকা",
+          "৪০ টাকা",
+          "৩২ টাকা"
+        ],
+        "answer": "৩২ টাকা"
+      },
+      {
+        "id": "c5m-tb-u2m5",
+        "chapterId": "c5-m-u2",
+        "marks": 1,
+        "question": "৩৩৪টি আম ১৫ জনের মধ্যে সমানভাবে ভাগ করে দিলে কয়টি আম অবশিষ্ট থাকবে?",
+        "options": [
+          "৪টি",
+          "১৫টি",
+          "২২টি",
+          "৩৪টি"
+        ],
+        "answer": "৪টি"
+      },
+      {
+        "id": "c5m-tb-u2m6",
+        "chapterId": "c5-m-u2",
+        "marks": 1,
+        "question": "মাতার বয়স কন্যার বয়সের ৩ গুণ। কন্যার বয়স ১৫ বছর হলে ১০ বছর পর মাতার বয়স কত হবে?",
+        "options": [
+          "২৫ বছর",
+          "৪৫ বছর",
+          "৫৫ বছর",
+          "৭৫ বছর"
+        ],
+        "answer": "৫৫ বছর"
+      },
+      {
+        "id": "c5m-tb-u2m7",
+        "chapterId": "c5-m-u2",
+        "marks": 1,
+        "question": "৫ × ৬ ÷ ২ □ ৬ × ৬ - ৬; গাণিতিক বাক্যটির ফাঁকা ঘরে কোন প্রতীকটি বসবে?",
+        "options": [
+          "<",
+          ">",
+          "=",
+          "≤"
+        ],
+        "answer": "<"
+      },
+      {
+        "id": "c5m-tb-u3m1",
+        "chapterId": "c5-m-u3",
+        "marks": 1,
+        "question": "নিচের কোন দুটি সংখ্যার ন্যূনতম সাধারণ গুণিতক ৩০?",
+        "options": [
+          "৩ ও ৫",
+          "৩ ও ৬",
+          "৫ ও ৬",
+          "৫ ও ১০"
+        ],
+        "answer": "৫ ও ৬"
+      },
+      {
+        "id": "c5m-tb-u3m2",
+        "chapterId": "c5-m-u3",
+        "marks": 1,
+        "question": "৩টি বাস যথাক্রমে ৩, ৪ ও ৫ মিনিট পরপর থামে। ন্যূনতম কতক্ষণ পর বাস ৩টি একত্রে থামবে?",
+        "options": [
+          "১২ মিনিট",
+          "১৫ মিনিট",
+          "২০ মিনিট",
+          "৬০ মিনিট"
+        ],
+        "answer": "৬০ মিনিট"
+      },
+      {
+        "id": "c5m-tb-u3m3",
+        "chapterId": "c5-m-u3",
+        "marks": 1,
+        "question": "৫ ও ৭ এর গ.সা.গু কত?",
+        "options": [
+          "৩৫",
+          "১২",
+          "২",
+          "১"
+        ],
+        "answer": "১"
+      },
+      {
+        "id": "c5m-tb-u3m4",
+        "chapterId": "c5-m-u3",
+        "marks": 1,
+        "question": "১৫টি আম ও ২৫টি লিচু সর্বাধিক কতজন শিক্ষার্থীর মধ্যে সমানভাবে ভাগ করে দেওয়া যাবে?",
+        "options": [
+          "২৫ জন",
+          "১৫ জন",
+          "১০ জন",
+          "৫ জন"
+        ],
+        "answer": "৫ জন"
+      },
+      {
+        "id": "c5m-tb-u3m5",
+        "chapterId": "c5-m-u3",
+        "marks": 1,
+        "question": "৭ ও ১৩ এর ল.সা.গু কত?",
+        "options": [
+          "২০",
+          "৯১",
+          "৬",
+          "১"
+        ],
+        "answer": "৯১"
+      },
+      {
+        "id": "c5m-tb-u3m6",
+        "chapterId": "c5-m-u3",
+        "marks": 1,
+        "question": "সবচেয়ে ছোট কোন সংখ্যা ৯ ও ১২ দ্বারা বিভাজ্য?",
+        "options": [
+          "২৪",
+          "৩৬",
+          "৭২",
+          "১০৮"
+        ],
+        "answer": "৩৬"
+      },
+      {
+        "id": "c5m-tb-u3m7",
+        "chapterId": "c5-m-u3",
+        "marks": 1,
+        "question": "১২ মিটার পরপর গাছ ও ২০ মিটার পরপর ল্যাম্পপোস্ট থাকলে শুরুতে একসঙ্গে থাকার পর পুনরায় কত মিটার পর একসঙ্গে থাকবে?",
+        "options": [
+          "৩০ মিটার",
+          "৪০ মিটার",
+          "৬০ মিটার",
+          "১২০ মিটার"
+        ],
+        "answer": "৬০ মিটার"
+      },
+      {
+        "id": "c5m-tb-u3m8",
+        "chapterId": "c5-m-u3",
+        "marks": 1,
+        "question": "নিচের কোন সংখ্যাটি ৩ দ্বারা বিভাজ্য?",
+        "options": [
+          "৬৪৩",
+          "৯৩১",
+          "৪২৩",
+          "৪২১"
+        ],
+        "answer": "৪২৩"
+      },
+      {
+        "id": "c5m-tb-u4m1",
+        "chapterId": "c5-m-u4",
+        "marks": 1,
+        "question": "১৭/৫ এর মিশ্র ভগ্নাংশ কোনটি?",
+        "options": [
+          "১ ৭/৫",
+          "২ ২/৫",
+          "৩ ২/৫",
+          "২ ৩/৫"
+        ],
+        "answer": "৩ ২/৫"
+      },
+      {
+        "id": "c5m-tb-u4m2",
+        "chapterId": "c5-m-u4",
+        "marks": 1,
+        "question": "নিচের কোন ভগ্নাংশটি সবচেয়ে বড়?",
+        "options": [
+          "৩/৪",
+          "৩/৫",
+          "৩/৭",
+          "৩/৮"
+        ],
+        "answer": "৩/৪"
+      },
+      {
+        "id": "c5m-tb-u4m3",
+        "chapterId": "c5-m-u4",
+        "marks": 1,
+        "question": "২৮/৫৬ এর লঘিষ্ঠ আকার নিচের কোনটি?",
+        "options": [
+          "১৪/২৮",
+          "৭/১৪",
+          "৪/৮",
+          "১/২"
+        ],
+        "answer": "১/২"
+      },
+      {
+        "id": "c5m-tb-u4m4",
+        "chapterId": "c5-m-u4",
+        "marks": 1,
+        "question": "৪/১৫ + ২/৫ = কত?",
+        "options": [
+          "৬/১৫",
+          "২/৩",
+          "৬/২০",
+          "১/৩"
+        ],
+        "answer": "২/৩"
+      },
+      {
+        "id": "c5m-tb-u4m5",
+        "chapterId": "c5-m-u4",
+        "marks": 1,
+        "question": "২/৩ - ৭/১৫ = কত?",
+        "options": [
+          "৫/১৫",
+          "১/৫",
+          "৫/১২",
+          "২/৫"
+        ],
+        "answer": "১/৫"
+      },
+      {
+        "id": "c5m-tb-u4m6",
+        "chapterId": "c5-m-u4",
+        "marks": 1,
+        "question": "৩/৪ + ৭/৮ - ১১/১২ = কত?",
+        "options": [
+          "১৭/২৪",
+          "১৯/২৪",
+          "৫/২৪",
+          "১/২"
+        ],
+        "answer": "১৭/২৪"
+      },
+      {
+        "id": "c5m-tb-u4m7",
+        "chapterId": "c5-m-u4",
+        "marks": 1,
+        "question": "৩/৭ = □/২৮ হলে খালি ঘরে কত বসবে?",
+        "options": [
+          "৭",
+          "৯",
+          "১২",
+          "২১"
+        ],
+        "answer": "১২"
+      },
+      {
+        "id": "c5m-tb-u5m1",
+        "chapterId": "c5-m-u5",
+        "marks": 1,
+        "question": "নিচের কোন তিনটি ভগ্নাংশ ০.২৫ এর সমান?",
+        "options": [
+          "৩/১২, ৫/১০, ৬/১২",
+          "১/৪, ২/৮, ৩/১২",
+          "১/২, ৪/৮, ২/৮",
+          "৫/৬, ৪/১৬, ৫/১০"
+        ],
+        "answer": "১/৪, ২/৮, ৩/১২"
+      },
+      {
+        "id": "c5m-tb-u5m2",
+        "chapterId": "c5-m-u5",
+        "marks": 1,
+        "question": "নিশি একটি সাদা কাগজের ০.৩৫ অংশ লাল রং করল। কাগজের কত অংশ সাদা রইল?",
+        "options": [
+          "০.৩৫ অংশ",
+          "০.৫৫ অংশ",
+          "০.৬৫ অংশ",
+          "০.৭৫ অংশ"
+        ],
+        "answer": "০.৬৫ অংশ"
+      },
+      {
+        "id": "c5m-tb-u5m3",
+        "chapterId": "c5-m-u5",
+        "marks": 1,
+        "question": "৮৭ × ০.০০১ = কত?",
+        "options": [
+          "৮.৭০",
+          "৮৭.০০",
+          "০.৮৭",
+          "০.০৮৭"
+        ],
+        "answer": "০.০৮৭"
+      },
+      {
+        "id": "c5m-tb-u5m4",
+        "chapterId": "c5-m-u5",
+        "marks": 1,
+        "question": "৫৭.৭ ÷ ১০ = কত?",
+        "options": [
+          "০.৫৭৭",
+          "৫.৭৭",
+          "৫৭.৭",
+          "৫৭৭"
+        ],
+        "answer": "৫.৭৭"
+      },
+      {
+        "id": "c5m-tb-u5m5",
+        "chapterId": "c5-m-u5",
+        "marks": 1,
+        "question": "কতগুলো ০.১ দিয়ে ৩.৫ হয়?",
+        "options": [
+          "৩.৫টি",
+          "৩৫টি",
+          "৩৫০টি",
+          "৫টি"
+        ],
+        "answer": "৩৫টি"
+      },
+      {
+        "id": "c5m-tb-u5m6",
+        "chapterId": "c5-m-u5",
+        "marks": 1,
+        "question": "কতগুলো ০.০১ দিয়ে ১.০৪ হয়?",
+        "options": [
+          "১০৪টি",
+          "১৪টি",
+          "১০.৪টি",
+          "১০৪০টি"
+        ],
+        "answer": "১০৪টি"
+      },
+      {
+        "id": "c5m-tb-u5m7",
+        "chapterId": "c5-m-u5",
+        "marks": 1,
+        "question": "শনিবারের সর্বোচ্চ তাপমাত্রা ৩২.৫৫° সে. এবং রবিবারের সর্বোচ্চ তাপমাত্রা ২৮.৮৭° সে.। তাপমাত্রার পার্থক্য কত?",
+        "options": [
+          "৪.৬৮° সে.",
+          "৩.৬৮° সে.",
+          "৩.৭৮° সে.",
+          "৪.৩২° সে."
+        ],
+        "answer": "৩.৬৮° সে."
+      },
+      {
+        "id": "c5m-tb-u6m1",
+        "chapterId": "c5-m-u6",
+        "marks": 1,
+        "question": "একটি সংখ্যার ৫০%, ৬ হলে সংখ্যাটি কত?",
+        "options": [
+          "১২",
+          "২৪",
+          "৩০",
+          "৪০"
+        ],
+        "answer": "১২"
+      },
+      {
+        "id": "c5m-tb-u6m2",
+        "chapterId": "c5-m-u6",
+        "marks": 1,
+        "question": "নিচের কোনটি সঠিক?",
+        "options": [
+          "৯/২৫ = ৪৫%",
+          "৯/২৫ = ৩৬%",
+          "৯/২৫ = ১৮%",
+          "৯/২৫ = ৯%"
+        ],
+        "answer": "৯/২৫ = ৩৬%"
+      },
+      {
+        "id": "c5m-tb-u6m3",
+        "chapterId": "c5-m-u6",
+        "marks": 1,
+        "question": "৫টি সমান ঘরের মধ্যে ৩টি ঘর রং করা থাকলে মোট কত % জায়গা রং করা আছে?",
+        "options": [
+          "৩%",
+          "১৫%",
+          "৬০%",
+          "৭৫%"
+        ],
+        "answer": "৬০%"
+      },
+      {
+        "id": "c5m-tb-u6m4",
+        "chapterId": "c5-m-u6",
+        "marks": 1,
+        "question": "৫০ লিটারের ১০% কত লিটার?",
+        "options": [
+          "৫ লিটার",
+          "১০ লিটার",
+          "৪০ লিটার",
+          "৫০ লিটার"
+        ],
+        "answer": "৫ লিটার"
+      },
+      {
+        "id": "c5m-tb-u6m5",
+        "chapterId": "c5-m-u6",
+        "marks": 1,
+        "question": "১০০% এর অর্থ ১ হলে ১৫০% এর অর্থ কত?",
+        "options": [
+          "১৫",
+          "১.৫",
+          "০.১৫",
+          "০.০১৫"
+        ],
+        "answer": "১.৫"
+      },
+      {
+        "id": "c5m-tb-u6m6",
+        "chapterId": "c5-m-u6",
+        "marks": 1,
+        "question": "কারখানায় ৯০ জন শ্রমিকের মধ্যে ৪০% অনুপস্থিত থাকলে উপস্থিত শ্রমিকের সংখ্যা কত?",
+        "options": [
+          "৩৬ জন",
+          "৫০ জন",
+          "৫৪ জন",
+          "৬৪ জন"
+        ],
+        "answer": "৫৪ জন"
+      },
+      {
+        "id": "c5m-tb-u6m7",
+        "chapterId": "c5-m-u6",
+        "marks": 1,
+        "question": "৩২০০ টাকার পণ্য ২০% কমে বিক্রয় করলে বিক্রয়মূল্য কত?",
+        "options": [
+          "৬৪০ টাকা",
+          "২৫৬০ টাকা",
+          "২৮৮০ টাকা",
+          "৩৮৪০ টাকা"
+        ],
+        "answer": "২৫৬০ টাকা"
+      },
+      {
+        "id": "c5m-tb-u7m1",
+        "chapterId": "c5-m-u7",
+        "marks": 1,
+        "question": "২, ৪, ৫, ৭ ও ৯ সংখ্যাগুলোর গড় কত?",
+        "options": [
+          "২৭",
+          "৫.৫",
+          "৫.৪",
+          "৫"
+        ],
+        "answer": "৫.৪"
+      },
+      {
+        "id": "c5m-tb-u7m2",
+        "chapterId": "c5-m-u7",
+        "marks": 1,
+        "question": "একজন ক্রিকেটারের ৯টি ইনিংসের গড় রান ৪৯। ১০ম ইনিংসে কত রান করলে ১০টি ইনিংসের গড় রান ৫০ হবে?",
+        "options": [
+          "৫০ রান",
+          "৫১ রান",
+          "৫৯ রান",
+          "৬০ রান"
+        ],
+        "answer": "৫৯ রান"
+      },
+      {
+        "id": "c5m-tb-u7m3",
+        "chapterId": "c5-m-u7",
+        "marks": 1,
+        "question": "সবুজ ১৪২ সেমি, রাখি ১৪৪ সেমি, মকবুল ১৩৭ সেমি, সামিয়া ১৪৬ সেমি ও রিতা ১৪১ সেমি। তাঁদের গড় উচ্চতা কত?",
+        "options": [
+          "১৪০ সেমি",
+          "১৪১ সেমি",
+          "১৪২ সেমি",
+          "১৪৩ সেমি"
+        ],
+        "answer": "১৪২ সেমি"
+      },
+      {
+        "id": "c5m-tb-u7m4",
+        "chapterId": "c5-m-u7",
+        "marks": 1,
+        "question": "৬টি পেয়ারার ওজন যথাক্রমে ৫৮, ৫০, ৬০, ৫২, ৫৪ ও ৫৬ গ্রাম। পেয়ারাগুলোর গড় ওজন কত?",
+        "options": [
+          "৫৪ গ্রাম",
+          "৫৫ গ্রাম",
+          "৫৬ গ্রাম",
+          "৫৭ গ্রাম"
+        ],
+        "answer": "৫৫ গ্রাম"
+      },
+      {
+        "id": "c5m-tb-u7m5",
+        "chapterId": "c5-m-u7",
+        "marks": 1,
+        "question": "৫০টি সংখ্যার গড় ৩৮। দুটি সংখ্যা ৪৫ ও ৫৫ বাদ দেওয়া হলে বাকি ৪৮টি সংখ্যার গড় কত?",
+        "options": [
+          "৩৬.৫",
+          "৩৭",
+          "৩৭.৫",
+          "৩৮"
+        ],
+        "answer": "৩৭.৫"
+      },
+      {
+        "id": "c5m-tb-u7m6",
+        "chapterId": "c5-m-u7",
+        "marks": 1,
+        "question": "২৪ জন শিক্ষার্থী ও শিক্ষকের গড় বয়স ১৫ বছর। শিক্ষক বাদ দিলে গড় বয়স ১ বছর কমে। শিক্ষকের বয়স কত?",
+        "options": [
+          "৩৬ বছর",
+          "৩৯ বছর",
+          "৪০ বছর",
+          "৪৫ বছর"
+        ],
+        "answer": "৩৯ বছর"
+      },
+      {
+        "id": "c5m-tb-u7m7",
+        "chapterId": "c5-m-u7",
+        "marks": 1,
+        "question": "৮৬ লিটার, ১০৩ লিটার, ৭৯ লিটার, ৮০ লিটার, ১০৮ লিটার, ৯৮ লিটার ও ৯০ লিটারের গড় কত?",
+        "options": [
+          "৯০ লিটার",
+          "৯২ লিটার",
+          "৯৪ লিটার",
+          "৯৬ লিটার"
+        ],
+        "answer": "৯২ লিটার"
+      },
+      {
+        "id": "c5m-tb-u8m1",
+        "chapterId": "c5-m-u8",
+        "marks": 1,
+        "question": "৫ দিনে কত মিনিট?",
+        "options": [
+          "১২০",
+          "৭২০",
+          "৩৬০০",
+          "৭২০০"
+        ],
+        "answer": "৭২০০"
+      },
+      {
+        "id": "c5m-tb-u8m2",
+        "chapterId": "c5-m-u8",
+        "marks": 1,
+        "question": "ফারিহা শ্রাবণ মাসের ২২ তারিখ থেকে ভাদ্র মাসের ০৩ তারিখ পর্যন্ত বিদ্যালয়ে অনুপস্থিত ছিল। সে কতদিন অনুপস্থিত ছিল?",
+        "options": [
+          "১১",
+          "১২",
+          "১৩",
+          "১৪"
+        ],
+        "answer": "১৩"
+      },
+      {
+        "id": "c5m-tb-u8m3",
+        "chapterId": "c5-m-u8",
+        "marks": 1,
+        "question": "একটি বর্গাকার বাড়ির প্রস্থ ৫৫ মিটার এবং ক্ষেত্রফল ৩০২৫ বর্গ মিটার হলে বাড়িটির দৈর্ঘ্য কত?",
+        "options": [
+          "৫০ মিটার",
+          "৫৫ মিটার",
+          "৬০ মিটার",
+          "৬৫ মিটার"
+        ],
+        "answer": "৫৫ মিটার"
+      },
+      {
+        "id": "c5m-tb-u8m4",
+        "chapterId": "c5-m-u8",
+        "marks": 1,
+        "question": "৩০ কেজি ওজনের কতজন শিক্ষার্থীর ওজন ১.৫ মেট্রিক টন একটি গাড়ির ওজনের সমান?",
+        "options": [
+          "৩০ জন",
+          "৪০ জন",
+          "৫০ জন",
+          "৬০ জন"
+        ],
+        "answer": "৫০ জন"
+      },
+      {
+        "id": "c5m-tb-u8m5",
+        "chapterId": "c5-m-u8",
+        "marks": 1,
+        "question": "একটি ত্রিভুজাকৃতি ডিজাইনের উচ্চতা ০.৮ মি এবং ক্ষেত্রফল ১.২ বর্গ মি হলে এর ভূমি কত মি?",
+        "options": [
+          "১.৫ মি",
+          "২.৪ মি",
+          "৩ মি",
+          "৪ মি"
+        ],
+        "answer": "৩ মি"
+      },
+      {
+        "id": "c5m-tb-u8m6",
+        "chapterId": "c5-m-u8",
+        "marks": 1,
+        "question": "নিচের কোন সালটি অধিবর্ষ?",
+        "options": [
+          "১৬৯২",
+          "২০১০",
+          "২০১৫",
+          "২০০১"
+        ],
+        "answer": "১৬৯২"
+      },
+      {
+        "id": "c5m-tb-u8m7",
+        "chapterId": "c5-m-u8",
+        "marks": 1,
+        "question": "১ ঘন মিটার সমান কত লিটার?",
+        "options": [
+          "১০০ লিটার",
+          "৫০০ লিটার",
+          "১০০০ লিটার",
+          "১০০০০ লিটার"
+        ],
+        "answer": "১০০০ লিটার"
+      },
+      {
+        "id": "c5m-tb-u9m1",
+        "chapterId": "c5-m-u9",
+        "marks": 1,
+        "question": "একটি বাক্সে ১২ সেমি ব্যাসার্ধের ৫টি সমান গোল থালা পাশাপাশি রাখা হলে বাক্সটির দৈর্ঘ্য কত হবে?",
+        "options": [
+          "৬০ সেমি",
+          "১০০ সেমি",
+          "১২০ সেমি",
+          "২৪০ সেমি"
+        ],
+        "answer": "১২০ সেমি"
+      },
+      {
+        "id": "c5m-tb-u9m2",
+        "chapterId": "c5-m-u9",
+        "marks": 1,
+        "question": "১২০ সেমি দৈর্ঘ্যের বাক্সে ২০ সেমি ব্যাসের কয়টি গোল থালা পাশাপাশি রাখা যাবে?",
+        "options": [
+          "৪টি",
+          "৫টি",
+          "৬টি",
+          "১২টি"
+        ],
+        "answer": "৬টি"
+      },
+      {
+        "id": "c5m-tb-u9m3",
+        "chapterId": "c5-m-u9",
+        "marks": 1,
+        "question": "৫ সেমি ব্যাসার্ধের ৫টি বৃত্তের কেন্দ্রগুলো চিত্রে পাশাপাশি ৪টি ব্যাসের মাধ্যমে যোগ করলে রেখাংশটির মোট দৈর্ঘ্য কত?",
+        "options": [
+          "২০ সেমি",
+          "৩০ সেমি",
+          "৪০ সেমি",
+          "৫০ সেমি"
+        ],
+        "answer": "৪০ সেমি"
+      },
+      {
+        "id": "c5m-tb-u9m4",
+        "chapterId": "c5-m-u9",
+        "marks": 1,
+        "question": "কোন ঘনবস্তু উপর ও পাশ উভয় দিক থেকেই দেখতে বৃত্তাকার বা গোলাকার দেখায়?",
+        "options": [
+          "ঘনক",
+          "গোলক",
+          "বেলন",
+          "কোণক"
+        ],
+        "answer": "গোলক"
+      },
+      {
+        "id": "c5m-tb-u9m5",
+        "chapterId": "c5-m-u9",
+        "marks": 1,
+        "question": "আয়ত ও বর্গ সম্পর্কে নিচের কোন তথ্যটি সঠিক?",
+        "options": [
+          "সকল আয়তই বর্গ",
+          "আয়ত এক ধরনের ট্রাপিজিয়াম",
+          "বর্গের কোণ সমকোণ নয়",
+          "রম্বসের কোনো বাহুই সমান্তরাল নয়"
+        ],
+        "answer": "আয়ত এক ধরনের ট্রাপিজিয়াম"
+      },
+      {
+        "id": "c5m-tb-u9m6",
+        "chapterId": "c5-m-u9",
+        "marks": 1,
+        "question": "একটি চতুর্ভুজের অন্তত এক জোড়া সমান্তরাল বাহু থাকলে তাকে কী বলে?",
+        "options": [
+          "রম্বস",
+          "ট্রাপিজিয়াম",
+          "বৃত্ত",
+          "ঘনক"
+        ],
+        "answer": "ট্রাপিজিয়াম"
+      },
+      {
+        "id": "c5m-tb-u9m7",
+        "chapterId": "c5-m-u9",
+        "marks": 1,
+        "question": "সকল রম্বসই নিচের কোনটির অন্তর্ভুক্ত?",
+        "options": [
+          "বর্গ",
+          "আয়ত",
+          "ট্রাপিজিয়াম",
+          "ঘনক"
+        ],
+        "answer": "ট্রাপিজিয়াম"
+      },
+      {
+        "id": "c5m-tb-u10m1",
+        "chapterId": "c5-m-u10",
+        "marks": 1,
+        "question": "তাফরিন ৪৮টি বই কিনেছে, যার ৫০% গল্পের বই। গল্পের বইয়ের সংখ্যা কত?",
+        "options": [
+          "১২টি",
+          "২৪টি",
+          "৩৬টি",
+          "৪৮টি"
+        ],
+        "answer": "২৪টি"
+      },
+      {
+        "id": "c5m-tb-u10m2",
+        "chapterId": "c5-m-u10",
+        "marks": 1,
+        "question": "তাফরিনের কেনা ৪৮টি বইয়ের মধ্যে কৌতুকের বই ২৫% ও কবিতার বই ১২.৫%। কবিতার বই থেকে কৌতুকের বই কতটি বেশি?",
+        "options": [
+          "৪টি",
+          "৬টি",
+          "১২টি",
+          "২৪টি"
+        ],
+        "answer": "৬টি"
+      },
+      {
+        "id": "c5m-tb-u10m3",
+        "chapterId": "c5-m-u10",
+        "marks": 1,
+        "question": "মিজান সাহেবের মাসিক বেতন ২৫০০০ টাকা। তিনি ৫% টাকা জমা করলে প্রতি মাসে কত টাকা জমা করেন?",
+        "options": [
+          "১০০০ টাকা",
+          "১২৫০ টাকা",
+          "১৫০০ টাকা",
+          "২৫০০ টাকা"
+        ],
+        "answer": "১২৫০ টাকা"
+      },
+      {
+        "id": "c5m-tb-u10m4",
+        "chapterId": "c5-m-u10",
+        "marks": 1,
+        "question": "সুমনের বাসা থেকে মামার বাড়ির দূরত্ব ৫ কিমি। সে ১০% পথ হেঁটে গেলে কত কিমি হাঁটল?",
+        "options": [
+          "০.৫ কিমি",
+          "১ কিমি",
+          "১.৫ কিমি",
+          "৩ কিমি"
+        ],
+        "answer": "০.৫ কিমি"
+      },
+      {
+        "id": "c5m-tb-u10m5",
+        "chapterId": "c5-m-u10",
+        "marks": 1,
+        "question": "একজন বই বিক্রেতা ৫ সপ্তাহে যথাক্রমে ৪০, ৬০, ৮০, ১২০ ও ৭০টি বই বিক্রি করলে মোট বইয়ের সংখ্যা কত?",
+        "options": [
+          "৩৫০টি",
+          "৩৬০টি",
+          "৩৭০টি",
+          "৩৮০টি"
+        ],
+        "answer": "৩৭০টি"
+      },
+      {
+        "id": "c5m-tb-u10m6",
+        "chapterId": "c5-m-u10",
+        "marks": 1,
+        "question": "৪০, ৬০, ৮০, ১২০ ও ৭০টি বইয়ের ৫ সপ্তাহে সাপ্তাহিক গড় বিক্রয় কত?",
+        "options": [
+          "৭০টি",
+          "৭২টি",
+          "৭৪টি",
+          "৭৫টি"
+        ],
+        "answer": "৭৪টি"
+      },
+      {
+        "id": "c5m-tb-u10m7",
+        "chapterId": "c5-m-u10",
+        "marks": 1,
+        "question": "মিজান সাহেবের মাসিক বেতন ২৫০০০ টাকার ২৫% ছেলেমেয়ের লেখাপড়ায় খরচ করলে মাসে কত টাকা ব্যয় করেন?",
+        "options": [
+          "৫০০০ টাকা",
+          "৬২৫০ টাকা",
+          "৭৫০০ টাকা",
+          "১২৫০ টাকা"
+        ],
+        "answer": "৬২৫০ টাকা"
       }
     ],
     "fillInTheBlanks": [
@@ -63841,8 +69037,8 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c5m-f7",
         "chapterId": "c5-m-u6",
         "lessonId": "c5-m-l15",
-        "sentence": "বার্ষিক মুনাফা = (আসল × মুনাফার হার × সময়) ÷ [       ]।",
-        "answer": "১০০",
+        "sentence": "আসল × বার্ষিক মুনাফার হার × সময় ÷ ১০০ = [       ]।",
+        "answer": "মোট মুনাফা",
         "marks": 2
       },
       {
@@ -63913,8 +69109,8 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c5m-ex-f6",
         "chapterId": "c5-m-u6",
         "lessonId": "c5-m-u6-l1",
-        "sentence": "শতকরা একটি ভগ্নাংশ যার প্রতি ক্ষেত্রে হর ____।",
-        "answer": "১০০",
+        "sentence": "২৪ জন লোক ৬০ জন লোকের [       ]%।",
+        "answer": "৪০",
         "marks": 1
       },
       {
@@ -63937,8 +69133,8 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c5m-ex-f9",
         "chapterId": "c5-m-u9",
         "lessonId": "c5-m-u9-l1",
-        "sentence": "বৃত্তের ব্যাস ব্যাসার্ধের ____ গুণ।",
-        "answer": "২",
+        "sentence": "যে চতুর্ভুজের অন্তত এক জোড়া বিপরীত বাহু সমান্তরাল তাকে [       ] বলে।",
+        "answer": "ট্রাপিজিয়াম",
         "marks": 1
       },
       {
@@ -63977,9 +69173,191 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c5m-tp-u7f1",
         "chapterId": "c5-m-u7",
         "lessonId": "c5-m-u7-l1",
-        "sentence": "রাশিগুলোর যোগফল = গড় × রাশিগুলোর ____।",
-        "answer": "সংখ্যা",
+        "sentence": "২, ৪, ৫, ৭ ও ৯ সংখ্যাগুলোর গড় হলো [       ]।",
+        "answer": "৫.৪",
         "marks": 1
+      },
+      {
+        "id": "c5m-tb-u1f1",
+        "chapterId": "c5-m-u1",
+        "marks": 2,
+        "sentence": "১৯৯ × ২৫ = (২০০ - ১) × ২৫ = [       ]।",
+        "answer": "৪৯৭৫"
+      },
+      {
+        "id": "c5m-tb-u1f2",
+        "chapterId": "c5-m-u1",
+        "marks": 2,
+        "sentence": "৮২৫০০ ÷ ১০ = [       ]।",
+        "answer": "৮২৫০"
+      },
+      {
+        "id": "c5m-tb-u1f3",
+        "chapterId": "c5-m-u1",
+        "marks": 2,
+        "sentence": "৭৫০টি ৫০০ টাকার নোটে মোট [       ] টাকা হয়।",
+        "answer": "৩৭৫০০০"
+      },
+      {
+        "id": "c5m-tb-u2f1",
+        "chapterId": "c5-m-u2",
+        "marks": 2,
+        "sentence": "সত্য না মিথ্যা নির্ণয় করা যায় এমন গাণিতিক উক্তিকে [       ] বলে।",
+        "answer": "গাণিতিক বাক্য"
+      },
+      {
+        "id": "c5m-tb-u2f2",
+        "chapterId": "c5-m-u2",
+        "marks": 2,
+        "sentence": "৩ জন শ্রমিকের দৈনিক আয় ৫০০ টাকা হলে ১ জনের আয় বের করে হিসাব করার পদ্ধতিকে [       ] বলে।",
+        "answer": "ঐকিক নিয়ম"
+      },
+      {
+        "id": "c5m-tb-u3f1",
+        "chapterId": "c5-m-u3",
+        "marks": 2,
+        "sentence": "৭ ও ১৩ এর ল.সা.গু হলো [       ]।",
+        "answer": "৯১"
+      },
+      {
+        "id": "c5m-tb-u3f2",
+        "chapterId": "c5-m-u3",
+        "marks": 2,
+        "sentence": "৯ ও ১২ দ্বারা বিভাজ্য ক্ষুদ্রতম সংখ্যা হলো [       ]।",
+        "answer": "৩৬"
+      },
+      {
+        "id": "c5m-tb-u3f3",
+        "chapterId": "c5-m-u3",
+        "marks": 2,
+        "sentence": "ল.সা.গু এর পূর্ণরূপ হলো [       ]।",
+        "answer": "লঘিষ্ঠ সাধারণ গুণিতক"
+      },
+      {
+        "id": "c5m-tb-u4f1",
+        "chapterId": "c5-m-u4",
+        "marks": 2,
+        "sentence": "৩/৭ = [       ]/২৮।",
+        "answer": "১২"
+      },
+      {
+        "id": "c5m-tb-u4f2",
+        "chapterId": "c5-m-u4",
+        "marks": 2,
+        "sentence": "৩/৪ = [       ]/৩৬।",
+        "answer": "২৭"
+      },
+      {
+        "id": "c5m-tb-u4f3",
+        "chapterId": "c5-m-u4",
+        "marks": 2,
+        "sentence": "২৮/৫৬ এর লঘিষ্ঠ আকার হলো [       ]।",
+        "answer": "১/২"
+      },
+      {
+        "id": "c5m-tb-u5f1",
+        "chapterId": "c5-m-u5",
+        "marks": 2,
+        "sentence": "৮৭ × ০.০০১ = [       ]।",
+        "answer": "০.০৮৭"
+      },
+      {
+        "id": "c5m-tb-u5f2",
+        "chapterId": "c5-m-u5",
+        "marks": 2,
+        "sentence": "৫৭.৭ ÷ ১০ = [       ]।",
+        "answer": "৫.৭৭"
+      },
+      {
+        "id": "c5m-tb-u5f3",
+        "chapterId": "c5-m-u5",
+        "marks": 2,
+        "sentence": "৩৫টি ০.১ মিলে গঠিত দশমিক সংখ্যাটি হলো [       ]।",
+        "answer": "৩.৫"
+      },
+      {
+        "id": "c5m-tb-u6f1",
+        "chapterId": "c5-m-u6",
+        "marks": 2,
+        "sentence": "৬৫০ টাকার ১৬% হলো [       ] টাকা।",
+        "answer": "১০৪"
+      },
+      {
+        "id": "c5m-tb-u6f2",
+        "chapterId": "c5-m-u6",
+        "marks": 2,
+        "sentence": "৭৫টি লিচুর ৫৬% হলো [       ]টি লিচু।",
+        "answer": "৪২"
+      },
+      {
+        "id": "c5m-tb-u7f1",
+        "chapterId": "c5-m-u7",
+        "marks": 2,
+        "sentence": "৪৮, ৫২ ও ৫৩ রানের গড় হলো [       ] রান।",
+        "answer": "৫১"
+      },
+      {
+        "id": "c5m-tb-u7f2",
+        "chapterId": "c5-m-u7",
+        "marks": 2,
+        "sentence": "৭টি সংখ্যার গড় ১৬ হলে সংখ্যাগুলোর সমষ্টি [       ]।",
+        "answer": "১১২"
+      },
+      {
+        "id": "c5m-tb-u8f1",
+        "chapterId": "c5-m-u8",
+        "marks": 2,
+        "sentence": "ধারাবাহিক একশ বছরের সময়কালকে এক [       ] বলে।",
+        "answer": "শতাব্দী"
+      },
+      {
+        "id": "c5m-tb-u8f2",
+        "chapterId": "c5-m-u8",
+        "marks": 2,
+        "sentence": "রাত ৮:১৫ মিনিটকে ২৪ ঘণ্টা সময়রীতিতে লিখলে হয় [       ]।",
+        "answer": "২০:১৫"
+      },
+      {
+        "id": "c5m-tb-u9f1",
+        "chapterId": "c5-m-u9",
+        "marks": 2,
+        "sentence": "বৃত্তের বৃহত্তম জ্যা-কে [       ] বলে।",
+        "answer": "ব্যাস"
+      },
+      {
+        "id": "c5m-tb-u9f2",
+        "chapterId": "c5-m-u9",
+        "marks": 2,
+        "sentence": "বৃত্তের কেন্দ্র থেকে পরিধি পর্যন্ত দূরত্বকে [       ] বলে।",
+        "answer": "ব্যাসার্ধ"
+      },
+      {
+        "id": "c5m-tb-u9f3",
+        "chapterId": "c5-m-u9",
+        "marks": 2,
+        "sentence": "গোলক উপর ও পাশ উভয় দিক থেকেই দেখতে [       ] আকৃতির।",
+        "answer": "বৃত্ত"
+      },
+      {
+        "id": "c5m-tb-u10f1",
+        "chapterId": "c5-m-u10",
+        "marks": 2,
+        "sentence": "বৃত্তের মধ্যে শতকরা অংশ দেখানোর লেখচিত্রকে [       ] বলে।",
+        "answer": "পাই চার্ট"
+      },
+      {
+        "id": "c5m-tb-u10f2",
+        "chapterId": "c5-m-u10",
+        "marks": 2,
+        "sentence": "পাই চার্টে সম্পূর্ণ বৃত্তটি মোট [       ]% নির্দেশ করে।",
+        "answer": "১০০"
+      },
+      {
+        "id": "c5m-tb-u10f3",
+        "chapterId": "c5-m-u10",
+        "marks": 2,
+        "sentence": "৪০, ৬০, ৮০, ১২০ ও ৭০ বইয়ের মোট বিক্রয় সংখ্যা [       ]টি।",
+        "answer": "৩৭০"
       }
     ],
     "matching": [
@@ -64070,25 +69448,25 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "lessonId": "c5-m-u2-l1",
         "left": [
           "(ক) খোলা বাক্য",
-          "(খ) সা.গু.",
-          "(গ) অপ্রকৃত ভগ্নাংশ",
-          "(ঘ) ১০০%",
-          "(ঙ) ব্যাস"
+          "(খ) গাণিতিক বাক্য",
+          "(গ) প্রথম বন্ধনী ()",
+          "(ঘ) দ্বিতীয় বন্ধনী {}",
+          "(ঙ) অজানা প্রতীক"
         ],
         "right": [
-          "(i) লব > হর",
-          "(ii) ২ × ব্যাসার্ধ",
-          "(iii) ক + ৮ = ২০",
-          "(iv) লঘিষ্ঠ সাধারণ গুণিতক",
-          "(v) সম্পূর্ণ বা ১ অংশ"
+          "(i) সত্য বা মিথ্যা নির্ণয়যোগ্য বাক্য",
+          "(ii) বন্ধনীর কাজে দ্বিতীয় ধাপে ব্যবহৃত হয়",
+          "(iii) ক, খ ইত্যাদি অক্ষর প্রতীক",
+          "(iv) ক + ৮ = ২০",
+          "(v) বন্ধনীর কাজে সবার প্রথমে ব্যবহৃত হয়"
         ],
         "marks": 5,
         "answers": [
-          "(ক) খোলা বাক্য — (iii) ক + ৮ = ২০",
-          "(খ) সা.গু. — (iv) লঘিষ্ঠ সাধারণ গুণিতক",
-          "(গ) অপ্রকৃত ভগ্নাংশ — (i) লব > হর",
-          "(ঘ) ১০০% — (v) সম্পূর্ণ বা ১ অংশ",
-          "(ঙ) ব্যাস — (ii) ২ × ব্যাসার্ধ"
+          "(ক) খোলা বাক্য — (iv) ক + ৮ = ২০",
+          "(খ) গাণিতিক বাক্য — (i) সত্য বা মিথ্যা নির্ণয়যোগ্য বাক্য",
+          "(গ) প্রথম বন্ধনী () — (v) বন্ধনীর কাজে সবার প্রথমে ব্যবহৃত হয়",
+          "(ঘ) দ্বিতীয় বন্ধনী {} — (ii) বন্ধনীর কাজে দ্বিতীয় ধাপে ব্যবহৃত হয়",
+          "(ঙ) অজানা প্রতীক — (iii) ক, খ ইত্যাদি অক্ষর প্রতীক"
         ]
       },
       {
@@ -64096,26 +69474,26 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "chapterId": "c5-m-u10",
         "lessonId": "c5-m-u10-l1",
         "left": [
-          "(ক) ১ হেক্টর",
-          "(খ) গড়",
-          "(গ) ট্যালি চিহ্ন",
-          "(ঘ) রম্বস",
-          "(ঙ) বৃত্তের পরিধি"
+          "(ক) ট্যালি চিহ্ন",
+          "(খ) শ্রেণিব্যবধান",
+          "(গ) পাই চার্ট",
+          "(ঘ) আয়তলেখ",
+          "(ঙ) রেখাচিত্র"
         ],
         "right": [
-          "(i) রাশির সমষ্টি ÷ সংখ্যা",
-          "(ii) চার বাহু সমান",
-          "(iii) বৃত্তের সম্পূর্ণ দৈর্ঘ্য",
-          "(iv) ১০,০০০ বর্গমিটার",
-          "(v) উপাত্ত গণনার দাগ"
+          "(i) বৃত্তাকার লেখচিত্রে শতকরা অংশ প্রদর্শন",
+          "(ii) বিন্দুগুলো সরলরেখায় যুক্ত করে পরিবর্তনের ধারা",
+          "(iii) উপাত্ত গণনার খাড়া ও আড়াআড়ি দাগ",
+          "(iv) শ্রেণির সর্বোচ্চ ও সর্বনিম্ন মানের পরিসর",
+          "(v) পরস্পর গায়ে লাগানো আয়তাকার স্তম্ভের লেখচিত্র"
         ],
         "marks": 5,
         "answers": [
-          "(ক) ১ হেক্টর — (iv) ১০,০০০ বর্গমিটার",
-          "(খ) গড় — (i) রাশির সমষ্টি ÷ সংখ্যা",
-          "(গ) ট্যালি চিহ্ন — (v) উপাত্ত গণনার দাগ",
-          "(ঘ) রম্বস — (ii) চার বাহু সমান",
-          "(ঙ) বৃত্তের পরিধি — (iii) বৃত্তের সম্পূর্ণ দৈর্ঘ্য"
+          "(ক) ট্যালি চিহ্ন — (iii) উপাত্ত গণনার খাড়া ও আড়াআড়ি দাগ",
+          "(খ) শ্রেণিব্যবধান — (iv) শ্রেণির সর্বোচ্চ ও সর্বনিম্ন মানের পরিসর",
+          "(গ) পাই চার্ট — (i) বৃত্তাকার লেখচিত্রে শতকরা অংশ প্রদর্শন",
+          "(ঘ) আয়তলেখ — (v) পরস্পর গায়ে লাগানো আয়তাকার স্তম্ভের লেখচিত্র",
+          "(ঙ) রেখাচিত্র — (ii) বিন্দুগুলো সরলরেখায় যুক্ত করে পরিবর্তনের ধারা"
         ]
       }
     ],
@@ -64308,9 +69686,541 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c5m-tp-u7s1",
         "chapterId": "c5-m-u7",
         "lessonId": "c5-m-u7-l1",
-        "question": "৫টি সংখ্যার গড় ১৬ হলে সংখ্যাগুলোর সমষ্টি কত?",
-        "answer": "১৬ × ৫ = ৮০।",
+        "question": "একটি শ্রেণিতে ৫০টি সংখ্যার গড় ৩৮। দুটি সংখ্যা ৪৫ ও ৫৫ বাদ দেওয়া হলে বাকি ৪৮টি সংখ্যার গড় কত?",
+        "answer": "৫০ × ৩৮ = ১৯০০; বাকি যোগফল = ১৯০০ - (৪৫ + ৫৫) = ১৮০০; গড় = ১৮০০ ÷ ৪৮ = ৩৭.৫",
         "marks": 2
+      },
+      {
+        "id": "c5m-tb-u1s1",
+        "chapterId": "c5-m-u1",
+        "marks": 1,
+        "question": "সহজ পদ্ধতিতে গুণ করো: ৬৫২০ × ১০০১",
+        "answer": "৬৫২০ × (১০০০ + ১) = ৬৫২০০০০ + ৬৫২০ = ৬৫২৬৫২০"
+      },
+      {
+        "id": "c5m-tb-u1s2",
+        "chapterId": "c5-m-u1",
+        "marks": 1,
+        "question": "সহজ পদ্ধতিতে ভাগ করো: ৬৭৪৫৮ ÷ ১০০",
+        "answer": "ভাগফল ৬৭৪, ভাগশেষ ৫৮"
+      },
+      {
+        "id": "c5m-tb-u1s3",
+        "chapterId": "c5-m-u1",
+        "marks": 1,
+        "question": "৭৫০টি ৫০০ টাকার নোট দান করলে মোট কত টাকা দান করা হয়?",
+        "answer": "৭৫০ × ৫০০ = ৩৭৫০০০ টাকা"
+      },
+      {
+        "id": "c5m-tb-u1s4",
+        "chapterId": "c5-m-u1",
+        "marks": 1,
+        "question": "আসাদ ৩৪৫টি ব্রয়লার মুরগি ২২৫ টাকা দরে কিনলে মোট কত টাকা খরচ হয়?",
+        "answer": "৩৪৫ × ২২৫ = ৭৭৬২৫ টাকা"
+      },
+      {
+        "id": "c5m-tb-u1s5",
+        "chapterId": "c5-m-u1",
+        "marks": 1,
+        "question": "একটি আলমারিতে ৫৬০টি বই রাখা যায়। ৩৭৯৬৮০টি বই রাখতে কতটি আলমারি লাগবে?",
+        "answer": "৩৭৯৬৮০ ÷ ৫৬০ = ৬৭৮টি আলমারি"
+      },
+      {
+        "id": "c5m-tb-u1s6",
+        "chapterId": "c5-m-u1",
+        "marks": 1,
+        "question": "কোনো বাড়িতে ৯৮০০০ গ্রাম চাল আছে। প্রতিদিন ৬৫০ গ্রাম চাল লাগলে কততম দিনে চাল শেষ হবে?",
+        "answer": "৯৮০০০ ÷ ৬৫০ করলে ভাগফল ১৫০, ভাগশেষ ৫০০; তাই ১৫১তম দিনে চাল শেষ হবে।"
+      },
+      {
+        "id": "c5m-tb-u1s7",
+        "chapterId": "c5-m-u1",
+        "marks": 1,
+        "question": "একটি বই তৈরিতে ১৩৮ তা কাগজ লাগলে ৭০০০০ তা কাগজ দিয়ে কয়টি বই তৈরি করা যাবে?",
+        "answer": "৭০০০০ ÷ ১৩৮ করলে ৫০৭টি বই তৈরি হবে (৩৪ তা কাগজ অবশিষ্ট থাকবে)"
+      },
+      {
+        "id": "c5m-tb-u2s1",
+        "chapterId": "c5-m-u2",
+        "marks": 1,
+        "question": "হিসাব করো: ৭ × [ ৬ + {২৪ - (৯ + ২ - ১)} ]",
+        "answer": "৭ × [ ৬ + {২৪ - ১০} ] = ৭ × [ ৬ + ১৪ ] = ৭ × ২০ = ১৪০"
+      },
+      {
+        "id": "c5m-tb-u2s2",
+        "chapterId": "c5-m-u2",
+        "marks": 1,
+        "question": "হিসাব করো: ১৮ ÷ [ ১ + ৪ ÷ { ১ + ৫ ÷ (১ + ৮ ÷ ২) } ]",
+        "answer": "১৮ ÷ [ ১ + ৪ ÷ { ১ + ১ } ] = ১৮ ÷ [ ১ + ২ ] = ১৮ ÷ ৩ = ৬"
+      },
+      {
+        "id": "c5m-tb-u2s3",
+        "chapterId": "c5-m-u2",
+        "marks": 1,
+        "question": "হিসাব করো: ১১১ - [ ৮ ÷ { ২৩ - (১৬ + ৪ - ৫) } ]",
+        "answer": "১১১ - [ ৮ ÷ { ২৩ - ১৫ } ] = ১১১ - [ ৮ ÷ ৮ ] = ১১১ - ১ = ১১০"
+      },
+      {
+        "id": "c5m-tb-u2s4",
+        "chapterId": "c5-m-u2",
+        "marks": 1,
+        "question": "একজন শ্রমিক ৫ দিনে ৩১২৫ টাকা আয় করেন। ৩ সপ্তাহে (২১ দিনে) তিনি কত টাকা আয় করেন?",
+        "answer": "(৩১২৫ ÷ ৫) × ২১ = ৬২৫ × ২১ = ১৩১২৫ টাকা"
+      },
+      {
+        "id": "c5m-tb-u2s5",
+        "chapterId": "c5-m-u2",
+        "marks": 1,
+        "question": "শরিফুল ৭২ টাকা দিয়ে ৩টি খাতা কিনল। ১২টি খাতা কিনতে তার কত টাকা লাগবে?",
+        "answer": "(৭২ ÷ ৩) × ১২ = ২৪ × ১২ = ২৮৮ টাকা"
+      },
+      {
+        "id": "c5m-tb-u2s6",
+        "chapterId": "c5-m-u2",
+        "marks": 1,
+        "question": "মা এবং পুত্রের বয়সের সমষ্টি ৪৫ বছর। মায়ের বয়স পুত্রের বয়সের ৪ গুণ হলে তাঁদের প্রত্যেকের বয়স কত?",
+        "answer": "পুত্রের বয়স = ৪৫ ÷ (৪ + ১) = ৯ বছর; মায়ের বয়স = ৯ × ৪ = ৩৬ বছর।"
+      },
+      {
+        "id": "c5m-tb-u2s7",
+        "chapterId": "c5-m-u2",
+        "marks": 1,
+        "question": "১৬ জন শ্রমিক ৭ দিনে একটি দেয়াল নির্মাণ করে। ৪ জন শ্রমিকের ঐ দেয়ালটি নির্মাণ করতে কত দিন লাগবে?",
+        "answer": "(১৬ × ৭) ÷ ৪ = ১১২ ÷ ৪ = ২৮ দিন"
+      },
+      {
+        "id": "c5m-tb-u2s8",
+        "chapterId": "c5-m-u2",
+        "marks": 1,
+        "question": "১২টি কলা ও ৮টি পেঁপের মূল্য একত্রে ৬১৬ টাকা। ১টি কলার মূল্য ৮ টাকা হলে ১টি পেঁপের মূল্য কত?",
+        "answer": "(৬১৬ - ৯৬) ÷ ৮ = ৫২০ ÷ ৮ = ৬৫ টাকা"
+      },
+      {
+        "id": "c5m-tb-u3s1",
+        "chapterId": "c5-m-u3",
+        "marks": 1,
+        "question": "ল.সা.গু. ও গ.সা.গু. এর পূর্ণরূপ লেখো।",
+        "answer": "ল.সা.গু. = লঘিষ্ঠ সাধারণ গুণিতক, গ.সা.গু. = গরিষ্ঠ সাধারণ গুণনীয়ক"
+      },
+      {
+        "id": "c5m-tb-u3s2",
+        "chapterId": "c5-m-u3",
+        "marks": 1,
+        "question": "১৩ ও ১৭ এর গ.সা.গু কত?",
+        "answer": "১ (সহমৌলিক সংখ্যা)"
+      },
+      {
+        "id": "c5m-tb-u3s3",
+        "chapterId": "c5-m-u3",
+        "marks": 1,
+        "question": "ল.সা.গু. নির্ণয় করো: ৮, ১২, ১৬",
+        "answer": "৪৮"
+      },
+      {
+        "id": "c5m-tb-u3s4",
+        "chapterId": "c5-m-u3",
+        "marks": 1,
+        "question": "গ.সা.গু. নির্ণয় করো: ২৬, ৩৯, ৫২",
+        "answer": "১৩"
+      },
+      {
+        "id": "c5m-tb-u3s5",
+        "chapterId": "c5-m-u3",
+        "marks": 1,
+        "question": "পঞ্চম শ্রেণির ১৮ জন ছেলে ও ২৭ জন মেয়ের মধ্যে সমানভাবে ভাগ করে দেওয়ার জন্য সর্বনিম্ন কতটি চকলেট লাগবে?",
+        "answer": "১৮ ও ২৭ এর ল.সা.গু = ৫৪টি চকলেট"
+      },
+      {
+        "id": "c5m-tb-u3s6",
+        "chapterId": "c5-m-u3",
+        "marks": 1,
+        "question": "সর্বাধিক কতজন শিক্ষার্থীর মধ্যে ২২টি আম ও ৬৬টি লিচু সমানভাবে ভাগ করে দেওয়া যাবে?",
+        "answer": "২২ ও ৬৬ এর গ.সা.গু = ২২ জন"
+      },
+      {
+        "id": "c5m-tb-u3s7",
+        "chapterId": "c5-m-u3",
+        "marks": 1,
+        "question": "৪২৩ ও ৯০৩১২ সংখ্যা দুটি কি ৩ দ্বারা বিভাজ্য? কারণ দেখাও।",
+        "answer": "হ্যাঁ, কারণ অঙ্কগুলোর যোগফল যথাক্রমে ৯ ও ১৫ যা ৩ দ্বারা বিভাজ্য।"
+      },
+      {
+        "id": "c5m-tb-u3s8",
+        "chapterId": "c5-m-u3",
+        "marks": 1,
+        "question": "৭৩২ ও ১০২৮ সংখ্যা দুটি কি ৪ দ্বারা বিভাজ্য? কারণ দেখাও।",
+        "answer": "হ্যাঁ, কারণ উভয় সংখ্যার একক ও দশক স্থানের অঙ্ক নিয়ে গঠিত সংখ্যা ৩২ ও ২৮ যা ৪ দ্বারা বিভাজ্য।"
+      },
+      {
+        "id": "c5m-tb-u4s1",
+        "chapterId": "c5-m-u4",
+        "marks": 1,
+        "question": "যোগ করো: ৪/১৫ + ২/৫",
+        "answer": "৪/১৫ + ৬/১৫ = ১০/১৫ = ২/৩"
+      },
+      {
+        "id": "c5m-tb-u4s2",
+        "chapterId": "c5-m-u4",
+        "marks": 1,
+        "question": "বিয়োগ করো: ২/৩ - ৭/১৫",
+        "answer": "১০/১৫ - ৭/১৫ = ৩/১৫ = ১/৫"
+      },
+      {
+        "id": "c5m-tb-u4s3",
+        "chapterId": "c5-m-u4",
+        "marks": 1,
+        "question": "যোগ করো: ৩ ১/৩ + ২ ৪/৯",
+        "answer": "৩ ৩/৯ + ২ ৪/৯ = ৫ ৭/৯"
+      },
+      {
+        "id": "c5m-tb-u4s4",
+        "chapterId": "c5-m-u4",
+        "marks": 1,
+        "question": "হিসাব করো: ৩/৪ + ৭/৮ - ১১/১২",
+        "answer": "(১৮ + ২১ - ২২)/২৪ = ১৭/২৪"
+      },
+      {
+        "id": "c5m-tb-u4s5",
+        "chapterId": "c5-m-u4",
+        "marks": 1,
+        "question": "খালি ঘর পূরণ করো: ১২/২০ = □/৫",
+        "answer": "১২/২০ = ৩/৫ (খালি ঘরে ৩)"
+      },
+      {
+        "id": "c5m-tb-u4s6",
+        "chapterId": "c5-m-u4",
+        "marks": 1,
+        "question": "২/৩, ৪/৪, ৫/৮, ৮/৫, ৩/৯, ১৩/১২ এর মধ্যে প্রকৃত ভগ্নাংশ কোনগুলো?",
+        "answer": "২/৩, ৫/৮, ৩/৯"
+      },
+      {
+        "id": "c5m-tb-u4s7",
+        "chapterId": "c5-m-u4",
+        "marks": 1,
+        "question": "২৭/২৬, ১/১, ৭৬/৭৬, ৪২/৪৮, ২/১৫, ৩/৩ এর মধ্যে ১-এর সমান ভগ্নাংশ কোনগুলো?",
+        "answer": "১/১, ৭৬/৭৬, ৩/৩"
+      },
+      {
+        "id": "c5m-tb-u4s8",
+        "chapterId": "c5-m-u4",
+        "marks": 1,
+        "question": "হিসাব করো: ১ ১/৩ + ৩ ১/৪ - ২ ৫/৬ - ৩/৪",
+        "answer": "(১৬ + ৩৯ - ৩৪ - ৯)/১২ = ১২/১২ = ১"
+      },
+      {
+        "id": "c5m-tb-u5s1",
+        "chapterId": "c5-m-u5",
+        "marks": 1,
+        "question": "এক ইঞ্চি সমান ২.৫৪ সেমি হলে ৮.৫ ইঞ্চি সমান কত সেমি?",
+        "answer": "৮.৫ × ২.৫৪ = ২১.৫৯ সেমি"
+      },
+      {
+        "id": "c5m-tb-u5s2",
+        "chapterId": "c5-m-u5",
+        "marks": 1,
+        "question": "একটি গাড়ি এক ঘণ্টায় ৪২.৮ কিমি যায়। ১৫.৫ ঘণ্টায় গাড়িটি কত কিমি যায়?",
+        "answer": "৪২.৮ × ১৫.৫ = ৬৬৩.৪ কিমি"
+      },
+      {
+        "id": "c5m-tb-u5s3",
+        "chapterId": "c5-m-u5",
+        "marks": 1,
+        "question": "একজন শিক্ষক ৭৫ জন শিক্ষার্থীর প্রত্যেককে ০.২৪ মিটার করে ফিতা দিলে মোট কত মিটার ফিতা লাগবে?",
+        "answer": "৭৫ × ০.২৪ = ১৮ মিটার"
+      },
+      {
+        "id": "c5m-tb-u5s4",
+        "chapterId": "c5-m-u5",
+        "marks": 1,
+        "question": "একটি প্যাকেটে ০.৩৩৪ লিটার দুধ থাকলে এরূপ ৫০টি প্যাকেটে কত লিটার দুধ আছে?",
+        "answer": "০.৩৩৪ × ৫০ = ১৬.৭ লিটার"
+      },
+      {
+        "id": "c5m-tb-u5s5",
+        "chapterId": "c5-m-u5",
+        "marks": 1,
+        "question": "একটি গাড়ি ২.৫ ঘণ্টায় ১১৪.৫ কিমি যায়। গাড়িটি ১ ঘণ্টায় কত কিমি যায়?",
+        "answer": "১১৪.৫ ÷ ২.৫ = ৪৫.৮ কিমি"
+      },
+      {
+        "id": "c5m-tb-u5s6",
+        "chapterId": "c5-m-u5",
+        "marks": 1,
+        "question": "০.০৭৫ এবং ০.৬ কে লঘিষ্ঠ সাধারণ ভগ্নাংশে প্রকাশ করো।",
+        "answer": "০.০৭৫ = ৩/৪০ এবং ০.৬ = ৩/৫"
+      },
+      {
+        "id": "c5m-tb-u5s7",
+        "chapterId": "c5-m-u5",
+        "marks": 1,
+        "question": "কতগুলো ০.০০১ দিয়ে ২৩.৪৫৬ হয়?",
+        "answer": "২৩৪৫৬টি ০.০০১"
+      },
+      {
+        "id": "c5m-tb-u6s1",
+        "chapterId": "c5-m-u6",
+        "marks": 1,
+        "question": "২৪ জন লোক ৬০ জন লোকের কত শতাংশ?",
+        "answer": "(২৪ ÷ ৬০) × ১০০% = ৪০%"
+      },
+      {
+        "id": "c5m-tb-u6s2",
+        "chapterId": "c5-m-u6",
+        "marks": 1,
+        "question": "৬৫০ টাকার ১৬% কত টাকা?",
+        "answer": "৬৫০ × ১৬/১০০ = ১০৪ টাকা"
+      },
+      {
+        "id": "c5m-tb-u6s3",
+        "chapterId": "c5-m-u6",
+        "marks": 1,
+        "question": "কতটি লিচুর ৫৬% হলো ৪২টি লিচু?",
+        "answer": "(৪২ × ১০০) ÷ ৫৬ = ৭৫টি লিচু"
+      },
+      {
+        "id": "c5m-tb-u6s4",
+        "chapterId": "c5-m-u6",
+        "marks": 1,
+        "question": "১৫০ টাকায় একটি জিনিস ক্রয় করে কত দামে বিক্রয় করলে ৩০% লাভ হবে?",
+        "answer": "১৫০ + (১৫০ × ৩০%) = ১৫০ + ৪৫ = ১৯৫ টাকা"
+      },
+      {
+        "id": "c5m-tb-u6s5",
+        "chapterId": "c5-m-u6",
+        "marks": 1,
+        "question": "একজন বিক্রেতা ৪০% লাভে কোনো সবজি ৬৩০০ টাকায় বিক্রয় করলেন। সবজির ক্রয়মূল্য কত ছিল?",
+        "answer": "(৬৩০০ × ১০০) ÷ ১৪০ = ৪৫০০ টাকা"
+      },
+      {
+        "id": "c5m-tb-u6s6",
+        "chapterId": "c5-m-u6",
+        "marks": 1,
+        "question": "বার্ষিক ৫% মুনাফায় ৬০০ টাকা বিনিয়োগ করলে ৫ বছরে মুনাফাসহ আসল কত হবে?",
+        "answer": "মুনাফা = (৬০০×৫×৫)÷১০০ = ১৫০ টাকা; মুনাফা-আসল = ৬০০ + ১৫০ = ৭৫০ টাকা"
+      },
+      {
+        "id": "c5m-tb-u6s7",
+        "chapterId": "c5-m-u6",
+        "marks": 1,
+        "question": "মনোবি বাগান থেকে ১০ ডজন কলা পাড়ল। তার ২৫% কলা নষ্ট হলে ভালো কলার সংখ্যা কত?",
+        "answer": "১০ ডজন = ১২০টি; ভালো কলা = ১২০ - ৩০ = ৯০টি"
+      },
+      {
+        "id": "c5m-tb-u6s8",
+        "chapterId": "c5-m-u6",
+        "marks": 1,
+        "question": "বার্ষিক ১৩% মুনাফায় ব্যাংক থেকে ঋণ নিয়ে ১ বছর পর ৮৮৪০ টাকা মুনাফা দেওয়া হলে আসল কত ছিল?",
+        "answer": "(৮৮৪০ × ১০০) ÷ ১৩ = ৬৮০০০ টাকা"
+      },
+      {
+        "id": "c5m-tb-u7s1",
+        "chapterId": "c5-m-u7",
+        "marks": 1,
+        "question": "৮৬, ১০৩, ৭৯, ৮০, ১০৮, ৯৮ ও ৯০ লিটারের গড় নির্ণয় করো।",
+        "answer": "যোগফল = ৬৪৪ লিটার; গড় = ৬৪৪ ÷ ৭ = ৯২ লিটার"
+      },
+      {
+        "id": "c5m-tb-u7s2",
+        "chapterId": "c5-m-u7",
+        "marks": 1,
+        "question": "একজন ক্রিকেটারের ৯টি ইনিংসের গড় রান ৪৯। ১০ম ইনিংসে কত রান করলে গড় রান ৫০ হবে?",
+        "answer": "(১০ × ৫০) - (৯ × ৪৯) = ৫০০ - ৪৪১ = ৫৯ রান"
+      },
+      {
+        "id": "c5m-tb-u7s3",
+        "chapterId": "c5-m-u7",
+        "marks": 1,
+        "question": "৬টি পেয়ারার ওজন যথাক্রমে ৫৮, ৫০, ৬০, ৫২, ৫৪ ও ৫৬ গ্রাম হলে গড় ওজন কত গ্রাম?",
+        "answer": "যোগফল = ৩৩০ গ্রাম; গড় = ৩৩০ ÷ ৬ = ৫৫ গ্রাম"
+      },
+      {
+        "id": "c5m-tb-u7s4",
+        "chapterId": "c5-m-u7",
+        "marks": 1,
+        "question": "জানুয়ারি মাসের ৬ দিনের মোট তাপমাত্রা ১১৬° সে. এবং ফেব্রুয়ারির ৫ দিনের মোট তাপমাত্রা ১২৬° সে. হলে ১১ দিনের গড় তাপমাত্রা কত?",
+        "answer": "(১১৬ + ১২৬) ÷ ১১ = ২৪২ ÷ ১১ = ২২° সে."
+      },
+      {
+        "id": "c5m-tb-u7s5",
+        "chapterId": "c5-m-u7",
+        "marks": 1,
+        "question": "১ম ৩টি পেয়ারার ওজন ৫৮, ৫০, ৬০ গ্রাম ও শেষ ৩টির ওজন ৫২, ৫৪, ৫৬ গ্রাম হলে এদের গড় ওজনের পার্থক্য কত?",
+        "answer": "প্রথম ৩টির গড় = ১৬৮÷৩ = ৫৬ গ্রা; শেষ ৩টির গড় = ১৬২÷৩ = ৫৪ গ্রা; পার্থক্য = ২ গ্রাম"
+      },
+      {
+        "id": "c5m-tb-u7s6",
+        "chapterId": "c5-m-u7",
+        "marks": 1,
+        "question": "সবুজ ১৪২ সেমি, রাখি ১৪৪ সেমি, মকবুল ১৩৭ সেমি, সামিয়া ১৪৬ সেমি ও রিতা ১৪১ সেমি হলে সবচেয়ে বেশি উচ্চতার ২ জনের গড় কত?",
+        "answer": "(১৪৬ + ১৪৪) ÷ ২ = ২৯০ ÷ ২ = ১৪৫ সেমি"
+      },
+      {
+        "id": "c5m-tb-u7s7",
+        "chapterId": "c5-m-u7",
+        "marks": 1,
+        "question": "২০ জন শিক্ষার্থীর গড় বয়স ১০ বছর। আরও ১০ জন ভর্তি হওয়ায় ৩০ জনের গড় বয়স ১১ বছর হলে নতুন ১০ জনের গড় বয়স কত?",
+        "answer": "মোট বয়স বৃদ্ধি = (৩০×১১) - (২০×১০) = ৩৩০ - ২০০ = ১৩০ বছর; নতুনদের গড় = ১৩০ ÷ ১০ = ১৩ বছর"
+      },
+      {
+        "id": "c5m-tb-u8s1",
+        "chapterId": "c5-m-u8",
+        "marks": 1,
+        "question": "৪২৭৫ মিটারকে কিলোমিটার ও ডেকামিটারে প্রকাশ করো।",
+        "answer": "৪.২৭৫ কিলোমিটার ও ৪২৭.৫ ডেকামিটার"
+      },
+      {
+        "id": "c5m-tb-u8s2",
+        "chapterId": "c5-m-u8",
+        "marks": 1,
+        "question": "একটি বেঞ্চের দৈর্ঘ্য ১ মিটার ২৫ সেন্টিমিটার হলে অনুরূপ ৩টি বেঞ্চের মোট দৈর্ঘ্য কত সেন্টিমিটার?",
+        "answer": "১২৫ × ৩ = ৩৭৫ সেন্টিমিটার"
+      },
+      {
+        "id": "c5m-tb-u8s3",
+        "chapterId": "c5-m-u8",
+        "marks": 1,
+        "question": "মারুফ আধা ঘণ্টায় ৩ কিমি হাঁটে। সে প্রতি ৫ মিনিটে কত মিটার হাঁটে?",
+        "answer": "৩ কিমি = ৩০০০ মিটার; ৩০ মিনিটে ৩০০০ মিটার হাঁটলে ৫ মিনিটে হাঁটে = (৩০০০ ÷ ৩০) × ৫ = ৫০০ মিটার"
+      },
+      {
+        "id": "c5m-tb-u8s4",
+        "chapterId": "c5-m-u8",
+        "marks": 1,
+        "question": "একটি আয়তাকার জমির প্রস্থ ৮৫ মিটার এবং দৈর্ঘ্য ১০৫ মিটার। জমিটির ক্ষেত্রফল কত?",
+        "answer": "৮৫ × ১০৫ = ৮৯২৫ বর্গমিটার"
+      },
+      {
+        "id": "c5m-tb-u8s5",
+        "chapterId": "c5-m-u8",
+        "marks": 1,
+        "question": "বাংলা ক্যালেন্ডারে এক বছরে কত দিন এবং শুরুর ৫ মাস কত দিনে হয়?",
+        "answer": "এক বছরে ৩৬৫ দিন (লিপ ইয়ারে ৩৬৬ দিন); বৈশাখ থেকে ভাদ্র প্রথম ৫ মাস ৩১ দিনের।"
+      },
+      {
+        "id": "c5m-tb-u8s6",
+        "chapterId": "c5-m-u8",
+        "marks": 1,
+        "question": "১০ বছরকে দিনে প্রকাশ করো। (১ বছর = ৩৬৫ দিন ধরলে বা ১ মাস ৩০ দিন হলে ১ বছর ৩৬০ দিন)",
+        "answer": "পাঠ্যবই নিয়মে (১ মাস = ৩০ দিন, ১ বছর = ১২ মাস = ৩৬০ দিন): ১০ × ৩৬০ = ৩৬০০ দিন (সাধারণ পঞ্জিকায় ৩৬৫০ দিন)"
+      },
+      {
+        "id": "c5m-tb-u8s7",
+        "chapterId": "c5-m-u8",
+        "marks": 1,
+        "question": "১২০২ ও ১৬৯২ ও ২০১০ সালগুলোর কোন কোনটির ফেব্রুয়ারি মাস ২৯ দিনের ছিল?",
+        "answer": "১৬৯২ সালের (কারণ ৪ দ্বারা বিভাজ্য; ১২০২ ও ২০১০ সালে ২৮ দিন ছিল)"
+      },
+      {
+        "id": "c5m-tb-u9s1",
+        "chapterId": "c5-m-u9",
+        "marks": 1,
+        "question": "বাক্সে ১২ সেমি ব্যাসার্ধের ৫টি গোল থালা পাশাপাশি রাখা হলে বাক্সের দৈর্ঘ্য কত?",
+        "answer": "১টি থালার ব্যাস = ১২ × ২ = ২৪ সেমি; ৫টির দৈর্ঘ্য = ২৪ × ৫ = ১২০ সেমি"
+      },
+      {
+        "id": "c5m-tb-u9s2",
+        "chapterId": "c5-m-u9",
+        "marks": 1,
+        "question": "১২০ সেমি দৈর্ঘ্যের বাক্সে ২০ সেমি ব্যাসের কয়টি গোল থালা পাশাপাশি রাখা যাবে?",
+        "answer": "১২০ ÷ ২০ = ৬টি থালা"
+      },
+      {
+        "id": "c5m-tb-u9s3",
+        "chapterId": "c5-m-u9",
+        "marks": 1,
+        "question": "ঘনক ও গোলক উপর থেকে দেখতে কেমন দেখায়?",
+        "answer": "ঘনক উপর থেকে দেখতে বর্গ এবং গোলক উপর থেকে দেখতে বৃত্তাকার"
+      },
+      {
+        "id": "c5m-tb-u9s4",
+        "chapterId": "c5-m-u9",
+        "marks": 1,
+        "question": "বেলন ও কোণক উপর থেকে এবং পাশ থেকে দেখতে কেমন দেখায়?",
+        "answer": "বেলন: উপর থেকে বৃত্ত, পাশ থেকে আয়ত; কোণক: উপর থেকে বৃত্ত, পাশ থেকে ত্রিভুজ"
+      },
+      {
+        "id": "c5m-tb-u9s5",
+        "chapterId": "c5-m-u9",
+        "marks": 1,
+        "question": "‘সকল রম্বসই বর্গ’ — উক্তিটি সত্য না মিথ্যা? মিথ্যা হলে সঠিক বাক্য লেখো।",
+        "answer": "মিথ্যা। সঠিক বাক্য: সকল বর্গই রম্বস (রম্বসের কোণ সমকোণ নাও হতে পারে)।"
+      },
+      {
+        "id": "c5m-tb-u9s6",
+        "chapterId": "c5-m-u9",
+        "marks": 1,
+        "question": "‘আয়ত এক ধরনের ট্রাপিজিয়াম’ — উক্তিটি সত্য না মিথ্যা? ব্যাখ্যা করো।",
+        "answer": "সত্য। কারণ আয়তের বিপরীত বাহুগুলো সমান্তরাল, যা ট্রাপিজিয়ামের শর্ত পূরণ করে।"
+      },
+      {
+        "id": "c5m-tb-u9s7",
+        "chapterId": "c5-m-u9",
+        "marks": 1,
+        "question": "ট্রাপিজিয়ামের প্রধান বৈশিষ্ট্য কী?",
+        "answer": "ট্রাপিজিয়ামের অন্তত এক জোড়া বিপরীত বাহু সমান্তরাল থাকে।"
+      },
+      {
+        "id": "c5m-tb-u9s8",
+        "chapterId": "c5-m-u9",
+        "marks": 1,
+        "question": "বর্গ ও রম্বসের মধ্যে ১টি পার্থক্য লেখো।",
+        "answer": "বর্গের প্রতিটি কোণ সমকোণ (৯০°), কিন্তু রম্বসের কোণগুলো সমকোণ হওয়া আবশ্যক নয়।"
+      },
+      {
+        "id": "c5m-tb-u10s1",
+        "chapterId": "c5-m-u10",
+        "marks": 1,
+        "question": "একজন বই বিক্রেতা ৫ সপ্তাহে ৪০, ৬০, ৮০, ১২০ ও ৭০টি বই বিক্রি করেছেন। মোট ও গড়ে প্রতি সপ্তাহে কতটি বই বিক্রি করেছেন?",
+        "answer": "মোট = ৩৭০টি বই; প্রতি সপ্তাহে গড় = ৩৭০ ÷ ৫ = ৭৪টি বই"
+      },
+      {
+        "id": "c5m-tb-u10s2",
+        "chapterId": "c5-m-u10",
+        "marks": 1,
+        "question": "তাফরিন ৪৮টি বই কিনেছে, যার ৫০% গল্প, ২৫% কৌতুক, ১২.৫% কবিতা ও ১২.৫% ধাঁধার বই। ধাঁধার বইয়ের সংখ্যা কত?",
+        "answer": "৪৮ এর ১২.৫% = ৪৮ × ১২.৫/১০০ = ৬টি"
+      },
+      {
+        "id": "c5m-tb-u10s3",
+        "chapterId": "c5-m-u10",
+        "marks": 1,
+        "question": "মিজান সাহেবের মাসিক বেতন ২৫০০০ টাকা। তিনি ৫% টাকা জমা করলে এক বছরে কত টাকা জমা করেন?",
+        "answer": "মাসিক জমা = ১২৫০ টাকা; ১ বছরে জমা = ১২৫০ × ১২ = ১৫০০০ টাকা"
+      },
+      {
+        "id": "c5m-tb-u10s4",
+        "chapterId": "c5-m-u10",
+        "marks": 1,
+        "question": "সুমন মামার বাড়ি যাওয়ার ৫ কিমি পথের ১০% হেঁটে, ৩০% রিকশায় ও ৬০% বাসে যায়। সে রিকশায় ও বাসে কত কিমি যায়?",
+        "answer": "রিকশায় = ১.৫ কিমি, বাসে = ৩ কিমি"
+      },
+      {
+        "id": "c5m-tb-u10s5",
+        "chapterId": "c5-m-u10",
+        "marks": 1,
+        "question": "পাই চার্ট কী এবং এর মূল কাজ কী?",
+        "answer": "বৃত্তাকার ক্ষেত্রকে বিভিন্ন শতাংশের খণ্ডে বিভক্ত করে তথ্য প্রকাশের চিত্রই পাই চার্ট।"
+      },
+      {
+        "id": "c5m-tb-u10s6",
+        "chapterId": "c5-m-u10",
+        "marks": 1,
+        "question": "রেখাচিত্র অঙ্কনের সময় আনুভূমিক ও উল্লম্ব অক্ষে কী কী স্থাপন করা হয়?",
+        "answer": "আনুভূমিক অক্ষে সময়/দিন এবং উল্লম্ব অক্ষে সংখ্যাসূচক মান (যেমন বৃষ্টিপাত বা বিক্রয়) স্থাপন করা হয়।"
+      },
+      {
+        "id": "c5m-tb-u10s7",
+        "chapterId": "c5-m-u10",
+        "marks": 1,
+        "question": "তাফরিনের কেনা ৪৮টি বইয়ের মধ্যে কৌতুকের বই (২৫%) থেকে কবিতার বই (১২.৫%) কতটি কম?",
+        "answer": "১২ - ৬ = ৬টি কম"
+      },
+      {
+        "id": "c5m-tb-u10s8",
+        "chapterId": "c5-m-u10",
+        "marks": 1,
+        "question": "মিজান সাহেব ২৫০০০ টাকা বেতনের ৩০% বাজার ও অন্যান্য খাতে এবং ৪০% বাসাভাড়ায় ব্যয় করলে ঐ দুই খাতে মোট কত টাকা ব্যয় করেন?",
+        "answer": "(৩০% + ৪০%) = ৭০%; ২৫০০০ এর ৭০% = ১৭৫০০ টাকা"
       }
     ],
     "broadQuestions": [
@@ -64318,8 +70228,8 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c5m-b1",
         "chapterId": "c5-m-u2",
         "lessonId": "c5-m-l4",
-        "question": "৭টি খাতা ও ৪টি কলমের মূল্য একত্রে ৩৪০ টাকা। ১টি কলমের মূল্য ২৫ টাকা।\nক) ৪টি কলমের মূল্য কত?\nখ) ১টি খাতার মূল্য কত?\nগ) ঐরূপ ১০টি খাতা ও ৫টি কলমের মোট মূল্য কত হবে?",
-        "answer": "ক) ৪টি কলমের মূল্য = ২৫ × ৪ = ১০০ টাকা।\n\nখ) ৭টি খাতার মূল্য = ৩৪০ - ১০০ = ২৪০ টাকা।\n১টি খাতার মূল্য = ২৪০ ÷ ৭ = (সঠিক মান ২৪০ টাকা বা পূর্ণ সংখ্যা):\nধরি প্রশ্নমান অনুযায়ী: ৭টি খাতার মূল্য ২৪৫ টাকা হলে ১টি খাতা ৩৫ টাকা।\nউত্তর: ক) ১০০ টাকা, খ) ৩৫ টাকা, গ) ৪৭৫ টাকা।",
+        "question": "১২টি কলা এবং ৮টি পেঁপের মূল্য একত্রে ৬১৬ টাকা। ১টি কলার মূল্য ৮ টাকা হলে:\n(ক) ১২টি কলার মূল্য কত?\n(খ) ৮টি পেঁপের মূল্য কত?\n(গ) ১টি পেঁপের মূল্য কত?",
+        "answer": "(ক) ১২টি কলার মূল্য = ১২ × ৮ = ৯৬ টাকা।\n(খ) ৮টি পেঁপের মূল্য = ৬১৬ - ৯৬ = ৫২০ টাকা।\n(গ) ১টি পেঁপের মূল্য = ৫২০ ÷ ৮ = ৬৫ টাকা।",
         "marks": 6
       },
       {
@@ -64399,8 +70309,281 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "chapterId": "c5-m-u10",
         "lessonId": "c5-m-u10-l1",
         "question": "নিচের উপাত্তগুলো (শ্রেণি ব্যবধান ১০ ধরে) সারণিতে সাজাও: ১২, ১৮, ২২, ২৫, ৩৪, ২৯, ১৪, ৩৮, ১৯, ৪০।",
-        "answer": "শ্রেণি ১০-১৯: ৩টি (১২,১৮,১৪,১৯ নয়: ১২,১৪,১৮,১৯ -> ৪টি); শ্রেণি ২০-২৯: ৩টি (২২,২৫,২৯); শ্রেণি ৩০-৩৯: ২টি (৩৪,৩৮); শ্রেণি ৪০-৪৯: ১টি (৪০)। মোট = ১০টি।",
+        "answer": "শ্রেণি ১০–১৯: ৪টি (১২, ১৪, ১৮, ১৯); শ্রেণি ২০–২৯: ৩টি (২২, ২৫, ২৯); শ্রেণি ৩০–৩৯: ২টি (৩৪, ৩৮); শ্রেণি ৪০–৪৯: ১টি (৪০)। মোট উপাত্ত = ৪ + ৩ + ২ + ১ = ১০টি।",
         "marks": 5
+      },
+      {
+        "id": "c5m-tb-u1b1",
+        "chapterId": "c5-m-u1",
+        "marks": 6,
+        "question": "একজন পেঁয়াজ ব্যবসায়ী ১৮৮০ টাকা দরে ১২৬৪ বস্তা পেঁয়াজ ক্রয় করলেন। তিনি প্রতি বস্তা পেঁয়াজ ২১৫০ টাকা দরে বিক্রয় করলে: (ক) পেঁয়াজ ক্রয় বাবদ তাঁর কত টাকা খরচ হলো? (খ) পেঁয়াজ বিক্রির পর তাঁর কত টাকা লাভ হলো?",
+        "answer": "(ক) ক্রয় বাবদ খরচ = ১২৬৪ × ১৮৮০ = ২৩,৭৬,৩২০ টাকা।\n(খ) প্রতি বস্তায় লাভ = ২১৫০ - ১৮৮০ = ২৭০ টাকা; মোট লাভ = ১২৬৪ × ২৭০ = ৩,৪১,২৮০ টাকা।"
+      },
+      {
+        "id": "c5m-tb-u1b2",
+        "chapterId": "c5-m-u1",
+        "marks": 6,
+        "question": "কোনো বাড়িতে ৯৮০০০ গ্রাম চাল আছে। তাঁদের যদি প্রতিদিন ৬৫০ গ্রাম চাল লাগে, তবে কততম দিনে চাল শেষ হবে? এবং একটি বই তৈরিতে ১৩৮ তা কাগজ লাগলে ৭০০০০ তা কাগজ দিয়ে কয়টি বই তৈরি করা যাবে?",
+        "answer": "৯৮০০০ ÷ ৬৫০ করলে ভাগফল ১৫০ ও ভাগশেষ ৫০০; অর্থাৎ ১৫০ দিন চলার পর বাকি ৫০০ গ্রাম ১৫১তম দিনে লাগবে, তাই ১৫১তম দিনে চাল শেষ হবে।\n৭০০০০ ÷ ১৩৮ করলে ভাগফল ৫০৭ ও ভাগশেষ ৩৪; অর্থাৎ ৫০৭টি বই তৈরি করা যাবে।"
+      },
+      {
+        "id": "c5m-tb-u1b3",
+        "chapterId": "c5-m-u1",
+        "marks": 6,
+        "question": "রাখি প্রতি মাসে ৯৫০ টাকা করে সঞ্চয় করে। কততম মাসে তার সঞ্চিত টাকা ৫০০০০ অতিক্রম করবে?",
+        "answer": "৫০০০০ ÷ ৯৫০ করলে ভাগফল ৫২ ও ভাগশেষ ৬০০।\nঅর্থাৎ ৫২ মাসে তার সঞ্চয় = ৪৯৪০০ টাকা; তাই ৫৩তম মাসে তার সঞ্চিত টাকা ৫০০০০ অতিক্রম করবে।"
+      },
+      {
+        "id": "c5m-tb-u1b4",
+        "chapterId": "c5-m-u1",
+        "marks": 6,
+        "question": "আসাদ মুরগির খামার করার জন্য ৩৪৫টি ব্রয়লার মুরগি ২২৫ টাকা দরে ক্রয় করল। এতে তার কত টাকা খরচ হলো? আবার শফিক সাহেব দরিদ্রদের মাঝে ৭৫০টি ৫০০ টাকার নোট দান করলে মোট কত টাকা দান করলেন?",
+        "answer": "আসাদের খরচ = ৩৪৫ × ২২৫ = ৭৭,৬২৫ টাকা।\nশফিক সাহেবের মোট দান = ৭৫০ × ৫০০ = ৩,৭৫,০০০ টাকা।"
+      },
+      {
+        "id": "c5m-tb-u1b5",
+        "chapterId": "c5-m-u1",
+        "marks": 6,
+        "question": "সহজ পদ্ধতিতে গুণ ও ভাগ করো: (ক) ১৯৯ × ২৫, (খ) ৬৫২০ × ১০০১, (গ) ৬৭৪৫৮ ÷ ১০০, (ঘ) একটি আলমারিতে ৫৬০টি বই রাখা গেলে ৩৭৯৬৮০টি বই রাখতে কতটি আলমারি লাগবে?",
+        "answer": "(ক) ১৯৯ × ২৫ = (২০০ - ১) × ২৫ = ৫০০০ - ২৫ = ৪৯৭৫।\n(খ) ৬৫২০ × ১০০১ = ৬৫২০ × (১০০০ + ১) = ৬৫,২৬,৫২০।\n(গ) ভাগফল ৬৭৪, ভাগশেষ ৫৮।\n(ঘ) ৩৭৯৬৮০ ÷ ৫৬০ = ৬৭৮টি আলমারি।"
+      },
+      {
+        "id": "c5m-tb-u2b1",
+        "chapterId": "c5-m-u2",
+        "marks": 6,
+        "question": "একটি ফলের দোকানে ১টি আনারস ৪৮ টাকায়, ১টি আনার ৯৫ টাকায় এবং ১টি আতাফল ৭৫ টাকায় বিক্রি হয়। সোনিয়া ৪টি আনারস, ২টি আনার ও ৫টি আতাফল কিনে দোকানি কে ১০০০ টাকা দিলে কত টাকা ফেরত পাবে?",
+        "answer": "মোট দাম = (৪ × ৪৮) + (২ × ৯৫) + (৫ × ৭৫) = ১৯২ + ১৯০ + ৩৭৫ = ৭৫৭ টাকা।\nফেরত পাবে = ১০০০ - ৭৫৭ = ২৪৩ টাকা।"
+      },
+      {
+        "id": "c5m-tb-u2b2",
+        "chapterId": "c5-m-u2",
+        "marks": 6,
+        "question": "১৬ জন শ্রমিক ৭ দিনে একটি দেয়াল নির্মাণ করে। (ক) ৪ জন শ্রমিকের ঐ দেয়ালটি নির্মাণ করতে কত দিন লাগবে? (খ) দেয়ালটি ২ দিনে নির্মাণ করতে অতিরিক্ত কতজন শ্রমিক লাগবে?",
+        "answer": "(ক) ৪ জন শ্রমিকের সময় লাগবে = (১৬ × ৭) ÷ ৪ = ১১২ ÷ ৪ = ২৮ দিন।\n(খ) ২ দিনে নির্মাণ করতে মোট শ্রমিক লাগবে = (১৬ × ৭) ÷ ২ = ৫৬ জন। অতিরিক্ত শ্রমিক = ৫৬ - ১৬ = ৪০ জন।"
+      },
+      {
+        "id": "c5m-tb-u2b3",
+        "chapterId": "c5-m-u2",
+        "marks": 6,
+        "question": "কেয়া এবং মারুফের মাসিক পারিবারিক খরচ একত্রে ৭০৫০০ টাকা। কেয়া অপেক্ষা মারুফের মাসিক খরচ ৫৬০০ টাকা বেশি। কেয়া ও মারুফ প্রত্যেকের মাসিক পারিবারিক খরচ কত?",
+        "answer": "কেয়ার খরচ = (৭০৫০০ - ৫৬০০) ÷ ২ = ৬৪৯০০ ÷ ২ = ৩২,৪৫০ টাকা।\nমারুফের খরচ = ৩২,৪৫০ + ৫৬০০ = ৩৮,০৫০ টাকা।"
+      },
+      {
+        "id": "c5m-tb-u3b1",
+        "chapterId": "c5-m-u3",
+        "marks": 6,
+        "question": "একটি আয়তাকার মেঝের দৈর্ঘ্য ৪৮ মিটার এবং প্রস্থ ৩৬ মিটার। কোনো খালি জায়গা না রেখে মেঝেতে সমান বর্গাকার কার্পেট বসাতে চাইলে: (ক) মেঝেতে বসানো যাবে এমন বৃহত্তম কার্পেটের এক বাহুর দৈর্ঘ্য কত? (খ) সম্পূর্ণ মেঝেতে কার্পেট বিছাতে এরূপ কয়টি কার্পেট লাগবে?",
+        "answer": "(ক) ৪৮ ও ৩৬-এর গ.সা.গু = ১২ মিটার (বৃহত্তম কার্পেটের বাহু)।\n(খ) প্রয়োজনীয় কার্পেট = (৪৮ ÷ ১২) × (৩৬ ÷ ১২) = ৪ × ৩ = ১২টি।"
+      },
+      {
+        "id": "c5m-tb-u3b2",
+        "chapterId": "c5-m-u3",
+        "marks": 6,
+        "question": "একটি ঝুড়িতে ৪২টি আম ও ১০৫টি লিচু আছে। (ক) সর্বাধিক কতজন শিক্ষার্থীর মধ্যে আম ও লিচু নিঃশেষে সমানভাবে ভাগ করে দেওয়া যাবে? (খ) প্রত্যেকে কয়টি করে আম ও কয়টি করে লিচু পাবে?",
+        "answer": "(ক) ৪২ ও ১০৫-এর গ.সা.গু = ২১ জন শিক্ষার্থীর মধ্যে।\n(খ) প্রত্যেকে আম পাবে = ৪২ ÷ ২১ = ২টি এবং লিচু পাবে = ১০৫ ÷ ২১ = ৫টি।"
+      },
+      {
+        "id": "c5m-tb-u3b3",
+        "chapterId": "c5-m-u3",
+        "marks": 6,
+        "question": "তিনটি ঘণ্টা একত্রে বাজার পর যথাক্রমে ১৫, ২০ ও ২৫ মিনিট অন্তর বাজতে লাগল। (ক) কতক্ষণ পর ঘণ্টাগুলো আবার একসঙ্গে বাজবে? (খ) ঘণ্টা তিনটি দুপুর ১টায় বাজার পর পরবর্তীকালে কোন সময় পুনরায় একত্রে বাজবে?",
+        "answer": "(ক) ১৫, ২০ ও ২৫-এর ল.সা.গু = ৩০০ মিনিট = ৫ ঘণ্টা পর।\n(খ) দুপুর ১টা + ৫ ঘণ্টা = সন্ধ্যা ৬টায় পুনরায় একত্রে বাজবে।"
+      },
+      {
+        "id": "c5m-tb-u4b1",
+        "chapterId": "c5-m-u4",
+        "marks": 6,
+        "question": "৩ ৩/৪ মিটার ও ২ ১/৩ মিটার দৈর্ঘ্যের দুইটি ফিতা একত্রে কত মিটার?",
+        "answer": "মোট দৈর্ঘ্য = ৩ ৩/৪ + ২ ১/৩ = ১৫/৪ + ৭/৩ = (৪৫ + ২৮)/১২ = ৭৩/১২ = ৬ ১/১২ মিটার।"
+      },
+      {
+        "id": "c5m-tb-u4b2",
+        "chapterId": "c5-m-u4",
+        "marks": 6,
+        "question": "গীতার কাছে ১ ৫/৬ লিটার ও মামুনের কাছে ১৩/৮ লিটার জুস আছে। কার জুসের পরিমাণ বেশি এবং কত বেশি?",
+        "answer": "১ ৫/৬ = ১১/৬ = ৪৪/২৪ লিটার এবং ১৩/৮ = ৩৯/২৪ লিটার।\n৪৪/২৪ > ৩৯/২৪; তাই গীতার জুস বেশি।\nবেশি পরিমাণ = ৪৪/২৪ - ৩৯/২৪ = ৫/২৪ লিটার।"
+      },
+      {
+        "id": "c5m-tb-u4b3",
+        "chapterId": "c5-m-u4",
+        "marks": 6,
+        "question": "সবুজের বাড়ি বিদ্যালয় থেকে ৩/৮ কিমি পশ্চিমে এবং মিতুর বাড়ি বিদ্যালয় থেকে ৫/১২ কিমি পূর্বে অবস্থিত। (ক) সবুজের বাড়ি থেকে মিতুর বাড়ির দূরত্ব কত কিমি? (খ) বিদ্যালয় থেকে কার বাড়ি নিকটবর্তী ও দূরত্বের পার্থক্য কত?",
+        "answer": "(ক) মোট দূরত্ব = ৩/৮ + ৫/১২ = (৯ + ১০)/২৪ = ১৯/২৪ কিমি।\n(খ) ৩/৮ = ৯/২৪ এবং ৫/১২ = ১০/২৪; তাই সবুজের বাড়ি নিকটবর্তী।\nপার্থক্য = ১০/২৪ - ৯/২৪ = ১/২৪ কিমি।"
+      },
+      {
+        "id": "c5m-tb-u4b4",
+        "chapterId": "c5-m-u4",
+        "marks": 6,
+        "question": "সরল ও হিসাব করো: (ক) ৩ ১/৩ + ২ ৪/৯, (খ) ৩/৪ + ৭/৮ - ১১/১২, (গ) ১ ১/৩ + ৩ ১/৪ - ২ ৫/৬ - ৩/৪।",
+        "answer": "(ক) ৫ ৭/৯, (খ) ১৭/২৪, (গ) ১।"
+      },
+      {
+        "id": "c5m-tb-u5b1",
+        "chapterId": "c5-m-u5",
+        "marks": 6,
+        "question": "একটি আয়তাকার জমির প্রস্থ ৪.৭৫ মিটার এবং দৈর্ঘ্য ১২.৮ মিটার। জমিটির ক্ষেত্রফল নির্ণয় করো।",
+        "answer": "ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ = ১২.৮ × ৪.৭৫ = ৬০.৮ বর্গমিটার।"
+      },
+      {
+        "id": "c5m-tb-u5b2",
+        "chapterId": "c5-m-u5",
+        "marks": 6,
+        "question": "একটি আয়তাকার বাগানের ক্ষেত্রফল ৭২৯ বর্গমিটার। এর প্রস্থ ২২.৫ মিটার হলে বাগানটির দৈর্ঘ্য নির্ণয় করো।",
+        "answer": "দৈর্ঘ্য = ক্ষেত্রফল ÷ প্রস্থ = ৭২৯ ÷ ২২.৫ = ৩২.৪ মিটার।"
+      },
+      {
+        "id": "c5m-tb-u5b3",
+        "chapterId": "c5-m-u5",
+        "marks": 6,
+        "question": "রেজার ওজন ৩৬.৫ কেজি। তার ছোট ভাই এবং বাবার ওজন যথাক্রমে তার ওজনের ০.৮ গুণ এবং ১.৬ গুণ। (ক) তার ভাইয়ের ওজন নির্ণয় করো। (খ) তার বাবা ও ভাইয়ের ওজনের পার্থক্য বের করো।",
+        "answer": "(ক) ভাইয়ের ওজন = ৩৬.৫ × ০.৮ = ২৯.২ কেজি।\n(খ) বাবার ওজন = ৩৬.৫ × ১.৬ = ৫৮.৪ কেজি; পার্থক্য = ৫৮.৪ - ২৯.২ = ২৯.২ কেজি।"
+      },
+      {
+        "id": "c5m-tb-u5b4",
+        "chapterId": "c5-m-u5",
+        "marks": 6,
+        "question": "একটি গাড়ি ১ ঘণ্টায় ৪২.৮ কিমি যায়, তবে ১৫.৫ ঘণ্টায় গাড়িটি কত কিমি যাবে? আবার অন্য একটি গাড়ি ২.৫ ঘণ্টায় ১১৪.৫ কিমি গেলে ১ ঘণ্টায় কত কিমি যায়?",
+        "answer": "প্রথম গাড়ি ১৫.৫ ঘণ্টায় যায় = ৪২.৮ × ১৫.৫ = ৬৬৩.৪ কিমি।\nদ্বিতীয় গাড়ি ১ ঘণ্টায় যায় = ১১৪.৫ ÷ ২.৫ = ৪৫.৮ কিমি।"
+      },
+      {
+        "id": "c5m-tb-u5b5",
+        "chapterId": "c5-m-u5",
+        "marks": 6,
+        "question": "একজন শিক্ষক ৭৫ জন শিক্ষার্থীর প্রত্যেককে ০.২৪ মিটার করে ফিতা দিলেন। তিনি সব শিক্ষার্থীকে মোট কত মিটার ফিতা দিলেন? এবং এক প্যাকেটে ০.৩৩৪ লিটার দুধ থাকলে ৫০ প্যাকেটে কত লিটার দুধ আছে?",
+        "answer": "মোট ফিতা = ৭৫ × ০.২৪ = ১৮ মিটার।\nমোট দুধ = ৫০ × ০.৩৩৪ = ১৬.৭ লিটার।"
+      },
+      {
+        "id": "c5m-tb-u6b1",
+        "chapterId": "c5-m-u6",
+        "marks": 6,
+        "question": "একটি জুতার দোকানে ২৬% ছাড়ে জুতা বিক্রির ঘোষণা দেওয়া হলো। মনোরঞ্জন দুই জোড়া জুতা ২৫৯০ টাকা ও ৩১০৮ টাকায় ক্রয় করল। (ক) প্রতি জোড়া জুতার প্রকৃত মূল্য কত? (খ) জুতা ক্রয় বাবদ তার মোট কত টাকা সাশ্রয় হলো?",
+        "answer": "(ক) ৭৪% মূল্য = ২৫৯০ হলে ১ম জুতার প্রকৃত মূল্য = (২৫৯০ × ১০০) ÷ ৭৪ = ৩৫০০ টাকা; ২য় জুতার প্রকৃত মূল্য = (৩১০৮ × ১০০) ÷ ৭৪ = ৪২০০ টাকা।\n(খ) মোট সাশ্রয় = (৩৫০০ - ২৫৯০) + (৪২০০ - ৩১০৮) = ৯১০ + ১০৯২ = ২০০২ টাকা।"
+      },
+      {
+        "id": "c5m-tb-u6b2",
+        "chapterId": "c5-m-u6",
+        "marks": 6,
+        "question": "মতিন সাহেবের মাসিক আয় ৫৫৫০০ টাকা এবং তিনি ১৩৮৭৫ টাকা বাড়ি ভাড়া দেন। কবীর সাহেবের মাসিক আয় ৪৮০০০ টাকা এবং তিনি ১৪৪০০ টাকা বাড়ি ভাড়া দেন। (ক) উভয়ের বাড়ি ভাড়া ব্যয় শতকরায় প্রকাশ করো। (খ) কে বাড়ি ভাড়া বাবদ শতকরা হারে বেশি ব্যয় করেন?",
+        "answer": "(ক) মতিন সাহেব = (১৩৮৭৫ ÷ ৫৫৫০০) × ১০০% = ২৫%; কবীর সাহেব = (১৪৪০০ ÷ ৪৮০০০) × ১০০% = ৩০%।\n(খ) কবীর সাহেব শতকরা হারে বেশি (৫% বেশি) ব্যয় করেন।"
+      },
+      {
+        "id": "c5m-tb-u6b3",
+        "chapterId": "c5-m-u6",
+        "marks": 6,
+        "question": "ব্যাংক থেকে আসলের ওপর বার্ষিক ১২.৫% মুনাফায় ৩ বছরের জন্য ৫০০০০ টাকা ঋণ নেওয়া হলো। ৩ বছর পর মোট কত টাকা পরিশোধ করতে হবে?",
+        "answer": "৩ বছরের মুনাফা = (৫০০০০ × ১২.৫ × ৩) ÷ ১০০ = ১৮,৭৫০ টাকা।\nমোট পরিশোধ করতে হবে = ৫০০০০ + ১৮৭৫০ = ৬৮,৭৫০ টাকা।"
+      },
+      {
+        "id": "c5m-tb-u7b1",
+        "chapterId": "c5-m-u7",
+        "marks": 6,
+        "question": "একটি শ্রেণিতে ২৪ জন শিক্ষার্থী ও তাঁদের শিক্ষকের গড় বয়স ১৫ বছর। শিক্ষকের বয়স বাদ দিলে শুধু ২৪ জন শিক্ষার্থীর গড় বয়স ১ বছর হ্রাস পায়। শিক্ষকের বয়স কত?",
+        "answer": "শিক্ষক ও শিক্ষার্থীর মোট সংখ্যা = ২৫ জন; মোট বয়স = ২৫ × ১৫ = ৩৭৫ বছর।\n২৪ শিক্ষার্থীর গড় বয়স = ১৫ - ১ = ১৪ বছর; মোট বয়স = ২৪ × ১৪ = ৩৩৬ বছর।\nঅতএব, শিক্ষকের বয়স = ৩৭৫ - ৩৩৬ = ৩৯ বছর।"
+      },
+      {
+        "id": "c5m-tb-u7b2",
+        "chapterId": "c5-m-u7",
+        "marks": 6,
+        "question": "একটি শ্রেণিতে ২০ জন শিক্ষার্থীর বয়সের গড় ১০ বছর। শ্রেণিতে আরও ১০ জন নতুন শিক্ষার্থী ভর্তি হওয়ায় তাদের বয়সের গড় ১১ বছর হলো। নতুন শিক্ষার্থীদের বয়সের গড় কত?",
+        "answer": "২০ জনের মোট বয়স = ২০ × ১০ = ২০০ বছর।\n৩০ জনের মোট বয়স = ৩০ × ১১ = ৩৩০ বছর।\nনতুন ১০ জনের মোট বয়স = ৩৩০ - ২০০ = ১৩০ বছর; গড় বয়স = ১৩০ ÷ ১০ = ১৩ বছর।"
+      },
+      {
+        "id": "c5m-tb-u7b3",
+        "chapterId": "c5-m-u7",
+        "marks": 6,
+        "question": "সবুজ ১৪২ সেমি, রাখি ১৪৪ সেমি, মকবুল ১৩৭ সেমি, সামিয়া ১৪৬ সেমি ও রিতা ১৪১ সেমি। (ক) ৫ জন শিক্ষার্থীর গড় উচ্চতা কত? (খ) সবচেয়ে বেশি উচ্চতার ২ জন ও সবচেয়ে কম উচ্চতার ২ জনের উচ্চতার গড়ের পার্থক্য কত?",
+        "answer": "(ক) গড় উচ্চতা = (১৪২ + ১৪৪ + ১৩৭ + ১৪৬ + ১৪১) ÷ ৫ = ৭১০ ÷ ৫ = ১৪২ সেমি।\n(খ) সর্বোচ্চ ২ জন = (১৪৬ + ১৪৪) ÷ ২ = ১৪৫ সেমি; সর্বনিম্ন ২ জন = (১৪১ + ১৩৭) ÷ ২ = ১৩৯ সেমি; পার্থক্য = ১৪৫ - ১৩৯ = ৬ সেমি।"
+      },
+      {
+        "id": "c5m-tb-u7b4",
+        "chapterId": "c5-m-u7",
+        "marks": 6,
+        "question": "৬টি পেয়ারার ওজন যথাক্রমে ৫৮ গ্রাম, ৫০ গ্রাম, ৬০ গ্রাম, ৫২ গ্রাম, ৫৪ গ্রাম ও ৫৬ গ্রাম। (ক) পেয়ারাগুলোর গড় ওজন কত? (খ) প্রথম ৩টি ও শেষ ৩টি পেয়ারার গড় ওজনের পার্থক্য কত গ্রাম?",
+        "answer": "(ক) গড় ওজন = (৫৮ + ৫০ + ৬০ + ৫২ + ৫৪ + ৫৬) ÷ ৬ = ৩৩০ ÷ ৬ = ৫৫ গ্রাম।\n(খ) ১ম ৩টির গড় = ১৬৮ ÷ ৩ = ৫৬ গ্রাম; শেষ ৩টির গড় = ১৬২ ÷ ৩ = ৫৪ গ্রাম; পার্থক্য = ৫৬ - ৫৪ = ২ গ্রাম।"
+      },
+      {
+        "id": "c5m-tb-u8b1",
+        "chapterId": "c5-m-u8",
+        "marks": 6,
+        "question": "একটি ট্রেন ঢাকা থেকে ১০:৫০-এ ত্যাগ করে ১৬:২৫-এ রাজশাহী পৌঁছায়। (ক) ট্রেনটির ঢাকা থেকে রাজশাহী পৌঁছাতে কত ঘণ্টা কত মিনিট সময় লাগে? (খ) ট্রেনটির পৌঁছাতে মোট কত সেকেন্ড সময় লাগে?",
+        "answer": "(ক) ১৬:২৫ - ১০:৫০ = ১৫:৮৫ - ১০:৫০ = ৫ ঘণ্টা ৩৫ মিনিট।\n(খ) ৫ ঘণ্টা ৩৫ মিনিট = (৫ × ৬০ + ৩৫) = ৩৩৫ মিনিট = ৩৩৫ × ৬০ = ২০১০০ সেকেন্ড।"
+      },
+      {
+        "id": "c5m-tb-u8b2",
+        "chapterId": "c5-m-u8",
+        "marks": 6,
+        "question": "নীলার কাছে ৬০ ডেসিমিটার কাপড় রয়েছে। তার ১টি শার্ট বানাতে যদি ২০০ সেন্টিমিটার কাপড়ের প্রয়োজন হয়, তবে তার কাছে থাকা কাপড় দিয়ে কয়টি শার্ট হবে? আবার ইশরাতের দাদা প্রতি বছর ৩৭৫ কেজি ১৫০ গ্রাম সার ১৫ বিঘা জমিতে দিলে প্রতি বিঘাতে কত ডেকাগ্রাম সার লাগে?",
+        "answer": "নীলার কাপড় = ৬০ × ১০ = ৬০০ সেমি; শার্ট হবে = ৬০০ ÷ ২০০ = ৩টি।\nইশরাতের দাদার মোট সার = ৩৭৫১৫০ গ্রাম = ৩৭৫১৫ ডেকাগ্রাম; প্রতি বিঘায় লাগে = ৩৭৫১৫ ÷ ১৫ = ২৫০১ ডেকাগ্রাম।"
+      },
+      {
+        "id": "c5m-tb-u8b3",
+        "chapterId": "c5-m-u8",
+        "marks": 6,
+        "question": "সাদিকা তার বাবা-মার সঙ্গে গ্রামের বাড়িতে ১ মাস ২ সপ্তাহ ৪ দিন থাকল (১ মাস = ৩০ দিন)। সে গ্রামে মোট কত দিন ও কত ঘণ্টা অবস্থান করেছিল?",
+        "answer": "মোট দিন = ৩০ + (২ × ৭) + ৪ = ৩০ + ১৪ + ৪ = ৪৮ দিন।\nমোট ঘণ্টা = ৪৮ × ২৪ = ১১৫২ ঘণ্টা।"
+      },
+      {
+        "id": "c5m-tb-u8b4",
+        "chapterId": "c5-m-u8",
+        "marks": 6,
+        "question": "(ক) একটি আয়তাকার জমির প্রস্থ ৮৫ মিটার ও দৈর্ঘ্য ১০৫ মিটার হলে ক্ষেত্রফল কত? (খ) একটি ত্রিভুজাকৃতি ডিজাইনের উচ্চতা ০.৮ মি এবং ক্ষেত্রফল ১.২ বর্গ মি হলে এর ভূমি কত মিটার?",
+        "answer": "(ক) জমির ক্ষেত্রফল = ১০৫ × ৮৫ = ৮৯২৫ বর্গমিটার।\n(খ) ত্রিভুজের ভূমি = (২ × ক্ষেত্রফল) ÷ উচ্চতা = (২ × ১.২) ÷ ০.৮ = ২.৪ ÷ ০.৮ = ৩ মিটার।"
+      },
+      {
+        "id": "c5m-tb-u9b1",
+        "chapterId": "c5-m-u9",
+        "marks": 6,
+        "question": "একটি বাক্সে একই ধরনের ৫টি গোল থালা পাশাপাশি রাখা হলো। (ক) প্রত্যেক থালার ব্যাসার্ধ ১২ সেমি হলে বাক্সটির দৈর্ঘ্য কত? (খ) ঐ একই বাক্সে ২০ সেমি ব্যাসের কয়টি গোল থালা রাখা যাবে?",
+        "answer": "(ক) ১টি থালার ব্যাস = ১২ × ২ = ২৪ সেমি; ৫টি থালার জন্য বাক্সের দৈর্ঘ্য = ২৪ × ৫ = ১২০ সেমি।\n(খ) ২০ সেমি ব্যাসের থালা রাখা যাবে = ১২০ ÷ ২০ = ৬টি।"
+      },
+      {
+        "id": "c5m-tb-u9b2",
+        "chapterId": "c5-m-u9",
+        "marks": 6,
+        "question": "৫ সেমি ব্যাসার্ধবিশিষ্ট সমান ৫টি বৃত্ত W-আকৃতিতে পরস্পরকে স্পর্শ করে আঁকা আছে। প্রথম বৃত্তের কেন্দ্র ক থেকে শেষ বৃত্তের কেন্দ্র খ পর্যন্ত ৪টি সরলরেখাংশ দ্বারা সংযুক্ত করা হলো (প্রতিটি রেখাংশ একটি বৃত্তের ব্যাসের সমান বা দুটি ব্যাসার্ধ)। অঙ্কিত রেখাংশের মোট দৈর্ঘ্য নির্ণয় করো।",
+        "answer": "প্রতিটি রেখাংশের দৈর্ঘ্য = ২ × ব্যাসার্ধ = ২ × ৫ = ১০ সেমি।\n৪টি রেখাংশের মোট দৈর্ঘ্য = ৪ × ১০ = ৪০ সেমি।"
+      },
+      {
+        "id": "c5m-tb-u9b3",
+        "chapterId": "c5-m-u9",
+        "marks": 6,
+        "question": "নিচের জ্যামিতিক চিত্রগুলো নির্দেশনা অনুযায়ী আঁকার ধাপ ও ২টি করে বৈশিষ্ট্য লেখো: (ক) দৈর্ঘ্য ৫ সেমি ও প্রস্থ ৩ সেমি একটি আয়ত, (খ) প্রতি বাহু ৪ সেমি একটি বর্গ, (গ) ভূমি ৪ সেমি ও প্রস্থ ২.৫ সেমি এবং একটি কোণ ৮০° একটি সামান্তরিক।",
+        "answer": "আয়তের বিপরীত বাহু সমান ও চার কোণ সমকোণ; বর্গের চার বাহু সমান ও চার কোণ সমকোণ; সামান্তরিকের বিপরীত বাহু সমান ও সমান্তরাল এবং বিপরীত কোণ সমান (৮০°, ১০০°, ৮০°, ১০০°)।"
+      },
+      {
+        "id": "c5m-tb-u9b4",
+        "chapterId": "c5-m-u9",
+        "marks": 6,
+        "question": "সত্য/মিথ্যা যাচাই করে মিথ্যা উক্তিগুলো সংশোধন করে লেখো: (ক) আয়ত এক ধরনের ট্রাপিজিয়াম, (খ) সকল রম্বসই বর্গ, (গ) রম্বসের কোনো বাহুই সমান্তরাল নয়, (ঘ) সকল ট্রাপিজিয়ামই সামান্তরিক, (ঙ) সামান্তরিকের বিপরীত কোণগুলো সমান।",
+        "answer": "(ক) সত্য; (খ) মিথ্যা — সকল বর্গই রম্বস; (গ) মিথ্যা — রম্বসের বিপরীত বাহুগুলো সমান্তরাল; (ঘ) মিথ্যা — সকল সামান্তরিকই ট্রাপিজিয়াম; (ঙ) সত্য।"
+      },
+      {
+        "id": "c5m-tb-u10b1",
+        "chapterId": "c5-m-u10",
+        "marks": 6,
+        "question": "মিজান সাহেবের মাসিক বেতন ২৫০০০ টাকা। তিনি ছেলেমেয়ের লেখাপড়ায় ২৫%, বাসাভাড়ায় ৪০%, বাজার ও অন্যান্য খাতে ৩০% ব্যয় করেন এবং বাকি ৫% জমা রাখেন। (ক) তিনি ছেলেমেয়ের লেখাপড়ায় কত টাকা ব্যয় করেন? (খ) তিনি প্রতি মাসে ও এক বছরে কত টাকা জমা করেন?",
+        "answer": "(ক) লেখাপড়ায় ব্যয় = ২৫০০০ এর ২৫% = ৬২৫০ টাকা।\n(খ) প্রতি মাসে জমা = ২৫০০০ এর ৫% = ১২৫০ টাকা; এক বছরে জমা = ১২৫০ × ১২ = ১৫০০০ টাকা।"
+      },
+      {
+        "id": "c5m-tb-u10b2",
+        "chapterId": "c5-m-u10",
+        "marks": 6,
+        "question": "তাফরিন বইমেলা থেকে ৪৮টি বই কিনেছে। তার মধ্যে গল্পের বই ৫০%, কৌতুকের বই ২৫%, কবিতার বই ১২.৫% এবং ধাঁধার বই ১২.৫%। (ক) সে কোন ধরনের বই সবচেয়ে বেশি কিনেছে ও কতটি? (খ) কবিতার বই থেকে কৌতুকের বই কতটি বেশি কিনেছে এবং ধাঁধার বইয়ের সংখ্যা কত?",
+        "answer": "(ক) গল্পের বই সবচেয়ে বেশি (৪৮ এর ৫০% = ২৪টি)।\n(খ) কৌতুকের বই = ১২টি, কবিতার বই = ৬টি; অতএব বেশি কিনেছে ১২ - ৬ = ৬টি। ধাঁধার বই = ৬টি।"
+      },
+      {
+        "id": "c5m-tb-u10b3",
+        "chapterId": "c5-m-u10",
+        "marks": 6,
+        "question": "একজন বই বিক্রেতা ৫ সপ্তাহে বিক্রি করেছেন: ১ম সপ্তাহ ৪০টি, ২য় সপ্তাহ ৬০টি, ৩য় সপ্তাহ ৮০টি, ৪র্থ সপ্তাহ ১২০টি এবং ৫ম সপ্তাহ ৭০টি। (ক) তিনি মোট কতটি বই বিক্রি করেছেন? (খ) গড়ে প্রতি সপ্তাহে কতটি বই বিক্রি করেছেন?",
+        "answer": "(ক) মোট বিক্রি = ৪০ + ৬০ + ৮০ + ১২০ + ৭০ = ৩৭০টি বই।\n(খ) সাপ্তাহিক গড় বিক্রি = ৩৭০ ÷ ৫ = ৭৪টি বই।"
+      },
+      {
+        "id": "c5m-tb-u10b4",
+        "chapterId": "c5-m-u10",
+        "marks": 6,
+        "question": "সুমনের বাসা থেকে মামার বাড়ির দূরত্ব ৫ কিলোমিটার। সে পথে ১০% হেঁটে, ৩০% রিকশায় ও বাকি ৬০% বাসে অতিক্রম করে। (ক) সুমন কত কিলোমিটার পথ হেঁটে যায়? (খ) সে কত কিলোমিটার রিকশায় ও কত কিলোমিটার বাসে যায়?",
+        "answer": "(ক) হেঁটে যায় = ৫ এর ১০% = ৫ × ০.১ = ০.৫ কিমি।\n(খ) রিকশায় যায় = ৫ এর ৩০% = ১.৫ কিমি; বাসে যায় = ৫ এর ৬০% = ৩ কিমি।"
       }
     ],
     "mentalMath": [
@@ -64504,8 +70687,8 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c5m-ex-mm7",
         "chapterId": "c5-m-u7",
         "lessonId": "c5-m-u7-l1",
-        "problem": "১০, ২০ ও ৩০-এর গড় কত?",
-        "answer": "২০",
+        "problem": "২, ৪, ৫, ৭ ও ৯ সংখ্যাগুলোর গড় কত?",
+        "answer": "৫.৪",
         "marks": 1
       },
       {
@@ -75324,16 +81507,19 @@ export function buildRichExamFromPool(
 
     // 1. If specific lessons are selected, give priority to questions from those lessons
     if (validLessonIds.length > 0) {
-      const filteredByLesson = items.filter(item => matchesId(item.lessonId, validLessonIds) || matchesId(item.chapterId, validLessonIds));
+      const filteredByLesson = items.filter(item =>
+        (item.lessonId && validLessonIds.includes(item.lessonId)) ||
+        (item.chapterId && matchesId(item.chapterId, validLessonIds))
+      );
       if (filteredByLesson.length > 0) return filteredByLesson;
       if (validChapterIds.length > 0) {
-        return items.filter(item => matchesId(item.chapterId, validChapterIds) || matchesId(item.lessonId, validChapterIds));
+        return items.filter(item => matchesId(item.chapterId, validChapterIds));
       }
       return [];
     }
     // 2. If chapters/units are selected, strictly return only items matching those chapters
     if (validChapterIds.length > 0) {
-      return items.filter(item => matchesId(item.chapterId, validChapterIds) || matchesId(item.lessonId, validChapterIds));
+      return items.filter(item => matchesId(item.chapterId, validChapterIds));
     }
     return items;
   };
@@ -75353,9 +81539,14 @@ export function buildRichExamFromPool(
     if (catKey === "fillInTheBlanks") return normalizeDedupText(item.sentence as string);
     if (catKey === "trueFalse") return normalizeDedupText(item.statement as string);
     if (catKey === "mcq" || catKey === "shortQuestions" || catKey === "broadQuestions") return normalizeDedupText(item.question as string);
-    if (catKey === "dialogue") return normalizeDedupText(item.topic as string);
+    if (catKey === "mentalMath" || catKey === "timeMeasurement") return normalizeDedupText(item.problem as string);
+    if (catKey === "relationSymbols") return normalizeDedupText(`${(item.left as string) || ""} ${(item.right as string) || ""}`);
+    if (catKey === "placeValue") return normalizeDedupText(`${(item.number as string) || ""} ${(item.digit as string) || ""}`);
+    if (catKey === "inWords") return normalizeDedupText((item.figure as string) || (item.inWords as string));
+    if (catKey === "geometry") return normalizeDedupText((item.term as string) || (item.drawInstruction as string));
+    if (catKey === "dialogue") return normalizeDedupText((item.context as string) || (item.topic as string));
     if (catKey === "formFillup") return normalizeDedupText(item.formTitle as string);
-    if (catKey === "poemCompletion") return normalizeDedupText(item.poemTitle as string);
+    if (catKey === "poemCompletion") return normalizeDedupText((item.title as string) || (item.poemTitle as string));
     return (item.id as string) || "";
   };
 
@@ -75367,7 +81558,7 @@ export function buildRichExamFromPool(
       if (key && seenKeys.has(key)) continue;
       let fillAnsKey = "";
       if (catKey === "fillInTheBlanks") {
-        const rawAns = ((item as unknown as { answer?: string }).answer || "").split(/\s*\/\s*|\s+বা\s+/)[0];
+        const rawAns = ((item as unknown as { answer?: string }).answer || "").split(/\s+\/\s+|\s+বা\s+/)[0];
         const normAns = normalizeDedupText(rawAns);
         if (normAns) {
           fillAnsKey = "fillAns:" + normAns;
@@ -75414,14 +81605,12 @@ export function buildRichExamFromPool(
   const tfList = sampleCategory("trueFalse", targetCounts.trueFalse || 0, deepBank?.trueFalse);
   const shortList = sampleCategory("shortQuestions", targetCounts.shortQuestions, deepBank?.shortQuestions);
 
-  // Broad Questions (Math algorithmic, other subjects pool)
+  // Broad Questions (Curated pool first with strict chapter isolation; dynamic math fallback only for unfilled slots)
   let broadList: BroadQuestion[] = [];
   if (targetCounts.broadQuestions > 0) {
-    if (subjectKey === "math") {
-      broadList = generateDynamicMathProblems(classId, targetCounts.broadQuestions, selectedChapterIds, customMarksConfig?.broadQuestions);
-    } else if (deepBank && deepBank.broadQuestions && deepBank.broadQuestions.length > 0) {
+    const seenBroad = new Set<string>();
+    if (deepBank && deepBank.broadQuestions && deepBank.broadQuestions.length > 0) {
       const candidateList = filterBySelection(deepBank.broadQuestions);
-      const seenBroad = new Set<string>();
       broadList = takeUniqueItems("broadQuestions", shuffleArray(candidateList), targetCounts.broadQuestions, seenBroad);
       if (!hasExplicitSelection && broadList.length < targetCounts.broadQuestions && deepBank.broadQuestions.length > broadList.length) {
         const remaining = deepBank.broadQuestions.filter(b => !broadList.some(s => s.id && b.id && s.id === b.id));
@@ -75429,6 +81618,11 @@ export function buildRichExamFromPool(
         const additional = takeUniqueItems("broadQuestions", shuffleArray(remaining), needed, seenBroad);
         broadList = [...broadList, ...additional];
       }
+    }
+    if (subjectKey === "math" && broadList.length < targetCounts.broadQuestions && !isExplicitlyNone) {
+      const needed = targetCounts.broadQuestions - broadList.length;
+      const dynList = generateDynamicMathProblems(classId, needed, selectedChapterIds, customMarksConfig?.broadQuestions);
+      broadList = [...broadList, ...takeUniqueItems("broadQuestions", dynList, needed, seenBroad)];
     }
     if (customMarksConfig?.broadQuestions) {
       broadList = broadList.map(q => ({ ...q, marks: customMarksConfig.broadQuestions }));

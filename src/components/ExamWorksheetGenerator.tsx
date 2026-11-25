@@ -557,8 +557,60 @@ export default function ExamWorksheetGenerator() {
 
   const calculatedTotalMarks = (seenPassage ? seenTotalMarks : 0) + mcqMarks + fillMarks + tfMarks + matchMarks + yuktaMarks + wordMarks + shortMarks + broadMarks + rearrangeMarks + oppositeMarks + poemMarks + oneWordMarks + synonymMarks + puncMarks + whMarks + transMarks + spellMarks + dialMarks + formMarks + mentalMarks + relationMarks + placeValMarks + inWordsMarks + geomMarks + timeMeasMarks + classMarks + diffMarks + causeMarks;
 
+  const calculatedTotalQuestions =
+    (seenPassage
+      ? seenPassage.mcq.length + seenPassage.fillInTheBlanks.length + (seenPassage.trueFalse?.length || 0) + seenPassage.shortQuestions.length
+      : 0) +
+    activeExam.mcq.length +
+    activeExam.fillInTheBlanks.length +
+    (activeExam.trueFalse?.length || 0) +
+    (activeExam.matching.left.length > 0 ? 1 : 0) +
+    (activeExam.wordMeaning?.length || 0) +
+    (activeExam.yuktaborno?.length || 0) +
+    activeExam.shortQuestions.length +
+    activeExam.broadQuestions.length +
+    (activeExam.rearrange?.length || 0) +
+    (activeExam.oppositeWords?.length || 0) +
+    (activeExam.poemCompletion?.length || 0) +
+    (activeExam.oneWord?.length || 0) +
+    (activeExam.synonyms?.length || 0) +
+    (activeExam.punctuation?.length || 0) +
+    (activeExam.whQuestions?.length || 0) +
+    (activeExam.translation?.length || 0) +
+    (activeExam.spelling?.length || 0) +
+    (activeExam.dialogue?.length || 0) +
+    (activeExam.formFillup?.length || 0) +
+    (activeExam.mentalMath?.length || 0) +
+    (activeExam.relationSymbols?.length || 0) +
+    (activeExam.placeValue?.length || 0) +
+    (activeExam.inWords?.length || 0) +
+    (activeExam.geometry?.length || 0) +
+    (activeExam.timeMeasurement?.length || 0) +
+    (activeExam.classification?.length || 0) +
+    (activeExam.differences?.length || 0) +
+    (activeExam.causeEffect?.length || 0);
+
   // Dynamic selected marks & question count from active blueprint (always live while selecting/customizing)
-  const { totalQuestions: blueprintTotalQuestions, totalMarks: blueprintTotalMarks } = calculateBlueprintTotal(blueprint, seenConfig);
+  const { totalMarks: blueprintTotalMarks } = calculateBlueprintTotal(blueprint, seenConfig);
+
+  const fmtNum = (val: number | string) => (isEnglish ? String(val) : toBnDigits(val));
+  const listStyleObj = isEnglish ? { listStyleType: "decimal" as const } : { listStyleType: "bengali" as const };
+  const hasAnswerRendered = showAnswerKey || printTeacherCopy;
+  const ansPrintBlock = showAnswerKey
+    ? (!printTeacherCopy ? "print:hidden" : "")
+    : (printTeacherCopy ? "hidden print:block" : "hidden print:hidden");
+  const ansPrintInlineBlock = showAnswerKey
+    ? (!printTeacherCopy ? "print:hidden" : "")
+    : (printTeacherCopy ? "hidden print:inline-block" : "hidden print:hidden");
+  const ansPrintInline = showAnswerKey
+    ? (!printTeacherCopy ? "print:hidden" : "")
+    : (printTeacherCopy ? "hidden print:inline" : "hidden print:hidden");
+
+  useEffect(() => {
+    const handleAfterPrint = () => setPrintTeacherCopy(false);
+    window.addEventListener("afterprint", handleAfterPrint);
+    return () => window.removeEventListener("afterprint", handleAfterPrint);
+  }, []);
 
   const classLabelText = 
     selectedClassId === "pre-primary" ? (isEnglish ? "Pre-Primary (4+ & 5+ Combined)" : "প্রাক-প্রাথমিক (৪+ ও ৫+ সমন্বিত)") :
@@ -573,7 +625,7 @@ export default function ExamWorksheetGenerator() {
     setPrintTeacherCopy(withAnswers);
     setTimeout(() => {
       window.print();
-    }, 60);
+    }, 90);
   };
 
   // Copy Plain Text
@@ -598,56 +650,96 @@ export default function ExamWorksheetGenerator() {
     }
 
     if (activeExam.mcq.length > 0) {
-      questionsText += `\n${secIndex++}. সঠিক উত্তরটি খাতায় লেখ:\n` +
-        activeExam.mcq.map((m, i) => `(${i + 1}) ${m.question}\n   ক. ${m.options[0]}   খ. ${m.options[1]}   গ. ${m.options[2]}   ঘ. ${m.options[3]}`).join("\n") + "\n";
+      questionsText += `\n${fmtNum(secIndex++)}. ${isEnglish ? "Choose the correct answer:" : "সঠিক উত্তরটি খাতায় লেখ:"}\n` +
+        activeExam.mcq.map((m, i) => `(${fmtNum(i + 1)}) ${m.question}\n   ${isEnglish ? "a." : "ক."} ${m.options[0]}   ${isEnglish ? "b." : "খ."} ${m.options[1]}   ${isEnglish ? "c." : "গ."} ${m.options[2]}   ${isEnglish ? "d." : "ঘ."} ${m.options[3]}`).join("\n") + "\n";
     }
 
     if (activeExam.fillInTheBlanks.length > 0) {
-      questionsText += `\n${secIndex++}. উপযুক্ত শব্দ দিয়ে শূন্যস্থান পূরণ করো:\n` +
-        activeExam.fillInTheBlanks.map((f, i) => `(${i + 1}) ${f.sentence}`).join("\n") + "\n";
+      questionsText += `\n${fmtNum(secIndex++)}. ${isEnglish ? "Fill in the blanks:" : "উপযুক্ত শব্দ দিয়ে শূন্যস্থান পূরণ করো:"}\n` +
+        activeExam.fillInTheBlanks.map((f, i) => `(${fmtNum(i + 1)}) ${f.sentence}`).join("\n") + "\n";
     }
 
     if (activeExam.trueFalse && activeExam.trueFalse.length > 0) {
-      questionsText += `\n${secIndex++}. সত্য হলে 'শুদ্ধ' এবং মিথ্যা হলে 'অশুদ্ধ' লেখো:\n` +
-        activeExam.trueFalse.map((tf, i) => `(${i + 1}) ${tf.statement}`).join("\n") + "\n";
+      questionsText += `\n${fmtNum(secIndex++)}. ${isEnglish ? "Write True or False:" : "সত্য হলে 'শুদ্ধ' এবং মিথ্যা হলে 'অশুদ্ধ' লেখো:"}\n` +
+        activeExam.trueFalse.map((tf, i) => `(${fmtNum(i + 1)}) ${tf.statement}`).join("\n") + "\n";
     }
 
     if (activeExam.matching.left.length > 0) {
-      questionsText += `\n${secIndex++}. বাম পাশের সাথে ডান পাশ মিল করো:\n` +
-        activeExam.matching.left.map((l, i) => `(${i + 1}) ${l}  |  (${String.fromCharCode(97 + i)}) ${activeExam.matching.right[i]}`).join("\n") + "\n";
+      questionsText += `\n${fmtNum(secIndex++)}. ${isEnglish ? "Match Column A with Column B:" : "বাম পাশের সাথে ডান পাশ মিল করো:"}\n` +
+        activeExam.matching.left.map((l, i) => `(${fmtNum(i + 1)}) ${l}  |  (${String.fromCharCode(97 + i)}) ${activeExam.matching.right[i]}`).join("\n") + "\n";
     }
 
     if (activeExam.wordMeaning && activeExam.wordMeaning.length > 0) {
-      questionsText += `\n${secIndex++}. শব্দার্থ লেখো:\n` +
-        activeExam.wordMeaning.map((w, i) => `(${i + 1}) ${w.word}`).join("\n") + "\n";
+      questionsText += `\n${fmtNum(secIndex++)}. ${isEnglish ? "Write the word meanings:" : "শব্দার্থ লেখো:"}\n` +
+        activeExam.wordMeaning.map((w, i) => `(${fmtNum(i + 1)}) ${w.word}`).join("\n") + "\n";
     }
 
     if (activeExam.yuktaborno && activeExam.yuktaborno.length > 0) {
-      questionsText += `\n${secIndex++}. যুক্তবর্ণ ভেঙে শব্দ ও বাক্যে প্রয়োগ করো:\n` +
-        activeExam.yuktaborno.map((y, i) => `(${i + 1}) ${y.cluster}`).join("\n") + "\n";
+      questionsText += `\n${fmtNum(secIndex++)}. যুক্তবর্ণ ভেঙে শব্দ ও বাক্যে প্রয়োগ করো:\n` +
+        activeExam.yuktaborno.map((y, i) => `(${fmtNum(i + 1)}) ${y.cluster}`).join("\n") + "\n";
+    }
+
+    if (activeExam.rearrange && activeExam.rearrange.length > 0) {
+      questionsText += `\n${fmtNum(secIndex++)}. ${isEnglish ? "Rearrange the words into sentences:" : "সাজিয়ে লেখো:"}\n` +
+        activeExam.rearrange.map((r, i) => `(${fmtNum(i + 1)}) ${r.jumbled}`).join("\n") + "\n";
+    }
+
+    if (activeExam.oppositeWords && activeExam.oppositeWords.length > 0) {
+      questionsText += `\n${fmtNum(secIndex++)}. ${isEnglish ? "Write the opposite words:" : "বিপরীত শব্দ লেখো:"}\n` +
+        activeExam.oppositeWords.map((o, i) => `(${fmtNum(i + 1)}) ${o.word}`).join("\n") + "\n";
     }
 
     if (activeExam.shortQuestions.length > 0) {
-      questionsText += `\n${secIndex++}. সংক্ষিপ্ত প্রশ্নের উত্তর দাও:\n` +
-        activeExam.shortQuestions.map((q, i) => `(${i + 1}) ${q.question}`).join("\n") + "\n";
+      questionsText += `\n${fmtNum(secIndex++)}. ${isEnglish ? "Answer the following short questions:" : "সংক্ষিপ্ত প্রশ্নের উত্তর দাও:"}\n` +
+        activeExam.shortQuestions.map((q, i) => `(${fmtNum(i + 1)}) ${q.question}`).join("\n") + "\n";
     }
 
     if (activeExam.broadQuestions.length > 0) {
-      questionsText += `\n${secIndex++}. সমস্যা সমাধান ও বর্ণনামূলক প্রশ্ন:\n` +
-        activeExam.broadQuestions.map((b, i) => `(${i + 1}) ${b.question}`).join("\n") + "\n";
+      questionsText += `\n${fmtNum(secIndex++)}. ${isEnglish ? "Answer the following descriptive questions:" : "সমস্যা সমাধান ও বর্ণনামূলক প্রশ্ন:"}\n` +
+        activeExam.broadQuestions.map((b, i) => `(${fmtNum(i + 1)}) ${b.question}`).join("\n") + "\n";
+    }
+
+    if (activeExam.mentalMath && activeExam.mentalMath.length > 0) {
+      questionsText += `\n${fmtNum(secIndex++)}. সংক্ষেপে উত্তর দাও / মুখে মুখে গণনা করো:\n` +
+        activeExam.mentalMath.map((mm, i) => `(${fmtNum(i + 1)}) ${mm.problem}`).join("\n") + "\n";
+    }
+
+    if (activeExam.relationSymbols && activeExam.relationSymbols.length > 0) {
+      questionsText += `\n${fmtNum(secIndex++)}. খালি ঘরে সঠিক সম্পর্ক প্রতীক (<, > বা =) বসাও:\n` +
+        activeExam.relationSymbols.map((rs, i) => `(${fmtNum(i + 1)}) ${rs.left} [   ] ${rs.right}`).join("\n") + "\n";
+    }
+
+    if (activeExam.placeValue && activeExam.placeValue.length > 0) {
+      questionsText += `\n${fmtNum(secIndex++)}. চিহ্নিত অঙ্কের স্থানীয় মান নির্ণয় করো:\n` +
+        activeExam.placeValue.map((pv, i) => `(${fmtNum(i + 1)}) সংখ্যা: ${pv.number} (অঙ্ক: ${pv.digit})`).join("\n") + "\n";
+    }
+
+    if (activeExam.inWords && activeExam.inWords.length > 0) {
+      questionsText += `\n${fmtNum(secIndex++)}. সংখ্যাগুলো কথায় লেখো:\n` +
+        activeExam.inWords.map((iw, i) => `(${fmtNum(i + 1)}) ${iw.figure}`).join("\n") + "\n";
+    }
+
+    if (activeExam.geometry && activeExam.geometry.length > 0) {
+      questionsText += `\n${fmtNum(secIndex++)}. চিত্রসহ সংজ্ঞা লেখো ও চিত্র অঙ্কন করো:\n` +
+        activeExam.geometry.map((g, i) => `(${fmtNum(i + 1)}) ${g.drawInstruction}`).join("\n") + "\n";
+    }
+
+    if (activeExam.timeMeasurement && activeExam.timeMeasurement.length > 0) {
+      questionsText += `\n${fmtNum(secIndex++)}. সময় ও পরিমাপের সমস্যার সমাধান করো:\n` +
+        activeExam.timeMeasurement.map((tm, i) => `(${fmtNum(i + 1)}) ${tm.problem}`).join("\n") + "\n";
     }
 
     const chaptersText = selectedChapterIds.length === 0 || selectedChapterIds.length === currentChapters.length 
       ? `সম্পূর্ণ বই` 
       : selectedLessonIds.length > 0 
-      ? `${selectedChapterIds.length}টি ${unitLabel} (${selectedLessonIds.length}টি Lesson)`
-      : `${selectedChapterIds.length}টি ${unitLabel}`;
+      ? `${fmtNum(selectedChapterIds.length)}টি ${unitLabel} (${fmtNum(selectedLessonIds.length)}টি Lesson)`
+      : `${fmtNum(selectedChapterIds.length)}টি ${unitLabel}`;
 
     const text = `
 ${schoolName}
 ${examType}
 শ্রেণি: ${classLabelText} | বিষয়: ${selectedSubjectName} | ${unitLabel}: ${chaptersText}
-সময়: ${examTime} | পূর্ণমান: ${calculatedTotalMarks}
+সময়: ${examTime} | পূর্ণমান: ${fmtNum(calculatedTotalMarks)}
 
 ${questionsText.trim()}
     `.trim();
@@ -682,23 +774,23 @@ ${questionsText.trim()}
   const renderPoemSection = () => {
     if (!activeExam.poemCompletion || activeExam.poemCompletion.length === 0) return null;
     return (
-      <section aria-labelledby="sec-poem" className="space-y-3 break-inside-avoid mb-6">
-        <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
+      <section aria-labelledby="sec-poem" className="space-y-3 mb-6">
+        <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1 break-after-avoid">
           <div className="flex items-center gap-2">
             <h4 id="sec-poem">
-              {questionSectionCounter++}. {isEnglish ? "Write the lines of the rhyme/poem from memory:" : isEarlyBanglaRhyme ? "ছড়াটি মুখস্থ লেখো:" : "কবিতা ও কবির নামসহ প্রথম ৮ লাইন লেখো:"}
+              {fmtNum(questionSectionCounter++)}. {isEnglish ? "Write the lines of the rhyme/poem from memory:" : isEarlyBanglaRhyme ? "ছড়াটি মুখস্থ লেখো:" : "কবিতা ও কবির নামসহ প্রথম ৮ লাইন লেখো:"}
             </h4>
           </div>
           <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
-            {(activeExam.poemCompletion[0]?.marks || 5)} × {activeExam.poemCompletion.length} = {poemMarks}
+            {fmtNum(activeExam.poemCompletion[0]?.marks || 5)} × {fmtNum(activeExam.poemCompletion.length)} = {fmtNum(poemMarks)}
           </span>
         </div>
         <div className="space-y-3">
           {activeExam.poemCompletion.map((p, idx) => {
             const totalWorksheetLines = Math.max(p.lines?.length || 4, isEarlyBanglaRhyme || isEnglish ? 4 : 8) + (p.poet ? 2 : 0);
             return (
-              <div key={p.id || idx} className="p-3 rounded-lg border border-slate-200 bg-slate-50/50 space-y-2">
-                <p className="font-bold text-slate-800">({idx + 1}) {p.prompt}</p>
+              <div key={p.id || idx} className="p-3 rounded-lg border border-slate-200 bg-slate-50/50 space-y-2 break-inside-avoid">
+                <p className="font-bold text-slate-800">({fmtNum(idx + 1)}) {p.prompt}</p>
                 {paperMode === "worksheet" && (
                   <div className="space-y-2 pt-1">
                     {Array.from({ length: totalWorksheetLines }).map((_, lineIdx) => (
@@ -706,8 +798,8 @@ ${questionsText.trim()}
                     ))}
                   </div>
                 )}
-                {showAnswerKey && (
-                  <div className={`text-xs text-emerald-800 ${!printTeacherCopy ? "print:hidden" : ""} font-medium mt-2 bg-emerald-50/60 p-2.5 rounded border border-emerald-200 space-y-0.5`}>
+                {hasAnswerRendered && (
+                  <div className={`text-xs text-emerald-800 ${ansPrintBlock} font-medium mt-2 bg-emerald-50/60 p-2.5 rounded border border-emerald-200 space-y-0.5`}>
                     {(p.title || p.poet) && (
                       <div className="not-italic font-bold text-emerald-900 pb-1 border-b border-emerald-200/70 mb-1">
                         {p.title && <p>কবিতার নাম: {p.title}</p>}
@@ -1059,11 +1151,11 @@ ${questionsText.trim()}
             <span aria-hidden="true">•</span>
             <span>বিষয়: <strong>{selectedSubjectName}</strong></span>
             <span aria-hidden="true">•</span>
-            <span>{unitLabel}: <strong>{selectedChapterIds.length === 0 || selectedChapterIds.length === currentChapters.length ? "সম্পূর্ণ বই" : selectedLessonIds.length > 0 ? `${selectedChapterIds.length}টি ${unitLabel} (${selectedLessonIds.length}টি Lesson)` : `${selectedChapterIds.length}টি ${unitLabel}`}</strong></span>
+            <span>{unitLabel}: <strong>{selectedChapterIds.length === 0 || selectedChapterIds.length === currentChapters.length ? "সম্পূর্ণ বই" : selectedLessonIds.length > 0 ? `${fmtNum(selectedChapterIds.length)}টি ${unitLabel} (${fmtNum(selectedLessonIds.length)}টি Lesson)` : `${fmtNum(selectedChapterIds.length)}টি ${unitLabel}`}</strong></span>
             <span aria-hidden="true">•</span>
             <span>সময়: <strong>{examTime}</strong></span>
             <span aria-hidden="true">•</span>
-            <span>পূর্ণমান: <strong>{calculatedTotalMarks}</strong></span>
+            <span>পূর্ণমান: <strong>{fmtNum(calculatedTotalMarks)}</strong></span>
             {selectedPreset === "nctb_summative" && (
               <span className="text-[10px] text-emerald-800 font-bold bg-emerald-50 border border-emerald-300 rounded-md px-2 py-0.5 print:hidden">
                 {isClass1Or2 ? "✓ এনসিটিবি ২০২৬ সরকারি নিয়ম: ১ম ও ২য় শ্রেণিতে ১০০% ধারাবাহিক শিখন মূল্যায়ন" : "✓ এনসিটিবি ২০২৬ সরকারি কাঠামো"}
@@ -1100,7 +1192,7 @@ ${questionsText.trim()}
         </div>
 
         {/* Question Sections Layout (1 Column vs 2 Column) */}
-        <div className={`pt-4 ${columnLayout === 2 ? "columns-1 md:columns-2 print:columns-2 gap-8 [column-fill:_auto]" : "space-y-6"}`}>
+        <div className={`pt-4 ${columnLayout === 2 ? "columns-1 md:columns-2 print:columns-2 gap-8" : "space-y-6"}`}>
           
           {/* ========================================================= */}
           {/* 📖 PART - A: SEEN COMPREHENSION (পাঠ্যবইয়ের অনুচ্ছেদ ভিত্তিক মূল্যায়ন) */}
@@ -1153,8 +1245,8 @@ ${questionsText.trim()}
 
               {/* Sub-Question 1: MCQ */}
               {seenPassage.mcq && seenPassage.mcq.length > 0 && (
-                <div className="space-y-3 pt-2 break-inside-avoid">
-                  <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
+                <div className="space-y-3 pt-2">
+                  <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1 break-after-avoid">
                     <h4 className="text-xs sm:text-sm">
                       {selectedSubjectKey === "bangla" ? "১. সঠিক উত্তরটি খাতায় লেখো:" : "1. Choose the best answer from the alternatives:"}
                     </h4>
@@ -1183,8 +1275,8 @@ ${questionsText.trim()}
                             <span className="border-b border-dashed border-slate-400 flex-1 max-w-[140px] h-3"></span>
                           </div>
                         )}
-                        {showAnswerKey && (
-                          <div className={`mt-1 text-xs text-emerald-700 ${!printTeacherCopy ? "print:hidden" : ""} font-bold bg-emerald-50 p-1 rounded inline-block`}>
+                        {hasAnswerRendered && (
+                          <div className={`mt-1 text-xs text-emerald-700 ${ansPrintInlineBlock} font-bold bg-emerald-50 p-1 rounded inline-block`}>
                             ✓ Ans: {m.answer}
                           </div>
                         )}
@@ -1196,8 +1288,8 @@ ${questionsText.trim()}
 
               {/* Sub-Question 2: Fill in the blanks with clue box */}
               {seenPassage.fillInTheBlanks && seenPassage.fillInTheBlanks.length > 0 && (
-                <div className="space-y-3 pt-2 break-inside-avoid">
-                  <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
+                <div className="space-y-3 pt-2">
+                  <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1 break-after-avoid">
                     <h4 className="text-xs sm:text-sm">
                       {selectedSubjectKey === "bangla" ? "২. প্রদত্ত শব্দগুলো দিয়ে শূন্যস্থান পূরণ করো:" : "2. Fill in the blanks with the given words from the box:"}
                     </h4>
@@ -1217,8 +1309,8 @@ ${questionsText.trim()}
                     {seenPassage.fillInTheBlanks.map((f, idx) => (
                       <li key={f.id || idx} className="space-y-1">
                         <span>{f.sentence}</span>
-                        {showAnswerKey && (
-                          <span className="ml-2 text-xs text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded-md inline-block">
+                        {hasAnswerRendered && (
+                          <span className={`ml-2 text-xs text-emerald-700 ${ansPrintInlineBlock} font-bold bg-emerald-50 px-2 py-0.5 rounded-md inline-block`}>
                             [ Ans: {f.answer} ]
                           </span>
                         )}
@@ -1230,8 +1322,8 @@ ${questionsText.trim()}
 
               {/* Sub-Question 3: True / False */}
               {seenPassage.trueFalse && seenPassage.trueFalse.length > 0 && (
-                <div className="space-y-3 pt-2 break-inside-avoid">
-                  <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
+                <div className="space-y-3 pt-2">
+                  <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1 break-after-avoid">
                     <h4 className="text-xs sm:text-sm">
                       {selectedSubjectKey === "bangla" ? "৩. সত্য অথবা মিথ্যা নির্ণয় করো:" : "3. Write 'True' for correct statement or 'False' for incorrect statement:"}
                     </h4>
@@ -1245,8 +1337,8 @@ ${questionsText.trim()}
                         <div className="flex items-center justify-between w-full">
                           <p className="font-semibold">{tf.statement}</p>
                         </div>
-                        {showAnswerKey && (
-                          <span className={`text-xs text-emerald-700 ${!printTeacherCopy ? "print:hidden" : ""} font-bold bg-emerald-50 px-2 py-0.5 rounded-md inline-block`}>
+                        {hasAnswerRendered && (
+                          <span className={`text-xs text-emerald-700 ${ansPrintInlineBlock} font-bold bg-emerald-50 px-2 py-0.5 rounded-md inline-block`}>
                             [ {selectedSubjectKey === "bangla" ? "উত্তর: " : "Ans: "}{selectedSubjectKey === "bangla" ? (tf.isTrue ? "শুদ্ধ" : "অশুদ্ধ") : (tf.isTrue ? "True" : tf.answer || "False")} ]
                           </span>
                         )}
@@ -1258,8 +1350,8 @@ ${questionsText.trim()}
 
               {/* Sub-Question 4: Short Answer Questions */}
               {seenPassage.shortQuestions && seenPassage.shortQuestions.length > 0 && (
-                <div className="space-y-3 pt-2 break-inside-avoid">
-                  <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
+                <div className="space-y-3 pt-2">
+                  <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1 break-after-avoid">
                     <h4 className="text-xs sm:text-sm">
                       {selectedSubjectKey === "bangla" ? "৪. নিচের প্রশ্নগুলোর সংক্ষেপে উত্তর দাও:" : "4. Answer the following short questions in one or two sentences:"}
                     </h4>
@@ -1277,8 +1369,8 @@ ${questionsText.trim()}
                             <div className="border-b border-dashed border-slate-400 h-4 w-full"></div>
                           </div>
                         )}
-                        {showAnswerKey && (
-                          <div className={`mt-1 text-xs text-emerald-800 ${!printTeacherCopy ? "print:hidden" : ""} bg-emerald-50 p-2 rounded-md font-medium border border-emerald-200`}>
+                        {hasAnswerRendered && (
+                          <div className={`mt-1 text-xs text-emerald-800 ${ansPrintBlock} bg-emerald-50 p-2 rounded-md font-medium border border-emerald-200`}>
                             <strong>Ans:</strong> {q.answer}
                           </div>
                         )}
@@ -1309,11 +1401,11 @@ ${questionsText.trim()}
 
           {/* ১. বহুনির্বাচনি প্রশ্ন (MCQ) */}
           {activeExam.mcq.length > 0 && (
-            <section aria-labelledby="sec-mcq" className="space-y-3 break-inside-avoid mb-6">
-              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
+            <section aria-labelledby="sec-mcq" className="space-y-3 mb-6">
+              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1 break-after-avoid">
                 <div className="flex items-center gap-2">
                   <h4 id="sec-mcq">
-                    {questionSectionCounter++}. {isEnglish ? "Choose the correct answer:" : "সঠিক উত্তরটি খাতায় লেখ:"}
+                    {fmtNum(questionSectionCounter++)}. {isEnglish ? "Choose the correct answer:" : "সঠিক উত্তরটি খাতায় লেখ:"}
                   </h4>
                   {isEditMode && (
                     <button
@@ -1326,12 +1418,12 @@ ${questionsText.trim()}
                   )}
                 </div>
                 <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
-                  {(activeExam.mcq[0]?.marks || 2)} × {activeExam.mcq.length} = {mcqMarks}
+                  {fmtNum(activeExam.mcq[0]?.marks || 2)} × {fmtNum(activeExam.mcq.length)} = {fmtNum(mcqMarks)}
                 </span>
               </div>
-              <ol className="space-y-3 pl-6 list-decimal">
+              <ol className="space-y-3 pl-6" style={listStyleObj}>
                 {activeExam.mcq.map((m, idx) => (
-                  <li key={m.id || idx} className="space-y-1 group">
+                  <li key={m.id || idx} className="space-y-1 group break-inside-avoid">
                     <div className="flex items-start justify-between gap-2">
                       {isEditMode ? (
                         <input
@@ -1413,8 +1505,8 @@ ${questionsText.trim()}
                     )}
 
                     {/* Answer Key Display */}
-                    {showAnswerKey && (
-                      <div className={`mt-1 text-xs text-emerald-700 ${!printTeacherCopy ? "print:hidden" : ""} font-bold bg-emerald-50 p-1.5 rounded-md inline-block`}>
+                    {hasAnswerRendered && (
+                      <div className={`mt-1 text-xs text-emerald-700 ${ansPrintInlineBlock} font-bold bg-emerald-50 p-1.5 rounded-md inline-block`}>
                         ✓ {isEnglish ? "Correct Ans: " : "সঠিক উত্তর: "}{m.answer}
                       </div>
                     )}
@@ -1426,11 +1518,11 @@ ${questionsText.trim()}
 
           {/* ২. শূন্যস্থান পূরণ */}
           {activeExam.fillInTheBlanks.length > 0 && (
-            <section aria-labelledby="sec-fill" className="space-y-3 break-inside-avoid mb-6">
-              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
+            <section aria-labelledby="sec-fill" className="space-y-3 mb-6">
+              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1 break-after-avoid">
                 <div className="flex items-center gap-2">
                   <h4 id="sec-fill">
-                    {questionSectionCounter++}. {isEnglish ? "Fill in the blanks with suitable words:" : isBanglaSubject && banglaFillClues.length > 0 ? "বক্স থেকে উপযুক্ত শব্দ নিয়ে শূন্যস্থান পূরণ করো:" : "উপযুক্ত শব্দ দিয়ে শূন্যস্থান পূরণ করো:"}
+                    {fmtNum(questionSectionCounter++)}. {isEnglish ? "Fill in the blanks with suitable words:" : isBanglaSubject && banglaFillClues.length > 0 ? "বক্স থেকে উপযুক্ত শব্দ নিয়ে শূন্যস্থান পূরণ করো:" : "উপযুক্ত শব্দ দিয়ে শূন্যস্থান পূরণ করো:"}
                   </h4>
                   {isEditMode && (
                     <button
@@ -1443,7 +1535,7 @@ ${questionsText.trim()}
                   )}
                 </div>
                 <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
-                  {(activeExam.fillInTheBlanks[0]?.marks || 2)} × {activeExam.fillInTheBlanks.length} = {fillMarks}
+                  {fmtNum(activeExam.fillInTheBlanks[0]?.marks || 2)} × {fmtNum(activeExam.fillInTheBlanks.length)} = {fmtNum(fillMarks)}
                 </span>
               </div>
               {isBanglaSubject && banglaFillClues.length > 0 && (
@@ -1461,9 +1553,9 @@ ${questionsText.trim()}
                   ))}
                 </div>
               )}
-              <ol className="space-y-2.5 pl-6 list-decimal">
+              <ol className="space-y-2.5 pl-6" style={listStyleObj}>
                 {activeExam.fillInTheBlanks.map((f, idx) => (
-                  <li key={f.id || idx} className="space-y-1">
+                  <li key={f.id || idx} className="space-y-1 break-inside-avoid">
                     <div className="flex items-start justify-between gap-2">
                       {isEditMode ? (
                         <input
@@ -1512,8 +1604,8 @@ ${questionsText.trim()}
                     </div>
 
                     {/* Answer Key Display */}
-                    {showAnswerKey && (
-                      <span className={`ml-2 text-xs text-emerald-700 ${!printTeacherCopy ? "print:hidden" : ""} font-bold bg-emerald-50 px-2 py-0.5 rounded-md inline-block`}>
+                    {hasAnswerRendered && (
+                      <span className={`ml-2 text-xs text-emerald-700 ${ansPrintInlineBlock} font-bold bg-emerald-50 px-2 py-0.5 rounded-md inline-block`}>
                         [ {isEnglish ? "Ans: " : "উত্তর: "}{f.answer} ]
                       </span>
                     )}
@@ -1525,11 +1617,11 @@ ${questionsText.trim()}
 
           {/* ৩. সত্য হলে 'শুদ্ধ' এবং মিথ্যা হলে 'অশুদ্ধ' নির্বাচন (NCTB 2026 Official Item) */}
           {activeExam.trueFalse && activeExam.trueFalse.length > 0 && (
-            <section aria-labelledby="sec-tf" className="space-y-3 break-inside-avoid mb-6">
-              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
+            <section aria-labelledby="sec-tf" className="space-y-3 mb-6">
+              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1 break-after-avoid">
                 <div className="flex items-center gap-2">
                   <h4 id="sec-tf">
-                    {questionSectionCounter++}. {isEnglish ? "Write 'True' for correct statement or 'False' for incorrect statement:" : "সত্য হলে 'শুদ্ধ' এবং মিথ্যা হলে 'অশুদ্ধ' লেখো:"}
+                    {fmtNum(questionSectionCounter++)}. {isEnglish ? "Write 'True' for correct statement or 'False' for incorrect statement:" : "সত্য হলে 'শুদ্ধ' এবং মিথ্যা হলে 'অশুদ্ধ' লেখো:"}
                   </h4>
                   {isEditMode && (
                     <button
@@ -1542,12 +1634,12 @@ ${questionsText.trim()}
                   )}
                 </div>
                 <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
-                  {(activeExam.trueFalse[0]?.marks || 1)} × {activeExam.trueFalse.length} = {tfMarks}
+                  {fmtNum(activeExam.trueFalse[0]?.marks || 1)} × {fmtNum(activeExam.trueFalse.length)} = {fmtNum(tfMarks)}
                 </span>
               </div>
-              <ol className="space-y-2.5 pl-6 list-decimal">
+              <ol className="space-y-2.5 pl-6" style={listStyleObj}>
                 {activeExam.trueFalse.map((tf, idx) => (
-                  <li key={tf.id || idx} className="space-y-1">
+                  <li key={tf.id || idx} className="space-y-1 break-inside-avoid">
                     <div className="flex items-start justify-between gap-2">
                       {isEditMode ? (
                         <div className="w-full flex items-center gap-2">
@@ -1587,8 +1679,8 @@ ${questionsText.trim()}
                       )}
                     </div>
 
-                    {showAnswerKey && (
-                      <span className={`text-xs text-emerald-700 ${!printTeacherCopy ? "print:hidden" : ""} font-bold bg-emerald-50 px-2 py-0.5 rounded-md inline-block`}>
+                    {hasAnswerRendered && (
+                      <span className={`text-xs text-emerald-700 ${ansPrintInlineBlock} font-bold bg-emerald-50 px-2 py-0.5 rounded-md inline-block`}>
                         [ {isEnglish ? "Ans: " : "উত্তর: "}{isEnglish ? (tf.isTrue ? "True" : "False") : (tf.isTrue ? "শুদ্ধ" : "অশুদ্ধ")} ]
                       </span>
                     )}
@@ -1600,11 +1692,11 @@ ${questionsText.trim()}
 
           {/* ৪. বাম-ডান মিলকরণ */}
           {activeExam.matching.left.length > 0 && (
-            <section aria-labelledby="sec-matching" className="space-y-3 break-inside-avoid mb-6">
-              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
+            <section aria-labelledby="sec-matching" className="space-y-3 mb-6">
+              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1 break-after-avoid">
                 <div className="flex items-center gap-2">
                   <h4 id="sec-matching">
-                    {questionSectionCounter++}. {isEnglish ? "Match the items of Column A with Column B:" : "বাম পাশের সাথে ডান পাশ মিল করো:"}
+                    {fmtNum(questionSectionCounter++)}. {isEnglish ? "Match the items of Column A with Column B:" : "বাম পাশের সাথে ডান পাশ মিল করো:"}
                   </h4>
                   {isEditMode && (
                     <button
@@ -1617,10 +1709,10 @@ ${questionsText.trim()}
                   )}
                 </div>
                 <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
-                  {activeExam.matching.left.length > 0 ? ((matchMarks / activeExam.matching.left.length) % 1 === 0 ? (matchMarks / activeExam.matching.left.length) : (matchMarks / activeExam.matching.left.length).toFixed(1)) : 1} × {activeExam.matching.left.length} = {matchMarks}
+                  {fmtNum(activeExam.matching.left.length > 0 ? ((matchMarks / activeExam.matching.left.length) % 1 === 0 ? (matchMarks / activeExam.matching.left.length) : (matchMarks / activeExam.matching.left.length).toFixed(1)) : 1)} × {fmtNum(activeExam.matching.left.length)} = {fmtNum(matchMarks)}
                 </span>
               </div>
-              <div className="overflow-x-auto no-scrollbar">
+              <div className="overflow-x-auto no-scrollbar break-inside-avoid">
                 <table className="w-full text-left text-xs sm:text-sm border border-slate-300">
                   <caption className="sr-only">বাম-ডান মিলকরণ ছক</caption>
                   <thead className="bg-slate-100 border-b border-slate-300">
@@ -1642,7 +1734,7 @@ ${questionsText.trim()}
                               className="w-full text-xs p-1 border border-slate-300 rounded bg-white"
                             />
                           ) : (
-                            <span>({idx + 1}) {lItem}</span>
+                            <span>({fmtNum(idx + 1)}) {lItem}</span>
                           )}
                         </td>
                         <td className="p-2">
@@ -1685,8 +1777,8 @@ ${questionsText.trim()}
                   ))}
                 </div>
               )}
-              {showAnswerKey && (
-                <div className={`mt-2 p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 ${!printTeacherCopy ? "print:hidden" : ""}`}>
+              {hasAnswerRendered && (
+                <div className={`mt-2 p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 ${ansPrintBlock}`}>
                   <p className="font-bold mb-1">💡 {isEnglish ? "Matching Answer Key:" : "মিলকরণের সঠিক উত্তর:"}</p>
                   <div className="flex flex-wrap gap-2">
                     {(activeExam.matching.answers && activeExam.matching.answers.length > 0
@@ -1705,11 +1797,11 @@ ${questionsText.trim()}
 
           {/* ৪. শব্দার্থ (যদি থাকে) */}
           {activeExam.wordMeaning && activeExam.wordMeaning.length > 0 && (
-            <section aria-labelledby="sec-words" className="space-y-3 break-inside-avoid mb-6">
-              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
+            <section aria-labelledby="sec-words" className="space-y-3 mb-6">
+              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1 break-after-avoid">
                 <div className="flex items-center gap-2">
                   <h4 id="sec-words">
-                    {questionSectionCounter++}. {isEnglish ? "Write the Bengali meanings of the following words:" : "নিচের শব্দগুলোর অর্থ লেখো:"}
+                    {fmtNum(questionSectionCounter++)}. {isEnglish ? "Write the Bengali meanings of the following words:" : "নিচের শব্দগুলোর অর্থ লেখো:"}
                   </h4>
                   {isEditMode && (
                     <button
@@ -1722,12 +1814,12 @@ ${questionsText.trim()}
                   )}
                 </div>
                 <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
-                  {(activeExam.wordMeaning[0]?.marks || 2)} × {activeExam.wordMeaning.length} = {wordMarks}
+                  {fmtNum(activeExam.wordMeaning[0]?.marks || 2)} × {fmtNum(activeExam.wordMeaning.length)} = {fmtNum(wordMarks)}
                 </span>
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                 {activeExam.wordMeaning.map((w, idx) => (
-                  <div key={w.id || idx} className="p-2.5 rounded-lg border border-slate-200 bg-slate-50/50 space-y-1">
+                  <div key={w.id || idx} className="p-2.5 rounded-lg border border-slate-200 bg-slate-50/50 space-y-1 break-inside-avoid">
                     <div className="flex items-center justify-between">
                       {isEditMode ? (
                         <input
@@ -1737,7 +1829,7 @@ ${questionsText.trim()}
                           className="w-full text-xs font-bold p-1 border border-slate-300 rounded bg-white"
                         />
                       ) : (
-                        <p className="font-bold text-slate-800">({idx + 1}) {w.word}</p>
+                        <p className="font-bold text-slate-800">({fmtNum(idx + 1)}) {w.word}</p>
                       )}
 
                       {isEditMode && (
@@ -1757,8 +1849,8 @@ ${questionsText.trim()}
                       <div className="border-b border-dashed border-slate-400 h-4 w-full mt-1"></div>
                     )}
 
-                    {showAnswerKey && (
-                      <p className="text-xs text-emerald-700 font-semibold mt-1">
+                    {hasAnswerRendered && (
+                      <p className={`text-xs text-emerald-700 font-semibold mt-1 ${ansPrintBlock}`}>
                         {isEnglish ? "Meaning: " : "অর্থ: "}{w.meaning}
                       </p>
                     )}
@@ -1770,10 +1862,10 @@ ${questionsText.trim()}
 
           {/* ৫. যুক্তবর্ণ ভেঙে বাক্য গঠন (যদি থাকে) */}
           {activeExam.yuktaborno && activeExam.yuktaborno.length > 0 && (
-            <section aria-labelledby="sec-yukta" className="space-y-3 break-inside-avoid mb-6">
-              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
+            <section aria-labelledby="sec-yukta" className="space-y-3 mb-6">
+              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1 break-after-avoid">
                 <div className="flex items-center gap-2">
-                  <h4 id="sec-yukta">{questionSectionCounter++}. যুক্তবর্ণ ভেঙে শব্দ ও বাক্যে প্রয়োগ করো:</h4>
+                  <h4 id="sec-yukta">{fmtNum(questionSectionCounter++)}. যুক্তবর্ণ ভেঙে শব্দ ও বাক্যে প্রয়োগ করো:</h4>
                   {isEditMode && (
                     <button
                       type="button"
@@ -1785,12 +1877,12 @@ ${questionsText.trim()}
                   )}
                 </div>
                 <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
-                  {(activeExam.yuktaborno[0]?.marks || 3)} × {activeExam.yuktaborno.length} = {yuktaMarks}
+                  {fmtNum(activeExam.yuktaborno[0]?.marks || 3)} × {fmtNum(activeExam.yuktaborno.length)} = {fmtNum(yuktaMarks)}
                 </span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {activeExam.yuktaborno.map((y, idx) => (
-                  <div key={y.id || idx} className="p-3 rounded-lg border border-slate-200 bg-slate-50/50 space-y-1">
+                  <div key={y.id || idx} className="p-3 rounded-lg border border-slate-200 bg-slate-50/50 space-y-1 break-inside-avoid">
                     <div className="flex items-center justify-between">
                       {isEditMode ? (
                         <input
@@ -1800,7 +1892,7 @@ ${questionsText.trim()}
                           className="w-20 text-sm font-bold p-1 border border-slate-300 rounded bg-white text-sky-800"
                         />
                       ) : (
-                        <p className="font-bold text-base text-sky-800">({idx + 1}) {y.cluster}</p>
+                        <p className="font-bold text-base text-sky-800">({fmtNum(idx + 1)}) {y.cluster}</p>
                       )}
 
                       {isEditMode && (
@@ -1823,8 +1915,8 @@ ${questionsText.trim()}
                       </div>
                     )}
 
-                    {showAnswerKey && (
-                      <div className="text-xs text-emerald-800 space-y-0.5 pt-1">
+                    {hasAnswerRendered && (
+                      <div className={`text-xs text-emerald-800 space-y-0.5 pt-1 ${ansPrintBlock}`}>
                         <p><strong>ভাঙলে হয়:</strong> {y.breakdown}</p>
                         <p><strong>শব্দ:</strong> {y.word}</p>
                         <p><strong>বাক্য:</strong> {y.sentence}</p>
@@ -1838,28 +1930,28 @@ ${questionsText.trim()}
 
           {/* ৬. Rearrange / বাক্য পুনর্বিন্যাস (যদি থাকে) */}
           {activeExam.rearrange && activeExam.rearrange.length > 0 && (
-            <section aria-labelledby="sec-rearrange" className="space-y-3 break-inside-avoid mb-6">
-              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
+            <section aria-labelledby="sec-rearrange" className="space-y-3 mb-6">
+              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1 break-after-avoid">
                 <div className="flex items-center gap-2">
                   <h4 id="sec-rearrange">
-                    {questionSectionCounter++}. {isEnglish ? "Rearrange the words in correct order to make meaningful sentences:" : "এলোমেলো শব্দগুলো সাজিয়ে অর্থপূর্ণ বাক্য তৈরি করো:"}
+                    {fmtNum(questionSectionCounter++)}. {isEnglish ? "Rearrange the words in correct order to make meaningful sentences:" : "এলোমেলো শব্দগুলো সাজিয়ে অর্থপূর্ণ বাক্য তৈরি করো:"}
                   </h4>
                 </div>
                 <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
-                  {(activeExam.rearrange[0]?.marks || 1)} × {activeExam.rearrange.length} = {rearrangeMarks}
+                  {fmtNum(activeExam.rearrange[0]?.marks || 1)} × {fmtNum(activeExam.rearrange.length)} = {fmtNum(rearrangeMarks)}
                 </span>
               </div>
               <div className="space-y-2.5">
                 {activeExam.rearrange.map((r, idx) => (
                   <div key={r.id || idx} className="p-2.5 rounded-lg border border-slate-200 bg-slate-50/50 flex flex-col gap-1">
                     <p className="font-semibold text-slate-800 text-sm">
-                      ({idx + 1}) <span className="font-mono bg-white px-2 py-0.5 rounded border border-slate-300 text-slate-700">{r.jumbled}</span>
+                      ({fmtNum(idx + 1)}) <span className="font-mono bg-white px-2 py-0.5 rounded border border-slate-300 text-slate-700">{r.jumbled}</span>
                     </p>
                     {paperMode === "worksheet" && (
                       <div className="border-b border-dashed border-slate-400 h-5 w-full mt-1"></div>
                     )}
-                    {showAnswerKey && (
-                      <p className="text-xs text-emerald-700 font-bold mt-0.5">
+                    {hasAnswerRendered && (
+                      <p className={`text-xs text-emerald-700 font-bold mt-0.5 ${ansPrintBlock}`}>
                         সঠিক বাক্য: {r.correct}
                       </p>
                     )}
@@ -1871,26 +1963,26 @@ ${questionsText.trim()}
 
           {/* ৭. বিপরীত শব্দ লিখন (যদি থাকে) */}
           {activeExam.oppositeWords && activeExam.oppositeWords.length > 0 && (
-            <section aria-labelledby="sec-opposite" className="space-y-3 break-inside-avoid mb-6">
-              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
+            <section aria-labelledby="sec-opposite" className="space-y-3 mb-6">
+              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1 break-after-avoid">
                 <div className="flex items-center gap-2">
                   <h4 id="sec-opposite">
-                    {questionSectionCounter++}. {isEnglish ? "Write the opposite words for the following:" : "প্রদত্ত শব্দগুলোর বিপরীত শব্দ লেখো:"}
+                    {fmtNum(questionSectionCounter++)}. {isEnglish ? "Write the opposite words for the following:" : "প্রদত্ত শব্দগুলোর বিপরীত শব্দ লেখো:"}
                   </h4>
                 </div>
                 <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
-                  {(activeExam.oppositeWords[0]?.marks || 1)} × {activeExam.oppositeWords.length} = {oppositeMarks}
+                  {fmtNum(activeExam.oppositeWords[0]?.marks || 1)} × {fmtNum(activeExam.oppositeWords.length)} = {fmtNum(oppositeMarks)}
                 </span>
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                 {activeExam.oppositeWords.map((ow, idx) => (
-                  <div key={ow.id || idx} className="p-2.5 rounded-lg border border-slate-200 bg-slate-50/50 space-y-1">
-                    <p className="font-bold text-slate-800">({idx + 1}) {ow.word}</p>
+                  <div key={ow.id || idx} className="p-2.5 rounded-lg border border-slate-200 bg-slate-50/50 space-y-1 break-inside-avoid">
+                    <p className="font-bold text-slate-800">({fmtNum(idx + 1)}) {ow.word}</p>
                     {paperMode === "worksheet" && (
                       <div className="border-b border-dashed border-slate-400 h-4 w-full mt-1"></div>
                     )}
-                    {showAnswerKey && (
-                      <p className="text-xs text-emerald-700 font-semibold mt-1">
+                    {hasAnswerRendered && (
+                      <p className={`text-xs text-emerald-700 font-semibold mt-1 ${ansPrintBlock}`}>
                         বিপরীত: {ow.opposite}
                       </p>
                     )}
@@ -1905,11 +1997,11 @@ ${questionsText.trim()}
 
           {/* ৬. সংক্ষিপ্ত প্রশ্ন */}
           {activeExam.shortQuestions.length > 0 && (
-            <section aria-labelledby="sec-short" className="space-y-3 break-inside-avoid mb-6">
-              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
+            <section aria-labelledby="sec-short" className="space-y-3 mb-6">
+              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1 break-after-avoid">
                 <div className="flex items-center gap-2">
                   <h4 id="sec-short">
-                    {questionSectionCounter++}. {isEnglish ? "Answer the following short questions:" : "সংক্ষিপ্ত প্রশ্নের উত্তর দাও:"}
+                    {fmtNum(questionSectionCounter++)}. {isEnglish ? "Answer the following short questions:" : "সংক্ষিপ্ত প্রশ্নের উত্তর দাও:"}
                   </h4>
                   {isEditMode && (
                     <button
@@ -1922,10 +2014,10 @@ ${questionsText.trim()}
                   )}
                 </div>
                 <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
-                  {(activeExam.shortQuestions[0]?.marks || 3)} × {activeExam.shortQuestions.length} = {shortMarks}
+                  {fmtNum(activeExam.shortQuestions[0]?.marks || 3)} × {fmtNum(activeExam.shortQuestions.length)} = {fmtNum(shortMarks)}
                 </span>
               </div>
-              <ol className="space-y-3 pl-6 list-decimal">
+              <ol className="space-y-3 pl-6" style={listStyleObj}>
                 {activeExam.shortQuestions.map((q, idx) => (
                   <li key={q.id || idx} className="space-y-1 break-inside-avoid">
                     <div className="flex items-start justify-between gap-2">
@@ -1986,8 +2078,8 @@ ${questionsText.trim()}
                     )}
 
                     {/* Answer Key Display */}
-                    {showAnswerKey && (
-                      <p className={`text-xs text-emerald-800 ${!printTeacherCopy ? "print:hidden" : ""} bg-emerald-50 p-2 rounded-md font-medium leading-relaxed`}>
+                    {hasAnswerRendered && (
+                      <p className={`text-xs text-emerald-800 ${ansPrintBlock} bg-emerald-50 p-2 rounded-md font-medium leading-relaxed`}>
                         💡 {isEnglish ? "Sample Answer: " : "নমুনা উত্তর: "}{q.answer}
                       </p>
                     )}
@@ -1999,11 +2091,11 @@ ${questionsText.trim()}
 
           {/* ৭. বর্ণনামূলক প্রশ্ন */}
           {activeExam.broadQuestions.length > 0 && (
-            <section aria-labelledby="sec-broad" className="space-y-3 break-inside-avoid mb-6">
-              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
+            <section aria-labelledby="sec-broad" className="space-y-3 mb-6">
+              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1 break-after-avoid">
                 <div className="flex items-center gap-2">
                   <h4 id="sec-broad">
-                    {questionSectionCounter++}. {isEnglish ? "Answer the following questions / Good handwriting:" : "সমস্যা সমাধান ও বর্ণনামূলক প্রশ্ন:"}
+                    {fmtNum(questionSectionCounter++)}. {isEnglish ? "Answer the following questions / Good handwriting:" : "সমস্যা সমাধান ও বর্ণনামূলক প্রশ্ন:"}
                   </h4>
                   {isEditMode && (
                     <button
@@ -2016,10 +2108,10 @@ ${questionsText.trim()}
                   )}
                 </div>
                 <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
-                  {(activeExam.broadQuestions[0]?.marks || 5)} × {activeExam.broadQuestions.length} = {broadMarks}
+                  {fmtNum(activeExam.broadQuestions[0]?.marks || 5)} × {fmtNum(activeExam.broadQuestions.length)} = {fmtNum(broadMarks)}
                 </span>
               </div>
-              <ol className="space-y-3 pl-6 list-decimal">
+              <ol className="space-y-3 pl-6" style={listStyleObj}>
                 {activeExam.broadQuestions.map((b, idx) => (
                   <li key={b.id || idx} className="space-y-1 break-inside-avoid">
                     <div className="flex items-start justify-between gap-2">
@@ -2031,7 +2123,7 @@ ${questionsText.trim()}
                           className="w-full text-xs sm:text-sm font-semibold p-1 border border-sky-300 rounded bg-sky-50/40 leading-relaxed"
                         />
                       ) : (
-                        <p className="font-semibold leading-relaxed">{b.question}</p>
+                        <p className="font-semibold leading-relaxed whitespace-pre-line">{b.question}</p>
                       )}
 
                       {isEditMode && (
@@ -2088,8 +2180,8 @@ ${questionsText.trim()}
                     )}
 
                     {/* Answer Key Display */}
-                    {showAnswerKey && (
-                      <p className={`text-xs text-emerald-800 ${!printTeacherCopy ? "print:hidden" : ""} bg-emerald-50 p-2.5 rounded-md font-medium leading-relaxed`}>
+                    {hasAnswerRendered && (
+                      <p className={`text-xs text-emerald-800 ${ansPrintBlock} bg-emerald-50 p-2.5 rounded-md font-medium leading-relaxed whitespace-pre-line`}>
                         💡 {isEnglish ? "Detailed Answer: " : "বিস্তারিত নমুনা উত্তর: "}{b.answer}
                       </p>
                     )}
@@ -2101,19 +2193,19 @@ ${questionsText.trim()}
 
           {/* এক কথায় প্রকাশ */}
           {activeExam.oneWord && activeExam.oneWord.length > 0 && (
-            <section aria-labelledby="sec-oneword" className="space-y-3 break-inside-avoid mb-6">
-              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
-                <h4 id="sec-oneword">{questionSectionCounter++}. {isEnglish ? "Write in one word for the following phrases:" : "এক কথায় প্রকাশ করো:"}</h4>
+            <section aria-labelledby="sec-oneword" className="space-y-3 mb-6">
+              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1 break-after-avoid">
+                <h4 id="sec-oneword">{fmtNum(questionSectionCounter++)}. {isEnglish ? "Write in one word for the following phrases:" : "এক কথায় প্রকাশ করো:"}</h4>
                 <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
-                  {(activeExam.oneWord[0]?.marks || 1)} × {activeExam.oneWord.length} = {oneWordMarks}
+                  {fmtNum(activeExam.oneWord[0]?.marks || 1)} × {fmtNum(activeExam.oneWord.length)} = {fmtNum(oneWordMarks)}
                 </span>
               </div>
-              <ol className="space-y-2.5 pl-6 list-decimal">
+              <ol className="space-y-2.5 pl-6" style={listStyleObj}>
                 {activeExam.oneWord.map((ow, idx) => (
-                  <li key={ow.id || idx} className="space-y-1">
+                  <li key={ow.id || idx} className="space-y-1 break-inside-avoid">
                     <p className="font-semibold text-slate-800">{ow.phrase}</p>
                     {paperMode === "worksheet" && <div className="border-b border-dashed border-slate-400 h-4 w-48 mt-1"></div>}
-                    {showAnswerKey && <p className="text-xs text-emerald-700 font-bold">উত্তর: {ow.answer}</p>}
+                    {hasAnswerRendered && <p className={`text-xs text-emerald-700 font-bold ${ansPrintBlock}`}>উত্তর: {ow.answer}</p>}
                   </li>
                 ))}
               </ol>
@@ -2122,19 +2214,19 @@ ${questionsText.trim()}
 
           {/* সমার্থক শব্দ */}
           {activeExam.synonyms && activeExam.synonyms.length > 0 && (
-            <section aria-labelledby="sec-synonyms" className="space-y-3 break-inside-avoid mb-6">
-              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
-                <h4 id="sec-synonyms">{questionSectionCounter++}. {isEnglish ? "Write a synonym for each word:" : "প্রদত্ত শব্দগুলোর সমার্থক শব্দ লেখো:"}</h4>
+            <section aria-labelledby="sec-synonyms" className="space-y-3 mb-6">
+              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1 break-after-avoid">
+                <h4 id="sec-synonyms">{fmtNum(questionSectionCounter++)}. {isEnglish ? "Write a synonym for each word:" : "প্রদত্ত শব্দগুলোর সমার্থক শব্দ লেখো:"}</h4>
                 <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
-                  {(activeExam.synonyms[0]?.marks || 1)} × {activeExam.synonyms.length} = {synonymMarks}
+                  {fmtNum(activeExam.synonyms[0]?.marks || 1)} × {fmtNum(activeExam.synonyms.length)} = {fmtNum(synonymMarks)}
                 </span>
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                 {activeExam.synonyms.map((sy, idx) => (
-                  <div key={sy.id || idx} className="p-2.5 rounded-lg border border-slate-200 bg-slate-50/50 space-y-1">
-                    <p className="font-bold text-slate-800">({idx + 1}) {sy.word}</p>
+                  <div key={sy.id || idx} className="p-2.5 rounded-lg border border-slate-200 bg-slate-50/50 space-y-1 break-inside-avoid">
+                    <p className="font-bold text-slate-800">({fmtNum(idx + 1)}) {sy.word}</p>
                     {paperMode === "worksheet" && <div className="border-b border-dashed border-slate-400 h-4 w-full mt-1"></div>}
-                    {showAnswerKey && <p className="text-xs text-emerald-700 font-bold">সমার্থক: {sy.answer}</p>}
+                    {hasAnswerRendered && <p className={`text-xs text-emerald-700 font-bold ${ansPrintBlock}`}>সমার্থক: {sy.answer}</p>}
                   </div>
                 ))}
               </div>
@@ -2143,16 +2235,16 @@ ${questionsText.trim()}
 
           {/* যতিচিহ্ন / বিরামচিহ্ন ও ক্যাপিটালাইজেশন */}
           {activeExam.punctuation && activeExam.punctuation.length > 0 && (
-            <section aria-labelledby="sec-punctuation" className="space-y-3 break-inside-avoid mb-6">
-              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
-                <h4 id="sec-punctuation">{questionSectionCounter++}. {isEnglish ? "Rewrite the sentences using capital letters and correct punctuation marks:" : "সঠিক বিরামচিহ্ন (যতিচিহ্ন) ব্যবহার করে বাক্য বা অনুচ্ছেদটি পুনরায় লেখো:"}</h4>
+            <section aria-labelledby="sec-punctuation" className="space-y-3 mb-6">
+              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1 break-after-avoid">
+                <h4 id="sec-punctuation">{fmtNum(questionSectionCounter++)}. {isEnglish ? "Rewrite the sentences using capital letters and correct punctuation marks:" : "সঠিক বিরামচিহ্ন (যতিচিহ্ন) ব্যবহার করে বাক্য বা অনুচ্ছেদটি পুনরায় লেখো:"}</h4>
                 <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
-                  {(activeExam.punctuation[0]?.marks || 1)} × {activeExam.punctuation.length} = {puncMarks}
+                  {fmtNum(activeExam.punctuation[0]?.marks || 1)} × {fmtNum(activeExam.punctuation.length)} = {fmtNum(puncMarks)}
                 </span>
               </div>
-              <ol className="space-y-3 pl-6 list-decimal">
+              <ol className="space-y-3 pl-6" style={listStyleObj}>
                 {activeExam.punctuation.map((p, idx) => (
-                  <li key={p.id || idx} className="space-y-1.5">
+                  <li key={p.id || idx} className="space-y-1.5 break-inside-avoid">
                     <p
                       className={
                         isEnglish
@@ -2169,8 +2261,8 @@ ${questionsText.trim()}
                         ))}
                       </div>
                     )}
-                    {showAnswerKey && (
-                      <p className="text-xs text-emerald-700 font-bold mt-1 leading-relaxed whitespace-pre-line">
+                    {hasAnswerRendered && (
+                      <p className={`text-xs text-emerald-700 font-bold mt-1 leading-relaxed whitespace-pre-line ${ansPrintBlock}`}>
                         সঠিক: {p.punctuated}
                       </p>
                     )}
@@ -2182,19 +2274,19 @@ ${questionsText.trim()}
 
           {/* Wh-Questions */}
           {activeExam.whQuestions && activeExam.whQuestions.length > 0 && (
-            <section aria-labelledby="sec-wh" className="space-y-3 break-inside-avoid mb-6">
-              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
-                <h4 id="sec-wh">{questionSectionCounter++}. Make Wh-questions from the given sentences with the underlined words:</h4>
+            <section aria-labelledby="sec-wh" className="space-y-3 mb-6">
+              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1 break-after-avoid">
+                <h4 id="sec-wh">{fmtNum(questionSectionCounter++)}. Make Wh-questions from the given sentences with the underlined words:</h4>
                 <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
-                  {(activeExam.whQuestions[0]?.marks || 2)} × {activeExam.whQuestions.length} = {whMarks}
+                  {fmtNum(activeExam.whQuestions[0]?.marks || 2)} × {fmtNum(activeExam.whQuestions.length)} = {fmtNum(whMarks)}
                 </span>
               </div>
-              <ol className="space-y-3 pl-6 list-decimal">
+              <ol className="space-y-3 pl-6" style={listStyleObj}>
                 {activeExam.whQuestions.map((w, idx) => (
-                  <li key={w.id || idx} className="space-y-1">
+                  <li key={w.id || idx} className="space-y-1 break-inside-avoid">
                     <p className="font-semibold text-slate-800">{w.statement}</p>
                     {paperMode === "worksheet" && <div className="border-b border-dashed border-slate-400 h-5 w-full mt-1"></div>}
-                    {showAnswerKey && <p className="text-xs text-emerald-700 font-bold mt-1">প্রশ্ন: {w.expectedQuestion}</p>}
+                    {hasAnswerRendered && <p className={`text-xs text-emerald-700 font-bold mt-1 ${ansPrintBlock}`}>প্রশ্ন: {w.expectedQuestion}</p>}
                   </li>
                 ))}
               </ol>
@@ -2203,19 +2295,19 @@ ${questionsText.trim()}
 
           {/* অনুবাদ */}
           {activeExam.translation && activeExam.translation.length > 0 && (
-            <section aria-labelledby="sec-translation" className="space-y-3 break-inside-avoid mb-6">
-              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
-                <h4 id="sec-translation">{questionSectionCounter++}. {isEnglish ? "Translate the sentences into English / Bengali:" : "বাক্যগুলোর অনুবাদ লেখো:"}</h4>
+            <section aria-labelledby="sec-translation" className="space-y-3 mb-6">
+              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1 break-after-avoid">
+                <h4 id="sec-translation">{fmtNum(questionSectionCounter++)}. {isEnglish ? "Translate the sentences into English / Bengali:" : "বাক্যগুলোর অনুবাদ লেখো:"}</h4>
                 <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
-                  {(activeExam.translation[0]?.marks || 2)} × {activeExam.translation.length} = {transMarks}
+                  {fmtNum(activeExam.translation[0]?.marks || 2)} × {fmtNum(activeExam.translation.length)} = {fmtNum(transMarks)}
                 </span>
               </div>
-              <ol className="space-y-2.5 pl-6 list-decimal">
+              <ol className="space-y-2.5 pl-6" style={listStyleObj}>
                 {activeExam.translation.map((t, idx) => (
-                  <li key={t.id || idx} className="space-y-1">
+                  <li key={t.id || idx} className="space-y-1 break-inside-avoid">
                     <p className="font-semibold text-slate-800">{t.source}</p>
                     {paperMode === "worksheet" && <div className="border-b border-dashed border-slate-400 h-5 w-full mt-1"></div>}
-                    {showAnswerKey && <p className="text-xs text-emerald-700 font-bold mt-1">অনুবাদ: {t.target}</p>}
+                    {hasAnswerRendered && <p className={`text-xs text-emerald-700 font-bold mt-1 ${ansPrintBlock}`}>অনুবাদ: {t.target}</p>}
                   </li>
                 ))}
               </ol>
@@ -2224,19 +2316,19 @@ ${questionsText.trim()}
 
           {/* বানান শুদ্ধিকরণ */}
           {activeExam.spelling && activeExam.spelling.length > 0 && (
-            <section aria-labelledby="sec-spelling" className="space-y-3 break-inside-avoid mb-6">
-              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
-                <h4 id="sec-spelling">{questionSectionCounter++}. {isEnglish ? "Identify or correct the spelling errors:" : "সঠিক বানানটি চিহ্নিত করো বা শুদ্ধ করে লেখো:"}</h4>
+            <section aria-labelledby="sec-spelling" className="space-y-3 mb-6">
+              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1 break-after-avoid">
+                <h4 id="sec-spelling">{fmtNum(questionSectionCounter++)}. {isEnglish ? "Identify or correct the spelling errors:" : "সঠিক বানানটি চিহ্নিত করো বা শুদ্ধ করে লেখো:"}</h4>
                 <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
-                  {(activeExam.spelling[0]?.marks || 1)} × {activeExam.spelling.length} = {spellMarks}
+                  {fmtNum(activeExam.spelling[0]?.marks || 1)} × {fmtNum(activeExam.spelling.length)} = {fmtNum(spellMarks)}
                 </span>
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                 {activeExam.spelling.map((sp, idx) => (
-                  <div key={sp.id || idx} className="p-2.5 rounded-lg border border-slate-200 bg-slate-50/50 space-y-1">
-                    <p className="font-semibold text-rose-700">({idx + 1}) {sp.incorrect} ❌</p>
+                  <div key={sp.id || idx} className="p-2.5 rounded-lg border border-slate-200 bg-slate-50/50 space-y-1 break-inside-avoid">
+                    <p className="font-semibold text-rose-700">({fmtNum(idx + 1)}) {sp.incorrect} ❌</p>
                     {paperMode === "worksheet" && <div className="border-b border-dashed border-slate-400 h-4 w-full mt-1"></div>}
-                    {showAnswerKey && <p className="text-xs text-emerald-700 font-bold">শুদ্ধ: {sp.correct} ✅</p>}
+                    {hasAnswerRendered && <p className={`text-xs text-emerald-700 font-bold ${ansPrintBlock}`}>শুদ্ধ: {sp.correct} ✅</p>}
                   </div>
                 ))}
               </div>
@@ -2245,25 +2337,32 @@ ${questionsText.trim()}
 
           {/* সংলাপ পূরণ */}
           {activeExam.dialogue && activeExam.dialogue.length > 0 && (
-            <section aria-labelledby="sec-dialogue" className="space-y-3 break-inside-avoid mb-6">
-              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
-                <h4 id="sec-dialogue">{questionSectionCounter++}. {isEnglish ? "Complete the conversation:" : "কথোপকথনটির খালি অংশ পূরণ করো:"}</h4>
+            <section aria-labelledby="sec-dialogue" className="space-y-3 mb-6">
+              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1 break-after-avoid">
+                <h4 id="sec-dialogue">{fmtNum(questionSectionCounter++)}. {isEnglish ? "Complete the conversation:" : "কথোপকথনটির খালি অংশ পূরণ করো:"}</h4>
                 <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
-                  {(activeExam.dialogue[0]?.marks || 5)} × {activeExam.dialogue.length} = {dialMarks}
+                  {fmtNum(activeExam.dialogue[0]?.marks || 5)} × {fmtNum(activeExam.dialogue.length)} = {fmtNum(dialMarks)}
                 </span>
               </div>
               {activeExam.dialogue.map((d, idx) => (
-                <div key={d.id || idx} className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2">
+                <div key={d.id || idx} className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2 break-inside-avoid">
                   {d.context && <p className="text-xs text-slate-500 italic mb-1">({d.context})</p>}
                   <div className="space-y-1.5 pl-2 border-l-2 border-sky-400">
                     {d.conversation.map((line, li) => (
                       <p key={li} className="text-xs sm:text-sm font-medium">
                         <strong>{line.speaker}:</strong>{" "}
-                        {line.isBlank
-                          ? showAnswerKey
-                            ? <span className="text-emerald-700 font-bold underline decoration-dotted">{line.text}</span>
-                            : (paperMode === "worksheet" ? "________________________________" : "[ . . . . . . . . . . . . . . . . . ]")
-                          : line.text}
+                        {line.isBlank ? (
+                          <>
+                            {hasAnswerRendered && (
+                              <span className={`text-emerald-700 font-bold underline decoration-dotted ${ansPrintInline}`}>
+                                {line.text}
+                              </span>
+                            )}
+                            <span className={showAnswerKey ? (printTeacherCopy ? "hidden" : "hidden print:inline") : (printTeacherCopy ? "print:hidden" : "")}>
+                              {paperMode === "worksheet" ? "________________________________" : "[ . . . . . . . . . . . . . . . . . ]"}
+                            </span>
+                          </>
+                        ) : line.text}
                       </p>
                     ))}
                   </div>
@@ -2274,23 +2373,25 @@ ${questionsText.trim()}
 
           {/* ফরম ও কার্ড পূরণ */}
           {activeExam.formFillup && activeExam.formFillup.length > 0 && (
-            <section aria-labelledby="sec-form" className="space-y-3 break-inside-avoid mb-6">
-              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
-                <h4 id="sec-form">{questionSectionCounter++}. {isEnglish ? "Fill in the following card/form:" : "প্রদত্ত তথ্যের আলোকে ফরমটি পূরণ করো:"}</h4>
+            <section aria-labelledby="sec-form" className="space-y-3 mb-6">
+              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1 break-after-avoid">
+                <h4 id="sec-form">{fmtNum(questionSectionCounter++)}. {isEnglish ? "Fill in the following card/form:" : "প্রদত্ত তথ্যের আলোকে ফরমটি পূরণ করো:"}</h4>
                 <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
-                  {(activeExam.formFillup[0]?.marks || 5)} × {activeExam.formFillup.length} = {formMarks}
+                  {fmtNum(activeExam.formFillup[0]?.marks || 5)} × {fmtNum(activeExam.formFillup.length)} = {fmtNum(formMarks)}
                 </span>
               </div>
               {activeExam.formFillup.map((f, idx) => (
-                <div key={f.id || idx} className="p-4 rounded-xl border-2 border-slate-300 bg-white max-w-md mx-auto space-y-3">
+                <div key={f.id || idx} className="p-4 rounded-xl border-2 border-slate-300 bg-white max-w-md mx-auto space-y-3 break-inside-avoid">
                   <h5 className="font-black text-sm text-center border-b pb-2 text-slate-800">{f.formTitle}</h5>
                   <div className="space-y-2.5 text-xs sm:text-sm">
                     {f.fields.map((field, fi) => (
                       <div key={fi} className="flex items-center gap-2">
                         <span className="w-36 shrink-0 font-bold text-slate-700">{field.label}:</span>
                         <div className="flex-1 border-b border-dashed border-slate-400 min-h-[20px] flex items-end pb-0.5">
-                          {showAnswerKey && (field.value || field.placeholder) && (
-                            <span className="text-xs font-semibold text-emerald-700">{field.value || field.placeholder}</span>
+                          {hasAnswerRendered && (field.value || field.placeholder) && (
+                            <span className={`text-xs font-semibold text-emerald-700 ${ansPrintInline}`}>
+                              {field.value || field.placeholder}
+                            </span>
                           )}
                         </div>
                       </div>
@@ -2303,21 +2404,21 @@ ${questionsText.trim()}
 
           {/* মুখে মুখে গণনা / সংক্ষেপে উত্তর */}
           {activeExam.mentalMath && activeExam.mentalMath.length > 0 && (
-            <section aria-labelledby="sec-mental" className="space-y-3 break-inside-avoid mb-6">
-              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
-                <h4 id="sec-mental">{questionSectionCounter++}. সংক্ষেপে উত্তর দাও / মুখে মুখে গণনা করো:</h4>
+            <section aria-labelledby="sec-mental" className="space-y-3 mb-6">
+              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1 break-after-avoid">
+                <h4 id="sec-mental">{fmtNum(questionSectionCounter++)}. সংক্ষেপে উত্তর দাও / মুখে মুখে গণনা করো:</h4>
                 <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
-                  {(activeExam.mentalMath[0]?.marks || 1)} × {activeExam.mentalMath.length} = {mentalMarks}
+                  {fmtNum(activeExam.mentalMath[0]?.marks || 1)} × {fmtNum(activeExam.mentalMath.length)} = {fmtNum(mentalMarks)}
                 </span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {activeExam.mentalMath.map((mm, idx) => (
-                  <div key={mm.id || idx} className="p-2.5 rounded-lg border border-slate-200 bg-slate-50/50 flex items-center justify-between">
-                    <span className="font-bold text-slate-800 text-sm">({idx + 1}) {mm.problem}</span>
+                  <div key={mm.id || idx} className="p-2.5 rounded-lg border border-slate-200 bg-slate-50/50 flex items-center justify-between break-inside-avoid">
+                    <span className="font-bold text-slate-800 text-sm">({fmtNum(idx + 1)}) {mm.problem}</span>
                     {paperMode === "worksheet" ? (
                       <div className="w-20 h-7 border border-slate-300 rounded bg-white"></div>
                     ) : null}
-                    {showAnswerKey && <span className="text-xs font-black text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded">{mm.answer}</span>}
+                    {hasAnswerRendered && <span className={`text-xs font-black text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded ${ansPrintInlineBlock}`}>{mm.answer}</span>}
                   </div>
                 ))}
               </div>
@@ -2326,19 +2427,19 @@ ${questionsText.trim()}
 
           {/* সম্পর্ক প্রতীক বসাও */}
           {activeExam.relationSymbols && activeExam.relationSymbols.length > 0 && (
-            <section aria-labelledby="sec-rel" className="space-y-3 break-inside-avoid mb-6">
-              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
-                <h4 id="sec-rel">{questionSectionCounter++}. খালি ঘরে সঠিক সম্পর্ক প্রতীক (&lt;, &gt; বা =) বসাও:</h4>
+            <section aria-labelledby="sec-rel" className="space-y-3 mb-6">
+              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1 break-after-avoid">
+                <h4 id="sec-rel">{fmtNum(questionSectionCounter++)}. খালি ঘরে সঠিক সম্পর্ক প্রতীক (&lt;, &gt; বা =) বসাও:</h4>
                 <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
-                  {(activeExam.relationSymbols[0]?.marks || 1)} × {activeExam.relationSymbols.length} = {relationMarks}
+                  {fmtNum(activeExam.relationSymbols[0]?.marks || 1)} × {fmtNum(activeExam.relationSymbols.length)} = {fmtNum(relationMarks)}
                 </span>
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                 {activeExam.relationSymbols.map((rs, idx) => (
-                  <div key={rs.id || idx} className="p-2.5 rounded-lg border border-slate-200 bg-slate-50/50 flex items-center justify-center gap-2">
-                    <span className="font-bold text-sm text-slate-800">({idx + 1}) {rs.left}</span>
+                  <div key={rs.id || idx} className="p-2.5 rounded-lg border border-slate-200 bg-slate-50/50 flex items-center justify-center gap-2 break-inside-avoid">
+                    <span className="font-bold text-sm text-slate-800">({fmtNum(idx + 1)}) {rs.left}</span>
                     <div className="w-8 h-8 rounded border-2 border-slate-400 bg-white flex items-center justify-center font-black text-emerald-700">
-                      {showAnswerKey ? rs.correctSymbol : ""}
+                      <span className={ansPrintInline}>{hasAnswerRendered ? rs.correctSymbol : ""}</span>
                     </div>
                     <span className="font-bold text-sm text-slate-800">{rs.right}</span>
                   </div>
@@ -2349,19 +2450,19 @@ ${questionsText.trim()}
 
           {/* স্থানীয় মান নির্ণয় */}
           {activeExam.placeValue && activeExam.placeValue.length > 0 && (
-            <section aria-labelledby="sec-pv" className="space-y-3 break-inside-avoid mb-6">
-              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
-                <h4 id="sec-pv">{questionSectionCounter++}. চিহ্নিত অঙ্কের স্থানীয় মান নির্ণয় করো:</h4>
+            <section aria-labelledby="sec-pv" className="space-y-3 mb-6">
+              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1 break-after-avoid">
+                <h4 id="sec-pv">{fmtNum(questionSectionCounter++)}. চিহ্নিত অঙ্কের স্থানীয় মান নির্ণয় করো:</h4>
                 <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
-                  {(activeExam.placeValue[0]?.marks || 2)} × {activeExam.placeValue.length} = {placeValMarks}
+                  {fmtNum(activeExam.placeValue[0]?.marks || 2)} × {fmtNum(activeExam.placeValue.length)} = {fmtNum(placeValMarks)}
                 </span>
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                 {activeExam.placeValue.map((pv, idx) => (
-                  <div key={pv.id || idx} className="p-2.5 rounded-lg border border-slate-200 bg-slate-50/50 space-y-1">
-                    <p className="font-bold text-sm text-slate-800">({idx + 1}) সংখ্যা: {pv.number} (অঙ্ক: {pv.digit})</p>
+                  <div key={pv.id || idx} className="p-2.5 rounded-lg border border-slate-200 bg-slate-50/50 space-y-1 break-inside-avoid">
+                    <p className="font-bold text-sm text-slate-800">({fmtNum(idx + 1)}) সংখ্যা: {pv.number} (অঙ্ক: {pv.digit})</p>
                     {paperMode === "worksheet" && <div className="border-b border-dashed border-slate-400 h-4 w-full mt-1"></div>}
-                    {showAnswerKey && <p className="text-xs text-emerald-700 font-bold">স্থানীয় মান: {pv.placeValue}</p>}
+                    {hasAnswerRendered && <p className={`text-xs text-emerald-700 font-bold ${ansPrintBlock}`}>স্থানীয় মান: {pv.placeValue}</p>}
                   </div>
                 ))}
               </div>
@@ -2370,19 +2471,19 @@ ${questionsText.trim()}
 
           {/* কথায় ও অঙ্কে লেখা */}
           {activeExam.inWords && activeExam.inWords.length > 0 && (
-            <section aria-labelledby="sec-iw" className="space-y-3 break-inside-avoid mb-6">
-              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
-                <h4 id="sec-iw">{questionSectionCounter++}. সংখ্যাগুলো কথায় লেখো:</h4>
+            <section aria-labelledby="sec-iw" className="space-y-3 mb-6">
+              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1 break-after-avoid">
+                <h4 id="sec-iw">{fmtNum(questionSectionCounter++)}. সংখ্যাগুলো কথায় লেখো:</h4>
                 <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
-                  {(activeExam.inWords[0]?.marks || 1)} × {activeExam.inWords.length} = {inWordsMarks}
+                  {fmtNum(activeExam.inWords[0]?.marks || 1)} × {fmtNum(activeExam.inWords.length)} = {fmtNum(inWordsMarks)}
                 </span>
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                 {activeExam.inWords.map((iw, idx) => (
-                  <div key={iw.id || idx} className="p-2.5 rounded-lg border border-slate-200 bg-slate-50/50 space-y-1">
-                    <p className="font-bold text-base text-sky-800">({idx + 1}) {iw.figure}</p>
+                  <div key={iw.id || idx} className="p-2.5 rounded-lg border border-slate-200 bg-slate-50/50 space-y-1 break-inside-avoid">
+                    <p className="font-bold text-base text-sky-800">({fmtNum(idx + 1)}) {iw.figure}</p>
                     {paperMode === "worksheet" && <div className="border-b border-dashed border-slate-400 h-4 w-full mt-1"></div>}
-                    {showAnswerKey && <p className="text-xs text-emerald-700 font-bold">কথায়: {iw.inWords}</p>}
+                    {hasAnswerRendered && <p className={`text-xs text-emerald-700 font-bold ${ansPrintBlock}`}>কথায়: {iw.inWords}</p>}
                   </div>
                 ))}
               </div>
@@ -2391,24 +2492,24 @@ ${questionsText.trim()}
 
           {/* জ্যামিতি ও চিত্রাঙ্কন */}
           {activeExam.geometry && activeExam.geometry.length > 0 && (
-            <section aria-labelledby="sec-geom" className="space-y-3 break-inside-avoid mb-6">
-              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
-                <h4 id="sec-geom">{questionSectionCounter++}. চিত্রসহ সংজ্ঞা লেখো ও চিত্র অঙ্কন করো:</h4>
+            <section aria-labelledby="sec-geom" className="space-y-3 mb-6">
+              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1 break-after-avoid">
+                <h4 id="sec-geom">{fmtNum(questionSectionCounter++)}. চিত্রসহ সংজ্ঞা লেখো ও চিত্র অঙ্কন করো:</h4>
                 <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
-                  {(activeExam.geometry[0]?.marks || 5)} × {activeExam.geometry.length} = {geomMarks}
+                  {fmtNum(activeExam.geometry[0]?.marks || 5)} × {fmtNum(activeExam.geometry.length)} = {fmtNum(geomMarks)}
                 </span>
               </div>
               <div className="space-y-4">
                 {activeExam.geometry.map((g, idx) => (
-                  <div key={g.id || idx} className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2">
-                    <p className="font-bold text-slate-800">({idx + 1}) {g.drawInstruction}</p>
+                  <div key={g.id || idx} className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2 break-inside-avoid">
+                    <p className="font-bold text-slate-800">({fmtNum(idx + 1)}) {g.drawInstruction}</p>
                     {paperMode === "worksheet" && (
                       <div className="w-full h-32 border-2 border-dashed border-slate-300 rounded-lg bg-white flex items-center justify-center text-xs text-slate-400">
                         এখানে চিত্র আঁকো ও চিহ্নিত করো
                       </div>
                     )}
-                    {showAnswerKey && (
-                      <div className="text-xs text-emerald-800 bg-emerald-50 p-2 rounded">
+                    {hasAnswerRendered && (
+                      <div className={`text-xs text-emerald-800 bg-emerald-50 p-2 rounded ${ansPrintBlock}`}>
                         <p><strong>সংজ্ঞা ({g.term}):</strong> {g.definition}</p>
                       </div>
                     )}
@@ -2420,19 +2521,19 @@ ${questionsText.trim()}
 
           {/* সময় ও পরিমাপ সম্পর্কিত হিসাব */}
           {activeExam.timeMeasurement && activeExam.timeMeasurement.length > 0 && (
-            <section aria-labelledby="sec-tm" className="space-y-3 break-inside-avoid mb-6">
-              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
-                <h4 id="sec-tm">{questionSectionCounter++}. সময় ও পরিমাপের সমস্যার সমাধান করো:</h4>
+            <section aria-labelledby="sec-tm" className="space-y-3 mb-6">
+              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1 break-after-avoid">
+                <h4 id="sec-tm">{fmtNum(questionSectionCounter++)}. সময় ও পরিমাপের সমস্যার সমাধান করো:</h4>
                 <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
-                  {(activeExam.timeMeasurement[0]?.marks || 3)} × {activeExam.timeMeasurement.length} = {timeMeasMarks}
+                  {fmtNum(activeExam.timeMeasurement[0]?.marks || 3)} × {fmtNum(activeExam.timeMeasurement.length)} = {fmtNum(timeMeasMarks)}
                 </span>
               </div>
-              <ol className="space-y-3 pl-6 list-decimal">
+              <ol className="space-y-3 pl-6" style={listStyleObj}>
                 {activeExam.timeMeasurement.map((tm, idx) => (
-                  <li key={tm.id || idx} className="space-y-1">
+                  <li key={tm.id || idx} className="space-y-1 break-inside-avoid">
                     <p className="font-semibold text-slate-800">{tm.problem}</p>
                     {paperMode === "worksheet" && <div className="space-y-1.5 pt-1"><div className="border-b border-dashed border-slate-400 h-4 w-full"></div><div className="border-b border-dashed border-slate-400 h-4 w-full"></div></div>}
-                    {showAnswerKey && <p className="text-xs text-emerald-700 font-bold mt-1">উত্তর: {tm.answer}</p>}
+                    {hasAnswerRendered && <p className={`text-xs text-emerald-700 font-bold mt-1 ${ansPrintBlock}`}>উত্তর: {tm.answer}</p>}
                   </li>
                 ))}
               </ol>
@@ -2441,17 +2542,17 @@ ${questionsText.trim()}
 
           {/* ছক পূরণ ও শ্রেণিবিন্যাস */}
           {activeExam.classification && activeExam.classification.length > 0 && (
-            <section aria-labelledby="sec-class" className="space-y-3 break-inside-avoid mb-6">
-              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
-                <h4 id="sec-class">{questionSectionCounter++}. উপাদানগুলো সঠিক ছকে পৃথক করে লেখো:</h4>
+            <section aria-labelledby="sec-class" className="space-y-3 mb-6">
+              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1 break-after-avoid">
+                <h4 id="sec-class">{fmtNum(questionSectionCounter++)}. উপাদানগুলো সঠিক ছকে পৃথক করে লেখো:</h4>
                 <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
-                  {(activeExam.classification[0]?.marks || 5)} × {activeExam.classification.length} = {classMarks}
+                  {fmtNum(activeExam.classification[0]?.marks || 5)} × {fmtNum(activeExam.classification.length)} = {fmtNum(classMarks)}
                 </span>
               </div>
               {activeExam.classification.map((cl, idx) => (
-                <div key={cl.id || idx} className="p-3.5 rounded-xl border border-slate-200 bg-white space-y-2.5">
+                <div key={cl.id || idx} className="p-3.5 rounded-xl border border-slate-200 bg-white space-y-2.5 break-inside-avoid">
                   <p className="font-bold text-slate-800 text-xs sm:text-sm">
-                    ({idx + 1}) {cl.title}:
+                    ({fmtNum(idx + 1)}) {cl.title}:
                   </p>
                   <p className="text-xs text-slate-600 bg-slate-50 p-2 rounded border border-slate-200">
                     <strong>উপাদান তালিকা:</strong> {cl.items.join(" , ")}
@@ -2461,10 +2562,17 @@ ${questionsText.trim()}
                       <div key={ci} className={ci > 0 ? "border-l border-slate-300" : ""}>
                         <div className="bg-slate-100 font-bold text-xs p-2 text-center text-slate-800 border-b border-slate-300">{col.name}</div>
                         <div className="p-2 space-y-1 min-h-[70px]">
-                          {showAnswerKey ? (
-                            col.items.map((it, iti) => <p key={iti} className="text-xs text-emerald-700 font-medium">• {it}</p>)
-                          ) : (
-                            paperMode === "worksheet" && <div className="space-y-2 pt-1"><div className="border-b border-dashed border-slate-300 h-4"></div><div className="border-b border-dashed border-slate-300 h-4"></div><div className="border-b border-dashed border-slate-300 h-4"></div></div>
+                          {hasAnswerRendered && (
+                            <div className={`space-y-1 ${ansPrintBlock}`}>
+                              {col.items.map((it, iti) => <p key={iti} className="text-xs text-emerald-700 font-medium">• {it}</p>)}
+                            </div>
+                          )}
+                          {paperMode === "worksheet" && (
+                            <div className={`space-y-2 pt-1 ${showAnswerKey ? (printTeacherCopy ? "hidden" : "hidden print:block") : (printTeacherCopy ? "print:hidden" : "")}`}>
+                              <div className="border-b border-dashed border-slate-300 h-4"></div>
+                              <div className="border-b border-dashed border-slate-300 h-4"></div>
+                              <div className="border-b border-dashed border-slate-300 h-4"></div>
+                            </div>
                           )}
                         </div>
                       </div>
@@ -2477,15 +2585,15 @@ ${questionsText.trim()}
 
           {/* পার্থক্য বা তুলনা লিখন */}
           {activeExam.differences && activeExam.differences.length > 0 && (
-            <section aria-labelledby="sec-diff" className="space-y-3 break-inside-avoid mb-6">
-              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
-                <h4 id="sec-diff">{questionSectionCounter++}. {activeExam.differences[0]?.itemA} ও {activeExam.differences[0]?.itemB}-এর মধ্যে পার্থক্য লেখো:</h4>
+            <section aria-labelledby="sec-diff" className="space-y-3 mb-6">
+              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1 break-after-avoid">
+                <h4 id="sec-diff">{fmtNum(questionSectionCounter++)}. {activeExam.differences[0]?.itemA} ও {activeExam.differences[0]?.itemB}-এর মধ্যে পার্থক্য লেখো:</h4>
                 <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
-                  {(activeExam.differences[0]?.marks || 5)} × {activeExam.differences.length} = {diffMarks}
+                  {fmtNum(activeExam.differences[0]?.marks || 5)} × {fmtNum(activeExam.differences.length)} = {fmtNum(diffMarks)}
                 </span>
               </div>
               {activeExam.differences.map((df, idx) => (
-                <div key={df.id || idx} className="p-3 rounded-xl border border-slate-200 bg-white space-y-2">
+                <div key={df.id || idx} className="p-3 rounded-xl border border-slate-200 bg-white space-y-2 break-inside-avoid">
                   <div className="grid grid-cols-3 border border-slate-300 rounded-lg overflow-hidden text-xs">
                     <div className="bg-slate-100 font-bold p-1.5 text-center border-b border-r border-slate-300">বৈশিষ্ট্য</div>
                     <div className="bg-slate-100 font-bold p-1.5 text-center border-b border-r border-slate-300 text-sky-900">{df.itemA}</div>
@@ -2493,8 +2601,14 @@ ${questionsText.trim()}
                     {df.points.map((pt, pti) => (
                       <React.Fragment key={pti}>
                         <div className="p-2 font-semibold bg-slate-50 border-r border-b border-slate-200 text-slate-700">{pt.aspect}</div>
-                        <div className="p-2 border-r border-b border-slate-200">{showAnswerKey ? pt.valA : (paperMode === "worksheet" ? "____________" : "")}</div>
-                        <div className="p-2 border-b border-slate-200">{showAnswerKey ? pt.valB : (paperMode === "worksheet" ? "____________" : "")}</div>
+                        <div className="p-2 border-r border-b border-slate-200">
+                          {hasAnswerRendered && <span className={ansPrintInline}>{pt.valA}</span>}
+                          {paperMode === "worksheet" && <span className={showAnswerKey ? (printTeacherCopy ? "hidden" : "hidden print:inline") : (printTeacherCopy ? "print:hidden" : "")}>____________</span>}
+                        </div>
+                        <div className="p-2 border-b border-slate-200">
+                          {hasAnswerRendered && <span className={ansPrintInline}>{pt.valB}</span>}
+                          {paperMode === "worksheet" && <span className={showAnswerKey ? (printTeacherCopy ? "hidden" : "hidden print:inline") : (printTeacherCopy ? "print:hidden" : "")}>____________</span>}
+                        </div>
                       </React.Fragment>
                     ))}
                   </div>
@@ -2505,26 +2619,38 @@ ${questionsText.trim()}
 
           {/* কারণ ও ফলাফল নির্ণয় */}
           {activeExam.causeEffect && activeExam.causeEffect.length > 0 && (
-            <section aria-labelledby="sec-ce" className="space-y-3 break-inside-avoid mb-6">
-              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1">
-                <h4 id="sec-ce">{questionSectionCounter++}. {activeExam.causeEffect[0]?.topic}-এর কারণ ও ক্ষতিকর প্রভাব লেখো:</h4>
+            <section aria-labelledby="sec-ce" className="space-y-3 mb-6">
+              <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1 break-after-avoid">
+                <h4 id="sec-ce">{fmtNum(questionSectionCounter++)}. {activeExam.causeEffect[0]?.topic}-এর কারণ ও ক্ষতিকর প্রভাব লেখো:</h4>
                 <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
-                  {(activeExam.causeEffect[0]?.marks || 4)} × {activeExam.causeEffect.length} = {causeMarks}
+                  {fmtNum(activeExam.causeEffect[0]?.marks || 4)} × {fmtNum(activeExam.causeEffect.length)} = {fmtNum(causeMarks)}
                 </span>
               </div>
               {activeExam.causeEffect.map((ce, idx) => (
-                <div key={ce.id || idx} className="p-3.5 rounded-xl border border-slate-200 bg-white space-y-2">
+                <div key={ce.id || idx} className="p-3.5 rounded-xl border border-slate-200 bg-white space-y-2 break-inside-avoid">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div className="p-2.5 rounded-lg border border-rose-200 bg-rose-50/30">
                       <h5 className="font-bold text-xs text-rose-800 mb-1 border-b border-rose-200 pb-1">কারণসমূহ:</h5>
                       <div className="space-y-1 text-xs">
-                        {showAnswerKey ? ce.causes.map((c, ci) => <p key={ci}>• {c}</p>) : (paperMode === "worksheet" && <div className="space-y-2 pt-1"><div className="border-b border-dashed border-rose-300 h-4"></div><div className="border-b border-dashed border-rose-300 h-4"></div></div>)}
+                        {hasAnswerRendered && <div className={ansPrintBlock}>{ce.causes.map((c, ci) => <p key={ci}>• {c}</p>)}</div>}
+                        {paperMode === "worksheet" && (
+                          <div className={`space-y-2 pt-1 ${showAnswerKey ? (printTeacherCopy ? "hidden" : "hidden print:block") : (printTeacherCopy ? "print:hidden" : "")}`}>
+                            <div className="border-b border-dashed border-rose-300 h-4"></div>
+                            <div className="border-b border-dashed border-rose-300 h-4"></div>
+                          </div>
+                        )}
                       </div>
                     </div>
                     <div className="p-2.5 rounded-lg border border-amber-200 bg-amber-50/30">
                       <h5 className="font-bold text-xs text-amber-800 mb-1 border-b border-amber-200 pb-1">ফলাফল ও ক্ষতিকর প্রভাব:</h5>
                       <div className="space-y-1 text-xs">
-                        {showAnswerKey ? ce.effects.map((e, ei) => <p key={ei}>• {e}</p>) : (paperMode === "worksheet" && <div className="space-y-2 pt-1"><div className="border-b border-dashed border-amber-300 h-4"></div><div className="border-b border-dashed border-amber-300 h-4"></div></div>)}
+                        {hasAnswerRendered && <div className={ansPrintBlock}>{ce.effects.map((e, ei) => <p key={ei}>• {e}</p>)}</div>}
+                        {paperMode === "worksheet" && (
+                          <div className={`space-y-2 pt-1 ${showAnswerKey ? (printTeacherCopy ? "hidden" : "hidden print:block") : (printTeacherCopy ? "print:hidden" : "")}`}>
+                            <div className="border-b border-dashed border-amber-300 h-4"></div>
+                            <div className="border-b border-dashed border-amber-300 h-4"></div>
+                          </div>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -2580,12 +2706,14 @@ ${questionsText.trim()}
               data-testid="footer-selected-marks"
               aria-live="polite"
               className="px-2.5 py-1.5 rounded-xl bg-[#EEF8F3] border border-[#CBE5D8] text-[#00563F] text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap"
-              title="বর্তমানে নির্বাচিত প্রশ্নের মোট নম্বর ও প্রশ্ন সংখ্যা"
+              title="বর্তমানে প্রস্তুতকৃত প্রশ্নপত্র ও নির্বাচিত কাঠামোর নম্বর"
             >
-              <span className="hidden sm:inline text-[#006A4E]">নির্বাচিত:</span>
-              <strong className="font-bold">{toBnDigits(blueprintTotalMarks)} নম্বর</strong>
+              <span className="hidden sm:inline text-[#006A4E]">
+                {calculatedTotalMarks === blueprintTotalMarks ? "নির্বাচিত:" : "মূলপত্র:"}
+              </span>
+              <strong className="font-bold">{toBnDigits(calculatedTotalMarks)} নম্বর</strong>
               <span className="text-[11px] text-[#006A4E] font-medium">
-                ({toBnDigits(blueprintTotalQuestions)}টি প্রশ্ন)
+                ({toBnDigits(calculatedTotalQuestions)}টি প্রশ্ন{calculatedTotalMarks !== blueprintTotalMarks ? ` / লক্ষ্য ${toBnDigits(blueprintTotalMarks)}` : ""})
               </span>
             </div>
           </div>

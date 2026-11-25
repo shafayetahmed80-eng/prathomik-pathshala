@@ -1800,7 +1800,7 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "id": "c3-m-u13",
           "unitNumber": 13,
           "name": "অধ্যায় ১৩: উপাত্ত সংগ্রহ ও বিন্যস্তকরণ (পৃ. ১৪৯-১৫৬)",
-          "description": "উপাত্ত সংগ্রহ, ট্যালি চিহ্ন ও স্তম্ভলেখ",
+          "description": "উপাত্ত সংগ্রহ, ট্যালি চিহ্ন ও চিত্রলেখ",
           "pageRange": "পৃষ্ঠা ১৪৯-১৫৬"
         }
       ]

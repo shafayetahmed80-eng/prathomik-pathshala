@@ -217,8 +217,8 @@ export function getDefaultBlueprint(
         if (blueprint["broadQuestions"]) { blueprint["broadQuestions"].enabled = true; blueprint["broadQuestions"].count = 1; blueprint["broadQuestions"].marksPerQuestion = 5; } // 5
       } else if (subjectKey === "math") {
         if (blueprint["mcq"]) { blueprint["mcq"].enabled = true; blueprint["mcq"].count = 10; blueprint["mcq"].marksPerQuestion = 1; } // 10
-        if (blueprint["fillInTheBlanks"]) { blueprint["fillInTheBlanks"].enabled = true; blueprint["fillInTheBlanks"].count = 5; blueprint["fillInTheBlanks"].marksPerQuestion = 1; } // 5
-        if (blueprint["shortQuestions"]) { blueprint["shortQuestions"].enabled = true; blueprint["shortQuestions"].count = 5; blueprint["shortQuestions"].marksPerQuestion = 3; } // 15
+        if (blueprint["fillInTheBlanks"]) { blueprint["fillInTheBlanks"].enabled = true; blueprint["fillInTheBlanks"].count = 5; blueprint["fillInTheBlanks"].marksPerQuestion = 2; } // 10
+        if (blueprint["shortQuestions"]) { blueprint["shortQuestions"].enabled = true; blueprint["shortQuestions"].count = 10; blueprint["shortQuestions"].marksPerQuestion = 1; } // 10
         if (blueprint["broadQuestions"]) { blueprint["broadQuestions"].enabled = true; blueprint["broadQuestions"].count = 5; blueprint["broadQuestions"].marksPerQuestion = 8; } // 40
       } else {
         // বাংলা (৭০ নম্বর: সরাসরি অধ্যায়ভিত্তিক পূর্ণাঙ্গ মূল্যায়ন — কোনো সিন অনুচ্ছেদ থাকে না)

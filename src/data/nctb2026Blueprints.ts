@@ -306,7 +306,7 @@ export const NCTB_2026_BLUEPRINTS: Record<string, NctbExamBlueprint> = {
       { itemNo: 6, name: "ভগ্নাংশ ও পরিমাপ সংক্রান্ত সমস্যা", marksPerQuestion: 6, totalMarks: 6, type: "broadQuestions", instructions: "ভগ্নাংশ বা পরিমাপ সংক্রান্ত সমস্যা সমাধান করো (৬ নম্বর)" },
       { itemNo: 7, name: "বাংলাদেশি মুদ্রা ও নোট সংক্রান্ত সমস্যা", marksPerQuestion: 6, totalMarks: 6, type: "broadQuestions", instructions: "মুদ্রা ও টাকা-পয়সার সমস্যা সমাধান করো (৬ নম্বর)" },
       { itemNo: 8, name: "উপাত্ত সংগ্রহ ও বিন্যস্তকরণ", marksPerQuestion: 6, totalMarks: 6, type: "broadQuestions", instructions: "তালিকা দেখে উপাত্ত সাজাও ও প্রশ্নের উত্তর দাও (৬ নম্বর)" },
-      { itemNo: 9, name: "জ্যামিতি (চিত্রাঙ্কন ও বৈশিষ্ট্য লিখন)", marksPerQuestion: 5, totalMarks: 10, type: "broadQuestions", instructions: "চিত্রসহ সংজ্ঞা ও ৩টি করে বৈশিষ্ট্য লেখো (কোণ, ত্রিভুজ, বৃত্ত) (৫×২=১০)" }
+      { itemNo: 9, name: "জ্যামিতি (চিত্রাঙ্কন ও বৈশিষ্ট্য লিখন)", marksPerQuestion: 5, totalMarks: 10, type: "broadQuestions", instructions: "চিত্রসহ সংজ্ঞা ও ৩টি করে বৈশিষ্ট্য লেখো (কোণ, ত্রিভুজ, চতুর্ভুজ/আয়ত/বর্গ) (৫×২=১০)" }
     ]
   },
 
@@ -640,10 +640,11 @@ export const NCTB_2026_BLUEPRINTS: Record<string, NctbExamBlueprint> = {
       { itemNo: 2, name: "শূন্যস্থান পূরণ (৫টি)", marksPerQuestion: 2, totalMarks: 10, type: "fillInTheBlanks", instructions: "সঠিক উত্তর বসিয়ে শূন্যস্থান পূরণ করো (২×৫=১০)" },
       { itemNo: 3, name: "সংক্ষিপ্ত উত্তর প্রশ্ন (১০টি)", marksPerQuestion: 1, totalMarks: 10, type: "shortQuestions", cognitiveDomain: "গাণিতিক ধারণা ৩টি, প্রক্রিয়াগত ৪টি, সমস্যা সমাধান ৩টি", instructions: "সংক্ষেপে উত্তর দাও (১×১০=১০)" },
       { itemNo: 4, name: "চার প্রক্রিয়া ও বন্ধনী সংক্রান্ত কাঠামোবদ্ধ সমস্যা (২টির মধ্যে ১টি)", marksPerQuestion: 6, totalMarks: 6, toAnswer: 1, totalQuestions: 2, type: "broadQuestions", instructions: "যেকোনো ১টি সমস্যার সমাধান করো (৬ নম্বর)" },
-      { itemNo: 5, name: "গুণনীয়ক, গুণিতক ও ভগ্নাংশ সংক্রান্ত কাঠামোবদ্ধ সমস্যা (২টির মধ্যে ১টি)", marksPerQuestion: 6, totalMarks: 6, toAnswer: 1, totalQuestions: 2, type: "broadQuestions", instructions: "যেকোনো ১টি সমস্যার সমাধান করো (৬ নম্বর)" },
-      { itemNo: 6, name: "দশমিক ভগ্নাংশ ও পরিমাপ সংক্রান্ত কাঠামোবদ্ধ সমস্যা (২টির মধ্যে ১টি)", marksPerQuestion: 6, totalMarks: 6, toAnswer: 1, totalQuestions: 2, type: "broadQuestions", instructions: "যেকোনো ১টি সমস্যার সমাধান করো (৬ নম্বর)" },
-      { itemNo: 7, name: "সময় ও উপাত্ত বিন্যস্তকরণ সংক্রান্ত সমস্যা (২টির মধ্যে ১টি)", marksPerQuestion: 6, totalMarks: 6, toAnswer: 1, totalQuestions: 2, type: "broadQuestions", instructions: "যেকোনো ১টি সমস্যার সমাধান করো (৬ নম্বর)" },
-      { itemNo: 8, name: "জ্যামিতি (চিত্রাঙ্কন ও ৩টি করে বৈশিষ্ট্য লিখন)", marksPerQuestion: 5, totalMarks: 10, type: "broadQuestions", instructions: "চিত্রসহ সংজ্ঞা ও ৩টি করে বৈশিষ্ট্য লেখো (কোণ, সমকোণী/সমবাহু ত্রিভুজ বা লম্ব/সমান্তরাল রেখা) (৫×২=১০)" }
+      { itemNo: 5, name: "গুণনীয়ক ও গুণিতক সংক্রান্ত কাঠামোবদ্ধ সমস্যা (২টির মধ্যে ১টি)", marksPerQuestion: 6, totalMarks: 6, toAnswer: 1, totalQuestions: 2, type: "broadQuestions", instructions: "যেকোনো ১টি সমস্যার সমাধান করো (৬ নম্বর)" },
+      { itemNo: 6, name: "সাধারণ ভগ্নাংশ সংক্রান্ত কাঠামোবদ্ধ সমস্যা (২টির মধ্যে ১টি)", marksPerQuestion: 6, totalMarks: 6, toAnswer: 1, totalQuestions: 2, type: "broadQuestions", instructions: "যেকোনো ১টি সমস্যার সমাধান করো (৬ নম্বর)" },
+      { itemNo: 7, name: "দশমিক ভগ্নাংশ ও পরিমাপ সংক্রান্ত কাঠামোবদ্ধ সমস্যা (২টির মধ্যে ১টি)", marksPerQuestion: 6, totalMarks: 6, toAnswer: 1, totalQuestions: 2, type: "broadQuestions", instructions: "যেকোনো ১টি সমস্যার সমাধান করো (৬ নম্বর)" },
+      { itemNo: 8, name: "সময় ও উপাত্ত বিন্যস্তকরণ সংক্রান্ত সমস্যা (২টির মধ্যে ১টি)", marksPerQuestion: 6, totalMarks: 6, toAnswer: 1, totalQuestions: 2, type: "broadQuestions", instructions: "যেকোনো ১টি সমস্যার সমাধান করো (৬ নম্বর)" },
+      { itemNo: 9, name: "জ্যামিতি (চিত্রাঙ্কন ও ৩টি করে বৈশিষ্ট্য লিখন)", marksPerQuestion: 5, totalMarks: 10, type: "broadQuestions", instructions: "চিত্রসহ সংজ্ঞা ও ৩টি করে বৈশিষ্ট্য লেখো (কোণ, সমকোণী/সমবাহু ত্রিভুজ বা লম্ব/সমান্তরাল রেখা) (৫×২=১০)" }
     ]
   },
 };
