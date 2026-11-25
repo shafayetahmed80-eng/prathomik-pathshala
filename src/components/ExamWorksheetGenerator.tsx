@@ -628,10 +628,56 @@ export default function ExamWorksheetGenerator() {
     }, 90);
   };
 
+  const stripMatchingPrefix = (text: string) =>
+    (text || "").replace(/^\s*(?:\([ক-ঙ০-৯0-9a-eivx]+\)|[ক-ঙ০-৯0-9a-e]+[.)।])\s*/i, "").trim();
+
+  const getRightMatchLabel = (idx: number) =>
+    isEnglish
+      ? String.fromCharCode(97 + idx)
+      : ["ক", "খ", "গ", "ঘ", "ঙ", "চ", "ছ", "জ", "ঝ", "ঞ"][idx] || toBnDigits(idx + 1);
+
+  const getFormattedMatchingAnswers = () => {
+    const leftClean = activeExam.matching.left.map(stripMatchingPrefix);
+    const rightClean = activeExam.matching.right.map(stripMatchingPrefix);
+    if (!activeExam.matching.answers || activeExam.matching.answers.length === 0) {
+      return leftClean.map(
+        (l, i) => `(${fmtNum(i + 1)}) ${l} — (${getRightMatchLabel(i)}) ${rightClean[i] || ""}`
+      );
+    }
+    return activeExam.matching.answers.map((ans) => {
+      let parts = ans.split(/\s*(?:—|–|\+|->|→)\s*/);
+      if (parts.length < 2) {
+        parts = ans.split(/\s*:\s*/);
+      }
+      if (parts.length >= 2) {
+        const lText = stripMatchingPrefix(parts[0]);
+        const rText = stripMatchingPrefix(parts.slice(1).join(" "));
+        const lIdx = leftClean.findIndex((item) => item === lText);
+        const rIdx = rightClean.findIndex((item) => item === rText);
+        if (lIdx !== -1 && rIdx !== -1) {
+          return `(${fmtNum(lIdx + 1)}) ${lText} — (${getRightMatchLabel(rIdx)}) ${rText}`;
+        }
+      }
+      return ans;
+    });
+  };
+
   // Copy Plain Text
   const handleCopy = () => {
     let secIndex = (hasSeenSubject && activeExam.seenPassage) ? 5 : 1;
     let questionsText = "";
+
+    const appendPoemToCopy = () => {
+      if (activeExam.poemCompletion && activeExam.poemCompletion.length > 0) {
+        const poemHeading = isEnglish
+          ? "Write the lines of the rhyme/poem from memory:"
+          : isEarlyBanglaRhyme
+          ? "ছড়াটি মুখস্থ লেখো:"
+          : "কবিতা ও কবির নামসহ নির্ধারিত চরণগুলো লেখো:";
+        questionsText += `\n${fmtNum(secIndex++)}. ${poemHeading}\n` +
+          activeExam.poemCompletion.map((p, i) => `(${fmtNum(i + 1)}) ${p.prompt}`).join("\n") + "\n";
+      }
+    };
 
     if (hasSeenSubject && activeExam.seenPassage) {
       const sp = activeExam.seenPassage;
@@ -649,8 +695,12 @@ export default function ExamWorksheetGenerator() {
         `PART - B: GRAMMAR, VOCABULARY & WRITING\n`;
     }
 
+    if (isBanglaSubject) {
+      appendPoemToCopy();
+    }
+
     if (activeExam.mcq.length > 0) {
-      questionsText += `\n${fmtNum(secIndex++)}. ${isEnglish ? "Choose the correct answer:" : "সঠিক উত্তরটি খাতায় লেখ:"}\n` +
+      questionsText += `\n${fmtNum(secIndex++)}. ${isEnglish ? "Choose the correct answer:" : "সঠিক উত্তরটি খাতায় লেখো:"}\n` +
         activeExam.mcq.map((m, i) => `(${fmtNum(i + 1)}) ${m.question}\n   ${isEnglish ? "a." : "ক."} ${m.options[0]}   ${isEnglish ? "b." : "খ."} ${m.options[1]}   ${isEnglish ? "c." : "গ."} ${m.options[2]}   ${isEnglish ? "d." : "ঘ."} ${m.options[3]}`).join("\n") + "\n";
     }
 
@@ -666,7 +716,7 @@ export default function ExamWorksheetGenerator() {
 
     if (activeExam.matching.left.length > 0) {
       questionsText += `\n${fmtNum(secIndex++)}. ${isEnglish ? "Match Column A with Column B:" : "বাম পাশের সাথে ডান পাশ মিল করো:"}\n` +
-        activeExam.matching.left.map((l, i) => `(${fmtNum(i + 1)}) ${l}  |  (${String.fromCharCode(97 + i)}) ${activeExam.matching.right[i]}`).join("\n") + "\n";
+        activeExam.matching.left.map((l, i) => `(${fmtNum(i + 1)}) ${stripMatchingPrefix(l)}  |  (${getRightMatchLabel(i)}) ${stripMatchingPrefix(activeExam.matching.right[i] || "")}`).join("\n") + "\n";
     }
 
     if (activeExam.wordMeaning && activeExam.wordMeaning.length > 0) {
@@ -695,8 +745,50 @@ export default function ExamWorksheetGenerator() {
     }
 
     if (activeExam.broadQuestions.length > 0) {
-      questionsText += `\n${fmtNum(secIndex++)}. ${isEnglish ? "Answer the following descriptive questions:" : "সমস্যা সমাধান ও বর্ণনামূলক প্রশ্ন:"}\n` +
+      const broadHeading = isEnglish
+        ? "Answer the following descriptive questions:"
+        : selectedSubjectKey === "math"
+        ? "সমস্যা সমাধান ও বর্ণনামূলক প্রশ্ন:"
+        : "বর্ণনামূলক প্রশ্নের উত্তর দাও:";
+      questionsText += `\n${fmtNum(secIndex++)}. ${broadHeading}\n` +
         activeExam.broadQuestions.map((b, i) => `(${fmtNum(i + 1)}) ${b.question}`).join("\n") + "\n";
+    }
+
+    if (!isBanglaSubject) {
+      appendPoemToCopy();
+    }
+
+    if (activeExam.oneWord && activeExam.oneWord.length > 0) {
+      questionsText += `\n${fmtNum(secIndex++)}. ${isEnglish ? "Write in one word:" : "এক কথায় প্রকাশ করো:"}\n` +
+        activeExam.oneWord.map((o, i) => `(${fmtNum(i + 1)}) ${o.phrase}`).join("\n") + "\n";
+    }
+
+    if (activeExam.synonyms && activeExam.synonyms.length > 0) {
+      questionsText += `\n${fmtNum(secIndex++)}. ${isEnglish ? "Write a synonym for each word:" : "প্রদত্ত শব্দগুলোর সমার্থক শব্দ লেখো:"}\n` +
+        activeExam.synonyms.map((s, i) => `(${fmtNum(i + 1)}) ${s.word}`).join("\n") + "\n";
+    }
+
+    if (activeExam.punctuation && activeExam.punctuation.length > 0) {
+      questionsText += `\n${fmtNum(secIndex++)}. ${isEnglish ? "Use capital letters and punctuation marks:" : "সঠিক বিরামচিহ্ন (যতিচিহ্ন) ব্যবহার করে বাক্য বা অনুচ্ছেদটি পুনরায় লেখো:"}\n` +
+        activeExam.punctuation.map((p, i) => `(${fmtNum(i + 1)}) ${p.unpunctuated}`).join("\n") + "\n";
+    }
+
+    if (activeExam.spelling && activeExam.spelling.length > 0) {
+      questionsText += `\n${fmtNum(secIndex++)}. ${isEnglish ? "Correct the spelling errors:" : "সঠিক বানানটি চিহ্নিত করো বা শুদ্ধ করে লেখো:"}\n` +
+        activeExam.spelling.map((sp, i) => `(${fmtNum(i + 1)}) ${sp.incorrect}`).join("\n") + "\n";
+    }
+
+    if (activeExam.dialogue && activeExam.dialogue.length > 0) {
+      questionsText += `\n${fmtNum(secIndex++)}. ${isEnglish ? "Complete the conversation:" : "কথোপকথনটির খালি অংশ পূরণ করো:"}\n` +
+        activeExam.dialogue.map((d, i) => {
+          const lines = d.conversation.map((line) => `   ${line.speaker}: ${line.isBlank ? "________________________" : line.text}`).join("\n");
+          return `(${fmtNum(i + 1)})${d.context ? ` (${d.context})` : ""}\n${lines}`;
+        }).join("\n\n") + "\n";
+    }
+
+    if (activeExam.formFillup && activeExam.formFillup.length > 0) {
+      questionsText += `\n${fmtNum(secIndex++)}. ${isEnglish ? "Fill in the following form:" : "প্রদত্ত তথ্যের আলোকে ফরমটি পূরণ করো:"}\n` +
+        activeExam.formFillup.map((f, i) => `(${fmtNum(i + 1)}) ${f.formTitle}\n` + f.fields.map((fl) => `   ${fl.label}: ____________________`).join("\n")).join("\n\n") + "\n";
     }
 
     if (activeExam.mentalMath && activeExam.mentalMath.length > 0) {
@@ -778,7 +870,7 @@ ${questionsText.trim()}
         <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1 break-after-avoid">
           <div className="flex items-center gap-2">
             <h4 id="sec-poem">
-              {fmtNum(questionSectionCounter++)}. {isEnglish ? "Write the lines of the rhyme/poem from memory:" : isEarlyBanglaRhyme ? "ছড়াটি মুখস্থ লেখো:" : "কবিতা ও কবির নামসহ প্রথম ৮ লাইন লেখো:"}
+              {fmtNum(questionSectionCounter++)}. {isEnglish ? "Write the lines of the rhyme/poem from memory:" : isEarlyBanglaRhyme ? "ছড়াটি মুখস্থ লেখো:" : "কবিতা ও কবির নামসহ নির্ধারিত চরণগুলো লেখো:"}
             </h4>
           </div>
           <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
@@ -1405,7 +1497,7 @@ ${questionsText.trim()}
               <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1 break-after-avoid">
                 <div className="flex items-center gap-2">
                   <h4 id="sec-mcq">
-                    {fmtNum(questionSectionCounter++)}. {isEnglish ? "Choose the correct answer:" : "সঠিক উত্তরটি খাতায় লেখ:"}
+                    {fmtNum(questionSectionCounter++)}. {isEnglish ? "Choose the correct answer:" : "সঠিক উত্তরটি খাতায় লেখো:"}
                   </h4>
                   {isEditMode && (
                     <button
@@ -1734,7 +1826,7 @@ ${questionsText.trim()}
                               className="w-full text-xs p-1 border border-slate-300 rounded bg-white"
                             />
                           ) : (
-                            <span>({fmtNum(idx + 1)}) {lItem}</span>
+                            <span>({fmtNum(idx + 1)}) {stripMatchingPrefix(lItem)}</span>
                           )}
                         </td>
                         <td className="p-2">
@@ -1746,7 +1838,7 @@ ${questionsText.trim()}
                               className="w-full text-xs p-1 border border-slate-300 rounded bg-white"
                             />
                           ) : (
-                            <span>({String.fromCharCode(97 + idx)}) {activeExam.matching.right[idx]}</span>
+                            <span>({getRightMatchLabel(idx)}) {stripMatchingPrefix(activeExam.matching.right[idx] || "")}</span>
                           )}
                         </td>
                         {isEditMode && (
@@ -1772,7 +1864,7 @@ ${questionsText.trim()}
                   <span className="font-bold">{isEnglish ? "Answer Matching:" : "উত্তর মেলানো:"}</span>
                   {activeExam.matching.left.map((_, mIdx) => (
                     <span key={mIdx} className="px-2.5 py-0.5 border border-slate-300 rounded bg-white font-mono shadow-2xs">
-                      ({mIdx + 1}) + [ &nbsp;&nbsp;&nbsp;&nbsp; ]
+                      ({fmtNum(mIdx + 1)}) + [ &nbsp;&nbsp;&nbsp;&nbsp; ]
                     </span>
                   ))}
                 </div>
@@ -1781,10 +1873,7 @@ ${questionsText.trim()}
                 <div className={`mt-2 p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 ${ansPrintBlock}`}>
                   <p className="font-bold mb-1">💡 {isEnglish ? "Matching Answer Key:" : "মিলকরণের সঠিক উত্তর:"}</p>
                   <div className="flex flex-wrap gap-2">
-                    {(activeExam.matching.answers && activeExam.matching.answers.length > 0
-                      ? activeExam.matching.answers
-                      : activeExam.matching.left.map((l, i) => `(${i + 1}) ${l} + (${String.fromCharCode(97 + i)}) ${activeExam.matching.right[i]}`)
-                    ).map((ans, aIdx) => (
+                    {getFormattedMatchingAnswers().map((ans, aIdx) => (
                       <span key={aIdx} className="bg-white px-2 py-0.5 rounded border border-emerald-200 font-semibold">
                         {ans}
                       </span>
@@ -2095,7 +2184,7 @@ ${questionsText.trim()}
               <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1 break-after-avoid">
                 <div className="flex items-center gap-2">
                   <h4 id="sec-broad">
-                    {fmtNum(questionSectionCounter++)}. {isEnglish ? "Answer the following questions / Good handwriting:" : "সমস্যা সমাধান ও বর্ণনামূলক প্রশ্ন:"}
+                    {fmtNum(questionSectionCounter++)}. {isEnglish ? "Answer the following questions / Good handwriting:" : selectedSubjectKey === "math" ? "সমস্যা সমাধান ও বর্ণনামূলক প্রশ্ন:" : "বর্ণনামূলক প্রশ্নের উত্তর দাও:"}
                   </h4>
                   {isEditMode && (
                     <button
@@ -2355,7 +2444,7 @@ ${questionsText.trim()}
                           <>
                             {hasAnswerRendered && (
                               <span className={`text-emerald-700 font-bold underline decoration-dotted ${ansPrintInline}`}>
-                                {line.text}
+                                {/^[\s_.…?-]+$/.test(line.text || "") ? "—" : line.text}
                               </span>
                             )}
                             <span className={showAnswerKey ? (printTeacherCopy ? "hidden" : "hidden print:inline") : (printTeacherCopy ? "print:hidden" : "")}>
@@ -2386,7 +2475,7 @@ ${questionsText.trim()}
                   <div className="space-y-2.5 text-xs sm:text-sm">
                     {f.fields.map((field, fi) => (
                       <div key={fi} className="flex items-center gap-2">
-                        <span className="w-36 shrink-0 font-bold text-slate-700">{field.label}:</span>
+                        <span className="w-36 sm:w-44 shrink-0 font-bold text-slate-700">{field.label}:</span>
                         <div className="flex-1 border-b border-dashed border-slate-400 min-h-[20px] flex items-end pb-0.5">
                           {hasAnswerRendered && (field.value || field.placeholder) && (
                             <span className={`text-xs font-semibold text-emerald-700 ${ansPrintInline}`}>

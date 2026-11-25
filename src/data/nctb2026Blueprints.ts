@@ -432,43 +432,43 @@ export const NCTB_2026_BLUEPRINTS: Record<string, NctbExamBlueprint> = {
     "totalMarks": 70,
     "duration": "২ ঘণ্টা ৩০ মিনিট",
     "recommendedMode": "exam",
-    "notes": "এনসিটিবি ২০২৬ অনুযায়ী ৪র্থ শ্রেণির বাংলা প্রশ্নপত্র পাঠ্যবইয়ের অনুচ্ছেদ, ব্যাকরণ ও নির্মিতি সমন্বয়ে প্রণীত।",
+    "notes": "এনসিটিবি ২০২৬ অনুযায়ী ৪র্থ শ্রেণির বাংলা প্রশ্নপত্র পাঠ্যবইয়ের পাঠ, ব্যাকরণ ও নির্মিতি সমন্বয়ে প্রণীত (কোনো সিন অনুচ্ছেদ থাকে না)।",
     "sections": [
         {
             "itemNo": 1,
-            "name": "অনুচ্ছেদ পড়ে শব্দার্থ লিখন (Word Meaning)",
+            "name": "পাঠভিত্তিক শব্দার্থ লিখন",
             "marksPerQuestion": 1,
             "totalMarks": 5,
             "type": "wordMeaning",
-            "instructions": "প্রদত্ত অনুচ্ছেদ থেকে যেকোনো ৫টি শব্দের অর্থ লেখো (১×৫=৫)"
+            "instructions": "পাঠ্যবইয়ের প্রদত্ত ৫টি শব্দের অর্থ লেখো (১×৫=৫)"
         },
         {
             "itemNo": 2,
-            "name": "অনুচ্ছেদ পড়ে প্রশ্নের উত্তর লিখন (Short Questions)",
-            "marksPerQuestion": 3.33,
+            "name": "বহুনির্বাচনি প্রশ্ন ও শূন্যস্থান পূরণ",
+            "marksPerQuestion": 1,
             "totalMarks": 10,
-            "type": "shortQuestions",
-            "instructions": "অনুচ্ছেদ পড়ে নিচের প্রশ্নগুলোর উত্তর লেখো (১০ নম্বর)"
+            "type": "mcq",
+            "instructions": "সঠিক উত্তরটি খাতায় লেখো ও উপযুক্ত শব্দ দিয়ে শূন্যস্থান পূরণ করো (১×১০=১০)"
         },
         {
             "itemNo": 3,
-            "name": "যুক্তবর্ণ ভেঙে শব্দ তৈরি ও বাক্যে প্রয়োগ (Yuktaborno)",
-            "marksPerQuestion": 2,
-            "totalMarks": 10,
+            "name": "যুক্তবর্ণ ভেঙে শব্দ তৈরি ও বাক্যে প্রয়োগ",
+            "marksPerQuestion": 1,
+            "totalMarks": 5,
             "type": "yuktaborno",
-            "instructions": "যুক্তবর্ণ ভেঙে দুটি করে শব্দ তৈরি করো এবং বাক্যে প্রয়োগ করো (২×৫=১০)"
+            "instructions": "যুক্তবর্ণ ভেঙে শব্দ তৈরি করো এবং বাক্যে প্রয়োগ করো (১×৫=৫)"
         },
         {
             "itemNo": 4,
-            "name": "সঠিক স্থানে বিরামচিহ্ন বসানো (Punctuation)",
+            "name": "সঠিক স্থানে বিরামচিহ্ন বসানো",
             "marksPerQuestion": 1,
             "totalMarks": 5,
             "type": "shortQuestions",
-            "instructions": "নিচের অনুচ্ছেদটিতে সঠিক বিরামচিহ্ন (দাঁড়ি, কমা, প্রশ্নচিহ্ন) বসাও (৫ নম্বর)"
+            "instructions": "নিচের অংশে সঠিক বিরামচিহ্ন (দাঁড়ি, কমা, প্রশ্নচিহ্ন) বসাও (৫ নম্বর)"
         },
         {
             "itemNo": 5,
-            "name": "এক কথায় প্রকাশ (One Word Substitution)",
+            "name": "এক কথায় প্রকাশ",
             "marksPerQuestion": 1,
             "totalMarks": 5,
             "type": "shortQuestions",
@@ -476,7 +476,7 @@ export const NCTB_2026_BLUEPRINTS: Record<string, NctbExamBlueprint> = {
         },
         {
             "itemNo": 6,
-            "name": "বিপরীত শব্দ লিখন (Opposite Words)",
+            "name": "বিপরীত শব্দ লিখন",
             "marksPerQuestion": 1,
             "totalMarks": 5,
             "type": "shortQuestions",
@@ -484,27 +484,35 @@ export const NCTB_2026_BLUEPRINTS: Record<string, NctbExamBlueprint> = {
         },
         {
             "itemNo": 7,
-            "name": "কবিতা / ছড়ার স্তবক মুখস্থ লিখন ও মূলভাব (Poem)",
-            "marksPerQuestion": 10,
+            "name": "পাঠভিত্তিক সংক্ষিপ্ত প্রশ্নের উত্তর লিখন",
+            "marksPerQuestion": 2,
             "totalMarks": 10,
-            "type": "broadQuestions",
-            "instructions": "পাঠ্যবইয়ের কবিতার প্রথম ৬-৮ চরণ মুখস্থ লেখো ও মূলভাব বলো (১০ নম্বর)"
+            "type": "shortQuestions",
+            "instructions": "পাঠ্যবইয়ের আলোকে ৫টি সংক্ষিপ্ত প্রশ্নের উত্তর লেখো (২×৫=১০)"
         },
         {
             "itemNo": 8,
-            "name": "ছুটির জন্য প্রধান শিক্ষকের নিকট আবেদনপত্র লিখন",
+            "name": "কবিতা / ছড়ার নির্ধারিত চরণ মুখস্থ লিখন ও মূলভাব",
             "marksPerQuestion": 5,
-            "totalMarks": 5,
+            "totalMarks": 10,
             "type": "broadQuestions",
-            "instructions": "অসুস্থতার কারণে ৩ দিনের ছুটির জন্য আবেদনপত্র লেখো (৫ নম্বর)"
+            "instructions": "কবিতা ও কবির নামসহ নির্ধারিত চরণ লেখো (৫) এবং প্রাসঙ্গিক রচনামূলক উত্তর দাও (৫) (৫×২=১০)"
         },
         {
             "itemNo": 9,
-            "name": "সংকেত অনুসারে রচনা লিখন (২০০ শব্দ)",
+            "name": "ফরম পূরণ অথবা ছুটির আবেদনপত্র লিখন",
+            "marksPerQuestion": 5,
+            "totalMarks": 5,
+            "type": "broadQuestions",
+            "instructions": "পাঠাগার/সদস্য ফরম পূরণ করো অথবা ছুটির জন্য আবেদনপত্র লেখো (৫ নম্বর)"
+        },
+        {
+            "itemNo": 10,
+            "name": "সংকেত অনুসারে রচনা লিখন",
             "marksPerQuestion": 10,
             "totalMarks": 10,
             "type": "broadQuestions",
-            "instructions": "প্রদত্ত সংকেত অবলম্বনে যেকোনো একটি বিষয়ে রচনা লেখো (১০ নম্বর)"
+            "instructions": "প্রদত্ত সংকেত অবলম্বনে যেকোনো একটি বিষয়ে অনুচ্ছেদ বা রচনা লেখো (১০ নম্বর)"
         }
     ]
 },
@@ -521,35 +529,35 @@ export const NCTB_2026_BLUEPRINTS: Record<string, NctbExamBlueprint> = {
     "totalMarks": 70,
     "duration": "২ ঘণ্টা ৩০ মিনিট",
     "recommendedMode": "exam",
-    "notes": "এনসিটিবি ২০২৬ অনুযায়ী ৫ম শ্রেণির বাংলা মূল্যায়ন কাঠামো: ব্যাকরণিক দক্ষতা, পাঠভিত্তিক প্রশ্নোত্তর ও নির্মিতি সমন্বিত (বাংলায় কোনো অনুচ্ছেদ থাকে না)।",
+    "notes": "এনসিটিবি ২০২৬ অনুযায়ী ৫ম শ্রেণির বাংলা মূল্যায়ন কাঠামো: ব্যাকরণিক দক্ষতা, পাঠভিত্তিক প্রশ্নোত্তর ও নির্মিতি সমন্বিত (বাংলায় কোনো সিন অনুচ্ছেদ থাকে না)।",
     "sections": [
         {
             "itemNo": 1,
-            "name": "শব্দার্থ লিখন (Word Meaning)",
+            "name": "পাঠভিত্তিক শব্দার্থ লিখন",
             "marksPerQuestion": 1,
             "totalMarks": 5,
             "type": "wordMeaning",
-            "instructions": "পাঠ্যবইয়ের পাঠ ও শব্দভাণ্ডার থেকে যেকোনো ৫টি শব্দের অর্থ লেখো (১×৫=৫)"
+            "instructions": "পাঠ্যবইয়ের পাঠ ও শব্দভাণ্ডার থেকে ৫টি শব্দের অর্থ লেখো (১×৫=৫)"
         },
         {
             "itemNo": 2,
-            "name": "পাঠভিত্তিক প্রশ্নের উত্তর লিখন (Short Questions)",
-            "marksPerQuestion": 3.33,
+            "name": "বহুনির্বাচনি প্রশ্ন ও শূন্যস্থান পূরণ",
+            "marksPerQuestion": 1,
             "totalMarks": 10,
-            "type": "shortQuestions",
-            "instructions": "পাঠ্যবইয়ের পাঠের আলোকে নিচের প্রশ্নগুলোর উত্তর লেখো (১০ নম্বর)"
+            "type": "mcq",
+            "instructions": "সঠিক উত্তরটি খাতায় লেখো এবং উপযুক্ত শব্দ দিয়ে শূন্যস্থান পূরণ করো (১×১০=১০)"
         },
         {
             "itemNo": 3,
-            "name": "যুক্তবর্ণ ভেঙে শব্দ তৈরি ও অর্থপূর্ণ বাক্যে প্রয়োগ (Yuktaborno)",
-            "marksPerQuestion": 2,
-            "totalMarks": 10,
+            "name": "যুক্তবর্ণ ভেঙে শব্দ তৈরি ও অর্থপূর্ণ বাক্যে প্রয়োগ",
+            "marksPerQuestion": 1,
+            "totalMarks": 5,
             "type": "yuktaborno",
-            "instructions": "যেকোনো ৫টি যুক্তবর্ণ ভেঙে শব্দ গঠন ও অর্থপূর্ণ বাক্যে প্রয়োগ করো (২×৫=১০)"
+            "instructions": "৫টি যুক্তবর্ণ ভেঙে শব্দ গঠন ও অর্থপূর্ণ বাক্যে প্রয়োগ করো (১×৫=৫)"
         },
         {
             "itemNo": 4,
-            "name": "সঠিক স্থানে বিরামচিহ্ন বসানো (Punctuation)",
+            "name": "সঠিক স্থানে বিরামচিহ্ন বসানো",
             "marksPerQuestion": 1,
             "totalMarks": 5,
             "type": "shortQuestions",
@@ -557,7 +565,7 @@ export const NCTB_2026_BLUEPRINTS: Record<string, NctbExamBlueprint> = {
         },
         {
             "itemNo": 5,
-            "name": "এক কথায় প্রকাশ (One Word Substitution)",
+            "name": "এক কথায় প্রকাশ",
             "marksPerQuestion": 1,
             "totalMarks": 5,
             "type": "shortQuestions",
@@ -565,7 +573,7 @@ export const NCTB_2026_BLUEPRINTS: Record<string, NctbExamBlueprint> = {
         },
         {
             "itemNo": 6,
-            "name": "বিপরীত শব্দ লিখন (Opposite Words)",
+            "name": "বিপরীত শব্দ লিখন",
             "marksPerQuestion": 1,
             "totalMarks": 5,
             "type": "shortQuestions",
@@ -573,27 +581,35 @@ export const NCTB_2026_BLUEPRINTS: Record<string, NctbExamBlueprint> = {
         },
         {
             "itemNo": 7,
-            "name": "কবিতাংশ পড়ে মূলভাব ও প্রশ্নের উত্তর লিখন",
-            "marksPerQuestion": 10,
+            "name": "পাঠভিত্তিক সংক্ষিপ্ত প্রশ্নের উত্তর লিখন",
+            "marksPerQuestion": 2,
             "totalMarks": 10,
-            "type": "broadQuestions",
-            "instructions": "কবিতাংশটি পড়ে এর মূলভাব ও সংশ্লিষ্ট প্রশ্নের উত্তর লেখো (১০ নম্বর)"
+            "type": "shortQuestions",
+            "instructions": "পাঠ্যবইয়ের পাঠের আলোকে ৫টি সংক্ষিপ্ত প্রশ্নের উত্তর লেখো (২×৫=১০)"
         },
         {
             "itemNo": 8,
-            "name": "ফরম পূরণ অথবা দরখাস্ত লিখন (Form / Application)",
+            "name": "কবিতা ও কবির নামসহ নির্ধারিত চরণ এবং বর্ণনামূলক প্রশ্ন",
             "marksPerQuestion": 5,
-            "totalMarks": 5,
+            "totalMarks": 10,
             "type": "broadQuestions",
-            "instructions": "লাইব্রেরি কার্ডের ফরম পূরণ অথবা প্রধান শিক্ষকের নিকট আবেদনপত্র লেখো (৫ নম্বর)"
+            "instructions": "কবিতাংশ মুখস্থ লিখন (৫) ও মূলভাব/বর্ণনামূলক উত্তর লিখন (৫) (৫×২=১০)"
         },
         {
             "itemNo": 9,
-            "name": "প্রদত্ত সংকেত অবলম্বনে পূর্ণাঙ্গ রচনা লিখন (২০০ শব্দ)",
+            "name": "ফরম পূরণ অথবা পত্র/আবেদনপত্র লিখন",
+            "marksPerQuestion": 5,
+            "totalMarks": 5,
+            "type": "broadQuestions",
+            "instructions": "সদস্য ফরম পূরণ করো অথবা পত্র/আবেদনপত্র লেখো (৫ নম্বর)"
+        },
+        {
+            "itemNo": 10,
+            "name": "প্রদত্ত সংকেত অবলম্বনে পূর্ণাঙ্গ রচনা লিখন",
             "marksPerQuestion": 10,
             "totalMarks": 10,
             "type": "broadQuestions",
-            "instructions": "সংকেত অনুসারে যেকোনো একটি বিষয়ে ২০০ শব্দের মধ্যে রচনা লেখো (১০ নম্বর)"
+            "instructions": "সংকেত অনুসারে যেকোনো একটি বিষয়ে অনুচ্ছেদ বা রচনা লেখো (১০ নম্বর)"
         }
     ]
 }

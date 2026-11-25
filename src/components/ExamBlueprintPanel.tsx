@@ -35,7 +35,7 @@ import { toBnDigits } from "@/utils/bnDigits";
 
 interface ExamBlueprintPanelProps {
   blueprint: ExamBlueprintConfig;
-  onChange: (updatedBlueprint: ExamBlueprintConfig) => void;
+  onChange: (updatedBlueprint: ExamBlueprintConfig | ((prev: ExamBlueprintConfig) => ExamBlueprintConfig)) => void;
   selectedPreset: PresetType;
   onSelectPreset: (preset: PresetType) => void;
   onGenerate: () => void;
@@ -121,47 +121,52 @@ export default function ExamBlueprintPanel({
   };
 
   const handleToggleCategory = (key: string) => {
-    const current = blueprint[key];
-    if (!current) return;
-    const nextEnabled = !current.enabled;
     const singleItemKeys = ["matching", "poemCompletion", "formFillup", "dialogue", "classification", "differences", "causeEffect"];
     const defaultAddCount = singleItemKeys.includes(key) ? 1 : key === "broadQuestions" ? 2 : 5;
-    const nextCount = nextEnabled && current.count === 0 ? defaultAddCount : current.count;
-    
-    onChange({
-      ...blueprint,
-      [key]: {
-        ...current,
-        enabled: nextEnabled,
-        count: nextCount
-      }
+    onChange((prev) => {
+      const current = prev[key];
+      if (!current) return prev;
+      const nextEnabled = !current.enabled;
+      const nextCount = nextEnabled && current.count === 0 ? defaultAddCount : current.count;
+      return {
+        ...prev,
+        [key]: {
+          ...current,
+          enabled: nextEnabled,
+          count: nextCount
+        }
+      };
     });
   };
 
   const handleCountChange = (key: string, delta: number) => {
-    const current = blueprint[key];
-    if (!current) return;
-    const nextCount = Math.max(0, current.count + delta);
-    onChange({
-      ...blueprint,
-      [key]: {
-        ...current,
-        count: nextCount,
-        enabled: nextCount > 0 ? true : current.enabled
-      }
+    onChange((prev) => {
+      const current = prev[key];
+      if (!current) return prev;
+      const nextCount = Math.max(0, current.count + delta);
+      return {
+        ...prev,
+        [key]: {
+          ...current,
+          count: nextCount,
+          enabled: nextCount > 0 ? true : current.enabled
+        }
+      };
     });
   };
 
   const handleMarksChange = (key: string, newMarks: number) => {
-    const current = blueprint[key];
-    if (!current) return;
     const safeMarks = Math.max(0.5, Math.min(20, newMarks));
-    onChange({
-      ...blueprint,
-      [key]: {
-        ...current,
-        marksPerQuestion: safeMarks
-      }
+    onChange((prev) => {
+      const current = prev[key];
+      if (!current) return prev;
+      return {
+        ...prev,
+        [key]: {
+          ...current,
+          marksPerQuestion: safeMarks
+        }
+      };
     });
   };
 
