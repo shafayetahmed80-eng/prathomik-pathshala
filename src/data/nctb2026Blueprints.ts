@@ -347,8 +347,48 @@ export const NCTB_2026_BLUEPRINTS: Record<string, NctbExamBlueprint> = {
       { itemNo: 2, name: "শূন্যস্থান পূরণ (৫টি)", marksPerQuestion: 1, totalMarks: 5, type: "fillInTheBlanks", cognitiveDomain: "জ্ঞান ২টি, দক্ষতা ২টি, মূল্যবোধ ১টি", instructions: "উপযুক্ত শব্দ বসিয়ে শূন্যস্থান পূরণ করো (১×৫=৫)" },
       { itemNo: 3, name: "বিকল্প নির্বাচন (শুদ্ধ/অশুদ্ধ) (৫টি)", marksPerQuestion: 1, totalMarks: 5, type: "trueFalse", cognitiveDomain: "জ্ঞান ২টি, দক্ষতা ২টি, মূল্যবোধ ১টি", instructions: "সত্য হলে শুদ্ধ এবং মিথ্যা হলে অশুদ্ধ লেখো (১×৫=৫)" },
       { itemNo: 4, name: "বাম ও ডান মিলকরণ (৫টি)", marksPerQuestion: 1, totalMarks: 5, type: "matching", cognitiveDomain: "জ্ঞান ২টি, দক্ষতা ২টি, মূল্যবোধ ১টি", instructions: "বামপাশের বাক্যাংশের সাথে ডানপাশের বাক্যাংশ মেলাও (১×৫=৫)" },
-      { itemNo: 5, name: "অল্প কথায় উত্তর (৭টির মধ্যে ৫টি)", marksPerQuestion: 3, totalMarks: 15, toAnswer: 5, totalQuestions: 7, type: "shortQuestions", cognitiveDomain: "জ্ঞান ৩টি, দক্ষতা ৩টি, মূল্যবোধ ১টি", instructions: "যেকোনো ৫টি প্রশ্নের অল্প কথায় উত্তর দাও (৩×৫=১৫)" },
-      { itemNo: 6, name: "বর্ণনামূলক প্রশ্ন (৭টির মধ্যে ৫টি)", marksPerQuestion: 6, totalMarks: 30, toAnswer: 5, totalQuestions: 7, type: "broadQuestions", cognitiveDomain: "জ্ঞান ৩টি, দক্ষতা ৩টি, মূল্যবোধ ১টি", instructions: "যেকোনো ৫টি প্রশ্নের বর্ণনামূলক উত্তর দাও (৬×৫=৩০)" }
+      { itemNo: 5, name: "অল্প কথায় উত্তর (৫টি)", marksPerQuestion: 3, totalMarks: 15, toAnswer: 5, totalQuestions: 5, type: "shortQuestions", cognitiveDomain: "জ্ঞান ২টি, দক্ষতা ২টি, মূল্যবোধ ১টি", instructions: "প্রশ্নগুলোর অল্প কথায় উত্তর দাও (৩×৫=১৫)" },
+      { itemNo: 6, name: "বর্ণনামূলক প্রশ্ন (৫টি)", marksPerQuestion: 6, totalMarks: 30, toAnswer: 5, totalQuestions: 5, type: "broadQuestions", cognitiveDomain: "জ্ঞান ২টি, দক্ষতা ২টি, মূল্যবোধ ১টি", instructions: "প্রশ্নগুলোর বর্ণনামূলক উত্তর দাও (৬×৫=৩০)" }
+    ]
+  },
+
+  "class-4-bgs": {
+    classId: "class-4",
+    subjectKey: "bgs",
+    subjectName: "বাংলাদেশ ও বিশ্বপরিচয়",
+    examType: "summative",
+    examName: "১ম প্রান্তিক মূল্যায়ন ২০২৬",
+    totalMarks: 70,
+    duration: "২ ঘণ্টা ৩০ মিনিট",
+    recommendedMode: "exam",
+    notes: "এনসিটিবি ২০২৬ প্রাথমিক মূল্যায়ন নির্দেশিকা অনুযায়ী ৪র্থ শ্রেণি বিজিএস-এর ৭০ নম্বরের কাঠামো।",
+    sections: [
+      { itemNo: 1, name: "বহুনির্বাচনি প্রশ্ন (১০টি)", marksPerQuestion: 1, totalMarks: 10, type: "mcq", cognitiveDomain: "জ্ঞান ৪টি, দক্ষতা ৪টি, মূল্যবোধ ও দৃষ্টিভঙ্গি ২টি", instructions: "সঠিক উত্তরটি খাতায় লেখো (১×১০=১০)" },
+      { itemNo: 2, name: "শূন্যস্থান পূরণ (৫টি)", marksPerQuestion: 1, totalMarks: 5, type: "fillInTheBlanks", cognitiveDomain: "জ্ঞান ২টি, দক্ষতা ২টি, মূল্যবোধ ১টি", instructions: "উপযুক্ত শব্দ বসিয়ে শূন্যস্থান পূরণ করো (১×৫=৫)" },
+      { itemNo: 3, name: "বিকল্প নির্বাচন (শুদ্ধ/অশুদ্ধ) (৫টি)", marksPerQuestion: 1, totalMarks: 5, type: "trueFalse", cognitiveDomain: "জ্ঞান ২টি, দক্ষতা ২টি, মূল্যবোধ ১টি", instructions: "সত্য হলে শুদ্ধ এবং মিথ্যা হলে অশুদ্ধ লেখো (১×৫=৫)" },
+      { itemNo: 4, name: "বাম ও ডান মিলকরণ (৫টি)", marksPerQuestion: 1, totalMarks: 5, type: "matching", cognitiveDomain: "জ্ঞান ২টি, দক্ষতা ২টি, মূল্যবোধ ১টি", instructions: "বামপাশের বাক্যাংশের সাথে ডানপাশের বাক্যাংশ মেলাও (১×৫=৫)" },
+      { itemNo: 5, name: "অল্প কথায় উত্তর (৫টি)", marksPerQuestion: 3, totalMarks: 15, toAnswer: 5, totalQuestions: 5, type: "shortQuestions", cognitiveDomain: "জ্ঞান ২টি, দক্ষতা ২টি, মূল্যবোধ ১টি", instructions: "প্রশ্নগুলোর অল্প কথায় উত্তর দাও (৩×৫=১৫)" },
+      { itemNo: 6, name: "বর্ণনামূলক প্রশ্ন (৫টি)", marksPerQuestion: 6, totalMarks: 30, toAnswer: 5, totalQuestions: 5, type: "broadQuestions", cognitiveDomain: "জ্ঞান ২টি, দক্ষতা ২টি, মূল্যবোধ ১টি", instructions: "প্রশ্নগুলোর বর্ণনামূলক উত্তর দাও (৬×৫=৩০)" }
+    ]
+  },
+
+  "class-5-bgs": {
+    classId: "class-5",
+    subjectKey: "bgs",
+    subjectName: "বাংলাদেশ ও বিশ্বপরিচয়",
+    examType: "summative",
+    examName: "১ম প্রান্তিক মূল্যায়ন ২০২৬",
+    totalMarks: 70,
+    duration: "২ ঘণ্টা ৩০ মিনিট",
+    recommendedMode: "exam",
+    notes: "এনসিটিবি ২০২৬ প্রাথমিক মূল্যায়ন নির্দেশিকা অনুযায়ী ৫ম শ্রেণি বিজিএস-এর ৭০ নম্বরের কাঠামো।",
+    sections: [
+      { itemNo: 1, name: "বহুনির্বাচনি প্রশ্ন (১০টি)", marksPerQuestion: 1, totalMarks: 10, type: "mcq", cognitiveDomain: "জ্ঞান ৪টি, দক্ষতা ৪টি, মূল্যবোধ ও দৃষ্টিভঙ্গি ২টি", instructions: "সঠিক উত্তরটি খাতায় লেখো (১×১০=১০)" },
+      { itemNo: 2, name: "শূন্যস্থান পূরণ (৫টি)", marksPerQuestion: 1, totalMarks: 5, type: "fillInTheBlanks", cognitiveDomain: "জ্ঞান ২টি, দক্ষতা ২টি, মূল্যবোধ ১টি", instructions: "উপযুক্ত শব্দ বসিয়ে শূন্যস্থান পূরণ করো (১×৫=৫)" },
+      { itemNo: 3, name: "বিকল্প নির্বাচন (শুদ্ধ/অশুদ্ধ) (৫টি)", marksPerQuestion: 1, totalMarks: 5, type: "trueFalse", cognitiveDomain: "জ্ঞান ২টি, দক্ষতা ২টি, মূল্যবোধ ১টি", instructions: "সত্য হলে শুদ্ধ এবং মিথ্যা হলে অশুদ্ধ লেখো (১×৫=৫)" },
+      { itemNo: 4, name: "বাম ও ডান মিলকরণ (৫টি)", marksPerQuestion: 1, totalMarks: 5, type: "matching", cognitiveDomain: "জ্ঞান ২টি, দক্ষতা ২টি, মূল্যবোধ ১টি", instructions: "বামপাশের বাক্যাংশের সাথে ডানপাশের বাক্যাংশ মেলাও (১×৫=৫)" },
+      { itemNo: 5, name: "অল্প কথায় উত্তর (৫টি)", marksPerQuestion: 3, totalMarks: 15, toAnswer: 5, totalQuestions: 5, type: "shortQuestions", cognitiveDomain: "জ্ঞান ২টি, দক্ষতা ২টি, মূল্যবোধ ১টি", instructions: "প্রশ্নগুলোর অল্প কথায় উত্তর দাও (৩×৫=১৫)" },
+      { itemNo: 6, name: "বর্ণনামূলক প্রশ্ন (৫টি)", marksPerQuestion: 6, totalMarks: 30, toAnswer: 5, totalQuestions: 5, type: "broadQuestions", cognitiveDomain: "জ্ঞান ২টি, দক্ষতা ২টি, মূল্যবোধ ১টি", instructions: "প্রশ্নগুলোর বর্ণনামূলক উত্তর দাও (৬×৫=৩০)" }
     ]
   },
 

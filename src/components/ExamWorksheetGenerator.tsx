@@ -846,6 +846,21 @@ export default function ExamWorksheetGenerator() {
         activeExam.timeMeasurement.map((tm, i) => `(${fmtNum(i + 1)}) ${tm.problem}`).join("\n") + "\n";
     }
 
+    if (activeExam.classification && activeExam.classification.length > 0) {
+      questionsText += `\n${fmtNum(secIndex++)}. উপাদানগুলো সঠিক ছকে পৃথক করে লেখো:\n` +
+        activeExam.classification.map((cl, i) => `(${fmtNum(i + 1)}) ${cl.title}\n   উপাদান তালিকা: ${cl.items.join(" , ")}\n   ছক: [ ${cl.columns.map(c => c.name).join("  |  ")} ]`).join("\n\n") + "\n";
+    }
+
+    if (activeExam.differences && activeExam.differences.length > 0) {
+      questionsText += `\n${fmtNum(secIndex++)}. ${activeExam.differences[0]?.itemA} ও ${activeExam.differences[0]?.itemB}-এর মধ্যে পার্থক্য লেখো:\n` +
+        activeExam.differences.map((df, i) => `(${fmtNum(i + 1)}) ${df.itemA} বনাম ${df.itemB}`).join("\n") + "\n";
+    }
+
+    if (activeExam.causeEffect && activeExam.causeEffect.length > 0) {
+      questionsText += `\n${fmtNum(secIndex++)}. ${activeExam.causeEffect[0]?.topic}-এর কারণ ও ফলাফল (প্রভাব) লেখো:\n` +
+        activeExam.causeEffect.map((ce, i) => `(${fmtNum(i + 1)}) ${ce.topic}`).join("\n") + "\n";
+    }
+
     const chaptersText = selectedChapterIds.length === 0 || selectedChapterIds.length === currentChapters.length
       ? (isEnglish ? "All Units" : "সম্পূর্ণ বই")
       : selectedLessonIds.length > 0
@@ -1807,7 +1822,7 @@ ${questionsText.trim()}
 
                     {hasAnswerRendered && (
                       <span className={`text-xs text-emerald-700 ${ansPrintInlineBlock} font-bold bg-emerald-50 px-2 py-0.5 rounded-md inline-block`}>
-                        [ {isEnglish ? "Ans: " : "উত্তর: "}{isEnglish ? (tf.isTrue ? "True" : "False") : (tf.isTrue ? "শুদ্ধ" : "অশুদ্ধ")} ]
+                        [ {isEnglish ? "Ans: " : "উত্তর: "}{isEnglish ? (tf.isTrue ? "True" : "False") : (tf.answer && /^(শুদ্ধ|অশুদ্ধ)/.test(tf.answer) ? tf.answer : (tf.isTrue ? "শুদ্ধ" : "অশুদ্ধ"))} ]
                       </span>
                     )}
                   </li>
@@ -2759,7 +2774,7 @@ ${questionsText.trim()}
           {activeExam.causeEffect && activeExam.causeEffect.length > 0 && (
             <section aria-labelledby="sec-ce" className="space-y-3 mb-6">
               <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1 break-after-avoid">
-                <h4 id="sec-ce">{fmtNum(questionSectionCounter++)}. {activeExam.causeEffect[0]?.topic}-এর কারণ ও ক্ষতিকর প্রভাব লেখো:</h4>
+                <h4 id="sec-ce">{fmtNum(questionSectionCounter++)}. {activeExam.causeEffect[0]?.topic}-এর কারণ ও ফলাফল লেখো:</h4>
                 <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
                   {fmtNum(activeExam.causeEffect[0]?.marks || 4)} × {fmtNum(activeExam.causeEffect.length)} = {fmtNum(causeMarks)}
                 </span>
@@ -2780,7 +2795,7 @@ ${questionsText.trim()}
                       </div>
                     </div>
                     <div className="p-2.5 rounded-lg border border-amber-200 bg-amber-50/30">
-                      <h5 className="font-bold text-xs text-amber-800 mb-1 border-b border-amber-200 pb-1">ফলাফল ও ক্ষতিকর প্রভাব:</h5>
+                      <h5 className="font-bold text-xs text-amber-800 mb-1 border-b border-amber-200 pb-1">ফলাফল ও প্রভাব:</h5>
                       <div className="space-y-1 text-xs">
                         {hasAnswerRendered && <div className={ansPrintBlock}>{ce.effects.map((e, ei) => <p key={ei}>• {e}</p>)}</div>}
                         {paperMode === "worksheet" && (
