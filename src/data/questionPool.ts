@@ -18780,12 +18780,12 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "lessonId": "c3-e-u1-l7",
         "question": "Where does Jerin study?",
         "options": [
-          "Mohonpur Primary School",
-          "Joypur Primary School",
+          "Mohonpur Government Primary School",
+          "Chechua Government Primary School",
           "Dhaka Ideal School",
-          "Chittagong High School"
+          "Sylhet Primary School"
         ],
-        "answer": "Mohonpur Primary School",
+        "answer": "Mohonpur Government Primary School",
         "marks": 1
       },
       {
@@ -18805,22 +18805,22 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
       {
         "id": "c3e-m3",
         "chapterId": "c3-e-u1",
-        "lessonId": "c3-e-u1-l3",
-        "question": "What do we say when greeting someone in the morning?",
+        "lessonId": "c3-e-u1-l2",
+        "question": "What is Zahid's favourite game in Unit 1, Lesson 2?",
         "options": [
-          "Good night",
-          "Good afternoon",
-          "Good morning",
-          "Goodbye"
+          "Football",
+          "Cricket",
+          "Chess",
+          "Badminton"
         ],
-        "answer": "Good morning",
+        "answer": "Cricket",
         "marks": 1
       },
       {
         "id": "c3e-m4",
         "chapterId": "c3-e-u1",
         "lessonId": "c3-e-u1-l9",
-        "question": "What is the correct word for the number '15'?",
+        "question": "What is the correct spelling for '15' in English words?",
         "options": [
           "Fifty",
           "Fifteen",
@@ -18832,660 +18832,506 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
       },
       {
         "id": "c3e-m5",
-        "chapterId": "c3-e-u2",
-        "lessonId": "c3-e-u2-l3",
-        "question": "What is Sabiha's father's profession?",
+        "chapterId": "c3-e-u1",
+        "lessonId": "c3-e-u1-l5",
+        "question": "What do we say at night before going to sleep?",
         "options": [
-          "School teacher",
-          "Doctor",
-          "Banker",
-          "Shopkeeper"
+          "Good morning",
+          "Good afternoon",
+          "Good night",
+          "Good evening"
         ],
-        "answer": "School teacher",
+        "answer": "Good night",
         "marks": 1
       },
       {
         "id": "c3e-m6",
         "chapterId": "c3-e-u2",
         "lessonId": "c3-e-u2-l3",
-        "question": "How old is Sabiha's younger brother?",
+        "question": "What does Sabiha's mother Mrs. Afroza Begum do?",
         "options": [
-          "1 year old",
-          "2 years old",
-          "3 years old",
-          "4 years old"
+          "Teacher",
+          "Banker",
+          "Doctor",
+          "Pilot"
         ],
-        "answer": "2 years old",
+        "answer": "Banker",
         "marks": 1
       },
       {
         "id": "c3e-m7",
         "chapterId": "c3-e-u2",
-        "lessonId": "c3-e-u2-l1",
-        "question": "Who are talking with each other in Unit 2, Lesson 1?",
+        "lessonId": "c3-e-u2-l3",
+        "question": "How old is Sabiha’s younger brother?",
         "options": [
-          "Faria and Farzana",
-          "Jerin and Rani",
-          "Anika and Savana",
-          "Kaniz and Oyshi"
+          "One year old",
+          "Two years old",
+          "Three years old",
+          "Four years old"
         ],
-        "answer": "Faria and Farzana",
+        "answer": "One year old",
         "marks": 1
       },
       {
         "id": "c3e-m8",
         "chapterId": "c3-e-u2",
-        "lessonId": "c3-e-u2-l5",
-        "question": "Who are good friends in Lesson 5?",
+        "lessonId": "c3-e-u2-l1",
+        "question": "Where is Farzana from in Unit 2, Lesson 1?",
         "options": [
-          "Sunil and Rahat",
-          "Osman and Shihab",
-          "Nusair and Kamal",
-          "Farhan and Joy"
+          "Sylhet",
+          "Rajshahi",
+          "Kushtia",
+          "Khulna"
         ],
-        "answer": "Sunil and Rahat",
+        "answer": "Rajshahi",
         "marks": 1
       },
       {
         "id": "c3e-m9",
-        "chapterId": "c3-e-u3",
-        "lessonId": "c3-e-u3-l5",
-        "question": "Which sentence is a polite request?",
+        "chapterId": "c3-e-u2",
+        "lessonId": "c3-e-u2-l5",
+        "question": "Which subject is Rahat good at?",
         "options": [
-          "Open your book!",
-          "Can I borrow your pencil, please?",
-          "Stand up right now!",
-          "Don't run!"
+          "Bangla",
+          "English",
+          "Math",
+          "Science"
         ],
-        "answer": "Can I borrow your pencil, please?",
+        "answer": "English",
         "marks": 1
       },
       {
         "id": "c3e-m10",
-        "chapterId": "c3-e-u3",
-        "lessonId": "c3-e-u3-l4",
-        "question": "What instrument is used to measure body temperature?",
+        "chapterId": "c3-e-u2",
+        "lessonId": "c3-e-u2-l6",
+        "question": "Which number is an even number between 51 and 70?",
         "options": [
-          "Thermometer",
-          "Barometer",
-          "Ruler",
-          "Compass"
+          "51",
+          "55",
+          "66",
+          "69"
         ],
-        "answer": "Thermometer",
+        "answer": "66",
         "marks": 1
       },
       {
         "id": "c3e-m11",
         "chapterId": "c3-e-u3",
-        "lessonId": "c3-e-u3-l4",
-        "question": "Where do students use a library card?",
+        "lessonId": "c3-e-u3-l1",
+        "question": "Which drill command tells you to stand straight with arms down?",
         "options": [
-          "In the canteen",
-          "In the school library",
-          "On the playground",
-          "At the bus stop"
+          "Keep your body straight.",
+          "Wave your string.",
+          "Open the library.",
+          "Touch your toes."
         ],
-        "answer": "In the school library",
+        "answer": "Keep your body straight.",
         "marks": 1
       },
       {
         "id": "c3e-m12",
         "chapterId": "c3-e-u3",
         "lessonId": "c3-e-u3-l2",
-        "question": "What materials do you need to make a paper kite?",
+        "question": "What kind of paper is folded first to make a simple kite in Lesson 2?",
         "options": [
-          "Paper, sticks, and string",
-          "Glass, clay, and iron",
-          "Plastic bottle and ink",
-          "Wood, hammer, and nails"
+          "A4 paper",
+          "Newsprint paper",
+          "Cardboard",
+          "Tissue paper"
         ],
-        "answer": "Paper, sticks, and string",
+        "answer": "A4 paper",
         "marks": 1
       },
       {
         "id": "c3e-m13",
+        "chapterId": "c3-e-u3",
+        "lessonId": "c3-e-u3-l4",
+        "question": "How long should a thermometer stay under the armpit?",
+        "options": [
+          "10 seconds",
+          "2 to 3 minutes",
+          "15 minutes",
+          "30 minutes"
+        ],
+        "answer": "2 to 3 minutes",
+        "marks": 1
+      },
+      {
+        "id": "c3e-m14",
+        "chapterId": "c3-e-u3",
+        "lessonId": "c3-e-u3-l5",
+        "question": "Which sentence is a polite request from Unit 3?",
+        "options": [
+          "Give me your pencil!",
+          "Can I borrow your pencil, please?",
+          "Bring juice now!",
+          "Open the gate!"
+        ],
+        "answer": "Can I borrow your pencil, please?",
+        "marks": 1
+      },
+      {
+        "id": "c3e-m15",
+        "chapterId": "c3-e-u3",
+        "lessonId": "c3-e-u3-l6",
+        "question": "What is the spelling of '80' in English words?",
+        "options": [
+          "Eightty",
+          "Eighty",
+          "Eighteen",
+          "Eithy"
+        ],
+        "answer": "Eighty",
+        "marks": 1
+      },
+      {
+        "id": "c3e-m16",
         "chapterId": "c3-e-u4",
         "lessonId": "c3-e-u4-l1",
-        "question": "Which word has the /æ/ short vowel sound?",
+        "question": "Which word has the short middle vowel sound /æ/?",
         "options": [
           "Cat",
-          "Car",
-          "Cup",
+          "Cart",
+          "Cut",
           "Bed"
         ],
         "answer": "Cat",
         "marks": 1
       },
       {
-        "id": "c3e-m14",
+        "id": "c3e-m17",
         "chapterId": "c3-e-u4",
         "lessonId": "c3-e-u4-l2",
-        "question": "Which word has the /i:/ long vowel sound?",
+        "question": "Which word has the long /i:/ middle vowel sound?",
         "options": [
-          "Sheep",
-          "Ship",
+          "Bean",
+          "Tin",
           "Pin",
-          "Tin"
+          "Pill"
         ],
-        "answer": "Sheep",
-        "marks": 1
-      },
-      {
-        "id": "c3e-m15",
-        "chapterId": "c3-e-u4",
-        "lessonId": "c3-e-u4-l6",
-        "question": "What is the 3rd month of the year?",
-        "options": [
-          "January",
-          "February",
-          "March",
-          "April"
-        ],
-        "answer": "March",
-        "marks": 1
-      },
-      {
-        "id": "c3e-m16",
-        "chapterId": "c3-e-u4",
-        "lessonId": "c3-e-u4-l6",
-        "question": "What is the ordinal number for 1st?",
-        "options": [
-          "One",
-          "First",
-          "Firth",
-          "Primary"
-        ],
-        "answer": "First",
-        "marks": 1
-      },
-      {
-        "id": "c3e-m17",
-        "chapterId": "c3-e-u5",
-        "lessonId": "c3-e-u5-l1",
-        "question": "Where is Porshi's school located?",
-        "options": [
-          "Joypur, Kushtia",
-          "Mohonpur, Rajshahi",
-          "Dhanmondi, Dhaka",
-          "Bandarban"
-        ],
-        "answer": "Joypur, Kushtia",
+        "answer": "Bean",
         "marks": 1
       },
       {
         "id": "c3e-m18",
-        "chapterId": "c3-e-u5",
-        "lessonId": "c3-e-u5-l2",
-        "question": "Why does Rani use a wheelchair?",
+        "chapterId": "c3-e-u4",
+        "lessonId": "c3-e-u4-l4",
+        "question": "Which pair shares the middle vowel sound /ɑː/?",
         "options": [
-          "She cannot walk",
-          "She likes rolling",
-          "Her legs are tired",
-          "It is a game"
+          "cart, heart",
+          "cut, hut",
+          "bag, mat",
+          "pen, hen"
         ],
-        "answer": "She cannot walk",
+        "answer": "cart, heart",
         "marks": 1
       },
       {
         "id": "c3e-m19",
-        "chapterId": "c3-e-u5",
-        "lessonId": "c3-e-u5-l3",
-        "question": "Where does Osman live?",
+        "chapterId": "c3-e-u4",
+        "lessonId": "c3-e-u4-l3",
+        "question": "What animal makes you shiver in \"Row, Row, Row Your Boat\"?",
         "options": [
-          "In a village",
-          "In a big apartment",
-          "In a hill forest",
-          "Abroad"
+          "Crocodile",
+          "Polar bear",
+          "Lion",
+          "Tiger"
         ],
-        "answer": "In a village",
+        "answer": "Polar bear",
         "marks": 1
       },
       {
         "id": "c3e-m20",
-        "chapterId": "c3-e-u5",
-        "lessonId": "c3-e-u5-l4",
-        "question": "What does Oyshi have on the roof of her apartment?",
+        "chapterId": "c3-e-u4",
+        "lessonId": "c3-e-u4-l6",
+        "question": "Which is the ninth (9th) month of the year?",
         "options": [
-          "A rooftop garden",
-          "A swimming pool",
-          "A football pitch",
-          "A solar factory"
+          "August",
+          "September",
+          "October",
+          "November"
         ],
-        "answer": "A rooftop garden",
+        "answer": "September",
         "marks": 1
       },
       {
         "id": "c3e-m21",
         "chapterId": "c3-e-u5",
-        "lessonId": "c3-e-u5-l4",
-        "question": "Where does Oyshi borrow story books from every Friday?",
+        "lessonId": "c3-e-u5-l1",
+        "question": "Where is Chechua Government Primary School located?",
         "options": [
-          "Mobile library bus",
-          "Grocery shop",
-          "School office",
-          "Book fair"
+          "Kushtia",
+          "Rajshahi",
+          "Dinajpur",
+          "Sylhet"
         ],
-        "answer": "Mobile library bus",
+        "answer": "Kushtia",
         "marks": 1
       },
       {
         "id": "c3e-m22",
-        "chapterId": "c3-e-u6",
-        "lessonId": "c3-e-u6-l1",
-        "question": "How many times a day should we brush our teeth?",
+        "chapterId": "c3-e-u5",
+        "lessonId": "c3-e-u5-l2",
+        "question": "When do students change their seats except Rani?",
         "options": [
-          "Once a week",
-          "Once a day",
-          "Twice a day",
-          "Four times a day"
+          "Every Sunday",
+          "Every Thursday",
+          "Every Friday",
+          "Every Saturday"
         ],
-        "answer": "Twice a day",
+        "answer": "Every Sunday",
         "marks": 1
       },
       {
         "id": "c3e-m23",
-        "chapterId": "c3-e-u6",
-        "lessonId": "c3-e-u6-l2",
-        "question": "How many standard steps of handwashing are shown in the textbook?",
+        "chapterId": "c3-e-u5",
+        "lessonId": "c3-e-u5-l3",
+        "question": "What does Osman sometimes do in the river with his father?",
         "options": [
-          "3 steps",
-          "4 steps",
-          "6 steps",
-          "10 steps"
+          "Sailing ships",
+          "Fishing",
+          "Making kites",
+          "Washing cars"
         ],
-        "answer": "6 steps",
+        "answer": "Fishing",
         "marks": 1
       },
       {
         "id": "c3e-m24",
+        "chapterId": "c3-e-u5",
+        "lessonId": "c3-e-u5-l4",
+        "question": "When does Oyshi borrow books from the Mobile Library?",
+        "options": [
+          "Every Sunday",
+          "Every Wednesday",
+          "Every Friday",
+          "Every Saturday"
+        ],
+        "answer": "Every Wednesday",
+        "marks": 1
+      },
+      {
+        "id": "c3e-m25",
+        "chapterId": "c3-e-u5",
+        "lessonId": "c3-e-u5-l5",
+        "question": "Who wants to play in \"Rain Rain Go Away\" (stanza 1)?",
+        "options": [
+          "Our daddy",
+          "Two strangers",
+          "Birds and fish",
+          "Teachers"
+        ],
+        "answer": "Our daddy",
+        "marks": 1
+      },
+      {
+        "id": "c3e-m26",
+        "chapterId": "c3-e-u6",
+        "lessonId": "c3-e-u6-l1",
+        "question": "What does Jesmin Akter find under Nusair’s fingernails?",
+        "options": [
+          "Paint",
+          "Dirt",
+          "Sand",
+          "Chalk"
+        ],
+        "answer": "Dirt",
+        "marks": 1
+      },
+      {
+        "id": "c3e-m27",
+        "chapterId": "c3-e-u6",
+        "lessonId": "c3-e-u6-l1",
+        "question": "What is the correct plural form of 'baby'?",
+        "options": [
+          "Babys",
+          "Babies",
+          "Babyes",
+          "Babieses"
+        ],
+        "answer": "Babies",
+        "marks": 1
+      },
+      {
+        "id": "c3e-m28",
+        "chapterId": "c3-e-u6",
+        "lessonId": "c3-e-u6-l2",
+        "question": "For how many seconds at least should you rub your hands with soap?",
+        "options": [
+          "5 seconds",
+          "10 seconds",
+          "20 seconds",
+          "2 minutes"
+        ],
+        "answer": "20 seconds",
+        "marks": 1
+      },
+      {
+        "id": "c3e-m29",
         "chapterId": "c3-e-u6",
         "lessonId": "c3-e-u6-l3",
-        "question": "When MUST we wash our hands with soap?",
+        "question": "When must we wash our hands?",
         "options": [
-          "Before eating food",
+          "Before and after eating food",
           "After using the toilet",
-          "After playing outside",
+          "After touching garbage or pets",
           "All of the above"
         ],
         "answer": "All of the above",
         "marks": 1
       },
       {
-        "id": "c3e-m25",
+        "id": "c3e-m30",
         "chapterId": "c3-e-u6",
         "lessonId": "c3-e-u6-l1",
-        "question": "Why should we keep our fingernails trimmed and clean?",
+        "question": "What is the plural form of 'bench'?",
         "options": [
-          "To look colorful",
-          "To prevent germs and diseases",
-          "To write faster",
-          "To play guitar"
+          "Benchs",
+          "Benches",
+          "Benchies",
+          "Bench"
         ],
-        "answer": "To prevent germs and diseases",
-        "marks": 1
-      },
-      {
-        "id": "c3e-m26",
-        "chapterId": "c3-e-u7",
-        "lessonId": "c3-e-u7-l1",
-        "question": "What made the pond water polluted in Shihab and Kaniz's village?",
-        "options": [
-          "Plastic bottles and polythene bags",
-          "Lotus flowers",
-          "Fishes swimming",
-          "Raindrops"
-        ],
-        "answer": "Plastic bottles and polythene bags",
-        "marks": 1
-      },
-      {
-        "id": "c3e-m27",
-        "chapterId": "c3-e-u7",
-        "lessonId": "c3-e-u7-l2",
-        "question": "Why is clean water called life?",
-        "options": [
-          "Living things cannot live without water",
-          "It is blue",
-          "It falls from clouds",
-          "It is free"
-        ],
-        "answer": "Living things cannot live without water",
-        "marks": 1
-      },
-      {
-        "id": "c3e-m28",
-        "chapterId": "c3-e-u7",
-        "lessonId": "c3-e-u7-l3",
-        "question": "What should you do with the tap while brushing your teeth?",
-        "options": [
-          "Keep it running fully",
-          "Turn off the tap",
-          "Break the handle",
-          "Wash the floor"
-        ],
-        "answer": "Turn off the tap",
-        "marks": 1
-      },
-      {
-        "id": "c3e-m29",
-        "chapterId": "c3-e-u8",
-        "lessonId": "c3-e-u8-l1",
-        "question": "What was the ant doing during the sunny summer days?",
-        "options": [
-          "Dancing and singing",
-          "Sleeping under a tree",
-          "Storing food for winter",
-          "Swimming in the river"
-        ],
-        "answer": "Storing food for winter",
-        "marks": 1
-      },
-      {
-        "id": "c3e-m30",
-        "chapterId": "c3-e-u8",
-        "lessonId": "c3-e-u8-l1",
-        "question": "What happened to the grasshopper when cold winter arrived?",
-        "options": [
-          "He was rich and happy",
-          "He was starving and cold",
-          "He flew to another country",
-          "He became an ant"
-        ],
-        "answer": "He was starving and cold",
+        "answer": "Benches",
         "marks": 1
       },
       {
         "id": "c3e-m31",
-        "chapterId": "c3-e-u8",
-        "lessonId": "c3-e-u8-l2",
-        "question": "What festival do Anika and Savana enjoy in Bandarban?",
+        "chapterId": "c3-e-u7",
+        "lessonId": "c3-e-u7-l1",
+        "question": "What puts fish in danger in the river Shihab and Kaniz see?",
         "options": [
-          "Biju festival",
-          "Nouka Baich",
-          "Pahela Falgun",
-          "Book Fair"
+          "Polythene bags",
+          "Clean rain",
+          "Swimming children",
+          "Green trees"
         ],
-        "answer": "Biju festival",
+        "answer": "Polythene bags",
         "marks": 1
       },
       {
         "id": "c3e-m32",
-        "chapterId": "c3-e-u8",
-        "lessonId": "c3-e-u8-l2",
-        "question": "What is 'Pachan' in the Biju festival?",
+        "chapterId": "c3-e-u7",
+        "lessonId": "c3-e-u7-l2",
+        "question": "Where do plants take water from for their growth?",
         "options": [
-          "A traditional dance",
-          "A delicious mixed vegetable curry",
-          "A bamboo flute",
-          "A river boat"
+          "The soil",
+          "Polythene bags",
+          "Brick walls",
+          "Plastic bottles"
         ],
-        "answer": "A delicious mixed vegetable curry",
-        "marks": 1
-      },
-      {
-        "id": "c3e-m51",
-        "chapterId": "c3-e-u3",
-        "lessonId": "c3-e-u3-l1",
-        "question": "Which command tells someone to open their book?",
-        "options": [
-          "Open your book.",
-          "Close your eyes.",
-          "Stand up.",
-          "Sit down."
-        ],
-        "answer": "Open your book.",
+        "answer": "The soil",
         "marks": 1
       },
       {
         "id": "c3e-m33",
-        "chapterId": "c3-e-u1",
-        "lessonId": "c3-e-u1-l1",
-        "question": "What is a friendly response when someone greets you with 'Hello!'?",
+        "chapterId": "c3-e-u7",
+        "lessonId": "c3-e-u7-l3",
+        "question": "What happens if you use too much soap while washing hands?",
         "options": [
-          "Hi! / Hello!",
-          "No!",
-          "Go away!",
-          "Quiet!"
+          "You save water",
+          "You misuse water",
+          "Water turns clean",
+          "Soap melts away"
         ],
-        "answer": "Hi! / Hello!",
+        "answer": "You misuse water",
         "marks": 1
       },
       {
         "id": "c3e-m34",
-        "chapterId": "c3-e-u1",
-        "lessonId": "c3-e-u1-l2",
-        "question": "Which phrase is correct when stating your class in English?",
+        "chapterId": "c3-e-u7",
+        "lessonId": "c3-e-u7-l4",
+        "question": "Which colours replaced pink and purple in \"Sing a Rainbow\" (2026)?",
         "options": [
-          "I am in Class 3.",
-          "Me Class 3.",
-          "I reading 3 class.",
-          "My 3 class."
+          "Black and white",
+          "Indigo and violet",
+          "Brown and grey",
+          "Gold and silver"
         ],
-        "answer": "I am in Class 3.",
+        "answer": "Indigo and violet",
         "marks": 1
       },
       {
         "id": "c3e-m35",
-        "chapterId": "c3-e-u1",
-        "lessonId": "c3-e-u1-l4",
-        "question": "What do students say to their teacher when school ends for the day?",
+        "chapterId": "c3-e-u7",
+        "lessonId": "c3-e-u7-l4",
+        "question": "Which modal verb expresses ability in \"I can sing a rainbow\"?",
         "options": [
-          "Goodbye, teacher!",
-          "Good morning, teacher!",
-          "Welcome, teacher!",
-          "Sit down, teacher!"
+          "Do",
+          "Can",
+          "Must",
+          "Is"
         ],
-        "answer": "Goodbye, teacher!",
+        "answer": "Can",
         "marks": 1
       },
       {
         "id": "c3e-m36",
-        "chapterId": "c3-e-u1",
-        "lessonId": "c3-e-u1-l5",
-        "question": "What does 'See you later' mean?",
+        "chapterId": "c3-e-u8",
+        "lessonId": "c3-e-u8-l1",
+        "question": "What does the ant carry to her house in summer?",
         "options": [
-          "We will meet again soon",
-          "We will never meet",
-          "Look at the blackboard",
-          "Close your eyes"
+          "An ear of corn",
+          "A pebble",
+          "Dry leaves",
+          "A flower"
         ],
-        "answer": "We will meet again soon",
+        "answer": "An ear of corn",
         "marks": 1
       },
       {
         "id": "c3e-m37",
-        "chapterId": "c3-e-u1",
-        "lessonId": "c3-e-u1-l6",
-        "question": "Which number comes immediately before 30?",
+        "chapterId": "c3-e-u8",
+        "lessonId": "c3-e-u8-l1",
+        "question": "Which punctuation mark shows surprise?",
         "options": [
-          "28",
-          "29",
-          "25",
-          "31"
+          "Comma (,)",
+          "Question mark (?)",
+          "Exclamation mark (!)",
+          "Full stop (.)"
         ],
-        "answer": "29",
+        "answer": "Exclamation mark (!)",
         "marks": 1
       },
       {
         "id": "c3e-m38",
-        "chapterId": "c3-e-u1",
-        "lessonId": "c3-e-u1-l8",
-        "question": "How do you introduce your friend Kamal to your class?",
+        "chapterId": "c3-e-u8",
+        "lessonId": "c3-e-u8-l2",
+        "question": "Where does Anika live before visiting Savana?",
         "options": [
-          "This is my friend, Kamal.",
-          "He name Kamal.",
-          "Kamal is friend me.",
-          "Me friend is."
+          "In the hills",
+          "In the plain land",
+          "On an island",
+          "By the ocean"
         ],
-        "answer": "This is my friend, Kamal.",
+        "answer": "In the plain land",
         "marks": 1
       },
       {
         "id": "c3e-m39",
-        "chapterId": "c3-e-u2",
-        "lessonId": "c3-e-u2-l1",
-        "question": "What polite question do friends ask to know about each other's well-being?",
+        "chapterId": "c3-e-u8",
+        "lessonId": "c3-e-u8-l2",
+        "question": "What do young boys and girls do on Mulbiju?",
         "options": [
-          "How are you?",
-          "Who are you?",
-          "Where are you?",
-          "Why are you?"
+          "Float paper boats",
+          "Spray water on each other",
+          "Sing Rain Rain Go Away",
+          "Fly paper kites"
         ],
-        "answer": "How are you?",
+        "answer": "Spray water on each other",
         "marks": 1
       },
       {
         "id": "c3e-m40",
-        "chapterId": "c3-e-u2",
-        "lessonId": "c3-e-u2-l2",
-        "question": "What is the correct spelling of the number 40 in English?",
+        "chapterId": "c3-e-u8",
+        "lessonId": "c3-e-u8-l2",
+        "question": "What is the new year’s day called in \"Enjoying a hill festival\"?",
         "options": [
-          "Fourty",
-          "Forty",
-          "Forteen",
-          "Forthy"
+          "Phool Biju",
+          "Mulbiju",
+          "Gajjya Pajjya",
+          "Shishu Academy"
         ],
-        "answer": "Forty",
-        "marks": 1
-      },
-      {
-        "id": "c3e-m41",
-        "chapterId": "c3-e-u2",
-        "lessonId": "c3-e-u2-l4",
-        "question": "In the rhyme 'It's a Happy House', who live together happily?",
-        "options": [
-          "Mother, father, and children",
-          "Only strangers",
-          "Animals in a forest",
-          "Kings and queens"
-        ],
-        "answer": "Mother, father, and children",
-        "marks": 1
-      },
-      {
-        "id": "c3e-m42",
-        "chapterId": "c3-e-u2",
-        "lessonId": "c3-e-u2-l6",
-        "question": "What number comes immediately after 59?",
-        "options": [
-          "58",
-          "60",
-          "61",
-          "70"
-        ],
-        "answer": "60",
-        "marks": 1
-      },
-      {
-        "id": "c3e-m43",
-        "chapterId": "c3-e-u3",
-        "lessonId": "c3-e-u3-l3",
-        "question": "Complete the rhyme: 'Hello, hello! How are you? / I'm fine, I'm fine, I hope that you are ____.'",
-        "options": [
-          "too",
-          "sad",
-          "two",
-          "blue"
-        ],
-        "answer": "too",
-        "marks": 1
-      },
-      {
-        "id": "c3e-m44",
-        "chapterId": "c3-e-u3",
-        "lessonId": "c3-e-u3-l6",
-        "question": "What is the spelling of 80 in words?",
-        "options": [
-          "Eightty",
-          "Eighty",
-          "Eighten",
-          "Eighty-one"
-        ],
-        "answer": "Eighty",
-        "marks": 1
-      },
-      {
-        "id": "c3e-m45",
-        "chapterId": "c3-e-u4",
-        "lessonId": "c3-e-u4-l3",
-        "question": "How does the boat row down the stream in the rhyme?",
-        "options": [
-          "Gently",
-          "Roughly",
-          "Fast",
-          "Angrily"
-        ],
-        "answer": "Gently",
-        "marks": 1
-      },
-      {
-        "id": "c3e-m46",
-        "chapterId": "c3-e-u4",
-        "lessonId": "c3-e-u4-l4",
-        "question": "Which word has the /ɑː/ vowel sound as in 'car'?",
-        "options": [
-          "Jar",
-          "Cat",
-          "Cut",
-          "Pin"
-        ],
-        "answer": "Jar",
-        "marks": 1
-      },
-      {
-        "id": "c3e-m47",
-        "chapterId": "c3-e-u4",
-        "lessonId": "c3-e-u4-l4",
-        "question": "Which word has the short /ʌ/ vowel sound as in 'sun'?",
-        "options": [
-          "Hut",
-          "Hat",
-          "Hot",
-          "Hit"
-        ],
-        "answer": "Hut",
-        "marks": 1
-      },
-      {
-        "id": "c3e-m48",
-        "chapterId": "c3-e-u4",
-        "lessonId": "c3-e-u4-l5",
-        "question": "What is the spelling of 100 in English words?",
-        "options": [
-          "One hundred",
-          "Hundred one",
-          "Ten tens",
-          "One thousand"
-        ],
-        "answer": "One hundred",
-        "marks": 1
-      },
-      {
-        "id": "c3e-m49",
-        "chapterId": "c3-e-u5",
-        "lessonId": "c3-e-u5-l5",
-        "question": "Why do children ask the rain to go away in the rhyme?",
-        "options": [
-          "Little children want to play",
-          "They want to sleep",
-          "They have exams",
-          "They want to eat"
-        ],
-        "answer": "Little children want to play",
-        "marks": 1
-      },
-      {
-        "id": "c3e-m50",
-        "chapterId": "c3-e-u7",
-        "lessonId": "c3-e-u7-l4",
-        "question": "Which color is NOT in the rhyme 'Sing a Rainbow'?",
-        "options": [
-          "Black",
-          "Purple",
-          "Orange",
-          "Yellow"
-        ],
-        "answer": "Black",
+        "answer": "Gajjya Pajjya",
         "marks": 1
       }
     ],
@@ -19494,368 +19340,320 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c3e-f1",
         "chapterId": "c3-e-u1",
         "lessonId": "c3-e-u1-l7",
-        "sentence": "My name is Jerin. I am ____ years old.",
-        "answer": "8 / eight",
+        "sentence": "Jerin reads at Mohonpur ________ Primary School.",
+        "answer": "Government",
         "marks": 1
       },
       {
         "id": "c3e-f2",
         "chapterId": "c3-e-u1",
         "lessonId": "c3-e-u1-l7",
-        "sentence": "Jerin goes to Mohonpur ____ School.",
-        "answer": "Primary",
+        "sentence": "Jerin lives with her ________ in Mohonpur.",
+        "answer": "family",
         "marks": 1
       },
       {
         "id": "c3e-f3",
         "chapterId": "c3-e-u1",
         "lessonId": "c3-e-u1-l9",
-        "sentence": "The spelling of 18 in words is ____.",
+        "sentence": "The spelling of 18 in words is ________.",
         "answer": "eighteen",
         "marks": 1
       },
       {
         "id": "c3e-f4",
-        "chapterId": "c3-e-u2",
-        "lessonId": "c3-e-u2-l3",
-        "sentence": "Sabiha lives with her ____ in a small town.",
-        "answer": "family",
+        "chapterId": "c3-e-u1",
+        "lessonId": "c3-e-u1-l3",
+        "sentence": "We say \"Good ________\" when we meet in the morning.",
+        "answer": "morning",
         "marks": 1
       },
       {
         "id": "c3e-f5",
-        "chapterId": "c3-e-u2",
-        "lessonId": "c3-e-u2-l3",
-        "sentence": "Sabiha's father is a school ____.",
-        "answer": "teacher",
+        "chapterId": "c3-e-u1",
+        "lessonId": "c3-e-u1-l6",
+        "sentence": "The number immediately before 30 is ________.",
+        "answer": "29 / twenty-nine",
         "marks": 1
       },
       {
         "id": "c3e-f6",
         "chapterId": "c3-e-u2",
         "lessonId": "c3-e-u2-l3",
-        "sentence": "Her younger brother is ____ years old.",
-        "answer": "two / 2",
+        "sentence": "Sabiha’s mother Mrs. Afroza Begum works in a ________.",
+        "answer": "bank",
         "marks": 1
       },
       {
         "id": "c3e-f7",
-        "chapterId": "c3-e-u3",
-        "lessonId": "c3-e-u3-l1",
-        "sentence": "____ your book to page number 35.",
-        "answer": "Open",
+        "chapterId": "c3-e-u2",
+        "lessonId": "c3-e-u2-l3",
+        "sentence": "Sabiha’s brother is only ________ year old.",
+        "answer": "one / 1",
         "marks": 1
       },
       {
         "id": "c3e-f8",
-        "chapterId": "c3-e-u3",
-        "lessonId": "c3-e-u3-l4",
-        "sentence": "We use a clinical ____ to check fever.",
-        "answer": "thermometer",
+        "chapterId": "c3-e-u2",
+        "lessonId": "c3-e-u2-l4",
+        "sentence": "Here’s a window, here’s a door, here’s a roof, and here’s a ________!",
+        "answer": "floor",
         "marks": 1
       },
       {
         "id": "c3e-f9",
-        "chapterId": "c3-e-u3",
-        "lessonId": "c3-e-u3-l5",
-        "sentence": "Can I have a pencil, ____?",
-        "answer": "please",
+        "chapterId": "c3-e-u2",
+        "lessonId": "c3-e-u2-l5",
+        "sentence": "Sunil and Rahat play ________ in the afternoon.",
+        "answer": "football",
         "marks": 1
       },
       {
         "id": "c3e-f10",
-        "chapterId": "c3-e-u4",
-        "lessonId": "c3-e-u4-l6",
-        "sentence": "January is the ____ month of the year.",
-        "answer": "first / 1st",
-        "marks": 1
-      },
-      {
-        "id": "c3e-f11",
-        "chapterId": "c3-e-u4",
-        "lessonId": "c3-e-u4-l6",
-        "sentence": "There are ____ months in a calendar year.",
-        "answer": "12 / twelve",
-        "marks": 1
-      },
-      {
-        "id": "c3e-f12",
-        "chapterId": "c3-e-u4",
-        "lessonId": "c3-e-u4-l3",
-        "sentence": "Row, row, row your boat, gently down the ____.",
-        "answer": "stream",
-        "marks": 1
-      },
-      {
-        "id": "c3e-f13",
-        "chapterId": "c3-e-u5",
-        "lessonId": "c3-e-u5-l1",
-        "sentence": "Porshi is a student of Joypur Govt. Primary School in ____.",
-        "answer": "Kushtia",
-        "marks": 1
-      },
-      {
-        "id": "c3e-f14",
-        "chapterId": "c3-e-u5",
-        "lessonId": "c3-e-u5-l2",
-        "sentence": "Rani uses a ____ because she cannot walk.",
-        "answer": "wheelchair",
-        "marks": 1
-      },
-      {
-        "id": "c3e-f15",
-        "chapterId": "c3-e-u5",
-        "lessonId": "c3-e-u5-l4",
-        "sentence": "Oyshi loves to grow tomatoes in her rooftop ____.",
-        "answer": "garden",
-        "marks": 1
-      },
-      {
-        "id": "c3e-f16",
-        "chapterId": "c3-e-u5",
-        "lessonId": "c3-e-u5-l3",
-        "sentence": "Osman helps his father feed the ____ in the morning.",
-        "answer": "cows",
-        "marks": 1
-      },
-      {
-        "id": "c3e-f17",
-        "chapterId": "c3-e-u6",
-        "lessonId": "c3-e-u6-l1",
-        "sentence": "We should brush our teeth ____ a day.",
-        "answer": "twice",
-        "marks": 1
-      },
-      {
-        "id": "c3e-f18",
-        "chapterId": "c3-e-u6",
-        "lessonId": "c3-e-u6-l2",
-        "sentence": "Always wash your hands with clean water and ____.",
-        "answer": "soap",
-        "marks": 1
-      },
-      {
-        "id": "c3e-f19",
-        "chapterId": "c3-e-u6",
-        "lessonId": "c3-e-u6-l2",
-        "sentence": "There are ____ steps to wash hands properly.",
-        "answer": "6 / six",
-        "marks": 1
-      },
-      {
-        "id": "c3e-f20",
-        "chapterId": "c3-e-u7",
-        "lessonId": "c3-e-u7-l2",
-        "sentence": "Water is essential for all living ____.",
-        "answer": "beings / things",
-        "marks": 1
-      },
-      {
-        "id": "c3e-f21",
-        "chapterId": "c3-e-u7",
-        "lessonId": "c3-e-u7-l3",
-        "sentence": "Always ____ the tap tightly after using water.",
-        "answer": "close / turn off",
-        "marks": 1
-      },
-      {
-        "id": "c3e-f22",
-        "chapterId": "c3-e-u7",
-        "lessonId": "c3-e-u7-l1",
-        "sentence": "Plastic bottles and polythene ____ the pond water.",
-        "answer": "pollute",
-        "marks": 1
-      },
-      {
-        "id": "c3e-f23",
-        "chapterId": "c3-e-u8",
-        "lessonId": "c3-e-u8-l1",
-        "sentence": "The ant was busy storing ____ for the winter.",
-        "answer": "food / grains",
-        "marks": 1
-      },
-      {
-        "id": "c3e-f24",
-        "chapterId": "c3-e-u8",
-        "lessonId": "c3-e-u8-l2",
-        "sentence": "On Phool Biju, children float ____ in the river.",
-        "answer": "flowers",
-        "marks": 1
-      },
-      {
-        "id": "c3e-f25",
-        "chapterId": "c3-e-u1",
-        "lessonId": "c3-e-u1-l1",
-        "sentence": "Hello! My name is Kamal. What is your ____?",
-        "answer": "name",
-        "marks": 1
-      },
-      {
-        "id": "c3e-f26",
-        "chapterId": "c3-e-u1",
-        "lessonId": "c3-e-u1-l2",
-        "sentence": "I am eight years old. I am in ____ 3.",
-        "answer": "Class",
-        "marks": 1
-      },
-      {
-        "id": "c3e-f27",
-        "chapterId": "c3-e-u1",
-        "lessonId": "c3-e-u1-l4",
-        "sentence": "Goodbye, teacher! See you ____. (tomorrow / yesterday)",
-        "answer": "tomorrow",
-        "marks": 1
-      },
-      {
-        "id": "c3e-f28",
-        "chapterId": "c3-e-u1",
-        "lessonId": "c3-e-u1-l5",
-        "sentence": "Bye, Rina! See you ____.",
-        "answer": "later",
-        "marks": 1
-      },
-      {
-        "id": "c3e-f29",
-        "chapterId": "c3-e-u1",
-        "lessonId": "c3-e-u1-l6",
-        "sentence": "Twenty-nine is followed by the number ____.",
-        "answer": "thirty / 30",
-        "marks": 1
-      },
-      {
-        "id": "c3e-f30",
-        "chapterId": "c3-e-u1",
-        "lessonId": "c3-e-u1-l8",
-        "sentence": "This is my friend, Sumon. ____ is in Class 3. (He / She)",
-        "answer": "He",
-        "marks": 1
-      },
-      {
-        "id": "c3e-f31",
-        "chapterId": "c3-e-u2",
-        "lessonId": "c3-e-u2-l1",
-        "sentence": "How are you, Farzana? - I am ____, thank you.",
-        "answer": "fine / well",
-        "marks": 1
-      },
-      {
-        "id": "c3e-f32",
         "chapterId": "c3-e-u2",
         "lessonId": "c3-e-u2-l2",
-        "sentence": "The number 40 in words is spelled ____.",
+        "sentence": "The number 40 in words is spelled ________.",
         "answer": "forty",
         "marks": 1
       },
       {
-        "id": "c3e-f33",
-        "chapterId": "c3-e-u2",
-        "lessonId": "c3-e-u2-l4",
-        "sentence": "With my mother and my father, we all live together in our happy ____.",
-        "answer": "house / home",
-        "marks": 1
-      },
-      {
-        "id": "c3e-f34",
-        "chapterId": "c3-e-u2",
-        "lessonId": "c3-e-u2-l6",
-        "sentence": "Fifty-nine plus one equals ____.",
-        "answer": "sixty / 60",
-        "marks": 1
-      },
-      {
-        "id": "c3e-f35",
+        "id": "c3e-f11",
         "chapterId": "c3-e-u3",
-        "lessonId": "c3-e-u3-l3",
-        "sentence": "Hello, hello! How are you? I hope that you are ____.",
-        "answer": "too",
+        "lessonId": "c3-e-u3-l1",
+        "sentence": "Keep your ________ and fingers straight in the attention position.",
+        "answer": "hands",
         "marks": 1
       },
       {
-        "id": "c3e-f36",
-        "chapterId": "c3-e-u3",
-        "lessonId": "c3-e-u3-l6",
-        "sentence": "The number between 79 and 81 is ____.",
-        "answer": "80 / eighty",
-        "marks": 1
-      },
-      {
-        "id": "c3e-f37",
-        "chapterId": "c3-e-u4",
-        "lessonId": "c3-e-u4-l4",
-        "sentence": "The word 'star' has the /ɑː/ sound, and 'cup' has the ____ sound.",
-        "answer": "/ʌ/",
-        "marks": 1
-      },
-      {
-        "id": "c3e-f38",
-        "chapterId": "c3-e-u4",
-        "lessonId": "c3-e-u4-l5",
-        "sentence": "Ninety-nine plus one equals one ____.",
-        "answer": "hundred / 100",
-        "marks": 1
-      },
-      {
-        "id": "c3e-f39",
-        "chapterId": "c3-e-u5",
-        "lessonId": "c3-e-u5-l5",
-        "sentence": "Rain, rain, go away, come again ____ day.",
-        "answer": "another",
-        "marks": 1
-      },
-      {
-        "id": "c3e-f40",
-        "chapterId": "c3-e-u7",
-        "lessonId": "c3-e-u7-l4",
-        "sentence": "Red and yellow and pink and green, I can sing a ____.",
-        "answer": "rainbow",
-        "marks": 1
-      },
-      {
-        "id": "c3e-f41",
-        "chapterId": "c3-e-u1",
-        "lessonId": "c3-e-u1-l3",
-        "sentence": "We say 'Good ____' when we meet someone in the morning.",
-        "answer": "morning",
-        "marks": 1
-      },
-      {
-        "id": "c3e-f42",
-        "chapterId": "c3-e-u2",
-        "lessonId": "c3-e-u2-l5",
-        "sentence": "Sunil and Rahat are best ____ at school.",
-        "answer": "friends",
-        "marks": 1
-      },
-      {
-        "id": "c3e-f43",
+        "id": "c3e-f12",
         "chapterId": "c3-e-u3",
         "lessonId": "c3-e-u3-l2",
-        "sentence": "We need colored paper and bamboo sticks to make a paper ____.",
-        "answer": "kite",
+        "sentence": "Fold your ________ paper in half like folding a card to make a kite.",
+        "answer": "A4",
         "marks": 1
       },
       {
-        "id": "c3e-f44",
+        "id": "c3e-f13",
+        "chapterId": "c3-e-u3",
+        "lessonId": "c3-e-u3-l3",
+        "sentence": "Hello, hello. Can you ________ your hands?",
+        "answer": "clap",
+        "marks": 1
+      },
+      {
+        "id": "c3e-f14",
+        "chapterId": "c3-e-u3",
+        "lessonId": "c3-e-u3-l4",
+        "sentence": "Always follow the ________ line on a thermometer to check temperature.",
+        "answer": "mercury",
+        "marks": 1
+      },
+      {
+        "id": "c3e-f15",
+        "chapterId": "c3-e-u3",
+        "lessonId": "c3-e-u3-l5",
+        "sentence": "Could you please give me your pen? — Use \"________\" for polite requests.",
+        "answer": "please",
+        "marks": 1
+      },
+      {
+        "id": "c3e-f16",
         "chapterId": "c3-e-u4",
         "lessonId": "c3-e-u4-l1",
-        "sentence": "The word 'c_t' has the short middle vowel sound /æ/.",
+        "sentence": "The three-letter word ________ rhymes with \"hat\" and has the /æ/ sound.",
         "answer": "cat",
         "marks": 1
       },
       {
-        "id": "c3e-f45",
+        "id": "c3e-f17",
         "chapterId": "c3-e-u4",
         "lessonId": "c3-e-u4-l2",
-        "sentence": "The word 'sh__p' with sound /i:/ means a woolly farm animal.",
+        "sentence": "A woolly animal name with the long /i:/ sound is ________.",
         "answer": "sheep",
         "marks": 1
       },
       {
-        "id": "c3e-f46",
+        "id": "c3e-f18",
+        "chapterId": "c3-e-u4",
+        "lessonId": "c3-e-u4-l3",
+        "sentence": "Row, row, row your boat, gently down the ________.",
+        "answer": "stream",
+        "marks": 1
+      },
+      {
+        "id": "c3e-f19",
+        "chapterId": "c3-e-u4",
+        "lessonId": "c3-e-u4-l5",
+        "sentence": "Ninety-nine plus one equals one ________.",
+        "answer": "hundred / 100",
+        "marks": 1
+      },
+      {
+        "id": "c3e-f20",
+        "chapterId": "c3-e-u4",
+        "lessonId": "c3-e-u4-l6",
+        "sentence": "March is the ________ month of the year.",
+        "answer": "third / 3rd",
+        "marks": 1
+      },
+      {
+        "id": "c3e-f21",
+        "chapterId": "c3-e-u5",
+        "lessonId": "c3-e-u5-l1",
+        "sentence": "Porshi goes to ________ Government Primary School in Kushtia.",
+        "answer": "Chechua",
+        "marks": 1
+      },
+      {
+        "id": "c3e-f22",
+        "chapterId": "c3-e-u5",
+        "lessonId": "c3-e-u5-l2",
+        "sentence": "Rani joins lessons outside the classroom in a ________.",
+        "answer": "wheelchair",
+        "marks": 1
+      },
+      {
+        "id": "c3e-f23",
+        "chapterId": "c3-e-u5",
+        "lessonId": "c3-e-u5-l3",
+        "sentence": "Sometimes Osman goes ________ in the river with his father.",
+        "answer": "fishing",
+        "marks": 1
+      },
+      {
+        "id": "c3e-f24",
+        "chapterId": "c3-e-u5",
+        "lessonId": "c3-e-u5-l4",
+        "sentence": "Oyshi borrows books from the Mobile Library every ________.",
+        "answer": "Wednesday",
+        "marks": 1
+      },
+      {
+        "id": "c3e-f25",
+        "chapterId": "c3-e-u5",
+        "lessonId": "c3-e-u5-l5",
+        "sentence": "Rain, rain, go away, come again ________ day.",
+        "answer": "another",
+        "marks": 1
+      },
+      {
+        "id": "c3e-f26",
+        "chapterId": "c3-e-u6",
+        "lessonId": "c3-e-u6-l1",
+        "sentence": "Dirty hands and fingernails can carry harmful ________.",
+        "answer": "germs",
+        "marks": 1
+      },
+      {
+        "id": "c3e-f27",
+        "chapterId": "c3-e-u6",
+        "lessonId": "c3-e-u6-l2",
+        "sentence": "Wash your hands with clean water and ________.",
+        "answer": "soap",
+        "marks": 1
+      },
+      {
+        "id": "c3e-f28",
+        "chapterId": "c3-e-u6",
+        "lessonId": "c3-e-u6-l2",
+        "sentence": "Rub your hands with soap for at least ________ seconds.",
+        "answer": "20 / twenty",
+        "marks": 1
+      },
+      {
+        "id": "c3e-f29",
         "chapterId": "c3-e-u6",
         "lessonId": "c3-e-u6-l3",
-        "sentence": "We must wash our hands before eating and after using the ____.",
+        "sentence": "We must wash our hands after using the ________.",
         "answer": "toilet",
+        "marks": 1
+      },
+      {
+        "id": "c3e-f30",
+        "chapterId": "c3-e-u6",
+        "lessonId": "c3-e-u6-l1",
+        "sentence": "The plural form of the singular word \"box\" is ________.",
+        "answer": "boxes",
+        "marks": 1
+      },
+      {
+        "id": "c3e-f31",
+        "chapterId": "c3-e-u7",
+        "lessonId": "c3-e-u7-l1",
+        "sentence": "Throwing plastic bottles and polythene bags ________ river water.",
+        "answer": "pollutes",
+        "marks": 1
+      },
+      {
+        "id": "c3e-f32",
+        "chapterId": "c3-e-u7",
+        "lessonId": "c3-e-u7-l2",
+        "sentence": "Plants take water from the ________ for their growth.",
+        "answer": "soil",
+        "marks": 1
+      },
+      {
+        "id": "c3e-f33",
+        "chapterId": "c3-e-u7",
+        "lessonId": "c3-e-u7-l2",
+        "sentence": "Polluted water is ________ for our life.",
+        "answer": "harmful / dangerous",
+        "marks": 1
+      },
+      {
+        "id": "c3e-f34",
+        "chapterId": "c3-e-u7",
+        "lessonId": "c3-e-u7-l3",
+        "sentence": "Always ________ the tap when you brush your teeth.",
+        "answer": "turn off",
+        "marks": 1
+      },
+      {
+        "id": "c3e-f35",
+        "chapterId": "c3-e-u7",
+        "lessonId": "c3-e-u7-l4",
+        "sentence": "Red and yellow and ________ and green, Violet and orange and blue.",
+        "answer": "indigo",
+        "marks": 1
+      },
+      {
+        "id": "c3e-f36",
+        "chapterId": "c3-e-u8",
+        "lessonId": "c3-e-u8-l1",
+        "sentence": "The ant carries an ear of ________ to store food for winter.",
+        "answer": "corn",
+        "marks": 1
+      },
+      {
+        "id": "c3e-f37",
+        "chapterId": "c3-e-u8",
+        "lessonId": "c3-e-u8-l1",
+        "sentence": "When winter comes, the grasshopper ________ and becomes sad.",
+        "answer": "starves",
+        "marks": 1
+      },
+      {
+        "id": "c3e-f38",
+        "chapterId": "c3-e-u8",
+        "lessonId": "c3-e-u8-l2",
+        "sentence": "Anika visits her hill friend ________ during the festival.",
+        "answer": "Savana",
+        "marks": 1
+      },
+      {
+        "id": "c3e-f39",
+        "chapterId": "c3-e-u8",
+        "lessonId": "c3-e-u8-l2",
+        "sentence": "On ________ day, hill girls float flowers wishing a happy new year.",
+        "answer": "Phool Biju",
+        "marks": 1
+      },
+      {
+        "id": "c3e-f40",
+        "chapterId": "c3-e-u8",
+        "lessonId": "c3-e-u8-l2",
+        "sentence": "Cultural shows and ________ are arranged on Gajjya Pajjya.",
+        "answer": "carnivals",
         "marks": 1
       }
     ],
@@ -19864,7 +19662,7 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c3e-tf1",
         "chapterId": "c3-e-u1",
         "lessonId": "c3-e-u1-l7",
-        "statement": "Jerin reads in Class 3 at Mohonpur Primary School.",
+        "statement": "Jerin reads in Class 3 at Mohonpur Government Primary School.",
         "isTrue": true,
         "answer": "True",
         "marks": 1
@@ -19873,7 +19671,7 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c3e-tf2",
         "chapterId": "c3-e-u1",
         "lessonId": "c3-e-u1-l3",
-        "statement": "We say 'Good morning' when meeting a teacher at 8:00 AM.",
+        "statement": "We say \"Good evening\" when meeting someone in the evening.",
         "isTrue": true,
         "answer": "True",
         "marks": 1
@@ -19891,7 +19689,7 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c3e-tf4",
         "chapterId": "c3-e-u2",
         "lessonId": "c3-e-u2-l3",
-        "statement": "Sabiha's mother is a homemaker.",
+        "statement": "Sabiha's mother Mrs. Afroza Begum is a banker.",
         "isTrue": true,
         "answer": "True",
         "marks": 1
@@ -19900,16 +19698,16 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c3e-tf5",
         "chapterId": "c3-e-u2",
         "lessonId": "c3-e-u2-l3",
-        "statement": "Sabiha has five elder brothers.",
+        "statement": "Sabiha's brother is five years old.",
         "isTrue": false,
-        "answer": "False (She has one 2-year-old little brother)",
+        "answer": "False (He is only one year old.)",
         "marks": 1
       },
       {
         "id": "c3e-tf6",
-        "chapterId": "c3-e-u3",
-        "lessonId": "c3-e-u3-l1",
-        "statement": "'Touch your ears' is a command.",
+        "chapterId": "c3-e-u2",
+        "lessonId": "c3-e-u2-l5",
+        "statement": "Sunil and Rahat go to the same school and play football in the afternoon.",
         "isTrue": true,
         "answer": "True",
         "marks": 1
@@ -19917,26 +19715,26 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
       {
         "id": "c3e-tf7",
         "chapterId": "c3-e-u3",
-        "lessonId": "c3-e-u3-l4",
-        "statement": "A thermometer is used to measure height.",
-        "isTrue": false,
-        "answer": "False (It measures body temperature)",
-        "marks": 1
-      },
-      {
-        "id": "c3e-tf8",
-        "chapterId": "c3-e-u3",
-        "lessonId": "c3-e-u3-l5",
-        "statement": "Saying 'please' makes a request polite and respectful.",
+        "lessonId": "c3-e-u3-l2",
+        "statement": "To make the simple kite in Lesson 2, we fold A4 paper in half like a card.",
         "isTrue": true,
         "answer": "True",
         "marks": 1
       },
       {
+        "id": "c3e-tf8",
+        "chapterId": "c3-e-u3",
+        "lessonId": "c3-e-u3-l4",
+        "statement": "We should fold over the pages of library books.",
+        "isTrue": false,
+        "answer": "False (Don't fold over the pages.)",
+        "marks": 1
+      },
+      {
         "id": "c3e-tf9",
-        "chapterId": "c3-e-u4",
-        "lessonId": "c3-e-u4-l2",
-        "statement": "The word 'jeep' contains the long /i:/ vowel sound.",
+        "chapterId": "c3-e-u3",
+        "lessonId": "c3-e-u3-l3",
+        "statement": "In \"Hello Hello\", children clap their hands, stretch up high, and touch their toes.",
         "isTrue": true,
         "answer": "True",
         "marks": 1
@@ -19944,316 +19742,136 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
       {
         "id": "c3e-tf10",
         "chapterId": "c3-e-u4",
-        "lessonId": "c3-e-u4-l6",
-        "statement": "February is the last month of the year.",
-        "isTrue": false,
-        "answer": "False (December is the last month)",
+        "lessonId": "c3-e-u4-l2",
+        "statement": "The word 'sheep' has the long /i:/ middle sound.",
+        "isTrue": true,
+        "answer": "True",
         "marks": 1
       },
       {
         "id": "c3e-tf11",
-        "chapterId": "c3-e-u5",
-        "lessonId": "c3-e-u5-l2",
-        "statement": "Rani's classmates help her move her wheelchair and play together.",
+        "chapterId": "c3-e-u4",
+        "lessonId": "c3-e-u4-l4",
+        "statement": "The words 'cart' and 'heart' share the /ɑː/ vowel sound.",
         "isTrue": true,
         "answer": "True",
         "marks": 1
       },
       {
         "id": "c3e-tf12",
-        "chapterId": "c3-e-u5",
-        "lessonId": "c3-e-u5-l4",
-        "statement": "Oyshi lives in a village without electricity.",
+        "chapterId": "c3-e-u4",
+        "lessonId": "c3-e-u4-l6",
+        "statement": "February is the twelfth month of the year.",
         "isTrue": false,
-        "answer": "False (Oyshi lives in an apartment in Dhaka city)",
+        "answer": "False (December is the twelfth month.)",
         "marks": 1
       },
       {
         "id": "c3e-tf13",
         "chapterId": "c3-e-u5",
-        "lessonId": "c3-e-u5-l4",
-        "statement": "The mobile library comes to Oyshi's street on Fridays.",
+        "lessonId": "c3-e-u5-l1",
+        "statement": "At Chechua Government Primary School, student groups clean the school every Thursday.",
         "isTrue": true,
         "answer": "True",
         "marks": 1
       },
       {
         "id": "c3e-tf14",
-        "chapterId": "c3-e-u6",
-        "lessonId": "c3-e-u6-l3",
-        "statement": "We should wash our hands with soap before eating any meal.",
+        "chapterId": "c3-e-u5",
+        "lessonId": "c3-e-u5-l2",
+        "statement": "Every Thursday, Rani and her friends borrow story books from the school library.",
         "isTrue": true,
         "answer": "True",
         "marks": 1
       },
       {
         "id": "c3e-tf15",
-        "chapterId": "c3-e-u6",
-        "lessonId": "c3-e-u6-l1",
-        "statement": "Long and dirty fingernails are good for health.",
+        "chapterId": "c3-e-u5",
+        "lessonId": "c3-e-u5-l4",
+        "statement": "Oyshi borrows books from the Mobile Library every Friday.",
         "isTrue": false,
-        "answer": "False (Dirty fingernails carry harmful germs)",
+        "answer": "False (She borrows books on Wednesday.)",
         "marks": 1
       },
       {
         "id": "c3e-tf16",
         "chapterId": "c3-e-u6",
         "lessonId": "c3-e-u6-l1",
-        "statement": "Teacher Jesmin Akter checks cleanliness during morning assembly.",
+        "statement": "Nusair’s mother Jesmin Akter tells him not to touch his eyes with dirty hands.",
         "isTrue": true,
         "answer": "True",
         "marks": 1
       },
       {
         "id": "c3e-tf17",
-        "chapterId": "c3-e-u7",
-        "lessonId": "c3-e-u7-l3",
-        "statement": "Turning off running water taps helps save precious clean water.",
+        "chapterId": "c3-e-u6",
+        "lessonId": "c3-e-u6-l2",
+        "statement": "Turn off the tap after wetting hands, before rubbing soap for 20 seconds.",
         "isTrue": true,
         "answer": "True",
         "marks": 1
       },
       {
         "id": "c3e-tf18",
-        "chapterId": "c3-e-u7",
-        "lessonId": "c3-e-u7-l1",
-        "statement": "Throwing plastic waste into ponds is harmless for fish.",
+        "chapterId": "c3-e-u6",
+        "lessonId": "c3-e-u6-l3",
+        "statement": "There is no need to wash hands after touching a pet or animal.",
         "isTrue": false,
-        "answer": "False (It pollutes water and kills aquatic life)",
+        "answer": "False (We must wash hands after touching a pet or an animal.)",
         "marks": 1
       },
       {
         "id": "c3e-tf19",
-        "chapterId": "c3-e-u8",
-        "lessonId": "c3-e-u8-l1",
-        "statement": "The grasshopper worked hard all summer to prepare for winter.",
-        "isTrue": false,
-        "answer": "False (The grasshopper sang and danced all summer)",
+        "chapterId": "c3-e-u7",
+        "lessonId": "c3-e-u7-l1",
+        "statement": "Throwing rubbish and polythene bags into the river pollutes water and harms fish.",
+        "isTrue": true,
+        "answer": "True",
         "marks": 1
       },
       {
         "id": "c3e-tf20",
-        "chapterId": "c3-e-u8",
-        "lessonId": "c3-e-u8-l2",
-        "statement": "Biju is a joyful traditional festival celebrated by indigenous communities.",
+        "chapterId": "c3-e-u7",
+        "lessonId": "c3-e-u7-l3",
+        "statement": "Turning off the tap after washing your face helps save water.",
         "isTrue": true,
         "answer": "True",
         "marks": 1
       },
       {
         "id": "c3e-tf21",
-        "chapterId": "c3-e-u1",
-        "lessonId": "c3-e-u1-l1",
-        "statement": "'Hello' is used to greet someone politely.",
-        "isTrue": true,
-        "answer": "True",
+        "chapterId": "c3-e-u7",
+        "lessonId": "c3-e-u7-l4",
+        "statement": "Pink and purple are colours in the 2026 Class 3 \"Sing a Rainbow\" rhyme.",
+        "isTrue": false,
+        "answer": "False (Indigo and violet replaced pink and purple.)",
         "marks": 1
       },
       {
         "id": "c3e-tf22",
-        "chapterId": "c3-e-u1",
-        "lessonId": "c3-e-u1-l2",
-        "statement": "When asked 'What class are you in?', you should say 'I am in Class 3.'",
-        "isTrue": true,
-        "answer": "True",
+        "chapterId": "c3-e-u8",
+        "lessonId": "c3-e-u8-l1",
+        "statement": "The grasshopper worked hard all summer to collect ears of corn.",
+        "isTrue": false,
+        "answer": "False (The ant worked hard; the grasshopper sang and danced.)",
         "marks": 1
       },
       {
         "id": "c3e-tf23",
-        "chapterId": "c3-e-u1",
-        "lessonId": "c3-e-u1-l4",
-        "statement": "Students say 'Good morning' when leaving school at 2:00 PM.",
+        "chapterId": "c3-e-u8",
+        "lessonId": "c3-e-u8-l2",
+        "statement": "Anika lives in the hills and Savana visits her from the plain land.",
         "isTrue": false,
-        "answer": "False (They say 'Goodbye')",
+        "answer": "False (Anika lives in the plain land and visits Savana in the hills.)",
         "marks": 1
       },
       {
         "id": "c3e-tf24",
-        "chapterId": "c3-e-u1",
-        "lessonId": "c3-e-u1-l5",
-        "statement": "'Bye' and 'See you later' are friendly farewell expressions.",
+        "chapterId": "c3-e-u8",
+        "lessonId": "c3-e-u8-l2",
+        "statement": "On Gajjya Pajjya day, cultural shows and carnivals are arranged.",
         "isTrue": true,
         "answer": "True",
-        "marks": 1
-      },
-      {
-        "id": "c3e-tf25",
-        "chapterId": "c3-e-u1",
-        "lessonId": "c3-e-u1-l6",
-        "statement": "Twenty-five comes between twenty-four and twenty-six.",
-        "isTrue": true,
-        "answer": "True",
-        "marks": 1
-      },
-      {
-        "id": "c3e-tf26",
-        "chapterId": "c3-e-u1",
-        "lessonId": "c3-e-u1-l8",
-        "statement": "'This is my teacher, Ms. Jesmin' is used to introduce someone.",
-        "isTrue": true,
-        "answer": "True",
-        "marks": 1
-      },
-      {
-        "id": "c3e-tf27",
-        "chapterId": "c3-e-u2",
-        "lessonId": "c3-e-u2-l1",
-        "statement": "Faria and Farzana are classmates who talk politely with each other.",
-        "isTrue": true,
-        "answer": "True",
-        "marks": 1
-      },
-      {
-        "id": "c3e-tf28",
-        "chapterId": "c3-e-u2",
-        "lessonId": "c3-e-u2-l2",
-        "statement": "The number 40 is correctly spelled 'fourty'.",
-        "isTrue": false,
-        "answer": "False (Correct spelling is 'forty')",
-        "marks": 1
-      },
-      {
-        "id": "c3e-tf29",
-        "chapterId": "c3-e-u2",
-        "lessonId": "c3-e-u2-l4",
-        "statement": "In a happy house, family members love and support each other.",
-        "isTrue": true,
-        "answer": "True",
-        "marks": 1
-      },
-      {
-        "id": "c3e-tf30",
-        "chapterId": "c3-e-u2",
-        "lessonId": "c3-e-u2-l6",
-        "statement": "Sixty is greater than seventy.",
-        "isTrue": false,
-        "answer": "False (Seventy is greater than sixty)",
-        "marks": 1
-      },
-      {
-        "id": "c3e-tf31",
-        "chapterId": "c3-e-u3",
-        "lessonId": "c3-e-u3-l3",
-        "statement": "The rhyme 'Hello Hello' is sung to ask how friends are doing.",
-        "isTrue": true,
-        "answer": "True",
-        "marks": 1
-      },
-      {
-        "id": "c3e-tf32",
-        "chapterId": "c3-e-u3",
-        "lessonId": "c3-e-u3-l6",
-        "statement": "Eighty comes after seventy-nine.",
-        "isTrue": true,
-        "answer": "True",
-        "marks": 1
-      },
-      {
-        "id": "c3e-tf33",
-        "chapterId": "c3-e-u4",
-        "lessonId": "c3-e-u4-l4",
-        "statement": "The words 'car' and 'jar' share the /ɑː/ vowel sound.",
-        "isTrue": true,
-        "answer": "True",
-        "marks": 1
-      },
-      {
-        "id": "c3e-tf34",
-        "chapterId": "c3-e-u4",
-        "lessonId": "c3-e-u4-l5",
-        "statement": "100 is written in words as 'one hundred'.",
-        "isTrue": true,
-        "answer": "True",
-        "marks": 1
-      },
-      {
-        "id": "c3e-tf35",
-        "chapterId": "c3-e-u5",
-        "lessonId": "c3-e-u5-l5",
-        "statement": "In the rhyme, little children want to play outside in the sunshine.",
-        "isTrue": true,
-        "answer": "True",
-        "marks": 1
-      },
-      {
-        "id": "c3e-tf36",
-        "chapterId": "c3-e-u7",
-        "lessonId": "c3-e-u7-l4",
-        "statement": "A rainbow has seven beautiful colors.",
-        "isTrue": true,
-        "answer": "True",
-        "marks": 1
-      },
-      {
-        "id": "c3e-tf37",
-        "chapterId": "c3-e-u2",
-        "lessonId": "c3-e-u2-l5",
-        "statement": "Sunil and Rahat go to school and play together.",
-        "isTrue": true,
-        "answer": "True",
-        "marks": 1
-      },
-      {
-        "id": "c3e-tf38",
-        "chapterId": "c3-e-u3",
-        "lessonId": "c3-e-u3-l2",
-        "statement": "You can fly a paper kite high in the sky on a windy day.",
-        "isTrue": true,
-        "answer": "True",
-        "marks": 1
-      },
-      {
-        "id": "c3e-tf39",
-        "chapterId": "c3-e-u4",
-        "lessonId": "c3-e-u4-l1",
-        "statement": "The word 'pen' has the middle vowel sound /e/.",
-        "isTrue": true,
-        "answer": "True",
-        "marks": 1
-      },
-      {
-        "id": "c3e-tf40",
-        "chapterId": "c3-e-u4",
-        "lessonId": "c3-e-u4-l3",
-        "statement": "In the rhyme 'Row, Row, Row Your Boat', life is described as 'a dream'.",
-        "isTrue": true,
-        "answer": "True",
-        "marks": 1
-      },
-      {
-        "id": "c3e-tf41",
-        "chapterId": "c3-e-u5",
-        "lessonId": "c3-e-u5-l1",
-        "statement": "Porshi enjoys her joyful school time in Kushtia every day.",
-        "isTrue": true,
-        "answer": "True",
-        "marks": 1
-      },
-      {
-        "id": "c3e-tf42",
-        "chapterId": "c3-e-u5",
-        "lessonId": "c3-e-u5-l3",
-        "statement": "Osman helps his father in their village green field.",
-        "isTrue": true,
-        "answer": "True",
-        "marks": 1
-      },
-      {
-        "id": "c3e-tf43",
-        "chapterId": "c3-e-u6",
-        "lessonId": "c3-e-u6-l2",
-        "statement": "We should wash our hands with clean water and soap.",
-        "isTrue": true,
-        "answer": "True",
-        "marks": 1
-      },
-      {
-        "id": "c3e-tf44",
-        "chapterId": "c3-e-u7",
-        "lessonId": "c3-e-u7-l2",
-        "statement": "Plants and animals can easily survive without water.",
-        "isTrue": false,
-        "answer": "False. All living things require water to survive.",
         "marks": 1
       }
     ],
@@ -20267,22 +19885,22 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
           "(b) Goodbye",
           "(c) Fifteen",
           "(d) Jerin",
-          "(e) One hundred"
+          "(e) Zahid"
         ],
         "right": [
           "(1) Number 15 in words",
-          "(2) Number 100 in words",
-          "(3) Meeting in the morning",
+          "(2) Likes cricket best",
+          "(3) Greeting before noon",
           "(4) Parting farewell",
-          "(5) Reads at Mohonpur Primary"
+          "(5) Mohonpur Govt. Primary School"
         ],
         "marks": 5,
         "answers": [
-          "(a) Good morning — (3) Meeting in the morning",
+          "(a) Good morning — (3) Greeting before noon",
           "(b) Goodbye — (4) Parting farewell",
           "(c) Fifteen — (1) Number 15 in words",
-          "(d) Jerin — (5) Reads at Mohonpur Primary",
-          "(e) One hundred — (2) Number 100 in words"
+          "(d) Jerin — (5) Mohonpur Govt. Primary School",
+          "(e) Zahid — (2) Likes cricket best"
         ]
       },
       {
@@ -20290,26 +19908,26 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "chapterId": "c3-e-u2",
         "lessonId": "c3-e-u2-l3",
         "left": [
-          "(a) Sabiha's father",
-          "(b) Sabiha's mother",
-          "(c) Sunil and Rahat",
-          "(d) Happy House",
-          "(e) Sabiha's family"
+          "(a) Sabiha",
+          "(b) Sabiha's father",
+          "(c) Sabiha's mother",
+          "(d) Her brother",
+          "(e) Sunil & Rahat"
         ],
         "right": [
-          "(1) Caring homemaker",
-          "(2) Rhyme in Unit 2",
-          "(3) Lives together happily",
-          "(4) School teacher",
-          "(5) Play together after school"
+          "(1) Play football in the afternoon",
+          "(2) Student in class three",
+          "(3) Mr. Aminul Islam, teacher",
+          "(4) Mrs. Afroza Begum, banker",
+          "(5) Only one year old"
         ],
         "marks": 5,
         "answers": [
-          "(a) Sabiha's father — (4) School teacher",
-          "(b) Sabiha's mother — (1) Caring homemaker",
-          "(c) Sunil and Rahat — (5) Play together after school",
-          "(d) Happy House — (2) Rhyme in Unit 2",
-          "(e) Sabiha's family — (3) Lives together happily"
+          "(a) Sabiha — (2) Student in class three",
+          "(b) Sabiha's father — (3) Mr. Aminul Islam, teacher",
+          "(c) Sabiha's mother — (4) Mrs. Afroza Begum, banker",
+          "(d) Her brother — (5) Only one year old",
+          "(e) Sunil & Rahat — (1) Play football in the afternoon"
         ]
       },
       {
@@ -20318,25 +19936,25 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "lessonId": "c3-e-u3-l4",
         "left": [
           "(a) Thermometer",
-          "(b) Library card",
-          "(c) Paper kite",
-          "(d) Excuse me",
-          "(e) Please and Sorry"
+          "(b) Library card Do",
+          "(c) Library card Don't",
+          "(d) Simple kite",
+          "(e) Please"
         ],
         "right": [
-          "(1) Made of sticks and paper",
-          "(2) Polite expressions",
-          "(3) Measures temperature",
-          "(4) Borrowing books",
-          "(5) Polite attention"
+          "(1) Folded A4 paper with staple and string",
+          "(2) Polite request word",
+          "(3) Hold at eye level for mercury line",
+          "(4) Return the book timely",
+          "(5) Don't fold over the pages"
         ],
         "marks": 5,
         "answers": [
-          "(a) Thermometer — (3) Measures temperature",
-          "(b) Library card — (4) Borrowing books",
-          "(c) Paper kite — (1) Made of sticks and paper",
-          "(d) Excuse me — (5) Polite attention",
-          "(e) Please and Sorry — (2) Polite expressions"
+          "(a) Thermometer — (3) Hold at eye level for mercury line",
+          "(b) Library card Do — (4) Return the book timely",
+          "(c) Library card Don't — (5) Don't fold over the pages",
+          "(d) Simple kite — (1) Folded A4 paper with staple and string",
+          "(e) Please — (2) Polite request word"
         ]
       },
       {
@@ -20344,26 +19962,26 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "chapterId": "c3-e-u4",
         "lessonId": "c3-e-u4-l6",
         "left": [
-          "(a) 1st",
-          "(b) 3rd",
-          "(c) 12th",
-          "(d) Row your boat",
-          "(e) 7th day"
+          "(a) 1st month",
+          "(b) 3rd month",
+          "(c) 12th month",
+          "(d) car vs cut",
+          "(e) tin vs bean"
         ],
         "right": [
-          "(1) Third month (March)",
-          "(2) Gently down the stream",
-          "(3) Friday in ordinal order",
-          "(4) First month (January)",
-          "(5) Twelfth month (December)"
+          "(1) /ɪ/ vs /i:/ vowel sounds",
+          "(2) January",
+          "(3) March",
+          "(4) December",
+          "(5) /ɑː/ vs /ʌ/ vowel sounds"
         ],
         "marks": 5,
         "answers": [
-          "(a) 1st — (4) First month (January)",
-          "(b) 3rd — (1) Third month (March)",
-          "(c) 12th — (5) Twelfth month (December)",
-          "(d) Row your boat — (2) Gently down the stream",
-          "(e) 7th day — (3) Friday in ordinal order"
+          "(a) 1st month — (2) January",
+          "(b) 3rd month — (3) March",
+          "(c) 12th month — (4) December",
+          "(d) car vs cut — (5) /ɑː/ vs /ʌ/ vowel sounds",
+          "(e) tin vs bean — (1) /ɪ/ vs /i:/ vowel sounds"
         ]
       },
       {
@@ -20375,22 +19993,22 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
           "(b) Rani",
           "(c) Osman",
           "(d) Oyshi",
-          "(e) Chechua Primary"
+          "(e) Surma group"
         ],
         "right": [
-          "(1) Enjoys village life",
-          "(2) School in Kushtia",
-          "(3) School in Kushtia",
-          "(4) Uses a wheelchair",
-          "(5) Rooftop garden & mobile library"
+          "(1) Fishes in river & visits village library",
+          "(2) Cleans the garden in 4th week",
+          "(3) Reads at Chechua Govt. Primary",
+          "(4) Uses a wheelchair for outside lessons",
+          "(5) Visits Wednesday Mobile Library"
         ],
         "marks": 5,
         "answers": [
-          "(a) Porshi — (3) School in Kushtia",
-          "(b) Rani — (4) Uses a wheelchair",
-          "(c) Osman — (1) Enjoys village life",
-          "(d) Oyshi — (5) Rooftop garden & mobile library",
-          "(e) Chechua Primary — (2) School in Kushtia"
+          "(a) Porshi — (3) Reads at Chechua Govt. Primary",
+          "(b) Rani — (4) Uses a wheelchair for outside lessons",
+          "(c) Osman — (1) Fishes in river & visits village library",
+          "(d) Oyshi — (5) Visits Wednesday Mobile Library",
+          "(e) Surma group — (2) Cleans the garden in 4th week"
         ]
       },
       {
@@ -20398,26 +20016,26 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "chapterId": "c3-e-u6",
         "lessonId": "c3-e-u6-l2",
         "left": [
-          "(a) Brushing teeth",
-          "(b) Soap and water",
-          "(c) Trimmed nails",
-          "(d) Clean uniform",
-          "(e) Wash both hands"
+          "(a) enjoy",
+          "(b) dirty",
+          "(c) germ",
+          "(d) soap & water",
+          "(e) clean towel"
         ],
         "right": [
-          "(1) Kills germs on hands",
-          "(2) Morning assembly neatness",
-          "(3) Before taking meals",
-          "(4) Twice daily",
-          "(5) Prevents dirt in food"
+          "(1) used to wipe dry hands",
+          "(2) to like something",
+          "(3) not clean",
+          "(4) virus / tiny organism causing illness",
+          "(5) rub for 20 seconds to remove germs"
         ],
         "marks": 5,
         "answers": [
-          "(a) Brushing teeth — (4) Twice daily",
-          "(b) Soap and water — (1) Kills germs on hands",
-          "(c) Trimmed nails — (5) Prevents dirt in food",
-          "(d) Clean uniform — (2) Morning assembly neatness",
-          "(e) Wash both hands — (3) Before taking meals"
+          "(a) enjoy — (2) to like something",
+          "(b) dirty — (3) not clean",
+          "(c) germ — (4) virus / tiny organism causing illness",
+          "(d) soap & water — (5) rub for 20 seconds to remove germs",
+          "(e) clean towel — (1) used to wipe dry hands"
         ]
       },
       {
@@ -20425,26 +20043,26 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "chapterId": "c3-e-u7",
         "lessonId": "c3-e-u7-l1",
         "left": [
-          "(a) Water is life",
-          "(b) Water pollution",
-          "(c) Save water",
-          "(d) Boil water",
-          "(e) Plant roots"
+          "(a) danger",
+          "(b) upset",
+          "(c) rubbish",
+          "(d) pollute",
+          "(e) Turn off tap"
         ],
         "right": [
-          "(1) Close dripping taps",
-          "(2) Take water from the soil",
-          "(3) All living things need it",
-          "(4) Caused by polythene and waste",
-          "(5) Makes water safe to drink"
+          "(1) when brushing teeth",
+          "(2) at risk",
+          "(3) sad",
+          "(4) garbage / waste",
+          "(5) to make something dirty"
         ],
         "marks": 5,
         "answers": [
-          "(a) Water is life — (3) All living things need it",
-          "(b) Water pollution — (4) Caused by polythene and waste",
-          "(c) Save water — (1) Close dripping taps",
-          "(d) Boil water — (5) Makes water safe to drink",
-          "(e) Plant roots — (2) Take water from the soil"
+          "(a) danger — (2) at risk",
+          "(b) upset — (3) sad",
+          "(c) rubbish — (4) garbage / waste",
+          "(d) pollute — (5) to make something dirty",
+          "(e) Turn off tap — (1) when brushing teeth"
         ]
       },
       {
@@ -20455,1233 +20073,24 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
           "(a) Ant",
           "(b) Grasshopper",
           "(c) Phool Biju",
-          "(d) Mul Biju",
-          "(e) Summer morning"
+          "(d) Mulbiju",
+          "(e) Gajjya Pajjya"
         ],
         "right": [
-          "(1) Suffered in freezing cold",
-          "(2) Cooking mixed vegetable Pachan",
-          "(3) Grasshopper sings happily",
-          "(4) Stored grains for winter",
-          "(5) Floating wild flowers"
+          "(1) Cultural shows and carnivals",
+          "(2) Sprays water to wash away sorrows",
+          "(3) Carried an ear of corn for winter",
+          "(4) Sang and danced on summer morning",
+          "(5) Girls float flowers for New Year"
         ],
         "marks": 5,
         "answers": [
-          "(a) Ant — (4) Stored grains for winter",
-          "(b) Grasshopper — (1) Suffered in freezing cold",
-          "(c) Phool Biju — (5) Floating wild flowers",
-          "(d) Mul Biju — (2) Cooking mixed vegetable Pachan",
-          "(e) Summer morning — (3) Grasshopper sings happily"
+          "(a) Ant — (3) Carried an ear of corn for winter",
+          "(b) Grasshopper — (4) Sang and danced on summer morning",
+          "(c) Phool Biju — (5) Girls float flowers for New Year",
+          "(d) Mulbiju — (2) Sprays water to wash away sorrows",
+          "(e) Gajjya Pajjya — (1) Cultural shows and carnivals"
         ]
-      },
-      {
-        "id": "c3e-mat9",
-        "chapterId": "c3-e-u1",
-        "lessonId": "c3-e-u1-l1",
-        "left": [
-          "(a) Hello",
-          "(b) Good morning",
-          "(c) Goodbye",
-          "(d) Class 3",
-          "(e) Nice to meet you"
-        ],
-        "right": [
-          "(1) Parting word",
-          "(2) Polite response at introduction",
-          "(3) Friendly greeting",
-          "(4) Greeting before noon",
-          "(5) Current grade"
-        ],
-        "marks": 5,
-        "answers": [
-          "(a) Hello — (3) Friendly greeting",
-          "(b) Good morning — (4) Greeting before noon",
-          "(c) Goodbye — (1) Parting word",
-          "(d) Class 3 — (5) Current grade",
-          "(e) Nice to meet you — (2) Polite response at introduction"
-        ]
-      },
-      {
-        "id": "c3e-mat10",
-        "chapterId": "c3-e-u2",
-        "lessonId": "c3-e-u2-l4",
-        "left": [
-          "(a) Happy House",
-          "(b) Sabiha",
-          "(c) Father",
-          "(d) Little brother",
-          "(e) Mother"
-        ],
-        "right": [
-          "(1) Class 3 student",
-          "(2) Two years old",
-          "(3) Takes care of the family",
-          "(4) Family rhyme",
-          "(5) School teacher"
-        ],
-        "marks": 5,
-        "answers": [
-          "(a) Happy House — (4) Family rhyme",
-          "(b) Sabiha — (1) Class 3 student",
-          "(c) Father — (5) School teacher",
-          "(d) Little brother — (2) Two years old",
-          "(e) Mother — (3) Takes care of the family"
-        ]
-      },
-      {
-        "id": "c3e-mat11",
-        "chapterId": "c3-e-u4",
-        "lessonId": "c3-e-u4-l4",
-        "left": [
-          "(a) car",
-          "(b) cup",
-          "(c) sheep",
-          "(d) cat",
-          "(e) bed"
-        ],
-        "right": [
-          "(1) /i:/ sound",
-          "(2) /e/ short vowel sound",
-          "(3) /ɑː/ sound",
-          "(4) /ʌ/ sound",
-          "(5) /æ/ sound"
-        ],
-        "marks": 5,
-        "answers": [
-          "(a) car — (3) /ɑː/ sound",
-          "(b) cup — (4) /ʌ/ sound",
-          "(c) sheep — (1) /i:/ sound",
-          "(d) cat — (5) /æ/ sound",
-          "(e) bed — (2) /e/ short vowel sound"
-        ]
-      },
-      {
-        "id": "c3e-mat12",
-        "chapterId": "c3-e-u7",
-        "lessonId": "c3-e-u7-l4",
-        "left": [
-          "(a) Red and yellow",
-          "(b) Purple and orange",
-          "(c) Rain, rain",
-          "(d) Sing a rainbow",
-          "(e) Green and blue"
-        ],
-        "right": [
-          "(1) Colors of sky",
-          "(2) Song of colors",
-          "(3) Two more rainbow colors",
-          "(4) Rainbow colors",
-          "(5) Go away rhyme"
-        ],
-        "marks": 5,
-        "answers": [
-          "(a) Red and yellow — (4) Rainbow colors",
-          "(b) Purple and orange — (1) Colors of sky",
-          "(c) Rain, rain — (5) Go away rhyme",
-          "(d) Sing a rainbow — (2) Song of colors",
-          "(e) Green and blue — (3) Two more rainbow colors"
-        ]
-      }
-    ],
-    "shortQuestions": [
-      {
-        "id": "c3e-s1",
-        "chapterId": "c3-e-u1",
-        "lessonId": "c3-e-u1-l7",
-        "question": "Who is Jerin and which school does she go to?",
-        "answer": "Jerin is an 8-year-old student who reads in Class 3 at Mohonpur Primary School.",
-        "marks": 2
-      },
-      {
-        "id": "c3e-s2",
-        "chapterId": "c3-e-u1",
-        "lessonId": "c3-e-u1-l9",
-        "question": "Write the numbers 13, 17, and 20 in English words.",
-        "answer": "13 = thirteen, 17 = seventeen, 20 = twenty.",
-        "marks": 2
-      },
-      {
-        "id": "c3e-s3",
-        "chapterId": "c3-e-u2",
-        "lessonId": "c3-e-u2-l3",
-        "question": "How many family members does Sabiha have? Name them.",
-        "answer": "There are four members in Sabiha's family: her father, mother, younger brother, and herself.",
-        "marks": 2
-      },
-      {
-        "id": "c3e-s4",
-        "chapterId": "c3-e-u2",
-        "lessonId": "c3-e-u2-l5",
-        "question": "What do Sunil and Rahat like to do together at school?",
-        "answer": "They share their tiffin, talk about lessons, and play games together.",
-        "marks": 2
-      },
-      {
-        "id": "c3e-s5",
-        "chapterId": "c3-e-u3",
-        "lessonId": "c3-e-u3-l1",
-        "question": "Write two classroom commands given by your English teacher.",
-        "answer": "1. Stand up and open your book. 2. Raise your hand to ask a question.",
-        "marks": 2
-      },
-      {
-        "id": "c3e-s6",
-        "chapterId": "c3-e-u3",
-        "lessonId": "c3-e-u3-l5",
-        "question": "How do you politely ask for an eraser from your classmate?",
-        "answer": "I say: 'Could you give me your eraser, please?'",
-        "marks": 2
-      },
-      {
-        "id": "c3e-s7",
-        "chapterId": "c3-e-u3",
-        "lessonId": "c3-e-u3-l4",
-        "question": "What is the use of a school library card?",
-        "answer": "A school library card is used to borrow books and keep track of return dates.",
-        "marks": 2
-      },
-      {
-        "id": "c3e-s8",
-        "chapterId": "c3-e-u4",
-        "lessonId": "c3-e-u4-l6",
-        "question": "Name the fifth and the eighth month of the year.",
-        "answer": "The fifth month is May and the eighth month is August.",
-        "marks": 2
-      },
-      {
-        "id": "c3e-s9",
-        "chapterId": "c3-e-u4",
-        "lessonId": "c3-e-u4-l1",
-        "question": "Write two words with the vowel sound /æ/ and two words with /e/.",
-        "answer": "/æ/: cat, bat. /e/: bed, red.",
-        "marks": 2
-      },
-      {
-        "id": "c3e-s10",
-        "chapterId": "c3-e-u5",
-        "lessonId": "c3-e-u5-l2",
-        "question": "Why does Rani need a wheelchair?",
-        "answer": "Rani has a physical disability and cannot walk on her feet, so she uses a wheelchair.",
-        "marks": 2
-      },
-      {
-        "id": "c3e-s11",
-        "chapterId": "c3-e-u5",
-        "lessonId": "c3-e-u5-l2",
-        "question": "How do classmates in Joypur school help Rani?",
-        "answer": "They wheel her gently, help her reach the desk, and include her in all fun activities.",
-        "marks": 2
-      },
-      {
-        "id": "c3e-s12",
-        "chapterId": "c3-e-u5",
-        "lessonId": "c3-e-u5-l3",
-        "question": "What does Osman do in the early morning in his village?",
-        "answer": "Osman wakes up early, helps his father feed the domestic animals, and walks to school.",
-        "marks": 2
-      },
-      {
-        "id": "c3e-s13",
-        "chapterId": "c3-e-u5",
-        "lessonId": "c3-e-u5-l4",
-        "question": "What is special about Oyshi's hobby on Fridays?",
-        "answer": "On Fridays, she borrows exciting storybooks from the Bishwo Shahitto Kendro mobile library bus.",
-        "marks": 2
-      },
-      {
-        "id": "c3e-s14",
-        "chapterId": "c3-e-u6",
-        "lessonId": "c3-e-u6-l3",
-        "question": "When are the two most essential times to wash hands with soap?",
-        "answer": "The two most essential times are before eating meals and after using the toilet.",
-        "marks": 2
-      },
-      {
-        "id": "c3e-s15",
-        "chapterId": "c3-e-u6",
-        "lessonId": "c3-e-u6-l1",
-        "question": "Why should we cut our nails regularly?",
-        "answer": "Short and clean nails keep harmful germs and dirt away from entering our stomach with food.",
-        "marks": 2
-      },
-      {
-        "id": "c3e-s16",
-        "chapterId": "c3-e-u7",
-        "lessonId": "c3-e-u7-l1",
-        "question": "What causes water pollution in village ponds?",
-        "answer": "Throwing polythene bags, plastic bottles, dirty garbage, and washing cattle pollutes pond water.",
-        "marks": 2
-      },
-      {
-        "id": "c3e-s17",
-        "chapterId": "c3-e-u7",
-        "lessonId": "c3-e-u7-l3",
-        "question": "Give two simple ways to save clean water at home.",
-        "answer": "1. Turn off water taps while brushing teeth. 2. Fix leaking water pipes without delay.",
-        "marks": 2
-      },
-      {
-        "id": "c3e-s18",
-        "chapterId": "c3-e-u8",
-        "lessonId": "c3-e-u8-l1",
-        "question": "Why did the ant refuse to play with the grasshopper in summer?",
-        "answer": "The ant was busy working hard to store food so that its colony would not starve in winter.",
-        "marks": 2
-      },
-      {
-        "id": "c3e-s19",
-        "chapterId": "c3-e-u8",
-        "lessonId": "c3-e-u8-l2",
-        "question": "What happens on the day of Phool Biju in Bandarban?",
-        "answer": "Children collect colorful wild flowers and float them in the river early in the morning for peace.",
-        "marks": 2
-      },
-      {
-        "id": "c3e-s20",
-        "chapterId": "c3-e-u8",
-        "lessonId": "c3-e-u8-l1",
-        "question": "What is the moral of the story 'The Ant and the Grasshopper'?",
-        "answer": "Timely hard work and preparing for the future brings safety, whereas laziness leads to suffering.",
-        "marks": 2
-      },
-      {
-        "id": "c3e-s21",
-        "chapterId": "c3-e-u1",
-        "lessonId": "c3-e-u1-l1",
-        "question": "Write a short 2-line greeting between two friends.",
-        "answer": "A: Hello! I'm Jerin. What's your name?\nB: Hi! I'm Rashed. Nice to meet you.",
-        "marks": 2
-      },
-      {
-        "id": "c3e-s22",
-        "chapterId": "c3-e-u1",
-        "lessonId": "c3-e-u1-l2",
-        "question": "How do you tell someone your age and class in English?",
-        "answer": "I say: 'I am 8 years old. I read in Class 3.'",
-        "marks": 2
-      },
-      {
-        "id": "c3e-s23",
-        "chapterId": "c3-e-u1",
-        "lessonId": "c3-e-u1-l4",
-        "question": "What is the polite phrase students use when leaving class?",
-        "answer": "Students say: 'Goodbye, teacher! See you tomorrow.'",
-        "marks": 2
-      },
-      {
-        "id": "c3e-s24",
-        "chapterId": "c3-e-u1",
-        "lessonId": "c3-e-u1-l5",
-        "question": "Write two informal ways of saying goodbye to your classmate.",
-        "answer": "1. Bye, see you later! 2. Take care, see you soon!",
-        "marks": 2
-      },
-      {
-        "id": "c3e-s25",
-        "chapterId": "c3-e-u1",
-        "lessonId": "c3-e-u1-l6",
-        "question": "Write the numbers 22, 27, and 30 in figures and words.",
-        "answer": "22 = twenty-two, 27 = twenty-seven, 30 = thirty.",
-        "marks": 2
-      },
-      {
-        "id": "c3e-s26",
-        "chapterId": "c3-e-u1",
-        "lessonId": "c3-e-u1-l8",
-        "question": "How would you introduce your classmate Rina to your teacher?",
-        "answer": "I would say: 'Teacher, this is my classmate, Rina. She is in Class 3.'",
-        "marks": 2
-      },
-      {
-        "id": "c3e-s27",
-        "chapterId": "c3-e-u2",
-        "lessonId": "c3-e-u2-l1",
-        "question": "Write a short conversation between Faria and Farzana asking each other's well-being.",
-        "answer": "Faria: 'Hello Farzana! How are you?'\nFarzana: 'I'm fine, thank you. And you?'\nFaria: 'I'm fine too.'",
-        "marks": 2
-      },
-      {
-        "id": "c3e-s28",
-        "chapterId": "c3-e-u2",
-        "lessonId": "c3-e-u2-l2",
-        "question": "Write the numbers 34, 40, and 49 in English words.",
-        "answer": "34 = thirty-four, 40 = forty, 49 = forty-nine.",
-        "marks": 2
-      },
-      {
-        "id": "c3e-s29",
-        "chapterId": "c3-e-u2",
-        "lessonId": "c3-e-u2-l4",
-        "question": "What does the rhyme 'It's a Happy House' say about living together?",
-        "answer": "It says that living together with mother and father makes our house a happy home.",
-        "marks": 2
-      },
-      {
-        "id": "c3e-s30",
-        "chapterId": "c3-e-u2",
-        "lessonId": "c3-e-u2-l6",
-        "question": "Write the numbers 52, 60, and 70 in English words.",
-        "answer": "52 = fifty-two, 60 = sixty, 70 = seventy.",
-        "marks": 2
-      },
-      {
-        "id": "c3e-s31",
-        "chapterId": "c3-e-u3",
-        "lessonId": "c3-e-u3-l3",
-        "question": "Write the two lines of the greeting rhyme 'Hello Hello'.",
-        "answer": "'Hello, hello, hello! How are you?\nI'm fine, I'm fine, I hope that you are too.'",
-        "marks": 2
-      },
-      {
-        "id": "c3e-s32",
-        "chapterId": "c3-e-u3",
-        "lessonId": "c3-e-u3-l6",
-        "question": "Write the numbers 75, 80, and 90 in English words.",
-        "answer": "75 = seventy-five, 80 = eighty, 90 = ninety.",
-        "marks": 2
-      },
-      {
-        "id": "c3e-s33",
-        "chapterId": "c3-e-u4",
-        "lessonId": "c3-e-u4-l4",
-        "question": "Give two examples each of words with /ɑː/ and /ʌ/ sounds.",
-        "answer": "/ɑː/: car, star. /ʌ/: cup, sun.",
-        "marks": 2
-      },
-      {
-        "id": "c3e-s34",
-        "chapterId": "c3-e-u4",
-        "lessonId": "c3-e-u4-l5",
-        "question": "Write 92, 98, and 100 in English words.",
-        "answer": "92 = ninety-two, 98 = ninety-eight, 100 = one hundred.",
-        "marks": 2
-      },
-      {
-        "id": "c3e-s35",
-        "chapterId": "c3-e-u5",
-        "lessonId": "c3-e-u5-l5",
-        "question": "Write 4 lines of the rhyme 'Rain, Rain, Go Away'.",
-        "answer": "Rain, rain, go away,\nCome again another day,\nLittle children want to play,\nRain, rain, go away.",
-        "marks": 2
-      },
-      {
-        "id": "c3e-s36",
-        "chapterId": "c3-e-u7",
-        "lessonId": "c3-e-u7-l4",
-        "question": "Which seven colors are sung in the rhyme 'Sing a Rainbow'?",
-        "answer": "Red, yellow, pink, green, purple, orange, and blue.",
-        "marks": 2
-      },
-      {
-        "id": "c3e-s37",
-        "chapterId": "c3-e-u1",
-        "lessonId": "c3-e-u1-l3",
-        "question": "When do we greet someone by saying 'Good morning'?",
-        "answer": "We say 'Good morning' when we meet someone in the morning before noon.",
-        "marks": 2
-      },
-      {
-        "id": "c3e-s38",
-        "chapterId": "c3-e-u3",
-        "lessonId": "c3-e-u3-l2",
-        "question": "What materials do you need to make a paper kite?",
-        "answer": "We need colored paper, bamboo sticks, thread, and glue to make a kite.",
-        "marks": 2
-      },
-      {
-        "id": "c3e-s39",
-        "chapterId": "c3-e-u4",
-        "lessonId": "c3-e-u4-l2",
-        "question": "Give two examples of words with the /i:/ vowel sound.",
-        "answer": "Sheep and bee (or tree).",
-        "marks": 2
-      },
-      {
-        "id": "c3e-s40",
-        "chapterId": "c3-e-u4",
-        "lessonId": "c3-e-u4-l3",
-        "question": "How should you row your boat according to the rhyme?",
-        "answer": "Gently down the stream.",
-        "marks": 2
-      },
-      {
-        "id": "c3e-s41",
-        "chapterId": "c3-e-u5",
-        "lessonId": "c3-e-u5-l1",
-        "question": "Where does Porshi live and study?",
-        "answer": "Porshi lives in Kushtia and studies at a primary school there.",
-        "marks": 2
-      },
-      {
-        "id": "c3e-s42",
-        "chapterId": "c3-e-u6",
-        "lessonId": "c3-e-u6-l2",
-        "question": "How many steps are there in proper handwashing?",
-        "answer": "There are 6 standard steps in proper handwashing.",
-        "marks": 2
-      },
-      {
-        "id": "c3e-s43",
-        "chapterId": "c3-e-u7",
-        "lessonId": "c3-e-u7-l2",
-        "question": "Write two essential daily uses of water.",
-        "answer": "Two daily uses of water are drinking and washing/cleaning.",
-        "marks": 2
-      }
-    ],
-    "broadQuestions": [
-      {
-        "id": "c3e-b1",
-        "chapterId": "c3-e-u1",
-        "lessonId": "c3-e-u1-l7",
-        "question": "Write 5 sentences introducing yourself (your name, age, class, school name, and favorite subject).",
-        "answer": "1. My name is Jerin. 2. I am 8 years old. 3. I read in Class 3. 4. My school name is Mohonpur Primary School. 5. My favorite subject is English.",
-        "marks": 10
-      },
-      {
-        "id": "c3e-b2",
-        "chapterId": "c3-e-u2",
-        "lessonId": "c3-e-u2-l3",
-        "question": "Write 5 sentences about Sabiha's family based on Unit 2.",
-        "answer": "1. Sabiha is an eight-year-old girl reading in Class 3. 2. There are four members in her family. 3. Her father is a respected school teacher. 4. Her mother is a loving homemaker. 5. She has a sweet little brother who is two years old.",
-        "marks": 10
-      },
-      {
-        "id": "c3e-b3",
-        "chapterId": "c3-e-u3",
-        "lessonId": "c3-e-u3-l2",
-        "question": "Write 5 instructions on how to make a paper kite as taught in Unit 3.",
-        "answer": "1. Take a square sheet of colorful paper. 2. Take two thin and light bamboo sticks. 3. Place one stick straight and bend the second stick across like a bow. 4. Tie the sticks firmly with string and glue them to the paper. 5. Attach a paper tail at the bottom and tie the flying thread.",
-        "marks": 10
-      },
-      {
-        "id": "c3e-b4",
-        "chapterId": "c3-e-u4",
-        "lessonId": "c3-e-u4-l6",
-        "question": "Write down the names of the 12 months in the English calendar in correct order with ordinal numbers (1st to 12th).",
-        "answer": "1st: January, 2nd: February, 3rd: March, 4th: April, 5th: May, 6th: June, 7th: July, 8th: August, 9th: September, 10th: October, 11th: November, 12th: December.",
-        "marks": 10
-      },
-      {
-        "id": "c3e-b5",
-        "chapterId": "c3-e-u5",
-        "lessonId": "c3-e-u5-l2",
-        "question": "Write 5 sentences about how students at Joypur Primary School create a friendly environment for Rani.",
-        "answer": "1. Rani is a student who cannot walk and uses a wheelchair. 2. Her classmates Porshi and others warmly welcome her every morning. 3. They help push her wheelchair safely around the school yard. 4. They sit together during lunch break and share tiffin. 5. They play games adapted so that Rani can actively participate.",
-        "marks": 10
-      },
-      {
-        "id": "c3e-b6",
-        "chapterId": "c3-e-u5",
-        "lessonId": "c3-e-u5-l4",
-        "question": "Write a short letter to your friend inviting them to visit your rooftop garden.",
-        "answer": "Dear Friend,\nI hope you are well. I have made a beautiful rooftop garden at our home. There are tomato plants, green chilies, and marigold flowers. It looks wonderful in the morning. Please come to our house next Friday afternoon. We will enjoy the garden and read storybooks together.\nYour loving friend,\nOyshi",
-        "marks": 10
-      },
-      {
-        "id": "c3e-b7",
-        "chapterId": "c3-e-u6",
-        "lessonId": "c3-e-u6-l2",
-        "question": "Describe the 6 standard steps of washing hands properly with soap and clean water.",
-        "answer": "1. Wet your hands thoroughly with clean running water. 2. Apply enough soap to lather both hands. 3. Rub palms together in circular motions. 4. Rub the back of each hand and clean between your fingers. 5. Wash your thumbs and fingertips carefully. 6. Rinse hands completely with clean water and dry with a clean towel.",
-        "marks": 10
-      },
-      {
-        "id": "c3e-b8",
-        "chapterId": "c3-e-u7",
-        "lessonId": "c3-e-u7-l3",
-        "question": "Write 5 sentences on why we must save water and stop water pollution.",
-        "answer": "1. Water is essential for the life of all humans, animals, and plants. 2. Polluted pond water causes waterborne diseases like cholera and diarrhea. 3. We must never dump plastic bags or household waste into rivers and ponds. 4. We should always turn off water taps tightly while brushing our teeth. 5. Saving clean water today protects our future environment.",
-        "marks": 10
-      },
-      {
-        "id": "c3e-b9",
-        "chapterId": "c3-e-u8",
-        "lessonId": "c3-e-u8-l1",
-        "question": "Write 5 sentences summarizing the story 'The Ant and the Grasshopper'.",
-        "answer": "1. On a sunny summer day, a grasshopper was singing merrily while an ant worked hard storing grains. 2. The grasshopper mocked the ant for working instead of playing. 3. The ant advised the grasshopper to prepare food for the upcoming winter. 4. When freezing winter arrived with heavy snow, the ant had plenty of food, but the grasshopper was starving. 5. The grasshopper learned that timely hard work and planning are essential for life.",
-        "marks": 10
-      },
-      {
-        "id": "c3e-b10",
-        "chapterId": "c3-e-u8",
-        "lessonId": "c3-e-u8-l2",
-        "question": "Write 5 sentences about the Biju festival celebrated in the hill tracts of Bangladesh.",
-        "answer": "1. Biju is the biggest traditional festival celebrated by indigenous communities in the hill tracts. 2. It is celebrated for three joyful days during the Bengali New Year. 3. On the first day, Phool Biju, children float fresh wild flowers in the river. 4. On Mul Biju, families cook a special mixed vegetable dish called Pachan and visit relatives. 5. The festival brings peace, happiness, and friendship to everyone.",
-        "marks": 10
-      },
-      {
-        "id": "c3e-b11",
-        "chapterId": "c3-e-u1",
-        "lessonId": "c3-e-u1-l1",
-        "question": "Write a short 5-line dialogue between two new friends (Jerin and Rashed) meeting on the first day of school.",
-        "answer": "Jerin: Hello! My name is Jerin. What's your name?\nRashed: Hi, Jerin! I'm Rashed. Nice to meet you.\nJerin: How old are you, Rashed?\nRashed: I'm eight years old. I read in Class 3.\nJerin: Me too! Let's sit together.",
-        "marks": 10
-      },
-      {
-        "id": "c3e-b12",
-        "chapterId": "c3-e-u2",
-        "lessonId": "c3-e-u2-l4",
-        "question": "Write 5 sentences about why you love your home and family based on 'It's a Happy House'.",
-        "answer": "1. My home is a happy place filled with love. 2. I live with my father, mother, and siblings. 3. My parents take great care of me. 4. We eat our meals together and share our stories. 5. Living together with family brings happiness and peace.",
-        "marks": 10
-      },
-      {
-        "id": "c3e-b13",
-        "chapterId": "c3-e-u5",
-        "lessonId": "c3-e-u5-l5",
-        "question": "Write 5 sentences about what children like to do on a sunny day after the rain stops.",
-        "answer": "1. When the rain stops, the golden sun shines brightly. 2. Children run to the green school field to play. 3. They enjoy playing football and ha-du-du with friends. 4. Fresh raindrops sparkle on flower leaves in the garden. 5. A cool breeze makes everyone feel joyful and refreshed.",
-        "marks": 10
-      },
-      {
-        "id": "c3e-b14",
-        "chapterId": "c3-e-u7",
-        "lessonId": "c3-e-u7-l4",
-        "question": "Write 5 sentences describing a colorful rainbow in the sky based on 'Sing a Rainbow'.",
-        "answer": "1. A rainbow appears in the sky after rain when the sun shines. 2. It has seven beautiful bright colors in a great arch. 3. The colors are red, orange, yellow, green, blue, indigo, and violet. 4. Looking at a rainbow brings wonder and joy to children's minds. 5. Nature looks amazingly beautiful and magical with a rainbow.",
-        "marks": 10
-      }
-    ],
-    "rearrange": [
-      {
-        "id": "c3e-r1",
-        "chapterId": "c3-e-u1",
-        "lessonId": "c3-e-u1-l1",
-        "jumbled": "am / hello / I / Hasan",
-        "correct": "Hello, I am Hasan.",
-        "marks": 1
-      },
-      {
-        "id": "c3e-r2",
-        "chapterId": "c3-e-u1",
-        "lessonId": "c3-e-u1-l7",
-        "jumbled": "old / is / years / Jerin / eight",
-        "correct": "Jerin is eight years old.",
-        "marks": 1
-      },
-      {
-        "id": "c3e-r3",
-        "chapterId": "c3-e-u1",
-        "lessonId": "c3-e-u1-l7",
-        "jumbled": "Mohonpur / studies / she / at / School / Primary",
-        "correct": "She studies at Mohonpur Primary School.",
-        "marks": 1
-      },
-      {
-        "id": "c3e-r4",
-        "chapterId": "c3-e-u1",
-        "lessonId": "c3-e-u1-l3",
-        "jumbled": "to / morning / good / you",
-        "correct": "Good morning to you.",
-        "marks": 1
-      },
-      {
-        "id": "c3e-r5",
-        "chapterId": "c3-e-u2",
-        "lessonId": "c3-e-u2-l1",
-        "jumbled": "are / how / Farzana / you",
-        "correct": "How are you, Farzana?",
-        "marks": 1
-      },
-      {
-        "id": "c3e-r6",
-        "chapterId": "c3-e-u2",
-        "lessonId": "c3-e-u2-l3",
-        "jumbled": "a / Sabiha / teacher / is / father / 's",
-        "correct": "Sabiha's father is a teacher.",
-        "marks": 1
-      },
-      {
-        "id": "c3e-r7",
-        "chapterId": "c3-e-u2",
-        "lessonId": "c3-e-u2-l5",
-        "jumbled": "good / Sunil / friends / Rahat / and / are",
-        "correct": "Sunil and Rahat are good friends.",
-        "marks": 1
-      },
-      {
-        "id": "c3e-r8",
-        "chapterId": "c3-e-u3",
-        "lessonId": "c3-e-u3-l1",
-        "jumbled": "your / please / open / book",
-        "correct": "Please open your book.",
-        "marks": 1
-      },
-      {
-        "id": "c3e-r9",
-        "chapterId": "c3-e-u3",
-        "lessonId": "c3-e-u3-l2",
-        "jumbled": "fly / kite / can / sky / a / in / the / you",
-        "correct": "You can fly a kite in the sky.",
-        "marks": 1
-      },
-      {
-        "id": "c3e-r10",
-        "chapterId": "c3-e-u4",
-        "lessonId": "c3-e-u4-l6",
-        "jumbled": "the / month / of / January / first / is / year / the",
-        "correct": "January is the first month of the year.",
-        "marks": 1
-      },
-      {
-        "id": "c3e-r11",
-        "chapterId": "c3-e-u5",
-        "lessonId": "c3-e-u5-l1",
-        "jumbled": "in / lives / Porshi / Kushtia",
-        "correct": "Porshi lives in Kushtia.",
-        "marks": 1
-      },
-      {
-        "id": "c3e-r12",
-        "chapterId": "c3-e-u5",
-        "lessonId": "c3-e-u5-l4",
-        "jumbled": "garden / rooftop / a / has / Oyshi",
-        "correct": "Oyshi has a rooftop garden.",
-        "marks": 1
-      },
-      {
-        "id": "c3e-r13",
-        "chapterId": "c3-e-u6",
-        "lessonId": "c3-e-u6-l2",
-        "jumbled": "hands / with / your / soap / wash",
-        "correct": "Wash your hands with soap.",
-        "marks": 1
-      },
-      {
-        "id": "c3e-r14",
-        "chapterId": "c3-e-u7",
-        "lessonId": "c3-e-u7-l3",
-        "jumbled": "not / water / do / waste",
-        "correct": "Do not waste water.",
-        "marks": 1
-      },
-      {
-        "id": "c3e-r15",
-        "chapterId": "c3-e-u8",
-        "lessonId": "c3-e-u8-l1",
-        "jumbled": "ant / hardworking / the / is / very",
-        "correct": "The ant is very hardworking.",
-        "marks": 1
-      },
-      {
-        "id": "c3e-r16",
-        "chapterId": "c3-e-u8",
-        "lessonId": "c3-e-u8-l2",
-        "jumbled": "celebrate / festival / people / Biju / Bandarban / in",
-        "correct": "People celebrate Biju festival in Bandarban.",
-        "marks": 1
-      }
-    ],
-    "oppositeWords": [
-      {
-        "id": "c3e-op1",
-        "chapterId": "c3-e-u1",
-        "word": "Hello",
-        "opposite": "Goodbye",
-        "marks": 1
-      },
-      {
-        "id": "c3e-op2",
-        "chapterId": "c3-e-u1",
-        "word": "Morning",
-        "opposite": "Evening / Night",
-        "marks": 1
-      },
-      {
-        "id": "c3e-op3",
-        "chapterId": "c3-e-u2",
-        "word": "Happy",
-        "opposite": "Sad",
-        "marks": 1
-      },
-      {
-        "id": "c3e-op4",
-        "chapterId": "c3-e-u2",
-        "word": "Friend",
-        "opposite": "Enemy",
-        "marks": 1
-      },
-      {
-        "id": "c3e-op5",
-        "chapterId": "c3-e-u3",
-        "word": "Open",
-        "opposite": "Close",
-        "marks": 1
-      },
-      {
-        "id": "c3e-op6",
-        "chapterId": "c3-e-u3",
-        "word": "Stand up",
-        "opposite": "Sit down",
-        "marks": 1
-      },
-      {
-        "id": "c3e-op7",
-        "chapterId": "c3-e-u5",
-        "word": "Hot",
-        "opposite": "Cold",
-        "marks": 1
-      },
-      {
-        "id": "c3e-op8",
-        "chapterId": "c3-e-u6",
-        "word": "Clean",
-        "opposite": "Dirty",
-        "marks": 1
-      },
-      {
-        "id": "c3e-op9",
-        "chapterId": "c3-e-u7",
-        "word": "Save",
-        "opposite": "Waste",
-        "marks": 1
-      },
-      {
-        "id": "c3e-op10",
-        "chapterId": "c3-e-u8",
-        "word": "Hardworking",
-        "opposite": "Lazy",
-        "marks": 1
-      },
-      {
-        "id": "c3e-op11",
-        "chapterId": "c3-e-u4",
-        "word": "First",
-        "opposite": "Last",
-        "marks": 1
-      },
-      {
-        "id": "c3e-op12",
-        "chapterId": "c3-e-u5",
-        "word": "Village",
-        "opposite": "City / Town",
-        "marks": 1
-      }
-    ],
-    "poemCompletion": [
-      {
-        "id": "c3e-pm1",
-        "chapterId": "c3-e-u2",
-        "lessonId": "c3-e-u2-l4",
-        "title": "It's a Happy House",
-        "prompt": "Write the first 4 lines of the rhyme 'It's a Happy House':",
-        "lines": [
-          "This is the window, this is the door,",
-          "This is the ceiling, this is the floor.",
-          "This is the window, this is the door,",
-          "It's a happy house for you and me."
-        ],
-        "marks": 5
-      },
-      {
-        "id": "c3e-pm2",
-        "chapterId": "c3-e-u3",
-        "lessonId": "c3-e-u3-l3",
-        "title": "Hello, Hello",
-        "prompt": "Write the first 4 lines of the rhyme 'Hello, Hello':",
-        "lines": [
-          "Hello, hello, how are you?",
-          "I'm very well, thank you.",
-          "How are you today?",
-          "I'm fine, let's play!"
-        ],
-        "marks": 5
-      },
-      {
-        "id": "c3e-pm3",
-        "chapterId": "c3-e-u4",
-        "lessonId": "c3-e-u4-l3",
-        "title": "Row, Row, Row Your Boat",
-        "prompt": "Write the rhyme 'Row, Row, Row Your Boat':",
-        "lines": [
-          "Row, row, row your boat,",
-          "Gently down the stream.",
-          "Merrily, merrily, merrily, merrily,",
-          "Life is but a dream."
-        ],
-        "marks": 5
-      },
-      {
-        "id": "c3e-pm4",
-        "chapterId": "c3-e-u5",
-        "lessonId": "c3-e-u5-l5",
-        "title": "Rain, Rain, Go Away",
-        "prompt": "Write the rhyme 'Rain, Rain, Go Away':",
-        "lines": [
-          "Rain, rain, go away,",
-          "Come again another day,",
-          "Little children want to play,",
-          "Rain, rain, go away."
-        ],
-        "marks": 5
-      },
-      {
-        "id": "c3e-pm5",
-        "chapterId": "c3-e-u7",
-        "lessonId": "c3-e-u7-l4",
-        "title": "Sing a Rainbow",
-        "prompt": "Write the first 4 lines of the rhyme 'Sing a Rainbow':",
-        "lines": [
-          "Red and yellow and pink and green,",
-          "Purple and orange and blue.",
-          "I can sing a rainbow,",
-          "Sing a rainbow too."
-        ],
-        "marks": 5
-      }
-    ],
-    "punctuation": [
-      {
-        "id": "c3e-pc1",
-        "chapterId": "c3-e-u1",
-        "lessonId": "c3-e-u1-l7",
-        "unpunctuated": "where do you study jerin",
-        "punctuated": "Where do you study, Jerin?",
-        "marks": 1
-      },
-      {
-        "id": "c3e-pc2",
-        "chapterId": "c3-e-u1",
-        "lessonId": "c3-e-u1-l7",
-        "unpunctuated": "i live in mohonpur with my parents",
-        "punctuated": "I live in Mohonpur with my parents.",
-        "marks": 1
-      },
-      {
-        "id": "c3e-pc3",
-        "chapterId": "c3-e-u2",
-        "lessonId": "c3-e-u2-l1",
-        "unpunctuated": "how are you farzana",
-        "punctuated": "How are you, Farzana?",
-        "marks": 1
-      },
-      {
-        "id": "c3e-pc4",
-        "chapterId": "c3-e-u2",
-        "lessonId": "c3-e-u2-l3",
-        "unpunctuated": "sabiha is in class three",
-        "punctuated": "Sabiha is in Class 3.",
-        "marks": 1
-      },
-      {
-        "id": "c3e-pc5",
-        "chapterId": "c3-e-u5",
-        "lessonId": "c3-e-u5-l1",
-        "unpunctuated": "porshi loves her joyful school in kushtia",
-        "punctuated": "Porshi loves her joyful school in Kushtia.",
-        "marks": 1
-      }
-    ],
-    "whQuestions": [
-      {
-        "id": "c3e-wh1",
-        "chapterId": "c3-e-u1",
-        "lessonId": "c3-e-u1-l7",
-        "statement": "Jerin studies at Mohonpur Primary School.",
-        "underlined": "at Mohonpur Primary School",
-        "expectedQuestion": "Where does Jerin study?",
-        "marks": 2
-      },
-      {
-        "id": "c3e-wh2",
-        "chapterId": "c3-e-u1",
-        "lessonId": "c3-e-u1-l7",
-        "statement": "Jerin is eight years old.",
-        "underlined": "eight years old",
-        "expectedQuestion": "How old is Jerin?",
-        "marks": 2
-      },
-      {
-        "id": "c3e-wh3",
-        "chapterId": "c3-e-u2",
-        "lessonId": "c3-e-u2-l3",
-        "statement": "Sabiha's father is a teacher.",
-        "underlined": "a teacher",
-        "expectedQuestion": "What is Sabiha's father?",
-        "marks": 2
-      },
-      {
-        "id": "c3e-wh4",
-        "chapterId": "c3-e-u5",
-        "lessonId": "c3-e-u5-l1",
-        "statement": "Porshi lives in Kushtia.",
-        "underlined": "in Kushtia",
-        "expectedQuestion": "Where does Porshi live?",
-        "marks": 2
-      },
-      {
-        "id": "c3e-wh5",
-        "chapterId": "c3-e-u7",
-        "lessonId": "c3-e-u7-l1",
-        "statement": "They see dirty water in the pond.",
-        "underlined": "dirty water",
-        "expectedQuestion": "What do they see in the pond?",
-        "marks": 2
-      }
-    ],
-    "translation": [
-      {
-        "id": "c3e-tr1",
-        "chapterId": "c3-e-u1",
-        "lessonId": "c3-e-u1-l1",
-        "source": "শুভ সকাল, শিক্ষক।",
-        "target": "Good morning, teacher.",
-        "direction": "bn_to_en",
-        "marks": 2
-      },
-      {
-        "id": "c3e-tr2",
-        "chapterId": "c3-e-u1",
-        "lessonId": "c3-e-u1-l7",
-        "source": "আমি তৃতীয় শ্রেণিতে পড়ি।",
-        "target": "I read in class three.",
-        "direction": "bn_to_en",
-        "marks": 2
-      },
-      {
-        "id": "c3e-tr3",
-        "chapterId": "c3-e-u6",
-        "lessonId": "c3-e-u6-l2",
-        "source": "সাবান দিয়ে হাত ধোও।",
-        "target": "Wash your hands with soap.",
-        "direction": "bn_to_en",
-        "marks": 2
-      },
-      {
-        "id": "c3e-tr4",
-        "chapterId": "c3-e-u7",
-        "lessonId": "c3-e-u7-l3",
-        "source": "পানি অপচয় করো না।",
-        "target": "Do not waste water.",
-        "direction": "bn_to_en",
-        "marks": 2
-      },
-      {
-        "id": "c3e-tr5",
-        "chapterId": "c3-e-u8",
-        "lessonId": "c3-e-u8-l1",
-        "source": "The grasshopper was lazy.",
-        "target": "ঘাসফড়িংটি অলস ছিল।",
-        "direction": "en_to_bn",
-        "marks": 2
-      }
-    ],
-    "oneWord": [
-      {
-        "id": "c3e-ow1",
-        "chapterId": "c3-e-u1",
-        "phrase": "A place where children go to study and learn",
-        "answer": "School",
-        "marks": 1
-      },
-      {
-        "id": "c3e-ow2",
-        "chapterId": "c3-e-u2",
-        "phrase": "A person you know well and like to play with",
-        "answer": "Friend",
-        "marks": 1
-      },
-      {
-        "id": "c3e-ow3",
-        "chapterId": "c3-e-u2",
-        "phrase": "A group of parents and their children living together",
-        "answer": "Family",
-        "marks": 1
-      },
-      {
-        "id": "c3e-ow4",
-        "chapterId": "c3-e-u4",
-        "phrase": "The first month of the calendar year",
-        "answer": "January",
-        "marks": 1
-      },
-      {
-        "id": "c3e-ow5",
-        "chapterId": "c3-e-u7",
-        "phrase": "Liquid that is essential for all living creatures to live",
-        "answer": "Water",
-        "marks": 1
-      }
-    ],
-    "synonyms": [
-      {
-        "id": "c3e-sy1",
-        "chapterId": "c3-e-u1",
-        "word": "Glad",
-        "synonyms": [
-          "Happy",
-          "Pleased",
-          "Joyful"
-        ],
-        "answer": "Happy",
-        "marks": 1
-      },
-      {
-        "id": "c3e-sy2",
-        "chapterId": "c3-e-u2",
-        "word": "Small",
-        "synonyms": [
-          "Little",
-          "Tiny"
-        ],
-        "answer": "Little",
-        "marks": 1
-      },
-      {
-        "id": "c3e-sy3",
-        "chapterId": "c3-e-u3",
-        "word": "Listen",
-        "synonyms": [
-          "Hear",
-          "Pay attention"
-        ],
-        "answer": "Hear",
-        "marks": 1
-      },
-      {
-        "id": "c3e-sy4",
-        "chapterId": "c3-e-u6",
-        "word": "Tidy",
-        "synonyms": [
-          "Clean",
-          "Neat"
-        ],
-        "answer": "Clean",
-        "marks": 1
-      },
-      {
-        "id": "c3e-sy5",
-        "chapterId": "c3-e-u8",
-        "word": "Tasty",
-        "synonyms": [
-          "Delicious",
-          "Yummy"
-        ],
-        "answer": "Delicious",
-        "marks": 1
-      }
-    ],
-    "spelling": [
-      {
-        "id": "c3e-sp1",
-        "chapterId": "c3-e-u1",
-        "incorrect": "Schol",
-        "correct": "School",
-        "options": [
-          "School",
-          "Shcool",
-          "Schole",
-          "Sckool"
-        ],
-        "marks": 1
-      },
-      {
-        "id": "c3e-sp2",
-        "chapterId": "c3-e-u2",
-        "incorrect": "Freind",
-        "correct": "Friend",
-        "options": [
-          "Friend",
-          "Freind",
-          "Frind",
-          "Frend"
-        ],
-        "marks": 1
-      },
-      {
-        "id": "c3e-sp3",
-        "chapterId": "c3-e-u3",
-        "incorrect": "Kite",
-        "correct": "Kite",
-        "options": [
-          "Kite",
-          "Kyte",
-          "Kitte",
-          "Caite"
-        ],
-        "marks": 1
-      },
-      {
-        "id": "c3e-sp4",
-        "chapterId": "c3-e-u4",
-        "incorrect": "Wednsday",
-        "correct": "Wednesday",
-        "options": [
-          "Wednesday",
-          "Wensday",
-          "Wednesdey",
-          "Wednesda"
-        ],
-        "marks": 1
-      },
-      {
-        "id": "c3e-sp5",
-        "chapterId": "c3-e-u7",
-        "incorrect": "Rainbo",
-        "correct": "Rainbow",
-        "options": [
-          "Rainbow",
-          "Rainbo",
-          "Ranbow",
-          "Raynbow"
-        ],
-        "marks": 1
-      }
-    ],
-    "formFillup": [
-      {
-        "id": "c3e-ff1",
-        "chapterId": "c3-e-u3",
-        "lessonId": "c3-e-u3-l4",
-        "formTitle": "Mohonpur Primary School Library Card",
-        "fields": [
-          {
-            "label": "Student's Name"
-          },
-          {
-            "label": "Class"
-          },
-          {
-            "label": "Roll No"
-          },
-          {
-            "label": "Section"
-          },
-          {
-            "label": "Date of Issue"
-          }
-        ],
-        "marks": 5
-      }
-    ],
-    "dialogue": [
-      {
-        "id": "c3e-dl1",
-        "chapterId": "c3-e-u1",
-        "lessonId": "c3-e-u1-l1",
-        "context": "Between two students in the school playground",
-        "conversation": [
-          {
-            "speaker": "Anik",
-            "text": "Hello! What is your name?"
-          },
-          {
-            "speaker": "Nusrat",
-            "text": "____",
-            "isBlank": true
-          },
-          {
-            "speaker": "Anik",
-            "text": "Nice to meet you, Nusrat."
-          },
-          {
-            "speaker": "Nusrat",
-            "text": "____",
-            "isBlank": true
-          }
-        ],
-        "marks": 3
       }
     ],
     "wordMeaning": [
@@ -21696,7 +20105,7 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
       {
         "id": "c3e-wm2",
         "chapterId": "c3-e-u1",
-        "lessonId": "c3-e-u1-l1",
+        "lessonId": "c3-e-u1-l8",
         "word": "Introduce",
         "meaning": "পরিচয় করানো",
         "marks": 1
@@ -21704,37 +20113,69 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
       {
         "id": "c3e-wm3",
         "chapterId": "c3-e-u1",
-        "lessonId": "c3-e-u1-l1",
-        "word": "Thanks",
-        "meaning": "ধন্যবাদ",
+        "lessonId": "c3-e-u1-l2",
+        "word": "Favourite",
+        "meaning": "সবচেয়ে প্রিয়",
         "marks": 1
       },
       {
         "id": "c3e-wm4",
-        "chapterId": "c3-e-u2",
-        "lessonId": "c3-e-u2-l1",
+        "chapterId": "c3-e-u1",
+        "lessonId": "c3-e-u1-l4",
+        "word": "Goodbye",
+        "meaning": "বিদায়",
+        "marks": 1
+      },
+      {
+        "id": "c3e-wm5",
+        "chapterId": "c3-e-u1",
+        "lessonId": "c3-e-u1-l7",
         "word": "Family",
         "meaning": "পরিবার",
         "marks": 1
       },
       {
-        "id": "c3e-wm5",
-        "chapterId": "c3-e-u2",
-        "lessonId": "c3-e-u2-l1",
-        "word": "Friend",
-        "meaning": "বন্ধু",
-        "marks": 1
-      },
-      {
         "id": "c3e-wm6",
         "chapterId": "c3-e-u2",
-        "lessonId": "c3-e-u2-l1",
+        "lessonId": "c3-e-u2-l3",
         "word": "Banker",
         "meaning": "ব্যাংক কর্মকর্তা",
         "marks": 1
       },
       {
         "id": "c3e-wm7",
+        "chapterId": "c3-e-u2",
+        "lessonId": "c3-e-u2-l4",
+        "word": "Window",
+        "meaning": "জানালা",
+        "marks": 1
+      },
+      {
+        "id": "c3e-wm8",
+        "chapterId": "c3-e-u2",
+        "lessonId": "c3-e-u2-l4",
+        "word": "Roof",
+        "meaning": "ছাদ",
+        "marks": 1
+      },
+      {
+        "id": "c3e-wm9",
+        "chapterId": "c3-e-u2",
+        "lessonId": "c3-e-u2-l5",
+        "word": "Friend",
+        "meaning": "বন্ধু",
+        "marks": 1
+      },
+      {
+        "id": "c3e-wm10",
+        "chapterId": "c3-e-u2",
+        "lessonId": "c3-e-u2-l6",
+        "word": "Even",
+        "meaning": "জোড়",
+        "marks": 1
+      },
+      {
+        "id": "c3e-wm11",
         "chapterId": "c3-e-u3",
         "lessonId": "c3-e-u3-l1",
         "word": "Command",
@@ -21742,71 +20183,119 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "marks": 1
       },
       {
-        "id": "c3e-wm8",
+        "id": "c3e-wm12",
         "chapterId": "c3-e-u3",
-        "lessonId": "c3-e-u3-l1",
-        "word": "Library",
-        "meaning": "পাঠাগার / গ্রন্থাগার",
-        "marks": 1
-      },
-      {
-        "id": "c3e-wm9",
-        "chapterId": "c3-e-u3",
-        "lessonId": "c3-e-u3-l1",
+        "lessonId": "c3-e-u3-l2",
         "word": "Kite",
         "meaning": "ঘুড়ি",
         "marks": 1
       },
       {
-        "id": "c3e-wm10",
-        "chapterId": "c3-e-u4",
-        "lessonId": "c3-e-u4-l1",
-        "word": "Breakfast",
-        "meaning": "সকালের নাশতা",
-        "marks": 1
-      },
-      {
-        "id": "c3e-wm11",
-        "chapterId": "c3-e-u4",
-        "lessonId": "c3-e-u4-l1",
-        "word": "Calendar",
-        "meaning": "পঞ্জিকা / ক্যালেন্ডার",
-        "marks": 1
-      },
-      {
-        "id": "c3e-wm12",
-        "chapterId": "c3-e-u4",
-        "lessonId": "c3-e-u4-l1",
-        "word": "Sound",
-        "meaning": "ধ্বনি / শব্দ",
-        "marks": 1
-      },
-      {
         "id": "c3e-wm13",
+        "chapterId": "c3-e-u3",
+        "lessonId": "c3-e-u3-l4",
+        "word": "Thermometer",
+        "meaning": "তাপমাত্রা মাপার যন্ত্র",
+        "marks": 1
+      },
+      {
+        "id": "c3e-wm14",
+        "chapterId": "c3-e-u3",
+        "lessonId": "c3-e-u3-l4",
+        "word": "Library",
+        "meaning": "পাঠাগার / গ্রন্থাগার",
+        "marks": 1
+      },
+      {
+        "id": "c3e-wm15",
+        "chapterId": "c3-e-u3",
+        "lessonId": "c3-e-u3-l5",
+        "word": "Borrow",
+        "meaning": "ধার নেওয়া",
+        "marks": 1
+      },
+      {
+        "id": "c3e-wm16",
+        "chapterId": "c3-e-u4",
+        "lessonId": "c3-e-u4-l3",
+        "word": "Stream",
+        "meaning": "ছোট নদী / স্রোতস্বিনী",
+        "marks": 1
+      },
+      {
+        "id": "c3e-wm17",
+        "chapterId": "c3-e-u4",
+        "lessonId": "c3-e-u4-l3",
+        "word": "Merrily",
+        "meaning": "আনন্দের সাথে",
+        "marks": 1
+      },
+      {
+        "id": "c3e-wm18",
+        "chapterId": "c3-e-u4",
+        "lessonId": "c3-e-u4-l3",
+        "word": "Shiver",
+        "meaning": "ঠান্ডায় কাঁপা",
+        "marks": 1
+      },
+      {
+        "id": "c3e-wm19",
+        "chapterId": "c3-e-u4",
+        "lessonId": "c3-e-u4-l6",
+        "word": "Calendar",
+        "meaning": "পঞ্জিকা / বর্ষপঞ্জি",
+        "marks": 1
+      },
+      {
+        "id": "c3e-wm20",
+        "chapterId": "c3-e-u4",
+        "lessonId": "c3-e-u4-l3",
+        "word": "Shore",
+        "meaning": "তীর / কিনারা",
+        "marks": 1
+      },
+      {
+        "id": "c3e-wm21",
         "chapterId": "c3-e-u5",
-        "lessonId": "c3-e-u5-l1",
+        "lessonId": "c3-e-u5-l2",
         "word": "Neighbour",
         "meaning": "প্রতিবেশী",
         "marks": 1
       },
       {
-        "id": "c3e-wm14",
+        "id": "c3e-wm22",
         "chapterId": "c3-e-u5",
-        "lessonId": "c3-e-u5-l1",
+        "lessonId": "c3-e-u5-l2",
         "word": "Attentive",
         "meaning": "মনোযোগী",
         "marks": 1
       },
       {
-        "id": "c3e-wm15",
+        "id": "c3e-wm23",
         "chapterId": "c3-e-u5",
-        "lessonId": "c3-e-u5-l1",
+        "lessonId": "c3-e-u5-l3",
         "word": "Village",
         "meaning": "গ্রাম",
         "marks": 1
       },
       {
-        "id": "c3e-wm16",
+        "id": "c3e-wm24",
+        "chapterId": "c3-e-u5",
+        "lessonId": "c3-e-u5-l1",
+        "word": "Supervise",
+        "meaning": "তত্ত্বাবধান করা",
+        "marks": 1
+      },
+      {
+        "id": "c3e-wm25",
+        "chapterId": "c3-e-u5",
+        "lessonId": "c3-e-u5-l4",
+        "word": "Garden",
+        "meaning": "বাগান",
+        "marks": 1
+      },
+      {
+        "id": "c3e-wm26",
         "chapterId": "c3-e-u6",
         "lessonId": "c3-e-u6-l1",
         "word": "Cleanliness",
@@ -21814,47 +20303,79 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "marks": 1
       },
       {
-        "id": "c3e-wm17",
+        "id": "c3e-wm27",
         "chapterId": "c3-e-u6",
         "lessonId": "c3-e-u6-l1",
-        "word": "Wash",
-        "meaning": "ধৌত করা / ধোয়া",
+        "word": "Germ",
+        "meaning": "জীবাণু",
         "marks": 1
       },
       {
-        "id": "c3e-wm18",
+        "id": "c3e-wm28",
         "chapterId": "c3-e-u6",
-        "lessonId": "c3-e-u6-l1",
+        "lessonId": "c3-e-u6-l2",
+        "word": "Wash",
+        "meaning": "ধৌত করা",
+        "marks": 1
+      },
+      {
+        "id": "c3e-wm29",
+        "chapterId": "c3-e-u6",
+        "lessonId": "c3-e-u6-l2",
+        "word": "Rinse",
+        "meaning": "পানি দিয়ে ধুয়ে ফেলা",
+        "marks": 1
+      },
+      {
+        "id": "c3e-wm30",
+        "chapterId": "c3-e-u6",
+        "lessonId": "c3-e-u6-l3",
         "word": "Habit",
         "meaning": "অভ্যাস",
         "marks": 1
       },
       {
-        "id": "c3e-wm19",
+        "id": "c3e-wm31",
         "chapterId": "c3-e-u7",
         "lessonId": "c3-e-u7-l1",
-        "word": "Pond",
-        "meaning": "পুকুর",
+        "word": "River",
+        "meaning": "নদী",
         "marks": 1
       },
       {
-        "id": "c3e-wm20",
+        "id": "c3e-wm32",
         "chapterId": "c3-e-u7",
         "lessonId": "c3-e-u7-l1",
-        "word": "Pollution",
-        "meaning": "দূষণ",
+        "word": "Rubbish",
+        "meaning": "আবর্জনা",
         "marks": 1
       },
       {
-        "id": "c3e-wm21",
+        "id": "c3e-wm33",
         "chapterId": "c3-e-u7",
         "lessonId": "c3-e-u7-l1",
+        "word": "Pollute",
+        "meaning": "দূষিত করা",
+        "marks": 1
+      },
+      {
+        "id": "c3e-wm34",
+        "chapterId": "c3-e-u7",
+        "lessonId": "c3-e-u7-l2",
+        "word": "Soil",
+        "meaning": "মাটি",
+        "marks": 1
+      },
+      {
+        "id": "c3e-wm35",
+        "chapterId": "c3-e-u7",
+        "lessonId": "c3-e-u7-l3",
         "word": "Save",
-        "meaning": "রক্ষা বা সঞ্চয় করা",
+        "meaning": "রক্ষা বা সাশ্রয় করা",
         "marks": 1
       },
       {
-        "id": "c3e-wm22",
+        "id": "c3e-wm36",
         "chapterId": "c3-e-u8",
         "lessonId": "c3-e-u8-l1",
         "word": "Ant",
@@ -21862,7 +20383,7 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "marks": 1
       },
       {
-        "id": "c3e-wm23",
+        "id": "c3e-wm37",
         "chapterId": "c3-e-u8",
         "lessonId": "c3-e-u8-l1",
         "word": "Grasshopper",
@@ -21870,12 +20391,2583 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "marks": 1
       },
       {
-        "id": "c3e-wm24",
+        "id": "c3e-wm38",
         "chapterId": "c3-e-u8",
         "lessonId": "c3-e-u8-l1",
+        "word": "Starve",
+        "meaning": "অনাহারে থাকা",
+        "marks": 1
+      },
+      {
+        "id": "c3e-wm39",
+        "chapterId": "c3-e-u8",
+        "lessonId": "c3-e-u8-l1",
+        "word": "Cozy",
+        "meaning": "আরামদায়ক",
+        "marks": 1
+      },
+      {
+        "id": "c3e-wm40",
+        "chapterId": "c3-e-u8",
+        "lessonId": "c3-e-u8-l2",
         "word": "Festival",
         "meaning": "উৎসব",
         "marks": 1
+      }
+    ],
+    "rearrange": [
+      {
+        "id": "c3e-r1",
+        "chapterId": "c3-e-u1",
+        "lessonId": "c3-e-u1-l1",
+        "jumbled": "your / what / name / is",
+        "correct": "What is your name?",
+        "marks": 1
+      },
+      {
+        "id": "c3e-r2",
+        "chapterId": "c3-e-u1",
+        "lessonId": "c3-e-u1-l7",
+        "jumbled": "old / am / years / I / eight",
+        "correct": "I am eight years old.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-r3",
+        "chapterId": "c3-e-u1",
+        "lessonId": "c3-e-u1-l7",
+        "jumbled": "Mohonpur / lives / she / family / in / with / her",
+        "correct": "She lives with her family in Mohonpur.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-r4",
+        "chapterId": "c3-e-u1",
+        "lessonId": "c3-e-u1-l2",
+        "jumbled": "favourite / English / my / subject / is",
+        "correct": "English is my favourite subject.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-r5",
+        "chapterId": "c3-e-u1",
+        "lessonId": "c3-e-u1-l4",
+        "jumbled": "see / later / goodbye / you",
+        "correct": "Goodbye, see you later.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-r6",
+        "chapterId": "c3-e-u2",
+        "lessonId": "c3-e-u2-l1",
+        "jumbled": "student / a / Farzana / new / is",
+        "correct": "Farzana is a new student.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-r7",
+        "chapterId": "c3-e-u2",
+        "lessonId": "c3-e-u2-l3",
+        "jumbled": "banker / is / mother / a / her",
+        "correct": "Her mother is a banker.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-r8",
+        "chapterId": "c3-e-u2",
+        "lessonId": "c3-e-u2-l3",
+        "jumbled": "four / family / in / there / are / my / members",
+        "correct": "There are four members in my family.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-r9",
+        "chapterId": "c3-e-u2",
+        "lessonId": "c3-e-u2-l5",
+        "jumbled": "good / Sunil / friends / Rahat / and / are",
+        "correct": "Sunil and Rahat are good friends.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-r10",
+        "chapterId": "c3-e-u2",
+        "lessonId": "c3-e-u2-l5",
+        "jumbled": "play / afternoon / the / we / in / football",
+        "correct": "We play football in the afternoon.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-r11",
+        "chapterId": "c3-e-u3",
+        "lessonId": "c3-e-u3-l1",
+        "jumbled": "body / keep / straight / your",
+        "correct": "Keep your body straight.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-r12",
+        "chapterId": "c3-e-u3",
+        "lessonId": "c3-e-u3-l2",
+        "jumbled": "fold / paper / A4 / in / half / your",
+        "correct": "Fold your A4 paper in half.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-r13",
+        "chapterId": "c3-e-u3",
+        "lessonId": "c3-e-u3-l4",
+        "jumbled": "with / use / books / care / the / maximum",
+        "correct": "Use the books with maximum care.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-r14",
+        "chapterId": "c3-e-u3",
+        "lessonId": "c3-e-u3-l4",
+        "jumbled": "write / a / do / inside / not / book",
+        "correct": "Do not write inside a book.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-r15",
+        "chapterId": "c3-e-u3",
+        "lessonId": "c3-e-u3-l5",
+        "jumbled": "borrow / pencil / I / can / your / please",
+        "correct": "Can I borrow your pencil, please?",
+        "marks": 1
+      },
+      {
+        "id": "c3e-r16",
+        "chapterId": "c3-e-u4",
+        "lessonId": "c3-e-u4-l1",
+        "jumbled": "cat / a / on / sits / mat / a",
+        "correct": "A cat sits on a mat.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-r17",
+        "chapterId": "c3-e-u4",
+        "lessonId": "c3-e-u4-l3",
+        "jumbled": "gently / your / boat / stream / row / the / down",
+        "correct": "Row your boat gently down the stream.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-r18",
+        "chapterId": "c3-e-u4",
+        "lessonId": "c3-e-u4-l4",
+        "jumbled": "flower / in / is / the / bud",
+        "correct": "The flower is in bud.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-r19",
+        "chapterId": "c3-e-u4",
+        "lessonId": "c3-e-u4-l4",
+        "jumbled": "live / a / they / in / hut",
+        "correct": "They live in a hut.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-r20",
+        "chapterId": "c3-e-u4",
+        "lessonId": "c3-e-u4-l6",
+        "jumbled": "month / of / January / the / is / first / year / the",
+        "correct": "January is the first month of the year.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-r21",
+        "chapterId": "c3-e-u5",
+        "lessonId": "c3-e-u5-l2",
+        "jumbled": "Sujan / child / need / special / a / is",
+        "correct": "Sujan is a special need child.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-r22",
+        "chapterId": "c3-e-u5",
+        "lessonId": "c3-e-u5-l2",
+        "jumbled": "Aurup / attentive / is / class / in / the",
+        "correct": "Aurup is attentive in the class.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-r23",
+        "chapterId": "c3-e-u5",
+        "lessonId": "c3-e-u5-l4",
+        "jumbled": "shirt / my / is / beautiful",
+        "correct": "My shirt is beautiful.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-r24",
+        "chapterId": "c3-e-u5",
+        "lessonId": "c3-e-u5-l4",
+        "jumbled": "want / a / city / we / green",
+        "correct": "We want a green city.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-r25",
+        "chapterId": "c3-e-u5",
+        "lessonId": "c3-e-u5-l4",
+        "jumbled": "holiday / Friday / is / a",
+        "correct": "Friday is a holiday.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-r26",
+        "chapterId": "c3-e-u6",
+        "lessonId": "c3-e-u6-l1",
+        "jumbled": "dirt / can / sick / make / you",
+        "correct": "Dirt can make you sick.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-r27",
+        "chapterId": "c3-e-u6",
+        "lessonId": "c3-e-u6-l2",
+        "jumbled": "hands / your / with / clean / wet / water",
+        "correct": "Wet your hands with clean water.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-r28",
+        "chapterId": "c3-e-u6",
+        "lessonId": "c3-e-u6-l2",
+        "jumbled": "wipe / with / clean / hands / your / towel / a",
+        "correct": "Wipe your hands with a clean towel.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-r29",
+        "chapterId": "c3-e-u6",
+        "lessonId": "c3-e-u6-l3",
+        "jumbled": "toilet / hands / using / wash / after / the",
+        "correct": "Wash hands after using the toilet.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-r30",
+        "chapterId": "c3-e-u6",
+        "lessonId": "c3-e-u6-l1",
+        "jumbled": "habit / healthy / good / makes / this / him",
+        "correct": "This good habit makes him healthy.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-r31",
+        "chapterId": "c3-e-u7",
+        "lessonId": "c3-e-u7-l1",
+        "jumbled": "keep / must / water / clean / we / the",
+        "correct": "We must keep the water clean.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-r32",
+        "chapterId": "c3-e-u7",
+        "lessonId": "c3-e-u7-l2",
+        "jumbled": "water / plants / from / take / soil / the",
+        "correct": "Plants take water from the soil.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-r33",
+        "chapterId": "c3-e-u7",
+        "lessonId": "c3-e-u7-l2",
+        "jumbled": "need / animals / all / live / water / to",
+        "correct": "All animals need water to live.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-r34",
+        "chapterId": "c3-e-u7",
+        "lessonId": "c3-e-u7-l3",
+        "jumbled": "turn / brushing / off / when / tap / teeth / the",
+        "correct": "Turn off the tap when brushing teeth.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-r35",
+        "chapterId": "c3-e-u7",
+        "lessonId": "c3-e-u7-l4",
+        "jumbled": "sing / I / rainbow / can / a",
+        "correct": "I can sing a rainbow.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-r36",
+        "chapterId": "c3-e-u8",
+        "lessonId": "c3-e-u8-l1",
+        "jumbled": "carrying / she / of / corn / is / ear / an",
+        "correct": "She is carrying an ear of corn.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-r37",
+        "chapterId": "c3-e-u8",
+        "lessonId": "c3-e-u8-l1",
+        "jumbled": "cozy / ant / passes / home / at / time / her / the",
+        "correct": "The ant passes time at her cozy home.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-r38",
+        "chapterId": "c3-e-u8",
+        "lessonId": "c3-e-u8-l2",
+        "jumbled": "plain / lives / in / Anika / land / the",
+        "correct": "Anika lives in the plain land.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-r39",
+        "chapterId": "c3-e-u8",
+        "lessonId": "c3-e-u8-l2",
+        "jumbled": "decorated / house / the / is / flowers / with",
+        "correct": "The house is decorated with flowers.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-r40",
+        "chapterId": "c3-e-u8",
+        "lessonId": "c3-e-u8-l2",
+        "jumbled": "water / boys / each / and / other / spray / girls / on",
+        "correct": "Boys and girls spray water on each other.",
+        "marks": 1
+      }
+    ],
+    "whQuestions": [
+      {
+        "id": "c3e-wh1",
+        "chapterId": "c3-e-u1",
+        "lessonId": "c3-e-u1-l7",
+        "statement": "Jerin studies at Mohonpur Government Primary School.",
+        "underlined": "at Mohonpur Government Primary School",
+        "expectedQuestion": "Where does Jerin study?",
+        "marks": 2
+      },
+      {
+        "id": "c3e-wh2",
+        "chapterId": "c3-e-u1",
+        "lessonId": "c3-e-u1-l7",
+        "statement": "Jerin is 8 years old.",
+        "underlined": "8 years old",
+        "expectedQuestion": "How old is Jerin?",
+        "marks": 2
+      },
+      {
+        "id": "c3e-wh3",
+        "chapterId": "c3-e-u1",
+        "lessonId": "c3-e-u1-l2",
+        "statement": "Zahid's favourite game is cricket.",
+        "underlined": "cricket",
+        "expectedQuestion": "What is Zahid's favourite game?",
+        "marks": 2
+      },
+      {
+        "id": "c3e-wh4",
+        "chapterId": "c3-e-u1",
+        "lessonId": "c3-e-u1-l4",
+        "statement": "Namira is going to buy some medicines.",
+        "underlined": "to buy some medicines",
+        "expectedQuestion": "Where is Namira going?",
+        "marks": 2
+      },
+      {
+        "id": "c3e-wh5",
+        "chapterId": "c3-e-u1",
+        "lessonId": "c3-e-u1-l7",
+        "statement": "Jerin is in class 3.",
+        "underlined": "class 3",
+        "expectedQuestion": "What class is Jerin in?",
+        "marks": 2
+      },
+      {
+        "id": "c3e-wh6",
+        "chapterId": "c3-e-u2",
+        "lessonId": "c3-e-u2-l1",
+        "statement": "Farzana is from Rajshahi.",
+        "underlined": "Rajshahi",
+        "expectedQuestion": "Where is Farzana from?",
+        "marks": 2
+      },
+      {
+        "id": "c3e-wh7",
+        "chapterId": "c3-e-u2",
+        "lessonId": "c3-e-u2-l3",
+        "statement": "Sabiha's father is a teacher.",
+        "underlined": "a teacher",
+        "expectedQuestion": "What does Sabiha’s father do?",
+        "marks": 2
+      },
+      {
+        "id": "c3e-wh8",
+        "chapterId": "c3-e-u2",
+        "lessonId": "c3-e-u2-l3",
+        "statement": "There are four members in her family.",
+        "underlined": "four",
+        "expectedQuestion": "How many members are there in her family?",
+        "marks": 2
+      },
+      {
+        "id": "c3e-wh9",
+        "chapterId": "c3-e-u2",
+        "lessonId": "c3-e-u2-l5",
+        "statement": "Rahat is Sunil’s best friend.",
+        "underlined": "Rahat",
+        "expectedQuestion": "Who is Sunil's best friend?",
+        "marks": 2
+      },
+      {
+        "id": "c3e-wh10",
+        "chapterId": "c3-e-u2",
+        "lessonId": "c3-e-u2-l5",
+        "statement": "They play football in the afternoon.",
+        "underlined": "in the afternoon",
+        "expectedQuestion": "When do they play football?",
+        "marks": 2
+      },
+      {
+        "id": "c3e-wh11",
+        "chapterId": "c3-e-u3",
+        "lessonId": "c3-e-u3-l2",
+        "statement": "We fold A4 paper in half to make a simple kite.",
+        "underlined": "A4 paper",
+        "expectedQuestion": "What paper do we fold to make a simple kite?",
+        "marks": 2
+      },
+      {
+        "id": "c3e-wh12",
+        "chapterId": "c3-e-u3",
+        "lessonId": "c3-e-u3-l4",
+        "statement": "We leave the thermometer under the armpit for 2 to 3 minutes.",
+        "underlined": "for 2 to 3 minutes",
+        "expectedQuestion": "How long do we leave the thermometer under the armpit?",
+        "marks": 2
+      },
+      {
+        "id": "c3e-wh13",
+        "chapterId": "c3-e-u3",
+        "lessonId": "c3-e-u3-l4",
+        "statement": "A mercury line shows the body temperature.",
+        "underlined": "body temperature",
+        "expectedQuestion": "What does the mercury line show?",
+        "marks": 2
+      },
+      {
+        "id": "c3e-wh14",
+        "chapterId": "c3-e-u3",
+        "lessonId": "c3-e-u3-l5",
+        "statement": "Zainul Park is on Kachari road.",
+        "underlined": "on Kachari road",
+        "expectedQuestion": "Where is Zainul Park?",
+        "marks": 2
+      },
+      {
+        "id": "c3e-wh15",
+        "chapterId": "c3-e-u3",
+        "lessonId": "c3-e-u3-l4",
+        "statement": "Students pay their library fees regularly.",
+        "underlined": "their library fees",
+        "expectedQuestion": "What do students pay regularly?",
+        "marks": 2
+      },
+      {
+        "id": "c3e-wh16",
+        "chapterId": "c3-e-u4",
+        "lessonId": "c3-e-u4-l1",
+        "statement": "Ten men look into a tiger’s den.",
+        "underlined": "Ten men",
+        "expectedQuestion": "Who look into a tiger’s den?",
+        "marks": 2
+      },
+      {
+        "id": "c3e-wh17",
+        "chapterId": "c3-e-u4",
+        "lessonId": "c3-e-u4-l1",
+        "statement": "They see a fat red hen in the den.",
+        "underlined": "a fat red hen",
+        "expectedQuestion": "What do they see in the den?",
+        "marks": 2
+      },
+      {
+        "id": "c3e-wh18",
+        "chapterId": "c3-e-u4",
+        "lessonId": "c3-e-u4-l3",
+        "statement": "We shriek when we see a crocodile.",
+        "underlined": "when we see a crocodile",
+        "expectedQuestion": "When do we shriek?",
+        "marks": 2
+      },
+      {
+        "id": "c3e-wh19",
+        "chapterId": "c3-e-u4",
+        "lessonId": "c3-e-u4-l6",
+        "statement": "January is the first month of the year.",
+        "underlined": "January",
+        "expectedQuestion": "Which month is the first month of the year?",
+        "marks": 2
+      },
+      {
+        "id": "c3e-wh20",
+        "chapterId": "c3-e-u4",
+        "lessonId": "c3-e-u4-l6",
+        "statement": "February has 28 days in Calendar 2026.",
+        "underlined": "28",
+        "expectedQuestion": "How many days does February have in Calendar 2026?",
+        "marks": 2
+      },
+      {
+        "id": "c3e-wh21",
+        "chapterId": "c3-e-u5",
+        "lessonId": "c3-e-u5-l1",
+        "statement": "Porshi lives in Kushtia.",
+        "underlined": "in Kushtia",
+        "expectedQuestion": "Where does Porshi live?",
+        "marks": 2
+      },
+      {
+        "id": "c3e-wh22",
+        "chapterId": "c3-e-u5",
+        "lessonId": "c3-e-u5-l1",
+        "statement": "The Headteacher supervises the student groups.",
+        "underlined": "The Headteacher",
+        "expectedQuestion": "Who supervises the student groups?",
+        "marks": 2
+      },
+      {
+        "id": "c3e-wh23",
+        "chapterId": "c3-e-u5",
+        "lessonId": "c3-e-u5-l2",
+        "statement": "Students borrow story books from the school library.",
+        "underlined": "from the school library",
+        "expectedQuestion": "Where do the students borrow story books from?",
+        "marks": 2
+      },
+      {
+        "id": "c3e-wh24",
+        "chapterId": "c3-e-u5",
+        "lessonId": "c3-e-u5-l3",
+        "statement": "Osman goes fishing in the river with his father.",
+        "underlined": "with his father",
+        "expectedQuestion": "Who does Osman go fishing with?",
+        "marks": 2
+      },
+      {
+        "id": "c3e-wh25",
+        "chapterId": "c3-e-u5",
+        "lessonId": "c3-e-u5-l4",
+        "statement": "Oyshi attends an art class every Friday and Saturday.",
+        "underlined": "every Friday and Saturday",
+        "expectedQuestion": "When does Oyshi attend an art class?",
+        "marks": 2
+      },
+      {
+        "id": "c3e-wh26",
+        "chapterId": "c3-e-u6",
+        "lessonId": "c3-e-u6-l1",
+        "statement": "Jesmin Akter notices dirt under Nusair’s fingernails.",
+        "underlined": "Jesmin Akter",
+        "expectedQuestion": "Who notices dirt under Nusair’s fingernails?",
+        "marks": 2
+      },
+      {
+        "id": "c3e-wh27",
+        "chapterId": "c3-e-u6",
+        "lessonId": "c3-e-u6-l1",
+        "statement": "Dirt can make us sick.",
+        "underlined": "Dirt",
+        "expectedQuestion": "What can make us sick?",
+        "marks": 2
+      },
+      {
+        "id": "c3e-wh28",
+        "chapterId": "c3-e-u6",
+        "lessonId": "c3-e-u6-l2",
+        "statement": "We wash our hands with soap and clean water.",
+        "underlined": "with soap and clean water",
+        "expectedQuestion": "How should we wash our hands?",
+        "marks": 2
+      },
+      {
+        "id": "c3e-wh29",
+        "chapterId": "c3-e-u6",
+        "lessonId": "c3-e-u6-l2",
+        "statement": "We dry our hands with a clean towel.",
+        "underlined": "with a clean towel",
+        "expectedQuestion": "How do you dry your hands?",
+        "marks": 2
+      },
+      {
+        "id": "c3e-wh30",
+        "chapterId": "c3-e-u6",
+        "lessonId": "c3-e-u6-l3",
+        "statement": "We should wash our hands after using the toilet.",
+        "underlined": "after using the toilet",
+        "expectedQuestion": "When should we wash our hands?",
+        "marks": 2
+      },
+      {
+        "id": "c3e-wh31",
+        "chapterId": "c3-e-u7",
+        "lessonId": "c3-e-u7-l1",
+        "statement": "Shihab and Kaniz see rubbish in the river.",
+        "underlined": "rubbish",
+        "expectedQuestion": "What do Shihab and Kaniz see in the river?",
+        "marks": 2
+      },
+      {
+        "id": "c3e-wh32",
+        "chapterId": "c3-e-u7",
+        "lessonId": "c3-e-u7-l1",
+        "statement": "Fish get caught into polythene bags.",
+        "underlined": "Fish",
+        "expectedQuestion": "Who get caught into polythene bags?",
+        "marks": 2
+      },
+      {
+        "id": "c3e-wh33",
+        "chapterId": "c3-e-u7",
+        "lessonId": "c3-e-u7-l2",
+        "statement": "Trees take water from the soil for their growth.",
+        "underlined": "from the soil",
+        "expectedQuestion": "Where do trees take water from?",
+        "marks": 2
+      },
+      {
+        "id": "c3e-wh34",
+        "chapterId": "c3-e-u7",
+        "lessonId": "c3-e-u7-l2",
+        "statement": "Farmers use water to grow crops.",
+        "underlined": "to grow crops",
+        "expectedQuestion": "Why do farmers use water?",
+        "marks": 2
+      },
+      {
+        "id": "c3e-wh35",
+        "chapterId": "c3-e-u7",
+        "lessonId": "c3-e-u7-l3",
+        "statement": "We turn off the tap when we brush our teeth.",
+        "underlined": "when we brush our teeth",
+        "expectedQuestion": "When should we turn off the tap?",
+        "marks": 2
+      },
+      {
+        "id": "c3e-wh36",
+        "chapterId": "c3-e-u8",
+        "lessonId": "c3-e-u8-l1",
+        "statement": "The ant carries an ear of corn to her house.",
+        "underlined": "an ear of corn",
+        "expectedQuestion": "What does the ant carry to her house?",
+        "marks": 2
+      },
+      {
+        "id": "c3e-wh37",
+        "chapterId": "c3-e-u8",
+        "lessonId": "c3-e-u8-l1",
+        "statement": "The grasshopper starves in the winter.",
+        "underlined": "in the winter",
+        "expectedQuestion": "When does the grasshopper starve?",
+        "marks": 2
+      },
+      {
+        "id": "c3e-wh38",
+        "chapterId": "c3-e-u8",
+        "lessonId": "c3-e-u8-l2",
+        "statement": "Anika lives in the plain land.",
+        "underlined": "in the plain land",
+        "expectedQuestion": "Where does Anika live?",
+        "marks": 2
+      },
+      {
+        "id": "c3e-wh39",
+        "chapterId": "c3-e-u8",
+        "lessonId": "c3-e-u8-l2",
+        "statement": "Savana welcomes Anika by spraying water.",
+        "underlined": "Savana",
+        "expectedQuestion": "Who welcomes Anika by spraying water?",
+        "marks": 2
+      },
+      {
+        "id": "c3e-wh40",
+        "chapterId": "c3-e-u8",
+        "lessonId": "c3-e-u8-l2",
+        "statement": "Hill girls float flowers on Phool Biju day.",
+        "underlined": "flowers",
+        "expectedQuestion": "What do hill girls float on Phool Biju day?",
+        "marks": 2
+      }
+    ],
+    "punctuation": [
+      {
+        "id": "c3e-pc1",
+        "chapterId": "c3-e-u1",
+        "lessonId": "c3-e-u1-l7",
+        "unpunctuated": "hello i am jerin",
+        "punctuated": "Hello! I am Jerin.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-pc2",
+        "chapterId": "c3-e-u1",
+        "lessonId": "c3-e-u1-l7",
+        "unpunctuated": "she is in class 3 at mohonpur government primary school",
+        "punctuated": "She is in class 3 at Mohonpur Government Primary School.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-pc3",
+        "chapterId": "c3-e-u1",
+        "lessonId": "c3-e-u1-l1",
+        "unpunctuated": "good morning what is your name",
+        "punctuated": "Good morning. What is your name?",
+        "marks": 1
+      },
+      {
+        "id": "c3e-pc4",
+        "chapterId": "c3-e-u1",
+        "lessonId": "c3-e-u1-l4",
+        "unpunctuated": "hello namira how are you",
+        "punctuated": "Hello, Namira, how are you?",
+        "marks": 1
+      },
+      {
+        "id": "c3e-pc5",
+        "chapterId": "c3-e-u1",
+        "lessonId": "c3-e-u1-l8",
+        "unpunctuated": "nice to meet you mahmud",
+        "punctuated": "Nice to meet you, Mahmud.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-pc6",
+        "chapterId": "c3-e-u2",
+        "lessonId": "c3-e-u2-l1",
+        "unpunctuated": "where are you from farzana",
+        "punctuated": "Where are you from, Farzana?",
+        "marks": 1
+      },
+      {
+        "id": "c3e-pc7",
+        "chapterId": "c3-e-u2",
+        "lessonId": "c3-e-u2-l1",
+        "unpunctuated": "faria lives in sylhet and farzana is from rajshahi",
+        "punctuated": "Faria lives in Sylhet and Farzana is from Rajshahi.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-pc8",
+        "chapterId": "c3-e-u2",
+        "lessonId": "c3-e-u2-l3",
+        "unpunctuated": "mr aminul islam is sabiha s father",
+        "punctuated": "Mr. Aminul Islam is Sabiha's father.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-pc9",
+        "chapterId": "c3-e-u2",
+        "lessonId": "c3-e-u2-l3",
+        "unpunctuated": "mrs afroza begum is a banker",
+        "punctuated": "Mrs. Afroza Begum is a banker.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-pc10",
+        "chapterId": "c3-e-u2",
+        "lessonId": "c3-e-u2-l5",
+        "unpunctuated": "sunil and rahat play football in the afternoon",
+        "punctuated": "Sunil and Rahat play football in the afternoon.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-pc11",
+        "chapterId": "c3-e-u3",
+        "lessonId": "c3-e-u3-l3",
+        "unpunctuated": "can you clap your hands please",
+        "punctuated": "Can you clap your hands, please?",
+        "marks": 1
+      },
+      {
+        "id": "c3e-pc12",
+        "chapterId": "c3-e-u3",
+        "lessonId": "c3-e-u3-l5",
+        "unpunctuated": "excuse me can i borrow this book please",
+        "punctuated": "Excuse me. Can I borrow this book, please?",
+        "marks": 1
+      },
+      {
+        "id": "c3e-pc13",
+        "chapterId": "c3-e-u3",
+        "lessonId": "c3-e-u3-l5",
+        "unpunctuated": "it is on kachari road next to zainul park",
+        "punctuated": "It is on Kachari road next to Zainul Park.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-pc14",
+        "chapterId": "c3-e-u3",
+        "lessonId": "c3-e-u3-l4",
+        "unpunctuated": "please return the book timely",
+        "punctuated": "Please return the book timely.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-pc15",
+        "chapterId": "c3-e-u3",
+        "lessonId": "c3-e-u3-l2",
+        "unpunctuated": "how do you make a simple kite",
+        "punctuated": "How do you make a simple kite?",
+        "marks": 1
+      },
+      {
+        "id": "c3e-pc16",
+        "chapterId": "c3-e-u4",
+        "lessonId": "c3-e-u4-l6",
+        "unpunctuated": "january february and march are the first three months",
+        "punctuated": "January, February and March are the first three months.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-pc17",
+        "chapterId": "c3-e-u4",
+        "lessonId": "c3-e-u4-l6",
+        "unpunctuated": "december is the twelfth month of the year",
+        "punctuated": "December is the twelfth month of the year.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-pc18",
+        "chapterId": "c3-e-u4",
+        "lessonId": "c3-e-u4-l3",
+        "unpunctuated": "if you see a lion there do not forget to roar",
+        "punctuated": "If you see a lion there, do not forget to roar!",
+        "marks": 1
+      },
+      {
+        "id": "c3e-pc19",
+        "chapterId": "c3-e-u4",
+        "lessonId": "c3-e-u4-l4",
+        "unpunctuated": "show me your id card",
+        "punctuated": "Show me your ID card.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-pc20",
+        "chapterId": "c3-e-u4",
+        "lessonId": "c3-e-u4-l6",
+        "unpunctuated": "which is the third month of the year",
+        "punctuated": "Which is the third month of the year?",
+        "marks": 1
+      },
+      {
+        "id": "c3e-pc21",
+        "chapterId": "c3-e-u5",
+        "lessonId": "c3-e-u5-l1",
+        "unpunctuated": "kamal is jamals elder brother they live in dinajpur",
+        "punctuated": "Kamal is Jamal's elder brother. They live in Dinajpur.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-pc22",
+        "chapterId": "c3-e-u5",
+        "lessonId": "c3-e-u5-l1",
+        "unpunctuated": "the litchies of dinajpur are famous in bangladesh",
+        "punctuated": "The litchies of Dinajpur are famous in Bangladesh.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-pc23",
+        "chapterId": "c3-e-u5",
+        "lessonId": "c3-e-u5-l2",
+        "unpunctuated": "porshi and rani go to school in kushtia",
+        "punctuated": "Porshi and Rani go to school in Kushtia.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-pc24",
+        "chapterId": "c3-e-u5",
+        "lessonId": "c3-e-u5-l2",
+        "unpunctuated": "the river padma flows by moloys village",
+        "punctuated": "The river Padma flows by Moloy's village.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-pc25",
+        "chapterId": "c3-e-u5",
+        "lessonId": "c3-e-u5-l4",
+        "unpunctuated": "friday and saturday are holidays for oyshi",
+        "punctuated": "Friday and Saturday are holidays for Oyshi.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-pc26",
+        "chapterId": "c3-e-u6",
+        "lessonId": "c3-e-u6-l1",
+        "unpunctuated": "nusairs mother is jesmin akter",
+        "punctuated": "Nusair's mother is Jesmin Akter.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-pc27",
+        "chapterId": "c3-e-u6",
+        "lessonId": "c3-e-u6-l1",
+        "unpunctuated": "do not touch your mouth nose or eyes with dirty hands",
+        "punctuated": "Do not touch your mouth, nose or eyes with dirty hands.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-pc28",
+        "chapterId": "c3-e-u6",
+        "lessonId": "c3-e-u6-l2",
+        "unpunctuated": "open the tap and wet your hands",
+        "punctuated": "Open the tap and wet your hands.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-pc29",
+        "chapterId": "c3-e-u6",
+        "lessonId": "c3-e-u6-l3",
+        "unpunctuated": "why should you wash your hands regularly",
+        "punctuated": "Why should you wash your hands regularly?",
+        "marks": 1
+      },
+      {
+        "id": "c3e-pc30",
+        "chapterId": "c3-e-u6",
+        "lessonId": "c3-e-u6-l2",
+        "unpunctuated": "rinse your hands well with clean water",
+        "punctuated": "Rinse your hands well with clean water.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-pc31",
+        "chapterId": "c3-e-u7",
+        "lessonId": "c3-e-u7-l1",
+        "unpunctuated": "look shihab the water is so dirty",
+        "punctuated": "Look, Shihab, the water is so dirty!",
+        "marks": 1
+      },
+      {
+        "id": "c3e-pc32",
+        "chapterId": "c3-e-u7",
+        "lessonId": "c3-e-u7-l1",
+        "unpunctuated": "shihab and kaniz walk along the river",
+        "punctuated": "Shihab and Kaniz walk along the river.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-pc33",
+        "chapterId": "c3-e-u7",
+        "lessonId": "c3-e-u7-l2",
+        "unpunctuated": "oceans rivers rain and ponds are water sources",
+        "punctuated": "Oceans, rivers, rain and ponds are water sources.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-pc34",
+        "chapterId": "c3-e-u7",
+        "lessonId": "c3-e-u7-l3",
+        "unpunctuated": "how can you save water at home",
+        "punctuated": "How can you save water at home?",
+        "marks": 1
+      },
+      {
+        "id": "c3e-pc35",
+        "chapterId": "c3-e-u7",
+        "lessonId": "c3-e-u7-l4",
+        "unpunctuated": "what are the seven colours of a rainbow",
+        "punctuated": "What are the seven colours of a rainbow?",
+        "marks": 1
+      },
+      {
+        "id": "c3e-pc36",
+        "chapterId": "c3-e-u8",
+        "lessonId": "c3-e-u8-l1",
+        "unpunctuated": "what a bright day the grasshopper is dancing singing and playing",
+        "punctuated": "What a bright day! The grasshopper is dancing, singing and playing.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-pc37",
+        "chapterId": "c3-e-u8",
+        "lessonId": "c3-e-u8-l1",
+        "unpunctuated": "what is the ant doing she is carrying an ear of corn",
+        "punctuated": "What is the ant doing? She is carrying an ear of corn.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-pc38",
+        "chapterId": "c3-e-u8",
+        "lessonId": "c3-e-u8-l1",
+        "unpunctuated": "i like apple orange and banana",
+        "punctuated": "I like apple, orange and banana.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-pc39",
+        "chapterId": "c3-e-u8",
+        "lessonId": "c3-e-u8-l1",
+        "unpunctuated": "bravo you did a great job",
+        "punctuated": "Bravo! You did a great job.",
+        "marks": 1
+      },
+      {
+        "id": "c3e-pc40",
+        "chapterId": "c3-e-u8",
+        "lessonId": "c3-e-u8-l2",
+        "unpunctuated": "hello i am anika and she is savana",
+        "punctuated": "Hello! I am Anika and she is Savana.",
+        "marks": 1
+      }
+    ],
+    "oppositeWords": [
+      {
+        "id": "c3e-op1",
+        "chapterId": "c3-e-u1",
+        "lessonId": "c3-e-u1-l4",
+        "word": "Hello",
+        "opposite": "Goodbye",
+        "marks": 1
+      },
+      {
+        "id": "c3e-op2",
+        "chapterId": "c3-e-u1",
+        "lessonId": "c3-e-u1-l3",
+        "word": "Morning",
+        "opposite": "Evening / Night",
+        "marks": 1
+      },
+      {
+        "id": "c3e-op3",
+        "chapterId": "c3-e-u1",
+        "lessonId": "c3-e-u1-l4",
+        "word": "Go",
+        "opposite": "Come",
+        "marks": 1
+      },
+      {
+        "id": "c3e-op4",
+        "chapterId": "c3-e-u1",
+        "lessonId": "c3-e-u1-l6",
+        "word": "Previous",
+        "opposite": "Next",
+        "marks": 1
+      },
+      {
+        "id": "c3e-op5",
+        "chapterId": "c3-e-u1",
+        "lessonId": "c3-e-u1-l2",
+        "word": "Like",
+        "opposite": "Dislike",
+        "marks": 1
+      },
+      {
+        "id": "c3e-op6",
+        "chapterId": "c3-e-u2",
+        "lessonId": "c3-e-u2-l4",
+        "word": "Happy",
+        "opposite": "Sad",
+        "marks": 1
+      },
+      {
+        "id": "c3e-op7",
+        "chapterId": "c3-e-u2",
+        "lessonId": "c3-e-u2-l1",
+        "word": "New",
+        "opposite": "Old",
+        "marks": 1
+      },
+      {
+        "id": "c3e-op8",
+        "chapterId": "c3-e-u2",
+        "lessonId": "c3-e-u2-l5",
+        "word": "Best",
+        "opposite": "Worst",
+        "marks": 1
+      },
+      {
+        "id": "c3e-op9",
+        "chapterId": "c3-e-u2",
+        "lessonId": "c3-e-u2-l5",
+        "word": "Near",
+        "opposite": "Far",
+        "marks": 1
+      },
+      {
+        "id": "c3e-op10",
+        "chapterId": "c3-e-u2",
+        "lessonId": "c3-e-u2-l6",
+        "word": "Even",
+        "opposite": "Odd",
+        "marks": 1
+      },
+      {
+        "id": "c3e-op11",
+        "chapterId": "c3-e-u3",
+        "lessonId": "c3-e-u3-l1",
+        "word": "Up",
+        "opposite": "Down",
+        "marks": 1
+      },
+      {
+        "id": "c3e-op12",
+        "chapterId": "c3-e-u3",
+        "lessonId": "c3-e-u3-l1",
+        "word": "Forward",
+        "opposite": "Backward",
+        "marks": 1
+      },
+      {
+        "id": "c3e-op13",
+        "chapterId": "c3-e-u3",
+        "lessonId": "c3-e-u3-l3",
+        "word": "Open",
+        "opposite": "Close",
+        "marks": 1
+      },
+      {
+        "id": "c3e-op14",
+        "chapterId": "c3-e-u3",
+        "lessonId": "c3-e-u3-l4",
+        "word": "Borrow",
+        "opposite": "Lend",
+        "marks": 1
+      },
+      {
+        "id": "c3e-op15",
+        "chapterId": "c3-e-u3",
+        "lessonId": "c3-e-u3-l2",
+        "word": "Top",
+        "opposite": "Bottom",
+        "marks": 1
+      },
+      {
+        "id": "c3e-op16",
+        "chapterId": "c3-e-u4",
+        "lessonId": "c3-e-u4-l6",
+        "word": "First",
+        "opposite": "Last",
+        "marks": 1
+      },
+      {
+        "id": "c3e-op17",
+        "chapterId": "c3-e-u4",
+        "lessonId": "c3-e-u4-l1",
+        "word": "Same",
+        "opposite": "Different",
+        "marks": 1
+      },
+      {
+        "id": "c3e-op18",
+        "chapterId": "c3-e-u4",
+        "lessonId": "c3-e-u4-l2",
+        "word": "Long",
+        "opposite": "Short",
+        "marks": 1
+      },
+      {
+        "id": "c3e-op19",
+        "chapterId": "c3-e-u4",
+        "lessonId": "c3-e-u4-l4",
+        "word": "Good",
+        "opposite": "Bad",
+        "marks": 1
+      },
+      {
+        "id": "c3e-op20",
+        "chapterId": "c3-e-u4",
+        "lessonId": "c3-e-u4-l3",
+        "word": "Cry",
+        "opposite": "Laugh",
+        "marks": 1
+      },
+      {
+        "id": "c3e-op21",
+        "chapterId": "c3-e-u5",
+        "lessonId": "c3-e-u5-l3",
+        "word": "Early",
+        "opposite": "Late",
+        "marks": 1
+      },
+      {
+        "id": "c3e-op22",
+        "chapterId": "c3-e-u5",
+        "lessonId": "c3-e-u5-l3",
+        "word": "Village",
+        "opposite": "City",
+        "marks": 1
+      },
+      {
+        "id": "c3e-op23",
+        "chapterId": "c3-e-u5",
+        "lessonId": "c3-e-u5-l1",
+        "word": "Always",
+        "opposite": "Never",
+        "marks": 1
+      },
+      {
+        "id": "c3e-op24",
+        "chapterId": "c3-e-u5",
+        "lessonId": "c3-e-u5-l2",
+        "word": "Inside",
+        "opposite": "Outside",
+        "marks": 1
+      },
+      {
+        "id": "c3e-op25",
+        "chapterId": "c3-e-u5",
+        "lessonId": "c3-e-u5-l1",
+        "word": "Start",
+        "opposite": "Finish / End",
+        "marks": 1
+      },
+      {
+        "id": "c3e-op26",
+        "chapterId": "c3-e-u6",
+        "lessonId": "c3-e-u6-l1",
+        "word": "Clean",
+        "opposite": "Dirty",
+        "marks": 1
+      },
+      {
+        "id": "c3e-op27",
+        "chapterId": "c3-e-u6",
+        "lessonId": "c3-e-u6-l1",
+        "word": "Healthy",
+        "opposite": "Sick",
+        "marks": 1
+      },
+      {
+        "id": "c3e-op28",
+        "chapterId": "c3-e-u6",
+        "lessonId": "c3-e-u6-l3",
+        "word": "Before",
+        "opposite": "After",
+        "marks": 1
+      },
+      {
+        "id": "c3e-op29",
+        "chapterId": "c3-e-u6",
+        "lessonId": "c3-e-u6-l1",
+        "word": "Remember",
+        "opposite": "Forget",
+        "marks": 1
+      },
+      {
+        "id": "c3e-op30",
+        "chapterId": "c3-e-u6",
+        "lessonId": "c3-e-u6-l2",
+        "word": "Wet",
+        "opposite": "Dry",
+        "marks": 1
+      },
+      {
+        "id": "c3e-op31",
+        "chapterId": "c3-e-u7",
+        "lessonId": "c3-e-u7-l3",
+        "word": "Save",
+        "opposite": "Waste / Misuse",
+        "marks": 1
+      },
+      {
+        "id": "c3e-op32",
+        "chapterId": "c3-e-u7",
+        "lessonId": "c3-e-u7-l2",
+        "word": "Safe",
+        "opposite": "Dangerous",
+        "marks": 1
+      },
+      {
+        "id": "c3e-op33",
+        "chapterId": "c3-e-u7",
+        "lessonId": "c3-e-u7-l2",
+        "word": "Increase",
+        "opposite": "Decrease",
+        "marks": 1
+      },
+      {
+        "id": "c3e-op34",
+        "chapterId": "c3-e-u7",
+        "lessonId": "c3-e-u7-l1",
+        "word": "Pure",
+        "opposite": "Impure / Polluted",
+        "marks": 1
+      },
+      {
+        "id": "c3e-op35",
+        "chapterId": "c3-e-u7",
+        "lessonId": "c3-e-u7-l1",
+        "word": "Upset",
+        "opposite": "Happy / Cheerful",
+        "marks": 1
+      },
+      {
+        "id": "c3e-op36",
+        "chapterId": "c3-e-u8",
+        "lessonId": "c3-e-u8-l1",
+        "word": "Hardworking",
+        "opposite": "Lazy",
+        "marks": 1
+      },
+      {
+        "id": "c3e-op37",
+        "chapterId": "c3-e-u8",
+        "lessonId": "c3-e-u8-l1",
+        "word": "Summer",
+        "opposite": "Winter",
+        "marks": 1
+      },
+      {
+        "id": "c3e-op38",
+        "chapterId": "c3-e-u8",
+        "lessonId": "c3-e-u8-l1",
+        "word": "Bright",
+        "opposite": "Gloomy / Dark",
+        "marks": 1
+      },
+      {
+        "id": "c3e-op39",
+        "chapterId": "c3-e-u8",
+        "lessonId": "c3-e-u8-l1",
+        "word": "Plenty",
+        "opposite": "Scarcity / Few",
+        "marks": 1
+      },
+      {
+        "id": "c3e-op40",
+        "chapterId": "c3-e-u8",
+        "lessonId": "c3-e-u8-l2",
+        "word": "Joy",
+        "opposite": "Sorrow",
+        "marks": 1
+      }
+    ],
+    "poemCompletion": [
+      {
+        "id": "c3e-pm1",
+        "chapterId": "c3-e-u1",
+        "lessonId": "c3-e-u1-l5",
+        "title": "Goodbye Song (It’s Time to Go Home)",
+        "poet": "NCTB Textbook Rhyme",
+        "prompt": "Write the first 8 lines of the Goodbye song from Unit 1, Lesson 5:",
+        "lines": [
+          "It's time to go home,",
+          "It's time to go home,",
+          "It's time to go home,",
+          "It's time to say goodbye.",
+          "I had so much fun,",
+          "And you had so much fun,",
+          "We all had so much fun,",
+          "And now we say goodbye."
+        ],
+        "marks": 5
+      },
+      {
+        "id": "c3e-pm2",
+        "chapterId": "c3-e-u2",
+        "lessonId": "c3-e-u2-l4",
+        "title": "It's a Happy House",
+        "poet": "NCTB Textbook Rhyme",
+        "prompt": "Write the first 8 lines of the rhyme 'It's a Happy House' from memory:",
+        "lines": [
+          "It's a house,",
+          "It's a happy house,",
+          "It's a happy house,",
+          "Can you see?",
+          "Here's a window,",
+          "Here's a door,",
+          "Here's a roof,",
+          "And here's a floor!"
+        ],
+        "marks": 5
+      },
+      {
+        "id": "c3e-pm3",
+        "chapterId": "c3-e-u3",
+        "lessonId": "c3-e-u3-l3",
+        "title": "Hello Hello",
+        "poet": "NCTB Textbook Rhyme",
+        "prompt": "Write the first 8 lines of the action rhyme 'Hello Hello' from memory:",
+        "lines": [
+          "Hello, hello.",
+          "Can you clap your hands?",
+          "Hello, hello.",
+          "Can you clap your hands?",
+          "Can you stretch up high?",
+          "Can you touch your toes?",
+          "Can you turn around?",
+          "Can you say, \"Hello\"?"
+        ],
+        "marks": 5
+      },
+      {
+        "id": "c3e-pm4",
+        "chapterId": "c3-e-u4",
+        "lessonId": "c3-e-u4-l3",
+        "title": "Row, Row, Row Your Boat",
+        "poet": "Traditional Nursery Rhyme",
+        "prompt": "Write the first 8 lines of the rhyme 'Row, Row, Row Your Boat' from memory:",
+        "lines": [
+          "Row, row, row your boat",
+          "Gently down the stream",
+          "Merrily, merrily, merrily, merrily",
+          "Life is but a dream.",
+          "Row, row, row your boat",
+          "Gently up the creek.",
+          "If you see a crocodile",
+          "Don't forget to shriek!"
+        ],
+        "marks": 5
+      },
+      {
+        "id": "c3e-pm5",
+        "chapterId": "c3-e-u5",
+        "lessonId": "c3-e-u5-l5",
+        "title": "Rain Rain Go Away",
+        "poet": "Traditional Nursery Rhyme",
+        "prompt": "Write the first 8 lines of the rhyme 'Rain Rain Go Away' from Unit 5:",
+        "lines": [
+          "Rain, rain, go away",
+          "Come again another day.",
+          "Our daddy wants to play",
+          "Rain, rain, go away.",
+          "Rain, rain, go away",
+          "Come again another day.",
+          "Sweet mommy wants to play",
+          "Rain, rain, go away."
+        ],
+        "marks": 5
+      },
+      {
+        "id": "c3e-pm6",
+        "chapterId": "c3-e-u7",
+        "lessonId": "c3-e-u7-l4",
+        "title": "Sing a Rainbow",
+        "poet": "Arthur Hamilton",
+        "prompt": "Write the first 8 lines of the rhyme 'Sing a Rainbow' from Unit 7:",
+        "lines": [
+          "Red and yellow and indigo and green",
+          "Violet and orange and blue",
+          "I can sing a rainbow",
+          "Sing a rainbow",
+          "Sing a rainbow too.",
+          "Listen with your eyes",
+          "Listen with your eyes",
+          "And sing everything you see"
+        ],
+        "marks": 5
+      }
+    ],
+    "shortQuestions": [
+      {
+        "id": "c3e-s1",
+        "chapterId": "c3-e-u1",
+        "lessonId": "c3-e-u1-l7",
+        "question": "Who is Jerin and which school does she go to?",
+        "answer": "Jerin is an 8-year-old student in Class 3 at Mohonpur Government Primary School.",
+        "marks": 2
+      },
+      {
+        "id": "c3e-s2",
+        "chapterId": "c3-e-u1",
+        "lessonId": "c3-e-u1-l2",
+        "question": "What are Zahid's favourite game and Sakiba's favourite subject?",
+        "answer": "Zahid's favourite game is cricket and Sakiba's favourite subject is English.",
+        "marks": 2
+      },
+      {
+        "id": "c3e-s3",
+        "chapterId": "c3-e-u1",
+        "lessonId": "c3-e-u1-l9",
+        "question": "Write the numbers 13, 17, and 20 in English words.",
+        "answer": "13 = thirteen, 17 = seventeen, 20 = twenty.",
+        "marks": 2
+      },
+      {
+        "id": "c3e-s4",
+        "chapterId": "c3-e-u1",
+        "lessonId": "c3-e-u1-l4",
+        "question": "What does Namira say she is going to buy in Unit 1, Lesson 4?",
+        "answer": "Namira says she is going to buy some medicines.",
+        "marks": 2
+      },
+      {
+        "id": "c3e-s5",
+        "chapterId": "c3-e-u1",
+        "lessonId": "c3-e-u1-l8",
+        "question": "How does Zabed introduce Mahmud Hasan to Sabiha?",
+        "answer": "Zabed says: \"Sabiha, meet my friend, Mahmud Hasan. And Mahmud, this is Sabiha.\"",
+        "marks": 2
+      },
+      {
+        "id": "c3e-s6",
+        "chapterId": "c3-e-u2",
+        "lessonId": "c3-e-u2-l3",
+        "question": "Who are the members of Sabiha’s family and what do her parents do?",
+        "answer": "Her family has four members: Sabiha, her father Mr. Aminul Islam (a teacher), her mother Mrs. Afroza Begum (a banker), and her 1-year-old brother.",
+        "marks": 2
+      },
+      {
+        "id": "c3e-s7",
+        "chapterId": "c3-e-u2",
+        "lessonId": "c3-e-u2-l4",
+        "question": "Make a list of four parts of a house mentioned in 'It's a Happy House'.",
+        "answer": "Window, door, roof, and floor.",
+        "marks": 2
+      },
+      {
+        "id": "c3e-s8",
+        "chapterId": "c3-e-u2",
+        "lessonId": "c3-e-u2-l5",
+        "question": "Who is Sunil’s best friend and what do they do in the afternoon?",
+        "answer": "Rahat is Sunil’s best friend, and they play football in the afternoon.",
+        "marks": 2
+      },
+      {
+        "id": "c3e-s9",
+        "chapterId": "c3-e-u2",
+        "lessonId": "c3-e-u2-l2",
+        "question": "Write the numbers 35, 40, and 49 in English words.",
+        "answer": "35 = thirty-five, 40 = forty, 49 = forty-nine.",
+        "marks": 2
+      },
+      {
+        "id": "c3e-s10",
+        "chapterId": "c3-e-u2",
+        "lessonId": "c3-e-u2-l6",
+        "question": "Write five even numbers between 51 and 70.",
+        "answer": "52, 54, 56, 58, 60.",
+        "marks": 2
+      },
+      {
+        "id": "c3e-s11",
+        "chapterId": "c3-e-u3",
+        "lessonId": "c3-e-u3-l1",
+        "question": "Write three attention position commands from Unit 3, Lesson 1.",
+        "answer": "1. Keep your head upright. 2. Look to the front. 3. Keep your body straight.",
+        "marks": 2
+      },
+      {
+        "id": "c3e-s12",
+        "chapterId": "c3-e-u3",
+        "lessonId": "c3-e-u3-l2",
+        "question": "Write the first three instructions for making a simple kite in Lesson 2.",
+        "answer": "1. Fold your A4 paper in half like folding a card. 2. Take the top corner and place it on the opposite side. 3. Do the same on the other side and staple them in place.",
+        "marks": 2
+      },
+      {
+        "id": "c3e-s13",
+        "chapterId": "c3-e-u3",
+        "lessonId": "c3-e-u3-l4",
+        "question": "Write two 'Dos' and two 'Don’ts' from a school library card.",
+        "answer": "Dos: Return the book timely; Keep the book face up. Don'ts: Don't fold over the pages; Don't write inside a book.",
+        "marks": 2
+      },
+      {
+        "id": "c3e-s14",
+        "chapterId": "c3-e-u3",
+        "lessonId": "c3-e-u3-l5",
+        "question": "How do you politely ask the way to Zainul Park?",
+        "answer": "Excuse me. Can you tell me the way to the Zainul Park, please?",
+        "marks": 2
+      },
+      {
+        "id": "c3e-s15",
+        "chapterId": "c3-e-u3",
+        "lessonId": "c3-e-u3-l6",
+        "question": "Write the numbers 75, 80, and 90 in English words.",
+        "answer": "75 = seventy-five, 80 = eighty, 90 = ninety.",
+        "marks": 2
+      },
+      {
+        "id": "c3e-s16",
+        "chapterId": "c3-e-u4",
+        "lessonId": "c3-e-u4-l1",
+        "question": "Write two words with middle sound /æ/ and two with /e/.",
+        "answer": "/æ/: bag, cat. /e/: pen, hen.",
+        "marks": 2
+      },
+      {
+        "id": "c3e-s17",
+        "chapterId": "c3-e-u4",
+        "lessonId": "c3-e-u4-l2",
+        "question": "Write two words with /ɪ/ sound and two words with /i:/ sound.",
+        "answer": "/ɪ/: tin, pin (or hill, pill). /i:/: bean, sheep (or sleep, feed).",
+        "marks": 2
+      },
+      {
+        "id": "c3e-s18",
+        "chapterId": "c3-e-u4",
+        "lessonId": "c3-e-u4-l4",
+        "question": "Give two textbook examples each for /ɑː/ and /ʌ/ sounds.",
+        "answer": "/ɑː/: cart, heart (or bard, card). /ʌ/: cut, hut (or bud, hush).",
+        "marks": 2
+      },
+      {
+        "id": "c3e-s19",
+        "chapterId": "c3-e-u4",
+        "lessonId": "c3-e-u4-l6",
+        "question": "Write the short ordinal forms for second, third, and eighth.",
+        "answer": "Second = 2nd, Third = 3rd, Eighth = 8th.",
+        "marks": 2
+      },
+      {
+        "id": "c3e-s20",
+        "chapterId": "c3-e-u4",
+        "lessonId": "c3-e-u4-l6",
+        "question": "Name the fifth and the ninth month of the year.",
+        "answer": "The fifth month is May and the ninth month is September.",
+        "marks": 2
+      },
+      {
+        "id": "c3e-s21",
+        "chapterId": "c3-e-u5",
+        "lessonId": "c3-e-u5-l1",
+        "question": "Which school does Porshi go to and which group cleans the wash block in the 3rd week?",
+        "answer": "Porshi goes to Chechua Government Primary School, and Jamuna group cleans the wash block in the 3rd week.",
+        "marks": 2
+      },
+      {
+        "id": "c3e-s22",
+        "chapterId": "c3-e-u5",
+        "lessonId": "c3-e-u5-l2",
+        "question": "How does Rani participate in outside lessons and when do students borrow library books?",
+        "answer": "Rani joins outside lessons in a wheelchair, and students borrow story books every Thursday.",
+        "marks": 2
+      },
+      {
+        "id": "c3e-s23",
+        "chapterId": "c3-e-u5",
+        "lessonId": "c3-e-u5-l3",
+        "question": "How does Osman spend his free time and Fridays in the village?",
+        "answer": "In free time he goes around to see birds, trees, and paddy fields, and every Friday he borrows story books from the village library.",
+        "marks": 2
+      },
+      {
+        "id": "c3e-s24",
+        "chapterId": "c3-e-u5",
+        "lessonId": "c3-e-u5-l4",
+        "question": "Where does Oyshi attend art classes and when does she visit the Mobile Library?",
+        "answer": "She attends art classes at Bangladesh Shishu Academy on Friday and Saturday, and borrows books from the Mobile Library on Wednesday.",
+        "marks": 2
+      },
+      {
+        "id": "c3e-s25",
+        "chapterId": "c3-e-u5",
+        "lessonId": "c3-e-u5-l2",
+        "question": "Give one example each of a Noun, a Pronoun, and a Verb from Unit 5.",
+        "answer": "Noun: Porshi (or Kushtia), Pronoun: she (or they), Verb: go (or enjoy).",
+        "marks": 2
+      },
+      {
+        "id": "c3e-s26",
+        "chapterId": "c3-e-u6",
+        "lessonId": "c3-e-u6-l1",
+        "question": "What does Jesmin Akter explain to Nusair about dirt?",
+        "answer": "She explains that there are germs in dirt which can make him sick, so he must wash hands with soap and water.",
+        "marks": 2
+      },
+      {
+        "id": "c3e-s27",
+        "chapterId": "c3-e-u6",
+        "lessonId": "c3-e-u6-l1",
+        "question": "Write the plural forms of apple, box, bench, and baby.",
+        "answer": "apples, boxes, benches, babies.",
+        "marks": 2
+      },
+      {
+        "id": "c3e-s28",
+        "chapterId": "c3-e-u6",
+        "lessonId": "c3-e-u6-l2",
+        "question": "How long should we rub our hands with soap and how do we dry them?",
+        "answer": "We should rub hands for at least 20 seconds and wipe them with a clean towel.",
+        "marks": 2
+      },
+      {
+        "id": "c3e-s29",
+        "chapterId": "c3-e-u6",
+        "lessonId": "c3-e-u6-l3",
+        "question": "Write three times when we must wash our hands.",
+        "answer": "Before and after eating food, after using the toilet, and after touching garbage or a pet.",
+        "marks": 2
+      },
+      {
+        "id": "c3e-s30",
+        "chapterId": "c3-e-u6",
+        "lessonId": "c3-e-u6-l2",
+        "question": "Why should we turn off the tap while rubbing our hands with soap?",
+        "answer": "Turning off the tap saves clean water while rubbing hands.",
+        "marks": 2
+      },
+      {
+        "id": "c3e-s31",
+        "chapterId": "c3-e-u7",
+        "lessonId": "c3-e-u7-l1",
+        "question": "Why do Shihab and Kaniz say fish in the river are in danger?",
+        "answer": "Fish are in danger because they cannot swim easily in dirty water and sometimes get caught in polythene bags.",
+        "marks": 2
+      },
+      {
+        "id": "c3e-s32",
+        "chapterId": "c3-e-u7",
+        "lessonId": "c3-e-u7-l2",
+        "question": "What are the four main sources of water mentioned in Lesson 2?",
+        "answer": "Oceans, rivers, rain, and ponds.",
+        "marks": 2
+      },
+      {
+        "id": "c3e-s33",
+        "chapterId": "c3-e-u7",
+        "lessonId": "c3-e-u7-l3",
+        "question": "Write three ways to save water from Lesson 3.",
+        "answer": "1. Turn off the tap when brushing teeth. 2. Drink all the water in the glass. 3. Do not use too much water when taking a bath.",
+        "marks": 2
+      },
+      {
+        "id": "c3e-s34",
+        "chapterId": "c3-e-u7",
+        "lessonId": "c3-e-u7-l4",
+        "question": "List all seven colours in the rhyme 'Sing a Rainbow'.",
+        "answer": "Red, yellow, indigo, green, violet, orange, and blue.",
+        "marks": 2
+      },
+      {
+        "id": "c3e-s35",
+        "chapterId": "c3-e-u7",
+        "lessonId": "c3-e-u7-l2",
+        "question": "Why should we keep all rubbish in a fixed place?",
+        "answer": "Keeping rubbish in a fixed place keeps rivers, ponds, and oceans clean and safe from pollution.",
+        "marks": 2
+      },
+      {
+        "id": "c3e-s36",
+        "chapterId": "c3-e-u8",
+        "lessonId": "c3-e-u8-l1",
+        "question": "Why did the ant collect ears of corn during summer?",
+        "answer": "The ant collected ears of corn to store food for the cold winter.",
+        "marks": 2
+      },
+      {
+        "id": "c3e-s37",
+        "chapterId": "c3-e-u8",
+        "lessonId": "c3-e-u8-l1",
+        "question": "What happened to the grasshopper in winter?",
+        "answer": "In winter the grasshopper found no food, starved, and became sad.",
+        "marks": 2
+      },
+      {
+        "id": "c3e-s38",
+        "chapterId": "c3-e-u8",
+        "lessonId": "c3-e-u8-l2",
+        "question": "Where does Anika live and how does Savana welcome her?",
+        "answer": "Anika lives in the plain land, and Savana welcomes her to her house by spraying water upon her.",
+        "marks": 2
+      },
+      {
+        "id": "c3e-s39",
+        "chapterId": "c3-e-u8",
+        "lessonId": "c3-e-u8-l2",
+        "question": "What happens on Phool Biju and Mulbiju days?",
+        "answer": "On Phool Biju girls float flowers wishing a happy new year, and on Mulbiju young boys and girls spray water on each other.",
+        "marks": 2
+      },
+      {
+        "id": "c3e-s40",
+        "chapterId": "c3-e-u8",
+        "lessonId": "c3-e-u8-l2",
+        "question": "Change into negative: \"Anika lives in the plain land.\"",
+        "answer": "Anika does not live in the plain land.",
+        "marks": 2
+      }
+    ],
+    "broadQuestions": [
+      {
+        "id": "c3e-b1",
+        "chapterId": "c3-e-u1",
+        "lessonId": "c3-e-u1-l7",
+        "question": "Write 5 sentences introducing yourself (your name, age, class, school name, and favourite subject).",
+        "answer": "1. My name is Jerin. 2. I am 8 years old. 3. I am in Class 3. 4. My school name is Mohonpur Government Primary School. 5. My favourite subject is English.",
+        "marks": 5
+      },
+      {
+        "id": "c3e-b2",
+        "chapterId": "c3-e-u2",
+        "lessonId": "c3-e-u2-l3",
+        "question": "Write 5 sentences about Sabiha's family based on Unit 2.",
+        "answer": "1. Sabiha is a student in Class 3. 2. There are four members in her family. 3. Her father, Mr. Aminul Islam, is a teacher. 4. Her mother, Mrs. Afroza Begum, is a banker. 5. Her little brother is only one year old.",
+        "marks": 5
+      },
+      {
+        "id": "c3e-b3",
+        "chapterId": "c3-e-u3",
+        "lessonId": "c3-e-u3-l2",
+        "question": "Write 5 ordered instructions for making a simple kite from Unit 3, Lesson 2.",
+        "answer": "1. Fold your A4 paper in half like folding a card. 2. Place the top corner on the opposite side and do the same on the other side. 3. Staple them in place and make a tail for your kite. 4. Put a hole punch 1-2 cm from the staple and make a hole. 5. Thread the string through the hole, tie it, and wave it around to fly.",
+        "marks": 5
+      },
+      {
+        "id": "c3e-b4",
+        "chapterId": "c3-e-u4",
+        "lessonId": "c3-e-u4-l6",
+        "question": "Write down the names of the 12 months in order with ordinal numbers (1st to 12th).",
+        "answer": "1st: January, 2nd: February, 3rd: March, 4th: April, 5th: May, 6th: June, 7th: July, 8th: August, 9th: September, 10th: October, 11th: November, 12th: December.",
+        "marks": 5
+      },
+      {
+        "id": "c3e-b5",
+        "chapterId": "c3-e-u5",
+        "lessonId": "c3-e-u5-l3",
+        "question": "Write 5 sentences about Osman’s village life from Unit 5, Lesson 3.",
+        "answer": "1. Osman lives in a village and wakes up early in the morning. 2. He brushes his teeth, studies, and prepares for school. 3. In the afternoon, he plays with his friends. 4. Sometimes he goes fishing in the river with his father and borrows books on Fridays. 5. Osman walks around to see birds, trees, and paddy fields and feels proud of his village.",
+        "marks": 5
+      },
+      {
+        "id": "c3e-b6",
+        "chapterId": "c3-e-u5",
+        "lessonId": "c3-e-u5-l4",
+        "question": "Write 5 sentences about Oyshi's city life based on Unit 5, Lesson 4.",
+        "answer": "1. Oyshi lives with her family in a city. 2. She always uses the zebra crossing and foot overbridge when crossing roads. 3. She helps her parents water the plants in their rooftop garden. 4. Every Friday and Saturday, she attends an art class at Bangladesh Shishu Academy. 5. On Wednesday, she borrows story books from the Mobile Library.",
+        "marks": 5
+      },
+      {
+        "id": "c3e-b7",
+        "chapterId": "c3-e-u6",
+        "lessonId": "c3-e-u6-l2",
+        "question": "Write the 6 ordered steps of washing hands properly from Unit 6, Lesson 2.",
+        "answer": "1. Open the tap, wet your hands with clean water, and turn the tap off. 2. Put soap on your hands. 3. Rub your hands for at least 20 seconds. 4. Rub the back of your hands, between fingers, and under the nails. 5. Rinse your hands with clean water. 6. Wipe your hands with a clean towel.",
+        "marks": 5
+      },
+      {
+        "id": "c3e-b8",
+        "chapterId": "c3-e-u7",
+        "lessonId": "c3-e-u7-l3",
+        "question": "Write 5 sentences on how you and your family can save water and keep it clean.",
+        "answer": "1. All humans, animals, and plants need water to live. 2. We must turn off the tap when brushing our teeth and washing our face. 3. We should drink all the water in our glass without wasting it. 4. We should never throw rubbish, polythene, or plastic into rivers and ponds. 5. Saving clean water keeps all living beings safe and healthy.",
+        "marks": 5
+      },
+      {
+        "id": "c3e-b9",
+        "chapterId": "c3-e-u8",
+        "lessonId": "c3-e-u8-l1",
+        "question": "Write 5 sentences summarizing 'The Ant and the Grasshopper'.",
+        "answer": "1. An ant and a grasshopper live in a grassy field. 2. On a sunny summer morning, the grasshopper dances and sings while the ant stores ears of corn. 3. The ant advises him to collect corn for winter, but he does not listen. 4. When cold winter arrives and leaves fall, the starving grasshopper finds no food. 5. The hardworking ant stays happily in her cozy home with plenty of food.",
+        "marks": 5
+      },
+      {
+        "id": "c3e-b10",
+        "chapterId": "c3-e-u8",
+        "lessonId": "c3-e-u8-l2",
+        "question": "Write 5 sentences about the three days of the hill festival from Unit 8, Lesson 2.",
+        "answer": "1. Anika visits her hill friend Savana to enjoy the hill festival. 2. Savana welcomes Anika by spraying water, and their house is decorated with flowers. 3. On Phool Biju day, hill girls float flowers wishing a happy new year. 4. On Mulbiju day, young boys and girls spray water on each other to wash away sorrows. 5. The new year day, Gajjya Pajjya, is celebrated with cultural shows and carnivals.",
+        "marks": 5
+      }
+    ],
+    "oneWord": [
+      {
+        "id": "c3e-ow1",
+        "chapterId": "c3-e-u1",
+        "lessonId": "c3-e-u1-l7",
+        "phrase": "A place where children go to study and learn",
+        "answer": "School",
+        "marks": 1
+      },
+      {
+        "id": "c3e-ow2",
+        "chapterId": "c3-e-u2",
+        "lessonId": "c3-e-u2-l3",
+        "phrase": "A person who works in a bank",
+        "answer": "Banker",
+        "marks": 1
+      },
+      {
+        "id": "c3e-ow3",
+        "chapterId": "c3-e-u3",
+        "lessonId": "c3-e-u3-l4",
+        "phrase": "An instrument used to measure body temperature",
+        "answer": "Thermometer",
+        "marks": 1
+      },
+      {
+        "id": "c3e-ow4",
+        "chapterId": "c3-e-u4",
+        "lessonId": "c3-e-u4-l6",
+        "phrase": "The first month of the English calendar year",
+        "answer": "January",
+        "marks": 1
+      },
+      {
+        "id": "c3e-ow5",
+        "chapterId": "c3-e-u5",
+        "lessonId": "c3-e-u5-l2",
+        "phrase": "Someone who lives next door or close to your house",
+        "answer": "Neighbour",
+        "marks": 1
+      },
+      {
+        "id": "c3e-ow6",
+        "chapterId": "c3-e-u6",
+        "lessonId": "c3-e-u6-l1",
+        "phrase": "Tiny living things in dirt that can make you sick",
+        "answer": "Germs",
+        "marks": 1
+      },
+      {
+        "id": "c3e-ow7",
+        "chapterId": "c3-e-u7",
+        "lessonId": "c3-e-u7-l1",
+        "phrase": "Waste things thrown away into rivers or streets",
+        "answer": "Rubbish",
+        "marks": 1
+      },
+      {
+        "id": "c3e-ow8",
+        "chapterId": "c3-e-u8",
+        "lessonId": "c3-e-u8-l1",
+        "phrase": "To suffer or become weak from having no food",
+        "answer": "Starve",
+        "marks": 1
+      }
+    ],
+    "synonyms": [
+      {
+        "id": "c3e-sy1",
+        "chapterId": "c3-e-u1",
+        "lessonId": "c3-e-u1-l1",
+        "word": "Good (I’m good)",
+        "synonyms": [
+          "Fine",
+          "Well"
+        ],
+        "answer": "Fine",
+        "marks": 1
+      },
+      {
+        "id": "c3e-sy2",
+        "chapterId": "c3-e-u2",
+        "lessonId": "c3-e-u2-l4",
+        "word": "Happy",
+        "synonyms": [
+          "Cheerful",
+          "Joyful"
+        ],
+        "answer": "Joyful",
+        "marks": 1
+      },
+      {
+        "id": "c3e-sy3",
+        "chapterId": "c3-e-u3",
+        "lessonId": "c3-e-u3-l4",
+        "word": "Timely",
+        "synonyms": [
+          "On time",
+          "Punctually"
+        ],
+        "answer": "On time",
+        "marks": 1
+      },
+      {
+        "id": "c3e-sy4",
+        "chapterId": "c3-e-u4",
+        "lessonId": "c3-e-u4-l3",
+        "word": "Merrily",
+        "synonyms": [
+          "Happily",
+          "Cheerfully"
+        ],
+        "answer": "Happily",
+        "marks": 1
+      },
+      {
+        "id": "c3e-sy5",
+        "chapterId": "c3-e-u5",
+        "lessonId": "c3-e-u5-l3",
+        "word": "Get up",
+        "synonyms": [
+          "Rise",
+          "Wake up"
+        ],
+        "answer": "Rise",
+        "marks": 1
+      },
+      {
+        "id": "c3e-sy6",
+        "chapterId": "c3-e-u5",
+        "lessonId": "c3-e-u5-l3",
+        "word": "Beautiful",
+        "synonyms": [
+          "Pretty",
+          "Lovely"
+        ],
+        "answer": "Pretty",
+        "marks": 1
+      },
+      {
+        "id": "c3e-sy7",
+        "chapterId": "c3-e-u6",
+        "lessonId": "c3-e-u6-l2",
+        "word": "Wipe",
+        "synonyms": [
+          "Dry",
+          "Clean"
+        ],
+        "answer": "Dry",
+        "marks": 1
+      },
+      {
+        "id": "c3e-sy8",
+        "chapterId": "c3-e-u7",
+        "lessonId": "c3-e-u7-l1",
+        "word": "Upset",
+        "synonyms": [
+          "Sad",
+          "Unhappy"
+        ],
+        "answer": "Sad",
+        "marks": 1
+      },
+      {
+        "id": "c3e-sy9",
+        "chapterId": "c3-e-u8",
+        "lessonId": "c3-e-u8-l1",
+        "word": "Plenty",
+        "synonyms": [
+          "Enough",
+          "Abundant"
+        ],
+        "answer": "Enough",
+        "marks": 1
+      }
+    ],
+    "translation": [
+      {
+        "id": "c3e-tr1",
+        "chapterId": "c3-e-u1",
+        "lessonId": "c3-e-u1-l3",
+        "source": "শুভ সকাল, শিক্ষার্থীরা।",
+        "target": "Good morning, students.",
+        "direction": "bn_to_en",
+        "marks": 2
+      },
+      {
+        "id": "c3e-tr2",
+        "chapterId": "c3-e-u1",
+        "lessonId": "c3-e-u1-l7",
+        "source": "আমি তৃতীয় শ্রেণিতে পড়ি।",
+        "target": "I am in class 3.",
+        "direction": "bn_to_en",
+        "marks": 2
+      },
+      {
+        "id": "c3e-tr3",
+        "chapterId": "c3-e-u2",
+        "lessonId": "c3-e-u2-l3",
+        "source": "আমার পরিবারে চারজন সদস্য আছে।",
+        "target": "There are four members in my family.",
+        "direction": "bn_to_en",
+        "marks": 2
+      },
+      {
+        "id": "c3e-tr4",
+        "chapterId": "c3-e-u3",
+        "lessonId": "c3-e-u3-l4",
+        "source": "অনুগ্রহ করে বইটি সময়মতো ফেরত দাও।",
+        "target": "Please return the book timely.",
+        "direction": "bn_to_en",
+        "marks": 2
+      },
+      {
+        "id": "c3e-tr5",
+        "chapterId": "c3-e-u4",
+        "lessonId": "c3-e-u4-l6",
+        "source": "জানুয়ারি বছরের প্রথম মাস।",
+        "target": "January is the first month of the year.",
+        "direction": "bn_to_en",
+        "marks": 2
+      },
+      {
+        "id": "c3e-tr6",
+        "chapterId": "c3-e-u5",
+        "lessonId": "c3-e-u5-l3",
+        "source": "ওসমান তার গ্রাম নিয়ে গর্বিত।",
+        "target": "Osman is proud of his village.",
+        "direction": "bn_to_en",
+        "marks": 2
+      },
+      {
+        "id": "c3e-tr7",
+        "chapterId": "c3-e-u6",
+        "lessonId": "c3-e-u6-l2",
+        "source": "সাবান ও পরিষ্কার পানি দিয়ে হাত ধোও।",
+        "target": "Wash your hands with soap and clean water.",
+        "direction": "bn_to_en",
+        "marks": 2
+      },
+      {
+        "id": "c3e-tr8",
+        "chapterId": "c3-e-u7",
+        "lessonId": "c3-e-u7-l3",
+        "source": "দাঁত মাজার সময় কল বন্ধ রাখো।",
+        "target": "Turn off the tap when you brush your teeth.",
+        "direction": "bn_to_en",
+        "marks": 2
+      },
+      {
+        "id": "c3e-tr9",
+        "chapterId": "c3-e-u8",
+        "lessonId": "c3-e-u8-l1",
+        "source": "The ant is carrying an ear of corn.",
+        "target": "পিঁপড়াটি একটি ভুট্টার শীষ বয়ে নিয়ে যাচ্ছে।",
+        "direction": "en_to_bn",
+        "marks": 2
+      },
+      {
+        "id": "c3e-tr10",
+        "chapterId": "c3-e-u8",
+        "lessonId": "c3-e-u8-l2",
+        "source": "They float flowers wishing a happy new year.",
+        "target": "তারা শুভ নববর্ষের কামনায় ফুল ভাসায়।",
+        "direction": "en_to_bn",
+        "marks": 2
+      }
+    ],
+    "spelling": [
+      {
+        "id": "c3e-sp1",
+        "chapterId": "c3-e-u1",
+        "lessonId": "c3-e-u1-l7",
+        "incorrect": "Goverment",
+        "correct": "Government",
+        "marks": 1
+      },
+      {
+        "id": "c3e-sp2",
+        "chapterId": "c3-e-u2",
+        "lessonId": "c3-e-u2-l5",
+        "incorrect": "Freind",
+        "correct": "Friend",
+        "marks": 1
+      },
+      {
+        "id": "c3e-sp3",
+        "chapterId": "c3-e-u3",
+        "lessonId": "c3-e-u3-l4",
+        "incorrect": "Thermomiter",
+        "correct": "Thermometer",
+        "marks": 1
+      },
+      {
+        "id": "c3e-sp4",
+        "chapterId": "c3-e-u4",
+        "lessonId": "c3-e-u4-l6",
+        "incorrect": "Febuary",
+        "correct": "February",
+        "marks": 1
+      },
+      {
+        "id": "c3e-sp5",
+        "chapterId": "c3-e-u5",
+        "lessonId": "c3-e-u5-l4",
+        "incorrect": "Wednsday",
+        "correct": "Wednesday",
+        "marks": 1
+      },
+      {
+        "id": "c3e-sp6",
+        "chapterId": "c3-e-u6",
+        "lessonId": "c3-e-u6-l1",
+        "incorrect": "Cleanlines",
+        "correct": "Cleanliness",
+        "marks": 1
+      },
+      {
+        "id": "c3e-sp7",
+        "chapterId": "c3-e-u7",
+        "lessonId": "c3-e-u7-l4",
+        "incorrect": "Rainbo",
+        "correct": "Rainbow",
+        "marks": 1
+      },
+      {
+        "id": "c3e-sp8",
+        "chapterId": "c3-e-u8",
+        "lessonId": "c3-e-u8-l1",
+        "incorrect": "Grashopper",
+        "correct": "Grasshopper",
+        "marks": 1
+      }
+    ],
+    "formFillup": [
+      {
+        "id": "c3e-ff1",
+        "chapterId": "c3-e-u1",
+        "lessonId": "c3-e-u1-l7",
+        "formTitle": "STUDENT INTRODUCTION TABLE",
+        "fields": [
+          {
+            "label": "Name",
+            "value": "Jerin"
+          },
+          {
+            "label": "Age",
+            "value": "8 years"
+          },
+          {
+            "label": "Class",
+            "value": "3"
+          },
+          {
+            "label": "School's Name",
+            "value": "Mohonpur Government Primary School"
+          },
+          {
+            "label": "Home Place",
+            "value": "Mohonpur"
+          }
+        ],
+        "marks": 5
+      },
+      {
+        "id": "c3e-ff2",
+        "chapterId": "c3-e-u3",
+        "lessonId": "c3-e-u3-l4",
+        "formTitle": "SCHOOL LIBRARY MEMBERSHIP CARD",
+        "fields": [
+          {
+            "label": "Student's Name",
+            "value": "Jerin"
+          },
+          {
+            "label": "Class",
+            "value": "3"
+          },
+          {
+            "label": "Roll No",
+            "value": "05"
+          },
+          {
+            "label": "School Name",
+            "value": "Mohonpur Government Primary School"
+          },
+          {
+            "label": "Book Borrowed",
+            "value": "Aesop’s Fables"
+          }
+        ],
+        "marks": 5
+      },
+      {
+        "id": "c3e-ff3",
+        "chapterId": "c3-e-u4",
+        "lessonId": "c3-e-u4-l6",
+        "formTitle": "HOME LIBRARY BOOK SHELF RECORD",
+        "fields": [
+          {
+            "label": "Book Name",
+            "value": "Fairy Tales"
+          },
+          {
+            "label": "Shelf No",
+            "value": "1st shelf"
+          },
+          {
+            "label": "Second Book",
+            "value": "Rhyme Book"
+          },
+          {
+            "label": "Shelf No (2nd)",
+            "value": "2nd shelf"
+          },
+          {
+            "label": "Owner Name",
+            "value": "Sunil"
+          }
+        ],
+        "marks": 5
+      },
+      {
+        "id": "c3e-ff4",
+        "chapterId": "c3-e-u5",
+        "lessonId": "c3-e-u5-l1",
+        "formTitle": "WEEKLY CLEANLINESS GROUP PLAN",
+        "fields": [
+          {
+            "label": "School Name",
+            "value": "Chechua Government Primary School"
+          },
+          {
+            "label": "1st Week Group",
+            "value": "Padma (Classroom)"
+          },
+          {
+            "label": "2nd Week Group",
+            "value": "Meghna (Playground)"
+          },
+          {
+            "label": "3rd Week Group",
+            "value": "Jamuna (Wash block)"
+          },
+          {
+            "label": "4th Week Group",
+            "value": "Surma (Garden)"
+          }
+        ],
+        "marks": 5
+      },
+      {
+        "id": "c3e-ff5",
+        "chapterId": "c3-e-u8",
+        "lessonId": "c3-e-u8-l2",
+        "formTitle": "HILL FESTIVAL SUMMARY TABLE",
+        "fields": [
+          {
+            "label": "Visitor Name",
+            "value": "Anika"
+          },
+          {
+            "label": "Host Friend",
+            "value": "Savana"
+          },
+          {
+            "label": "First Day",
+            "value": "Phool Biju (Floating flowers)"
+          },
+          {
+            "label": "Second Day",
+            "value": "Mulbiju (Spraying water)"
+          },
+          {
+            "label": "New Year's Day",
+            "value": "Gajjya Pajjya (Cultural shows)"
+          }
+        ],
+        "marks": 5
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "c3e-dl1",
+        "chapterId": "c3-e-u1",
+        "lessonId": "c3-e-u1-l1",
+        "context": "Fatiha and Sanjoy greeting each other on a school morning (Unit 1, Lesson 1)",
+        "conversation": [
+          {
+            "speaker": "Fatiha",
+            "text": "Good morning. What's your name?"
+          },
+          {
+            "speaker": "Sanjoy",
+            "text": "Good morning. My name's Sanjoy.",
+            "isBlank": true
+          },
+          {
+            "speaker": "Fatiha",
+            "text": "How are you?"
+          },
+          {
+            "speaker": "Sanjoy",
+            "text": "I'm good, thanks. And you?",
+            "isBlank": true
+          },
+          {
+            "speaker": "Fatiha",
+            "text": "I'm also good."
+          }
+        ],
+        "marks": 5
+      },
+      {
+        "id": "c3e-dl2",
+        "chapterId": "c3-e-u2",
+        "lessonId": "c3-e-u2-l1",
+        "context": "Faria talking with a new classmate Farzana (Unit 2, Lesson 1)",
+        "conversation": [
+          {
+            "speaker": "Faria",
+            "text": "Hello! I'm Faria."
+          },
+          {
+            "speaker": "Farzana",
+            "text": "Hi, I'm Farzana. I'm a new student here.",
+            "isBlank": true
+          },
+          {
+            "speaker": "Faria",
+            "text": "Where are you from, Farzana?"
+          },
+          {
+            "speaker": "Farzana",
+            "text": "I'm from Rajshahi. And you?",
+            "isBlank": true
+          },
+          {
+            "speaker": "Faria",
+            "text": "I'm from Sylhet. My family lives near the school."
+          }
+        ],
+        "marks": 5
+      },
+      {
+        "id": "c3e-dl3",
+        "chapterId": "c3-e-u3",
+        "lessonId": "c3-e-u3-l5",
+        "context": "Making polite requests between two classmates (Unit 3, Lesson 5)",
+        "conversation": [
+          {
+            "speaker": "Student A",
+            "text": "Hello, can I borrow your pencil, please?"
+          },
+          {
+            "speaker": "Student B",
+            "text": "Sure. Here you are.",
+            "isBlank": true
+          },
+          {
+            "speaker": "Student A",
+            "text": "Could you please call me this evening?"
+          },
+          {
+            "speaker": "Student B",
+            "text": "Of course. I will call you around 6:00.",
+            "isBlank": true
+          }
+        ],
+        "marks": 5
+      },
+      {
+        "id": "c3e-dl4",
+        "chapterId": "c3-e-u4",
+        "lessonId": "c3-e-u4-l2",
+        "context": "Teacher and student practising middle vowel sounds (Unit 4, Lesson 2)",
+        "conversation": [
+          {
+            "speaker": "Teacher",
+            "text": "Say the word \"bean\". What is its middle sound?"
+          },
+          {
+            "speaker": "Student",
+            "text": "The middle sound in \"bean\" is /i:/.",
+            "isBlank": true
+          },
+          {
+            "speaker": "Teacher",
+            "text": "Very good! Now give a word with the short /ɪ/ sound."
+          },
+          {
+            "speaker": "Student",
+            "text": "The word \"tin\" has the short /ɪ/ sound.",
+            "isBlank": true
+          }
+        ],
+        "marks": 5
+      },
+      {
+        "id": "c3e-dl5",
+        "chapterId": "c3-e-u5",
+        "lessonId": "c3-e-u5-l1",
+        "context": "Porshi and Rani talking about Thursday activities at school (Unit 5, Lessons 1–2)",
+        "conversation": [
+          {
+            "speaker": "Porshi",
+            "text": "Today is Thursday! What will your group clean?"
+          },
+          {
+            "speaker": "Rani",
+            "text": "Padma group will clean the classroom in the 1st week.",
+            "isBlank": true
+          },
+          {
+            "speaker": "Porshi",
+            "text": "What will we do after cleaning?"
+          },
+          {
+            "speaker": "Rani",
+            "text": "We will borrow story books from the school library.",
+            "isBlank": true
+          }
+        ],
+        "marks": 5
+      },
+      {
+        "id": "c3e-dl6",
+        "chapterId": "c3-e-u6",
+        "lessonId": "c3-e-u6-l1",
+        "context": "Jesmin Akter advising Nusair about clean hands (Unit 6, Lesson 1)",
+        "conversation": [
+          {
+            "speaker": "Mother",
+            "text": "Nusair, look under your fingernails! There are germs in the dirt."
+          },
+          {
+            "speaker": "Nusair",
+            "text": "What can dirt do, Mother?",
+            "isBlank": true
+          },
+          {
+            "speaker": "Mother",
+            "text": "Dirt can make you sick. Don't touch your mouth, nose or eyes with dirty hands."
+          },
+          {
+            "speaker": "Nusair",
+            "text": "Please show me how to wash my hands properly with soap and water.",
+            "isBlank": true
+          }
+        ],
+        "marks": 5
+      },
+      {
+        "id": "c3e-dl7",
+        "chapterId": "c3-e-u7",
+        "lessonId": "c3-e-u7-l1",
+        "context": "Kaniz and Shihab talking beside the polluted river (Unit 7, Lesson 1)",
+        "conversation": [
+          {
+            "speaker": "Kaniz",
+            "text": "Look, Shihab, the water is so dirty!"
+          },
+          {
+            "speaker": "Shihab",
+            "text": "Yes, Kaniz. We can't bathe in this polluted water.",
+            "isBlank": true
+          },
+          {
+            "speaker": "Kaniz",
+            "text": "Fish also can't swim easily."
+          },
+          {
+            "speaker": "Shihab",
+            "text": "Yes. Sometimes fish get caught into polythene bags. We must keep water clean.",
+            "isBlank": true
+          }
+        ],
+        "marks": 5
+      },
+      {
+        "id": "c3e-dl8",
+        "chapterId": "c3-e-u8",
+        "lessonId": "c3-e-u8-l1",
+        "context": "Conversation between the Ant and the Grasshopper in summer (Unit 8, Lesson 1)",
+        "conversation": [
+          {
+            "speaker": "Grasshopper",
+            "text": "Hey Ant! Why do you work hard all the time? Come and join me."
+          },
+          {
+            "speaker": "Ant",
+            "text": "Oh Grasshopper! Winter is coming. Let's collect some corns together.",
+            "isBlank": true
+          },
+          {
+            "speaker": "Grasshopper",
+            "text": "Why should we work on such a sunny morning?"
+          },
+          {
+            "speaker": "Ant",
+            "text": "We must store food now so we do not starve in the cold winter.",
+            "isBlank": true
+          }
+        ],
+        "marks": 5
       }
     ]
   },
@@ -21885,12 +22977,12 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c4e-m1",
         "chapterId": "c4-e-u1",
         "lessonId": "c4-e-u1-l1",
-        "question": "Where does Fariha live in Unit 1?",
+        "question": "Where does Fariha live?",
         "options": [
           "Sylhet",
           "Safipur",
-          "Khulna",
-          "Bogura"
+          "Rangpur",
+          "Chandpur"
         ],
         "answer": "Safipur",
         "marks": 1
@@ -21899,490 +22991,742 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c4e-m2",
         "chapterId": "c4-e-u1",
         "lessonId": "c4-e-u1-l1",
-        "question": "How old is Shuvo and what does he like making?",
+        "question": "What is the name of the Class 4 English teacher in Unit 1?",
         "options": [
-          "9 years old, kites",
-          "8 years old, boats",
-          "10 years old, dolls",
-          "7 years old, planes"
+          "Mrs. Nasima Begum",
+          "Mrs. Fatema Begum",
+          "Mrs. Razia Ahmed",
+          "Mrs. Nasrin Ahmed"
         ],
-        "answer": "9 years old, kites",
+        "answer": "Mrs. Nasima Begum",
         "marks": 1
       },
       {
         "id": "c4e-m3",
-        "chapterId": "c4-e-u2",
-        "lessonId": "c4-e-u2-l1",
-        "question": "Which greeting closes the good morning song cheerfully?",
+        "chapterId": "c4-e-u1",
+        "lessonId": "c4-e-u1-l2",
+        "question": "Which greeting is used after 2 p.m.?",
         "options": [
-          "Go away.",
-          "Have a great day.",
-          "Never mind.",
-          "Be quiet."
+          "Good morning",
+          "Good afternoon",
+          "Good evening",
+          "Good night"
         ],
-        "answer": "Have a great day.",
+        "answer": "Good afternoon",
         "marks": 1
       },
       {
         "id": "c4e-m4",
         "chapterId": "c4-e-u2",
         "lessonId": "c4-e-u2-l1",
-        "question": "Which expression is appropriate for greeting someone politely at school?",
+        "question": "What song do students sing in Unit 2?",
         "options": [
-          "Wishing you a wonderful day.",
-          "Don't talk to me.",
-          "Leave the room.",
-          "Stop right now."
+          "Good morning song",
+          "Rain rhyme",
+          "Alphabet song",
+          "Happy Family"
         ],
-        "answer": "Wishing you a wonderful day.",
+        "answer": "Good morning song",
         "marks": 1
       },
       {
         "id": "c4e-m5",
-        "chapterId": "c4-e-u3",
-        "lessonId": "c4-e-u3-l1",
-        "question": "Which school does Razib go to?",
+        "chapterId": "c4-e-u2",
+        "lessonId": "c4-e-u2-l2",
+        "question": "Which expression is NOT listed for closing a conversation in Unit 2?",
         "options": [
-          "Dhaka Model School",
-          "Azimia Government Primary School",
-          "Rajshahi Primary School",
-          "Sylhet City School"
+          "Have a great day",
+          "Enjoy your day",
+          "Wishing you a wonderful day",
+          "Sit down immediately"
         ],
-        "answer": "Azimia Government Primary School",
+        "answer": "Sit down immediately",
         "marks": 1
       },
       {
         "id": "c4e-m6",
-        "chapterId": "c4-e-u3",
-        "lessonId": "c4-e-u3-l1",
-        "question": "How long does each class lead the school assembly in turns?",
+        "chapterId": "c4-e-u2",
+        "lessonId": "c4-e-u2-l1",
+        "question": "How does the singer reply to \"How are you today?\" in Unit 2?",
         "options": [
-          "For one day",
-          "For a week",
-          "For a month",
-          "For a year"
+          "I'm fine, I'm fine.",
+          "I'm sleepy.",
+          "I'm late.",
+          "Goodbye!"
         ],
-        "answer": "For a week",
+        "answer": "I'm fine, I'm fine.",
         "marks": 1
       },
       {
         "id": "c4e-m7",
+        "chapterId": "c4-e-u3",
+        "lessonId": "c4-e-u3-l1",
+        "question": "In which district is Azimia Government Primary School located?",
+        "options": [
+          "Rangpur",
+          "Chandpur",
+          "Gazipur",
+          "Khagrachari"
+        ],
+        "answer": "Chandpur",
+        "marks": 1
+      },
+      {
+        "id": "c4e-m8",
+        "chapterId": "c4-e-u3",
+        "lessonId": "c4-e-u3-l1",
+        "question": "How long does each class lead the assembly in turns?",
+        "options": [
+          "One day",
+          "One week",
+          "One month",
+          "One year"
+        ],
+        "answer": "One week",
+        "marks": 1
+      },
+      {
+        "id": "c4e-m9",
+        "chapterId": "c4-e-u3",
+        "lessonId": "c4-e-u3-l2",
+        "question": "Choose the correct preposition: \"My brother lives ____ Kapasia ____ Gazipur.\"",
+        "options": [
+          "in / at",
+          "at / in",
+          "on / at",
+          "at / on"
+        ],
+        "answer": "at / in",
+        "marks": 1
+      },
+      {
+        "id": "c4e-m10",
         "chapterId": "c4-e-u4",
         "lessonId": "c4-e-u4-l1",
-        "question": "Which events does Rahat want to join on Annual Sports Day?",
+        "question": "Which events will Rahat join in the Annual Sports?",
         "options": [
-          "Cricket and football",
+          "Skipping and high jump",
           "100-metre race and long jump",
-          "Chess and carrom",
-          "Skipping and cycling"
+          "Football and chess",
+          "Cricket and swimming"
         ],
         "answer": "100-metre race and long jump",
         "marks": 1
       },
       {
-        "id": "c4e-m8",
+        "id": "c4e-m11",
         "chapterId": "c4-e-u4",
         "lessonId": "c4-e-u4-l1",
-        "question": "What does Ripa enjoy doing on Sports Day?",
+        "question": "Which event is Ripa going to participate in?",
         "options": [
-          "Skipping with a rope",
-          "High jump",
-          "Weightlifting",
-          "Swimming"
+          "100-metre race",
+          "Long jump",
+          "Skipping",
+          "Relay race"
         ],
-        "answer": "Skipping with a rope",
-        "marks": 1
-      },
-      {
-        "id": "c4e-m9",
-        "chapterId": "c4-e-u5",
-        "lessonId": "c4-e-u5-l1",
-        "question": "What does Aliya do as a member of the Little Doctor Team?",
-        "options": [
-          "Drives the school van",
-          "Checks height, weight, and temperature",
-          "Cooks midday meal",
-          "Sells books"
-        ],
-        "answer": "Checks height, weight, and temperature",
-        "marks": 1
-      },
-      {
-        "id": "c4e-m10",
-        "chapterId": "c4-e-u5",
-        "lessonId": "c4-e-u5-l1",
-        "question": "What instrument helps a Little Doctor check eyesight?",
-        "options": [
-          "Thermometer",
-          "Eye chart",
-          "Weighing scale",
-          "Ruler"
-        ],
-        "answer": "Eye chart",
-        "marks": 1
-      },
-      {
-        "id": "c4e-m11",
-        "chapterId": "c4-e-u6",
-        "lessonId": "c4-e-u6-l1",
-        "question": "How is the word 'morning' correctly divided into syllables?",
-        "options": [
-          "morn-ing",
-          "mor-ning",
-          "mo-rning",
-          "morni-ng"
-        ],
-        "answer": "mor-ning",
+        "answer": "Skipping",
         "marks": 1
       },
       {
         "id": "c4e-m12",
-        "chapterId": "c4-e-u6",
-        "lessonId": "c4-e-u6-l1",
-        "question": "Which set contains only two-syllable words from Unit 6?",
+        "chapterId": "c4-e-u4",
+        "lessonId": "c4-e-u4-l2",
+        "question": "What is the short form of \"We have\"?",
         "options": [
-          "tea-cher, gar-den",
-          "cat, dog",
-          "pen, book",
-          "sky, sun"
+          "We're",
+          "We'll",
+          "We've",
+          "Who's"
         ],
-        "answer": "tea-cher, gar-den",
+        "answer": "We've",
         "marks": 1
       },
       {
         "id": "c4e-m13",
-        "chapterId": "c4-e-u7",
-        "lessonId": "c4-e-u7-l1",
-        "question": "At what time does Jerin have Bangla class according to Unit 7?",
+        "chapterId": "c4-e-u5",
+        "lessonId": "c4-e-u5-l1",
+        "question": "When should students take deworming tablets?",
         "options": [
-          "8:00 a.m.",
-          "9:00 a.m.",
-          "11:00 a.m.",
-          "2:00 p.m."
+          "Before meals",
+          "After a meal",
+          "Without water",
+          "While playing"
         ],
-        "answer": "9:00 a.m.",
+        "answer": "After a meal",
         "marks": 1
       },
       {
         "id": "c4e-m14",
-        "chapterId": "c4-e-u7",
-        "lessonId": "c4-e-u7-l1",
-        "question": "When do students usually play with friends in the afternoon?",
+        "chapterId": "c4-e-u5",
+        "lessonId": "c4-e-u5-l1",
+        "question": "Fill with the correct article: \"There is ____ elephant at the zoo.\"",
         "options": [
-          "At 2:00 a.m.",
-          "At 4:30 p.m.",
-          "At 11:00 p.m.",
-          "At midnight"
+          "a",
+          "an",
+          "the",
+          "none"
         ],
-        "answer": "At 4:30 p.m.",
+        "answer": "an",
         "marks": 1
       },
       {
         "id": "c4e-m15",
-        "chapterId": "c4-e-u8",
-        "lessonId": "c4-e-u8-l1",
-        "question": "Who is Rita and how old is she?",
+        "chapterId": "c4-e-u5",
+        "lessonId": "c4-e-u5-l2",
+        "question": "Within how many hours must prepared oral saline be finished?",
         "options": [
-          "Rahat's younger sister, 7 years old",
-          "Rahat's cousin, 10 years old",
-          "Rahat's mother, 34 years old",
-          "Rahat's teacher"
+          "6 hours",
+          "12 hours",
+          "24 hours",
+          "36 hours"
         ],
-        "answer": "Rahat's younger sister, 7 years old",
+        "answer": "12 hours",
         "marks": 1
       },
       {
         "id": "c4e-m16",
-        "chapterId": "c4-e-u8",
-        "lessonId": "c4-e-u8-l1",
-        "question": "What does Rahat's father Mr. Rakib Ahmed do?",
+        "chapterId": "c4-e-u6",
+        "lessonId": "c4-e-u6-l1",
+        "question": "How many people work in Riad’s jute factory?",
         "options": [
-          "He is a pilot",
-          "He has a grocery shop",
-          "He is a doctor",
-          "He drives a train"
+          "120",
+          "400",
+          "550",
+          "1000"
         ],
-        "answer": "He has a grocery shop",
+        "answer": "550",
         "marks": 1
       },
       {
         "id": "c4e-m17",
+        "chapterId": "c4-e-u6",
+        "lessonId": "c4-e-u6-l1",
+        "question": "How are the syllables of \"teacher\" divided?",
+        "options": [
+          "teac-her",
+          "tea-cher",
+          "t-eacher",
+          "teach-er"
+        ],
+        "answer": "tea-cher",
+        "marks": 1
+      },
+      {
+        "id": "c4e-m18",
+        "chapterId": "c4-e-u6",
+        "lessonId": "c4-e-u6-l2",
+        "question": "What is the ordinal word for 21st?",
+        "options": [
+          "Twentieth-one",
+          "Twenty-first",
+          "Twenty-oneth",
+          "Twenty-second"
+        ],
+        "answer": "Twenty-first",
+        "marks": 1
+      },
+      {
+        "id": "c4e-m19",
+        "chapterId": "c4-e-u7",
+        "lessonId": "c4-e-u7-l1",
+        "question": "At what time did Jerin have Bangla class?",
+        "options": [
+          "9.00 a.m.",
+          "10.00 a.m.",
+          "12.30 p.m.",
+          "4.00 p.m."
+        ],
+        "answer": "9.00 a.m.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-m20",
+        "chapterId": "c4-e-u7",
+        "lessonId": "c4-e-u7-l1",
+        "question": "When does the Friday cleanliness campaign end?",
+        "options": [
+          "9.00 a.m.",
+          "10.00 a.m.",
+          "12.30 p.m.",
+          "5.00 p.m."
+        ],
+        "answer": "12.30 p.m.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-m21",
+        "chapterId": "c4-e-u7",
+        "lessonId": "c4-e-u7-l2",
+        "question": "How is \"half past seven in the evening\" written in figures?",
+        "options": [
+          "7:30 a.m.",
+          "7:30 p.m.",
+          "9:30 a.m.",
+          "4:00 p.m."
+        ],
+        "answer": "7:30 p.m.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-m22",
+        "chapterId": "c4-e-u8",
+        "lessonId": "c4-e-u8-l1",
+        "question": "Where is Kazipara Government Primary School located?",
+        "options": [
+          "Rajshahi",
+          "Rangpur",
+          "Chandpur",
+          "Gazipur"
+        ],
+        "answer": "Rangpur",
+        "marks": 1
+      },
+      {
+        "id": "c4e-m23",
+        "chapterId": "c4-e-u8",
+        "lessonId": "c4-e-u8-l1",
+        "question": "Where does Mrs. Nasrin Ahmed work?",
+        "options": [
+          "Grocery shop",
+          "Upazila Family Planning Centre",
+          "Book store",
+          "Jute factory"
+        ],
+        "answer": "Upazila Family Planning Centre",
+        "marks": 1
+      },
+      {
+        "id": "c4e-m24",
+        "chapterId": "c4-e-u8",
+        "lessonId": "c4-e-u8-l2",
+        "question": "Choose the correct object pronoun for Sumi: \"The teacher likes ____.\"",
+        "options": [
+          "she",
+          "her",
+          "they",
+          "we"
+        ],
+        "answer": "her",
+        "marks": 1
+      },
+      {
+        "id": "c4e-m25",
         "chapterId": "c4-e-u9",
         "lessonId": "c4-e-u9-l1",
-        "question": "Which tool is used to dig soil in the garden?",
+        "question": "What tool did Rina and her father use to dig the land?",
         "options": [
-          "Watering pot",
+          "Hammer",
           "Spade",
-          "Eraser",
-          "Brush"
+          "Axe",
+          "Saw"
         ],
         "answer": "Spade",
         "marks": 1
       },
       {
-        "id": "c4e-m18",
+        "id": "c4e-m26",
         "chapterId": "c4-e-u9",
         "lessonId": "c4-e-u9-l1",
-        "question": "What natural fertilizer makes garden soil fertile?",
+        "question": "Which word is an uncountable noun from Unit 9?",
         "options": [
-          "Plastic",
-          "Cow dung",
-          "Glass",
-          "Brick"
+          "spade",
+          "tomato",
+          "leisure",
+          "tub"
         ],
-        "answer": "Cow dung",
+        "answer": "leisure",
         "marks": 1
       },
       {
-        "id": "c4e-m19",
+        "id": "c4e-m27",
+        "chapterId": "c4-e-u9",
+        "lessonId": "c4-e-u9-l2",
+        "question": "What is the simple past form of \"eat\"?",
+        "options": [
+          "eated",
+          "ate",
+          "eaten",
+          "eating"
+        ],
+        "answer": "ate",
+        "marks": 1
+      },
+      {
+        "id": "c4e-m28",
         "chapterId": "c4-e-u10",
         "lessonId": "c4-e-u10-l1",
-        "question": "Who wrote the letter to Hasib in Unit 10?",
+        "question": "Who wrote the letter from Aftabnagar, Dhaka on 01 April, 2026?",
         "options": [
-          "Shuvo",
+          "Hasib Ahmed",
           "Mamun",
-          "Rahat",
+          "Tarek",
           "Razib"
         ],
         "answer": "Mamun",
         "marks": 1
       },
       {
-        "id": "c4e-m20",
+        "id": "c4e-m29",
         "chapterId": "c4-e-u10",
         "lessonId": "c4-e-u10-l1",
-        "question": "How should a friendly letter begin politely?",
+        "question": "What part of a letter is \"Dear Hasib,\"?",
         "options": [
-          "Sir,",
-          "Dear Hasib,",
-          "Good night,",
-          "Excuse me,"
+          "Signature",
+          "Salutation",
+          "Heading",
+          "Closing"
         ],
-        "answer": "Dear Hasib,",
-        "marks": 1
-      },
-      {
-        "id": "c4e-m21",
-        "chapterId": "c4-e-u11",
-        "lessonId": "c4-e-u11-l1",
-        "question": "Where is the Shat Gambuj Mosque situated?",
-        "options": [
-          "Savar",
-          "Sylhet",
-          "Bagerhat",
-          "Cox's Bazar"
-        ],
-        "answer": "Bagerhat",
-        "marks": 1
-      },
-      {
-        "id": "c4e-m22",
-        "chapterId": "c4-e-u11",
-        "lessonId": "c4-e-u11-l1",
-        "question": "Who built the historic Shat Gambuj Mosque?",
-        "options": [
-          "Isa Khan",
-          "Khan Jahan Ali",
-          "Shaista Khan",
-          "Siraj-ud-Daula"
-        ],
-        "answer": "Khan Jahan Ali",
-        "marks": 1
-      },
-      {
-        "id": "c4e-m23",
-        "chapterId": "c4-e-u12",
-        "lessonId": "c4-e-u12-l1",
-        "question": "Which word describes a good quality of a friend?",
-        "options": [
-          "Cruel",
-          "Helpful",
-          "Rude",
-          "Lazy"
-        ],
-        "answer": "Helpful",
-        "marks": 1
-      },
-      {
-        "id": "c4e-m24",
-        "chapterId": "c4-e-u12",
-        "lessonId": "c4-e-u12-l1",
-        "question": "Which expression shows agreement politely with a friend?",
-        "options": [
-          "Never!",
-          "Sounds good!",
-          "I hate that.",
-          "Leave now."
-        ],
-        "answer": "Sounds good!",
-        "marks": 1
-      },
-      {
-        "id": "c4e-m25",
-        "chapterId": "c4-e-u13",
-        "lessonId": "c4-e-u13-l1",
-        "question": "Where did Rajib and his friends plan to go on the weekend?",
-        "options": [
-          "National Zoo",
-          "Book Fair",
-          "Railway Station",
-          "Science Park"
-        ],
-        "answer": "Book Fair",
-        "marks": 1
-      },
-      {
-        "id": "c4e-m26",
-        "chapterId": "c4-e-u13",
-        "lessonId": "c4-e-u13-l1",
-        "question": "Which sequence words show the order of Rajib's plan?",
-        "options": [
-          "Who, What, When",
-          "First, Next, Then, After that, Finally",
-          "Red, Blue, Green",
-          "Cat, Dog, Cow"
-        ],
-        "answer": "First, Next, Then, After that, Finally",
-        "marks": 1
-      },
-      {
-        "id": "c4e-m27",
-        "chapterId": "c4-e-u14",
-        "lessonId": "c4-e-u14-l1",
-        "question": "Why is the Earth crying in the poem 'Tears of the Earth'?",
-        "options": [
-          "Because of heavy rain",
-          "Because of pollution and tree cutting",
-          "Because winter came",
-          "Because birds are singing"
-        ],
-        "answer": "Because of pollution and tree cutting",
-        "marks": 1
-      },
-      {
-        "id": "c4e-m28",
-        "chapterId": "c4-e-u14",
-        "lessonId": "c4-e-u14-l1",
-        "question": "How does nature change according to 'Tears of the Earth'?",
-        "options": [
-          "Rivers stay crystal clear",
-          "The sky looks dim and soil is hurt",
-          "Flowers never fade",
-          "Fish sing on trees"
-        ],
-        "answer": "The sky looks dim and soil is hurt",
-        "marks": 1
-      },
-      {
-        "id": "c4e-m29",
-        "chapterId": "c4-e-u15",
-        "lessonId": "c4-e-u15-l1",
-        "question": "What kind of pollution is caused by loud vehicle horns in traffic?",
-        "options": [
-          "Air pollution",
-          "Water pollution",
-          "Sound pollution",
-          "Soil pollution"
-        ],
-        "answer": "Sound pollution",
+        "answer": "Salutation",
         "marks": 1
       },
       {
         "id": "c4e-m30",
-        "chapterId": "c4-e-u15",
-        "lessonId": "c4-e-u15-l1",
-        "question": "How does water pollution happen?",
+        "chapterId": "c4-e-u10",
+        "lessonId": "c4-e-u10-l2",
+        "question": "How many paragraphs should a personal letter have according to Unit 10?",
         "options": [
-          "Planting flowers",
-          "Dumping garbage and waste into rivers",
-          "Riding a bicycle",
-          "Using a dustbin"
+          "One",
+          "Two",
+          "Three",
+          "Six"
         ],
-        "answer": "Dumping garbage and waste into rivers",
+        "answer": "Three",
         "marks": 1
       },
       {
         "id": "c4e-m31",
-        "chapterId": "c4-e-u16",
-        "lessonId": "c4-e-u16-l1",
-        "question": "Where did Zarin travel with her parents?",
+        "chapterId": "c4-e-u11",
+        "lessonId": "c4-e-u11-l1",
+        "question": "Where did Tarek visit with his parents?",
         "options": [
-          "Bhutan",
-          "Nepal",
-          "India",
-          "Sri Lanka"
+          "Gazipur Safari Park",
+          "Cox’s Bazar",
+          "Sreemangal",
+          "Kathmandu"
         ],
-        "answer": "Nepal",
+        "answer": "Gazipur Safari Park",
         "marks": 1
       },
       {
         "id": "c4e-m32",
-        "chapterId": "c4-e-u16",
-        "lessonId": "c4-e-u16-l1",
-        "question": "What is the most popular festival in Nepal?",
+        "chapterId": "c4-e-u11",
+        "lessonId": "c4-e-u11-l1",
+        "question": "What were the elephants doing in the Safari Park?",
         "options": [
-          "Baisabi",
-          "Dashain",
-          "Holi",
-          "Sakrain"
+          "Sleeping on grass",
+          "Spraying water with their trunks",
+          "Eating bananas",
+          "Running race"
         ],
-        "answer": "Dashain",
+        "answer": "Spraying water with their trunks",
         "marks": 1
       },
       {
         "id": "c4e-m33",
-        "chapterId": "c4-e-u17",
-        "lessonId": "c4-e-u17-l1",
-        "question": "In which Nepalese city is Phewa Lake located?",
+        "chapterId": "c4-e-u11",
+        "lessonId": "c4-e-u11-l2",
+        "question": "Complete in Present Perfect Tense: \"She ____ all her friends.\" (invite)",
+        "options": [
+          "invited",
+          "has invited",
+          "is inviting",
+          "have invite"
+        ],
+        "answer": "has invited",
+        "marks": 1
+      },
+      {
+        "id": "c4e-m34",
+        "chapterId": "c4-e-u12",
+        "lessonId": "c4-e-u12-l1",
+        "question": "Who noticed Biplob sitting alone in the playground?",
+        "options": [
+          "Anika and Parvin",
+          "Rubel and Rajib",
+          "Tarek and Salma",
+          "Joseph and Taposi"
+        ],
+        "answer": "Rubel and Rajib",
+        "marks": 1
+      },
+      {
+        "id": "c4e-m35",
+        "chapterId": "c4-e-u12",
+        "lessonId": "c4-e-u12-l2",
+        "question": "Which expression shows polite disagreement?",
+        "options": [
+          "That's wrong!",
+          "I'd love to, but I can't because...",
+          "Never ask me!",
+          "Go home!"
+        ],
+        "answer": "I'd love to, but I can't because...",
+        "marks": 1
+      },
+      {
+        "id": "c4e-m36",
+        "chapterId": "c4-e-u12",
+        "lessonId": "c4-e-u12-l2",
+        "question": "Whom do Anika and Parvin invite to play football in 3.1.1?",
+        "options": [
+          "Nipa",
+          "Rita",
+          "Aliya",
+          "Kaniz"
+        ],
+        "answer": "Nipa",
+        "marks": 1
+      },
+      {
+        "id": "c4e-m37",
+        "chapterId": "c4-e-u13",
+        "lessonId": "c4-e-u13-l1",
+        "question": "Who hesitated at first about visiting the book fair?",
+        "options": [
+          "Joseph",
+          "Rajib",
+          "Biplob",
+          "Taposi"
+        ],
+        "answer": "Biplob",
+        "marks": 1
+      },
+      {
+        "id": "c4e-m38",
+        "chapterId": "c4-e-u13",
+        "lessonId": "c4-e-u13-l1",
+        "question": "Which sequence word comes immediately after \"First,\" in Activity 4.1?",
+        "options": [
+          "Finally",
+          "Next",
+          "After that",
+          "Last"
+        ],
+        "answer": "Next",
+        "marks": 1
+      },
+      {
+        "id": "c4e-m39",
+        "chapterId": "c4-e-u13",
+        "lessonId": "c4-e-u13-l2",
+        "question": "What is Kaniz Fatema’s hobby on her Olympiad application form?",
+        "options": [
+          "Flying kites",
+          "Watching cartoons",
+          "Gardening",
+          "Fishing"
+        ],
+        "answer": "Watching cartoons",
+        "marks": 1
+      },
+      {
+        "id": "c4e-m40",
+        "chapterId": "c4-e-u14",
+        "lessonId": "c4-e-u14-l1",
+        "question": "Who is the poet of \"Tears of the Earth\"?",
+        "options": [
+          "Abdullah Al-Mamun",
+          "Zulfeqar Haider",
+          "Kazi Nazrul Islam",
+          "Michael Madhusudan"
+        ],
+        "answer": "Abdullah Al-Mamun",
+        "marks": 1
+      },
+      {
+        "id": "c4e-m41",
+        "chapterId": "c4-e-u14",
+        "lessonId": "c4-e-u14-l1",
+        "question": "What does the word \"fade\" mean in Activity 2.2?",
+        "options": [
+          "Becoming bright",
+          "Becoming less bright",
+          "Turning to gold",
+          "Singing loudly"
+        ],
+        "answer": "Becoming less bright",
+        "marks": 1
+      },
+      {
+        "id": "c4e-m42",
+        "chapterId": "c4-e-u14",
+        "lessonId": "c4-e-u14-l2",
+        "question": "Which pair is rhyming in \"Tears of the Earth\"?",
+        "options": [
+          "sore – before",
+          "river – sky",
+          "trees – birds",
+          "ocean – effort"
+        ],
+        "answer": "sore – before",
+        "marks": 1
+      },
+      {
+        "id": "c4e-m43",
+        "chapterId": "c4-e-u15",
+        "lessonId": "c4-e-u15-l1",
+        "question": "Along which river do Nusair and Samin walk to school?",
+        "options": [
+          "Padma",
+          "Buriganga",
+          "Meghna",
+          "Surma"
+        ],
+        "answer": "Buriganga",
+        "marks": 1
+      },
+      {
+        "id": "c4e-m44",
+        "chapterId": "c4-e-u15",
+        "lessonId": "c4-e-u15-l1",
+        "question": "What causes sound pollution for Nusair and Samin?",
+        "options": [
+          "Drain water",
+          "Black smoke",
+          "Loud vehicle horns",
+          "Quiet libraries"
+        ],
+        "answer": "Loud vehicle horns",
+        "marks": 1
+      },
+      {
+        "id": "c4e-m45",
+        "chapterId": "c4-e-u15",
+        "lessonId": "c4-e-u15-l2",
+        "question": "Complete in Present Continuous: \"Black smoke is ____ the air.\"",
+        "options": [
+          "pollute",
+          "polluted",
+          "polluting",
+          "pollutes"
+        ],
+        "answer": "polluting",
+        "marks": 1
+      },
+      {
+        "id": "c4e-m46",
+        "chapterId": "c4-e-u16",
+        "lessonId": "c4-e-u16-l1",
+        "question": "Who did Zarin meet at the airport in Nepal?",
+        "options": [
+          "Biraj Thapa",
+          "Pasang",
+          "Dorje",
+          "Riad"
+        ],
+        "answer": "Biraj Thapa",
+        "marks": 1
+      },
+      {
+        "id": "c4e-m47",
+        "chapterId": "c4-e-u16",
+        "lessonId": "c4-e-u16-l1",
+        "question": "How long does the Dashain festival last in Nepal?",
+        "options": [
+          "5 days",
+          "10 days",
+          "15 days",
+          "20 days"
+        ],
+        "answer": "15 days",
+        "marks": 1
+      },
+      {
+        "id": "c4e-m48",
+        "chapterId": "c4-e-u16",
+        "lessonId": "c4-e-u16-l2",
+        "question": "Which word in \"Kathmandu is a big city\" is an adjective?",
         "options": [
           "Kathmandu",
-          "Pokhara",
+          "is",
+          "big",
+          "city"
+        ],
+        "answer": "big",
+        "marks": 1
+      },
+      {
+        "id": "c4e-m49",
+        "chapterId": "c4-e-u17",
+        "lessonId": "c4-e-u17-l1",
+        "question": "When did Sir Edmund Hillary and Tenzing Norgay first climb Mount Everest?",
+        "options": [
+          "1947",
+          "1953",
+          "1971",
+          "1999"
+        ],
+        "answer": "1953",
+        "marks": 1
+      },
+      {
+        "id": "c4e-m50",
+        "chapterId": "c4-e-u17",
+        "lessonId": "c4-e-u17-l1",
+        "question": "In which city of Nepal is Phewa Lake located?",
+        "options": [
+          "Kathmandu",
           "Chitwan",
-          "Lumbini"
+          "Pokhara",
+          "Lalitpur"
         ],
         "answer": "Pokhara",
         "marks": 1
       },
       {
-        "id": "c4e-m34",
+        "id": "c4e-m51",
         "chapterId": "c4-e-u17",
-        "lessonId": "c4-e-u17-l1",
-        "question": "Which wildlife reserve in Nepal is famous for rhinos and tigers?",
+        "lessonId": "c4-e-u17-l2",
+        "question": "Which punctuation mark ends \"Where are you coming from\"?",
         "options": [
-          "Sundarbans",
-          "Chitwan National Park",
-          "Kaziranga",
-          "Madhupur"
+          ".",
+          "!",
+          "?",
+          ","
         ],
-        "answer": "Chitwan National Park",
+        "answer": "?",
         "marks": 1
       },
       {
-        "id": "c4e-m35",
+        "id": "c4e-m52",
         "chapterId": "c4-e-u18",
         "lessonId": "c4-e-u18-l1",
-        "question": "Why was Abid feeling sad in the morning?",
+        "question": "Why was Abid feeling sad in Unit 18?",
         "options": [
-          "He lost his pen",
-          "He saw poor people in need living on the streets",
-          "It was raining heavily",
-          "His friend was absent"
+          "He lost his kite",
+          "He saw needy people living on the streets",
+          "It rained all morning",
+          "School was closed"
         ],
-        "answer": "He saw poor people in need living on the streets",
+        "answer": "He saw needy people living on the streets",
         "marks": 1
       },
       {
-        "id": "c4e-m36",
+        "id": "c4e-m53",
         "chapterId": "c4-e-u18",
-        "lessonId": "c4-e-u18-l1",
-        "question": "What can bring joy to the lives of people in need?",
+        "lessonId": "c4-e-u18-l2",
+        "question": "Who did the little girl help first in \"Kindness Shines\"?",
         "options": [
-          "Kindness and helping hands",
-          "Loud noise",
-          "Selfishness",
-          "Ignoring them"
+          "An old woman",
+          "A thirsty dog",
+          "Her friend",
+          "A bird"
         ],
-        "answer": "Kindness and helping hands",
+        "answer": "A thirsty dog",
+        "marks": 1
+      },
+      {
+        "id": "c4e-m54",
+        "chapterId": "c4-e-u18",
+        "lessonId": "c4-e-u18-l2",
+        "question": "Complete in Past Continuous: \"Lily and her father ____ reading a book at 9 o’clock.\"",
+        "options": [
+          "was",
+          "were",
+          "is",
+          "are"
+        ],
+        "answer": "were",
         "marks": 1
       }
     ],
@@ -22391,288 +23735,432 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c4e-f1",
         "chapterId": "c4-e-u1",
         "lessonId": "c4-e-u1-l1",
-        "sentence": "Fariha lives in ____ and likes playing with her friends.",
-        "answer": "Safipur",
+        "sentence": "Shuvo is ________ years old and likes to make kites.",
+        "answer": "9 / nine",
         "marks": 1
       },
       {
         "id": "c4e-f2",
         "chapterId": "c4-e-u1",
         "lessonId": "c4-e-u1-l1",
-        "sentence": "Shuvo is nine years old and likes making ____.",
-        "answer": "kites",
+        "sentence": "Fariha lives in ________.",
+        "answer": "Safipur",
         "marks": 1
       },
       {
         "id": "c4e-f3",
-        "chapterId": "c4-e-u2",
-        "lessonId": "c4-e-u2-l1",
-        "sentence": "We greet friends politely by saying 'Have a ____ day!'",
-        "answer": "great",
+        "chapterId": "c4-e-u1",
+        "lessonId": "c4-e-u1-l2",
+        "sentence": "We say \"Good evening\" after ________.",
+        "answer": "sunset",
         "marks": 1
       },
       {
         "id": "c4e-f4",
         "chapterId": "c4-e-u2",
         "lessonId": "c4-e-u2-l1",
-        "sentence": "'Enjoy your ____' is a warm closing expression.",
-        "answer": "day",
+        "sentence": "Good morning! Good morning! How are you ________?",
+        "answer": "today",
         "marks": 1
       },
       {
         "id": "c4e-f5",
-        "chapterId": "c4-e-u3",
-        "lessonId": "c4-e-u3-l1",
-        "sentence": "Razib goes to Azimia Government Primary School in ____.",
-        "answer": "Chandpur",
+        "chapterId": "c4-e-u2",
+        "lessonId": "c4-e-u2-l1",
+        "sentence": "I'm fine, I'm fine. I wish you a good ________.",
+        "answer": "day",
         "marks": 1
       },
       {
         "id": "c4e-f6",
-        "chapterId": "c4-e-u3",
-        "lessonId": "c4-e-u3-l1",
-        "sentence": "During morning assembly, students salute the national ____.",
-        "answer": "flag",
+        "chapterId": "c4-e-u2",
+        "lessonId": "c4-e-u2-l2",
+        "sentence": "We can say \"Wishing you a ________ day\" before closing a conversation.",
+        "answer": "wonderful",
         "marks": 1
       },
       {
         "id": "c4e-f7",
-        "chapterId": "c4-e-u4",
-        "lessonId": "c4-e-u4-l1",
-        "sentence": "Rahat wants to run in the 100-metre ____.",
-        "answer": "race",
+        "chapterId": "c4-e-u3",
+        "lessonId": "c4-e-u3-l1",
+        "sentence": "Razib studies at Azimia Government Primary School in ________.",
+        "answer": "Chandpur",
         "marks": 1
       },
       {
         "id": "c4e-f8",
-        "chapterId": "c4-e-u4",
-        "lessonId": "c4-e-u4-l1",
-        "sentence": "Ripa likes to participate in ____ with a rope.",
-        "answer": "skipping",
+        "chapterId": "c4-e-u3",
+        "lessonId": "c4-e-u3-l2",
+        "sentence": "The train is waiting ________ the station.",
+        "answer": "at",
         "marks": 1
       },
       {
         "id": "c4e-f9",
-        "chapterId": "c4-e-u5",
-        "lessonId": "c4-e-u5-l1",
-        "sentence": "Little doctors check students' height, weight, and ____.",
-        "answer": "temperature",
+        "chapterId": "c4-e-u3",
+        "lessonId": "c4-e-u3-l2",
+        "sentence": "Let's meet at 5 p.m. ________ the library.",
+        "answer": "at",
         "marks": 1
       },
       {
         "id": "c4e-f10",
-        "chapterId": "c4-e-u5",
-        "lessonId": "c4-e-u5-l1",
-        "sentence": "An eye ____ helps test the eyesight of pupils.",
-        "answer": "chart",
+        "chapterId": "c4-e-u4",
+        "lessonId": "c4-e-u4-l1",
+        "sentence": "Rahat is participating in the ________ race and long jump.",
+        "answer": "100-metre",
         "marks": 1
       },
       {
         "id": "c4e-f11",
-        "chapterId": "c4-e-u6",
-        "lessonId": "c4-e-u6-l1",
-        "sentence": "The word 'student' is split into two ____: stu-dent.",
-        "answer": "syllables",
+        "chapterId": "c4-e-u4",
+        "lessonId": "c4-e-u4-l1",
+        "sentence": "Ripa is going to participate in ________.",
+        "answer": "skipping",
         "marks": 1
       },
       {
         "id": "c4e-f12",
-        "chapterId": "c4-e-u6",
-        "lessonId": "c4-e-u6-l1",
-        "sentence": "Bangladeshi ____ show numbers like 50, 100, and 500.",
-        "answer": "banknotes",
+        "chapterId": "c4-e-u4",
+        "lessonId": "c4-e-u4-l2",
+        "sentence": "The short form of \"They are\" is ________.",
+        "answer": "They're",
         "marks": 1
       },
       {
         "id": "c4e-f13",
-        "chapterId": "c4-e-u7",
-        "lessonId": "c4-e-u7-l1",
-        "sentence": "Jerin attends her Bangla class at ____ a.m.",
-        "answer": "9:00",
+        "chapterId": "c4-e-u5",
+        "lessonId": "c4-e-u5-l1",
+        "sentence": "She found ________ egg in her lunchbox. (a/an/the)",
+        "answer": "an",
         "marks": 1
       },
       {
         "id": "c4e-f14",
-        "chapterId": "c4-e-u7",
-        "lessonId": "c4-e-u7-l1",
-        "sentence": "Good students sleep early at ____ to wake up fresh.",
-        "answer": "night",
+        "chapterId": "c4-e-u5",
+        "lessonId": "c4-e-u5-l1",
+        "sentence": "We go to ________ playground in the afternoon. (a/an/the)",
+        "answer": "the",
         "marks": 1
       },
       {
         "id": "c4e-f15",
-        "chapterId": "c4-e-u8",
-        "lessonId": "c4-e-u8-l1",
-        "sentence": "Rahat's younger sister ____ is seven years old.",
-        "answer": "Rita",
+        "chapterId": "c4-e-u5",
+        "lessonId": "c4-e-u5-l2",
+        "sentence": "Pour half a litre of pure drinking water into the ________ to make oral saline.",
+        "answer": "jug",
         "marks": 1
       },
       {
         "id": "c4e-f16",
-        "chapterId": "c4-e-u8",
-        "lessonId": "c4-e-u8-l1",
-        "sentence": "Mr. Rakib Ahmed runs a ____ shop in the village market.",
-        "answer": "grocery",
+        "chapterId": "c4-e-u6",
+        "lessonId": "c4-e-u6-l1",
+        "sentence": "Riad works in a ________ factory with 550 workers.",
+        "answer": "jute",
         "marks": 1
       },
       {
         "id": "c4e-f17",
-        "chapterId": "c4-e-u9",
-        "lessonId": "c4-e-u9-l1",
-        "sentence": "We dig the garden soil using a ____.",
-        "answer": "spade",
+        "chapterId": "c4-e-u6",
+        "lessonId": "c4-e-u6-l1",
+        "sentence": "Riad received the Best ________ Award for his integrity.",
+        "answer": "Worker",
         "marks": 1
       },
       {
         "id": "c4e-f18",
-        "chapterId": "c4-e-u9",
-        "lessonId": "c4-e-u9-l1",
-        "sentence": "A ____ pot is used to pour water gently on young plants.",
-        "answer": "watering",
+        "chapterId": "c4-e-u6",
+        "lessonId": "c4-e-u6-l2",
+        "sentence": "The ordinal form of 30 is ________.",
+        "answer": "thirtieth / 30th",
         "marks": 1
       },
       {
         "id": "c4e-f19",
-        "chapterId": "c4-e-u10",
-        "lessonId": "c4-e-u10-l1",
-        "sentence": "Mamun wrote a friendly ____ to his friend Hasib.",
-        "answer": "letter",
+        "chapterId": "c4-e-u7",
+        "lessonId": "c4-e-u7-l1",
+        "sentence": "Jerin had Bangla class at ________.",
+        "answer": "9.00 a.m.",
         "marks": 1
       },
       {
         "id": "c4e-f20",
-        "chapterId": "c4-e-u10",
-        "lessonId": "c4-e-u10-l1",
-        "sentence": "Today, an ____ can send messages instantly via computer.",
-        "answer": "email",
+        "chapterId": "c4-e-u7",
+        "lessonId": "c4-e-u7-l1",
+        "sentence": "a.m. stands for ________ meridiem.",
+        "answer": "ante",
         "marks": 1
       },
       {
         "id": "c4e-f21",
-        "chapterId": "c4-e-u11",
-        "lessonId": "c4-e-u11-l1",
-        "sentence": "The National Martyrs' Memorial at Savar honours the martyrs of ____.",
-        "answer": "1971",
+        "chapterId": "c4-e-u7",
+        "lessonId": "c4-e-u7-l2",
+        "sentence": "Half past ten in figures before noon is written ________.",
+        "answer": "10:30 a.m.",
         "marks": 1
       },
       {
         "id": "c4e-f22",
-        "chapterId": "c4-e-u11",
-        "lessonId": "c4-e-u11-l1",
-        "sentence": "____ has the longest natural sea beach in the world.",
-        "answer": "Cox's Bazar",
+        "chapterId": "c4-e-u8",
+        "lessonId": "c4-e-u8-l1",
+        "sentence": "Rahat and Rita attend ________ Government Primary School.",
+        "answer": "Kazipara",
         "marks": 1
       },
       {
         "id": "c4e-f23",
-        "chapterId": "c4-e-u12",
-        "lessonId": "c4-e-u12-l1",
-        "sentence": "True friends are always honest, kind, and ____.",
-        "answer": "helpful",
+        "chapterId": "c4-e-u8",
+        "lessonId": "c4-e-u8-l1",
+        "sentence": "Mr. Rakib Ahmed has a ________ shop in the village market.",
+        "answer": "grocery",
         "marks": 1
       },
       {
         "id": "c4e-f24",
-        "chapterId": "c4-e-u12",
-        "lessonId": "c4-e-u12-l1",
-        "sentence": "Before leaving, we politely say 'See you ____.'",
-        "answer": "later",
+        "chapterId": "c4-e-u8",
+        "lessonId": "c4-e-u8-l2",
+        "sentence": "Together we make a family, a happy – happy ________.",
+        "answer": "family",
         "marks": 1
       },
       {
         "id": "c4e-f25",
-        "chapterId": "c4-e-u13",
-        "lessonId": "c4-e-u13-l1",
-        "sentence": "Rajib and his friends planned to visit the ____ fair.",
-        "answer": "book",
+        "chapterId": "c4-e-u9",
+        "lessonId": "c4-e-u9-l1",
+        "sentence": "To plant a tree in your garden, you need to ________ the soil with a spade.",
+        "answer": "dig",
         "marks": 1
       },
       {
         "id": "c4e-f26",
-        "chapterId": "c4-e-u13",
-        "lessonId": "c4-e-u13-l1",
-        "sentence": "____, they met at the gate; finally, they returned home.",
-        "answer": "First",
+        "chapterId": "c4-e-u9",
+        "lessonId": "c4-e-u9-l1",
+        "sentence": "The plural form of \"leaf\" is ________.",
+        "answer": "leaves",
         "marks": 1
       },
       {
         "id": "c4e-f27",
-        "chapterId": "c4-e-u14",
-        "lessonId": "c4-e-u14-l1",
-        "sentence": "Plastic waste on school grounds hurts the ____.",
-        "answer": "Earth",
+        "chapterId": "c4-e-u9",
+        "lessonId": "c4-e-u9-l2",
+        "sentence": "The simple past form of \"buy\" is ________.",
+        "answer": "bought",
         "marks": 1
       },
       {
         "id": "c4e-f28",
-        "chapterId": "c4-e-u14",
-        "lessonId": "c4-e-u14-l1",
-        "sentence": "Cutting down trees makes the soil ____ and bare.",
-        "answer": "sore",
+        "chapterId": "c4-e-u10",
+        "lessonId": "c4-e-u10-l1",
+        "sentence": "Mamun grows tomatoes, beans, and ________ in his garden.",
+        "answer": "cucumbers",
         "marks": 1
       },
       {
         "id": "c4e-f29",
-        "chapterId": "c4-e-u15",
-        "lessonId": "c4-e-u15-l1",
-        "sentence": "Black smoke from buses and factories causes ____ pollution.",
-        "answer": "air",
+        "chapterId": "c4-e-u10",
+        "lessonId": "c4-e-u10-l1",
+        "sentence": "Write the address and date at the top ________ side of the page.",
+        "answer": "right",
         "marks": 1
       },
       {
         "id": "c4e-f30",
-        "chapterId": "c4-e-u15",
-        "lessonId": "c4-e-u15-l1",
-        "sentence": "We should always throw rubbish into a ____.",
-        "answer": "dustbin",
+        "chapterId": "c4-e-u10",
+        "lessonId": "c4-e-u10-l2",
+        "sentence": "Hasib Ahmed lives in South Garjantali, Ramgarh, ________.",
+        "answer": "Khagrachari",
         "marks": 1
       },
       {
         "id": "c4e-f31",
-        "chapterId": "c4-e-u16",
-        "lessonId": "c4-e-u16-l1",
-        "sentence": "Mount ____ is the highest mountain peak in the world.",
-        "answer": "Everest",
+        "chapterId": "c4-e-u11",
+        "lessonId": "c4-e-u11-l1",
+        "sentence": "Tarek wrote a letter to ________ about his Gazipur Safari Park visit.",
+        "answer": "Salma",
         "marks": 1
       },
       {
         "id": "c4e-f32",
-        "chapterId": "c4-e-u16",
-        "lessonId": "c4-e-u16-l1",
-        "sentence": "The popular festival celebrated in Nepal is called ____.",
-        "answer": "Dashain",
+        "chapterId": "c4-e-u11",
+        "lessonId": "c4-e-u11-l1",
+        "sentence": "They spotted ________ relaxing on the grass inside the park.",
+        "answer": "lions",
         "marks": 1
       },
       {
         "id": "c4e-f33",
-        "chapterId": "c4-e-u17",
-        "lessonId": "c4-e-u17-l1",
-        "sentence": "Old palaces and colourful ____ attract tourists to Kathmandu.",
-        "answer": "temples",
+        "chapterId": "c4-e-u11",
+        "lessonId": "c4-e-u11-l2",
+        "sentence": "They ________ (buy) a toy from the fair. [Present Perfect]",
+        "answer": "have bought",
         "marks": 1
       },
       {
         "id": "c4e-f34",
-        "chapterId": "c4-e-u17",
-        "lessonId": "c4-e-u17-l1",
-        "sentence": "Phewa ____ in Pokhara offers scenic views of mountains.",
-        "answer": "Lake",
+        "chapterId": "c4-e-u12",
+        "lessonId": "c4-e-u12-l1",
+        "sentence": "________ and Rajib found Biplob sitting alone in the playground.",
+        "answer": "Rubel",
         "marks": 1
       },
       {
         "id": "c4e-f35",
-        "chapterId": "c4-e-u18",
-        "lessonId": "c4-e-u18-l1",
-        "sentence": "Abid felt sad when he saw poor people living on the ____.",
-        "answer": "streets",
+        "chapterId": "c4-e-u12",
+        "lessonId": "c4-e-u12-l2",
+        "sentence": "Anika and Parvin show ________ how to pass the football.",
+        "answer": "Nipa",
         "marks": 1
       },
       {
         "id": "c4e-f36",
+        "chapterId": "c4-e-u12",
+        "lessonId": "c4-e-u12-l2",
+        "sentence": "\"See you tomorrow\" is an expression for ________ a conversation.",
+        "answer": "ending",
+        "marks": 1
+      },
+      {
+        "id": "c4e-f37",
+        "chapterId": "c4-e-u13",
+        "lessonId": "c4-e-u13-l1",
+        "sentence": "________, they will sit together and have some snacks.",
+        "answer": "After that",
+        "marks": 1
+      },
+      {
+        "id": "c4e-f38",
+        "chapterId": "c4-e-u13",
+        "lessonId": "c4-e-u13-l1",
+        "sentence": "________, in the evening, they will leave the fairground.",
+        "answer": "Finally",
+        "marks": 1
+      },
+      {
+        "id": "c4e-f39",
+        "chapterId": "c4-e-u13",
+        "lessonId": "c4-e-u13-l2",
+        "sentence": "Kaniz Fatema reads at ________ Government Primary School in Section A.",
+        "answer": "Rampura",
+        "marks": 1
+      },
+      {
+        "id": "c4e-f40",
+        "chapterId": "c4-e-u14",
+        "lessonId": "c4-e-u14-l1",
+        "sentence": "The birds aren’t seen near, the flowers get ________.",
+        "answer": "fade",
+        "marks": 1
+      },
+      {
+        "id": "c4e-f41",
+        "chapterId": "c4-e-u14",
+        "lessonId": "c4-e-u14-l1",
+        "sentence": "Let's love our earth, both ________ and sea.",
+        "answer": "land",
+        "marks": 1
+      },
+      {
+        "id": "c4e-f42",
+        "chapterId": "c4-e-u14",
+        "lessonId": "c4-e-u14-l2",
+        "sentence": "In \"Tears of the Earth\", ________ rhymes with sight.",
+        "answer": "right",
+        "marks": 1
+      },
+      {
+        "id": "c4e-f43",
+        "chapterId": "c4-e-u15",
+        "lessonId": "c4-e-u15-l1",
+        "sentence": "Dirty water from ________ flows into the Buriganga.",
+        "answer": "drains",
+        "marks": 1
+      },
+      {
+        "id": "c4e-f44",
+        "chapterId": "c4-e-u15",
+        "lessonId": "c4-e-u15-l2",
+        "sentence": "Some people are ________ (throw) trashes on the ground.",
+        "answer": "throwing",
+        "marks": 1
+      },
+      {
+        "id": "c4e-f45",
+        "chapterId": "c4-e-u15",
+        "lessonId": "c4-e-u15-l2",
+        "sentence": "We are ________ (destroy) our environment day by day.",
+        "answer": "destroying",
+        "marks": 1
+      },
+      {
+        "id": "c4e-f46",
+        "chapterId": "c4-e-u16",
+        "lessonId": "c4-e-u16-l1",
+        "sentence": "Nepal has 1,310 mountains including Mount ________.",
+        "answer": "Everest",
+        "marks": 1
+      },
+      {
+        "id": "c4e-f47",
+        "chapterId": "c4-e-u16",
+        "lessonId": "c4-e-u16-l1",
+        "sentence": "________ is the capital of Nepal.",
+        "answer": "Kathmandu",
+        "marks": 1
+      },
+      {
+        "id": "c4e-f48",
+        "chapterId": "c4-e-u16",
+        "lessonId": "c4-e-u16-l2",
+        "sentence": "An ________ is a describing word that describes a noun or pronoun.",
+        "answer": "adjective",
+        "marks": 1
+      },
+      {
+        "id": "c4e-f49",
+        "chapterId": "c4-e-u17",
+        "lessonId": "c4-e-u17-l1",
+        "sentence": "Tenzing Norgay and Sir Edmund ________ climbed Mount Everest in 1953.",
+        "answer": "Hillary",
+        "marks": 1
+      },
+      {
+        "id": "c4e-f50",
+        "chapterId": "c4-e-u17",
+        "lessonId": "c4-e-u17-l1",
+        "sentence": "Chitwan National Park has elephants, rhinos and ________.",
+        "answer": "tigers",
+        "marks": 1
+      },
+      {
+        "id": "c4e-f51",
+        "chapterId": "c4-e-u17",
+        "lessonId": "c4-e-u17-l2",
+        "sentence": "Nawab Sir Salimullah lived in ________ Manzil in Dhaka.",
+        "answer": "Ahsan",
+        "marks": 1
+      },
+      {
+        "id": "c4e-f52",
         "chapterId": "c4-e-u18",
         "lessonId": "c4-e-u18-l1",
-        "sentence": "Our small acts of ____ can make a big difference.",
-        "answer": "kindness",
+        "sentence": "________ makes a difference.",
+        "answer": "Kindness",
+        "marks": 1
+      },
+      {
+        "id": "c4e-f53",
+        "chapterId": "c4-e-u18",
+        "lessonId": "c4-e-u18-l2",
+        "sentence": "When she helped the old woman, the jar turned into a ________ jar.",
+        "answer": "gold",
+        "marks": 1
+      },
+      {
+        "id": "c4e-f54",
+        "chapterId": "c4-e-u18",
+        "lessonId": "c4-e-u18-l2",
+        "sentence": "The boy ________ (help) his mother. [Past Continuous]",
+        "answer": "was helping",
         "marks": 1
       }
     ],
@@ -22681,171 +24169,324 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c4e-tf1",
         "chapterId": "c4-e-u1",
         "lessonId": "c4-e-u1-l1",
-        "statement": "Fariha lives in Safipur and enjoys playing with friends.",
+        "statement": "Shuvo is nine years old and likes to make kites.",
         "isTrue": true,
         "answer": "True",
         "marks": 1
       },
       {
         "id": "c4e-tf2",
-        "chapterId": "c4-e-u2",
-        "lessonId": "c4-e-u2-l1",
-        "statement": "'Wishing you a wonderful day' is an impolite phrase.",
+        "chapterId": "c4-e-u1",
+        "lessonId": "c4-e-u1-l2",
+        "statement": "We say \"Good evening\" before 12 noon.",
         "isTrue": false,
-        "answer": "False (It is a warm greeting/closing)",
+        "answer": "False (Good evening is used after sunset.)",
         "marks": 1
       },
       {
         "id": "c4e-tf3",
-        "chapterId": "c4-e-u3",
-        "lessonId": "c4-e-u3-l1",
-        "statement": "Every class takes turns leading the school assembly for one week.",
+        "chapterId": "c4-e-u2",
+        "lessonId": "c4-e-u2-l1",
+        "statement": "\"I wish you a good day\" is a line in the Good Morning Song.",
         "isTrue": true,
         "answer": "True",
         "marks": 1
       },
       {
         "id": "c4e-tf4",
-        "chapterId": "c4-e-u4",
-        "lessonId": "c4-e-u4-l1",
-        "statement": "Rahat wants to participate in the 100-metre race and long jump.",
+        "chapterId": "c4-e-u2",
+        "lessonId": "c4-e-u2-l2",
+        "statement": "We can say \"Have a nice day\" before closing a conversation.",
         "isTrue": true,
         "answer": "True",
         "marks": 1
       },
       {
         "id": "c4e-tf5",
-        "chapterId": "c4-e-u5",
-        "lessonId": "c4-e-u5-l1",
-        "statement": "Little doctors check eyesight and keep health records at school.",
-        "isTrue": true,
-        "answer": "True",
+        "chapterId": "c4-e-u3",
+        "lessonId": "c4-e-u3-l1",
+        "statement": "Every class at Azimia school leads the assembly for a whole month.",
+        "isTrue": false,
+        "answer": "False (For a week in turns.)",
         "marks": 1
       },
       {
         "id": "c4e-tf6",
-        "chapterId": "c4-e-u6",
-        "lessonId": "c4-e-u6-l1",
-        "statement": "The word 'garden' has only one syllable.",
-        "isTrue": false,
-        "answer": "False (gar-den has two syllables)",
-        "marks": 1
-      },
-      {
-        "id": "c4e-tf7",
-        "chapterId": "c4-e-u7",
-        "lessonId": "c4-e-u7-l1",
-        "statement": "Students should play outdoor games late at midnight.",
-        "isTrue": false,
-        "answer": "False (Children play in the afternoon and sleep at night)",
-        "marks": 1
-      },
-      {
-        "id": "c4e-tf8",
-        "chapterId": "c4-e-u8",
-        "lessonId": "c4-e-u8-l1",
-        "statement": "Mrs. Nasrin Ahmed is Rahat's mother and is 34 years old.",
+        "chapterId": "c4-e-u3",
+        "lessonId": "c4-e-u3-l2",
+        "statement": "We use \"in\" before a large place name like Mymensingh or Gazipur.",
         "isTrue": true,
         "answer": "True",
         "marks": 1
       },
       {
+        "id": "c4e-tf7",
+        "chapterId": "c4-e-u4",
+        "lessonId": "c4-e-u4-l1",
+        "statement": "Ripa is participating in skipping on Annual Sports Day.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c4e-tf8",
+        "chapterId": "c4-e-u4",
+        "lessonId": "c4-e-u4-l2",
+        "statement": "\"I'm\" is the short form of \"I have\".",
+        "isTrue": false,
+        "answer": "False (\"I'm\" is the short form of \"I am\".)",
+        "marks": 1
+      },
+      {
         "id": "c4e-tf9",
-        "chapterId": "c4-e-u9",
-        "lessonId": "c4-e-u9-l1",
-        "statement": "We use a spade and watering pot for gardening.",
+        "chapterId": "c4-e-u5",
+        "lessonId": "c4-e-u5-l1",
+        "statement": "Students should take deworming tablets after a meal.",
         "isTrue": true,
         "answer": "True",
         "marks": 1
       },
       {
         "id": "c4e-tf10",
-        "chapterId": "c4-e-u10",
-        "lessonId": "c4-e-u10-l1",
-        "statement": "Mamun wrote a letter to his friend Hasib.",
+        "chapterId": "c4-e-u5",
+        "lessonId": "c4-e-u5-l2",
+        "statement": "Usually, we use \"can\" for a known person and \"could\" for an unknown person in polite requests.",
         "isTrue": true,
         "answer": "True",
         "marks": 1
       },
       {
         "id": "c4e-tf11",
-        "chapterId": "c4-e-u11",
-        "lessonId": "c4-e-u11-l1",
-        "statement": "Shat Gambuj Mosque in Bagerhat was built by Khan Jahan Ali.",
+        "chapterId": "c4-e-u6",
+        "lessonId": "c4-e-u6-l1",
+        "statement": "The word \"pencil\" is divided into two syllables: pen-cil.",
         "isTrue": true,
         "answer": "True",
         "marks": 1
       },
       {
         "id": "c4e-tf12",
-        "chapterId": "c4-e-u12",
-        "lessonId": "c4-e-u12-l1",
-        "statement": "Good friends should be polite, honest, and helpful.",
-        "isTrue": true,
-        "answer": "True",
+        "chapterId": "c4-e-u6",
+        "lessonId": "c4-e-u6-l2",
+        "statement": "The ordinal number for 12 is \"twelveth\".",
+        "isTrue": false,
+        "answer": "False (The correct spelling is \"twelfth\".)",
         "marks": 1
       },
       {
         "id": "c4e-tf13",
-        "chapterId": "c4-e-u13",
-        "lessonId": "c4-e-u13-l1",
-        "statement": "Rajib used sequence words like First, Next, Then, Finally.",
+        "chapterId": "c4-e-u7",
+        "lessonId": "c4-e-u7-l1",
+        "statement": "Jerin’s Friday cleanliness campaign ends by 12.30 p.m.",
         "isTrue": true,
         "answer": "True",
         "marks": 1
       },
       {
         "id": "c4e-tf14",
-        "chapterId": "c4-e-u14",
-        "lessonId": "c4-e-u14-l1",
-        "statement": "The poem 'Tears of the Earth' teaches us to care for nature.",
+        "chapterId": "c4-e-u7",
+        "lessonId": "c4-e-u7-l2",
+        "statement": "Ten o’clock at night is written as 10.00 a.m.",
+        "isTrue": false,
+        "answer": "False (10.00 p.m.)",
+        "marks": 1
+      },
+      {
+        "id": "c4e-tf15",
+        "chapterId": "c4-e-u8",
+        "lessonId": "c4-e-u8-l1",
+        "statement": "Rahat and Rita’s grandmother Mrs. Razia Ahmed is 64 years old.",
         "isTrue": true,
         "answer": "True",
         "marks": 1
       },
       {
-        "id": "c4e-tf15",
-        "chapterId": "c4-e-u15",
-        "lessonId": "c4-e-u15-l1",
-        "statement": "Loud car and bus horns cause air pollution.",
-        "isTrue": false,
-        "answer": "False (Loud horns cause sound pollution)",
-        "marks": 1
-      },
-      {
         "id": "c4e-tf16",
-        "chapterId": "c4-e-u15",
-        "lessonId": "c4-e-u15-l1",
-        "statement": "Throwing waste into rivers causes water pollution.",
+        "chapterId": "c4-e-u8",
+        "lessonId": "c4-e-u8-l2",
+        "statement": "Personal pronouns like \"they\" replace plural nouns such as \"Rita and Sumi\".",
         "isTrue": true,
         "answer": "True",
         "marks": 1
       },
       {
         "id": "c4e-tf17",
-        "chapterId": "c4-e-u16",
-        "lessonId": "c4-e-u16-l1",
-        "statement": "Zarin travelled to Nepal with her parents.",
+        "chapterId": "c4-e-u9",
+        "lessonId": "c4-e-u9-l1",
+        "statement": "The plural form of \"nursery\" is \"nurseries\".",
         "isTrue": true,
         "answer": "True",
         "marks": 1
       },
       {
         "id": "c4e-tf18",
-        "chapterId": "c4-e-u17",
-        "lessonId": "c4-e-u17-l1",
-        "statement": "Chitwan National Park in Nepal has rhinos, elephants, and tigers.",
+        "chapterId": "c4-e-u9",
+        "lessonId": "c4-e-u9-l2",
+        "statement": "Monir watered his garden regularly and all his plants grew quickly.",
+        "isTrue": false,
+        "answer": "False (Monir watered irregularly.)",
+        "marks": 1
+      },
+      {
+        "id": "c4e-tf19",
+        "chapterId": "c4-e-u10",
+        "lessonId": "c4-e-u10-l1",
+        "statement": "Mamun begins his letter to Hasib with the salutation \"Dear Hasib,\".",
         "isTrue": true,
         "answer": "True",
         "marks": 1
       },
       {
-        "id": "c4e-tf19",
+        "id": "c4e-tf20",
+        "chapterId": "c4-e-u10",
+        "lessonId": "c4-e-u10-l2",
+        "statement": "Mamun writes his address and date at the top left side of the letter page.",
+        "isTrue": false,
+        "answer": "False (Sender address and date go on the top right side.)",
+        "marks": 1
+      },
+      {
+        "id": "c4e-tf21",
+        "chapterId": "c4-e-u11",
+        "lessonId": "c4-e-u11-l1",
+        "statement": "Tarek wrote an article and made a photo album after visiting Gazipur Safari Park.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c4e-tf22",
+        "chapterId": "c4-e-u11",
+        "lessonId": "c4-e-u11-l2",
+        "statement": "Present Perfect Tense uses the past participle form of the verb after have/has.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c4e-tf23",
+        "chapterId": "c4-e-u12",
+        "lessonId": "c4-e-u12-l1",
+        "statement": "Rubel and Rajib welcomed Biplob warmly and taught him football tricks.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c4e-tf24",
+        "chapterId": "c4-e-u12",
+        "lessonId": "c4-e-u12-l2",
+        "statement": "\"Let's do it!\" is an expression for showing positivity.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c4e-tf25",
+        "chapterId": "c4-e-u13",
+        "lessonId": "c4-e-u13-l1",
+        "statement": "In Unit 13, Biplob filled out a library membership form for Mirpur Government Primary School.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c4e-tf26",
+        "chapterId": "c4-e-u13",
+        "lessonId": "c4-e-u13-l2",
+        "statement": "Kaniz Fatema’s roll number is 12 in Section A.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c4e-tf27",
+        "chapterId": "c4-e-u14",
+        "lessonId": "c4-e-u14-l1",
+        "statement": "The poem \"Tears of the Earth\" was written by Abdullah Al-Mamun.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c4e-tf28",
+        "chapterId": "c4-e-u14",
+        "lessonId": "c4-e-u14-l2",
+        "statement": "In \"Tears of the Earth\", \"pain\" rhymes with \"fade\".",
+        "isTrue": false,
+        "answer": "False (\"pain\" rhymes with \"rain\"; \"fade\" rhymes with \"shade\".)",
+        "marks": 1
+      },
+      {
+        "id": "c4e-tf29",
+        "chapterId": "c4-e-u15",
+        "lessonId": "c4-e-u15-l1",
+        "statement": "Vehicles honking loudly cause sound pollution.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c4e-tf30",
+        "chapterId": "c4-e-u15",
+        "lessonId": "c4-e-u15-l2",
+        "statement": "Present Continuous Tense talks about past events that finished last week.",
+        "isTrue": false,
+        "answer": "False (It talks about actions happening now.)",
+        "marks": 1
+      },
+      {
+        "id": "c4e-tf31",
+        "chapterId": "c4-e-u16",
+        "lessonId": "c4-e-u16-l1",
+        "statement": "Biraj Thapa told Zarin that Dashain lasts for 15 days.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c4e-tf32",
+        "chapterId": "c4-e-u16",
+        "lessonId": "c4-e-u16-l2",
+        "statement": "A Wh-question can be answered simply with \"Yes\" or \"No\".",
+        "isTrue": false,
+        "answer": "False (A Wh-question requires relevant information; Yes/No questions take Yes or No.)",
+        "marks": 1
+      },
+      {
+        "id": "c4e-tf33",
+        "chapterId": "c4-e-u17",
+        "lessonId": "c4-e-u17-l1",
+        "statement": "Mount Everest is the highest mountain in the world.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c4e-tf34",
+        "chapterId": "c4-e-u17",
+        "lessonId": "c4-e-u17-l2",
+        "statement": "Every sentence begins with a small letter.",
+        "isTrue": false,
+        "answer": "False (Every sentence starts with a capital letter.)",
+        "marks": 1
+      },
+      {
+        "id": "c4e-tf35",
         "chapterId": "c4-e-u18",
         "lessonId": "c4-e-u18-l1",
-        "statement": "Kindness cannot help bring joy to needy people.",
-        "isTrue": false,
-        "answer": "False (Kindness makes a wonderful difference)",
+        "statement": "Abid and Neelima plan to collect food and clothes and make posters to help people in need.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c4e-tf36",
+        "chapterId": "c4-e-u18",
+        "lessonId": "c4-e-u18-l2",
+        "statement": "At the end of \"Kindness Shines\", the jar turns into a diamond jar full of shining gems.",
+        "isTrue": true,
+        "answer": "True",
         "marks": 1
       }
     ],
@@ -22855,161 +24496,485 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "chapterId": "c4-e-u1",
         "lessonId": "c4-e-u1-l1",
         "left": [
-          "(a) Fariha",
-          "(b) Shuvo",
-          "(c) Razib",
-          "(d) Rahat",
-          "(e) Ripa"
+          "(a) Nasima Begum",
+          "(b) Fariha",
+          "(c) Shuvo",
+          "(d) Good afternoon",
+          "(e) Good evening"
         ],
         "right": [
-          "(1) Goes to Azimia Primary School",
-          "(2) Likes skipping with rope",
-          "(3) Lives in Safipur",
-          "(4) Likes making kites",
-          "(5) Runs 100-metre race"
+          "(1) 9 years old, likes making kites",
+          "(2) Greeting used after 2 p.m.",
+          "(3) Greeting used after sunset",
+          "(4) English teacher of Class 4",
+          "(5) Lives in Safipur"
         ],
         "marks": 5,
         "answers": [
-          "(a) Fariha — (3) Lives in Safipur",
-          "(b) Shuvo — (4) Likes making kites",
-          "(c) Razib — (1) Goes to Azimia Primary School",
-          "(d) Rahat — (5) Runs 100-metre race",
-          "(e) Ripa — (2) Likes skipping with rope"
+          "(a) Nasima Begum — (4) English teacher of Class 4",
+          "(b) Fariha — (5) Lives in Safipur",
+          "(c) Shuvo — (1) 9 years old, likes making kites",
+          "(d) Good afternoon — (2) Greeting used after 2 p.m.",
+          "(e) Good evening — (3) Greeting used after sunset"
         ]
       },
       {
         "id": "c4e-mat2",
-        "chapterId": "c4-e-u5",
-        "lessonId": "c4-e-u5-l1",
+        "chapterId": "c4-e-u2",
+        "lessonId": "c4-e-u2-l1",
         "left": [
-          "(a) Aliya",
-          "(b) Eye chart",
-          "(c) Spade",
-          "(d) Watering pot",
-          "(e) Cow dung"
+          "(a) Good morning!",
+          "(b) How are you today?",
+          "(c) Have a great day",
+          "(d) Wishing you a wonderful day",
+          "(e) Hurrah!"
         ],
         "right": [
-          "(1) Tests pupils' eyesight",
-          "(2) Waters young plants",
-          "(3) Makes soil fertile",
-          "(4) Checks height & temperature",
-          "(5) Digs garden soil"
+          "(1) Closing wish in a dialogue",
+          "(2) Polite way to wish a friend well",
+          "(3) Joyful exclamation in the song",
+          "(4) Opening classroom greeting",
+          "(5) Question answered with I'm fine"
         ],
         "marks": 5,
         "answers": [
-          "(a) Aliya — (4) Checks height & temperature",
-          "(b) Eye chart — (1) Tests pupils' eyesight",
-          "(c) Spade — (5) Digs garden soil",
-          "(d) Watering pot — (2) Waters young plants",
-          "(e) Cow dung — (3) Makes soil fertile"
+          "(a) Good morning! — (4) Opening classroom greeting",
+          "(b) How are you today? — (5) Question answered with I'm fine",
+          "(c) Have a great day — (1) Closing wish in a dialogue",
+          "(d) Wishing you a wonderful day — (2) Polite way to wish a friend well",
+          "(e) Hurrah! — (3) Joyful exclamation in the song"
         ]
       },
       {
         "id": "c4e-mat3",
-        "chapterId": "c4-e-u8",
-        "lessonId": "c4-e-u8-l1",
+        "chapterId": "c4-e-u3",
+        "lessonId": "c4-e-u3-l1",
         "left": [
-          "(a) Rita",
-          "(b) Rakib Ahmed",
-          "(c) Nasrin Ahmed",
-          "(d) Amir Ahmed",
-          "(e) Mamun"
+          "(a) Razib",
+          "(b) Azimia Primary School",
+          "(c) National anthem",
+          "(d) at 5 p.m.",
+          "(e) in Gazipur"
         ],
         "right": [
-          "(1) 34 years old mother",
-          "(2) Wrote letter to Hasib",
-          "(3) Seven years old sister",
-          "(4) Runs a grocery shop",
-          "(5) Grandfather of Rahat"
+          "(1) Sung in the school field",
+          "(2) Exact time using preposition at",
+          "(3) Large place using preposition in",
+          "(4) Class 4 student in Chandpur",
+          "(5) Starts with morning assembly"
         ],
         "marks": 5,
         "answers": [
-          "(a) Rita — (3) Seven years old sister",
-          "(b) Rakib Ahmed — (4) Runs a grocery shop",
-          "(c) Nasrin Ahmed — (1) 34 years old mother",
-          "(d) Amir Ahmed — (5) Grandfather of Rahat",
-          "(e) Mamun — (2) Wrote letter to Hasib"
+          "(a) Razib — (4) Class 4 student in Chandpur",
+          "(b) Azimia Primary School — (5) Starts with morning assembly",
+          "(c) National anthem — (1) Sung in the school field",
+          "(d) at 5 p.m. — (2) Exact time using preposition at",
+          "(e) in Gazipur — (3) Large place using preposition in"
         ]
       },
       {
         "id": "c4e-mat4",
-        "chapterId": "c4-e-u11",
-        "lessonId": "c4-e-u11-l1",
+        "chapterId": "c4-e-u4",
+        "lessonId": "c4-e-u4-l1",
         "left": [
-          "(a) Savar",
-          "(b) Bagerhat",
-          "(c) Sylhet",
-          "(d) Cox's Bazar",
-          "(e) Pokhara"
+          "(a) Rahat",
+          "(b) Ripa",
+          "(c) Wish you good luck",
+          "(d) I'm",
+          "(e) We've"
         ],
         "right": [
-          "(1) Shat Gambuj Mosque",
-          "(2) Longest natural sea beach",
-          "(3) Phewa Lake in Nepal",
-          "(4) National Martyrs' Memorial",
-          "(5) Green tea gardens"
+          "(1) Expression encouraging a friend",
+          "(2) Short form of I am",
+          "(3) Short form of We have",
+          "(4) Joins 100-metre race and long jump",
+          "(5) Likes to participate in skipping"
         ],
         "marks": 5,
         "answers": [
-          "(a) Savar — (4) National Martyrs' Memorial",
-          "(b) Bagerhat — (1) Shat Gambuj Mosque",
-          "(c) Sylhet — (5) Green tea gardens",
-          "(d) Cox's Bazar — (2) Longest natural sea beach",
-          "(e) Pokhara — (3) Phewa Lake in Nepal"
+          "(a) Rahat — (4) Joins 100-metre race and long jump",
+          "(b) Ripa — (5) Likes to participate in skipping",
+          "(c) Wish you good luck — (1) Expression encouraging a friend",
+          "(d) I'm — (2) Short form of I am",
+          "(e) We've — (3) Short form of We have"
         ]
       },
       {
         "id": "c4e-mat5",
-        "chapterId": "c4-e-u15",
-        "lessonId": "c4-e-u15-l1",
+        "chapterId": "c4-e-u5",
+        "lessonId": "c4-e-u5-l1",
         "left": [
-          "(a) Black smoke",
-          "(b) Garbage in river",
-          "(c) Loud vehicle horns",
-          "(d) Planting trees",
-          "(e) Kindness"
+          "(a) Aliya",
+          "(b) Deworming tablets",
+          "(c) Oral saline",
+          "(d) 12 hours",
+          "(e) an elephant"
         ],
         "right": [
-          "(1) Sound pollution",
-          "(2) Brings joy to others",
-          "(3) Air pollution",
-          "(4) Water pollution",
-          "(5) Heals the Earth"
+          "(1) Half litre water, pinch of salt, handful sugar",
+          "(2) Time limit to finish oral saline",
+          "(3) Vowel-starting noun using article an",
+          "(4) Little doctor measuring height and weight",
+          "(5) Taken after a meal"
         ],
         "marks": 5,
         "answers": [
-          "(a) Black smoke — (3) Air pollution",
-          "(b) Garbage in river — (4) Water pollution",
-          "(c) Loud vehicle horns — (1) Sound pollution",
-          "(d) Planting trees — (5) Heals the Earth",
-          "(e) Kindness — (2) Brings joy to others"
+          "(a) Aliya — (4) Little doctor measuring height and weight",
+          "(b) Deworming tablets — (5) Taken after a meal",
+          "(c) Oral saline — (1) Half litre water, pinch of salt, handful sugar",
+          "(d) 12 hours — (2) Time limit to finish oral saline",
+          "(e) an elephant — (3) Vowel-starting noun using article an"
         ]
       },
       {
         "id": "c4e-mat6",
+        "chapterId": "c4-e-u6",
+        "lessonId": "c4-e-u6-l1",
+        "left": [
+          "(a) Riad",
+          "(b) 550 people",
+          "(c) 1000 taka",
+          "(d) 12th / twelfth",
+          "(e) tea-cher"
+        ],
+        "right": [
+          "(1) Price paid for his son’s shoes",
+          "(2) Ordinal form for twelve",
+          "(3) Word divided into two syllables",
+          "(4) Honest jute factory worker",
+          "(5) Work in the jute factory"
+        ],
+        "marks": 5,
+        "answers": [
+          "(a) Riad — (4) Honest jute factory worker",
+          "(b) 550 people — (5) Work in the jute factory",
+          "(c) 1000 taka — (1) Price paid for his son’s shoes",
+          "(d) 12th / twelfth — (2) Ordinal form for twelve",
+          "(e) tea-cher — (3) Word divided into two syllables"
+        ]
+      },
+      {
+        "id": "c4e-mat7",
+        "chapterId": "c4-e-u7",
+        "lessonId": "c4-e-u7-l1",
+        "left": [
+          "(a) 9.00 a.m.",
+          "(b) 10.00 a.m.",
+          "(c) 12.30 p.m.",
+          "(d) a.m.",
+          "(e) p.m."
+        ],
+        "right": [
+          "(1) When the cleanliness programme ends",
+          "(2) Ante meridiem (midnight to 11:59 midday)",
+          "(3) Post meridiem (noon to midnight)",
+          "(4) Time for Bangla class and Friday campaign start",
+          "(5) Art and Craft class time"
+        ],
+        "marks": 5,
+        "answers": [
+          "(a) 9.00 a.m. — (4) Time for Bangla class and Friday campaign start",
+          "(b) 10.00 a.m. — (5) Art and Craft class time",
+          "(c) 12.30 p.m. — (1) When the cleanliness programme ends",
+          "(d) a.m. — (2) Ante meridiem (midnight to 11:59 midday)",
+          "(e) p.m. — (3) Post meridiem (noon to midnight)"
+        ]
+      },
+      {
+        "id": "c4e-mat8",
+        "chapterId": "c4-e-u8",
+        "lessonId": "c4-e-u8-l1",
+        "left": [
+          "(a) parents",
+          "(b) uncle",
+          "(c) grandchildren",
+          "(d) grandparents",
+          "(e) cousin"
+        ],
+        "right": [
+          "(1) children of one's son or daughter",
+          "(2) father and mother of our parents",
+          "(3) children of our uncle or aunt",
+          "(4) father and mother",
+          "(5) brother of our father or mother"
+        ],
+        "marks": 5,
+        "answers": [
+          "(a) parents — (4) father and mother",
+          "(b) uncle — (5) brother of our father or mother",
+          "(c) grandchildren — (1) children of one's son or daughter",
+          "(d) grandparents — (2) father and mother of our parents",
+          "(e) cousin — (3) children of our uncle or aunt"
+        ]
+      },
+      {
+        "id": "c4e-mat9",
+        "chapterId": "c4-e-u9",
+        "lessonId": "c4-e-u9-l1",
+        "left": [
+          "(a) Rina",
+          "(b) spade",
+          "(c) nursery",
+          "(d) in front",
+          "(e) bought"
+        ],
+        "right": [
+          "(1) Place to buy flower plants",
+          "(2) Opposite of behind",
+          "(3) Simple past form of buy",
+          "(4) Watered plants every morning",
+          "(5) Tool used to dig the soil"
+        ],
+        "marks": 5,
+        "answers": [
+          "(a) Rina — (4) Watered plants every morning",
+          "(b) spade — (5) Tool used to dig the soil",
+          "(c) nursery — (1) Place to buy flower plants",
+          "(d) in front — (2) Opposite of behind",
+          "(e) bought — (3) Simple past form of buy"
+        ]
+      },
+      {
+        "id": "c4e-mat10",
+        "chapterId": "c4-e-u10",
+        "lessonId": "c4-e-u10-l1",
+        "left": [
+          "(a) Mamun",
+          "(b) Hasib Ahmed",
+          "(c) Dear Hasib,",
+          "(d) Body paragraph",
+          "(e) Top right side"
+        ],
+        "right": [
+          "(1) Salutation of the letter",
+          "(2) Details about vegetable garden",
+          "(3) Place for address and date",
+          "(4) Sender living in Aftabnagar, Dhaka",
+          "(5) Friend living in Ramgarh, Khagrachari"
+        ],
+        "marks": 5,
+        "answers": [
+          "(a) Mamun — (4) Sender living in Aftabnagar, Dhaka",
+          "(b) Hasib Ahmed — (5) Friend living in Ramgarh, Khagrachari",
+          "(c) Dear Hasib, — (1) Salutation of the letter",
+          "(d) Body paragraph — (2) Details about vegetable garden",
+          "(e) Top right side — (3) Place for address and date"
+        ]
+      },
+      {
+        "id": "c4e-mat11",
+        "chapterId": "c4-e-u11",
+        "lessonId": "c4-e-u11-l1",
+        "left": [
+          "(a) Tarek",
+          "(b) Safari Park",
+          "(c) Lions",
+          "(d) Elephants",
+          "(e) have visited"
+        ],
+        "right": [
+          "(1) Spotted relaxing on the grass",
+          "(2) Spraying water with their trunks",
+          "(3) Present Perfect verb form",
+          "(4) Wrote to Salma about his trip",
+          "(5) Located in Gazipur"
+        ],
+        "marks": 5,
+        "answers": [
+          "(a) Tarek — (4) Wrote to Salma about his trip",
+          "(b) Safari Park — (5) Located in Gazipur",
+          "(c) Lions — (1) Spotted relaxing on the grass",
+          "(d) Elephants — (2) Spraying water with their trunks",
+          "(e) have visited — (3) Present Perfect verb form"
+        ]
+      },
+      {
+        "id": "c4e-mat12",
+        "chapterId": "c4-e-u12",
+        "lessonId": "c4-e-u12-l1",
+        "left": [
+          "(a) Rubel & Rajib",
+          "(b) Biplob",
+          "(c) Would you like to...",
+          "(d) Sounds good!",
+          "(e) See you tomorrow."
+        ],
+        "right": [
+          "(1) Expression for suggesting a plan",
+          "(2) Expression for agreeing warmly",
+          "(3) Polite way to end a conversation",
+          "(4) Invited Biplob to play football",
+          "(5) New boy sitting in the playground corner"
+        ],
+        "marks": 5,
+        "answers": [
+          "(a) Rubel & Rajib — (4) Invited Biplob to play football",
+          "(b) Biplob — (5) New boy sitting in the playground corner",
+          "(c) Would you like to... — (1) Expression for suggesting a plan",
+          "(d) Sounds good! — (2) Expression for agreeing warmly",
+          "(e) See you tomorrow. — (3) Polite way to end a conversation"
+        ]
+      },
+      {
+        "id": "c4e-mat13",
+        "chapterId": "c4-e-u13",
+        "lessonId": "c4-e-u13-l1",
+        "left": [
+          "(a) First",
+          "(b) Next",
+          "(c) After that",
+          "(d) Finally",
+          "(e) Kaniz Fatema"
+        ],
+        "right": [
+          "(1) Sit together and have some snacks",
+          "(2) Leave the fairground in the evening",
+          "(3) Applicant for Junior English Olympiad",
+          "(4) Meet at the park on Saturday morning",
+          "(5) Go straight to the fairground"
+        ],
+        "marks": 5,
+        "answers": [
+          "(a) First — (4) Meet at the park on Saturday morning",
+          "(b) Next — (5) Go straight to the fairground",
+          "(c) After that — (1) Sit together and have some snacks",
+          "(d) Finally — (2) Leave the fairground in the evening",
+          "(e) Kaniz Fatema — (3) Applicant for Junior English Olympiad"
+        ]
+      },
+      {
+        "id": "c4e-mat14",
+        "chapterId": "c4-e-u14",
+        "lessonId": "c4-e-u14-l1",
+        "left": [
+          "(a) hide",
+          "(b) sore",
+          "(c) fade",
+          "(d) heavy",
+          "(e) effort"
+        ],
+        "right": [
+          "(1) becoming less bright",
+          "(2) something having a lot of weight",
+          "(3) trying hard to do something",
+          "(4) keeping something secret",
+          "(5) painful or hurting"
+        ],
+        "marks": 5,
+        "answers": [
+          "(a) hide — (4) keeping something secret",
+          "(b) sore — (5) painful or hurting",
+          "(c) fade — (1) becoming less bright",
+          "(d) heavy — (2) something having a lot of weight",
+          "(e) effort — (3) trying hard to do something"
+        ]
+      },
+      {
+        "id": "c4e-mat15",
+        "chapterId": "c4-e-u15",
+        "lessonId": "c4-e-u15-l1",
+        "left": [
+          "(a) Nusair & Samin",
+          "(b) Buriganga",
+          "(c) Black smoke",
+          "(d) Loud horns",
+          "(e) is polluting"
+        ],
+        "right": [
+          "(1) Pollutes the air from cars and buses",
+          "(2) Hurt ears and cause sound pollution",
+          "(3) Present Continuous verb form",
+          "(4) Study at Armanitola Govt. Primary School",
+          "(5) River turning black from waste and drains"
+        ],
+        "marks": 5,
+        "answers": [
+          "(a) Nusair & Samin — (4) Study at Armanitola Govt. Primary School",
+          "(b) Buriganga — (5) River turning black from waste and drains",
+          "(c) Black smoke — (1) Pollutes the air from cars and buses",
+          "(d) Loud horns — (2) Hurt ears and cause sound pollution",
+          "(e) is polluting — (3) Present Continuous verb form"
+        ]
+      },
+      {
+        "id": "c4e-mat16",
+        "chapterId": "c4-e-u16",
+        "lessonId": "c4-e-u16-l1",
+        "left": [
+          "(a) Zarin",
+          "(b) Biraj Thapa",
+          "(c) Kathmandu",
+          "(d) Dashain",
+          "(e) beautiful"
+        ],
+        "right": [
+          "(1) Capital city with old large temples",
+          "(2) 15-day favourite festival in Nepal",
+          "(3) Adjective describing a noun",
+          "(4) Visited Nepal with her parents",
+          "(5) Nepalese boy met at the airport"
+        ],
+        "marks": 5,
+        "answers": [
+          "(a) Zarin — (4) Visited Nepal with her parents",
+          "(b) Biraj Thapa — (5) Nepalese boy met at the airport",
+          "(c) Kathmandu — (1) Capital city with old large temples",
+          "(d) Dashain — (2) 15-day favourite festival in Nepal",
+          "(e) beautiful — (3) Adjective describing a noun"
+        ]
+      },
+      {
+        "id": "c4e-mat17",
         "chapterId": "c4-e-u17",
         "lessonId": "c4-e-u17-l1",
         "left": [
           "(a) Mount Everest",
-          "(b) Chitwan National Park",
-          "(c) Kathmandu",
-          "(d) Dashain",
-          "(e) Abid"
+          "(b) Phewa Lake",
+          "(c) Chitwan National Park",
+          "(d) Comma (,)",
+          "(e) Shat Gambuj Mosque"
         ],
         "right": [
-          "(1) Home to tigers and rhinos",
-          "(2) Popular festival of Nepal",
-          "(3) Cares for poor people",
-          "(4) Highest peak in the world",
-          "(5) Capital city of Nepal"
+          "(1) Home to elephants, rhinos, and tigers",
+          "(2) Separates items in a list",
+          "(3) Historical mosque in Bagerhat",
+          "(4) Climbed first in 1953 by Hillary & Tenzing",
+          "(5) Beautiful lake in Pokhara for boat rides"
         ],
         "marks": 5,
         "answers": [
-          "(a) Mount Everest — (4) Highest peak in the world",
-          "(b) Chitwan National Park — (1) Home to tigers and rhinos",
-          "(c) Kathmandu — (5) Capital city of Nepal",
-          "(d) Dashain — (2) Popular festival of Nepal",
-          "(e) Abid — (3) Cares for poor people"
+          "(a) Mount Everest — (4) Climbed first in 1953 by Hillary & Tenzing",
+          "(b) Phewa Lake — (5) Beautiful lake in Pokhara for boat rides",
+          "(c) Chitwan National Park — (1) Home to elephants, rhinos, and tigers",
+          "(d) Comma (,) — (2) Separates items in a list",
+          "(e) Shat Gambuj Mosque — (3) Historical mosque in Bagerhat"
+        ]
+      },
+      {
+        "id": "c4e-mat18",
+        "chapterId": "c4-e-u18",
+        "lessonId": "c4-e-u18-l2",
+        "left": [
+          "(a) woods",
+          "(b) spring",
+          "(c) sparkling",
+          "(d) gem",
+          "(e) quench"
+        ],
+        "right": [
+          "(1) shining brightly with flashes of light",
+          "(2) precious stones",
+          "(3) to fulfil thirst",
+          "(4) a large area covered with trees",
+          "(5) a place where water flows out from the ground"
+        ],
+        "marks": 5,
+        "answers": [
+          "(a) woods — (4) a large area covered with trees",
+          "(b) spring — (5) a place where water flows out from the ground",
+          "(c) sparkling — (1) shining brightly with flashes of light",
+          "(d) gem — (2) precious stones",
+          "(e) quench — (3) to fulfil thirst"
         ]
       }
     ],
@@ -23025,17 +24990,17 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
       {
         "id": "c4e-wm2",
         "chapterId": "c4-e-u1",
-        "lessonId": "c4-e-u1-l1",
-        "word": "Neighbour",
-        "meaning": "প্রতিবেশী",
+        "lessonId": "c4-e-u1-l2",
+        "word": "Greeting",
+        "meaning": "অভিবাদন / সম্ভাষণ",
         "marks": 1
       },
       {
         "id": "c4e-wm3",
-        "chapterId": "c4-e-u2",
-        "lessonId": "c4-e-u2-l1",
-        "word": "Wonderful",
-        "meaning": "চমৎকার",
+        "chapterId": "c4-e-u1",
+        "lessonId": "c4-e-u1-l1",
+        "word": "Hobby",
+        "meaning": "শখ",
         "marks": 1
       },
       {
@@ -23043,19 +25008,35 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "chapterId": "c4-e-u2",
         "lessonId": "c4-e-u2-l1",
         "word": "Cheerful",
-        "meaning": "প্রফুল্ল / আনন্দিত",
+        "meaning": "আনন্দিত / প্রফুল্ল",
         "marks": 1
       },
       {
         "id": "c4e-wm5",
-        "chapterId": "c4-e-u3",
-        "lessonId": "c4-e-u3-l1",
-        "word": "Assembly",
-        "meaning": "প্রাত্যহিক সমাবেশ",
+        "chapterId": "c4-e-u2",
+        "lessonId": "c4-e-u2-l2",
+        "word": "Wonderful",
+        "meaning": "চমৎকার / অসাধারণ",
         "marks": 1
       },
       {
         "id": "c4e-wm6",
+        "chapterId": "c4-e-u2",
+        "lessonId": "c4-e-u2-l2",
+        "word": "Enjoy",
+        "meaning": "উপভোগ করা",
+        "marks": 1
+      },
+      {
+        "id": "c4e-wm7",
+        "chapterId": "c4-e-u3",
+        "lessonId": "c4-e-u3-l1",
+        "word": "Assembly",
+        "meaning": "সমাবেশ",
+        "marks": 1
+      },
+      {
+        "id": "c4e-wm8",
         "chapterId": "c4-e-u3",
         "lessonId": "c4-e-u3-l1",
         "word": "Oath",
@@ -23063,15 +25044,23 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "marks": 1
       },
       {
-        "id": "c4e-wm7",
-        "chapterId": "c4-e-u4",
-        "lessonId": "c4-e-u4-l1",
-        "word": "Annual",
-        "meaning": "বার্ষিক",
+        "id": "c4e-wm9",
+        "chapterId": "c4-e-u3",
+        "lessonId": "c4-e-u3-l1",
+        "word": "Salute",
+        "meaning": "অভিবাদন / স্যালুট জানানো",
         "marks": 1
       },
       {
-        "id": "c4e-wm8",
+        "id": "c4e-wm10",
+        "chapterId": "c4-e-u4",
+        "lessonId": "c4-e-u4-l1",
+        "word": "Excited",
+        "meaning": "উত্তেজিত / আনন্দিত",
+        "marks": 1
+      },
+      {
+        "id": "c4e-wm11",
         "chapterId": "c4-e-u4",
         "lessonId": "c4-e-u4-l1",
         "word": "Participate",
@@ -23079,71 +25068,111 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "marks": 1
       },
       {
-        "id": "c4e-wm9",
-        "chapterId": "c4-e-u5",
-        "lessonId": "c4-e-u5-l1",
-        "word": "Temperature",
-        "meaning": "তাপমাত্রা",
-        "marks": 1
-      },
-      {
-        "id": "c4e-wm10",
-        "chapterId": "c4-e-u5",
-        "lessonId": "c4-e-u5-l1",
-        "word": "Weight",
-        "meaning": "ওজন",
-        "marks": 1
-      },
-      {
-        "id": "c4e-wm11",
-        "chapterId": "c4-e-u6",
-        "lessonId": "c4-e-u6-l1",
-        "word": "Syllable",
-        "meaning": "শব্দাংশ",
-        "marks": 1
-      },
-      {
         "id": "c4e-wm12",
-        "chapterId": "c4-e-u6",
-        "lessonId": "c4-e-u6-l1",
-        "word": "Banknote",
-        "meaning": "কাগজের নোট / টাকা",
+        "chapterId": "c4-e-u4",
+        "lessonId": "c4-e-u4-l1",
+        "word": "Skipping",
+        "meaning": "দড়ি লাফানো খেলা",
         "marks": 1
       },
       {
         "id": "c4e-wm13",
-        "chapterId": "c4-e-u7",
-        "lessonId": "c4-e-u7-l1",
-        "word": "Routine",
-        "meaning": "দৈনন্দিন সময়সূচি",
+        "chapterId": "c4-e-u5",
+        "lessonId": "c4-e-u5-l1",
+        "word": "Wellbeing",
+        "meaning": "সুস্থতা / কল্যাণ",
         "marks": 1
       },
       {
         "id": "c4e-wm14",
-        "chapterId": "c4-e-u7",
-        "lessonId": "c4-e-u7-l1",
-        "word": "Afternoon",
-        "meaning": "বিকেলবেলা",
+        "chapterId": "c4-e-u5",
+        "lessonId": "c4-e-u5-l1",
+        "word": "Deworming",
+        "meaning": "কৃমিনাশক",
         "marks": 1
       },
       {
         "id": "c4e-wm15",
-        "chapterId": "c4-e-u8",
-        "lessonId": "c4-e-u8-l1",
-        "word": "Grocery",
-        "meaning": "মুদি দোকান / খাদ্যসামগ্রী",
+        "chapterId": "c4-e-u5",
+        "lessonId": "c4-e-u5-l2",
+        "word": "Pinch",
+        "meaning": "চিমটি / সামান্য পরিমাণ",
         "marks": 1
       },
       {
         "id": "c4e-wm16",
-        "chapterId": "c4-e-u8",
-        "lessonId": "c4-e-u8-l1",
-        "word": "Grandchildren",
-        "meaning": "নাতি-নাতনি",
+        "chapterId": "c4-e-u6",
+        "lessonId": "c4-e-u6-l1",
+        "word": "Factory",
+        "meaning": "কারখানা",
         "marks": 1
       },
       {
         "id": "c4e-wm17",
+        "chapterId": "c4-e-u6",
+        "lessonId": "c4-e-u6-l1",
+        "word": "Integrity",
+        "meaning": "সততা / নৈতিক দৃঢ়তা",
+        "marks": 1
+      },
+      {
+        "id": "c4e-wm18",
+        "chapterId": "c4-e-u6",
+        "lessonId": "c4-e-u6-l1",
+        "word": "Permanent",
+        "meaning": "স্থায়ী",
+        "marks": 1
+      },
+      {
+        "id": "c4e-wm19",
+        "chapterId": "c4-e-u7",
+        "lessonId": "c4-e-u7-l1",
+        "word": "Campaign",
+        "meaning": "অভিযান",
+        "marks": 1
+      },
+      {
+        "id": "c4e-wm20",
+        "chapterId": "c4-e-u7",
+        "lessonId": "c4-e-u7-l1",
+        "word": "Midnight",
+        "meaning": "মধ্যরাত",
+        "marks": 1
+      },
+      {
+        "id": "c4e-wm21",
+        "chapterId": "c4-e-u7",
+        "lessonId": "c4-e-u7-l2",
+        "word": "Schedule",
+        "meaning": "সময়সূচি",
+        "marks": 1
+      },
+      {
+        "id": "c4e-wm22",
+        "chapterId": "c4-e-u8",
+        "lessonId": "c4-e-u8-l1",
+        "word": "Grocery",
+        "meaning": "মুদিখানা / নিত্যপণ্য",
+        "marks": 1
+      },
+      {
+        "id": "c4e-wm23",
+        "chapterId": "c4-e-u8",
+        "lessonId": "c4-e-u8-l1",
+        "word": "Grandparents",
+        "meaning": "দাদা-দাদি / নানা-নানি",
+        "marks": 1
+      },
+      {
+        "id": "c4e-wm24",
+        "chapterId": "c4-e-u8",
+        "lessonId": "c4-e-u8-l1",
+        "word": "Cousin",
+        "meaning": "চাচাতো/মামাতো ভাই বা বোন",
+        "marks": 1
+      },
+      {
+        "id": "c4e-wm25",
         "chapterId": "c4-e-u9",
         "lessonId": "c4-e-u9-l1",
         "word": "Spade",
@@ -23151,87 +25180,119 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "marks": 1
       },
       {
-        "id": "c4e-wm18",
+        "id": "c4e-wm26",
         "chapterId": "c4-e-u9",
         "lessonId": "c4-e-u9-l1",
-        "word": "Seedbed",
-        "meaning": "বীজতলা",
-        "marks": 1
-      },
-      {
-        "id": "c4e-wm19",
-        "chapterId": "c4-e-u10",
-        "lessonId": "c4-e-u10-l1",
-        "word": "Communicate",
-        "meaning": "যোগাযোগ করা",
-        "marks": 1
-      },
-      {
-        "id": "c4e-wm20",
-        "chapterId": "c4-e-u10",
-        "lessonId": "c4-e-u10-l1",
-        "word": "Leisure",
-        "meaning": "অবসর সময়",
-        "marks": 1
-      },
-      {
-        "id": "c4e-wm21",
-        "chapterId": "c4-e-u11",
-        "lessonId": "c4-e-u11-l1",
-        "word": "Memorial",
-        "meaning": "স্মৃতিসৌধ",
-        "marks": 1
-      },
-      {
-        "id": "c4e-wm22",
-        "chapterId": "c4-e-u11",
-        "lessonId": "c4-e-u11-l1",
-        "word": "Martyr",
-        "meaning": "শহিদ",
-        "marks": 1
-      },
-      {
-        "id": "c4e-wm23",
-        "chapterId": "c4-e-u12",
-        "lessonId": "c4-e-u12-l1",
-        "word": "Honest",
-        "meaning": "সৎ",
-        "marks": 1
-      },
-      {
-        "id": "c4e-wm24",
-        "chapterId": "c4-e-u12",
-        "lessonId": "c4-e-u12-l1",
-        "word": "Polite",
-        "meaning": "ভদ্র / বিনয়ী",
-        "marks": 1
-      },
-      {
-        "id": "c4e-wm25",
-        "chapterId": "c4-e-u13",
-        "lessonId": "c4-e-u13-l1",
-        "word": "Sequence",
-        "meaning": "ধারাবাহিক ক্রম",
-        "marks": 1
-      },
-      {
-        "id": "c4e-wm26",
-        "chapterId": "c4-e-u13",
-        "lessonId": "c4-e-u13-l1",
-        "word": "Excited",
-        "meaning": "উৎফুল্ল / রোমাঞ্চিত",
+        "word": "Nursery",
+        "meaning": "চারা গাছের বাগান / নার্সারি",
         "marks": 1
       },
       {
         "id": "c4e-wm27",
-        "chapterId": "c4-e-u14",
-        "lessonId": "c4-e-u14-l1",
-        "word": "Sore",
-        "meaning": "ব্যথিত / ক্ষতিগ্রস্ত",
+        "chapterId": "c4-e-u9",
+        "lessonId": "c4-e-u9-l2",
+        "word": "Irregularly",
+        "meaning": "অনিয়মিতভাবে",
         "marks": 1
       },
       {
         "id": "c4e-wm28",
+        "chapterId": "c4-e-u10",
+        "lessonId": "c4-e-u10-l1",
+        "word": "Salutation",
+        "meaning": "সম্বোধন",
+        "marks": 1
+      },
+      {
+        "id": "c4e-wm29",
+        "chapterId": "c4-e-u10",
+        "lessonId": "c4-e-u10-l2",
+        "word": "Envelope",
+        "meaning": "খাম",
+        "marks": 1
+      },
+      {
+        "id": "c4e-wm30",
+        "chapterId": "c4-e-u10",
+        "lessonId": "c4-e-u10-l2",
+        "word": "Reply",
+        "meaning": "উত্তর / জবাব",
+        "marks": 1
+      },
+      {
+        "id": "c4e-wm31",
+        "chapterId": "c4-e-u11",
+        "lessonId": "c4-e-u11-l1",
+        "word": "Fence",
+        "meaning": "বেড়া",
+        "marks": 1
+      },
+      {
+        "id": "c4e-wm32",
+        "chapterId": "c4-e-u11",
+        "lessonId": "c4-e-u11-l1",
+        "word": "Album",
+        "meaning": "ছবির অ্যালবাম",
+        "marks": 1
+      },
+      {
+        "id": "c4e-wm33",
+        "chapterId": "c4-e-u11",
+        "lessonId": "c4-e-u11-l2",
+        "word": "Permission",
+        "meaning": "অনুমতি",
+        "marks": 1
+      },
+      {
+        "id": "c4e-wm34",
+        "chapterId": "c4-e-u12",
+        "lessonId": "c4-e-u12-l1",
+        "word": "Recently",
+        "meaning": "সম্প্রতি",
+        "marks": 1
+      },
+      {
+        "id": "c4e-wm35",
+        "chapterId": "c4-e-u12",
+        "lessonId": "c4-e-u12-l1",
+        "word": "Worry",
+        "meaning": "চিন্তা করা",
+        "marks": 1
+      },
+      {
+        "id": "c4e-wm36",
+        "chapterId": "c4-e-u12",
+        "lessonId": "c4-e-u12-l2",
+        "word": "Techniques",
+        "meaning": "কৌশলসমূহ",
+        "marks": 1
+      },
+      {
+        "id": "c4e-wm37",
+        "chapterId": "c4-e-u13",
+        "lessonId": "c4-e-u13-l1",
+        "word": "Convince",
+        "meaning": "রাজি করানো / বোঝানো",
+        "marks": 1
+      },
+      {
+        "id": "c4e-wm38",
+        "chapterId": "c4-e-u13",
+        "lessonId": "c4-e-u13-l1",
+        "word": "Sequence",
+        "meaning": "ধারাবাহিকতা / ক্রম",
+        "marks": 1
+      },
+      {
+        "id": "c4e-wm39",
+        "chapterId": "c4-e-u13",
+        "lessonId": "c4-e-u13-l2",
+        "word": "Membership",
+        "meaning": "সদস্যপদ",
+        "marks": 1
+      },
+      {
+        "id": "c4e-wm40",
         "chapterId": "c4-e-u14",
         "lessonId": "c4-e-u14-l1",
         "word": "Fade",
@@ -23239,23 +25300,47 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "marks": 1
       },
       {
-        "id": "c4e-wm29",
-        "chapterId": "c4-e-u15",
-        "lessonId": "c4-e-u15-l1",
-        "word": "Pollution",
-        "meaning": "দূষণ",
+        "id": "c4e-wm41",
+        "chapterId": "c4-e-u14",
+        "lessonId": "c4-e-u14-l1",
+        "word": "Sore",
+        "meaning": "ব্যথাযুক্ত / ক্ষত",
         "marks": 1
       },
       {
-        "id": "c4e-wm30",
-        "chapterId": "c4-e-u15",
-        "lessonId": "c4-e-u15-l1",
-        "word": "Emit",
-        "meaning": "নির্গত করা / ছড়ানো",
+        "id": "c4e-wm42",
+        "chapterId": "c4-e-u14",
+        "lessonId": "c4-e-u14-l1",
+        "word": "Effort",
+        "meaning": "প্রচেষ্টা",
         "marks": 1
       },
       {
-        "id": "c4e-wm31",
+        "id": "c4e-wm43",
+        "chapterId": "c4-e-u15",
+        "lessonId": "c4-e-u15-l1",
+        "word": "Trash",
+        "meaning": "আবর্জনা",
+        "marks": 1
+      },
+      {
+        "id": "c4e-wm44",
+        "chapterId": "c4-e-u15",
+        "lessonId": "c4-e-u15-l1",
+        "word": "Uneasy",
+        "meaning": "অস্বস্তিকর",
+        "marks": 1
+      },
+      {
+        "id": "c4e-wm45",
+        "chapterId": "c4-e-u15",
+        "lessonId": "c4-e-u15-l2",
+        "word": "Destroy",
+        "meaning": "ধ্বংস করা",
+        "marks": 1
+      },
+      {
+        "id": "c4e-wm46",
         "chapterId": "c4-e-u16",
         "lessonId": "c4-e-u16-l1",
         "word": "Climb",
@@ -23263,7 +25348,7 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "marks": 1
       },
       {
-        "id": "c4e-wm32",
+        "id": "c4e-wm47",
         "chapterId": "c4-e-u16",
         "lessonId": "c4-e-u16-l1",
         "word": "Tourist",
@@ -23271,224 +25356,60 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "marks": 1
       },
       {
-        "id": "c4e-wm33",
-        "chapterId": "c4-e-u17",
-        "lessonId": "c4-e-u17-l1",
-        "word": "Valley",
-        "meaning": "উপত্যকা",
-        "marks": 1
-      },
-      {
-        "id": "c4e-wm34",
-        "chapterId": "c4-e-u17",
-        "lessonId": "c4-e-u17-l1",
-        "word": "Attract",
-        "meaning": "আকর্ষণ করা",
-        "marks": 1
-      },
-      {
-        "id": "c4e-wm35",
-        "chapterId": "c4-e-u18",
-        "lessonId": "c4-e-u18-l1",
-        "word": "Kindness",
-        "meaning": "দয়া / মমতা",
-        "marks": 1
-      },
-      {
-        "id": "c4e-wm36",
-        "chapterId": "c4-e-u18",
-        "lessonId": "c4-e-u18-l1",
-        "word": "Difference",
-        "meaning": "পার্থক্য / পরিবর্তন",
-        "marks": 1
-      }
-    ],
-    "shortQuestions": [
-      {
-        "id": "c4e-s1",
-        "chapterId": "c4-e-u1",
-        "lessonId": "c4-e-u1-l1",
-        "question": "What did Fariha and Shuvo talk about in Unit 1?",
-        "answer": "Fariha shared her name and home (Safipur), while Shuvo said he is nine years old and likes making kites.",
-        "marks": 2
-      },
-      {
-        "id": "c4e-s2",
-        "chapterId": "c4-e-u2",
-        "lessonId": "c4-e-u2-l1",
-        "question": "Write two polite ways to wish someone a good day.",
-        "answer": "'Have a great day.' and 'Wishing you a wonderful day.'",
-        "marks": 2
-      },
-      {
-        "id": "c4e-s3",
-        "chapterId": "c4-e-u3",
-        "lessonId": "c4-e-u3-l1",
-        "question": "Write three activities students do in the daily school assembly.",
-        "answer": "1. Singing the national anthem, 2. Taking the oath, 3. Saluting the national flag and doing physical exercise.",
-        "marks": 2
-      },
-      {
-        "id": "c4e-s4",
-        "chapterId": "c4-e-u4",
-        "lessonId": "c4-e-u4-l1",
-        "question": "Which sports events do Rahat and Ripa want to join?",
-        "answer": "Rahat wants to join the 100-metre race and long jump, while Ripa likes skipping.",
-        "marks": 2
-      },
-      {
-        "id": "c4e-s5",
-        "chapterId": "c4-e-u5",
-        "lessonId": "c4-e-u5-l1",
-        "question": "Mention three tasks Aliya does as a Little Doctor.",
-        "answer": "She checks height, weight, temperature, and tests classmates' eyesight with an eye chart.",
-        "marks": 2
-      },
-      {
-        "id": "c4e-s6",
-        "chapterId": "c4-e-u6",
-        "lessonId": "c4-e-u6-l1",
-        "question": "Divide these words into syllables: teacher, garden, pencil, water.",
-        "answer": "tea-cher, gar-den, pen-cil, wa-ter.",
-        "marks": 2
-      },
-      {
-        "id": "c4e-s7",
-        "chapterId": "c4-e-u7",
-        "lessonId": "c4-e-u7-l1",
-        "question": "When do you wake up and go to school on weekdays?",
-        "answer": "I wake up at 6:00 a.m., have breakfast, and go to school around 8:30 a.m.",
-        "marks": 2
-      },
-      {
-        "id": "c4e-s8",
-        "chapterId": "c4-e-u8",
-        "lessonId": "c4-e-u8-l1",
-        "question": "Who are the parents of Rahat and Rita?",
-        "answer": "Their father is Mr. Rakib Ahmed (who owns a grocery shop) and their mother is Mrs. Nasrin Ahmed.",
-        "marks": 2
-      },
-      {
-        "id": "c4e-s9",
-        "chapterId": "c4-e-u9",
-        "lessonId": "c4-e-u9-l1",
-        "question": "Name four things needed for gardening.",
-        "answer": "Seeds, soil, a spade, and a watering pot (plus cow dung or tubs).",
-        "marks": 2
-      },
-      {
-        "id": "c4e-s10",
-        "chapterId": "c4-e-u10",
-        "lessonId": "c4-e-u10-l1",
-        "question": "Who wrote the letter in Unit 10 and what was it about?",
-        "answer": "Mamun wrote a letter to his friend Hasib describing how he spends his free time.",
-        "marks": 2
-      },
-      {
-        "id": "c4e-s11",
-        "chapterId": "c4-e-u11",
-        "lessonId": "c4-e-u11-l1",
-        "question": "Where are the National Martyrs' Memorial and Shat Gambuj Mosque?",
-        "answer": "The National Martyrs' Memorial is in Savar, and Shat Gambuj Mosque is in Bagerhat.",
-        "marks": 2
-      },
-      {
-        "id": "c4e-s12",
-        "chapterId": "c4-e-u12",
-        "lessonId": "c4-e-u12-l1",
-        "question": "Write four adjectives that describe a good friend.",
-        "answer": "Helpful, honest, friendly, and polite.",
-        "marks": 2
-      },
-      {
-        "id": "c4e-s13",
-        "chapterId": "c4-e-u13",
-        "lessonId": "c4-e-u13-l1",
-        "question": "Why were Rajib and his friends excited about the book fair?",
-        "answer": "Because there were many stalls displaying storybooks, science books, and poetry books.",
-        "marks": 2
-      },
-      {
-        "id": "c4e-s14",
-        "chapterId": "c4-e-u14",
-        "lessonId": "c4-e-u14-l1",
-        "question": "Why is the Earth crying in the poem 'Tears of the Earth'?",
-        "answer": "Because of dirty rivers, smoky air, hurt soil, and plastic waste polluting nature.",
-        "marks": 2
-      },
-      {
-        "id": "c4e-s15",
-        "chapterId": "c4-e-u15",
-        "lessonId": "c4-e-u15-l1",
-        "question": "How do air pollution and sound pollution happen?",
-        "answer": "Vehicles and factories emit black smoke causing air pollution; loud horns cause sound pollution.",
-        "marks": 2
-      },
-      {
-        "id": "c4e-s16",
+        "id": "c4e-wm48",
         "chapterId": "c4-e-u16",
         "lessonId": "c4-e-u16-l1",
-        "question": "What is Nepal's most popular festival and what is the highest peak?",
-        "answer": "Dashain is Nepal's most popular festival, and Mount Everest is the highest peak.",
-        "marks": 2
+        "word": "Temple",
+        "meaning": "মন্দির",
+        "marks": 1
       },
       {
-        "id": "c4e-s17",
+        "id": "c4e-wm49",
         "chapterId": "c4-e-u17",
         "lessonId": "c4-e-u17-l1",
-        "question": "Name three wildlife species seen in Chitwan National Park.",
-        "answer": "Elephants, one-horned rhinos, tigers, and colourful birds.",
-        "marks": 2
+        "word": "Summit",
+        "meaning": "শৃঙ্গ / চূড়া",
+        "marks": 1
       },
       {
-        "id": "c4e-s18",
+        "id": "c4e-wm50",
+        "chapterId": "c4-e-u17",
+        "lessonId": "c4-e-u17-l1",
+        "word": "Reflection",
+        "meaning": "প্রতিফলন / প্রতিবিম্ব",
+        "marks": 1
+      },
+      {
+        "id": "c4e-wm51",
+        "chapterId": "c4-e-u17",
+        "lessonId": "c4-e-u17-l2",
+        "word": "Palace",
+        "meaning": "প্রাসাদ",
+        "marks": 1
+      },
+      {
+        "id": "c4e-wm52",
         "chapterId": "c4-e-u18",
-        "lessonId": "c4-e-u18-l1",
-        "question": "How can we help people in need?",
-        "answer": "By sharing food, warm clothes, school supplies, and showing kindness and respect.",
-        "marks": 2
-      }
-    ],
-    "broadQuestions": [
-      {
-        "id": "c4e-b1",
-        "chapterId": "c4-e-u3",
-        "lessonId": "c4-e-u3-l1",
-        "question": "Write 5 sentences about your 'School Morning Assembly'.",
-        "answer": "1. Our school day starts with a disciplined morning assembly. 2. Every class takes turns leading the assembly for a week. 3. All students stand in neat lines and sing the national anthem. 4. We salute our national flag and take our oath together. 5. Morning assembly teaches us discipline, unity, and patriotism.",
-        "marks": 5
+        "lessonId": "c4-e-u18-l2",
+        "word": "Spring",
+        "meaning": "ঝর্ণা / জলের উৎস",
+        "marks": 1
       },
       {
-        "id": "c4e-b2",
-        "chapterId": "c4-e-u9",
-        "lessonId": "c4-e-u9-l1",
-        "question": "Write a short paragraph of 5-7 sentences about 'My Garden'.",
-        "answer": "1. I have a small, lovely garden in front of my house. 2. I plant flowers like roses and marigolds as well as tomatoes and beans. 3. I use a spade, seeds, cow dung, and a watering pot to care for the garden. 4. Every morning I water the plants and remove weeds carefully. 5. Green plants keep the air fresh and bring joy to our whole family.",
-        "marks": 5
-      },
-      {
-        "id": "c4e-b3",
-        "chapterId": "c4-e-u11",
-        "lessonId": "c4-e-u11-l1",
-        "question": "Write 5 sentences describing a historical or tourist place in Bangladesh.",
-        "answer": "1. Last winter I visited the National Martyrs' Memorial at Savar. 2. It was built in honour of the brave martyrs of our 1971 Liberation War. 3. The tall triangular structure looks solemn and inspiring against the sky. 4. Many visitors and students come there to pay their deepest respect. 5. Bangladesh also has Bagerhat's Shat Gambuj Mosque, Sylhet's tea gardens, and Cox's Bazar.",
-        "marks": 5
-      },
-      {
-        "id": "c4e-b4",
-        "chapterId": "c4-e-u15",
-        "lessonId": "c4-e-u15-l1",
-        "question": "Write 5-7 sentences about how we can stop environment pollution.",
-        "answer": "1. People must throw plastic waste and garbage only into covered dustbins. 2. We should never dump dirty waste into ponds or rivers. 3. Vehicles should be checked so they do not emit black smoke. 4. Drivers should avoid honking loudly near schools and hospitals. 5. Planting more trees everywhere helps keep our air fresh and healthy.",
-        "marks": 5
-      },
-      {
-        "id": "c4e-b5",
+        "id": "c4e-wm53",
         "chapterId": "c4-e-u18",
-        "lessonId": "c4-e-u18-l1",
-        "question": "Write 5 sentences about 'Caring for Others'.",
-        "answer": "1. We should always be kind and sympathetic toward poor and helpless people. 2. Just as Abid noticed needy people on the street, we should look around and care. 3. Even small students can help by sharing food, warm clothes, or old books. 4. Helping elderly neighbours cross the road or carry bags is a good deed. 5. Kindness always makes a bright difference and brings joy to everyone.",
-        "marks": 5
+        "lessonId": "c4-e-u18-l2",
+        "word": "Sparkling",
+        "meaning": "ঝলমলে / উজ্জ্বল",
+        "marks": 1
+      },
+      {
+        "id": "c4e-wm54",
+        "chapterId": "c4-e-u18",
+        "lessonId": "c4-e-u18-l2",
+        "word": "Quench",
+        "meaning": "তৃষ্ণা নিবারণ করা",
+        "marks": 1
       }
     ],
     "rearrange": [
@@ -23496,372 +25417,721 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c4e-r1",
         "chapterId": "c4-e-u1",
         "lessonId": "c4-e-u1-l1",
-        "jumbled": "Safipur / lives / Fariha / in",
-        "correct": "Fariha lives in Safipur.",
+        "jumbled": "teacher / English / I / am / your",
+        "correct": "I am your English teacher.",
         "marks": 1
       },
       {
         "id": "c4e-r2",
-        "chapterId": "c4-e-u2",
-        "lessonId": "c4-e-u2-l1",
-        "jumbled": "day / Have / great / a",
-        "correct": "Have a great day.",
+        "chapterId": "c4-e-u1",
+        "lessonId": "c4-e-u1-l1",
+        "jumbled": "Safipur / live / I / in",
+        "correct": "I live in Safipur.",
         "marks": 1
       },
       {
         "id": "c4e-r3",
-        "chapterId": "c4-e-u3",
-        "lessonId": "c4-e-u3-l1",
-        "jumbled": "anthem / national / the / sing / We",
-        "correct": "We sing the national anthem.",
+        "chapterId": "c4-e-u1",
+        "lessonId": "c4-e-u1-l1",
+        "jumbled": "kites / likes / make / to / Shuvo",
+        "correct": "Shuvo likes to make kites.",
         "marks": 1
       },
       {
         "id": "c4e-r4",
-        "chapterId": "c4-e-u4",
-        "lessonId": "c4-e-u4-l1",
-        "jumbled": "good / Ripa / Rahat / to / wishes / luck",
-        "correct": "Ripa wishes good luck to Rahat.",
+        "chapterId": "c4-e-u1",
+        "lessonId": "c4-e-u1-l1",
+        "jumbled": "friends / play / Fariha / to / with / her / likes",
+        "correct": "Fariha likes to play with her friends.",
         "marks": 1
       },
       {
         "id": "c4e-r5",
-        "chapterId": "c4-e-u5",
-        "lessonId": "c4-e-u5-l1",
-        "jumbled": "height / weight / doctors / and / check / Little",
-        "correct": "Little doctors check height and weight.",
+        "chapterId": "c4-e-u1",
+        "lessonId": "c4-e-u1-l2",
+        "jumbled": "one / today / let / us / another / introduce",
+        "correct": "Let us introduce one another today.",
         "marks": 1
       },
       {
         "id": "c4e-r6",
-        "chapterId": "c4-e-u6",
-        "lessonId": "c4-e-u6-l1",
-        "jumbled": "syllables / two / word / garden / has / The",
-        "correct": "The word garden has two syllables.",
+        "chapterId": "c4-e-u2",
+        "lessonId": "c4-e-u2-l1",
+        "jumbled": "today / how / you / are",
+        "correct": "How are you today?",
         "marks": 1
       },
       {
         "id": "c4e-r7",
-        "chapterId": "c4-e-u7",
-        "lessonId": "c4-e-u7-l1",
-        "jumbled": "wake / in / I / morning / early / the / up",
-        "correct": "I wake up early in the morning.",
+        "chapterId": "c4-e-u2",
+        "lessonId": "c4-e-u2-l1",
+        "jumbled": "day / wish / good / you / I / a",
+        "correct": "I wish you a good day.",
         "marks": 1
       },
       {
         "id": "c4e-r8",
-        "chapterId": "c4-e-u8",
-        "lessonId": "c4-e-u8-l1",
-        "jumbled": "seven / is / old / Rita / years",
-        "correct": "Rita is seven years old.",
+        "chapterId": "c4-e-u2",
+        "lessonId": "c4-e-u2-l1",
+        "jumbled": "sing / let / us / together",
+        "correct": "Let us sing together.",
         "marks": 1
       },
       {
         "id": "c4e-r9",
-        "chapterId": "c4-e-u9",
-        "lessonId": "c4-e-u9-l1",
-        "jumbled": "very / like / gardening / much / I",
-        "correct": "I like gardening very much.",
+        "chapterId": "c4-e-u2",
+        "lessonId": "c4-e-u2-l2",
+        "jumbled": "a / day / wonderful / wishing / you",
+        "correct": "Wishing you a wonderful day.",
         "marks": 1
       },
       {
         "id": "c4e-r10",
-        "chapterId": "c4-e-u10",
-        "lessonId": "c4-e-u10-l1",
-        "jumbled": "friend / wrote / letter / Mamun / a / his / to",
-        "correct": "Mamun wrote a letter to his friend.",
+        "chapterId": "c4-e-u2",
+        "lessonId": "c4-e-u2-l2",
+        "jumbled": "great / a / day / have",
+        "correct": "Have a great day.",
         "marks": 1
       },
       {
         "id": "c4e-r11",
-        "chapterId": "c4-e-u11",
-        "lessonId": "c4-e-u11-l1",
-        "jumbled": "famous / gardens / is / Sylhet / tea / for / green",
-        "correct": "Sylhet is famous for green tea gardens.",
+        "chapterId": "c4-e-u3",
+        "lessonId": "c4-e-u3-l1",
+        "jumbled": "Chandpur / study / in / I / Azimia / at / School",
+        "correct": "I study at Azimia School in Chandpur.",
         "marks": 1
       },
       {
         "id": "c4e-r12",
-        "chapterId": "c4-e-u12",
-        "lessonId": "c4-e-u12-l1",
-        "jumbled": "polite / honest / and / Good / are / friends",
-        "correct": "Good friends are honest and polite.",
+        "chapterId": "c4-e-u3",
+        "lessonId": "c4-e-u3-l1",
+        "jumbled": "in / starts / our / assembly / morning / the / with / school",
+        "correct": "Our school starts with assembly in the morning.",
         "marks": 1
       },
       {
         "id": "c4e-r13",
-        "chapterId": "c4-e-u13",
-        "lessonId": "c4-e-u13-l1",
-        "jumbled": "visit / planned / to / They / fair / book / the",
-        "correct": "They planned to visit the book fair.",
+        "chapterId": "c4-e-u3",
+        "lessonId": "c4-e-u3-l1",
+        "jumbled": "anthem / sing / national / our / we",
+        "correct": "We sing our national anthem.",
         "marks": 1
       },
       {
         "id": "c4e-r14",
-        "chapterId": "c4-e-u15",
-        "lessonId": "c4-e-u15-l1",
-        "jumbled": "pollution / Causes / smoke / air / black",
-        "correct": "Black smoke causes air pollution.",
+        "chapterId": "c4-e-u3",
+        "lessonId": "c4-e-u3-l2",
+        "jumbled": "is / station / train / the / waiting / the / at",
+        "correct": "The train is waiting at the station.",
         "marks": 1
       },
       {
         "id": "c4e-r15",
-        "chapterId": "c4-e-u18",
-        "lessonId": "c4-e-u18-l1",
-        "jumbled": "for / should / something / We / do / them",
-        "correct": "We should do something for them.",
+        "chapterId": "c4-e-u3",
+        "lessonId": "c4-e-u3-l2",
+        "jumbled": "park / is / walking / the / she / in",
+        "correct": "She is walking in the park.",
         "marks": 1
       },
       {
         "id": "c4e-r16",
-        "chapterId": "c4-e-u18",
-        "lessonId": "c4-e-u18-l1",
-        "jumbled": "lives / We / joy / bring / can / to / their",
-        "correct": "We can bring joy to their lives.",
+        "chapterId": "c4-e-u4",
+        "lessonId": "c4-e-u4-l1",
+        "jumbled": "sports / excited / about / am / I / our / annual",
+        "correct": "I am excited about our annual sports.",
         "marks": 1
       },
       {
         "id": "c4e-r17",
-        "chapterId": "c4-e-u18",
-        "lessonId": "c4-e-u18-l1",
-        "jumbled": "difference / Kindness / make / a / can",
-        "correct": "Kindness can make a difference.",
+        "chapterId": "c4-e-u4",
+        "lessonId": "c4-e-u4-l1",
+        "jumbled": "participate / skipping / going / Ripa / is / to / in",
+        "correct": "Ripa is going to participate in skipping.",
         "marks": 1
       },
       {
         "id": "c4e-r18",
-        "chapterId": "c4-e-u18",
-        "lessonId": "c4-e-u18-l1",
-        "jumbled": "can / do / What / we / ?",
-        "correct": "What can we do?",
-        "marks": 1
-      }
-    ],
-    "oppositeWords": [
-      {
-        "id": "c4e-op1",
-        "chapterId": "c4-e-u1",
-        "lessonId": "c4-e-u1-l1",
-        "word": "New",
-        "opposite": "Old",
-        "marks": 1
-      },
-      {
-        "id": "c4e-op2",
-        "chapterId": "c4-e-u2",
-        "lessonId": "c4-e-u2-l1",
-        "word": "Great",
-        "opposite": "Poor / Bad",
-        "marks": 1
-      },
-      {
-        "id": "c4e-op3",
         "chapterId": "c4-e-u4",
         "lessonId": "c4-e-u4-l1",
-        "word": "Happy",
-        "opposite": "Sad",
+        "jumbled": "good / you / wish / luck",
+        "correct": "Wish you good luck.",
         "marks": 1
       },
       {
-        "id": "c4e-op4",
+        "id": "c4e-r19",
+        "chapterId": "c4-e-u4",
+        "lessonId": "c4-e-u4-l2",
+        "jumbled": "you / how / doing / are",
+        "correct": "How are you doing?",
+        "marks": 1
+      },
+      {
+        "id": "c4e-r20",
+        "chapterId": "c4-e-u4",
+        "lessonId": "c4-e-u4-l2",
+        "jumbled": "doing / fine / am / I",
+        "correct": "I am doing fine.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-r21",
         "chapterId": "c4-e-u5",
         "lessonId": "c4-e-u5-l1",
-        "word": "Clean",
-        "opposite": "Dirty",
+        "jumbled": "little / is / Aliya / a / doctor",
+        "correct": "Aliya is a little doctor.",
         "marks": 1
       },
       {
-        "id": "c4e-op5",
+        "id": "c4e-r22",
+        "chapterId": "c4-e-u5",
+        "lessonId": "c4-e-u5-l1",
+        "jumbled": "water / drink / asks / to / safe / she / them",
+        "correct": "She asks them to drink safe water.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-r23",
+        "chapterId": "c4-e-u5",
+        "lessonId": "c4-e-u5-l1",
+        "jumbled": "the / elephant / zoo / is / at / an / there",
+        "correct": "There is an elephant at the zoo.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-r24",
+        "chapterId": "c4-e-u5",
+        "lessonId": "c4-e-u5-l2",
+        "jumbled": "mix / spoon / them / well / a / with",
+        "correct": "Mix them well with a spoon.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-r25",
+        "chapterId": "c4-e-u5",
+        "lessonId": "c4-e-u5-l2",
+        "jumbled": "borrow / pen / can / your / I / please",
+        "correct": "Can I borrow your pen, please?",
+        "marks": 1
+      },
+      {
+        "id": "c4e-r26",
+        "chapterId": "c4-e-u6",
+        "lessonId": "c4-e-u6-l1",
+        "jumbled": "jute / works / factory / Riad / in / a",
+        "correct": "Riad works in a jute factory.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-r27",
+        "chapterId": "c4-e-u6",
+        "lessonId": "c4-e-u6-l1",
+        "jumbled": "salary / excited / first / he / his / was / about",
+        "correct": "He was excited about his first salary.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-r28",
+        "chapterId": "c4-e-u6",
+        "lessonId": "c4-e-u6-l1",
+        "jumbled": "Award / Worker / received / Best / the / Riad",
+        "correct": "Riad received the Best Worker Award.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-r29",
+        "chapterId": "c4-e-u6",
+        "lessonId": "c4-e-u6-l1",
+        "jumbled": "sincerity / with / works / he / honesty / and",
+        "correct": "He works with honesty and sincerity.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-r30",
+        "chapterId": "c4-e-u6",
+        "lessonId": "c4-e-u6-l2",
+        "jumbled": "the / month / is / twelfth / December / year / the / of",
+        "correct": "December is the twelfth month of the year.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-r31",
         "chapterId": "c4-e-u7",
         "lessonId": "c4-e-u7-l1",
-        "word": "Early",
-        "opposite": "Late",
+        "jumbled": "different / study / schools / they / in",
+        "correct": "They study in different schools.",
         "marks": 1
       },
       {
-        "id": "c4e-op6",
+        "id": "c4e-r32",
+        "chapterId": "c4-e-u7",
+        "lessonId": "c4-e-u7-l1",
+        "jumbled": "favourite / is / Art / my / Craft / and / class",
+        "correct": "Art and Craft is my favourite class.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-r33",
+        "chapterId": "c4-e-u7",
+        "lessonId": "c4-e-u7-l1",
+        "jumbled": "campaign / a / cleanliness / going / attend / am / I / to",
+        "correct": "I am going to attend a cleanliness campaign.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-r34",
+        "chapterId": "c4-e-u7",
+        "lessonId": "c4-e-u7-l2",
+        "jumbled": "at / morning / I / get / in / up / the / 6 a.m.",
+        "correct": "I get up at 6 a.m. in the morning.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-r35",
+        "chapterId": "c4-e-u7",
+        "lessonId": "c4-e-u7-l2",
+        "jumbled": "bed / 9.30 p.m. / I / to / go / at",
+        "correct": "I go to bed at 9.30 p.m.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-r36",
         "chapterId": "c4-e-u8",
         "lessonId": "c4-e-u8-l1",
-        "word": "Younger",
-        "opposite": "Elder",
+        "jumbled": "Rangpur / village / a / lives / in / Rahat / small / in",
+        "correct": "Rahat lives in a small village in Rangpur.",
         "marks": 1
       },
       {
-        "id": "c4e-op7",
+        "id": "c4e-r37",
+        "chapterId": "c4-e-u8",
+        "lessonId": "c4-e-u8-l1",
+        "jumbled": "market / grocery / has / a / shop / his / in / father / the",
+        "correct": "His father has a grocery shop in the market.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-r38",
+        "chapterId": "c4-e-u8",
+        "lessonId": "c4-e-u8-l1",
+        "jumbled": "70 / is / Amir / old / Mr. / years / Ahmed",
+        "correct": "Mr. Amir Ahmed is 70 years old.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-r39",
+        "chapterId": "c4-e-u8",
+        "lessonId": "c4-e-u8-l2",
+        "jumbled": "school / Sumi / on / goes / time / to",
+        "correct": "Sumi goes to school on time.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-r40",
+        "chapterId": "c4-e-u8",
+        "lessonId": "c4-e-u8-l2",
+        "jumbled": "happy / together / family / make / we / a",
+        "correct": "Together we make a happy family.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-r41",
+        "chapterId": "c4-e-u9",
+        "lessonId": "c4-e-u9-l1",
+        "jumbled": "wanted / a / Rina / garden / make / to",
+        "correct": "Rina wanted to make a garden.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-r42",
+        "chapterId": "c4-e-u9",
+        "lessonId": "c4-e-u9-l1",
+        "jumbled": "dig / used / a / land / to / spade / the / they",
+        "correct": "They used a spade to dig the land.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-r43",
+        "chapterId": "c4-e-u9",
+        "lessonId": "c4-e-u9-l1",
+        "jumbled": "morning / watered / early / plants / in / she / the / the",
+        "correct": "She watered the plants early in the morning.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-r44",
+        "chapterId": "c4-e-u9",
+        "lessonId": "c4-e-u9-l2",
+        "jumbled": "visited / yesterday / zoo / the / we",
+        "correct": "We visited the zoo yesterday.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-r45",
+        "chapterId": "c4-e-u9",
+        "lessonId": "c4-e-u9-l2",
+        "jumbled": "happy / colourful / was / see / flowers / Taslima / the / to",
+        "correct": "Taslima was happy to see the colourful flowers.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-r46",
         "chapterId": "c4-e-u10",
         "lessonId": "c4-e-u10-l1",
-        "word": "Glad",
-        "opposite": "Unhappy / Sorry",
+        "jumbled": "hear / am / you / I / glad / from / to",
+        "correct": "I am glad to hear from you.",
         "marks": 1
       },
       {
-        "id": "c4e-op8",
+        "id": "c4e-r47",
+        "chapterId": "c4-e-u10",
+        "lessonId": "c4-e-u10-l1",
+        "jumbled": "soil / sowed / in / small / seeds / the / I",
+        "correct": "I sowed small seeds in the soil.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-r48",
+        "chapterId": "c4-e-u10",
+        "lessonId": "c4-e-u10-l1",
+        "jumbled": "fresh / can / vegetables / we / the / have",
+        "correct": "We can have the fresh vegetables.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-r49",
+        "chapterId": "c4-e-u10",
+        "lessonId": "c4-e-u10-l2",
+        "jumbled": "right / top / write / date / the / side / on / the",
+        "correct": "Write the date on the top right side.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-r50",
+        "chapterId": "c4-e-u10",
+        "lessonId": "c4-e-u10-l2",
+        "jumbled": "soon / back / write",
+        "correct": "Write back soon!",
+        "marks": 1
+      },
+      {
+        "id": "c4e-r51",
         "chapterId": "c4-e-u11",
         "lessonId": "c4-e-u11-l1",
-        "word": "Longest",
-        "opposite": "Shortest",
+        "jumbled": "Gazipur / have / Safari / visited / I / the / Park / in",
+        "correct": "I have visited the Safari Park in Gazipur.",
         "marks": 1
       },
       {
-        "id": "c4e-op9",
+        "id": "c4e-r52",
+        "chapterId": "c4-e-u11",
+        "lessonId": "c4-e-u11-l1",
+        "jumbled": "collected / gate / tickets / entry / we / the / at",
+        "correct": "We collected tickets at the entry gate.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-r53",
+        "chapterId": "c4-e-u11",
+        "lessonId": "c4-e-u11-l1",
+        "jumbled": "water / elephants / with / spraying / trunks / were / their",
+        "correct": "Elephants were spraying water with their trunks.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-r54",
+        "chapterId": "c4-e-u11",
+        "lessonId": "c4-e-u11-l2",
+        "jumbled": "finished / have / homework / my / I",
+        "correct": "I have finished my homework.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-r55",
+        "chapterId": "c4-e-u11",
+        "lessonId": "c4-e-u11-l2",
+        "jumbled": "exercise / morning / done / has / her / she",
+        "correct": "She has done her morning exercise.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-r56",
         "chapterId": "c4-e-u12",
         "lessonId": "c4-e-u12-l1",
-        "word": "Honest",
-        "opposite": "Dishonest",
+        "jumbled": "there / alone / boy / sitting / noticed / you / have / the",
+        "correct": "Have you noticed the boy sitting alone there?",
         "marks": 1
       },
       {
-        "id": "c4e-op10",
+        "id": "c4e-r57",
         "chapterId": "c4-e-u12",
         "lessonId": "c4-e-u12-l1",
-        "word": "Polite",
-        "opposite": "Rude / Impolite",
+        "jumbled": "recently / moved / to / area / we / have / this",
+        "correct": "We have recently moved to this area.",
         "marks": 1
       },
       {
-        "id": "c4e-op11",
+        "id": "c4e-r58",
+        "chapterId": "c4-e-u12",
+        "lessonId": "c4-e-u12-l1",
+        "jumbled": "join / like / to / you / would / us",
+        "correct": "Would you like to join us?",
+        "marks": 1
+      },
+      {
+        "id": "c4e-r59",
+        "chapterId": "c4-e-u12",
+        "lessonId": "c4-e-u12-l2",
+        "jumbled": "talking / was / nice / it / you / to",
+        "correct": "It was nice talking to you.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-r60",
+        "chapterId": "c4-e-u12",
+        "lessonId": "c4-e-u12-l2",
+        "jumbled": "friendly / playing / tomorrow / we / match / a / be / will",
+        "correct": "We will be playing a friendly match tomorrow.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-r61",
         "chapterId": "c4-e-u13",
         "lessonId": "c4-e-u13-l1",
-        "word": "First",
-        "opposite": "Last",
+        "jumbled": "fair / weekend / starting / book / a / this / is",
+        "correct": "A book fair is starting this weekend.",
         "marks": 1
       },
       {
-        "id": "c4e-op12",
+        "id": "c4e-r62",
+        "chapterId": "c4-e-u13",
+        "lessonId": "c4-e-u13-l1",
+        "jumbled": "stalls / comics / magazines / many / display / and / books",
+        "correct": "Many stalls display books, comics and magazines.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-r63",
+        "chapterId": "c4-e-u13",
+        "lessonId": "c4-e-u13-l1",
+        "jumbled": "fairground / straight / will / go / we / to / the",
+        "correct": "We will go straight to the fairground.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-r64",
+        "chapterId": "c4-e-u13",
+        "lessonId": "c4-e-u13-l2",
+        "jumbled": "library / borrow / members / only / books / can",
+        "correct": "Only library members can borrow books.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-r65",
+        "chapterId": "c4-e-u13",
+        "lessonId": "c4-e-u13-l2",
+        "jumbled": "form / gave / teacher / membership / his / he / the / to",
+        "correct": "He gave the membership form to his teacher.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-r66",
         "chapterId": "c4-e-u14",
         "lessonId": "c4-e-u14-l1",
-        "word": "Bright",
-        "opposite": "Dim / Dark",
+        "jumbled": "bright / clear / was / once / river / the / and",
+        "correct": "Once the river was clear and bright.",
         "marks": 1
       },
       {
-        "id": "c4e-op13",
-        "chapterId": "c4-e-u16",
-        "lessonId": "c4-e-u16-l1",
-        "word": "High",
-        "opposite": "Low",
-        "marks": 1
-      },
-      {
-        "id": "c4e-op14",
-        "chapterId": "c4-e-u18",
-        "lessonId": "c4-e-u18-l1",
-        "word": "Poor",
-        "opposite": "Rich",
-        "marks": 1
-      },
-      {
-        "id": "c4e-op15",
-        "chapterId": "c4-e-u18",
-        "lessonId": "c4-e-u18-l1",
-        "word": "Kind",
-        "opposite": "Cruel",
-        "marks": 1
-      }
-    ],
-    "poemCompletion": [
-      {
-        "id": "c4e-pc1",
+        "id": "c4e-r67",
         "chapterId": "c4-e-u14",
-        "title": "Tears of the Earth",
-        "prompt": "Answer why the Earth weeps based on the poem 'Tears of the Earth' (2 lines summarizing the poem).",
-        "lines": [
-          "The river is no longer clear and bright,",
-          "Let us plant more trees and heal our Earth."
-        ],
-        "marks": 4
+        "lessonId": "c4-e-u14-l1",
+        "jumbled": "before / just / dance / trees / cannot / like / the",
+        "correct": "The trees cannot dance just like before.",
+        "marks": 1
       },
       {
-        "id": "c4e-pc2",
-        "chapterId": "c4-e-u2",
-        "title": "Good Morning Song",
-        "prompt": "Complete the closing greeting lines of the Good Morning Song:",
-        "lines": [
-          "Good morning! Good morning!",
-          "How are you today?",
-          "I'm fine, I'm fine,",
-          "Have a great day!"
-        ],
-        "marks": 4
+        "id": "c4e-r68",
+        "chapterId": "c4-e-u14",
+        "lessonId": "c4-e-u14-l1",
+        "jumbled": "right / it / make / can / effort / small / a",
+        "correct": "A small effort can make it right.",
+        "marks": 1
       },
       {
-        "id": "c4e-pc3",
-        "chapterId": "c4-e-u12",
-        "title": "True Friendship Rhyme",
-        "prompt": "Write 4 simple lines about being a true friend:",
-        "lines": [
-          "Always be honest, helpful and kind,",
-          "A gentler friend you will not find.",
-          "Share a bright smile and care every day,",
-          "Happy together in study and play."
-        ],
-        "marks": 4
-      }
-    ],
-    "punctuation": [
-      {
-        "id": "c4e-pn1",
-        "chapterId": "c4-e-u1",
-        "lessonId": "c4-e-u1-l1",
-        "unpunctuated": "hi my name is fariha and i live in safipur",
-        "punctuated": "Hi! My name is Fariha, and I live in Safipur.",
-        "marks": 2
+        "id": "c4e-r69",
+        "chapterId": "c4-e-u14",
+        "lessonId": "c4-e-u14-l2",
+        "jumbled": "love / let / land / both / earth / our / us / sea / and",
+        "correct": "Let us love our earth, both land and sea.",
+        "marks": 1
       },
       {
-        "id": "c4e-pn2",
-        "chapterId": "c4-e-u3",
-        "lessonId": "c4-e-u3-l1",
-        "unpunctuated": "razib goes to azimia government primary school in chandpur",
-        "punctuated": "Razib goes to Azimia Government Primary School in Chandpur.",
-        "marks": 2
+        "id": "c4e-r70",
+        "chapterId": "c4-e-u14",
+        "lessonId": "c4-e-u14-l2",
+        "jumbled": "for / make / me / safe / it / you / and",
+        "correct": "Make it safe for you and me.",
+        "marks": 1
       },
       {
-        "id": "c4e-pn3",
-        "chapterId": "c4-e-u4",
-        "lessonId": "c4-e-u4-l1",
-        "unpunctuated": "hi howre you doing asked rahim",
-        "punctuated": "\"Hi! How're you doing?\" asked Rahim.",
-        "marks": 2
+        "id": "c4e-r71",
+        "chapterId": "c4-e-u15",
+        "lessonId": "c4-e-u15-l1",
+        "jumbled": "river / walk / school / along / they / to / the / Buriganga",
+        "correct": "They walk to school along the river Buriganga.",
+        "marks": 1
       },
       {
-        "id": "c4e-pn4",
-        "chapterId": "c4-e-u8",
-        "lessonId": "c4-e-u8-l1",
-        "unpunctuated": "mr rakib ahmed has a grocery shop in the village",
-        "punctuated": "Mr. Rakib Ahmed has a grocery shop in the village.",
-        "marks": 2
+        "id": "c4e-r72",
+        "chapterId": "c4-e-u15",
+        "lessonId": "c4-e-u15-l1",
+        "jumbled": "people / dirty / why / river / make / do / the / so",
+        "correct": "Why do people make the river so dirty?",
+        "marks": 1
       },
       {
-        "id": "c4e-pn5",
-        "chapterId": "c4-e-u10",
-        "lessonId": "c4-e-u10-l1",
-        "unpunctuated": "dear hasib i am glad to hear from you",
-        "punctuated": "Dear Hasib, I am glad to hear from you.",
-        "marks": 2
+        "id": "c4e-r73",
+        "chapterId": "c4-e-u15",
+        "lessonId": "c4-e-u15-l1",
+        "jumbled": "vehicles / air / smoke / from / pollutes / black / the",
+        "correct": "Black smoke from vehicles pollutes the air.",
+        "marks": 1
       },
       {
-        "id": "c4e-pn6",
-        "chapterId": "c4-e-u13",
-        "lessonId": "c4-e-u13-l1",
-        "unpunctuated": "first next then and finally are sequence words",
-        "punctuated": "First, Next, Then, and Finally are sequence words.",
-        "marks": 2
+        "id": "c4e-r74",
+        "chapterId": "c4-e-u15",
+        "lessonId": "c4-e-u15-l2",
+        "jumbled": "healthy / stay / clean / air / us / help / water / and",
+        "correct": "Clean air and water help us stay healthy.",
+        "marks": 1
       },
       {
-        "id": "c4e-pn7",
+        "id": "c4e-r75",
+        "chapterId": "c4-e-u15",
+        "lessonId": "c4-e-u15-l2",
+        "jumbled": "outside / they / playing / are",
+        "correct": "They are playing outside.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-r76",
         "chapterId": "c4-e-u16",
         "lessonId": "c4-e-u16-l1",
-        "unpunctuated": "where did zarin go with her parents",
-        "punctuated": "Where did Zarin go with her parents?",
-        "marks": 2
+        "jumbled": "parents / Nepal / year / visited / her / last / Zarin / with",
+        "correct": "Last year Zarin visited Nepal with her parents.",
+        "marks": 1
       },
       {
-        "id": "c4e-pn8",
+        "id": "c4e-r77",
+        "chapterId": "c4-e-u16",
+        "lessonId": "c4-e-u16-l1",
+        "jumbled": "highest / Mount / world / Everest / mountain / in / is / the / the",
+        "correct": "Mount Everest is the highest mountain in the world.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-r78",
+        "chapterId": "c4-e-u16",
+        "lessonId": "c4-e-u16-l1",
+        "jumbled": "temples / Kathmandu / large / see / you / old / in / can / and",
+        "correct": "You can see old and large temples in Kathmandu.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-r79",
+        "chapterId": "c4-e-u16",
+        "lessonId": "c4-e-u16-l2",
+        "jumbled": "beautiful / Nepal / country / a / is",
+        "correct": "Nepal is a beautiful country.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-r80",
+        "chapterId": "c4-e-u16",
+        "lessonId": "c4-e-u16-l2",
+        "jumbled": "mountains / love / you / do",
+        "correct": "Do you love mountains?",
+        "marks": 1
+      },
+      {
+        "id": "c4e-r81",
+        "chapterId": "c4-e-u17",
+        "lessonId": "c4-e-u17-l1",
+        "jumbled": "beauty / land / a / is / Nepal / of",
+        "correct": "Nepal is a land of beauty.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-r82",
+        "chapterId": "c4-e-u17",
+        "lessonId": "c4-e-u17-l1",
+        "jumbled": "Pokhara / is / famous / Phewa / in / Lake / located",
+        "correct": "Famous Phewa Lake is located in Pokhara.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-r83",
+        "chapterId": "c4-e-u17",
+        "lessonId": "c4-e-u17-l1",
+        "jumbled": "Chitwan / tigers / see / in / Park / National / you / can",
+        "correct": "You can see tigers in Chitwan National Park.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-r84",
+        "chapterId": "c4-e-u17",
+        "lessonId": "c4-e-u17-l2",
+        "jumbled": "Ahsan / in / located / Dhaka / is / Manzil",
+        "correct": "Ahsan Manzil is located in Dhaka.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-r85",
+        "chapterId": "c4-e-u17",
+        "lessonId": "c4-e-u17-l2",
+        "jumbled": "coconut / Shanta / like / do / you / s",
+        "correct": "Shanta, do you like coconuts?",
+        "marks": 1
+      },
+      {
+        "id": "c4e-r86",
         "chapterId": "c4-e-u18",
         "lessonId": "c4-e-u18-l1",
-        "unpunctuated": "we can bring joy to their lives said abid",
-        "punctuated": "\"We can bring joy to their lives,\" said Abid.",
-        "marks": 2
+        "jumbled": "should / for / something / we / do / them",
+        "correct": "We should do something for them.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-r87",
+        "chapterId": "c4-e-u18",
+        "lessonId": "c4-e-u18-l1",
+        "jumbled": "poor / saw / I / people / some",
+        "correct": "I saw some poor people.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-r88",
+        "chapterId": "c4-e-u18",
+        "lessonId": "c4-e-u18-l1",
+        "jumbled": "to / we / lives / bring / can / joy / their",
+        "correct": "We can bring joy to their lives.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-r89",
+        "chapterId": "c4-e-u18",
+        "lessonId": "c4-e-u18-l1",
+        "jumbled": "difference / a / can / kindness / make",
+        "correct": "Kindness can make a difference.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-r90",
+        "chapterId": "c4-e-u18",
+        "lessonId": "c4-e-u18-l1",
+        "jumbled": "can / do / what / we",
+        "correct": "What can we do?",
+        "marks": 1
       }
     ],
     "whQuestions": [
@@ -23872,225 +26142,2909 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "statement": "Fariha lives in Safipur.",
         "underlined": "in Safipur",
         "expectedQuestion": "Where does Fariha live?",
-        "marks": 1
+        "marks": 2
       },
       {
         "id": "c4e-wh2",
         "chapterId": "c4-e-u1",
         "lessonId": "c4-e-u1-l1",
-        "statement": "Shuvo is nine years old.",
-        "underlined": "nine years",
+        "statement": "Shuvo is 9 years old.",
+        "underlined": "9 years old",
         "expectedQuestion": "How old is Shuvo?",
-        "marks": 1
+        "marks": 2
       },
       {
         "id": "c4e-wh3",
+        "chapterId": "c4-e-u1",
+        "lessonId": "c4-e-u1-l1",
+        "statement": "Shuvo likes to make kites.",
+        "underlined": "to make kites",
+        "expectedQuestion": "What does Shuvo like to do?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh4",
+        "chapterId": "c4-e-u1",
+        "lessonId": "c4-e-u1-l1",
+        "statement": "Mrs. Nasima Begum is our English teacher.",
+        "underlined": "Mrs. Nasima Begum",
+        "expectedQuestion": "Who is our English teacher?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh5",
+        "chapterId": "c4-e-u1",
+        "lessonId": "c4-e-u1-l2",
+        "statement": "We say Good afternoon after 2 p.m.",
+        "underlined": "after 2 p.m.",
+        "expectedQuestion": "When do we say Good afternoon?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh6",
+        "chapterId": "c4-e-u2",
+        "lessonId": "c4-e-u2-l1",
+        "statement": "The teacher and students sing the good morning song.",
+        "underlined": "the good morning song",
+        "expectedQuestion": "What do the teacher and students sing?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh7",
+        "chapterId": "c4-e-u2",
+        "lessonId": "c4-e-u2-l1",
+        "statement": "I am fine today.",
+        "underlined": "fine",
+        "expectedQuestion": "How are you today?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh8",
+        "chapterId": "c4-e-u2",
+        "lessonId": "c4-e-u2-l2",
+        "statement": "We say \"Have a great day\" before closing a conversation.",
+        "underlined": "before closing a conversation",
+        "expectedQuestion": "When do we say \"Have a great day\"?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh9",
+        "chapterId": "c4-e-u2",
+        "lessonId": "c4-e-u2-l2",
+        "statement": "The students sing cheerfully in the classroom.",
+        "underlined": "in the classroom",
+        "expectedQuestion": "Where do the students sing cheerfully?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh10",
+        "chapterId": "c4-e-u2",
+        "lessonId": "c4-e-u2-l1",
+        "statement": "Our dear teacher welcomes us every morning.",
+        "underlined": "every morning",
+        "expectedQuestion": "When does our teacher welcome us?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh11",
+        "chapterId": "c4-e-u3",
+        "lessonId": "c4-e-u3-l1",
+        "statement": "Razib studies at Azimia Government Primary School.",
+        "underlined": "at Azimia Government Primary School",
+        "expectedQuestion": "Where does Razib study?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh12",
+        "chapterId": "c4-e-u3",
+        "lessonId": "c4-e-u3-l1",
+        "statement": "School starts with the assembly in the morning.",
+        "underlined": "with the assembly",
+        "expectedQuestion": "How does school start in the morning?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh13",
         "chapterId": "c4-e-u3",
         "lessonId": "c4-e-u3-l1",
         "statement": "Every class leads the assembly for a week.",
         "underlined": "for a week",
         "expectedQuestion": "How long does every class lead the assembly?",
-        "marks": 1
+        "marks": 2
       },
       {
-        "id": "c4e-wh4",
+        "id": "c4e-wh14",
+        "chapterId": "c4-e-u3",
+        "lessonId": "c4-e-u3-l2",
+        "statement": "The train is waiting at the station.",
+        "underlined": "at the station",
+        "expectedQuestion": "Where is the train waiting?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh15",
+        "chapterId": "c4-e-u3",
+        "lessonId": "c4-e-u3-l2",
+        "statement": "My brother lives at Kapasia in Gazipur.",
+        "underlined": "at Kapasia in Gazipur",
+        "expectedQuestion": "Where does your brother live?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh16",
         "chapterId": "c4-e-u4",
         "lessonId": "c4-e-u4-l1",
-        "statement": "Ripa enjoys skipping with a rope.",
-        "underlined": "skipping with a rope",
-        "expectedQuestion": "What does Ripa enjoy?",
-        "marks": 1
+        "statement": "Rahat looks happy because of annual sports.",
+        "underlined": "because of annual sports",
+        "expectedQuestion": "Why does Rahat look happy?",
+        "marks": 2
       },
       {
-        "id": "c4e-wh5",
+        "id": "c4e-wh17",
+        "chapterId": "c4-e-u4",
+        "lessonId": "c4-e-u4-l1",
+        "statement": "Rahat is joining the 100-metre race and long jump.",
+        "underlined": "the 100-metre race and long jump",
+        "expectedQuestion": "Which events is Rahat joining?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh18",
+        "chapterId": "c4-e-u4",
+        "lessonId": "c4-e-u4-l1",
+        "statement": "Ripa is going to participate in skipping.",
+        "underlined": "skipping",
+        "expectedQuestion": "What is Ripa going to participate in?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh19",
+        "chapterId": "c4-e-u4",
+        "lessonId": "c4-e-u4-l1",
+        "statement": "Ripa wishes good luck to Rahat.",
+        "underlined": "good luck",
+        "expectedQuestion": "What does Ripa wish to Rahat?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh20",
+        "chapterId": "c4-e-u4",
+        "lessonId": "c4-e-u4-l2",
+        "statement": "Friends use short verb forms when talking informally.",
+        "underlined": "when talking informally",
+        "expectedQuestion": "When do friends use short verb forms?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh21",
         "chapterId": "c4-e-u5",
         "lessonId": "c4-e-u5-l1",
-        "statement": "Aliya checks the temperature of students.",
-        "underlined": "Aliya",
-        "expectedQuestion": "Who checks the temperature of students?",
-        "marks": 1
+        "statement": "Aliya works as a little doctor in her school.",
+        "underlined": "a little doctor",
+        "expectedQuestion": "What is Aliya in her school?",
+        "marks": 2
       },
       {
-        "id": "c4e-wh6",
+        "id": "c4e-wh22",
+        "chapterId": "c4-e-u5",
+        "lessonId": "c4-e-u5-l1",
+        "statement": "Students should take deworming tablets after a meal.",
+        "underlined": "after a meal",
+        "expectedQuestion": "When should students take deworming tablets?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh23",
+        "chapterId": "c4-e-u5",
+        "lessonId": "c4-e-u5-l1",
+        "statement": "Aliya responds with a first aid box when someone gets hurt.",
+        "underlined": "a first aid box",
+        "expectedQuestion": "What does Aliya bring when someone gets hurt?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh24",
+        "chapterId": "c4-e-u5",
+        "lessonId": "c4-e-u5-l2",
+        "statement": "They need half a litre of pure water to make oral saline.",
+        "underlined": "half a litre",
+        "expectedQuestion": "How much pure water do they need to make oral saline?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh25",
+        "chapterId": "c4-e-u5",
+        "lessonId": "c4-e-u5-l2",
+        "statement": "Oral saline must be finished within 12 hours.",
+        "underlined": "within 12 hours",
+        "expectedQuestion": "When must oral saline be finished?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh26",
+        "chapterId": "c4-e-u6",
+        "lessonId": "c4-e-u6-l1",
+        "statement": "550 people work in the jute factory.",
+        "underlined": "550",
+        "expectedQuestion": "How many people work in the jute factory?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh27",
+        "chapterId": "c4-e-u6",
+        "lessonId": "c4-e-u6-l1",
+        "statement": "The price of two exercise books is 120 taka.",
+        "underlined": "120 taka",
+        "expectedQuestion": "What is the price of two exercise books?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh28",
+        "chapterId": "c4-e-u6",
+        "lessonId": "c4-e-u6-l1",
+        "statement": "Riad paid 1000 taka for a pair of shoes.",
+        "underlined": "1000 taka",
+        "expectedQuestion": "How much did Riad pay for a pair of shoes?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh29",
+        "chapterId": "c4-e-u6",
+        "lessonId": "c4-e-u6-l1",
+        "statement": "Riad became permanent in the twelfth month.",
+        "underlined": "in the twelfth month",
+        "expectedQuestion": "When did Riad become permanent in his job?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh30",
+        "chapterId": "c4-e-u6",
+        "lessonId": "c4-e-u6-l1",
+        "statement": "Riad received the Best Worker Award.",
+        "underlined": "the Best Worker Award",
+        "expectedQuestion": "What award did Riad receive?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh31",
         "chapterId": "c4-e-u7",
         "lessonId": "c4-e-u7-l1",
-        "statement": "Jerin had Bangla class at 9:00 a.m.",
-        "underlined": "at 9:00 a.m.",
+        "statement": "Jerin had Bangla class at 9.00 a.m.",
+        "underlined": "at 9.00 a.m.",
         "expectedQuestion": "When did Jerin have Bangla class?",
-        "marks": 1
+        "marks": 2
       },
       {
-        "id": "c4e-wh7",
+        "id": "c4e-wh32",
+        "chapterId": "c4-e-u7",
+        "lessonId": "c4-e-u7-l1",
+        "statement": "Mitu had Art and Craft class at 10.00 a.m.",
+        "underlined": "Art and Craft class",
+        "expectedQuestion": "Which class did Mitu have at 10.00 a.m.?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh33",
+        "chapterId": "c4-e-u7",
+        "lessonId": "c4-e-u7-l1",
+        "statement": "Jerin is going to attend a cleanliness campaign on Friday.",
+        "underlined": "on Friday",
+        "expectedQuestion": "When is Jerin going to attend a cleanliness campaign?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh34",
+        "chapterId": "c4-e-u7",
+        "lessonId": "c4-e-u7-l1",
+        "statement": "The programme will end by 12.30 p.m.",
+        "underlined": "by 12.30 p.m.",
+        "expectedQuestion": "When will the cleanliness programme end?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh35",
+        "chapterId": "c4-e-u7",
+        "lessonId": "c4-e-u7-l2",
+        "statement": "I go to bed at 9.30 p.m.",
+        "underlined": "at 9.30 p.m.",
+        "expectedQuestion": "What time do you go to bed?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh36",
+        "chapterId": "c4-e-u8",
+        "lessonId": "c4-e-u8-l1",
+        "statement": "Rita is seven years old.",
+        "underlined": "seven years old",
+        "expectedQuestion": "How old is Rita?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh37",
         "chapterId": "c4-e-u8",
         "lessonId": "c4-e-u8-l1",
         "statement": "Mr. Rakib Ahmed has a grocery shop.",
-        "underlined": "a grocery shop",
-        "expectedQuestion": "What does Mr. Rakib Ahmed have?",
-        "marks": 1
+        "underlined": "Mr. Rakib Ahmed",
+        "expectedQuestion": "Who has a grocery shop?",
+        "marks": 2
       },
       {
-        "id": "c4e-wh8",
+        "id": "c4e-wh38",
+        "chapterId": "c4-e-u8",
+        "lessonId": "c4-e-u8-l1",
+        "statement": "Mrs. Nasrin Ahmed works at the Upazila Family Planning Centre.",
+        "underlined": "at the Upazila Family Planning Centre",
+        "expectedQuestion": "Where does Mrs. Nasrin Ahmed work?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh39",
+        "chapterId": "c4-e-u8",
+        "lessonId": "c4-e-u8-l1",
+        "statement": "Rahat and Rita often visit their uncle's house.",
+        "underlined": "their uncle's house",
+        "expectedQuestion": "Where do Rahat and Rita often visit?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh40",
+        "chapterId": "c4-e-u8",
+        "lessonId": "c4-e-u8-l1",
+        "statement": "Mr. Amir Ahmed is 70 years old.",
+        "underlined": "70 years old",
+        "expectedQuestion": "How old is Mr. Amir Ahmed?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh41",
+        "chapterId": "c4-e-u9",
+        "lessonId": "c4-e-u9-l1",
+        "statement": "Rina dug the soil with her father using a spade.",
+        "underlined": "using a spade",
+        "expectedQuestion": "How did Rina and her father dig the soil?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh42",
+        "chapterId": "c4-e-u9",
+        "lessonId": "c4-e-u9-l1",
+        "statement": "They bought flower plants from a nearby nursery.",
+        "underlined": "from a nearby nursery",
+        "expectedQuestion": "Where did they buy flower plants from?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh43",
+        "chapterId": "c4-e-u9",
+        "lessonId": "c4-e-u9-l1",
+        "statement": "Rina watered the plants early in the morning.",
+        "underlined": "early in the morning",
+        "expectedQuestion": "When did Rina water the plants?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh44",
+        "chapterId": "c4-e-u9",
+        "lessonId": "c4-e-u9-l1",
+        "statement": "Rina helped her mother grow tomatoes, onions and beans.",
+        "underlined": "tomatoes, onions and beans",
+        "expectedQuestion": "Which vegetables did Rina help her mother grow?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh45",
+        "chapterId": "c4-e-u9",
+        "lessonId": "c4-e-u9-l2",
+        "statement": "Taslima felt happy to see the colourful flowers.",
+        "underlined": "Taslima",
+        "expectedQuestion": "Who felt happy to see the colourful flowers?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh46",
         "chapterId": "c4-e-u10",
         "lessonId": "c4-e-u10-l1",
-        "statement": "Mamun wrote a letter to Hasib.",
-        "underlined": "Hasib",
-        "expectedQuestion": "Whom did Mamun write a letter to?",
-        "marks": 1
+        "statement": "Mamun wrote a letter to his friend Hasib.",
+        "underlined": "Mamun",
+        "expectedQuestion": "Who wrote a letter to Hasib?",
+        "marks": 2
       },
       {
-        "id": "c4e-wh9",
+        "id": "c4e-wh47",
+        "chapterId": "c4-e-u10",
+        "lessonId": "c4-e-u10-l1",
+        "statement": "Mamun wrote the letter on 01 April, 2026.",
+        "underlined": "on 01 April, 2026",
+        "expectedQuestion": "When did Mamun write the letter?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh48",
+        "chapterId": "c4-e-u10",
+        "lessonId": "c4-e-u10-l1",
+        "statement": "Mamun spent his free time in his vegetable garden.",
+        "underlined": "in his vegetable garden",
+        "expectedQuestion": "Where did Mamun spend his free time?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh49",
+        "chapterId": "c4-e-u10",
+        "lessonId": "c4-e-u10-l2",
+        "statement": "Hasib lives in Ramgarh, Khagrachari.",
+        "underlined": "in Ramgarh, Khagrachari",
+        "expectedQuestion": "Where does Hasib live?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh50",
+        "chapterId": "c4-e-u10",
+        "lessonId": "c4-e-u10-l1",
+        "statement": "Mamun grows tomatoes, beans, and cucumbers.",
+        "underlined": "tomatoes, beans, and cucumbers",
+        "expectedQuestion": "What vegetables does Mamun grow?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh51",
         "chapterId": "c4-e-u11",
         "lessonId": "c4-e-u11-l1",
-        "statement": "Khan Jahan Ali built the Shat Gambuj Mosque.",
-        "underlined": "Khan Jahan Ali",
-        "expectedQuestion": "Who built the Shat Gambuj Mosque?",
-        "marks": 1
+        "statement": "Tarek visited the Safari Park in Gazipur.",
+        "underlined": "the Safari Park in Gazipur",
+        "expectedQuestion": "Where did Tarek visit?",
+        "marks": 2
       },
       {
-        "id": "c4e-wh10",
+        "id": "c4e-wh52",
+        "chapterId": "c4-e-u11",
+        "lessonId": "c4-e-u11-l1",
+        "statement": "They rode around the park in a fenced minibus.",
+        "underlined": "in a fenced minibus",
+        "expectedQuestion": "How did they tour around the park?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh53",
+        "chapterId": "c4-e-u11",
+        "lessonId": "c4-e-u11-l1",
+        "statement": "The elephants were spraying water with their trunks.",
+        "underlined": "spraying water with their trunks",
+        "expectedQuestion": "What were the elephants doing?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh54",
+        "chapterId": "c4-e-u11",
+        "lessonId": "c4-e-u11-l1",
+        "statement": "Tarek made a photo album with the printed pictures.",
+        "underlined": "a photo album",
+        "expectedQuestion": "What did Tarek make with the printed pictures?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh55",
+        "chapterId": "c4-e-u11",
+        "lessonId": "c4-e-u11-l1",
+        "statement": "His mother suggested publishing his article in the newspaper.",
+        "underlined": "His mother",
+        "expectedQuestion": "Who suggested publishing the article in the newspaper?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh56",
+        "chapterId": "c4-e-u12",
+        "lessonId": "c4-e-u12-l1",
+        "statement": "Biplob was sitting alone at a corner of the playground.",
+        "underlined": "at a corner of the playground",
+        "expectedQuestion": "Where was Biplob sitting alone?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh57",
+        "chapterId": "c4-e-u12",
+        "lessonId": "c4-e-u12-l1",
+        "statement": "Rubel and Rajib invited Biplob to play football.",
+        "underlined": "to play football",
+        "expectedQuestion": "What did Rubel and Rajib invite Biplob to do?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh58",
+        "chapterId": "c4-e-u12",
+        "lessonId": "c4-e-u12-l1",
+        "statement": "Rajib promised to show Biplob some football tricks.",
+        "underlined": "Rajib",
+        "expectedQuestion": "Who promised to show Biplob some tricks?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh59",
+        "chapterId": "c4-e-u12",
+        "lessonId": "c4-e-u12-l1",
+        "statement": "They will play a friendly match tomorrow.",
+        "underlined": "tomorrow",
+        "expectedQuestion": "When will they play a friendly match?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh60",
+        "chapterId": "c4-e-u12",
+        "lessonId": "c4-e-u12-l2",
+        "statement": "Anika and Parvin invited Nipa after school time.",
+        "underlined": "after school time",
+        "expectedQuestion": "When did Anika and Parvin invite Nipa?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh61",
         "chapterId": "c4-e-u13",
         "lessonId": "c4-e-u13-l1",
-        "statement": "They planned to visit the book fair on the weekend.",
-        "underlined": "on the weekend",
-        "expectedQuestion": "When did they plan to visit the book fair?",
-        "marks": 1
+        "statement": "The book fair begins this Saturday.",
+        "underlined": "this Saturday",
+        "expectedQuestion": "When does the book fair begin?",
+        "marks": 2
       },
       {
-        "id": "c4e-wh11",
+        "id": "c4e-wh62",
+        "chapterId": "c4-e-u13",
+        "lessonId": "c4-e-u13-l1",
+        "statement": "Biplob did not want to visit the book fair at first.",
+        "underlined": "Biplob",
+        "expectedQuestion": "Who did not want to visit the book fair at first?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh63",
+        "chapterId": "c4-e-u13",
+        "lessonId": "c4-e-u13-l1",
+        "statement": "They will meet at the park first on Saturday morning.",
+        "underlined": "at the park",
+        "expectedQuestion": "Where will they meet first on Saturday morning?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh64",
+        "chapterId": "c4-e-u13",
+        "lessonId": "c4-e-u13-l2",
+        "statement": "Biplob collected a library form from his class teacher.",
+        "underlined": "from his class teacher",
+        "expectedQuestion": "Who did Biplob collect a library form from?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh65",
+        "chapterId": "c4-e-u13",
+        "lessonId": "c4-e-u13-l2",
+        "statement": "Kaniz Fatema wants to attend the Junior English Olympiad.",
+        "underlined": "the Junior English Olympiad",
+        "expectedQuestion": "What does Kaniz Fatema want to attend?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh66",
+        "chapterId": "c4-e-u14",
+        "lessonId": "c4-e-u14-l1",
+        "statement": "Abdullah Al-Mamun wrote \"Tears of the Earth\".",
+        "underlined": "Abdullah Al-Mamun",
+        "expectedQuestion": "Who wrote \"Tears of the Earth\"?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh67",
+        "chapterId": "c4-e-u14",
+        "lessonId": "c4-e-u14-l1",
+        "statement": "The river hides its tears from sunny daylight.",
+        "underlined": "its tears",
+        "expectedQuestion": "What does the river hide from sunny daylight?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh68",
+        "chapterId": "c4-e-u14",
+        "lessonId": "c4-e-u14-l1",
+        "statement": "Flowers fade in smoky air with heavy dark shade.",
+        "underlined": "in smoky air",
+        "expectedQuestion": "Where do flowers fade?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh69",
+        "chapterId": "c4-e-u14",
+        "lessonId": "c4-e-u14-l1",
+        "statement": "The ocean cries loud because of pain.",
+        "underlined": "because of pain",
+        "expectedQuestion": "Why does the ocean cry loud?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh70",
+        "chapterId": "c4-e-u14",
+        "lessonId": "c4-e-u14-l2",
+        "statement": "A small effort can make our earth right.",
+        "underlined": "A small effort",
+        "expectedQuestion": "What can make our earth right?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh71",
+        "chapterId": "c4-e-u15",
+        "lessonId": "c4-e-u15-l1",
+        "statement": "Nusair and Samin attend Armanitola Government Primary School.",
+        "underlined": "Armanitola Government Primary School",
+        "expectedQuestion": "Which school do Nusair and Samin attend?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh72",
+        "chapterId": "c4-e-u15",
+        "lessonId": "c4-e-u15-l1",
+        "statement": "They walk along the river Buriganga every morning.",
+        "underlined": "every morning",
+        "expectedQuestion": "When do they walk along the Buriganga?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh73",
+        "chapterId": "c4-e-u15",
+        "lessonId": "c4-e-u15-l1",
+        "statement": "Dirty water from drains turns the river black.",
+        "underlined": "Dirty water from drains",
+        "expectedQuestion": "What turns the river black?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh74",
+        "chapterId": "c4-e-u15",
+        "lessonId": "c4-e-u15-l1",
+        "statement": "Vehicle horns hurt their ears.",
+        "underlined": "their ears",
+        "expectedQuestion": "What do loud vehicle horns hurt?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh75",
+        "chapterId": "c4-e-u15",
+        "lessonId": "c4-e-u15-l2",
+        "statement": "Careless bus drivers make loud noises by using horns.",
+        "underlined": "by using horns",
+        "expectedQuestion": "How do careless bus drivers make loud noises?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh76",
         "chapterId": "c4-e-u16",
         "lessonId": "c4-e-u16-l1",
-        "statement": "Dashain is the most popular festival in Nepal.",
-        "underlined": "Dashain",
-        "expectedQuestion": "What is the most popular festival in Nepal?",
-        "marks": 1
+        "statement": "Zarin visited Nepal with her parents last year.",
+        "underlined": "Nepal",
+        "expectedQuestion": "Where did Zarin go with her parents last year?",
+        "marks": 2
       },
       {
-        "id": "c4e-wh12",
+        "id": "c4e-wh77",
+        "chapterId": "c4-e-u16",
+        "lessonId": "c4-e-u16-l1",
+        "statement": "Foreign tourists come to Nepal to climb Mount Everest.",
+        "underlined": "to climb Mount Everest",
+        "expectedQuestion": "Why do foreign tourists come to Nepal?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh78",
+        "chapterId": "c4-e-u16",
+        "lessonId": "c4-e-u16-l2",
+        "statement": "My mother tells me to bring water.",
+        "underlined": "My mother",
+        "expectedQuestion": "Who tells you to bring water?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh79",
+        "chapterId": "c4-e-u16",
+        "lessonId": "c4-e-u16-l2",
+        "statement": "Razib comes from Dhaka.",
+        "underlined": "from Dhaka",
+        "expectedQuestion": "Where does Razib come from?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh80",
+        "chapterId": "c4-e-u16",
+        "lessonId": "c4-e-u16-l2",
+        "statement": "I arrive at school at 9 a.m.",
+        "underlined": "at 9 a.m.",
+        "expectedQuestion": "When do you arrive at school?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh81",
         "chapterId": "c4-e-u17",
         "lessonId": "c4-e-u17-l1",
-        "statement": "Phewa Lake is in Pokhara.",
-        "underlined": "in Pokhara",
-        "expectedQuestion": "Where is Phewa Lake?",
+        "statement": "Hillary and Tenzing reached Everest summit in 1953.",
+        "underlined": "in 1953",
+        "expectedQuestion": "When did Hillary and Tenzing reach Everest summit?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh82",
+        "chapterId": "c4-e-u17",
+        "lessonId": "c4-e-u17-l1",
+        "statement": "Tourists ride on boats on Phewa Lake.",
+        "underlined": "on Phewa Lake",
+        "expectedQuestion": "Where do tourists ride on boats?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh83",
+        "chapterId": "c4-e-u17",
+        "lessonId": "c4-e-u17-l1",
+        "statement": "We see elephants, rhinos and tigers in Chitwan National Park.",
+        "underlined": "in Chitwan National Park",
+        "expectedQuestion": "Where can you see elephants, rhinos and tigers?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh84",
+        "chapterId": "c4-e-u17",
+        "lessonId": "c4-e-u17-l2",
+        "statement": "Nawab Sir Salimullah lived in Ahsan Manzil.",
+        "underlined": "Nawab Sir Salimullah",
+        "expectedQuestion": "Who lived in Ahsan Manzil?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh85",
+        "chapterId": "c4-e-u17",
+        "lessonId": "c4-e-u17-l2",
+        "statement": "Shat Gambuj Mosque is located in Bagerhat.",
+        "underlined": "in Bagerhat",
+        "expectedQuestion": "Where is Shat Gambuj Mosque located?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh86",
+        "chapterId": "c4-e-u18",
+        "lessonId": "c4-e-u18-l1",
+        "statement": "Abid is sad because he saw needy people living on streets.",
+        "underlined": "because he saw needy people living on streets",
+        "expectedQuestion": "Why is Abid feeling sad?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh87",
+        "chapterId": "c4-e-u18",
+        "lessonId": "c4-e-u18-l1",
+        "statement": "They will collect clothes and food for needy people.",
+        "underlined": "clothes and food",
+        "expectedQuestion": "What will they collect for needy people?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh88",
+        "chapterId": "c4-e-u18",
+        "lessonId": "c4-e-u18-l2",
+        "statement": "The little girl went to a spring to bring water.",
+        "underlined": "to bring water",
+        "expectedQuestion": "Why did the little girl go to a spring?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh89",
+        "chapterId": "c4-e-u18",
+        "lessonId": "c4-e-u18-l2",
+        "statement": "The little girl helped a thirsty dog first.",
+        "underlined": "a thirsty dog",
+        "expectedQuestion": "Whom did the little girl help first?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-wh90",
+        "chapterId": "c4-e-u18",
+        "lessonId": "c4-e-u18-l2",
+        "statement": "Lily and her father were reading at 9 o’clock in the evening.",
+        "underlined": "at 9 o’clock in the evening",
+        "expectedQuestion": "When were Lily and her father reading?",
+        "marks": 2
+      }
+    ],
+    "punctuation": [
+      {
+        "id": "c4e-pc1",
+        "chapterId": "c4-e-u1",
+        "lessonId": "c4-e-u1-l1",
+        "unpunctuated": "good morning students",
+        "punctuated": "Good morning, students.",
         "marks": 1
       },
       {
-        "id": "c4e-wh13",
+        "id": "c4e-pc2",
+        "chapterId": "c4-e-u1",
+        "lessonId": "c4-e-u1-l1",
+        "unpunctuated": "im fariha i live in safipur",
+        "punctuated": "I'm Fariha. I live in Safipur.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc3",
+        "chapterId": "c4-e-u1",
+        "lessonId": "c4-e-u1-l1",
+        "unpunctuated": "hello everyone meet my friend shuvo",
+        "punctuated": "Hello, everyone. Meet my friend Shuvo.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc4",
+        "chapterId": "c4-e-u1",
+        "lessonId": "c4-e-u1-l2",
+        "unpunctuated": "what did fariha and shuvo talk about",
+        "punctuated": "What did Fariha and Shuvo talk about?",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc5",
+        "chapterId": "c4-e-u1",
+        "lessonId": "c4-e-u1-l2",
+        "unpunctuated": "good afternoon rahim and salma",
+        "punctuated": "Good afternoon, Rahim and Salma.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc6",
+        "chapterId": "c4-e-u2",
+        "lessonId": "c4-e-u2-l1",
+        "unpunctuated": "how are you today",
+        "punctuated": "How are you today?",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc7",
+        "chapterId": "c4-e-u2",
+        "lessonId": "c4-e-u2-l1",
+        "unpunctuated": "im fine i wish you a good day",
+        "punctuated": "I'm fine. I wish you a good day.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc8",
+        "chapterId": "c4-e-u2",
+        "lessonId": "c4-e-u2-l1",
+        "unpunctuated": "hurrah lets sing together",
+        "punctuated": "Hurrah! Let's sing together.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc9",
+        "chapterId": "c4-e-u2",
+        "lessonId": "c4-e-u2-l2",
+        "unpunctuated": "wishing you a wonderful day",
+        "punctuated": "Wishing you a wonderful day.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc10",
+        "chapterId": "c4-e-u2",
+        "lessonId": "c4-e-u2-l2",
+        "unpunctuated": "enjoy your day faria",
+        "punctuated": "Enjoy your day, Faria.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc11",
+        "chapterId": "c4-e-u3",
+        "lessonId": "c4-e-u3-l1",
+        "unpunctuated": "i am razib i study in chandpur",
+        "punctuated": "I am Razib. I study in Chandpur.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc12",
+        "chapterId": "c4-e-u3",
+        "lessonId": "c4-e-u3-l1",
+        "unpunctuated": "which school does razib go to",
+        "punctuated": "Which school does Razib go to?",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc13",
+        "chapterId": "c4-e-u3",
+        "lessonId": "c4-e-u3-l2",
+        "unpunctuated": "she lives at fulbaria in mymensingh",
+        "punctuated": "She lives at Fulbaria in Mymensingh.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc14",
+        "chapterId": "c4-e-u3",
+        "lessonId": "c4-e-u3-l2",
+        "unpunctuated": "my brother lives at kapasia in gazipur",
+        "punctuated": "My brother lives at Kapasia in Gazipur.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc15",
+        "chapterId": "c4-e-u3",
+        "lessonId": "c4-e-u3-l2",
+        "unpunctuated": "lets meet at 5 pm at the library",
+        "punctuated": "Let's meet at 5 p.m. at the library.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc16",
+        "chapterId": "c4-e-u4",
+        "lessonId": "c4-e-u4-l1",
+        "unpunctuated": "hi rahat how are you doing",
+        "punctuated": "Hi, Rahat. How are you doing?",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc17",
+        "chapterId": "c4-e-u4",
+        "lessonId": "c4-e-u4-l1",
+        "unpunctuated": "which events are you participating in",
+        "punctuated": "Which events are you participating in?",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc18",
+        "chapterId": "c4-e-u4",
+        "lessonId": "c4-e-u4-l1",
+        "unpunctuated": "im going to participate in skipping",
+        "punctuated": "I'm going to participate in skipping.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc19",
+        "chapterId": "c4-e-u4",
+        "lessonId": "c4-e-u4-l1",
+        "unpunctuated": "thank you so much ripa",
+        "punctuated": "Thank you so much, Ripa.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc20",
+        "chapterId": "c4-e-u4",
+        "lessonId": "c4-e-u4-l2",
+        "unpunctuated": "wish you all the best",
+        "punctuated": "Wish you all the best!",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc21",
+        "chapterId": "c4-e-u5",
+        "lessonId": "c4-e-u5-l1",
+        "unpunctuated": "aliya is a student of class four",
+        "punctuated": "Aliya is a student of class four.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc22",
+        "chapterId": "c4-e-u5",
+        "lessonId": "c4-e-u5-l1",
+        "unpunctuated": "what does aliya do as a little doctor",
+        "punctuated": "What does Aliya do as a little doctor?",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc23",
+        "chapterId": "c4-e-u5",
+        "lessonId": "c4-e-u5-l2",
+        "unpunctuated": "ma can you help me make oral saline",
+        "punctuated": "Ma, can you help me make oral saline?",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc24",
+        "chapterId": "c4-e-u5",
+        "lessonId": "c4-e-u5-l2",
+        "unpunctuated": "could you tell me your name please",
+        "punctuated": "Could you tell me your name, please?",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc25",
+        "chapterId": "c4-e-u5",
+        "lessonId": "c4-e-u5-l2",
+        "unpunctuated": "could you open the window please",
+        "punctuated": "Could you open the window, please?",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc26",
+        "chapterId": "c4-e-u6",
+        "lessonId": "c4-e-u6-l1",
+        "unpunctuated": "riad works in a jute factory",
+        "punctuated": "Riad works in a jute factory.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc27",
+        "chapterId": "c4-e-u6",
+        "lessonId": "c4-e-u6-l1",
+        "unpunctuated": "he received his first salary in january",
+        "punctuated": "He received his first salary in January.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc28",
+        "chapterId": "c4-e-u6",
+        "lessonId": "c4-e-u6-l1",
+        "unpunctuated": "what award did riad receive this year",
+        "punctuated": "What award did Riad receive this year?",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc29",
+        "chapterId": "c4-e-u6",
+        "lessonId": "c4-e-u6-l1",
+        "unpunctuated": "how much did riad pay for shoes",
+        "punctuated": "How much did Riad pay for shoes?",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc30",
+        "chapterId": "c4-e-u6",
+        "lessonId": "c4-e-u6-l2",
+        "unpunctuated": "i can count one hundred two hundred and five hundred",
+        "punctuated": "I can count one hundred, two hundred and five hundred.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc31",
+        "chapterId": "c4-e-u7",
+        "lessonId": "c4-e-u7-l1",
+        "unpunctuated": "hello jerin how was your morning",
+        "punctuated": "Hello, Jerin! How was your morning?",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc32",
+        "chapterId": "c4-e-u7",
+        "lessonId": "c4-e-u7-l1",
+        "unpunctuated": "i had bangla class at 9 am",
+        "punctuated": "I had Bangla class at 9 a.m.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc33",
+        "chapterId": "c4-e-u7",
+        "lessonId": "c4-e-u7-l1",
+        "unpunctuated": "im going to attend a cleanliness campaign this friday",
+        "punctuated": "I'm going to attend a cleanliness campaign this Friday.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc34",
+        "chapterId": "c4-e-u7",
+        "lessonId": "c4-e-u7-l1",
+        "unpunctuated": "what time did jerin have bangla class",
+        "punctuated": "What time did Jerin have Bangla class?",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc35",
+        "chapterId": "c4-e-u7",
+        "lessonId": "c4-e-u7-l2",
+        "unpunctuated": "i wake up at 6 am and go to school at 8 am",
+        "punctuated": "I wake up at 6 a.m. and go to school at 8 a.m.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc36",
+        "chapterId": "c4-e-u8",
+        "lessonId": "c4-e-u8-l1",
+        "unpunctuated": "rahat and rita live in rangpur",
+        "punctuated": "Rahat and Rita live in Rangpur.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc37",
+        "chapterId": "c4-e-u8",
+        "lessonId": "c4-e-u8-l1",
+        "unpunctuated": "who is mrs nasrin ahmed",
+        "punctuated": "Who is Mrs. Nasrin Ahmed?",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc38",
+        "chapterId": "c4-e-u8",
+        "lessonId": "c4-e-u8-l1",
+        "unpunctuated": "mr rakib ahmed has a grocery shop",
+        "punctuated": "Mr. Rakib Ahmed has a grocery shop.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc39",
+        "chapterId": "c4-e-u8",
+        "lessonId": "c4-e-u8-l2",
+        "unpunctuated": "dhaka is on the bank of the river buriganga",
+        "punctuated": "Dhaka is on the bank of the river Buriganga.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc40",
+        "chapterId": "c4-e-u8",
+        "lessonId": "c4-e-u8-l2",
+        "unpunctuated": "rita and sumi are cousins",
+        "punctuated": "Rita and Sumi are cousins.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc41",
+        "chapterId": "c4-e-u9",
+        "lessonId": "c4-e-u9-l1",
+        "unpunctuated": "rina helped her mother grow tomatoes onions and beans",
+        "punctuated": "Rina helped her mother grow tomatoes, onions and beans.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc42",
+        "chapterId": "c4-e-u9",
+        "lessonId": "c4-e-u9-l1",
+        "unpunctuated": "do you like gardening",
+        "punctuated": "Do you like gardening?",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc43",
+        "chapterId": "c4-e-u9",
+        "lessonId": "c4-e-u9-l2",
+        "unpunctuated": "taslima and monir started gardening",
+        "punctuated": "Taslima and Monir started gardening.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc44",
+        "chapterId": "c4-e-u9",
+        "lessonId": "c4-e-u9-l2",
+        "unpunctuated": "why was rina excited",
+        "punctuated": "Why was Rina excited?",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc45",
+        "chapterId": "c4-e-u9",
+        "lessonId": "c4-e-u9-l2",
+        "unpunctuated": "we visited the zoo yesterday",
+        "punctuated": "We visited the zoo yesterday.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc46",
+        "chapterId": "c4-e-u10",
+        "lessonId": "c4-e-u10-l1",
+        "unpunctuated": "dear hasib i am glad to hear from you",
+        "punctuated": "Dear Hasib, I am glad to hear from you.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc47",
+        "chapterId": "c4-e-u10",
+        "lessonId": "c4-e-u10-l1",
+        "unpunctuated": "who wrote the letter",
+        "punctuated": "Who wrote the letter?",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc48",
+        "chapterId": "c4-e-u10",
+        "lessonId": "c4-e-u10-l1",
+        "unpunctuated": "please visit us someday",
+        "punctuated": "Please visit us someday.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc49",
+        "chapterId": "c4-e-u10",
+        "lessonId": "c4-e-u10-l2",
+        "unpunctuated": "mamun lives at aftabnagar badda dhaka",
+        "punctuated": "Mamun lives at Aftabnagar, Badda, Dhaka.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc50",
+        "chapterId": "c4-e-u10",
+        "lessonId": "c4-e-u10-l2",
+        "unpunctuated": "hasib ahmed lives in ramgarh khagrachari",
+        "punctuated": "Hasib Ahmed lives in Ramgarh, Khagrachari.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc51",
+        "chapterId": "c4-e-u11",
+        "lessonId": "c4-e-u11-l1",
+        "unpunctuated": "dear salma i hope you are doing fine",
+        "punctuated": "Dear Salma, I hope you are doing fine.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc52",
+        "chapterId": "c4-e-u11",
+        "lessonId": "c4-e-u11-l1",
+        "unpunctuated": "tarek visited gazipur safari park with his parents",
+        "punctuated": "Tarek visited Gazipur Safari Park with his parents.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc53",
+        "chapterId": "c4-e-u11",
+        "lessonId": "c4-e-u11-l1",
+        "unpunctuated": "what types of animals did they see",
+        "punctuated": "What types of animals did they see?",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc54",
+        "chapterId": "c4-e-u11",
+        "lessonId": "c4-e-u11-l2",
+        "unpunctuated": "i have finished my homework",
+        "punctuated": "I have finished my homework.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc55",
+        "chapterId": "c4-e-u11",
+        "lessonId": "c4-e-u11-l2",
+        "unpunctuated": "who has arranged the transport",
+        "punctuated": "Who has arranged the transport?",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc56",
+        "chapterId": "c4-e-u12",
+        "lessonId": "c4-e-u12-l1",
+        "unpunctuated": "hello im rubel whats your name",
+        "punctuated": "Hello! I'm Rubel. What's your name?",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc57",
+        "chapterId": "c4-e-u12",
+        "lessonId": "c4-e-u12-l1",
+        "unpunctuated": "nice to meet you biplob im rajib",
+        "punctuated": "Nice to meet you, Biplob. I'm Rajib.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc58",
+        "chapterId": "c4-e-u12",
+        "lessonId": "c4-e-u12-l1",
+        "unpunctuated": "would you like to join us",
+        "punctuated": "Would you like to join us?",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc59",
+        "chapterId": "c4-e-u12",
+        "lessonId": "c4-e-u12-l2",
+        "unpunctuated": "anika parvin and nipa played football",
+        "punctuated": "Anika, Parvin and Nipa played football.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc60",
+        "chapterId": "c4-e-u12",
+        "lessonId": "c4-e-u12-l2",
+        "unpunctuated": "see you tomorrow nipa",
+        "punctuated": "See you tomorrow, Nipa.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc61",
+        "chapterId": "c4-e-u13",
+        "lessonId": "c4-e-u13-l1",
+        "unpunctuated": "joseph rajib taposi and biplob planned to visit a book fair",
+        "punctuated": "Joseph, Rajib, Taposi and Biplob planned to visit a book fair.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc62",
+        "chapterId": "c4-e-u13",
+        "lessonId": "c4-e-u13-l1",
+        "unpunctuated": "first well meet at the park on saturday",
+        "punctuated": "First, we'll meet at the park on Saturday.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc63",
+        "chapterId": "c4-e-u13",
+        "lessonId": "c4-e-u13-l1",
+        "unpunctuated": "where did they want to visit",
+        "punctuated": "Where did they want to visit?",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc64",
+        "chapterId": "c4-e-u13",
+        "lessonId": "c4-e-u13-l2",
+        "unpunctuated": "kaniz fatema reads at rampura government primary school",
+        "punctuated": "Kaniz Fatema reads at Rampura Government Primary School.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc65",
+        "chapterId": "c4-e-u13",
+        "lessonId": "c4-e-u13-l2",
+        "unpunctuated": "her birthday is 29 december 2016",
+        "punctuated": "Her birthday is 29 December 2016.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc66",
+        "chapterId": "c4-e-u14",
+        "lessonId": "c4-e-u14-l1",
+        "unpunctuated": "abdullah al mamun wrote tears of the earth",
+        "punctuated": "Abdullah Al-Mamun wrote Tears of the Earth.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc67",
+        "chapterId": "c4-e-u14",
+        "lessonId": "c4-e-u14-l1",
+        "unpunctuated": "why is the earth crying",
+        "punctuated": "Why is the earth crying?",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc68",
+        "chapterId": "c4-e-u14",
+        "lessonId": "c4-e-u14-l1",
+        "unpunctuated": "once the river was clear and bright",
+        "punctuated": "Once the river was clear and bright.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc69",
+        "chapterId": "c4-e-u14",
+        "lessonId": "c4-e-u14-l2",
+        "unpunctuated": "lets love our earth both land and sea",
+        "punctuated": "Let's love our earth, both land and sea.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc70",
+        "chapterId": "c4-e-u14",
+        "lessonId": "c4-e-u14-l2",
+        "unpunctuated": "what can we do to save the earth",
+        "punctuated": "What can we do to save the earth?",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc71",
+        "chapterId": "c4-e-u15",
+        "lessonId": "c4-e-u15-l1",
+        "unpunctuated": "nusair and samin walk along the river buriganga",
+        "punctuated": "Nusair and Samin walk along the river Buriganga.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc72",
+        "chapterId": "c4-e-u15",
+        "lessonId": "c4-e-u15-l1",
+        "unpunctuated": "why are the vehicles so loud",
+        "punctuated": "Why are the vehicles so loud?",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc73",
+        "chapterId": "c4-e-u15",
+        "lessonId": "c4-e-u15-l1",
+        "unpunctuated": "clean air and water help us stay healthy",
+        "punctuated": "Clean air and water help us stay healthy.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc74",
+        "chapterId": "c4-e-u15",
+        "lessonId": "c4-e-u15-l1",
+        "unpunctuated": "how does water pollution happen",
+        "punctuated": "How does water pollution happen?",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc75",
+        "chapterId": "c4-e-u15",
+        "lessonId": "c4-e-u15-l2",
+        "unpunctuated": "we are destroying our environment day by day",
+        "punctuated": "We are destroying our environment day by day.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc76",
+        "chapterId": "c4-e-u16",
+        "lessonId": "c4-e-u16-l1",
+        "unpunctuated": "hello im biraj whats your name",
+        "punctuated": "Hello, I'm Biraj. What's your name?",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc77",
+        "chapterId": "c4-e-u16",
+        "lessonId": "c4-e-u16-l1",
+        "unpunctuated": "kathmandu is the capital of nepal isnt it",
+        "punctuated": "Kathmandu is the capital of Nepal, isn't it?",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc78",
+        "chapterId": "c4-e-u16",
+        "lessonId": "c4-e-u16-l1",
+        "unpunctuated": "zarin visited nepal with her parents",
+        "punctuated": "Zarin visited Nepal with her parents.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc79",
+        "chapterId": "c4-e-u16",
+        "lessonId": "c4-e-u16-l2",
+        "unpunctuated": "is dashain a famous festival in nepal",
+        "punctuated": "Is Dashain a famous festival in Nepal?",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc80",
+        "chapterId": "c4-e-u16",
+        "lessonId": "c4-e-u16-l2",
+        "unpunctuated": "when is your birthday",
+        "punctuated": "When is your birthday?",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc81",
+        "chapterId": "c4-e-u17",
+        "lessonId": "c4-e-u17-l2",
+        "unpunctuated": "my name is masud",
+        "punctuated": "My name is Masud.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc82",
+        "chapterId": "c4-e-u17",
+        "lessonId": "c4-e-u17-l2",
+        "unpunctuated": "i want to buy apple orange and banana",
+        "punctuated": "I want to buy apple, orange and banana.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc83",
+        "chapterId": "c4-e-u17",
+        "lessonId": "c4-e-u17-l2",
+        "unpunctuated": "shanta do you like coconuts",
+        "punctuated": "Shanta, do you like coconuts?",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc84",
+        "chapterId": "c4-e-u17",
+        "lessonId": "c4-e-u17-l2",
+        "unpunctuated": "i like green red and blue dresses",
+        "punctuated": "I like green, red and blue dresses.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc85",
+        "chapterId": "c4-e-u17",
+        "lessonId": "c4-e-u17-l2",
+        "unpunctuated": "yes she is a wonderful teacher",
+        "punctuated": "Yes, she is a wonderful teacher.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc86",
         "chapterId": "c4-e-u18",
         "lessonId": "c4-e-u18-l1",
-        "statement": "Abid felt sad because he saw poor people on the streets.",
-        "underlined": "because he saw poor people on the streets",
-        "expectedQuestion": "Why did Abid feel sad?",
+        "unpunctuated": "hey neelima good afternoon how are you",
+        "punctuated": "Hey, Neelima, good afternoon. How are you?",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc87",
+        "chapterId": "c4-e-u18",
+        "lessonId": "c4-e-u18-l1",
+        "unpunctuated": "why is abid feeling sad",
+        "punctuated": "Why is Abid feeling sad?",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc88",
+        "chapterId": "c4-e-u18",
+        "lessonId": "c4-e-u18-l2",
+        "unpunctuated": "i must drink clean and cold water the mother cried",
+        "punctuated": "\"I must drink clean and cold water,\" the mother cried.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc89",
+        "chapterId": "c4-e-u18",
+        "lessonId": "c4-e-u18-l2",
+        "unpunctuated": "the little girl reached home and helped her mother",
+        "punctuated": "The little girl reached home and helped her mother.",
+        "marks": 1
+      },
+      {
+        "id": "c4e-pc90",
+        "chapterId": "c4-e-u18",
+        "lessonId": "c4-e-u18-l2",
+        "unpunctuated": "she was studying at the library",
+        "punctuated": "She was studying at the library.",
         "marks": 1
       }
     ],
-    "translation": [
+    "oppositeWords": [
       {
-        "id": "c4e-tr1",
+        "id": "c4e-op1",
         "chapterId": "c4-e-u1",
         "lessonId": "c4-e-u1-l1",
-        "source": "ফারিহা সাফিপুরে বাস করে।",
-        "target": "Fariha lives in Safipur.",
-        "direction": "bn_to_en",
+        "word": "Morning",
+        "opposite": "Evening / Night",
         "marks": 1
       },
       {
-        "id": "c4e-tr2",
+        "id": "c4e-op2",
+        "chapterId": "c4-e-u1",
+        "lessonId": "c4-e-u1-l1",
+        "word": "Welcome",
+        "opposite": "Farewell / Reject",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op3",
+        "chapterId": "c4-e-u1",
+        "lessonId": "c4-e-u1-l1",
+        "word": "Friend",
+        "opposite": "Enemy",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op4",
+        "chapterId": "c4-e-u1",
+        "lessonId": "c4-e-u1-l1",
+        "word": "Happy",
+        "opposite": "Sad",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op5",
+        "chapterId": "c4-e-u1",
+        "lessonId": "c4-e-u1-l1",
+        "word": "New",
+        "opposite": "Old",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op6",
         "chapterId": "c4-e-u2",
         "lessonId": "c4-e-u2-l1",
-        "source": "তোমার দিনটি আনন্দময় হোক।",
-        "target": "Have a great day.",
-        "direction": "bn_to_en",
+        "word": "Good",
+        "opposite": "Bad",
         "marks": 1
       },
       {
-        "id": "c4e-tr3",
+        "id": "c4e-op7",
+        "chapterId": "c4-e-u2",
+        "lessonId": "c4-e-u2-l1",
+        "word": "Fine",
+        "opposite": "Unwell / Poor",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op8",
+        "chapterId": "c4-e-u2",
+        "lessonId": "c4-e-u2-l2",
+        "word": "Close",
+        "opposite": "Open",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op9",
+        "chapterId": "c4-e-u2",
+        "lessonId": "c4-e-u2-l1",
+        "word": "Great",
+        "opposite": "Small / Ordinary",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op10",
+        "chapterId": "c4-e-u2",
+        "lessonId": "c4-e-u2-l2",
+        "word": "Last",
+        "opposite": "First",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op11",
         "chapterId": "c4-e-u3",
         "lessonId": "c4-e-u3-l1",
-        "source": "আমরা প্রতিদিন বিদ্যালয় সমাবেশে যোগ দিই।",
-        "target": "We attend the school assembly every day.",
-        "direction": "bn_to_en",
+        "word": "Start",
+        "opposite": "End / Finish",
         "marks": 1
       },
       {
-        "id": "c4e-tr4",
+        "id": "c4e-op12",
+        "chapterId": "c4-e-u3",
+        "lessonId": "c4-e-u3-l1",
+        "word": "Beginning",
+        "opposite": "Ending",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op13",
+        "chapterId": "c4-e-u3",
+        "lessonId": "c4-e-u3-l1",
+        "word": "Best",
+        "opposite": "Worst",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op14",
+        "chapterId": "c4-e-u3",
+        "lessonId": "c4-e-u3-l2",
+        "word": "Small",
+        "opposite": "Large",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op15",
+        "chapterId": "c4-e-u3",
+        "lessonId": "c4-e-u3-l2",
+        "word": "Yesterday",
+        "opposite": "Today / Tomorrow",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op16",
+        "chapterId": "c4-e-u4",
+        "lessonId": "c4-e-u4-l1",
+        "word": "Long",
+        "opposite": "Short",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op17",
+        "chapterId": "c4-e-u4",
+        "lessonId": "c4-e-u4-l1",
+        "word": "Win",
+        "opposite": "Lose",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op18",
+        "chapterId": "c4-e-u4",
+        "lessonId": "c4-e-u4-l1",
+        "word": "Special",
+        "opposite": "Ordinary",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op19",
+        "chapterId": "c4-e-u4",
+        "lessonId": "c4-e-u4-l2",
+        "word": "Informal",
+        "opposite": "Formal",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op20",
+        "chapterId": "c4-e-u4",
+        "lessonId": "c4-e-u4-l2",
+        "word": "Fast",
+        "opposite": "Slow",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op21",
         "chapterId": "c4-e-u5",
         "lessonId": "c4-e-u5-l1",
-        "source": "আমি আমার বন্ধুদের স্বাস্থ্য পরীক্ষা করি।",
-        "target": "I check the health of my friends.",
-        "direction": "bn_to_en",
+        "word": "Sick",
+        "opposite": "Healthy / Well",
         "marks": 1
       },
       {
-        "id": "c4e-tr5",
+        "id": "c4e-op22",
+        "chapterId": "c4-e-u5",
+        "lessonId": "c4-e-u5-l1",
+        "word": "Safe",
+        "opposite": "Unsafe / Dangerous",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op23",
+        "chapterId": "c4-e-u5",
+        "lessonId": "c4-e-u5-l1",
+        "word": "Before",
+        "opposite": "After",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op24",
+        "chapterId": "c4-e-u5",
+        "lessonId": "c4-e-u5-l2",
+        "word": "Pure",
+        "opposite": "Impure",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op25",
+        "chapterId": "c4-e-u5",
+        "lessonId": "c4-e-u5-l2",
+        "word": "Borrow",
+        "opposite": "Lend",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op26",
+        "chapterId": "c4-e-u6",
+        "lessonId": "c4-e-u6-l1",
+        "word": "Honesty",
+        "opposite": "Dishonesty",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op27",
+        "chapterId": "c4-e-u6",
+        "lessonId": "c4-e-u6-l1",
+        "word": "Fresh",
+        "opposite": "Stale",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op28",
+        "chapterId": "c4-e-u6",
+        "lessonId": "c4-e-u6-l1",
+        "word": "Hard",
+        "opposite": "Easy / Soft",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op29",
+        "chapterId": "c4-e-u6",
+        "lessonId": "c4-e-u6-l1",
+        "word": "Permanent",
+        "opposite": "Temporary",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op30",
+        "chapterId": "c4-e-u6",
+        "lessonId": "c4-e-u6-l2",
+        "word": "Cardinal",
+        "opposite": "Ordinal",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op31",
         "chapterId": "c4-e-u7",
         "lessonId": "c4-e-u7-l1",
-        "source": "আমি সকাল ছয়টায় ঘুম থেকে উঠি।",
-        "target": "I wake up at 6:00 a.m. in the morning.",
-        "direction": "bn_to_en",
+        "word": "Different",
+        "opposite": "Same",
         "marks": 1
       },
       {
-        "id": "c4e-tr6",
+        "id": "c4e-op32",
+        "chapterId": "c4-e-u7",
+        "lessonId": "c4-e-u7-l1",
+        "word": "Clean",
+        "opposite": "Dirty",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op33",
+        "chapterId": "c4-e-u7",
+        "lessonId": "c4-e-u7-l1",
+        "word": "Day",
+        "opposite": "Night",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op34",
+        "chapterId": "c4-e-u7",
+        "lessonId": "c4-e-u7-l2",
+        "word": "Wake up",
+        "opposite": "Sleep",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op35",
+        "chapterId": "c4-e-u7",
+        "lessonId": "c4-e-u7-l1",
+        "word": "Interesting",
+        "opposite": "Boring",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op36",
+        "chapterId": "c4-e-u8",
+        "lessonId": "c4-e-u8-l1",
+        "word": "Younger",
+        "opposite": "Elder / Older",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op37",
+        "chapterId": "c4-e-u8",
+        "lessonId": "c4-e-u8-l1",
+        "word": "Village",
+        "opposite": "City / Town",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op38",
+        "chapterId": "c4-e-u8",
+        "lessonId": "c4-e-u8-l1",
+        "word": "Always",
+        "opposite": "Never",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op39",
+        "chapterId": "c4-e-u8",
+        "lessonId": "c4-e-u8-l1",
+        "word": "Love",
+        "opposite": "Hate",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op40",
+        "chapterId": "c4-e-u8",
+        "lessonId": "c4-e-u8-l2",
+        "word": "Attentively",
+        "opposite": "Carelessly",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op41",
         "chapterId": "c4-e-u9",
-        "lessonId": "c4-e-u9-l1",
-        "source": "আমি বাগান করতে খুব ভালোবাসি।",
-        "target": "I like gardening very much.",
-        "direction": "bn_to_en",
+        "lessonId": "c4-e-u9-l2",
+        "word": "In front",
+        "opposite": "Behind",
         "marks": 1
       },
       {
-        "id": "c4e-tr7",
+        "id": "c4e-op42",
+        "chapterId": "c4-e-u9",
+        "lessonId": "c4-e-u9-l2",
+        "word": "Regularly",
+        "opposite": "Irregularly",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op43",
+        "chapterId": "c4-e-u9",
+        "lessonId": "c4-e-u9-l2",
+        "word": "Hot",
+        "opposite": "Cold",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op44",
+        "chapterId": "c4-e-u9",
+        "lessonId": "c4-e-u9-l2",
+        "word": "Strong",
+        "opposite": "Weak",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op45",
+        "chapterId": "c4-e-u9",
+        "lessonId": "c4-e-u9-l2",
+        "word": "Near",
+        "opposite": "Far",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op46",
+        "chapterId": "c4-e-u10",
+        "lessonId": "c4-e-u10-l1",
+        "word": "Glad",
+        "opposite": "Sad",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op47",
+        "chapterId": "c4-e-u10",
+        "lessonId": "c4-e-u10-l1",
+        "word": "Ripe",
+        "opposite": "Unripe / Raw",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op48",
+        "chapterId": "c4-e-u10",
+        "lessonId": "c4-e-u10-l2",
+        "word": "Top",
+        "opposite": "Bottom",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op49",
+        "chapterId": "c4-e-u10",
+        "lessonId": "c4-e-u10-l2",
+        "word": "Left",
+        "opposite": "Right",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op50",
+        "chapterId": "c4-e-u10",
+        "lessonId": "c4-e-u10-l2",
+        "word": "Correct",
+        "opposite": "Incorrect",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op51",
         "chapterId": "c4-e-u11",
         "lessonId": "c4-e-u11-l1",
-        "source": "কক্সবাজার পৃথিবীর দীর্ঘতম প্রাকৃতিক সমুদ্রসৈকত।",
-        "target": "Cox's Bazar is the longest natural sea beach in the world.",
-        "direction": "bn_to_en",
+        "word": "Early",
+        "opposite": "Late",
         "marks": 1
       },
       {
-        "id": "c4e-tr8",
+        "id": "c4e-op52",
+        "chapterId": "c4-e-u11",
+        "lessonId": "c4-e-u11-l1",
+        "word": "Recently",
+        "opposite": "Long ago",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op53",
+        "chapterId": "c4-e-u11",
+        "lessonId": "c4-e-u11-l1",
+        "word": "Entry",
+        "opposite": "Exit",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op54",
+        "chapterId": "c4-e-u11",
+        "lessonId": "c4-e-u11-l1",
+        "word": "Moving",
+        "opposite": "Still / Stopped",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op55",
+        "chapterId": "c4-e-u11",
+        "lessonId": "c4-e-u11-l1",
+        "word": "Nice",
+        "opposite": "Unpleasant",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op56",
         "chapterId": "c4-e-u12",
         "lessonId": "c4-e-u12-l1",
-        "source": "একজন ভালো বন্ধু সৎ ও উপকারী হয়।",
-        "target": "A good friend is honest and helpful.",
-        "direction": "bn_to_en",
+        "word": "Alone",
+        "opposite": "Together",
         "marks": 1
       },
       {
-        "id": "c4e-tr9",
+        "id": "c4e-op57",
+        "chapterId": "c4-e-u12",
+        "lessonId": "c4-e-u12-l1",
+        "word": "Kind",
+        "opposite": "Cruel / Unkind",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op58",
+        "chapterId": "c4-e-u12",
+        "lessonId": "c4-e-u12-l2",
+        "word": "Agree",
+        "opposite": "Disagree",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op59",
+        "chapterId": "c4-e-u12",
+        "lessonId": "c4-e-u12-l2",
+        "word": "Polite",
+        "opposite": "Rude / Impolite",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op60",
+        "chapterId": "c4-e-u12",
+        "lessonId": "c4-e-u12-l2",
+        "word": "Remember",
+        "opposite": "Forget",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op61",
+        "chapterId": "c4-e-u13",
+        "lessonId": "c4-e-u13-l1",
+        "word": "Straight",
+        "opposite": "Crooked",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op62",
+        "chapterId": "c4-e-u13",
+        "lessonId": "c4-e-u13-l1",
+        "word": "Join",
+        "opposite": "Leave",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op63",
+        "chapterId": "c4-e-u13",
+        "lessonId": "c4-e-u13-l1",
+        "word": "Enjoyable",
+        "opposite": "Boring",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op64",
+        "chapterId": "c4-e-u13",
+        "lessonId": "c4-e-u13-l1",
+        "word": "Buy",
+        "opposite": "Sell",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op65",
+        "chapterId": "c4-e-u13",
+        "lessonId": "c4-e-u13-l1",
+        "word": "Busy",
+        "opposite": "Free / Idle",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op66",
         "chapterId": "c4-e-u14",
         "lessonId": "c4-e-u14-l1",
-        "source": "আমাদের আরও বেশি গাছ লাগানো উচিত।",
-        "target": "We should plant more trees.",
-        "direction": "bn_to_en",
+        "word": "Clear",
+        "opposite": "Dim / Murky",
         "marks": 1
       },
       {
-        "id": "c4e-tr10",
+        "id": "c4e-op67",
+        "chapterId": "c4-e-u14",
+        "lessonId": "c4-e-u14-l1",
+        "word": "Bright",
+        "opposite": "Dark",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op68",
+        "chapterId": "c4-e-u14",
+        "lessonId": "c4-e-u14-l1",
+        "word": "Heavy",
+        "opposite": "Light",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op69",
+        "chapterId": "c4-e-u14",
+        "lessonId": "c4-e-u14-l1",
+        "word": "Hide",
+        "opposite": "Show / Reveal",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op70",
+        "chapterId": "c4-e-u14",
+        "lessonId": "c4-e-u14-l2",
+        "word": "Loud",
+        "opposite": "Quiet",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op71",
         "chapterId": "c4-e-u15",
         "lessonId": "c4-e-u15-l1",
-        "source": "গাড়ির উচ্চ হর্ন শব্দদূষণ সৃষ্টি করে।",
-        "target": "Loud vehicle horns cause sound pollution.",
-        "direction": "bn_to_en",
+        "word": "Dirty",
+        "opposite": "Clean",
         "marks": 1
       },
       {
-        "id": "c4e-tr11",
+        "id": "c4e-op72",
+        "chapterId": "c4-e-u15",
+        "lessonId": "c4-e-u15-l1",
+        "word": "Polluted",
+        "opposite": "Pure / Unpolluted",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op73",
+        "chapterId": "c4-e-u15",
+        "lessonId": "c4-e-u15-l1",
+        "word": "Peaceful",
+        "opposite": "Noisy / Restless",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op74",
+        "chapterId": "c4-e-u15",
+        "lessonId": "c4-e-u15-l2",
+        "word": "Possible",
+        "opposite": "Impossible",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op75",
+        "chapterId": "c4-e-u15",
+        "lessonId": "c4-e-u15-l2",
+        "word": "Careless",
+        "opposite": "Careful",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op76",
+        "chapterId": "c4-e-u16",
+        "lessonId": "c4-e-u16-l1",
+        "word": "Beautiful",
+        "opposite": "Ugly",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op77",
+        "chapterId": "c4-e-u16",
+        "lessonId": "c4-e-u16-l1",
+        "word": "Highest",
+        "opposite": "Lowest",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op78",
+        "chapterId": "c4-e-u16",
+        "lessonId": "c4-e-u16-l1",
+        "word": "Foreign",
+        "opposite": "Native / Local",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op79",
+        "chapterId": "c4-e-u16",
+        "lessonId": "c4-e-u16-l1",
+        "word": "Yes",
+        "opposite": "No",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op80",
+        "chapterId": "c4-e-u16",
+        "lessonId": "c4-e-u16-l1",
+        "word": "Come",
+        "opposite": "Go",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op81",
         "chapterId": "c4-e-u17",
         "lessonId": "c4-e-u17-l1",
-        "source": "নেপালকে পর্বতের দেশ বলা হয়।",
-        "target": "Nepal is known as the Land of Mountains.",
-        "direction": "bn_to_en",
+        "word": "High",
+        "opposite": "Low",
         "marks": 1
       },
       {
-        "id": "c4e-tr12",
+        "id": "c4e-op82",
+        "chapterId": "c4-e-u17",
+        "lessonId": "c4-e-u17-l1",
+        "word": "Famous",
+        "opposite": "Unknown",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op83",
+        "chapterId": "c4-e-u17",
+        "lessonId": "c4-e-u17-l1",
+        "word": "Reach",
+        "opposite": "Leave / Depart",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op84",
+        "chapterId": "c4-e-u17",
+        "lessonId": "c4-e-u17-l1",
+        "word": "Wonderful",
+        "opposite": "Ordinary / Terrible",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op85",
+        "chapterId": "c4-e-u17",
+        "lessonId": "c4-e-u17-l1",
+        "word": "Full",
+        "opposite": "Empty",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op86",
         "chapterId": "c4-e-u18",
         "lessonId": "c4-e-u18-l1",
-        "source": "দয়া অন্যদের জীবনে আনন্দ এনে দিতে পারে।",
-        "target": "Kindness can bring joy to others' lives.",
-        "direction": "bn_to_en",
+        "word": "Poor",
+        "opposite": "Rich",
         "marks": 1
+      },
+      {
+        "id": "c4e-op87",
+        "chapterId": "c4-e-u18",
+        "lessonId": "c4-e-u18-l1",
+        "word": "Generous",
+        "opposite": "Selfish",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op88",
+        "chapterId": "c4-e-u18",
+        "lessonId": "c4-e-u18-l2",
+        "word": "Dark",
+        "opposite": "Bright / Light",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op89",
+        "chapterId": "c4-e-u18",
+        "lessonId": "c4-e-u18-l2",
+        "word": "Weak",
+        "opposite": "Strong",
+        "marks": 1
+      },
+      {
+        "id": "c4e-op90",
+        "chapterId": "c4-e-u18",
+        "lessonId": "c4-e-u18-l2",
+        "word": "Helpless",
+        "opposite": "Helpful / Powerful",
+        "marks": 1
+      }
+    ],
+    "poemCompletion": [
+      {
+        "id": "c4e-pc1",
+        "chapterId": "c4-e-u2",
+        "lessonId": "c4-e-u2-l1",
+        "title": "Good Morning Song",
+        "poet": "NCTB Textbook Song",
+        "prompt": "Write the lines of the Good Morning Song from Unit 2:",
+        "lines": [
+          "Good morning!",
+          "Good morning!",
+          "How are you today?",
+          "I'm fine, I'm fine.",
+          "I wish you a good day.",
+          "Hurrah!"
+        ],
+        "marks": 5
+      },
+      {
+        "id": "c4e-pc2",
+        "chapterId": "c4-e-u8",
+        "lessonId": "c4-e-u8-l2",
+        "title": "Happy Family",
+        "poet": "NCTB Textbook Rhyme",
+        "prompt": "Write the 9 lines of the rhyme 'Happy Family' from Unit 8:",
+        "lines": [
+          "Mummy and daddy love me.",
+          "Grandpa and granny love me.",
+          "I love my brother, he loves me too.",
+          "I love my sister, she loves me too.",
+          "Mummy and daddy, grandpa and granny,",
+          "Brother, sister and me.",
+          "Together we make a family,",
+          "A happy – happy family.",
+          "A happy – happy family."
+        ],
+        "marks": 5
+      },
+      {
+        "id": "c4e-pc3",
+        "chapterId": "c4-e-u14",
+        "lessonId": "c4-e-u14-l1",
+        "title": "Tears of the Earth",
+        "poet": "Abdullah Al-Mamun",
+        "prompt": "Write the first 8 lines of the poem 'Tears of the Earth' with the poet's name:",
+        "lines": [
+          "Once the river was clear and bright,",
+          "Now hides its tears from sunny daylight.",
+          "The sky seems dim, the soil has sore,",
+          "The trees can't dance just like before.",
+          "The birds aren't seen near, the flowers get fade,",
+          "In smoky air with heavy dark shade.",
+          "The ocean cries loud because of pain,",
+          "With a lot of waste instead of rain."
+        ],
+        "marks": 5
+      },
+      {
+        "id": "c4e-pc4",
+        "chapterId": "c4-e-u14",
+        "lessonId": "c4-e-u14-l1",
+        "title": "Tears of the Earth (Lines 5–12)",
+        "poet": "Abdullah Al-Mamun",
+        "prompt": "Write lines 5–12 (last two stanzas) of 'Tears of the Earth' with the poet's name:",
+        "lines": [
+          "The birds aren't seen near, the flowers get fade,",
+          "In smoky air with heavy dark shade.",
+          "The ocean cries loud because of pain,",
+          "With a lot of waste instead of rain.",
+          "But a small effort can make it right,",
+          "That can give us a beautiful sight.",
+          "Let's love our earth, both land and sea,",
+          "And make it safe for you and me."
+        ],
+        "marks": 5
+      }
+    ],
+    "shortQuestions": [
+      {
+        "id": "c4e-s1",
+        "chapterId": "c4-e-u1",
+        "lessonId": "c4-e-u1-l1",
+        "question": "What did Fariha and Shuvo talk about?",
+        "answer": "Fariha told her name, place (Safipur), and hobby (playing with friends); Shuvo told his name, age (9), and hobby (making kites).",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s2",
+        "chapterId": "c4-e-u1",
+        "lessonId": "c4-e-u1-l1",
+        "question": "Who is the Class 4 English teacher in Unit 1?",
+        "answer": "Mrs. Nasima Begum is their English teacher.",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s3",
+        "chapterId": "c4-e-u1",
+        "lessonId": "c4-e-u1-l2",
+        "question": "Write three greeting expressions with the time of day when each is used.",
+        "answer": "1. Good morning (in the morning). 2. Good afternoon (after 2 p.m.). 3. Good evening (after sunset).",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s4",
+        "chapterId": "c4-e-u2",
+        "lessonId": "c4-e-u2-l1",
+        "question": "What do the teacher and students sing in Unit 2?",
+        "answer": "They sing the \"Good morning!\" song together.",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s5",
+        "chapterId": "c4-e-u2",
+        "lessonId": "c4-e-u2-l2",
+        "question": "Write four expressions used to wish someone well before closing a conversation.",
+        "answer": "1. Have a great day. 2. Wishing you a wonderful day. 3. Have a nice day. 4. Enjoy your day.",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s6",
+        "chapterId": "c4-e-u2",
+        "lessonId": "c4-e-u2-l1",
+        "question": "How does someone reply to \"How are you today?\" in the song?",
+        "answer": "They reply, \"I'm fine, I'm fine. I wish you a good day.\"",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s7",
+        "chapterId": "c4-e-u3",
+        "lessonId": "c4-e-u3-l1",
+        "question": "Which school does Razib go to and when does it start?",
+        "answer": "Razib goes to Azimia Government Primary School in Chandpur, which starts with morning assembly.",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s8",
+        "chapterId": "c4-e-u3",
+        "lessonId": "c4-e-u3-l1",
+        "question": "Write three activities students do in the daily assembly.",
+        "answer": "1. Reciting from the holy books. 2. Singing the national anthem and saluting the flag. 3. Repeating the oath and doing physical exercises.",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s9",
+        "chapterId": "c4-e-u3",
+        "lessonId": "c4-e-u3-l2",
+        "question": "Fill with at/in: \"My brother lives ____ Kapasia ____ Gazipur.\"",
+        "answer": "My brother lives at Kapasia in Gazipur.",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s10",
+        "chapterId": "c4-e-u4",
+        "lessonId": "c4-e-u4-l1",
+        "question": "Which events will Rahat and Ripa participate in on Annual Sports Day?",
+        "answer": "Rahat will participate in the 100-metre race and long jump, and Ripa will participate in skipping.",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s11",
+        "chapterId": "c4-e-u4",
+        "lessonId": "c4-e-u4-l2",
+        "question": "Write short forms for: I am, They are, We will, We have.",
+        "answer": "I'm, They're, We'll, We've.",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s12",
+        "chapterId": "c4-e-u4",
+        "lessonId": "c4-e-u4-l2",
+        "question": "Write three informal expressions from Unit 4.",
+        "answer": "Hi! How're you doing? How's everything?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s13",
+        "chapterId": "c4-e-u5",
+        "lessonId": "c4-e-u5-l1",
+        "question": "What does Aliya do as a little doctor?",
+        "answer": "She measures students’ height, weight, and temperature, helps distribute deworming tablets and vitamins, gives first aid, and keeps health records.",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s14",
+        "chapterId": "c4-e-u5",
+        "lessonId": "c4-e-u5-l1",
+        "question": "When should students take deworming tablets and what water advice does Aliya give?",
+        "answer": "Students should take deworming tablets after a meal, and Aliya asks them to drink safe water.",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s15",
+        "chapterId": "c4-e-u5",
+        "lessonId": "c4-e-u5-l2",
+        "question": "Write a polite request using \"can\" or \"could\" to borrow a friend’s pen.",
+        "answer": "Can I borrow your pen, please?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s16",
+        "chapterId": "c4-e-u6",
+        "lessonId": "c4-e-u6-l1",
+        "question": "Divide into two syllables: morning, teacher, pencil, garden.",
+        "answer": "mor-ning, tea-cher, pen-cil, gar-den.",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s17",
+        "chapterId": "c4-e-u6",
+        "lessonId": "c4-e-u6-l1",
+        "question": "How much did Riad pay for exercise books, shoes, and fruits?",
+        "answer": "120 taka for exercise books, 1000 taka for shoes, and 400 taka for fresh fruits.",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s18",
+        "chapterId": "c4-e-u6",
+        "lessonId": "c4-e-u6-l2",
+        "question": "Write the ordinal numbers in words for 12, 20, and 30.",
+        "answer": "12th = twelfth, 20th = twentieth, 30th = thirtieth.",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s19",
+        "chapterId": "c4-e-u7",
+        "lessonId": "c4-e-u7-l1",
+        "question": "What time did Jerin have Bangla class and when will the cleanliness programme end?",
+        "answer": "Jerin had Bangla class at 9.00 a.m., and the cleanliness programme will end by 12.30 p.m.",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s20",
+        "chapterId": "c4-e-u7",
+        "lessonId": "c4-e-u7-l1",
+        "question": "Explain when to use a.m. and p.m.",
+        "answer": "Use a.m. (ante meridiem) from midnight to 11:59 midday; use p.m. (post meridiem) from noon to 11:59 at night.",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s21",
+        "chapterId": "c4-e-u7",
+        "lessonId": "c4-e-u7-l2",
+        "question": "Write in figures: \"half past nine in the morning\" and \"four o’clock in the afternoon\".",
+        "answer": "9:30 a.m. and 4:00 p.m.",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s22",
+        "chapterId": "c4-e-u8",
+        "lessonId": "c4-e-u8-l1",
+        "question": "Who is Rita and what do Rahat’s parents do?",
+        "answer": "Rita is Rahat’s 7-year-old sister; their father Mr. Rakib Ahmed has a grocery shop and their mother Mrs. Nasrin Ahmed works at the Upazila Family Planning Centre.",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s23",
+        "chapterId": "c4-e-u8",
+        "lessonId": "c4-e-u8-l1",
+        "question": "Identify the nouns in: \"Mahmud is a boy. He lives in Chandpur.\"",
+        "answer": "Mahmud, boy, Chandpur.",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s24",
+        "chapterId": "c4-e-u8",
+        "lessonId": "c4-e-u8-l2",
+        "question": "Rewrite using pronouns: \"Dhaka is on the Buriganga. Dhaka is the capital of Bangladesh.\"",
+        "answer": "Dhaka is on the Buriganga. It is the capital of Bangladesh.",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s25",
+        "chapterId": "c4-e-u9",
+        "lessonId": "c4-e-u9-l1",
+        "question": "What did Rina and her father buy from the nearby nursery?",
+        "answer": "They bought different flower plants, some tubs, and a watering pot.",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s26",
+        "chapterId": "c4-e-u9",
+        "lessonId": "c4-e-u9-l1",
+        "question": "Write plural forms for: class, monkey, life, bush.",
+        "answer": "classes, monkeys, lives, bushes.",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s27",
+        "chapterId": "c4-e-u9",
+        "lessonId": "c4-e-u9-l2",
+        "question": "Write past forms of: run, cut, say, eat.",
+        "answer": "ran, cut, said, ate.",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s28",
+        "chapterId": "c4-e-u10",
+        "lessonId": "c4-e-u10-l1",
+        "question": "How did Mamun greet Hasib and what was his letter about?",
+        "answer": "He greeted him with \"Dear Hasib,\" and wrote about spending his free time in his vegetable garden.",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s29",
+        "chapterId": "c4-e-u10",
+        "lessonId": "c4-e-u10-l2",
+        "question": "List five main parts of a personal letter.",
+        "answer": "Sender's address and date, salutation, body (3 paragraphs), closing, and name/signature.",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s30",
+        "chapterId": "c4-e-u10",
+        "lessonId": "c4-e-u10-l2",
+        "question": "Where do you write the sender’s address and date in an informal letter?",
+        "answer": "At the top right side of the page.",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s31",
+        "chapterId": "c4-e-u11",
+        "lessonId": "c4-e-u11-l1",
+        "question": "What animals did Tarek see in Gazipur Safari Park and how did he tour it?",
+        "answer": "He saw lions, elephants, and colourful birds while touring in a minibus with a fence.",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s32",
+        "chapterId": "c4-e-u11",
+        "lessonId": "c4-e-u11-l1",
+        "question": "What did Tarek do after returning from Gazipur Safari Park?",
+        "answer": "He wrote a short article, drew pictures, and made a photo album.",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s33",
+        "chapterId": "c4-e-u11",
+        "lessonId": "c4-e-u11-l2",
+        "question": "Fill using Present Perfect: \"We ____ (find) the pen. The story is interesting; I ____ (enjoy) it.\"",
+        "answer": "We have found the pen. I have enjoyed it.",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s34",
+        "chapterId": "c4-e-u12",
+        "lessonId": "c4-e-u12-l1",
+        "question": "How did Rubel and Rajib make Biplob their friend?",
+        "answer": "They greeted him warmly, introduced themselves, invited him to play football, and promised to teach him tricks.",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s35",
+        "chapterId": "c4-e-u12",
+        "lessonId": "c4-e-u12-l2",
+        "question": "Write two expressions for agreeing and two for ending a conversation.",
+        "answer": "Agreeing: Sounds good! Sure! Ending: See you tomorrow. It was nice talking to you.",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s36",
+        "chapterId": "c4-e-u12",
+        "lessonId": "c4-e-u12-l2",
+        "question": "Who is Nipa and how did Anika and Parvin help her?",
+        "answer": "Nipa is a new student; Anika and Parvin invited her to play football and taught her passing techniques.",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s37",
+        "chapterId": "c4-e-u13",
+        "lessonId": "c4-e-u13-l1",
+        "question": "Why did Biplob change his mind and decide to join the book fair?",
+        "answer": "Because Rajib and Joseph told him stalls display story books, comics, and magazines he would enjoy.",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s38",
+        "chapterId": "c4-e-u13",
+        "lessonId": "c4-e-u13-l1",
+        "question": "List the five sequence words used by Rajib in Unit 13.",
+        "answer": "First, Next, Then, After that, Finally.",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s39",
+        "chapterId": "c4-e-u13",
+        "lessonId": "c4-e-u13-l2",
+        "question": "Which school and class does Kaniz Fatema belong to for the Junior English Olympiad?",
+        "answer": "She is in Class Four, Section A, Roll 12 at Rampura Government Primary School.",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s40",
+        "chapterId": "c4-e-u14",
+        "lessonId": "c4-e-u14-l1",
+        "question": "Why is the Earth crying in \"Tears of the Earth\"?",
+        "answer": "Because pollution harms the river, soil, sky, trees, birds, flowers, and fills the ocean with waste instead of rain.",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s41",
+        "chapterId": "c4-e-u14",
+        "lessonId": "c4-e-u14-l1",
+        "question": "Match meanings: hide, sore, fade, effort.",
+        "answer": "hide = keeping secret; sore = painful/hurting; fade = becoming less bright; effort = trying hard.",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s42",
+        "chapterId": "c4-e-u14",
+        "lessonId": "c4-e-u14-l2",
+        "question": "Write four pairs of rhyming words from \"Tears of the Earth\".",
+        "answer": "bright–daylight, sore–before, fade–shade, pain–rain (also right–sight, sea–me).",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s43",
+        "chapterId": "c4-e-u15",
+        "lessonId": "c4-e-u15-l1",
+        "question": "How do water, air, and sound pollution happen in Unit 15?",
+        "answer": "Trash and drain water pollute the river; black smoke from vehicles pollutes the air; loud vehicle horns cause sound pollution.",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s44",
+        "chapterId": "c4-e-u15",
+        "lessonId": "c4-e-u15-l1",
+        "question": "Which school do Nusair and Samin attend and along which river do they walk?",
+        "answer": "They attend Armanitola Government Primary School in old Dhaka and walk along the Buriganga.",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s45",
+        "chapterId": "c4-e-u15",
+        "lessonId": "c4-e-u15-l2",
+        "question": "Use Present Continuous: \"Some people are ____ (throw) trash.\" \"Careless drivers are ____ (make) loud noises.\"",
+        "answer": "throwing; making.",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s46",
+        "chapterId": "c4-e-u16",
+        "lessonId": "c4-e-u16-l1",
+        "question": "Who did Zarin meet in Nepal and what did her English teacher say about Nepal?",
+        "answer": "She met Biraj Thapa; her teacher said Nepal is beautiful and has 1,310 mountains.",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s47",
+        "chapterId": "c4-e-u16",
+        "lessonId": "c4-e-u16-l1",
+        "question": "What is Dashain and what do Nepalese people do during it?",
+        "answer": "Dashain is Biraj’s favourite 15-day festival when people sing, dance, eat, fly kites, wear tika, and visit relatives.",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s48",
+        "chapterId": "c4-e-u16",
+        "lessonId": "c4-e-u16-l2",
+        "question": "Make a question for the response: \"Yes, Kathmandu is the capital of Nepal.\"",
+        "answer": "Is Kathmandu the capital of Nepal?",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s49",
+        "chapterId": "c4-e-u17",
+        "lessonId": "c4-e-u17-l1",
+        "question": "What can visitors see at Phewa Lake and Chitwan National Park?",
+        "answer": "At Phewa Lake visitors see mountain reflections while boating; at Chitwan National Park they see elephants, rhinos, tigers, and colourful birds.",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s50",
+        "chapterId": "c4-e-u17",
+        "lessonId": "c4-e-u17-l1",
+        "question": "Who first reached the summit of Mount Everest and when?",
+        "answer": "Sir Edmund Hillary and Tenzing Norgay first reached the summit in 1953.",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s51",
+        "chapterId": "c4-e-u17",
+        "lessonId": "c4-e-u17-l2",
+        "question": "Write two sentences each about Ahsan Manzil and the Sundarbans.",
+        "answer": "Ahsan Manzil is in Dhaka where Nawab Sir Salimullah lived. The Sundarbans is the largest mangrove forest where the Royal Bengal Tiger lives.",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s52",
+        "chapterId": "c4-e-u18",
+        "lessonId": "c4-e-u18-l1",
+        "question": "Why was Abid sad and how can he and Neelima help needy people?",
+        "answer": "He was sad seeing needy people on streets; they can collect clothes and food, involve friends, and make posters.",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s53",
+        "chapterId": "c4-e-u18",
+        "lessonId": "c4-e-u18-l2",
+        "question": "How did the jar change in \"Kindness Shines\" when the little girl helped the dog and the old woman?",
+        "answer": "Helping the dog changed it into a silver jar with more water; helping the old woman turned it into gold with sparkling water.",
+        "marks": 2
+      },
+      {
+        "id": "c4e-s54",
+        "chapterId": "c4-e-u18",
+        "lessonId": "c4-e-u18-l2",
+        "question": "Use Past Continuous: \"She ____ (study) at the library.\" \"They ____ (have) breakfast yesterday.\"",
+        "answer": "was studying; were having.",
+        "marks": 2
+      }
+    ],
+    "broadQuestions": [
+      {
+        "id": "c4e-b1",
+        "chapterId": "c4-e-u1",
+        "lessonId": "c4-e-u1-l2",
+        "question": "Write 5 sentences introducing yourself and your friend following Unit 1.",
+        "answer": "1. Hi! My name is Fariha and I am in Class 4. 2. I live in Safipur with my family. 3. I like to play with my friends. 4. Meet my friend Shuvo, who is 9 years old. 5. Shuvo lives nearby and likes to make kites.",
+        "marks": 5
+      },
+      {
+        "id": "c4e-b2",
+        "chapterId": "c4-e-u2",
+        "lessonId": "c4-e-u2-l2",
+        "question": "Write 5 sentences about how we greet classmates and close conversations politely based on Unit 2.",
+        "answer": "1. Every morning we greet teachers and friends cheerfully at school. 2. We sing the \"Good morning!\" song together in class. 3. We ask \"How are you today?\" and answer politely. 4. Before parting, we use warm wishes like \"Have a great day.\" 5. Friendly expressions like \"Enjoy your day\" make everyone happy.",
+        "marks": 5
+      },
+      {
+        "id": "c4e-b3",
+        "chapterId": "c4-e-u3",
+        "lessonId": "c4-e-u3-l2",
+        "question": "Write 5-6 sentences describing what you do in your school assembly based on Unit 3.",
+        "answer": "1. Every morning, our school starts with the assembly in the school field. 2. Teachers and students gather together in neat lines. 3. First, we recite from the holy books. 4. Then we sing our national anthem and salute the national flag. 5. Next, we repeat the oath after the assembly leader. 6. Finally, we do physical exercises before going to class.",
+        "marks": 5
+      },
+      {
+        "id": "c4e-b4",
+        "chapterId": "c4-e-u4",
+        "lessonId": "c4-e-u4-l1",
+        "question": "Write 5 sentences about participating in your school Annual Sports Day based on Unit 4.",
+        "answer": "1. Our Annual Sports Day is a very joyful event at school. 2. Students excitedly take part in different games and races. 3. Like Rahat, boys run in the 100-metre race and long jump. 4. Like Ripa, girls joyfully take part in skipping. 5. Friends cheer for each other and wish everyone good luck.",
+        "marks": 5
+      },
+      {
+        "id": "c4e-b5",
+        "chapterId": "c4-e-u5",
+        "lessonId": "c4-e-u5-l1",
+        "question": "Imagine you are a little doctor in your school. Write 5 sentences about what you will do (use a, an, the).",
+        "answer": "1. As a little doctor, I will work for the physical wellbeing of students. 2. I will measure the height, weight, and temperature of students. 3. I will help distribute deworming tablets after a meal and advise everyone to drink safe water. 4. When someone gets hurt, I will use a first aid box to help. 5. In an emergency, I will inform the teachers quickly.",
+        "marks": 5
+      },
+      {
+        "id": "c4e-b6",
+        "chapterId": "c4-e-u6",
+        "lessonId": "c4-e-u6-l1",
+        "question": "Write 5 sentences about Riad and why workers like him are the true heroes of our country.",
+        "answer": "1. Riad works honestly in a jute factory where 550 people work. 2. He was excited to receive his first salary in January. 3. He bought exercise books, shoes, and fresh fruits for his family. 4. Because of his sincerity, his job became permanent in the twelfth month. 5. He won the Best Worker Award for his integrity and hard work.",
+        "marks": 5
+      },
+      {
+        "id": "c4e-b7",
+        "chapterId": "c4-e-u7",
+        "lessonId": "c4-e-u7-l2",
+        "question": "Write 5-6 sentences describing your daily routine using a.m. and p.m.",
+        "answer": "1. I wake up early in the morning at 6:00 a.m. 2. I have breakfast at 7:30 a.m. and go to school at 8:30 a.m. 3. My classes begin at 9:00 a.m. and I return home at 2:30 p.m. 4. In the afternoon, I play with my friends at 4:30 p.m. 5. I have dinner at 8:30 p.m. and go to bed by 9:30 p.m.",
+        "marks": 5
+      },
+      {
+        "id": "c4e-b8",
+        "chapterId": "c4-e-u8",
+        "lessonId": "c4-e-u8-l1",
+        "question": "Write 5-6 sentences about \"My Family\" following the clues in Unit 8.",
+        "answer": "1. I live in a happy family in Rangpur. 2. There are six members in my family: my parents, sister, grandparents, and me. 3. My father runs a grocery shop and my mother works at the Family Planning Centre. 4. My sister Rita and I go to Kazipara Government Primary School. 5. My grandparents tell us lovely stories and spend time with us. 6. On holidays, we visit our uncle’s house and play with cousins.",
+        "marks": 5
+      },
+      {
+        "id": "c4e-b9",
+        "chapterId": "c4-e-u9",
+        "lessonId": "c4-e-u9-l2",
+        "question": "Write 5 sentences describing what you did in your free time last weekend using Simple Past Tense.",
+        "answer": "1. Last weekend, I spent my free time happily with my family. 2. In the morning, I helped my father dig our garden with a spade. 3. We watered the flower plants and picked fresh tomatoes. 4. In the afternoon, I played football with my friends in the field. 5. In the evening, I read a storybook and went to bed happily.",
+        "marks": 5
+      },
+      {
+        "id": "c4e-b10",
+        "chapterId": "c4-e-u10",
+        "lessonId": "c4-e-u10-l2",
+        "question": "Write a short reply from Hasib to Mamun’s letter telling how you pass your free time (include date, salutation, body, closing).",
+        "answer": "South Garjantali, Khagrachari\n10 April, 2026\nDear Mamun,\nThank you for your lovely letter about your garden. After school, I spend my free time reading storybooks, drawing pictures, and helping my mother with chores. Please write back soon!\nYour friend,\nHasib",
+        "marks": 5
+      },
+      {
+        "id": "c4e-b11",
+        "chapterId": "c4-e-u11",
+        "lessonId": "c4-e-u11-l2",
+        "question": "Write 5 sentences describing how your group planned a trip to a favourite place using Present Perfect Tense.",
+        "answer": "1. We have decided to visit the Botanical Garden on 25 November 2026. 2. We have planned to start our journey at 9:00 a.m. 3. We have invited all our classmates and two teachers to join. 4. Our teacher has arranged a school bus for transport. 5. We have taken food, water, and a first aid box for safety.",
+        "marks": 5
+      },
+      {
+        "id": "c4e-b12",
+        "chapterId": "c4-e-u12",
+        "lessonId": "c4-e-u12-l2",
+        "question": "Write 5 sentences about how to welcome a new student and make friends at school.",
+        "answer": "1. When a new student joins our school, we greet him or her warmly. 2. We introduce ourselves politely using \"Hi! My name is...\" 3. We invite the newcomer to sit with us and join games in the playground. 4. Like Rubel and Rajib, we help beginners learn patiently instead of teasing them. 5. Being friendly, kind, and helpful creates happy friendships.",
+        "marks": 5
+      },
+      {
+        "id": "c4e-b13",
+        "chapterId": "c4-e-u13",
+        "lessonId": "c4-e-u13-l1",
+        "question": "Describe how you helped your mother in household chores using First, Next, Then, After that, and Finally.",
+        "answer": "Last weekend I helped my mother at home. First, I made my bed in the morning. Next, I swept the living room floor. Then, I helped wash fresh vegetables for lunch. After that, I arranged plates on the table. Finally, I watered the plants on our balcony.",
+        "marks": 5
+      },
+      {
+        "id": "c4e-b14",
+        "chapterId": "c4-e-u14",
+        "lessonId": "c4-e-u14-l2",
+        "question": "Write 5 sentences explaining the message of \"Tears of the Earth\" and how we can make Earth smile.",
+        "answer": "1. In \"Tears of the Earth\", Abdullah Al-Mamun shows how pollution hurts rivers, soil, trees, and oceans. 2. Rivers hide their tears and flowers fade in smoky air with dark shade. 3. Oceans cry loudly because people throw waste instead of protecting water. 4. We can make Earth happy by planting trees and putting trash in dustbins. 5. A small caring effort from all of us can make land and sea safe again.",
+        "marks": 5
+      },
+      {
+        "id": "c4e-b15",
+        "chapterId": "c4-e-u15",
+        "lessonId": "c4-e-u15-l2",
+        "question": "Write 5-6 sentences on Environment Pollution and how to prevent it based on Unit 15.",
+        "answer": "1. Our environment suffers from water, air, and sound pollution every day. 2. Throwing trash and drain water into the Buriganga makes river water black and unsafe. 3. Black smoke from vehicles pollutes the air and can make people sick. 4. Loud horns from buses and cars hurt our ears and cause sound pollution. 5. Like Nusair and Samin, we should plant trees, use dustbins, and avoid loud noise to keep nature clean.",
+        "marks": 5
+      },
+      {
+        "id": "c4e-b16",
+        "chapterId": "c4-e-u16",
+        "lessonId": "c4-e-u16-l1",
+        "question": "Write 5 sentences about what Zarin learnt about Nepal from Biraj Thapa.",
+        "answer": "1. Last year Zarin visited Nepal with her parents and met Biraj Thapa at the airport. 2. Zarin learnt from her teacher that Nepal is a beautiful land with 1,310 mountains. 3. Nepal has Mount Everest, the highest mountain in the world, attracting foreign tourists. 4. Its capital city is Kathmandu, which has many old and large temples. 5. People celebrate Dashain for 15 days with singing, dancing, flying kites, and visiting friends.",
+        "marks": 5
+      },
+      {
+        "id": "c4e-b17",
+        "chapterId": "c4-e-u17",
+        "lessonId": "c4-e-u17-l2",
+        "question": "Write 5 sentences on your favourite tourist spot in Bangladesh based on Lesson 4.",
+        "answer": "1. My favourite tourist spot in Bangladesh is Cox’s Bazar. 2. It is located in Chattogram division and is the longest natural sea beach in the world. 3. Last winter I visited there with my parents and enjoyed the sea waves. 4. We walked along the sandy shore and watched the golden sunset. 5. Bangladesh also has historic Ahsan Manzil, the Sundarbans, Bandarban hills, and Shat Gambuj Mosque.",
+        "marks": 5
+      },
+      {
+        "id": "c4e-b18",
+        "chapterId": "c4-e-u18",
+        "lessonId": "c4-e-u18-l2",
+        "question": "Write 5 sentences summarizing the story \"Kindness Shines\".",
+        "answer": "1. A little girl lived with her mother in the woods and ran to a spring at night to bring water for her sick mother. 2. On her way back, she kindly gave water to a thirsty dog, turning her jar into silver. 3. Next, she shared water with a needy old woman, turning the jar into gold with sparkling water. 4. Finally she reached home and gave the water to quench her mother’s thirst. 5. Her selfless kindness turned the gold jar into a diamond jar full of shining gems.",
+        "marks": 5
       }
     ],
     "oneWord": [
@@ -24098,64 +29052,64 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c4e-ow1",
         "chapterId": "c4-e-u3",
         "lessonId": "c4-e-u3-l1",
-        "phrase": "A daily morning gathering of teachers and students at school",
+        "phrase": "A morning gathering of all students and teachers in the school field",
         "answer": "Assembly",
         "marks": 1
       },
       {
         "id": "c4e-ow2",
-        "chapterId": "c4-e-u5",
-        "lessonId": "c4-e-u5-l1",
-        "phrase": "A trained student who checks peers' basic health at school",
-        "answer": "Little Doctor",
+        "chapterId": "c4-e-u6",
+        "lessonId": "c4-e-u6-l1",
+        "phrase": "Parts into which a word is divided when pronounced (e.g. tea-cher)",
+        "answer": "Syllables",
         "marks": 1
       },
       {
         "id": "c4e-ow3",
-        "chapterId": "c4-e-u6",
-        "lessonId": "c4-e-u6-l1",
-        "phrase": "Paper money issued by a bank",
-        "answer": "Banknote",
+        "chapterId": "c4-e-u8",
+        "lessonId": "c4-e-u8-l1",
+        "phrase": "Children of your uncle or aunt",
+        "answer": "Cousins",
         "marks": 1
       },
       {
         "id": "c4e-ow4",
         "chapterId": "c4-e-u9",
         "lessonId": "c4-e-u9-l1",
-        "phrase": "A tool with a flat blade used for digging soil",
-        "answer": "Spade",
+        "phrase": "A place where young plants and flowers are grown for sale",
+        "answer": "Nursery",
         "marks": 1
       },
       {
         "id": "c4e-ow5",
-        "chapterId": "c4-e-u11",
-        "lessonId": "c4-e-u11-l1",
-        "phrase": "A person travelling for pleasure or sightseeing",
-        "answer": "Tourist",
+        "chapterId": "c4-e-u14",
+        "lessonId": "c4-e-u14-l1",
+        "phrase": "Trying hard to do something good",
+        "answer": "Effort",
         "marks": 1
       },
       {
         "id": "c4e-ow6",
-        "chapterId": "c4-e-u12",
-        "lessonId": "c4-e-u12-l1",
-        "phrase": "Speaking the truth and being trustworthy",
-        "answer": "Honest",
+        "chapterId": "c4-e-u16",
+        "lessonId": "c4-e-u16-l1",
+        "phrase": "A person who travels to visit another place or country",
+        "answer": "Tourist",
         "marks": 1
       },
       {
         "id": "c4e-ow7",
-        "chapterId": "c4-e-u15",
-        "lessonId": "c4-e-u15-l1",
-        "phrase": "The contamination of air, water, or soil with harmful substances",
-        "answer": "Pollution",
+        "chapterId": "c4-e-u17",
+        "lessonId": "c4-e-u17-l1",
+        "phrase": "The highest top point of a mountain",
+        "answer": "Summit",
         "marks": 1
       },
       {
         "id": "c4e-ow8",
         "chapterId": "c4-e-u18",
-        "lessonId": "c4-e-u18-l1",
-        "phrase": "Being gentle, helpful, and caring toward others",
-        "answer": "Kindness",
+        "lessonId": "c4-e-u18-l2",
+        "phrase": "To satisfy or fulfil thirst by drinking",
+        "answer": "Quench",
         "marks": 1
       }
     ],
@@ -24163,86 +29117,130 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
       {
         "id": "c4e-sy1",
         "chapterId": "c4-e-u2",
-        "lessonId": "c4-e-u2-l1",
+        "lessonId": "c4-e-u2-l2",
         "word": "Wonderful",
         "synonyms": [
           "Great",
-          "Terrible",
-          "Angry",
-          "Small"
+          "Lovely"
         ],
         "answer": "Great",
         "marks": 1
       },
       {
         "id": "c4e-sy2",
-        "chapterId": "c4-e-u10",
-        "lessonId": "c4-e-u10-l1",
-        "word": "Glad",
+        "chapterId": "c4-e-u5",
+        "lessonId": "c4-e-u5-l2",
+        "word": "Pure",
         "synonyms": [
-          "Happy",
-          "Sad",
-          "Tired",
-          "Hungry"
+          "Clean",
+          "Fresh"
         ],
-        "answer": "Happy",
+        "answer": "Clean",
         "marks": 1
       },
       {
         "id": "c4e-sy3",
-        "chapterId": "c4-e-u12",
-        "lessonId": "c4-e-u12-l1",
-        "word": "Polite",
+        "chapterId": "c4-e-u9",
+        "lessonId": "c4-e-u9-l1",
+        "word": "Pastime",
         "synonyms": [
-          "Courteous",
-          "Rude",
-          "Noisy",
-          "Cruel"
+          "Hobby",
+          "Leisure"
         ],
-        "answer": "Courteous",
+        "answer": "Hobby",
         "marks": 1
       },
       {
         "id": "c4e-sy4",
-        "chapterId": "c4-e-u16",
-        "lessonId": "c4-e-u16-l1",
-        "word": "Climb",
+        "chapterId": "c4-e-u14",
+        "lessonId": "c4-e-u14-l1",
+        "word": "Sore",
         "synonyms": [
-          "Go up",
-          "Fall down",
-          "Sleep",
-          "Stop"
+          "Painful",
+          "Hurting"
         ],
-        "answer": "Go up",
+        "answer": "Painful",
         "marks": 1
       },
       {
         "id": "c4e-sy5",
-        "chapterId": "c4-e-u16",
-        "lessonId": "c4-e-u16-l1",
-        "word": "Festival",
+        "chapterId": "c4-e-u15",
+        "lessonId": "c4-e-u15-l1",
+        "word": "Trash",
         "synonyms": [
-          "Celebration",
-          "Exam",
-          "Work",
-          "Sadness"
+          "Rubbish",
+          "Garbage"
         ],
-        "answer": "Celebration",
+        "answer": "Garbage",
         "marks": 1
       },
       {
         "id": "c4e-sy6",
         "chapterId": "c4-e-u18",
-        "lessonId": "c4-e-u18-l1",
-        "word": "Joy",
+        "lessonId": "c4-e-u18-l2",
+        "word": "Sparkling",
         "synonyms": [
-          "Happiness",
-          "Sorrow",
-          "Pain",
-          "Fear"
+          "Shining",
+          "Bright"
         ],
-        "answer": "Happiness",
+        "answer": "Shining",
         "marks": 1
+      }
+    ],
+    "translation": [
+      {
+        "id": "c4e-tr1",
+        "chapterId": "c4-e-u2",
+        "lessonId": "c4-e-u2-l2",
+        "source": "তোমার দিনটি সুন্দর হোক।",
+        "target": "Have a great day. / Enjoy your day.",
+        "direction": "bn_to_en",
+        "marks": 2
+      },
+      {
+        "id": "c4e-tr2",
+        "chapterId": "c4-e-u3",
+        "lessonId": "c4-e-u3-l1",
+        "source": "আমাদের বিদ্যালয় সকালের সমাবেশের মাধ্যমে শুরু হয়।",
+        "target": "Our school starts with the assembly in the morning.",
+        "direction": "bn_to_en",
+        "marks": 2
+      },
+      {
+        "id": "c4e-tr3",
+        "chapterId": "c4-e-u5",
+        "lessonId": "c4-e-u5-l1",
+        "source": "সবার নিরাপদ পানি পান করা উচিত।",
+        "target": "Everyone should drink safe water.",
+        "direction": "bn_to_en",
+        "marks": 2
+      },
+      {
+        "id": "c4e-tr4",
+        "chapterId": "c4-e-u9",
+        "lessonId": "c4-e-u9-l1",
+        "source": "রিনা প্রতিদিন সকালে গাছে পানি দিত।",
+        "target": "Rina watered the plants every morning.",
+        "direction": "bn_to_en",
+        "marks": 2
+      },
+      {
+        "id": "c4e-tr5",
+        "chapterId": "c4-e-u15",
+        "lessonId": "c4-e-u15-l1",
+        "source": "যানবাহনের কালো ধোঁয়া বায়ু দূষিত করে।",
+        "target": "Black smoke from vehicles pollutes the air.",
+        "direction": "bn_to_en",
+        "marks": 2
+      },
+      {
+        "id": "c4e-tr6",
+        "chapterId": "c4-e-u18",
+        "lessonId": "c4-e-u18-l1",
+        "source": "Kindness can make a difference.",
+        "target": "দয়া একটি বড় পরিবর্তন আনতে পারে।",
+        "direction": "en_to_bn",
+        "marks": 2
       }
     ],
     "spelling": [
@@ -24252,111 +29250,172 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "lessonId": "c4-e-u3-l1",
         "incorrect": "Asembly",
         "correct": "Assembly",
-        "options": [
-          "Assembly",
-          "Asembly",
-          "Asambly",
-          "Assemly"
-        ],
         "marks": 1
       },
       {
         "id": "c4e-sp2",
-        "chapterId": "c4-e-u4",
-        "lessonId": "c4-e-u4-l1",
-        "incorrect": "Partisipate",
-        "correct": "Participate",
-        "options": [
-          "Participate",
-          "Partisipate",
-          "Perticipate",
-          "Participet"
-        ],
+        "chapterId": "c4-e-u5",
+        "lessonId": "c4-e-u5-l1",
+        "incorrect": "Tempature",
+        "correct": "Temperature",
         "marks": 1
       },
       {
         "id": "c4e-sp3",
-        "chapterId": "c4-e-u5",
-        "lessonId": "c4-e-u5-l1",
-        "incorrect": "Temparature",
-        "correct": "Temperature",
-        "options": [
-          "Temperature",
-          "Temparature",
-          "Tempereture",
-          "Temprature"
-        ],
+        "chapterId": "c4-e-u6",
+        "lessonId": "c4-e-u6-l2",
+        "incorrect": "Twelveth",
+        "correct": "Twelfth",
         "marks": 1
       },
       {
         "id": "c4e-sp4",
-        "chapterId": "c4-e-u6",
-        "lessonId": "c4-e-u6-l1",
-        "incorrect": "Sylable",
-        "correct": "Syllable",
-        "options": [
-          "Syllable",
-          "Sylable",
-          "Sillable",
-          "Syllabel"
-        ],
+        "chapterId": "c4-e-u9",
+        "lessonId": "c4-e-u9-l1",
+        "incorrect": "Vegetabels",
+        "correct": "Vegetables",
         "marks": 1
       },
       {
         "id": "c4e-sp5",
-        "chapterId": "c4-e-u9",
-        "lessonId": "c4-e-u9-l1",
-        "incorrect": "Gardning",
-        "correct": "Gardening",
-        "options": [
-          "Gardening",
-          "Gardning",
-          "Gardenning",
-          "Gerdaning"
-        ],
+        "chapterId": "c4-e-u13",
+        "lessonId": "c4-e-u13-l1",
+        "incorrect": "Sequance",
+        "correct": "Sequence",
         "marks": 1
       },
       {
         "id": "c4e-sp6",
-        "chapterId": "c4-e-u13",
-        "lessonId": "c4-e-u13-l1",
-        "incorrect": "Sequense",
-        "correct": "Sequence",
-        "options": [
-          "Sequence",
-          "Sequense",
-          "Seqence",
-          "Sequance"
-        ],
+        "chapterId": "c4-e-u15",
+        "lessonId": "c4-e-u15-l1",
+        "incorrect": "Enviroment",
+        "correct": "Environment",
         "marks": 1
       },
       {
         "id": "c4e-sp7",
-        "chapterId": "c4-e-u15",
-        "lessonId": "c4-e-u15-l1",
-        "incorrect": "Polushon",
-        "correct": "Pollution",
-        "options": [
-          "Pollution",
-          "Polushon",
-          "Pollusion",
-          "Polution"
-        ],
+        "chapterId": "c4-e-u17",
+        "lessonId": "c4-e-u17-l1",
+        "incorrect": "Mountian",
+        "correct": "Mountain",
         "marks": 1
       },
       {
         "id": "c4e-sp8",
         "chapterId": "c4-e-u18",
-        "lessonId": "c4-e-u18-l1",
+        "lessonId": "c4-e-u18-l2",
         "incorrect": "Kindnes",
         "correct": "Kindness",
-        "options": [
-          "Kindness",
-          "Kindnes",
-          "Kinedness",
-          "Kindniss"
-        ],
         "marks": 1
+      }
+    ],
+    "formFillup": [
+      {
+        "id": "c4e-ff1",
+        "chapterId": "c4-e-u13",
+        "lessonId": "c4-e-u13-l2",
+        "formTitle": "LIBRARY MEMBERSHIP FORM (MIRPUR GOVT. PRIMARY SCHOOL)",
+        "fields": [
+          {
+            "label": "Name",
+            "value": "Biplob Barua"
+          },
+          {
+            "label": "Father's Name",
+            "value": "Sajal Barua"
+          },
+          {
+            "label": "Mother's Name",
+            "value": "Konica Barua"
+          },
+          {
+            "label": "Date of Birth",
+            "value": "04 January 2016"
+          },
+          {
+            "label": "School Name",
+            "value": "Mirpur Government Primary School"
+          },
+          {
+            "label": "Class & Roll",
+            "value": "Class Four, Roll 9"
+          },
+          {
+            "label": "Home Address",
+            "value": "Barua Bari, Ward-32, Mirpur"
+          }
+        ],
+        "marks": 5
+      },
+      {
+        "id": "c4e-ff2",
+        "chapterId": "c4-e-u13",
+        "lessonId": "c4-e-u13-l2",
+        "formTitle": "JUNIOR ENGLISH OLYMPIAD APPLICATION FORM",
+        "fields": [
+          {
+            "label": "Name",
+            "value": "Kaniz Fatema"
+          },
+          {
+            "label": "School Name",
+            "value": "Rampura Government Primary School"
+          },
+          {
+            "label": "Class & Section",
+            "value": "Class Four, Section A"
+          },
+          {
+            "label": "Roll",
+            "value": "12"
+          },
+          {
+            "label": "Father's Name",
+            "value": "Abdul Karim"
+          },
+          {
+            "label": "Mother's Name",
+            "value": "Sharmin Akhter"
+          },
+          {
+            "label": "Date of Birth",
+            "value": "29 December 2016"
+          },
+          {
+            "label": "Hobby",
+            "value": "Watching cartoons"
+          }
+        ],
+        "marks": 5
+      },
+      {
+        "id": "c4e-ff3",
+        "chapterId": "c4-e-u11",
+        "lessonId": "c4-e-u11-l2",
+        "formTitle": "SCHOOL GROUP TRIP PLAN ORGANISER",
+        "fields": [
+          {
+            "label": "Visit to",
+            "value": "Gazipur Safari Park"
+          },
+          {
+            "label": "Date & Time",
+            "value": "18 May, 2026 at 8:00 a.m."
+          },
+          {
+            "label": "Permission",
+            "value": "Approved by Teacher and Parents"
+          },
+          {
+            "label": "Transport",
+            "value": "School Minibus"
+          },
+          {
+            "label": "Safety Item",
+            "value": "First Aid Box & Safe Drinking Water"
+          }
+        ],
+        "marks": 5
       }
     ],
     "dialogue": [
@@ -24364,113 +29423,483 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c4e-dl1",
         "chapterId": "c4-e-u1",
         "lessonId": "c4-e-u1-l1",
-        "context": "First day conversation between Fariha and Shuvo introducing themselves",
+        "context": "Fariha and Shuvo introducing themselves on the first day (Unit 1)",
         "conversation": [
           {
-            "speaker": "Fariha",
-            "text": "Hello! I'm Fariha. I live in Safipur and love playing with friends."
+            "speaker": "Teacher",
+            "text": "Good morning, students. I'm Nasima Begum, your English teacher. Let's introduce one another today."
           },
           {
             "speaker": "Shuvo",
-            "text": "Hi Fariha! Nice to meet you. I'm Shuvo and I'm 9 years old."
-          },
-          {
-            "speaker": "Fariha",
-            "text": "______________________________?",
+            "text": "I'm Shuvo. I'm 9 years old. I like to make kites.",
             "isBlank": true
           },
           {
-            "speaker": "Shuvo",
-            "text": "I like making colourful kites in my free time."
-          },
-          {
             "speaker": "Fariha",
-            "text": "That sounds wonderful! Have a great day."
+            "text": "I'm Fariha. I live in Safipur. I like to play with my friends.",
+            "isBlank": true
           }
         ],
-        "marks": 4
+        "marks": 5
       },
       {
         "id": "c4e-dl2",
-        "chapterId": "c4-e-u12",
-        "lessonId": "c4-e-u12-l1",
-        "context": "Dialogue between two classmates planning a weekend trip to the Book Fair",
+        "chapterId": "c4-e-u2",
+        "lessonId": "c4-e-u2-l2",
+        "context": "Two classmates greeting and wishing each other well (Unit 2)",
         "conversation": [
           {
-            "speaker": "Rajib",
-            "text": "Hi! How're you doing today?"
+            "speaker": "Rafi",
+            "text": "Good morning! How are you today?"
           },
+          {
+            "speaker": "Mina",
+            "text": "Good morning! I'm fine, thank you. And you?",
+            "isBlank": true
+          },
+          {
+            "speaker": "Rafi",
+            "text": "I am fine too. See you after class."
+          },
+          {
+            "speaker": "Mina",
+            "text": "Wishing you a wonderful day! Goodbye.",
+            "isBlank": true
+          }
+        ],
+        "marks": 5
+      },
+      {
+        "id": "c4e-dl3",
+        "chapterId": "c4-e-u3",
+        "lessonId": "c4-e-u3-l1",
+        "context": "Razib telling a friend about school assembly (Unit 3)",
+        "conversation": [
           {
             "speaker": "Friend",
-            "text": "I'm fine, thanks. What is our plan for the weekend?"
+            "text": "Which school do you go to, Razib?"
           },
           {
-            "speaker": "Rajib",
-            "text": "______________________________.",
+            "speaker": "Razib",
+            "text": "I study at Azimia Government Primary School in Chandpur.",
             "isBlank": true
           },
           {
             "speaker": "Friend",
-            "text": "Sounds good! Let's meet at the school gate at 3:00 PM."
+            "text": "What do you do during the morning assembly?"
+          },
+          {
+            "speaker": "Razib",
+            "text": "We recite from holy books, sing the national anthem, repeat the oath, and do physical exercises.",
+            "isBlank": true
           }
         ],
-        "marks": 4
-      }
-    ],
-    "formFillup": [
-      {
-        "id": "c4e-ff1",
-        "chapterId": "c4-e-u5",
-        "lessonId": "c4-e-u5-l1",
-        "formTitle": "LITTLE DOCTOR HEALTH CHECK-UP CARD",
-        "fields": [
-          {
-            "label": "Student's Name",
-            "placeholder": "Your Name"
-          },
-          {
-            "label": "Class & Roll",
-            "placeholder": "Class 4 / Roll No."
-          },
-          {
-            "label": "Height & Weight",
-            "placeholder": "cm / kg"
-          },
-          {
-            "label": "Fingernails & Teeth Status",
-            "placeholder": "Clean / Trimmed"
-          },
-          {
-            "label": "Date of Check-up",
-            "placeholder": "DD/MM/YYYY"
-          }
-        ],
-        "marks": 4
+        "marks": 5
       },
       {
-        "id": "c4e-ff2",
-        "chapterId": "c4-e-u10",
-        "lessonId": "c4-e-u10-l1",
-        "formTitle": "SCHOOL PEN-PAL & SPORTS CLUB REGISTRATION",
-        "fields": [
+        "id": "c4e-dl4",
+        "chapterId": "c4-e-u4",
+        "lessonId": "c4-e-u4-l1",
+        "context": "Ripa and Rahat talking about Annual Sports Day (Unit 4)",
+        "conversation": [
           {
-            "label": "Applicant Name",
-            "placeholder": "Full Name"
+            "speaker": "Ripa",
+            "text": "Hi, Rahat. How are you doing? Anything special?"
           },
           {
-            "label": "Home District / Village",
-            "placeholder": "e.g., Chandpur"
+            "speaker": "Rahat",
+            "text": "Hi, Ripa. Yes! I'm excited about our annual sports.",
+            "isBlank": true
           },
           {
-            "label": "Favourite Sport / Hobby",
-            "placeholder": "e.g., Gardening / 100m Race"
+            "speaker": "Ripa",
+            "text": "Which events are you participating in?"
           },
           {
-            "label": "Signature",
-            "placeholder": "Student's Signature"
+            "speaker": "Rahat",
+            "text": "I'm going to participate in the 100-metre race and long jump.",
+            "isBlank": true
           }
         ],
-        "marks": 4
+        "marks": 5
+      },
+      {
+        "id": "c4e-dl5",
+        "chapterId": "c4-e-u5",
+        "lessonId": "c4-e-u5-l2",
+        "context": "Aliya asking her mother for help making oral saline (Unit 5)",
+        "conversation": [
+          {
+            "speaker": "Aliya",
+            "text": "Ma, can you help me make the oral saline?"
+          },
+          {
+            "speaker": "Mother",
+            "text": "Sure.",
+            "isBlank": true
+          },
+          {
+            "speaker": "Aliya",
+            "text": "Could you help me get half a litre of pure water, salt, and gur?"
+          },
+          {
+            "speaker": "Mother",
+            "text": "Okay. Here they are. Mix them well with a spoon.",
+            "isBlank": true
+          }
+        ],
+        "marks": 5
+      },
+      {
+        "id": "c4e-dl6",
+        "chapterId": "c4-e-u6",
+        "lessonId": "c4-e-u6-l1",
+        "context": "Discussing Riad and two-syllable words (Unit 6)",
+        "conversation": [
+          {
+            "speaker": "Teacher",
+            "text": "Where does Riad work and how many people work there?"
+          },
+          {
+            "speaker": "Student",
+            "text": "Riad works in a jute factory where 550 people work.",
+            "isBlank": true
+          },
+          {
+            "speaker": "Teacher",
+            "text": "Very good! How do you divide \"teacher\" and \"student\" into syllables?"
+          },
+          {
+            "speaker": "Student",
+            "text": "They divide into two syllables: tea-cher and stu-dent.",
+            "isBlank": true
+          }
+        ],
+        "marks": 5
+      },
+      {
+        "id": "c4e-dl7",
+        "chapterId": "c4-e-u7",
+        "lessonId": "c4-e-u7-l1",
+        "context": "Mitu and Jerin talking about school timetable and Friday campaign (Unit 7)",
+        "conversation": [
+          {
+            "speaker": "Mitu",
+            "text": "Hello, Jerin! How was your morning?"
+          },
+          {
+            "speaker": "Jerin",
+            "text": "Hi, Mitu. It was good. I had Bangla class at 9.00 a.m.",
+            "isBlank": true
+          },
+          {
+            "speaker": "Mitu",
+            "text": "What's your plan for this Friday?"
+          },
+          {
+            "speaker": "Jerin",
+            "text": "I'm going to attend a cleanliness campaign from 9.00 a.m. to 12.30 p.m.",
+            "isBlank": true
+          }
+        ],
+        "marks": 5
+      },
+      {
+        "id": "c4e-dl8",
+        "chapterId": "c4-e-u8",
+        "lessonId": "c4-e-u8-l1",
+        "context": "Talking about Rahat and Rita’s family in Rangpur (Unit 8)",
+        "conversation": [
+          {
+            "speaker": "Friend",
+            "text": "Where does Rahat live and which school do he and Rita go to?"
+          },
+          {
+            "speaker": "Classmate",
+            "text": "They live in Rangpur and go to Kazipara Government Primary School.",
+            "isBlank": true
+          },
+          {
+            "speaker": "Friend",
+            "text": "What do their parents do?"
+          },
+          {
+            "speaker": "Classmate",
+            "text": "Mr. Rakib Ahmed runs a grocery shop and Mrs. Nasrin Ahmed works at the Upazila Family Planning Centre.",
+            "isBlank": true
+          }
+        ],
+        "marks": 5
+      },
+      {
+        "id": "c4e-dl9",
+        "chapterId": "c4-e-u9",
+        "lessonId": "c4-e-u9-l1",
+        "context": "Talking about Rina’s home garden (Unit 9)",
+        "conversation": [
+          {
+            "speaker": "Taslima",
+            "text": "Rina, how did you prepare the soil in your garden?"
+          },
+          {
+            "speaker": "Rina",
+            "text": "My father and I dug the land with a spade and mixed in cow dung.",
+            "isBlank": true
+          },
+          {
+            "speaker": "Taslima",
+            "text": "Which vegetables did you and your mother grow?"
+          },
+          {
+            "speaker": "Rina",
+            "text": "We grew fresh tomatoes, onions, and beans.",
+            "isBlank": true
+          }
+        ],
+        "marks": 5
+      },
+      {
+        "id": "c4e-dl10",
+        "chapterId": "c4-e-u10",
+        "lessonId": "c4-e-u10-l1",
+        "context": "Discussing how to format a personal letter (Unit 10)",
+        "conversation": [
+          {
+            "speaker": "Hasib",
+            "text": "Where should I write my address and date on a personal letter?"
+          },
+          {
+            "speaker": "Teacher",
+            "text": "Write your address and the date at the top right side of the page.",
+            "isBlank": true
+          },
+          {
+            "speaker": "Hasib",
+            "text": "How many paragraphs should my letter have?"
+          },
+          {
+            "speaker": "Teacher",
+            "text": "Write three paragraphs: purpose, details in the body, and asking for a reply.",
+            "isBlank": true
+          }
+        ],
+        "marks": 5
+      },
+      {
+        "id": "c4e-dl11",
+        "chapterId": "c4-e-u11",
+        "lessonId": "c4-e-u11-l1",
+        "context": "Salma asking Tarek about his trip to Gazipur Safari Park (Unit 11)",
+        "conversation": [
+          {
+            "speaker": "Salma",
+            "text": "Where did you visit with your parents recently, Tarek?"
+          },
+          {
+            "speaker": "Tarek",
+            "text": "I visited the Safari Park in Gazipur with my parents.",
+            "isBlank": true
+          },
+          {
+            "speaker": "Salma",
+            "text": "What animals did you spot from the fenced minibus?"
+          },
+          {
+            "speaker": "Tarek",
+            "text": "We spotted lions relaxing on the grass, elephants spraying water, and colourful birds.",
+            "isBlank": true
+          }
+        ],
+        "marks": 5
+      },
+      {
+        "id": "c4e-dl12",
+        "chapterId": "c4-e-u12",
+        "lessonId": "c4-e-u12-l1",
+        "context": "Rubel and Rajib making friends with Biplob (Unit 12)",
+        "conversation": [
+          {
+            "speaker": "Rubel",
+            "text": "Hello! I'm Rubel. What's your name?"
+          },
+          {
+            "speaker": "Biplob",
+            "text": "I'm Biplob. We have recently moved to this area.",
+            "isBlank": true
+          },
+          {
+            "speaker": "Rubel",
+            "text": "We are playing football. Would you like to join us?"
+          },
+          {
+            "speaker": "Biplob",
+            "text": "Yes, that sounds great! Thank you for being my friend.",
+            "isBlank": true
+          }
+        ],
+        "marks": 5
+      },
+      {
+        "id": "c4e-dl13",
+        "chapterId": "c4-e-u13",
+        "lessonId": "c4-e-u13-l1",
+        "context": "Joseph and Rajib planning a visit to the book fair (Unit 13)",
+        "conversation": [
+          {
+            "speaker": "Joseph",
+            "text": "There's a book fair starting this weekend, Rajib. Aren't you excited?"
+          },
+          {
+            "speaker": "Rajib",
+            "text": "Yes, of course! First, we will meet at the park on Saturday morning.",
+            "isBlank": true
+          },
+          {
+            "speaker": "Joseph",
+            "text": "What will we do next at the fairground?"
+          },
+          {
+            "speaker": "Rajib",
+            "text": "Then we will look at the stalls, buy new books, and finally leave in the evening.",
+            "isBlank": true
+          }
+        ],
+        "marks": 5
+      },
+      {
+        "id": "c4e-dl14",
+        "chapterId": "c4-e-u14",
+        "lessonId": "c4-e-u14-l1",
+        "context": "Discussing the poem \"Tears of the Earth\" (Unit 14)",
+        "conversation": [
+          {
+            "speaker": "Student A",
+            "text": "Why is the Earth crying in Abdullah Al-Mamun’s poem?"
+          },
+          {
+            "speaker": "Student B",
+            "text": "Because rivers hide tears, air is smoky, flowers fade, and the ocean has waste.",
+            "isBlank": true
+          },
+          {
+            "speaker": "Student A",
+            "text": "How can we help make our Earth safe again?"
+          },
+          {
+            "speaker": "Student B",
+            "text": "A small caring effort by planting trees and stopping waste can make it right.",
+            "isBlank": true
+          }
+        ],
+        "marks": 5
+      },
+      {
+        "id": "c4e-dl15",
+        "chapterId": "c4-e-u15",
+        "lessonId": "c4-e-u15-l1",
+        "context": "Nusair and Samin talking on their way along the Buriganga (Unit 15)",
+        "conversation": [
+          {
+            "speaker": "Nusair",
+            "text": "Look at the Buriganga river, Samin! Why does the water look black?"
+          },
+          {
+            "speaker": "Samin",
+            "text": "Because people throw trash and dirty water from drains flows into it.",
+            "isBlank": true
+          },
+          {
+            "speaker": "Nusair",
+            "text": "Yes, and the black smoke and loud horns from vehicles hurt us too!"
+          },
+          {
+            "speaker": "Samin",
+            "text": "Let's promise to do our best to keep our environment clean and peaceful.",
+            "isBlank": true
+          }
+        ],
+        "marks": 5
+      },
+      {
+        "id": "c4e-dl16",
+        "chapterId": "c4-e-u16",
+        "lessonId": "c4-e-u16-l1",
+        "context": "Zarin and Biraj Thapa talking at Nepal airport (Unit 16)",
+        "conversation": [
+          {
+            "speaker": "Biraj",
+            "text": "Hello, I'm Biraj. What's your name?"
+          },
+          {
+            "speaker": "Zarin",
+            "text": "My name is Zarin. Are you visiting Nepal?",
+            "isBlank": true
+          },
+          {
+            "speaker": "Biraj",
+            "text": "No, I live in Nepal. Where're you from?"
+          },
+          {
+            "speaker": "Zarin",
+            "text": "I'm from Bangladesh. I learnt Kathmandu is the capital of Nepal.",
+            "isBlank": true
+          }
+        ],
+        "marks": 5
+      },
+      {
+        "id": "c4e-dl17",
+        "chapterId": "c4-e-u17",
+        "lessonId": "c4-e-u17-l1",
+        "context": "Talking about mountains, lakes and wildlife of Nepal (Unit 17)",
+        "conversation": [
+          {
+            "speaker": "Friend A",
+            "text": "Who were the first people to reach the summit of Mount Everest?"
+          },
+          {
+            "speaker": "Friend B",
+            "text": "Sir Edmund Hillary and Tenzing Norgay climbed it in 1953.",
+            "isBlank": true
+          },
+          {
+            "speaker": "Friend A",
+            "text": "What is special about Phewa Lake and Chitwan National Park?"
+          },
+          {
+            "speaker": "Friend B",
+            "text": "You can ride boats on Phewa Lake in Pokhara and see rhinos and tigers in Chitwan.",
+            "isBlank": true
+          }
+        ],
+        "marks": 5
+      },
+      {
+        "id": "c4e-dl18",
+        "chapterId": "c4-e-u18",
+        "lessonId": "c4-e-u18-l1",
+        "context": "Abid and Neelima planning to help needy people (Unit 18)",
+        "conversation": [
+          {
+            "speaker": "Neelima",
+            "text": "Hey Abid, good afternoon. How are you?"
+          },
+          {
+            "speaker": "Abid",
+            "text": "I'm feeling sad. Today I saw some people in need living on the streets.",
+            "isBlank": true
+          },
+          {
+            "speaker": "Neelima",
+            "text": "We should do something for them. What can we do?"
+          },
+          {
+            "speaker": "Abid",
+            "text": "We can collect clothes and food, ask friends to help, and make encouraging posters.",
+            "isBlank": true
+          }
+        ],
+        "marks": 5
       }
     ]
   },
@@ -24482,502 +29911,838 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "lessonId": "c5-e-u1-l1",
         "question": "Where do Rina and Omar meet Rupa in Unit 1?",
         "options": [
-          "At the railway station",
-          "At the public library",
-          "At a book fair",
-          "In a garden"
+          "At the bus stand",
+          "In the public library",
+          "At the school gate",
+          "In the playground"
         ],
-        "answer": "At the public library",
+        "answer": "In the public library",
         "marks": 1
       },
       {
         "id": "c5e-m2",
         "chapterId": "c5-e-u1",
         "lessonId": "c5-e-u1-l1",
-        "question": "Why did Rupa move to the new neighbourhood?",
+        "question": "Which books does Omar enjoy reading?",
         "options": [
-          "Her family just moved there",
-          "She is visiting for one day",
-          "She works at the library",
-          "She lost her house"
+          "Biographies of famous people",
+          "Poem books",
+          "Comics only",
+          "Cookbooks"
         ],
-        "answer": "Her family just moved there",
+        "answer": "Biographies of famous people",
         "marks": 1
       },
       {
         "id": "c5e-m3",
-        "chapterId": "c5-e-u2",
-        "lessonId": "c5-e-u2-l1",
-        "question": "Which flowers grow in Our School Garden in Unit 2?",
+        "chapterId": "c5-e-u1",
+        "lessonId": "c5-e-u1-l2",
+        "question": "Which syllable is stressed in \"to-MORR-ow\" and \"re-MEM-ber\"?",
         "options": [
-          "Roses, sunflowers, jasmines, and marigolds",
-          "Water lilies only",
-          "Tulips only",
-          "Lotus and orchid"
+          "First syllable",
+          "Second syllable",
+          "Last syllable",
+          "All syllables equally"
         ],
-        "answer": "Roses, sunflowers, jasmines, and marigolds",
+        "answer": "Second syllable",
         "marks": 1
       },
       {
         "id": "c5e-m4",
         "chapterId": "c5-e-u2",
         "lessonId": "c5-e-u2-l1",
-        "question": "What is added to make the garden soil fertile?",
+        "question": "What tools do students use in Our School Garden?",
         "options": [
-          "Plastic waste",
-          "Sand",
-          "Compost",
-          "Chalk dust"
+          "Spoons and forks",
+          "Spades, rakes and sickles",
+          "Hammers and saws",
+          "Needles and thread"
         ],
-        "answer": "Compost",
+        "answer": "Spades, rakes and sickles",
         "marks": 1
       },
       {
         "id": "c5e-m5",
-        "chapterId": "c5-e-u3",
-        "lessonId": "c5-e-u3-l1",
-        "question": "Why does Rayan ask Erhan to be quiet in Unit 3?",
+        "chapterId": "c5-e-u2",
+        "lessonId": "c5-e-u2-l2",
+        "question": "Choose the correct collective noun: \"A ____ of butterflies dances on the flowers.\"",
         "options": [
-          "They are in a hospital",
-          "Rayan's little sister is sleeping",
-          "His father is studying",
-          "It is midnight"
+          "flock",
+          "herd",
+          "swarm",
+          "band"
         ],
-        "answer": "Rayan's little sister is sleeping",
+        "answer": "swarm",
         "marks": 1
       },
       {
         "id": "c5e-m6",
-        "chapterId": "c5-e-u3",
-        "lessonId": "c5-e-u3-l1",
-        "question": "What board game do Erhan and Rayan plan to play quietly?",
+        "chapterId": "c5-e-u2",
+        "lessonId": "c5-e-u2-l2",
+        "question": "Which phrase is a collective noun for musicians?",
         "options": [
-          "Chess",
-          "Carrom",
-          "Ludo",
-          "Snakes and ladders"
+          "A fleet of musicians",
+          "A band of musicians",
+          "A pair of musicians",
+          "A bunch of musicians"
         ],
-        "answer": "Carrom",
+        "answer": "A band of musicians",
         "marks": 1
       },
       {
         "id": "c5e-m7",
-        "chapterId": "c5-e-u4",
-        "lessonId": "c5-e-u4-l1",
-        "question": "How many municipalities and upazilas are in Kishoreganj district?",
+        "chapterId": "c5-e-u3",
+        "lessonId": "c5-e-u3-l1",
+        "question": "Why did Rayan ask Erhan to speak in a low voice?",
         "options": [
-          "5 and 10",
-          "8 municipalities and 13 upazilas",
-          "10 and 15",
-          "6 and 12"
+          "His mother was cooking",
+          "His little sister was sleeping",
+          "He was watching news",
+          "Guests were talking"
         ],
-        "answer": "8 municipalities and 13 upazilas",
+        "answer": "His little sister was sleeping",
         "marks": 1
       },
       {
         "id": "c5e-m8",
+        "chapterId": "c5-e-u3",
+        "lessonId": "c5-e-u3-l2",
+        "question": "Which sentence is an imperative sentence from Unit 3?",
+        "options": [
+          "Rayan lives in a big house.",
+          "What is the time?",
+          "Speak in a low voice.",
+          "How bright the room is!"
+        ],
+        "answer": "Speak in a low voice.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-m9",
+        "chapterId": "c5-e-u3",
+        "lessonId": "c5-e-u3-l1",
+        "question": "Which pair of words shows correct opposites?",
+        "options": [
+          "quiet — silent",
+          "dirty — clean",
+          "cold — icy",
+          "warm — hot"
+        ],
+        "answer": "dirty — clean",
+        "marks": 1
+      },
+      {
+        "id": "c5e-m10",
+        "chapterId": "c5-e-u4",
+        "lessonId": "c5-e-u4-l1",
+        "question": "How many upazilas are there in Kishoreganj district?",
+        "options": [
+          "8 upazilas",
+          "10 upazilas",
+          "13 upazilas",
+          "15 upazilas"
+        ],
+        "answer": "13 upazilas",
+        "marks": 1
+      },
+      {
+        "id": "c5e-m11",
         "chapterId": "c5-e-u4",
         "lessonId": "c5-e-u4-l1",
         "question": "Who is the first female poet of Bangla literature from Kishoreganj?",
         "options": [
           "Chandrabati",
-          "Begum Rokeya",
-          "Sufia Kamal",
-          "Radharani"
+          "Sukumar Roy",
+          "Jahanara Imam",
+          "Rokeya"
         ],
         "answer": "Chandrabati",
         "marks": 1
       },
       {
-        "id": "c5e-m9",
-        "chapterId": "c5-e-u5",
-        "lessonId": "c5-e-u5-l1",
-        "question": "Students from which classes can compete in the Student Council election?",
+        "id": "c5e-m12",
+        "chapterId": "c5-e-u4",
+        "lessonId": "c5-e-u4-l2",
+        "question": "Choose the correct sentence with right article:",
         "options": [
-          "Class 1 to 3",
-          "Class 3 to Class 5",
-          "Class 4 and 5 only",
-          "Class 5 only"
+          "A Meghna is a big river.",
+          "He is an teacher.",
+          "The Meghna is a big river.",
+          "He gave me a orange."
         ],
-        "answer": "Class 3 to Class 5",
+        "answer": "The Meghna is a big river.",
         "marks": 1
       },
       {
-        "id": "c5e-m10",
+        "id": "c5e-m13",
         "chapterId": "c5-e-u5",
         "lessonId": "c5-e-u5-l1",
-        "question": "How many candidates are competing for seven positions in Unit 5?",
+        "question": "How many candidates are competing in the Student Council election?",
         "options": [
-          "Ten",
-          "Twelve",
-          "Seventeen",
-          "Twenty"
+          "7 candidates",
+          "13 candidates",
+          "17 candidates",
+          "20 candidates"
         ],
-        "answer": "Seventeen",
+        "answer": "17 candidates",
         "marks": 1
       },
       {
-        "id": "c5e-m11",
+        "id": "c5e-m14",
+        "chapterId": "c5-e-u5",
+        "lessonId": "c5-e-u5-l2",
+        "question": "Identify the Simple Future verb in: \"Sadia will assist the teachers.\"",
+        "options": [
+          "Sadia",
+          "will assist",
+          "teachers",
+          "the"
+        ],
+        "answer": "will assist",
+        "marks": 1
+      },
+      {
+        "id": "c5e-m15",
+        "chapterId": "c5-e-u5",
+        "lessonId": "c5-e-u5-l2",
+        "question": "Who is the applicant in the textbook leave application on page 28?",
+        "options": [
+          "Sadia Akhter",
+          "Rashed Alam",
+          "Upala",
+          "Nusair"
+        ],
+        "answer": "Rashed Alam",
+        "marks": 1
+      },
+      {
+        "id": "c5e-m16",
         "chapterId": "c5-e-u6",
         "lessonId": "c5-e-u6-l1",
-        "question": "Which city does Intan live in?",
+        "question": "What is the capital city of Indonesia where Intan lives?",
         "options": [
           "Bali",
+          "Java",
           "Jakarta",
-          "Sumatra",
-          "Surabaya"
+          "Sumatra"
         ],
         "answer": "Jakarta",
         "marks": 1
       },
       {
-        "id": "c5e-m12",
+        "id": "c5e-m17",
         "chapterId": "c5-e-u6",
         "lessonId": "c5-e-u6-l1",
-        "question": "What popular Indonesian dish is similar to fried rice?",
+        "question": "Which dish in Indonesia is like fried rice?",
         "options": [
           "Biryani",
           "Nasi goreng",
-          "Sushi",
-          "Taco"
+          "Pitha",
+          "Kacchi"
         ],
         "answer": "Nasi goreng",
         "marks": 1
       },
       {
-        "id": "c5e-m13",
-        "chapterId": "c5-e-u7",
-        "lessonId": "c5-e-u7-l1",
-        "question": "How do mangrove roots in the Sundarbans protect the coast?",
-        "options": [
-          "By drying rivers",
-          "By saving the land from big waves and coastal erosion",
-          "By stopping rain",
-          "By freezing water"
-        ],
-        "answer": "By saving the land from big waves and coastal erosion",
-        "marks": 1
-      },
-      {
-        "id": "c5e-m14",
-        "chapterId": "c5-e-u7",
-        "lessonId": "c5-e-u7-l1",
-        "question": "Where in Bangladesh is the Sundarbans located?",
-        "options": [
-          "Northeastern part",
-          "Southwestern part",
-          "Northern part",
-          "Eastern hills"
-        ],
-        "answer": "Southwestern part",
-        "marks": 1
-      },
-      {
-        "id": "c5e-m15",
-        "chapterId": "c5-e-u8",
-        "lessonId": "c5-e-u8-l1",
-        "question": "Where did Farhana's class go on a field trip in Unit 8?",
-        "options": [
-          "National Zoo",
-          "Liberation War Museum at Agargaon, Dhaka",
-          "Science Museum",
-          "Sonargaon"
-        ],
-        "answer": "Liberation War Museum at Agargaon, Dhaka",
-        "marks": 1
-      },
-      {
-        "id": "c5e-m16",
-        "chapterId": "c5-e-u8",
-        "lessonId": "c5-e-u8-l1",
-        "question": "Who guided Farhana's group inside the museum?",
-        "options": [
-          "Mr. Khan",
-          "Mr. Kamal",
-          "Rabeya",
-          "Sumon"
-        ],
-        "answer": "Mr. Kamal",
-        "marks": 1
-      },
-      {
-        "id": "c5e-m17",
-        "chapterId": "c5-e-u9",
-        "lessonId": "c5-e-u9-l1",
-        "question": "What drew Sumon and his friends' attention on annual sports day?",
-        "options": [
-          "A school bell",
-          "A voice in the loudspeaker",
-          "A whistling train",
-          "Thunder"
-        ],
-        "answer": "A voice in the loudspeaker",
-        "marks": 1
-      },
-      {
         "id": "c5e-m18",
-        "chapterId": "c5-e-u10",
-        "lessonId": "c5-e-u10-l1",
-        "question": "Who wrote the poem 'The Swing' in Unit 10?",
+        "chapterId": "c5-e-u6",
+        "lessonId": "c5-e-u6-l2",
+        "question": "What is the very first step when writing an email?",
         "options": [
-          "Margaret Wise Brown",
-          "Robert Louis Stevenson",
-          "William Blake",
-          "Rabindranath Tagore"
+          "Click Send",
+          "Type your name",
+          "Write the recipient’s email address in \"To\"",
+          "Write the closing"
         ],
-        "answer": "Robert Louis Stevenson",
+        "answer": "Write the recipient’s email address in \"To\"",
         "marks": 1
       },
       {
         "id": "c5e-m19",
-        "chapterId": "c5-e-u11",
-        "lessonId": "c5-e-u11-l1",
-        "question": "What two school items does Salma politely request from Mamun?",
+        "chapterId": "c5-e-u7",
+        "lessonId": "c5-e-u7-l1",
+        "question": "In which districts of southwestern Bangladesh is the Sundarbans located?",
         "options": [
-          "An extra pencil and a sharpener",
-          "A ruler and bag",
-          "Scissors and glue",
-          "An umbrella and hat"
+          "Khulna, Satkhira and Bagerhat",
+          "Sylhet and Sunamganj",
+          "Rajshahi and Natore",
+          "Cox’s Bazar and Teknaf"
         ],
-        "answer": "An extra pencil and a sharpener",
+        "answer": "Khulna, Satkhira and Bagerhat",
         "marks": 1
       },
       {
         "id": "c5e-m20",
-        "chapterId": "c5-e-u12",
-        "lessonId": "c5-e-u12-l1",
-        "question": "Why does Mong warn Sarah against eating chicken burgers every day?",
+        "chapterId": "c5-e-u7",
+        "lessonId": "c5-e-u7-l1",
+        "question": "When did UNESCO declare the Sundarbans a World Heritage Site?",
         "options": [
-          "They are too spicy",
-          "Eating them regularly can make her fat and sick",
-          "They are frozen",
-          "They taste sour"
+          "In 1971",
+          "In 1988",
+          "In 1997",
+          "In 2010"
         ],
-        "answer": "Eating them regularly can make her fat and sick",
+        "answer": "In 1997",
         "marks": 1
       },
       {
         "id": "c5e-m21",
-        "chapterId": "c5-e-u13",
-        "lessonId": "c5-e-u13-l1",
-        "question": "Who sent the black tablet to Naima and Masuk from Italy?",
+        "chapterId": "c5-e-u7",
+        "lessonId": "c5-e-u7-l2",
+        "question": "Which cyclone did Suruj Mian survive near the Sundarbans?",
         "options": [
-          "Their grandfather",
-          "Their close relative Mr. Rakib",
-          "Their friend Rana",
-          "Their teacher"
+          "Cyclone Sidr",
+          "Cyclone Remal",
+          "Cyclone Aila",
+          "Cyclone Fani"
         ],
-        "answer": "Their close relative Mr. Rakib",
+        "answer": "Cyclone Remal",
         "marks": 1
       },
       {
         "id": "c5e-m22",
-        "chapterId": "c5-e-u14",
-        "lessonId": "c5-e-u14-l1",
-        "question": "Which prize did Lipi win in the school chess competition?",
+        "chapterId": "c5-e-u8",
+        "lessonId": "c5-e-u8-l1",
+        "question": "Where did Farhana’s Class Five students go on their field trip?",
         "options": [
-          "A gold cup only",
-          "A crest and a wooden chess set",
-          "A bicycle",
-          "A storybook"
+          "National Parliament",
+          "Liberation War Museum, Agargaon",
+          "Sonargaon",
+          "Cox’s Bazar"
         ],
-        "answer": "A crest and a wooden chess set",
+        "answer": "Liberation War Museum, Agargaon",
         "marks": 1
       },
       {
         "id": "c5e-m23",
-        "chapterId": "c5-e-u15",
-        "lessonId": "c5-e-u15-l1",
-        "question": "Who wrote the poem 'The Secret Song' in Unit 15?",
+        "chapterId": "c5-e-u8",
+        "lessonId": "c5-e-u8-l2",
+        "question": "How is \"10:45\" read in words?",
         "options": [
-          "Robert Louis Stevenson",
-          "Margaret Wise Brown",
-          "Emily Dickinson",
-          "Christina Rossetti"
+          "Quarter past ten",
+          "Half past ten",
+          "Quarter to eleven",
+          "Ten to eleven"
         ],
-        "answer": "Margaret Wise Brown",
+        "answer": "Quarter to eleven",
         "marks": 1
       },
       {
         "id": "c5e-m24",
-        "chapterId": "c5-e-u16",
-        "lessonId": "c5-e-u16-l1",
-        "question": "What lesson does 'The Giving Tree' teach us?",
+        "chapterId": "c5-e-u8",
+        "lessonId": "c5-e-u8-l2",
+        "question": "From 12 midnight to 11:59 midday is written with which short form?",
         "options": [
-          "To cut down all trees",
-          "The selfless love and generosity of trees and caring for nature",
-          "To ignore plants",
-          "To burn wood daily"
+          "p.m.",
+          "a.m.",
+          "hr.",
+          "min."
         ],
-        "answer": "The selfless love and generosity of trees and caring for nature",
+        "answer": "a.m.",
         "marks": 1
       },
       {
         "id": "c5e-m25",
-        "chapterId": "c5-e-u17",
-        "lessonId": "c5-e-u17-l1",
-        "question": "What does Bidhan read in the 'Daily News' article?",
+        "chapterId": "c5-e-u9",
+        "lessonId": "c5-e-u9-l1",
+        "question": "Which flag marks the girls’ 100-metre race on Sports Day?",
         "options": [
-          "A sports score",
-          "Air pollution and global warming",
-          "A train timetable",
-          "A recipe"
+          "Red flag (east)",
+          "Green flag (west)",
+          "Blue flag (south)",
+          "Yellow flag (north)"
         ],
-        "answer": "Air pollution and global warming",
+        "answer": "Green flag (west)",
         "marks": 1
       },
       {
         "id": "c5e-m26",
+        "chapterId": "c5-e-u9",
+        "lessonId": "c5-e-u9-l2",
+        "question": "At which platform will Nishat’s Rangpur Express board?",
+        "options": [
+          "Platform 1",
+          "Platform 2",
+          "Platform 3",
+          "Platform 5"
+        ],
+        "answer": "Platform 2",
+        "marks": 1
+      },
+      {
+        "id": "c5e-m27",
+        "chapterId": "c5-e-u9",
+        "lessonId": "c5-e-u9-l2",
+        "question": "On Rahat’s metro train from Motijheel to Uttara North, which side do doors open?",
+        "options": [
+          "Right side",
+          "Left side",
+          "Back door",
+          "Top hatch"
+        ],
+        "answer": "Left side",
+        "marks": 1
+      },
+      {
+        "id": "c5e-m28",
+        "chapterId": "c5-e-u10",
+        "lessonId": "c5-e-u10-l1",
+        "question": "What can the child see \"over the countryside\" in \"The Swing\"?",
+        "options": [
+          "Rivers and trees and cattle",
+          "Trains and buses",
+          "Ships on sea",
+          "Mountain snow"
+        ],
+        "answer": "Rivers and trees and cattle",
+        "marks": 1
+      },
+      {
+        "id": "c5e-m29",
+        "chapterId": "c5-e-u10",
+        "lessonId": "c5-e-u10-l2",
+        "question": "In \"The Swing\", what is the colour of the roof the child looks down on?",
+        "options": [
+          "Green",
+          "Blue",
+          "Brown",
+          "Yellow"
+        ],
+        "answer": "Brown",
+        "marks": 1
+      },
+      {
+        "id": "c5e-m30",
+        "chapterId": "c5-e-u10",
+        "lessonId": "c5-e-u10-l2",
+        "question": "Which word rhymes with \"wall\" in \"The Swing\"?",
+        "options": [
+          "thing",
+          "all",
+          "blue",
+          "green"
+        ],
+        "answer": "all",
+        "marks": 1
+      },
+      {
+        "id": "c5e-m31",
+        "chapterId": "c5-e-u11",
+        "lessonId": "c5-e-u11-l1",
+        "question": "Where can Salma buy a new drawing book according to Mamun?",
+        "options": [
+          "City Library on College Road",
+          "Post Office",
+          "Train Station",
+          "School Canteen"
+        ],
+        "answer": "City Library on College Road",
+        "marks": 1
+      },
+      {
+        "id": "c5e-m32",
+        "chapterId": "c5-e-u11",
+        "lessonId": "c5-e-u11-l2",
+        "question": "Complete from Unit 11 p.59: \"The school is ____ the park.\"",
+        "options": [
+          "outside",
+          "opposite to",
+          "inside",
+          "under"
+        ],
+        "answer": "opposite to",
+        "marks": 1
+      },
+      {
+        "id": "c5e-m33",
+        "chapterId": "c5-e-u11",
+        "lessonId": "c5-e-u11-l2",
+        "question": "Complete from Unit 11 p.59: \"The girl is ____ the tree.\"",
+        "options": [
+          "opposite to",
+          "behind",
+          "on top of",
+          "above"
+        ],
+        "answer": "behind",
+        "marks": 1
+      },
+      {
+        "id": "c5e-m34",
+        "chapterId": "c5-e-u12",
+        "lessonId": "c5-e-u12-l1",
+        "question": "Which word describes the taste of bitter gourd on page 63?",
+        "options": [
+          "sweet",
+          "spicy",
+          "sour",
+          "bitter"
+        ],
+        "answer": "bitter",
+        "marks": 1
+      },
+      {
+        "id": "c5e-m35",
+        "chapterId": "c5-e-u12",
+        "lessonId": "c5-e-u12-l2",
+        "question": "In \"She washes her hands properly\", which word is the adverb?",
+        "options": [
+          "She",
+          "washes",
+          "hands",
+          "properly"
+        ],
+        "answer": "properly",
+        "marks": 1
+      },
+      {
+        "id": "c5e-m36",
+        "chapterId": "c5-e-u12",
+        "lessonId": "c5-e-u12-l2",
+        "question": "Which modal verb shows something compulsory in \"We ____ drink pure water\"?",
+        "options": [
+          "shouldn’t",
+          "might",
+          "must",
+          "could not"
+        ],
+        "answer": "must",
+        "marks": 1
+      },
+      {
+        "id": "c5e-m37",
+        "chapterId": "c5-e-u13",
+        "lessonId": "c5-e-u13-l1",
+        "question": "Who sent the black tablet to twins Naima and Masuk?",
+        "options": [
+          "Mr. Kamal",
+          "Mr. Rakib from Italy",
+          "Mr. Khan",
+          "Uncle Mamun"
+        ],
+        "answer": "Mr. Rakib from Italy",
+        "marks": 1
+      },
+      {
+        "id": "c5e-m38",
+        "chapterId": "c5-e-u13",
+        "lessonId": "c5-e-u13-l2",
+        "question": "Which prefix turns \"happy\" and \"agree\" into opposite meanings?",
+        "options": [
+          "unhappy, disagree",
+          "rehappy, reagree",
+          "dishappy, unagree",
+          "irhappy, unagree"
+        ],
+        "answer": "unhappy, disagree",
+        "marks": 1
+      },
+      {
+        "id": "c5e-m39",
+        "chapterId": "c5-e-u13",
+        "lessonId": "c5-e-u13-l2",
+        "question": "Which suffix turns \"sad\" into a noun meaning a feeling of sorrow?",
+        "options": [
+          "-er (sader)",
+          "-ness (sadness)",
+          "-ly (sadly)",
+          "-tion (sadtion)"
+        ],
+        "answer": "-ness (sadness)",
+        "marks": 1
+      },
+      {
+        "id": "c5e-m40",
+        "chapterId": "c5-e-u14",
+        "lessonId": "c5-e-u14-l1",
+        "question": "Which indoor game did Lipi win at her school competition?",
+        "options": [
+          "Carrom",
+          "Chess competition",
+          "Ludo",
+          "Table tennis"
+        ],
+        "answer": "Chess competition",
+        "marks": 1
+      },
+      {
+        "id": "c5e-m41",
+        "chapterId": "c5-e-u14",
+        "lessonId": "c5-e-u14-l1",
+        "question": "How does class teacher Ms. Anita help Lipi in class?",
+        "options": [
+          "Gives less work",
+          "Arranges her table so she can see the board clearly",
+          "Asks her to stay home",
+          "Leaves her alone"
+        ],
+        "answer": "Arranges her table so she can see the board clearly",
+        "marks": 1
+      },
+      {
+        "id": "c5e-m42",
+        "chapterId": "c5-e-u14",
+        "lessonId": "c5-e-u14-l2",
+        "question": "What does Lipi dream of becoming in the future?",
+        "options": [
+          "A banker",
+          "A pilot",
+          "A teacher",
+          "A reporter"
+        ],
+        "answer": "A teacher",
+        "marks": 1
+      },
+      {
+        "id": "c5e-m43",
+        "chapterId": "c5-e-u15",
+        "lessonId": "c5-e-u15-l1",
+        "question": "Which creature saw the sunset flash on a bird in \"The Secret Song\"?",
+        "options": [
+          "The spider",
+          "The fish",
+          "The night owl",
+          "The gray fox"
+        ],
+        "answer": "The fish",
+        "marks": 1
+      },
+      {
+        "id": "c5e-m44",
+        "chapterId": "c5-e-u15",
+        "lessonId": "c5-e-u15-l1",
+        "question": "Who was the only one to see the first green light of the sun?",
+        "options": [
+          "The sea pigeon",
+          "The night owl",
+          "The spider",
+          "The fish"
+        ],
+        "answer": "The night owl",
+        "marks": 1
+      },
+      {
+        "id": "c5e-m45",
+        "chapterId": "c5-e-u15",
+        "lessonId": "c5-e-u15-l2",
+        "question": "Which pair of words rhymes in \"The Secret Song\"?",
+        "options": [
+          "rose — bird",
+          "stone — alone",
+          "fog — sea",
+          "spider — owl"
+        ],
+        "answer": "stone — alone",
+        "marks": 1
+      },
+      {
+        "id": "c5e-m46",
+        "chapterId": "c5-e-u16",
+        "lessonId": "c5-e-u16-l1",
+        "question": "What did the boy make after cutting down the tree’s trunk?",
+        "options": [
+          "A house",
+          "A bridge",
+          "A boat",
+          "A table"
+        ],
+        "answer": "A boat",
+        "marks": 1
+      },
+      {
+        "id": "c5e-m47",
+        "chapterId": "c5-e-u16",
+        "lessonId": "c5-e-u16-l2",
+        "question": "Choose the correct Wh-word to ask about the place: \"The boy sold the apples in the city.\"",
+        "options": [
+          "Who",
+          "Where",
+          "When",
+          "Whose"
+        ],
+        "answer": "Where",
+        "marks": 1
+      },
+      {
+        "id": "c5e-m48",
+        "chapterId": "c5-e-u16",
+        "lessonId": "c5-e-u16-l2",
+        "question": "Which Wh-question asks about ownership or possession?",
+        "options": [
+          "Why",
+          "How",
+          "Whose",
+          "When"
+        ],
+        "answer": "Whose",
+        "marks": 1
+      },
+      {
+        "id": "c5e-m49",
+        "chapterId": "c5-e-u17",
+        "lessonId": "c5-e-u17-l1",
+        "question": "Which three things are listed as fossil fuels in Unit 17?",
+        "options": [
+          "Coal, oil and natural gas",
+          "Trees, rivers and leaves",
+          "Paper, cloth and wood",
+          "Wind, rain and snow"
+        ],
+        "answer": "Coal, oil and natural gas",
+        "marks": 1
+      },
+      {
+        "id": "c5e-m50",
+        "chapterId": "c5-e-u17",
+        "lessonId": "c5-e-u17-l1",
+        "question": "Why are trees helpful in fighting air pollution?",
+        "options": [
+          "They release smoke",
+          "They absorb harmful gases and release oxygen",
+          "They burn oil",
+          "They create dust"
+        ],
+        "answer": "They absorb harmful gases and release oxygen",
+        "marks": 1
+      },
+      {
+        "id": "c5e-m51",
+        "chapterId": "c5-e-u17",
+        "lessonId": "c5-e-u17-l2",
+        "question": "What is the very first sentence of a paragraph called?",
+        "options": [
+          "Closing sentence",
+          "Topic sentence",
+          "Title only",
+          "Diary date"
+        ],
+        "answer": "Topic sentence",
+        "marks": 1
+      },
+      {
+        "id": "c5e-m52",
         "chapterId": "c5-e-u18",
         "lessonId": "c5-e-u18-l1",
-        "question": "Where did Adiba move with her parents in class five?",
+        "question": "Where did Adiba move when she was in Class Five?",
         "options": [
-          "London",
           "New York",
-          "Toronto",
-          "Tokyo"
+          "Jakarta",
+          "Kathmandu",
+          "Dhaka"
         ],
         "answer": "New York",
         "marks": 1
       },
       {
-        "id": "c5e-m27",
+        "id": "c5e-m53",
+        "chapterId": "c5-e-u18",
+        "lessonId": "c5-e-u18-l1",
+        "question": "What did Adiba’s grandmother use to sew her Nakshi Kantha?",
+        "options": [
+          "New wool",
+          "Colourful pieces of old sarees",
+          "Plastic thread",
+          "Tree leaves"
+        ],
+        "answer": "Colourful pieces of old sarees",
+        "marks": 1
+      },
+      {
+        "id": "c5e-m54",
+        "chapterId": "c5-e-u18",
+        "lessonId": "c5-e-u18-l2",
+        "question": "Which row shows irregular past verb forms from Unit 18 p.99?",
+        "options": [
+          "live–lived, wrap–wrapped",
+          "begin–began, make–made, take–took",
+          "stitch–stitched, fill–filled",
+          "visit–visited, decide–decided"
+        ],
+        "answer": "begin–began, make–made, take–took",
+        "marks": 1
+      },
+      {
+        "id": "c5e-m55",
         "chapterId": "c5-e-u19",
         "lessonId": "c5-e-u19-l1",
-        "question": "How did the Sun make the traveller take off his winter jacket?",
+        "question": "What was the contest between the Wind and the Sun?",
         "options": [
-          "With freezing wind",
-          "By shining gently and warming the air",
-          "With heavy hail",
-          "With loud thunder"
+          "Who could flood a field",
+          "Who could remove a man’s winter jacket first",
+          "Who could blow ships faster",
+          "Who could stop rain"
         ],
-        "answer": "By shining gently and warming the air",
+        "answer": "Who could remove a man’s winter jacket first",
         "marks": 1
       },
       {
-        "id": "c5e-m28",
+        "id": "c5e-m56",
+        "chapterId": "c5-e-u19",
+        "lessonId": "c5-e-u19-l2",
+        "question": "What are the comparative and superlative forms of \"good\"?",
+        "options": [
+          "gooder, goodest",
+          "more good, most good",
+          "better, best",
+          "well, bestest"
+        ],
+        "answer": "better, best",
+        "marks": 1
+      },
+      {
+        "id": "c5e-m57",
+        "chapterId": "c5-e-u19",
+        "lessonId": "c5-e-u19-l2",
+        "question": "What is the superlative form of \"colourful\"?",
+        "options": [
+          "colourfuller",
+          "colourfullest",
+          "most colourful",
+          "more colourful"
+        ],
+        "answer": "most colourful",
+        "marks": 1
+      },
+      {
+        "id": "c5e-m58",
         "chapterId": "c5-e-u20",
         "lessonId": "c5-e-u20-l1",
-        "question": "What did the thirsty crow drop into the jar to raise the water level?",
+        "question": "How did the crow drink the water from the bottom of the jar?",
         "options": [
-          "Leaves",
-          "Dry twigs",
-          "Small pebbles/stones",
-          "Sand"
+          "It broke the jar",
+          "It dropped pebbles into the jar so water rose to the brim",
+          "It waited for rain",
+          "It tipped the jar"
         ],
-        "answer": "Small pebbles/stones",
+        "answer": "It dropped pebbles into the jar so water rose to the brim",
         "marks": 1
       },
       {
-        "id": "c5e-tp-u9m1",
-        "chapterId": "c5-e-u9",
-        "lessonId": "c5-e-u9-l1",
-        "question": "Which flag marks the starting area for the girls' 100-meter race?",
-        "options": [
-          "Red flag",
-          "Green flag",
-          "Blue flag",
-          "Yellow flag"
-        ],
-        "answer": "Green flag",
-        "marks": 1
-      },
-      {
-        "id": "c5e-tp-u9m2",
-        "chapterId": "c5-e-u9",
-        "lessonId": "c5-e-u9-l1",
-        "question": "When will the boys' tennis ball throw event begin?",
-        "options": [
-          "9:30 a.m.",
-          "9:45 a.m.",
-          "10:15 a.m.",
-          "10:30 a.m."
-        ],
-        "answer": "10:15 a.m.",
-        "marks": 1
-      },
-      {
-        "id": "c5e-tp-u10m1",
-        "chapterId": "c5-e-u10",
-        "lessonId": "c5-e-u10-l1",
-        "question": "What does the poet see down on the roof in 'The Swing'?",
-        "options": [
-          "Roof so brown",
-          "Roof so white",
-          "Roof so red",
-          "Roof so high"
-        ],
-        "answer": "Roof so brown",
-        "marks": 1
-      },
-      {
-        "id": "c5e-tp-u12m1",
-        "chapterId": "c5-e-u12",
-        "lessonId": "c5-e-u12-l1",
-        "question": "Why does Shihab warn Mong not to eat too quickly?",
-        "options": [
-          "It wastes tiffin",
-          "Eating hastily can cause digestion problems",
-          "Food turns sour",
-          "Class starts earlier"
-        ],
-        "answer": "Eating hastily can cause digestion problems",
-        "marks": 1
-      },
-      {
-        "id": "c5e-tp-u15m1",
-        "chapterId": "c5-e-u15",
-        "lessonId": "c5-e-u15-l1",
-        "question": "Who saw the moss creep over the stone in 'The Secret Song'?",
-        "options": [
-          "The spider",
-          "The fish",
-          "The gray fox",
-          "The night owl"
-        ],
-        "answer": "The gray fox",
-        "marks": 1
-      },
-      {
-        "id": "c5e-tp-u16m1",
-        "chapterId": "c5-e-u16",
-        "lessonId": "c5-e-u16-l1",
-        "question": "What did the boy use the tree's branches for in 'The Giving Tree'?",
-        "options": [
-          "To make a boat",
-          "To build a house",
-          "To make a crown",
-          "To sell at market"
-        ],
-        "answer": "To build a house",
-        "marks": 1
-      },
-      {
-        "id": "c5e-tp-u16m2",
-        "chapterId": "c5-e-u16",
-        "lessonId": "c5-e-u16-l1",
-        "question": "What did the boy do at the end when he became old and tired?",
-        "options": [
-          "Climbed the leaves",
-          "Built a shop",
-          "Sat down and rested on the stump",
-          "Sailed again"
-        ],
-        "answer": "Sat down and rested on the stump",
-        "marks": 1
-      },
-      {
-        "id": "c5e-tp-u20m1",
+        "id": "c5e-m59",
         "chapterId": "c5-e-u20",
-        "lessonId": "c5-e-u20-l1",
-        "question": "How did the crow pick up the pebbles near the jar?",
+        "lessonId": "c5-e-u20-l2",
+        "question": "What are the four parts to plan a story taught on page 109?",
         "options": [
-          "With its claws",
-          "With its beak",
-          "With its wings",
-          "With a stick"
+          "Name, Roll, Class, Date",
+          "Title, Beginning, Middle, End",
+          "Question, Answer, Verb, Noun",
+          "Greeting, Subject, Body, Send"
         ],
-        "answer": "With its beak",
+        "answer": "Title, Beginning, Middle, End",
+        "marks": 1
+      },
+      {
+        "id": "c5e-m60",
+        "chapterId": "c5-e-u20",
+        "lessonId": "c5-e-u20-l2",
+        "question": "In the picture story of Activity 4.1 (p.110), who guided the lost boy safely out of the forest?",
+        "options": [
+          "A crow",
+          "The rescued deer and its family",
+          "A fish",
+          "A woodcutter"
+        ],
+        "answer": "The rescued deer and its family",
         "marks": 1
       }
     ],
@@ -24986,208 +30751,480 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c5e-f1",
         "chapterId": "c5-e-u1",
         "lessonId": "c5-e-u1-l1",
-        "sentence": "Rina and Omar meet a new girl named ____ at the public library.",
-        "answer": "Rupa",
+        "sentence": "Rupa's family has just moved to Rina and Omar's ____.",
+        "answer": "neighbourhood",
         "marks": 1
       },
       {
         "id": "c5e-f2",
-        "chapterId": "c5-e-u2",
-        "lessonId": "c5-e-u2-l1",
-        "sentence": "A ____ of butterflies dances over the garden flowers.",
-        "answer": "swarm",
+        "chapterId": "c5-e-u1",
+        "lessonId": "c5-e-u1-l1",
+        "sentence": "Rupa could not borrow any books because she is waiting for her ____.",
+        "answer": "library card",
         "marks": 1
       },
       {
         "id": "c5e-f3",
-        "chapterId": "c5-e-u3",
-        "lessonId": "c5-e-u3-l1",
-        "sentence": "Erhan asks Rayan for a glass of water because he is ____.",
-        "answer": "thirsty",
+        "chapterId": "c5-e-u1",
+        "lessonId": "c5-e-u1-l2",
+        "sentence": "Our voices usually go ____ at the end of Yes/No questions.",
+        "answer": "up",
         "marks": 1
       },
       {
         "id": "c5e-f4",
-        "chapterId": "c5-e-u4",
-        "lessonId": "c5-e-u4-l1",
-        "sentence": "The ____ river flows right through Kishoreganj town.",
-        "answer": "Narasunda",
+        "chapterId": "c5-e-u2",
+        "lessonId": "c5-e-u2-l1",
+        "sentence": "Students add ____ to the garden soil to make it fertile.",
+        "answer": "compost",
         "marks": 1
       },
       {
         "id": "c5e-f5",
-        "chapterId": "c5-e-u5",
-        "lessonId": "c5-e-u5-l1",
-        "sentence": "Sadia promises to keep the school ____ and help students if she wins.",
-        "answer": "clean",
+        "chapterId": "c5-e-u2",
+        "lessonId": "c5-e-u2-l2",
+        "sentence": "A ____ of people is working in the field.",
+        "answer": "group",
         "marks": 1
       },
       {
         "id": "c5e-f6",
-        "chapterId": "c5-e-u6",
-        "lessonId": "c5-e-u6-l1",
-        "sentence": "Indonesia is made up of more than ____ islands.",
-        "answer": "17,000",
+        "chapterId": "c5-e-u2",
+        "lessonId": "c5-e-u2-l2",
+        "sentence": "We saw a ____ of birds on the trees.",
+        "answer": "flock",
         "marks": 1
       },
       {
         "id": "c5e-f7",
-        "chapterId": "c5-e-u7",
-        "lessonId": "c5-e-u7-l1",
-        "sentence": "The Sundarbans is a large forest of ____ trees in Bangladesh.",
-        "answer": "mangrove",
+        "chapterId": "c5-e-u3",
+        "lessonId": "c5-e-u3-l1",
+        "sentence": "Rayan's little ____ was sleeping in the next room.",
+        "answer": "sister",
         "marks": 1
       },
       {
         "id": "c5e-f8",
-        "chapterId": "c5-e-u8",
-        "lessonId": "c5-e-u8-l1",
-        "sentence": "Students reached the Liberation War Museum at ____ a.m.",
-        "answer": "10",
+        "chapterId": "c5-e-u3",
+        "lessonId": "c5-e-u3-l1",
+        "sentence": "Since the carrom board was ____, the boys cleaned it first.",
+        "answer": "dirty",
         "marks": 1
       },
       {
         "id": "c5e-f9",
-        "chapterId": "c5-e-u9",
-        "lessonId": "c5-e-u9-l1",
-        "sentence": "The school sports field was decorated with colourful ____.",
-        "answer": "flags",
+        "chapterId": "c5-e-u3",
+        "lessonId": "c5-e-u3-l2",
+        "sentence": "An ____ sentence gives a command, instruction or expresses a request.",
+        "answer": "imperative",
         "marks": 1
       },
       {
         "id": "c5e-f10",
-        "chapterId": "c5-e-u10",
-        "lessonId": "c5-e-u10-l1",
-        "sentence": "From the swing, the child looks down on the ____ green.",
-        "answer": "garden",
+        "chapterId": "c5-e-u4",
+        "lessonId": "c5-e-u4-l1",
+        "sentence": "The river ____ flows smoothly through Kishoreganj town.",
+        "answer": "Narasunda",
         "marks": 1
       },
       {
         "id": "c5e-f11",
-        "chapterId": "c5-e-u11",
-        "lessonId": "c5-e-u11-l1",
-        "sentence": "We start polite requests using phrases like 'Excuse me' or 'Can I ____...'",
-        "answer": "please",
+        "chapterId": "c5-e-u4",
+        "lessonId": "c5-e-u4-l2",
+        "sentence": "I have ____ uncle who is a firefighter.",
+        "answer": "an",
         "marks": 1
       },
       {
         "id": "c5e-f12",
-        "chapterId": "c5-e-u12",
-        "lessonId": "c5-e-u12-l1",
-        "sentence": "Mong brought healthy bread and a ____ for tiffin.",
-        "answer": "banana",
+        "chapterId": "c5-e-u4",
+        "lessonId": "c5-e-u4-l2",
+        "sentence": "Rangpur is located in ____ northern part of Bangladesh.",
+        "answer": "the",
         "marks": 1
       },
       {
         "id": "c5e-f13",
-        "chapterId": "c5-e-u13",
-        "lessonId": "c5-e-u13-l1",
-        "sentence": "Overuse of the tablet made Naima and Masuk tired and ____.",
-        "answer": "grumpy",
+        "chapterId": "c5-e-u5",
+        "lessonId": "c5-e-u5-l1",
+        "sentence": "Seventeen candidates are competing for ____ positions.",
+        "answer": "seven",
         "marks": 1
       },
       {
         "id": "c5e-f14",
-        "chapterId": "c5-e-u14",
-        "lessonId": "c5-e-u14-l1",
-        "sentence": "Lipi uses a ____ to move around comfortably at school.",
-        "answer": "wheelchair",
+        "chapterId": "c5-e-u5",
+        "lessonId": "c5-e-u5-l2",
+        "sentence": "The student council election at our school ____ tomorrow.",
+        "answer": "will happen",
         "marks": 1
       },
       {
         "id": "c5e-f15",
-        "chapterId": "c5-e-u15",
-        "lessonId": "c5-e-u15-l1",
-        "sentence": "The ____ saw the petals drop from the rose in 'The Secret Song'.",
-        "answer": "spider",
+        "chapterId": "c5-e-u5",
+        "lessonId": "c5-e-u5-l2",
+        "sentence": "Rashed Alam wrote an application requesting two days of ____ in advance.",
+        "answer": "leave",
         "marks": 1
       },
       {
         "id": "c5e-f16",
-        "chapterId": "c5-e-u16",
-        "lessonId": "c5-e-u16-l1",
-        "sentence": "The Giving Tree generously gave apples, branches, and trunk because it ____ the boy.",
-        "answer": "loved",
+        "chapterId": "c5-e-u6",
+        "lessonId": "c5-e-u6-l1",
+        "sentence": "Indonesia is a big country made up of more than 17,000 ____.",
+        "answer": "islands",
         "marks": 1
       },
       {
         "id": "c5e-f17",
-        "chapterId": "c5-e-u17",
-        "lessonId": "c5-e-u17-l1",
-        "sentence": "Burning ____ fuels like coal, oil, and natural gas creates harmful smoke.",
-        "answer": "fossil",
+        "chapterId": "c5-e-u6",
+        "lessonId": "c5-e-u6-l1",
+        "sentence": "____ is one of the most popular sea beaches in the world.",
+        "answer": "Bali",
         "marks": 1
       },
       {
         "id": "c5e-f18",
-        "chapterId": "c5-e-u18",
-        "lessonId": "c5-e-u18-l1",
-        "sentence": "Adiba's grandmother stitched a lovely ____ Kantha for her birthday.",
-        "answer": "Nakshi",
+        "chapterId": "c5-e-u6",
+        "lessonId": "c5-e-u6-l1",
+        "sentence": "Nasi goreng is a traditional ____ of Indonesia.",
+        "answer": "food",
         "marks": 1
       },
       {
         "id": "c5e-f19",
-        "chapterId": "c5-e-u19",
-        "lessonId": "c5-e-u19-l1",
-        "sentence": "When the storm blew coldly, the traveller ____ up his jacket higher.",
-        "answer": "zipped",
+        "chapterId": "c5-e-u7",
+        "lessonId": "c5-e-u7-l1",
+        "sentence": "The Sundarbans is a large forest of ____ trees.",
+        "answer": "mangrove",
         "marks": 1
       },
       {
         "id": "c5e-f20",
-        "chapterId": "c5-e-u20",
-        "lessonId": "c5-e-u20-l1",
-        "sentence": "The thirsty crow saw a ____ with very little water at the bottom.",
-        "answer": "jar",
+        "chapterId": "c5-e-u7",
+        "lessonId": "c5-e-u7-l1",
+        "sentence": "Strong roots of mangrove trees protect the land from coastal ____.",
+        "answer": "erosion",
         "marks": 1
       },
       {
-        "id": "c5e-tp-u9f1",
+        "id": "c5e-f21",
+        "chapterId": "c5-e-u7",
+        "lessonId": "c5-e-u7-l2",
+        "sentence": "The Sundarbans protected Suruj Mian from the Cyclone ____.",
+        "answer": "Remal",
+        "marks": 1
+      },
+      {
+        "id": "c5e-f22",
+        "chapterId": "c5-e-u8",
+        "lessonId": "c5-e-u8-l1",
+        "sentence": "Farhana’s class visited the Liberation War Museum at ____, Dhaka.",
+        "answer": "Agargaon",
+        "marks": 1
+      },
+      {
+        "id": "c5e-f23",
+        "chapterId": "c5-e-u8",
+        "lessonId": "c5-e-u8-l2",
+        "sentence": "60 minutes make an hour and 15 minutes make a ____ of an hour.",
+        "answer": "quarter",
+        "marks": 1
+      },
+      {
+        "id": "c5e-f24",
+        "chapterId": "c5-e-u8",
+        "lessonId": "c5-e-u8-l2",
+        "sentence": "Farhana Akhter filled out a ____ form to attend the field trip.",
+        "answer": "registration",
+        "marks": 1
+      },
+      {
+        "id": "c5e-f25",
         "chapterId": "c5-e-u9",
         "lessonId": "c5-e-u9-l1",
-        "sentence": "The ____ volunteers are there to help everyone on sports day.",
-        "answer": "cub-scout",
+        "sentence": "On Annual Sports Day, the school field was decorated with colourful ____.",
+        "answer": "flags",
         "marks": 1
       },
       {
-        "id": "c5e-tp-u10f1",
+        "id": "c5e-f26",
+        "chapterId": "c5-e-u9",
+        "lessonId": "c5-e-u9-l2",
+        "sentence": "Nishat waited on Platform Number ____ for the Rangpur Express.",
+        "answer": "2",
+        "marks": 1
+      },
+      {
+        "id": "c5e-f27",
+        "chapterId": "c5-e-u9",
+        "lessonId": "c5-e-u9-l2",
+        "sentence": "After Motijheel, the next metro station on Rahat’s train was ____.",
+        "answer": "Bangladesh Secretariat",
+        "marks": 1
+      },
+      {
+        "id": "c5e-f28",
         "chapterId": "c5-e-u10",
         "lessonId": "c5-e-u10-l1",
-        "sentence": "Oh, I do think it the ____ thing ever a child can do!",
+        "sentence": "The poet calls going up in a swing the ____ thing ever a child can do.",
         "answer": "pleasantest",
         "marks": 1
       },
       {
-        "id": "c5e-tp-u12f1",
+        "id": "c5e-f29",
+        "chapterId": "c5-e-u10",
+        "lessonId": "c5-e-u10-l1",
+        "sentence": "Over the countryside, the child sees rivers, trees and ____.",
+        "answer": "cattle",
+        "marks": 1
+      },
+      {
+        "id": "c5e-f30",
+        "chapterId": "c5-e-u10",
+        "lessonId": "c5-e-u10-l2",
+        "sentence": "The child looks down on the green garden and the roof so ____.",
+        "answer": "brown",
+        "marks": 1
+      },
+      {
+        "id": "c5e-f31",
+        "chapterId": "c5-e-u11",
+        "lessonId": "c5-e-u11-l2",
+        "sentence": "The jeep is parked ____ the house.",
+        "answer": "in front of",
+        "marks": 1
+      },
+      {
+        "id": "c5e-f32",
+        "chapterId": "c5-e-u11",
+        "lessonId": "c5-e-u11-l2",
+        "sentence": "The butterflies are flying ____ the window.",
+        "answer": "outside",
+        "marks": 1
+      },
+      {
+        "id": "c5e-f33",
+        "chapterId": "c5-e-u11",
+        "lessonId": "c5-e-u11-l2",
+        "sentence": "Go ____ the end of this road and turn right.",
+        "answer": "to",
+        "marks": 1
+      },
+      {
+        "id": "c5e-f34",
         "chapterId": "c5-e-u12",
         "lessonId": "c5-e-u12-l1",
-        "sentence": "Sarah says we must ____ foods properly before cooking.",
-        "answer": "wash",
+        "sentence": "Nusair’s yellow mangoes were ____ and the grapes were sour.",
+        "answer": "sweet",
         "marks": 1
       },
       {
-        "id": "c5e-tp-u15f1",
+        "id": "c5e-f35",
+        "chapterId": "c5-e-u12",
+        "lessonId": "c5-e-u12-l2",
+        "sentence": "Before having her tiffin, Sarah washes her hands ____.",
+        "answer": "properly",
+        "marks": 1
+      },
+      {
+        "id": "c5e-f36",
+        "chapterId": "c5-e-u12",
+        "lessonId": "c5-e-u12-l2",
+        "sentence": "We ____ take plenty of fruits and vegetables to stay strong.",
+        "answer": "should",
+        "marks": 1
+      },
+      {
+        "id": "c5e-f37",
+        "chapterId": "c5-e-u13",
+        "lessonId": "c5-e-u13-l1",
+        "sentence": "When Rana called, Naima's eyes were stuck to a ____ video.",
+        "answer": "YouTube",
+        "marks": 1
+      },
+      {
+        "id": "c5e-f38",
+        "chapterId": "c5-e-u13",
+        "lessonId": "c5-e-u13-l1",
+        "sentence": "Naima and Masuk felt ____ when their father spoke softly to them.",
+        "answer": "ashamed",
+        "marks": 1
+      },
+      {
+        "id": "c5e-f39",
+        "chapterId": "c5-e-u13",
+        "lessonId": "c5-e-u13-l2",
+        "sentence": "By adding prefixes or ____ to root words, we make new words.",
+        "answer": "suffixes",
+        "marks": 1
+      },
+      {
+        "id": "c5e-f40",
+        "chapterId": "c5-e-u14",
+        "lessonId": "c5-e-u14-l1",
+        "sentence": "Lipi uses a ____ to move comfortably around school.",
+        "answer": "wheelchair",
+        "marks": 1
+      },
+      {
+        "id": "c5e-f41",
+        "chapterId": "c5-e-u14",
+        "lessonId": "c5-e-u14-l1",
+        "sentence": "Lipi received a crest and a set of wooden ____.",
+        "answer": "chess",
+        "marks": 1
+      },
+      {
+        "id": "c5e-f42",
+        "chapterId": "c5-e-u14",
+        "lessonId": "c5-e-u14-l2",
+        "sentence": "When talking about a future profession, we use \"____\".",
+        "answer": "want to be",
+        "marks": 1
+      },
+      {
+        "id": "c5e-f43",
         "chapterId": "c5-e-u15",
         "lessonId": "c5-e-u15-l1",
-        "sentence": "The ____ saw the fog come over the sea.",
-        "answer": "sea pigeon",
+        "sentence": "The ____ saw the petals drop from the rose.",
+        "answer": "spider",
         "marks": 1
       },
       {
-        "id": "c5e-tp-u16f1",
+        "id": "c5e-f44",
+        "chapterId": "c5-e-u15",
+        "lessonId": "c5-e-u15-l1",
+        "sentence": "The sea pigeon saw the ____ come over the sea.",
+        "answer": "fog",
+        "marks": 1
+      },
+      {
+        "id": "c5e-f45",
+        "chapterId": "c5-e-u15",
+        "lessonId": "c5-e-u15-l1",
+        "sentence": "The gray fox saw the ____ creep over the stone.",
+        "answer": "moss",
+        "marks": 1
+      },
+      {
+        "id": "c5e-f46",
         "chapterId": "c5-e-u16",
         "lessonId": "c5-e-u16-l1",
-        "sentence": "Every day the little boy gathered leaves to make them into ____.",
+        "sentence": "Every day, the little boy gathered leaves and made them into ____.",
         "answer": "crowns",
         "marks": 1
       },
       {
-        "id": "c5e-tp-u20f1",
+        "id": "c5e-f47",
+        "chapterId": "c5-e-u16",
+        "lessonId": "c5-e-u16-l1",
+        "sentence": "At the end of the story, the tree was just an old ____.",
+        "answer": "stump",
+        "marks": 1
+      },
+      {
+        "id": "c5e-f48",
+        "chapterId": "c5-e-u16",
+        "lessonId": "c5-e-u16-l2",
+        "sentence": "____ questions start with words like Who, What, Where and Why.",
+        "answer": "Wh-",
+        "marks": 1
+      },
+      {
+        "id": "c5e-f49",
+        "chapterId": "c5-e-u17",
+        "lessonId": "c5-e-u17-l1",
+        "sentence": "Burning ____ fuels like coal, oil and natural gas pollutes the air.",
+        "answer": "fossil",
+        "marks": 1
+      },
+      {
+        "id": "c5e-f50",
+        "chapterId": "c5-e-u17",
+        "lessonId": "c5-e-u17-l1",
+        "sentence": "The ____ layer protects us from the sun’s harmful rays.",
+        "answer": "ozone",
+        "marks": 1
+      },
+      {
+        "id": "c5e-f51",
+        "chapterId": "c5-e-u17",
+        "lessonId": "c5-e-u17-l1",
+        "sentence": "Trees absorb harmful gases and release clean ____.",
+        "answer": "oxygen",
+        "marks": 1
+      },
+      {
+        "id": "c5e-f52",
+        "chapterId": "c5-e-u18",
+        "lessonId": "c5-e-u18-l1",
+        "sentence": "Adiba’s grandmother stitches a traditional handmade quilt called a Nakshi ____.",
+        "answer": "Kantha",
+        "marks": 1
+      },
+      {
+        "id": "c5e-f53",
+        "chapterId": "c5-e-u18",
+        "lessonId": "c5-e-u18-l2",
+        "sentence": "Adiba ____ in New York and visited her grandmother once a year.",
+        "answer": "lives",
+        "marks": 1
+      },
+      {
+        "id": "c5e-f54",
+        "chapterId": "c5-e-u18",
+        "lessonId": "c5-e-u18-l2",
+        "sentence": "Her grandmother ____ many days to stitch patterns of flowers and birds.",
+        "answer": "took",
+        "marks": 1
+      },
+      {
+        "id": "c5e-f55",
+        "chapterId": "c5-e-u19",
+        "lessonId": "c5-e-u19-l1",
+        "sentence": "The Wind and the Sun were ____ about who was stronger.",
+        "answer": "arguing",
+        "marks": 1
+      },
+      {
+        "id": "c5e-f56",
+        "chapterId": "c5-e-u19",
+        "lessonId": "c5-e-u19-l1",
+        "sentence": "The contest was to see who could remove the man’s winter ____ first.",
+        "answer": "jacket",
+        "marks": 1
+      },
+      {
+        "id": "c5e-f57",
+        "chapterId": "c5-e-u19",
+        "lessonId": "c5-e-u19-l1",
+        "sentence": "The man finally removed his jacket because he began to ____.",
+        "answer": "sweat",
+        "marks": 1
+      },
+      {
+        "id": "c5e-f58",
         "chapterId": "c5-e-u20",
         "lessonId": "c5-e-u20-l1",
-        "sentence": "After dropping the pebbles, the water rose to the ____ of the jar.",
+        "sentence": "The crow picked up small ____ with its beak and dropped them into the jar.",
+        "answer": "pebbles",
+        "marks": 1
+      },
+      {
+        "id": "c5e-f59",
+        "chapterId": "c5-e-u20",
+        "lessonId": "c5-e-u20-l1",
+        "sentence": "Gradually, the water rose to the ____ of the jar.",
         "answer": "brim",
+        "marks": 1
+      },
+      {
+        "id": "c5e-f60",
+        "chapterId": "c5-e-u20",
+        "lessonId": "c5-e-u20-l1",
+        "sentence": "Characters, setting, problem and ____ are key elements of a story.",
+        "answer": "solution",
         "marks": 1
       }
     ],
@@ -25196,300 +31233,361 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c5e-tf1",
         "chapterId": "c5-e-u1",
         "lessonId": "c5-e-u1-l1",
-        "statement": "Rina, Omar, and Rupa enjoy reading books at the public library.",
+        "statement": "Rina, Omar, and Rupa meet at the public library.",
         "isTrue": true,
         "answer": "True",
         "marks": 1
       },
       {
         "id": "c5e-tf2",
+        "chapterId": "c5-e-u1",
+        "lessonId": "c5-e-u1-l2",
+        "statement": "Our voices go up at the end of Wh-questions like \"What is your name?\".",
+        "isTrue": false,
+        "answer": "False (Our voices go down for Wh-questions)",
+        "marks": 1
+      },
+      {
+        "id": "c5e-tf3",
         "chapterId": "c5-e-u2",
         "lessonId": "c5-e-u2-l1",
-        "statement": "Students use spades, rakes, and sickles to care for the school garden.",
+        "statement": "Spades, rakes, and sickles are gardening tools.",
         "isTrue": true,
         "answer": "True",
         "marks": 1
       },
       {
-        "id": "c5e-tf3",
-        "chapterId": "c5-e-u3",
-        "lessonId": "c5-e-u3-l1",
-        "statement": "Erhan wants to shout loudly while Rayan's sister is sleeping.",
-        "isTrue": false,
-        "answer": "False (He promises to speak softly)",
-        "marks": 1
-      },
-      {
         "id": "c5e-tf4",
-        "chapterId": "c5-e-u4",
-        "lessonId": "c5-e-u4-l1",
-        "statement": "Kishoreganj is the home of Chandrabati, Sukumar Roy, and Zainul Abedin.",
+        "chapterId": "c5-e-u2",
+        "lessonId": "c5-e-u2-l2",
+        "statement": "The word \"swarm\" is a collective noun.",
         "isTrue": true,
         "answer": "True",
         "marks": 1
       },
       {
         "id": "c5e-tf5",
-        "chapterId": "c5-e-u5",
-        "lessonId": "c5-e-u5-l1",
-        "statement": "Seventeen candidates compete for seven seats in the student council.",
+        "chapterId": "c5-e-u3",
+        "lessonId": "c5-e-u3-l1",
+        "statement": "Erhan and Rayan played carrom quietly because Rayan's sister was sleeping.",
         "isTrue": true,
         "answer": "True",
         "marks": 1
       },
       {
         "id": "c5e-tf6",
-        "chapterId": "c5-e-u6",
-        "lessonId": "c5-e-u6-l1",
-        "statement": "Bali is the capital city of Indonesia.",
-        "isTrue": false,
-        "answer": "False (Jakarta is the capital city)",
+        "chapterId": "c5-e-u3",
+        "lessonId": "c5-e-u3-l2",
+        "statement": "\"Let us play together.\" is an imperative sentence.",
+        "isTrue": true,
+        "answer": "True",
         "marks": 1
       },
       {
         "id": "c5e-tf7",
-        "chapterId": "c5-e-u7",
-        "lessonId": "c5-e-u7-l1",
-        "statement": "The Sundarbans protects coastal land from waves and erosion.",
+        "chapterId": "c5-e-u4",
+        "lessonId": "c5-e-u4-l1",
+        "statement": "Kishoreganj is in the northeastern part of Bangladesh.",
         "isTrue": true,
         "answer": "True",
         "marks": 1
       },
       {
         "id": "c5e-tf8",
-        "chapterId": "c5-e-u8",
-        "lessonId": "c5-e-u8-l1",
-        "statement": "Farhana's class visited the Liberation War Museum in Agargaon.",
-        "isTrue": true,
-        "answer": "True",
+        "chapterId": "c5-e-u4",
+        "lessonId": "c5-e-u4-l1",
+        "statement": "Maimansingha Gitika is not a part of Bangla literature.",
+        "isTrue": false,
+        "answer": "False (Most lyrics of Maimansingha Gitika were composed in Kishoreganj and enrich Bangla literature)",
         "marks": 1
       },
       {
         "id": "c5e-tf9",
-        "chapterId": "c5-e-u11",
-        "lessonId": "c5-e-u11-l1",
-        "statement": "Salma forgot to bring her sharpener and borrowed Mamun's politely.",
+        "chapterId": "c5-e-u5",
+        "lessonId": "c5-e-u5-l1",
+        "statement": "Only students from Class Five can be candidates in the student council election.",
+        "isTrue": false,
+        "answer": "False (Any student from class three to class five can be a candidate)",
+        "marks": 1
+      },
+      {
+        "id": "c5e-tf10",
+        "chapterId": "c5-e-u5",
+        "lessonId": "c5-e-u5-l2",
+        "statement": "The Simple Future Tense uses \"will\" before the base verb.",
         "isTrue": true,
         "answer": "True",
         "marks": 1
       },
       {
-        "id": "c5e-tf10",
-        "chapterId": "c5-e-u12",
-        "lessonId": "c5-e-u12-l1",
-        "statement": "Eating chicken burgers every day keeps our body healthy.",
-        "isTrue": false,
-        "answer": "False (Too much fast food makes us fat and sick)",
-        "marks": 1
-      },
-      {
         "id": "c5e-tf11",
-        "chapterId": "c5-e-u13",
-        "lessonId": "c5-e-u13-l1",
-        "statement": "Playing outdoors and talking with family brings more joy than constant screen use.",
+        "chapterId": "c5-e-u6",
+        "lessonId": "c5-e-u6-l1",
+        "statement": "Indonesia has more than 17,000 islands.",
         "isTrue": true,
         "answer": "True",
         "marks": 1
       },
       {
         "id": "c5e-tf12",
-        "chapterId": "c5-e-u14",
-        "lessonId": "c5-e-u14-l1",
-        "statement": "Lipi was defeated in the first round of the chess contest.",
+        "chapterId": "c5-e-u6",
+        "lessonId": "c5-e-u6-l2",
+        "statement": "You should press the \"Send\" button before writing your email message.",
         "isTrue": false,
-        "answer": "False (Lipi stayed focused and won the competition)",
+        "answer": "False (Press Send at the end after writing the email)",
         "marks": 1
       },
       {
         "id": "c5e-tf13",
-        "chapterId": "c5-e-u17",
-        "lessonId": "c5-e-u17-l1",
-        "statement": "Global warming means the gradual rise in the Earth's temperature.",
+        "chapterId": "c5-e-u7",
+        "lessonId": "c5-e-u7-l1",
+        "statement": "Mangrove roots in the Sundarbans protect coastal land from erosion.",
         "isTrue": true,
         "answer": "True",
         "marks": 1
       },
       {
         "id": "c5e-tf14",
-        "chapterId": "c5-e-u18",
-        "lessonId": "c5-e-u18-l1",
-        "statement": "Adiba visits her grandmother in a village in Bangladesh every year.",
+        "chapterId": "c5-e-u7",
+        "lessonId": "c5-e-u7-l1",
+        "statement": "UNESCO declared the Sundarbans a World Heritage Site in 1997.",
         "isTrue": true,
         "answer": "True",
         "marks": 1
       },
       {
         "id": "c5e-tf15",
-        "chapterId": "c5-e-u19",
-        "lessonId": "c5-e-u19-l1",
-        "statement": "Gentleness succeeds where harsh force fails.",
+        "chapterId": "c5-e-u8",
+        "lessonId": "c5-e-u8-l1",
+        "statement": "Mr. Kamal was the welcoming guide at the Liberation War Museum.",
         "isTrue": true,
         "answer": "True",
         "marks": 1
       },
       {
-        "id": "c5e-tp-u9tf1",
+        "id": "c5e-tf16",
+        "chapterId": "c5-e-u8",
+        "lessonId": "c5-e-u8-l2",
+        "statement": "30 minutes make half an hour.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c5e-tf17",
         "chapterId": "c5-e-u9",
         "lessonId": "c5-e-u9-l1",
-        "statement": "The girls' tennis ball throw takes place on the north side marked with a yellow flag.",
+        "statement": "On Annual Sports Day, cub-scout volunteers helped the students.",
         "isTrue": true,
         "answer": "True",
         "marks": 1
       },
       {
-        "id": "c5e-tp-u10tf1",
+        "id": "c5e-tf18",
+        "chapterId": "c5-e-u9",
+        "lessonId": "c5-e-u9-l2",
+        "statement": "Nishat took the Rangpur Express from Dhaka to Motijheel.",
+        "isTrue": false,
+        "answer": "False (She travelled from Rangpur to Dhaka by train)",
+        "marks": 1
+      },
+      {
+        "id": "c5e-tf19",
         "chapterId": "c5-e-u10",
         "lessonId": "c5-e-u10-l1",
-        "statement": "The child can see rivers, trees, and cattle over the countryside from the swing.",
+        "statement": "In \"The Swing\", the child sees the garden green and the roof brown.",
         "isTrue": true,
         "answer": "True",
         "marks": 1
       },
       {
-        "id": "c5e-tp-u12tf1",
+        "id": "c5e-tf20",
+        "chapterId": "c5-e-u10",
+        "lessonId": "c5-e-u10-l1",
+        "statement": "The poet Robert Louis Stevenson calls swinging boring.",
+        "isTrue": false,
+        "answer": "False (He calls it the pleasantest thing ever a child can do)",
+        "marks": 1
+      },
+      {
+        "id": "c5e-tf21",
+        "chapterId": "c5-e-u11",
+        "lessonId": "c5-e-u11-l1",
+        "statement": "Salma forgot to bring her pencil sharpener to school.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c5e-tf22",
+        "chapterId": "c5-e-u11",
+        "lessonId": "c5-e-u11-l2",
+        "statement": "If we decline someone’s request, it is polite to give a reason.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c5e-tf23",
         "chapterId": "c5-e-u12",
         "lessonId": "c5-e-u12-l1",
-        "statement": "Shihab had noodles with eggs and vegetables, while Sarah had sweet cake and juice.",
-        "isTrue": false,
-        "answer": "False (Sarah had noodles with sliced eggs and vegetables; Shihab had sweet cake and juice.)",
-        "marks": 1
-      },
-      {
-        "id": "c5e-tp-u15tf1",
-        "chapterId": "c5-e-u15",
-        "lessonId": "c5-e-u15-l1",
-        "statement": "The night owl was the only one who saw the first green light of the sun.",
+        "statement": "Sugary foods like sweet cake and too much juice can harm health.",
         "isTrue": true,
         "answer": "True",
         "marks": 1
       },
       {
-        "id": "c5e-tp-u16tf1",
+        "id": "c5e-tf24",
+        "chapterId": "c5-e-u12",
+        "lessonId": "c5-e-u12-l2",
+        "statement": "Eating hastily prevents digestion problems.",
+        "isTrue": false,
+        "answer": "False (Eating hastily can cause digestion problems)",
+        "marks": 1
+      },
+      {
+        "id": "c5e-tf25",
+        "chapterId": "c5-e-u13",
+        "lessonId": "c5-e-u13-l1",
+        "statement": "Naima and Masuk received the black tablet from Mr. Rakib in Italy.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c5e-tf26",
+        "chapterId": "c5-e-u13",
+        "lessonId": "c5-e-u13-l2",
+        "statement": "The prefix \"dis-\" added to \"agree\" makes \"disagree\".",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c5e-tf27",
+        "chapterId": "c5-e-u14",
+        "lessonId": "c5-e-u14-l1",
+        "statement": "Lipi won the 100-metre running race at her school.",
+        "isTrue": false,
+        "answer": "False (Lipi uses a wheelchair and won the school chess competition)",
+        "marks": 1
+      },
+      {
+        "id": "c5e-tf28",
+        "chapterId": "c5-e-u14",
+        "lessonId": "c5-e-u14-l1",
+        "statement": "Lipi wants to become a teacher like Ms. Anita.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c5e-tf29",
+        "chapterId": "c5-e-u15",
+        "lessonId": "c5-e-u15-l1",
+        "statement": "In \"The Secret Song\", the fish saw the sunset flash on a bird.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c5e-tf30",
+        "chapterId": "c5-e-u15",
+        "lessonId": "c5-e-u15-l1",
+        "statement": "The night owl saw the fog come over the sea.",
+        "isTrue": false,
+        "answer": "False (The sea pigeon saw the fog; the night owl saw the first green light of the sun)",
+        "marks": 1
+      },
+      {
+        "id": "c5e-tf31",
         "chapterId": "c5-e-u16",
         "lessonId": "c5-e-u16-l1",
-        "statement": "The tree offered her apples when the boy asked for money.",
+        "statement": "The boy cut off the tree’s branches to build his house.",
         "isTrue": true,
         "answer": "True",
         "marks": 1
       },
       {
-        "id": "c5e-tp-u20tf1",
+        "id": "c5e-tf32",
+        "chapterId": "c5-e-u16",
+        "lessonId": "c5-e-u16-l1",
+        "statement": "The tree gave the boy silver coins instead of apples.",
+        "isTrue": false,
+        "answer": "False (The tree had no money, so she gave him apples to sell)",
+        "marks": 1
+      },
+      {
+        "id": "c5e-tf33",
+        "chapterId": "c5-e-u17",
+        "lessonId": "c5-e-u17-l1",
+        "statement": "Global warming means a gradual rise in the Earth’s temperature over time.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c5e-tf34",
+        "chapterId": "c5-e-u17",
+        "lessonId": "c5-e-u17-l1",
+        "statement": "Trees absorb harmful gases and release carbon dioxide only.",
+        "isTrue": false,
+        "answer": "False (Trees absorb harmful gases and release oxygen)",
+        "marks": 1
+      },
+      {
+        "id": "c5e-tf35",
+        "chapterId": "c5-e-u18",
+        "lessonId": "c5-e-u18-l1",
+        "statement": "Adiba’s grandmother sewed colourful pieces of old sarees into a Nakshi Kantha.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c5e-tf36",
+        "chapterId": "c5-e-u18",
+        "lessonId": "c5-e-u18-l2",
+        "statement": "The past form of \"begin\" is \"begined\".",
+        "isTrue": false,
+        "answer": "False (The irregular past form of begin is began)",
+        "marks": 1
+      },
+      {
+        "id": "c5e-tf37",
+        "chapterId": "c5-e-u19",
+        "lessonId": "c5-e-u19-l1",
+        "statement": "The Wind won the contest by blowing off the man's winter jacket.",
+        "isTrue": false,
+        "answer": "False (The Sun won by shining warmly)",
+        "marks": 1
+      },
+      {
+        "id": "c5e-tf38",
+        "chapterId": "c5-e-u19",
+        "lessonId": "c5-e-u19-l2",
+        "statement": "\"Stronger\" is the comparative degree and \"strongest\" is the superlative degree.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c5e-tf39",
         "chapterId": "c5-e-u20",
         "lessonId": "c5-e-u20-l1",
-        "statement": "The crow flew away thirsty without drinking any water.",
-        "isTrue": false,
-        "answer": "False (The crow drank the water and flew away happily.)",
+        "statement": "The crow dropped pebbles into the jar so the water rose to the brim.",
+        "isTrue": true,
+        "answer": "True",
         "marks": 1
-      }
-    ],
-    "matching": [
-      {
-        "id": "c5e-mat1",
-        "chapterId": "c5-e-u1",
-        "lessonId": "c5-e-u1-l1",
-        "left": [
-          "(a) Public Library",
-          "(b) Swarm",
-          "(c) Flock",
-          "(d) Be quiet",
-          "(e) Kishoreganj"
-        ],
-        "right": [
-          "(1) Collective noun for birds",
-          "(2) Home district described by Fatiha",
-          "(3) Place where Rina, Omar and Rupa meet",
-          "(4) Collective noun for butterflies",
-          "(5) Polite request when baby sleeps"
-        ],
-        "marks": 5,
-        "answers": [
-          "(a) Public Library — (3) Place where Rina, Omar and Rupa meet",
-          "(b) Swarm — (4) Collective noun for butterflies",
-          "(c) Flock — (1) Collective noun for birds",
-          "(d) Be quiet — (5) Polite request when baby sleeps",
-          "(e) Kishoreganj — (2) Home district described by Fatiha"
-        ]
       },
       {
-        "id": "c5e-mat2",
-        "chapterId": "c5-e-u5",
-        "lessonId": "c5-e-u5-l1",
-        "left": [
-          "(a) Student Council",
-          "(b) Jakarta",
-          "(c) Mangrove forest",
-          "(d) Liberation War Museum",
-          "(e) Loudspeaker"
-        ],
-        "right": [
-          "(1) Capital city of Indonesia",
-          "(2) Agargaon, Dhaka museum visited by Farhana",
-          "(3) Announced sports events to Sumon",
-          "(4) School election for classes 3 to 5",
-          "(5) The Sundarbans in Bangladesh"
-        ],
-        "marks": 5,
-        "answers": [
-          "(a) Student Council — (4) School election for classes 3 to 5",
-          "(b) Jakarta — (1) Capital city of Indonesia",
-          "(c) Mangrove forest — (5) The Sundarbans in Bangladesh",
-          "(d) Liberation War Museum — (2) Agargaon, Dhaka museum visited by Farhana",
-          "(e) Loudspeaker — (3) Announced sports events to Sumon"
-        ]
-      },
-      {
-        "id": "c5e-mat3",
-        "chapterId": "c5-e-u10",
-        "lessonId": "c5-e-u10-l1",
-        "left": [
-          "(a) The Swing",
-          "(b) Excuse me",
-          "(c) Bread and banana",
-          "(d) Quality time",
-          "(e) Lipi"
-        ],
-        "right": [
-          "(1) Healthy tiffin brought by Mong",
-          "(2) Chess champion using a wheelchair",
-          "(3) Poem by Robert Louis Stevenson",
-          "(4) Polite phrase for making requests",
-          "(5) Family stories instead of screen time"
-        ],
-        "marks": 5,
-        "answers": [
-          "(a) The Swing — (3) Poem by Robert Louis Stevenson",
-          "(b) Excuse me — (4) Polite phrase for making requests",
-          "(c) Bread and banana — (1) Healthy tiffin brought by Mong",
-          "(d) Quality time — (5) Family stories instead of screen time",
-          "(e) Lipi — (2) Chess champion using a wheelchair"
-        ]
-      },
-      {
-        "id": "c5e-mat4",
-        "chapterId": "c5-e-u15",
-        "lessonId": "c5-e-u15-l1",
-        "left": [
-          "(a) The Secret Song",
-          "(b) Fossil fuels",
-          "(c) Stitch",
-          "(d) The Sun",
-          "(e) The Crow"
-        ],
-        "right": [
-          "(1) Coal, oil, and natural gas",
-          "(2) Made the man take off his jacket gently",
-          "(3) Dropped pebbles into the water jar",
-          "(4) Poem by Margaret Wise Brown",
-          "(5) To sew pieces of cloth together"
-        ],
-        "marks": 5,
-        "answers": [
-          "(a) The Secret Song — (4) Poem by Margaret Wise Brown",
-          "(b) Fossil fuels — (1) Coal, oil, and natural gas",
-          "(c) Stitch — (5) To sew pieces of cloth together",
-          "(d) The Sun — (2) Made the man take off his jacket gently",
-          "(e) The Crow — (3) Dropped pebbles into the water jar"
-        ]
+        "id": "c5e-tf40",
+        "chapterId": "c5-e-u20",
+        "lessonId": "c5-e-u20-l2",
+        "statement": "A good story plan includes Title, Beginning, Middle and End.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
       }
     ],
     "wordMeaning": [
@@ -25497,710 +31595,2986 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c5e-wm1",
         "chapterId": "c5-e-u1",
         "lessonId": "c5-e-u1-l1",
-        "word": "Library",
-        "meaning": "গ্রন্থাগার / পাঠাগার",
+        "word": "Neighbourhood",
+        "meaning": "The surrounding area near one’s home (প্রতিবেশী এলাকা / পাড়া)",
         "marks": 1
       },
       {
         "id": "c5e-wm2",
         "chapterId": "c5-e-u1",
         "lessonId": "c5-e-u1-l1",
-        "word": "Neighbourhood",
-        "meaning": "পাড়া বা প্রতিবেশী অঞ্চল",
+        "word": "Biography",
+        "meaning": "Written life story of a person (জীবনী)",
         "marks": 1
       },
       {
         "id": "c5e-wm3",
-        "chapterId": "c5-e-u2",
-        "lessonId": "c5-e-u2-l1",
-        "word": "Fertile",
-        "meaning": "উর্বর",
+        "chapterId": "c5-e-u1",
+        "lessonId": "c5-e-u1-l2",
+        "word": "Stress",
+        "meaning": "Extra loudness or emphasis placed on a syllable or word (উচ্চারণে জোর)",
         "marks": 1
       },
       {
         "id": "c5e-wm4",
         "chapterId": "c5-e-u2",
         "lessonId": "c5-e-u2-l1",
-        "word": "Compost",
-        "meaning": "জৈব সার",
+        "word": "Fence",
+        "meaning": "A wooden or wire barrier enclosing a garden (বেড়া)",
         "marks": 1
       },
       {
         "id": "c5e-wm5",
-        "chapterId": "c5-e-u3",
-        "lessonId": "c5-e-u3-l1",
-        "word": "Quiet",
-        "meaning": "শান্ত / নীরব",
+        "chapterId": "c5-e-u2",
+        "lessonId": "c5-e-u2-l1",
+        "word": "Compost",
+        "meaning": "Decayed organic mixture added to fertilize soil (জৈব সার)",
         "marks": 1
       },
       {
         "id": "c5e-wm6",
-        "chapterId": "c5-e-u3",
-        "lessonId": "c5-e-u3-l1",
-        "word": "Thirsty",
-        "meaning": "তৃষ্ণার্ত",
+        "chapterId": "c5-e-u2",
+        "lessonId": "c5-e-u2-l1",
+        "word": "Weed",
+        "meaning": "Unwanted wild plant growing in a garden (আগাছা)",
         "marks": 1
       },
       {
         "id": "c5e-wm7",
-        "chapterId": "c5-e-u4",
-        "lessonId": "c5-e-u4-l1",
-        "word": "Municipality",
-        "meaning": "পৌরসভা",
+        "chapterId": "c5-e-u3",
+        "lessonId": "c5-e-u3-l1",
+        "word": "Prefer",
+        "meaning": "Like one thing better than another (বেশি পছন্দ করা)",
         "marks": 1
       },
       {
         "id": "c5e-wm8",
-        "chapterId": "c5-e-u4",
-        "lessonId": "c5-e-u4-l1",
-        "word": "Literature",
-        "meaning": "সাহিত্য",
+        "chapterId": "c5-e-u3",
+        "lessonId": "c5-e-u3-l2",
+        "word": "Imperative",
+        "meaning": "A sentence giving a command, instruction or request (আদেশ বা অনুরোধসূচক বাক্য)",
         "marks": 1
       },
       {
         "id": "c5e-wm9",
-        "chapterId": "c5-e-u5",
-        "lessonId": "c5-e-u5-l1",
-        "word": "Candidate",
-        "meaning": "প্রার্থী",
+        "chapterId": "c5-e-u3",
+        "lessonId": "c5-e-u3-l1",
+        "word": "Antonym",
+        "meaning": "A word with the opposite meaning (বিপরীত শব্দ)",
         "marks": 1
       },
       {
         "id": "c5e-wm10",
-        "chapterId": "c5-e-u5",
-        "lessonId": "c5-e-u5-l1",
-        "word": "Compete",
-        "meaning": "প্রতিযোগিতা করা",
+        "chapterId": "c5-e-u4",
+        "lessonId": "c5-e-u4-l1",
+        "word": "Municipality",
+        "meaning": "An urban local governing town area (পৌরসভা)",
         "marks": 1
       },
       {
         "id": "c5e-wm11",
-        "chapterId": "c5-e-u6",
-        "lessonId": "c5-e-u6-l1",
-        "word": "Island",
-        "meaning": "দ্বীপ",
+        "chapterId": "c5-e-u4",
+        "lessonId": "c5-e-u4-l1",
+        "word": "Landlord",
+        "meaning": "Owner of large lands or estates (জমিদার)",
         "marks": 1
       },
       {
         "id": "c5e-wm12",
-        "chapterId": "c5-e-u6",
-        "lessonId": "c5-e-u6-l1",
-        "word": "Traditional",
-        "meaning": "ঐতিহ্যবাহী",
+        "chapterId": "c5-e-u4",
+        "lessonId": "c5-e-u4-l1",
+        "word": "Enrich",
+        "meaning": "To improve the quality or value of something (সমৃদ্ধ করা)",
         "marks": 1
       },
       {
         "id": "c5e-wm13",
-        "chapterId": "c5-e-u7",
-        "lessonId": "c5-e-u7-l1",
-        "word": "Erosion",
-        "meaning": "ক্ষয় / ভাঙন",
+        "chapterId": "c5-e-u5",
+        "lessonId": "c5-e-u5-l1",
+        "word": "Candidate",
+        "meaning": "A person competing in an election (প্রার্থী)",
         "marks": 1
       },
       {
         "id": "c5e-wm14",
-        "chapterId": "c5-e-u7",
-        "lessonId": "c5-e-u7-l1",
-        "word": "Protect",
-        "meaning": "রক্ষা করা",
+        "chapterId": "c5-e-u5",
+        "lessonId": "c5-e-u5-l1",
+        "word": "Assist",
+        "meaning": "To help or support someone (সহায়তা করা)",
         "marks": 1
       },
       {
         "id": "c5e-wm15",
-        "chapterId": "c5-e-u8",
-        "lessonId": "c5-e-u8-l1",
-        "word": "Museum",
-        "meaning": "জাদুঘর",
+        "chapterId": "c5-e-u5",
+        "lessonId": "c5-e-u5-l2",
+        "word": "Salutation",
+        "meaning": "The formal greeting in a letter or application (সম্ভাষণ)",
         "marks": 1
       },
       {
         "id": "c5e-wm16",
-        "chapterId": "c5-e-u8",
-        "lessonId": "c5-e-u8-l1",
-        "word": "Patriotism",
-        "meaning": "দেশপ্রেম",
+        "chapterId": "c5-e-u6",
+        "lessonId": "c5-e-u6-l1",
+        "word": "Island",
+        "meaning": "A piece of land completely surrounded by water (দ্বীপ)",
         "marks": 1
       },
       {
         "id": "c5e-wm17",
-        "chapterId": "c5-e-u9",
-        "lessonId": "c5-e-u9-l1",
-        "word": "Announcement",
-        "meaning": "ঘোষণা",
+        "chapterId": "c5-e-u6",
+        "lessonId": "c5-e-u6-l1",
+        "word": "Capital",
+        "meaning": "The main governing city of a country (রাজধানী)",
         "marks": 1
       },
       {
         "id": "c5e-wm18",
-        "chapterId": "c5-e-u9",
-        "lessonId": "c5-e-u9-l1",
-        "word": "Attention",
-        "meaning": "মনোযোগ",
+        "chapterId": "c5-e-u6",
+        "lessonId": "c5-e-u6-l1",
+        "word": "Celebrate",
+        "meaning": "To mark an important festival or day happily (উদযাপন করা)",
         "marks": 1
       },
       {
         "id": "c5e-wm19",
-        "chapterId": "c5-e-u10",
-        "lessonId": "c5-e-u10-l1",
-        "word": "Pleasant",
-        "meaning": "মনোরম / আনন্দদায়ক",
+        "chapterId": "c5-e-u7",
+        "lessonId": "c5-e-u7-l1",
+        "word": "Erosion",
+        "meaning": "Gradual wearing away of land or soil by water/wind (ভূমিক্ষয়)",
         "marks": 1
       },
       {
         "id": "c5e-wm20",
-        "chapterId": "c5-e-u10",
-        "lessonId": "c5-e-u10-l1",
-        "word": "Countryside",
-        "meaning": "গ্রামাঞ্চল",
+        "chapterId": "c5-e-u7",
+        "lessonId": "c5-e-u7-l1",
+        "word": "Habitat",
+        "meaning": "The natural home of an animal or plant (বাসস্থান / আবাসভূমি)",
         "marks": 1
       },
       {
         "id": "c5e-wm21",
-        "chapterId": "c5-e-u11",
-        "lessonId": "c5-e-u11-l1",
-        "word": "Request",
-        "meaning": "অনুরোধ",
+        "chapterId": "c5-e-u7",
+        "lessonId": "c5-e-u7-l1",
+        "word": "Livelihood",
+        "meaning": "Work or means of earning one’s living (জীবিকা)",
         "marks": 1
       },
       {
         "id": "c5e-wm22",
-        "chapterId": "c5-e-u11",
-        "lessonId": "c5-e-u11-l1",
-        "word": "Sharpener",
-        "meaning": "পেন্সিল কাটার যন্ত্র",
+        "chapterId": "c5-e-u8",
+        "lessonId": "c5-e-u8-l1",
+        "word": "Museum",
+        "meaning": "A building where historical objects are exhibited (জাদুঘর)",
         "marks": 1
       },
       {
         "id": "c5e-wm23",
-        "chapterId": "c5-e-u12",
-        "lessonId": "c5-e-u12-l1",
-        "word": "Reasonable",
-        "meaning": "যৌক্তিক",
+        "chapterId": "c5-e-u8",
+        "lessonId": "c5-e-u8-l1",
+        "word": "Patriotism",
+        "meaning": "Deep love and devotion for one’s country (দেশপ্রেম)",
         "marks": 1
       },
       {
         "id": "c5e-wm24",
-        "chapterId": "c5-e-u12",
-        "lessonId": "c5-e-u12-l1",
-        "word": "Healthy",
-        "meaning": "স্বাস্থ্যকর",
+        "chapterId": "c5-e-u8",
+        "lessonId": "c5-e-u8-l1",
+        "word": "Memorable",
+        "meaning": "Worth remembering for a long time (স্মরণীয়)",
         "marks": 1
       },
       {
         "id": "c5e-wm25",
-        "chapterId": "c5-e-u13",
-        "lessonId": "c5-e-u13-l1",
-        "word": "Grumpy",
-        "meaning": "খিটখিটে মেজাজের",
+        "chapterId": "c5-e-u9",
+        "lessonId": "c5-e-u9-l1",
+        "word": "Announcement",
+        "meaning": "A public spoken or written statement (ঘোষণা)",
         "marks": 1
       },
       {
         "id": "c5e-wm26",
-        "chapterId": "c5-e-u13",
-        "lessonId": "c5-e-u13-l1",
-        "word": "Permission",
-        "meaning": "অনুমতি",
+        "chapterId": "c5-e-u9",
+        "lessonId": "c5-e-u9-l2",
+        "word": "Schedule",
+        "meaning": "A plan listing times of events or departures (সময়সূচি)",
         "marks": 1
       },
       {
         "id": "c5e-wm27",
-        "chapterId": "c5-e-u14",
-        "lessonId": "c5-e-u14-l1",
-        "word": "Wheelchair",
-        "meaning": "হুইলচেয়ার",
+        "chapterId": "c5-e-u9",
+        "lessonId": "c5-e-u9-l2",
+        "word": "Depart",
+        "meaning": "To leave a place to start a journey (যাত্রা শুরু করা / ছেড়ে যাওয়া)",
         "marks": 1
       },
       {
         "id": "c5e-wm28",
-        "chapterId": "c5-e-u14",
-        "lessonId": "c5-e-u14-l1",
-        "word": "Inspiration",
-        "meaning": "অনুপ্রেরণা",
+        "chapterId": "c5-e-u10",
+        "lessonId": "c5-e-u10-l1",
+        "word": "Swing",
+        "meaning": "A hanging seat that moves back and forth (দোলনা)",
         "marks": 1
       },
       {
         "id": "c5e-wm29",
-        "chapterId": "c5-e-u15",
-        "lessonId": "c5-e-u15-l1",
-        "word": "Petal",
-        "meaning": "ফুলের পাপড়ি",
+        "chapterId": "c5-e-u10",
+        "lessonId": "c5-e-u10-l1",
+        "word": "Pleasantest",
+        "meaning": "Most enjoyable or pleasing (সবচেয়ে আনন্দদায়ক)",
         "marks": 1
       },
       {
         "id": "c5e-wm30",
-        "chapterId": "c5-e-u15",
-        "lessonId": "c5-e-u15-l1",
-        "word": "Secret",
-        "meaning": "গোপন",
+        "chapterId": "c5-e-u10",
+        "lessonId": "c5-e-u10-l1",
+        "word": "Countryside",
+        "meaning": "Rural land with fields, farms and nature (গ্রামাঞ্চল)",
         "marks": 1
       },
       {
         "id": "c5e-wm31",
-        "chapterId": "c5-e-u16",
-        "lessonId": "c5-e-u16-l1",
-        "word": "Generous",
-        "meaning": "উদার / দানশীল",
+        "chapterId": "c5-e-u11",
+        "lessonId": "c5-e-u11-l1",
+        "word": "Suggest",
+        "meaning": "To put forward an idea or recommendation (পরামর্শ দেওয়া)",
         "marks": 1
       },
       {
         "id": "c5e-wm32",
-        "chapterId": "c5-e-u16",
-        "lessonId": "c5-e-u16-l1",
-        "word": "Branches",
-        "meaning": "ডালপালা",
+        "chapterId": "c5-e-u11",
+        "lessonId": "c5-e-u11-l2",
+        "word": "Direction",
+        "meaning": "The path or instructions showing how to reach a place (দিকনির্দেশনা)",
         "marks": 1
       },
       {
         "id": "c5e-wm33",
-        "chapterId": "c5-e-u17",
-        "lessonId": "c5-e-u17-l1",
-        "word": "Atmosphere",
-        "meaning": "বায়ুমণ্ডল",
+        "chapterId": "c5-e-u11",
+        "lessonId": "c5-e-u11-l1",
+        "word": "Gesture",
+        "meaning": "A movement of hands or head to express meaning (ইঙ্গিত / অঙ্গভঙ্গি)",
         "marks": 1
       },
       {
         "id": "c5e-wm34",
-        "chapterId": "c5-e-u17",
-        "lessonId": "c5-e-u17-l1",
-        "word": "Gradual",
-        "meaning": "ধীরে ধীরে ঘটা",
+        "chapterId": "c5-e-u12",
+        "lessonId": "c5-e-u12-l1",
+        "word": "Delicious",
+        "meaning": "Very pleasant to taste (সুস্বাদু)",
         "marks": 1
       },
       {
         "id": "c5e-wm35",
-        "chapterId": "c5-e-u18",
-        "lessonId": "c5-e-u18-l1",
-        "word": "Quilt",
-        "meaning": "কাঁথা / লেপ",
+        "chapterId": "c5-e-u12",
+        "lessonId": "c5-e-u12-l1",
+        "word": "Hastily",
+        "meaning": "Done too quickly without care (তাড়াহুড়ো করে)",
         "marks": 1
       },
       {
         "id": "c5e-wm36",
-        "chapterId": "c5-e-u18",
-        "lessonId": "c5-e-u18-l1",
-        "word": "Pattern",
-        "meaning": "নকশা",
+        "chapterId": "c5-e-u12",
+        "lessonId": "c5-e-u12-l1",
+        "word": "Digestion",
+        "meaning": "The process of breaking down food inside the body (হজম প্রক্রিয়া)",
         "marks": 1
       },
       {
         "id": "c5e-wm37",
-        "chapterId": "c5-e-u19",
-        "lessonId": "c5-e-u19-l1",
-        "word": "Argument",
-        "meaning": "তর্ক",
+        "chapterId": "c5-e-u13",
+        "lessonId": "c5-e-u13-l1",
+        "word": "Twins",
+        "meaning": "Two children born at the same birth to the same mother (যমজ)",
         "marks": 1
       },
       {
         "id": "c5e-wm38",
-        "chapterId": "c5-e-u19",
-        "lessonId": "c5-e-u19-l1",
-        "word": "Tornado",
-        "meaning": "ঘূর্ণিঝড় / টর্নেডো",
+        "chapterId": "c5-e-u13",
+        "lessonId": "c5-e-u13-l1",
+        "word": "Grumpy",
+        "meaning": "Easily annoyed or in a bad mood (খিটখিটে)",
         "marks": 1
       },
       {
         "id": "c5e-wm39",
-        "chapterId": "c5-e-u20",
-        "lessonId": "c5-e-u20-l1",
-        "word": "Story",
-        "meaning": "গল্প",
+        "chapterId": "c5-e-u13",
+        "lessonId": "c5-e-u13-l1",
+        "word": "Ashamed",
+        "meaning": "Feeling embarrassed or guilty about a mistake (লজ্জিত)",
         "marks": 1
       },
       {
         "id": "c5e-wm40",
+        "chapterId": "c5-e-u14",
+        "lessonId": "c5-e-u14-l1",
+        "word": "Wheelchair",
+        "meaning": "A chair on wheels used by someone unable to walk (হুইলচেয়ার)",
+        "marks": 1
+      },
+      {
+        "id": "c5e-wm41",
+        "chapterId": "c5-e-u14",
+        "lessonId": "c5-e-u14-l1",
+        "word": "Attentive",
+        "meaning": "Paying close and steady attention (মনোযোগী)",
+        "marks": 1
+      },
+      {
+        "id": "c5e-wm42",
+        "chapterId": "c5-e-u14",
+        "lessonId": "c5-e-u14-l1",
+        "word": "Inspiration",
+        "meaning": "Someone who motivates you to do great things (অনুপ্রেরণা)",
+        "marks": 1
+      },
+      {
+        "id": "c5e-wm43",
+        "chapterId": "c5-e-u15",
+        "lessonId": "c5-e-u15-l1",
+        "word": "Petal",
+        "meaning": "Soft coloured leaf of a flower (ফুলের পাপড়ি)",
+        "marks": 1
+      },
+      {
+        "id": "c5e-wm44",
+        "chapterId": "c5-e-u15",
+        "lessonId": "c5-e-u15-l1",
+        "word": "Fog",
+        "meaning": "Thick mist near the ground or water (কুয়াশা)",
+        "marks": 1
+      },
+      {
+        "id": "c5e-wm45",
+        "chapterId": "c5-e-u15",
+        "lessonId": "c5-e-u15-l1",
+        "word": "Moss",
+        "meaning": "Tiny green velvety plant growing on damp stones (শ্যাওলা)",
+        "marks": 1
+      },
+      {
+        "id": "c5e-wm46",
+        "chapterId": "c5-e-u16",
+        "lessonId": "c5-e-u16-l1",
+        "word": "Trunk",
+        "meaning": "The main woody stem of a tree (গাছের গুঁড়ি / কাণ্ড)",
+        "marks": 1
+      },
+      {
+        "id": "c5e-wm47",
+        "chapterId": "c5-e-u16",
+        "lessonId": "c5-e-u16-l1",
+        "word": "Stump",
+        "meaning": "The short base of a tree left after cutting it down (কাটা গাছের গোড়া)",
+        "marks": 1
+      },
+      {
+        "id": "c5e-wm48",
+        "chapterId": "c5-e-u16",
+        "lessonId": "c5-e-u16-l1",
+        "word": "Shade",
+        "meaning": "Cool shelter from bright sunlight (ছায়া)",
+        "marks": 1
+      },
+      {
+        "id": "c5e-wm49",
+        "chapterId": "c5-e-u17",
+        "lessonId": "c5-e-u17-l1",
+        "word": "Atmosphere",
+        "meaning": "The layer of air surrounding the Earth (বায়ুমণ্ডল)",
+        "marks": 1
+      },
+      {
+        "id": "c5e-wm50",
+        "chapterId": "c5-e-u17",
+        "lessonId": "c5-e-u17-l1",
+        "word": "Absorb",
+        "meaning": "To soak up or take in gas or liquid (শোষণ করা)",
+        "marks": 1
+      },
+      {
+        "id": "c5e-wm51",
+        "chapterId": "c5-e-u17",
+        "lessonId": "c5-e-u17-l1",
+        "word": "Pollutant",
+        "meaning": "A harmful substance making air or water dirty (দূষক পদার্থ)",
+        "marks": 1
+      },
+      {
+        "id": "c5e-wm52",
+        "chapterId": "c5-e-u18",
+        "lessonId": "c5-e-u18-l1",
+        "word": "Stitch",
+        "meaning": "To sew pieces of cloth together with needle and thread (সেলাই করা)",
+        "marks": 1
+      },
+      {
+        "id": "c5e-wm53",
+        "chapterId": "c5-e-u18",
+        "lessonId": "c5-e-u18-l1",
+        "word": "Quilt",
+        "meaning": "A warm blanket made by sewing layers of cloth (কাঁথা / লেপ)",
+        "marks": 1
+      },
+      {
+        "id": "c5e-wm54",
+        "chapterId": "c5-e-u18",
+        "lessonId": "c5-e-u18-l1",
+        "word": "Tradition",
+        "meaning": "A cultural custom passed down for generations (ঐতিহ্য)",
+        "marks": 1
+      },
+      {
+        "id": "c5e-wm55",
+        "chapterId": "c5-e-u19",
+        "lessonId": "c5-e-u19-l1",
+        "word": "Tornado",
+        "meaning": "A violently spinning destructive windstorm (ঘূর্ণিঝড় / টর্নেডো)",
+        "marks": 1
+      },
+      {
+        "id": "c5e-wm56",
+        "chapterId": "c5-e-u19",
+        "lessonId": "c5-e-u19-l1",
+        "word": "Gust",
+        "meaning": "A sudden strong rush of wind (দমকা হাওয়া)",
+        "marks": 1
+      },
+      {
+        "id": "c5e-wm57",
+        "chapterId": "c5-e-u19",
+        "lessonId": "c5-e-u19-l1",
+        "word": "Shiver",
+        "meaning": "To tremble with cold (শীতে কাঁপা)",
+        "marks": 1
+      },
+      {
+        "id": "c5e-wm58",
         "chapterId": "c5-e-u20",
         "lessonId": "c5-e-u20-l1",
         "word": "Pebble",
-        "meaning": "নুড়ি পাথর",
+        "meaning": "A small smooth stone (নুড়িপাথর)",
         "marks": 1
-      }
-    ],
-    "shortQuestions": [
-      {
-        "id": "c5e-s1",
-        "chapterId": "c5-e-u1",
-        "lessonId": "c5-e-u1-l1",
-        "question": "Why did Rina, Omar, and Rupa come to the public library?",
-        "answer": "To read books, and Rina and Omar met Rupa who had just moved nearby.",
-        "marks": 2
       },
       {
-        "id": "c5e-s2",
-        "chapterId": "c5-e-u2",
-        "lessonId": "c5-e-u2-l1",
-        "question": "How do students keep their school garden fertile and clean?",
-        "answer": "They remove weeds, water the plants, and add compost using spades, rakes, and sickles.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-s3",
-        "chapterId": "c5-e-u3",
-        "lessonId": "c5-e-u3-l1",
-        "question": "Why should Erhan and Rayan speak softly in the house?",
-        "answer": "Because Rayan's little sister is sleeping in the next room.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-s4",
-        "chapterId": "c5-e-u4",
-        "lessonId": "c5-e-u4-l1",
-        "question": "How many upazilas are in Kishoreganj and which river flows through the town?",
-        "answer": "13 upazilas, and the Narasunda river flows through the town.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-s5",
-        "chapterId": "c5-e-u5",
-        "lessonId": "c5-e-u5-l1",
-        "question": "What did Sadia promise to do if she wins the election?",
-        "answer": "To assist teachers, keep the school clean, and help students with their needs.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-s6",
-        "chapterId": "c5-e-u6",
-        "lessonId": "c5-e-u6-l1",
-        "question": "Name three islands and the capital city of Indonesia.",
-        "answer": "Jakarta is the capital; Bali, Java, Sumatra, and Kalimantan are main islands.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-s7",
-        "chapterId": "c5-e-u7",
-        "lessonId": "c5-e-u7-l1",
-        "question": "How do mangrove trees protect Bangladesh's coastal area?",
-        "answer": "Their strong roots hold the soil firmly and save the land from big waves and erosion.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-s8",
-        "chapterId": "c5-e-u8",
-        "lessonId": "c5-e-u8-l1",
-        "question": "What exhibits did Farhana's class see in the Liberation War Museum?",
-        "answer": "A short documentary, old war photographs, handwritten letters, and freedom fighters' weapons.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-s9",
-        "chapterId": "c5-e-u9",
-        "lessonId": "c5-e-u9-l1",
-        "question": "Where is Sumon waiting and what are they listening to?",
-        "answer": "At the corner of the decorated sports field, listening to an announcement on the loudspeaker.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-s10",
-        "chapterId": "c5-e-u10",
-        "lessonId": "c5-e-u10-l1",
-        "question": "What can the child see when going up high in the swing?",
-        "answer": "Rivers, trees, cattle, green gardens, and brown roofs over the countryside.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-s11",
-        "chapterId": "c5-e-u11",
-        "lessonId": "c5-e-u11-l1",
-        "question": "Write one polite request using 'Can I... please?'",
-        "answer": "'Can I use your sharpener, please?'",
-        "marks": 2
-      },
-      {
-        "id": "c5e-s12",
-        "chapterId": "c5-e-u12",
-        "lessonId": "c5-e-u12-l1",
-        "question": "Why is Sarah's wish to eat chicken burgers daily unhealthy?",
-        "answer": "Eating junk food regularly makes us fat and sick; fruits, bread, and home meals are healthier.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-s13",
-        "chapterId": "c5-e-u13",
-        "lessonId": "c5-e-u13-l1",
-        "question": "How did Naima and Masuk's home become joyful again?",
-        "answer": "They promised not to overuse the tablet without permission, played outdoors, and shared family stories.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-s14",
-        "chapterId": "c5-e-u14",
-        "lessonId": "c5-e-u14-l1",
-        "question": "Who inspired Lipi and what does she dream of becoming?",
-        "answer": "Her caring class teacher Ms. Anita inspired her; Lipi dreams of becoming a teacher.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-s15",
-        "chapterId": "c5-e-u15",
-        "lessonId": "c5-e-u15-l1",
-        "question": "Name three creatures mentioned in 'The Secret Song'.",
-        "answer": "The spider, fish, sea pigeon, night owl, and gray fox.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-s16",
-        "chapterId": "c5-e-u17",
-        "lessonId": "c5-e-u17-l1",
-        "question": "What health problems can air pollution cause according to the newspaper article?",
-        "answer": "Breathing polluted air causes diseases like asthma and bronchitis.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-s17",
-        "chapterId": "c5-e-u18",
-        "lessonId": "c5-e-u18-l1",
-        "question": "What does the word 'stitch' mean in Unit 18 Nakshi Kantha?",
-        "answer": "To join or sew pieces of cloth together using a needle and thread.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-s18",
-        "chapterId": "c5-e-u19",
-        "lessonId": "c5-e-u19-l1",
-        "question": "Why did the Sun win the contest against the Wind?",
-        "answer": "Warmth and gentle sunshine convinced the traveller to take off his jacket easily.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-s19",
+        "id": "c5e-wm59",
         "chapterId": "c5-e-u20",
         "lessonId": "c5-e-u20-l1",
-        "question": "How did the clever crow drink water from the bottom of the jar?",
-        "answer": "He dropped small pebbles into the jar until the water rose to the top.",
-        "marks": 2
+        "word": "Brim",
+        "meaning": "The upper top edge or rim of a cup or jar (পাত্রের কিনারা)",
+        "marks": 1
       },
       {
-        "id": "c5e-tp-u9s1",
-        "chapterId": "c5-e-u9",
-        "lessonId": "c5-e-u9-l1",
-        "question": "At what time will the boys' 100-meter race start and where?",
-        "answer": "It will start at quarter to ten (9:45 a.m.) on the east side marked with a red flag.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-tp-u12s1",
-        "chapterId": "c5-e-u12",
-        "lessonId": "c5-e-u12-l1",
-        "question": "Why does Sarah say sugary foods are bad and what should we do before cooking?",
-        "answer": "Sugary foods are harmful to health; we should avoid junk food and wash foods properly before cooking.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-tp-u16s1",
-        "chapterId": "c5-e-u16",
-        "lessonId": "c5-e-u16-l1",
-        "question": "How did the boy make a boat in 'The Giving Tree'?",
-        "answer": "He cut down the tree's trunk and made a boat to sail far away.",
-        "marks": 2
-      }
-    ],
-    "broadQuestions": [
-      {
-        "id": "c5e-b1",
-        "chapterId": "c5-e-u2",
-        "lessonId": "c5-e-u2-l1",
-        "question": "Write 5 sentences describing 'Our School Garden'.",
-        "answer": "1. Our school has a lovely garden in front of the big playground enclosed by a fence. 2. Roses, sunflowers, jasmines, and marigolds bloom brightly inside. 3. A swarm of butterflies and a flock of birds make the garden lively. 4. Students work together with spades, rakes, and sickles to weed and water the plants. 5. Adding compost makes the soil fertile and brings joy to everyone.",
-        "marks": 5
-      },
-      {
-        "id": "c5e-b2",
-        "chapterId": "c5-e-u4",
-        "lessonId": "c5-e-u4-l1",
-        "question": "Write a short composition of 5-7 sentences on 'My Home District: Kishoreganj'.",
-        "answer": "1. Kishoreganj is one of the largest districts in northeastern Bangladesh. 2. It covers 2,688 square kilometres with 8 municipalities and 13 upazilas. 3. Five rivers including the Old Brahmaputra, Meghna, and Narasunda flow through it. 4. Famous figures like Chandrabati, Upendrakishore Roy, Sukumar Roy, and Zainul Abedin belong here. 5. Solakia, the largest Eidgah of Bangladesh, is located in Kishoreganj Sadar.",
-        "marks": 5
-      },
-      {
-        "id": "c5e-b3",
-        "chapterId": "c5-e-u8",
-        "lessonId": "c5-e-u8-l1",
-        "question": "Write 5 sentences about a memorable field trip you took.",
-        "answer": "1. Like Farhana and her classmates in Unit 8, our class visited the Liberation War Museum in Dhaka. 2. First we registered, then travelled together with our teacher and classmates. 3. At the museum, an experienced guide welcomed us warmly and showed us galleries. 4. Seeing photographs, letters, and weapons of our freedom fighters inspired deep patriotism. 5. That educational trip will remain a cherished memory forever.",
-        "marks": 5
-      },
-      {
-        "id": "c5e-b4",
-        "chapterId": "c5-e-u14",
-        "lessonId": "c5-e-u14-l1",
-        "question": "Write 5 sentences on 'The Champion Girl: Lipi'.",
-        "answer": "1. Lipi is a bright village student who uses a wheelchair to move around. 2. Her supportive classmates help her sit in the front row and join activities. 3. Ms. Anita arranges her desk comfortably and encourages her talent. 4. Lipi won the school chess competition through steady focus and received a wooden chess set. 5. She proves that with determination, people with special needs achieve wonderful success.",
-        "marks": 5
-      },
-      {
-        "id": "c5e-b5",
-        "chapterId": "c5-e-u17",
-        "lessonId": "c5-e-u17-l1",
-        "question": "Write 5 sentences on 'Causes and Prevention of Air Pollution'.",
-        "answer": "1. Air pollution occurs when smoke, dust, and harmful gases mix with clean air. 2. Burning fossil fuels like coal, oil, and natural gas in cars and factories causes pollution. 3. Breathing polluted air triggers illnesses like asthma, bronchitis, and global warming. 4. Air pollution also damages the protective ozone layer in our atmosphere. 5. Planting more trees and reducing fossil fuel use can keep our shared air clean.",
-        "marks": 5
+        "id": "c5e-wm60",
+        "chapterId": "c5-e-u20",
+        "lessonId": "c5-e-u20-l1",
+        "word": "Imagination",
+        "meaning": "The creative ability to form ideas in the mind (কল্পনাশক্তি)",
+        "marks": 1
       }
     ],
     "rearrange": [
       {
-        "id": "c5e-r1",
+        "id": "c5e-re1",
         "chapterId": "c5-e-u1",
         "lessonId": "c5-e-u1-l1",
-        "jumbled": "reading / loves / books / Rupa",
-        "correct": "Rupa loves reading books.",
+        "jumbled": "are / library / in the / Omar / public / Rina and",
+        "correct": "Rina and Omar are in the public library.",
         "marks": 1
       },
       {
-        "id": "c5e-r2",
+        "id": "c5e-re2",
+        "chapterId": "c5-e-u1",
+        "lessonId": "c5-e-u1-l1",
+        "jumbled": "reading / love / books / I",
+        "correct": "I love reading books.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re3",
+        "chapterId": "c5-e-u1",
+        "lessonId": "c5-e-u1-l1",
+        "jumbled": "moved / family / my / neighbourhood / to this / has just",
+        "correct": "My family has just moved to this neighbourhood.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re4",
+        "chapterId": "c5-e-u1",
+        "lessonId": "c5-e-u1-l1",
+        "jumbled": "the / for / waiting / library / I am / card",
+        "correct": "I am waiting for the library card.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re5",
+        "chapterId": "c5-e-u1",
+        "lessonId": "c5-e-u1-l2",
+        "jumbled": "class / study / in / I / five",
+        "correct": "I study in class five.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re6",
         "chapterId": "c5-e-u2",
-        "lessonId": "c5-e-u2-l1",
-        "jumbled": "butterfly / dances / on / A / flowers / swarm / of / the",
-        "correct": "A swarm of butterflies dances on the flowers.",
+        "lessonId": "c5-e-u2-l2",
+        "jumbled": "is / raining / it / outside",
+        "correct": "It is raining outside.",
         "marks": 1
       },
       {
-        "id": "c5e-r3",
+        "id": "c5e-re7",
+        "chapterId": "c5-e-u2",
+        "lessonId": "c5-e-u2-l2",
+        "jumbled": "the / sets / sun / behind / the mountains",
+        "correct": "The sun sets behind the mountains.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re8",
+        "chapterId": "c5-e-u2",
+        "lessonId": "c5-e-u2-l2",
+        "jumbled": "in the night / twinkle / the stars / brightly",
+        "correct": "The stars twinkle brightly in the night.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re9",
+        "chapterId": "c5-e-u2",
+        "lessonId": "c5-e-u2-l2",
+        "jumbled": "in the garden / beautiful / flowers / bloom",
+        "correct": "Beautiful flowers bloom in the garden.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re10",
+        "chapterId": "c5-e-u2",
+        "lessonId": "c5-e-u2-l2",
+        "jumbled": "like / pictures / painting / I / colourful",
+        "correct": "I like painting colourful pictures.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re11",
         "chapterId": "c5-e-u3",
         "lessonId": "c5-e-u3-l1",
-        "jumbled": "voice / a / in / Speak / low",
+        "jumbled": "sleeping / is / next room / in the / little sister / my",
+        "correct": "My little sister is sleeping in the next room.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re12",
+        "chapterId": "c5-e-u3",
+        "lessonId": "c5-e-u3-l1",
+        "jumbled": "a / speak / voice / in / low",
         "correct": "Speak in a low voice.",
         "marks": 1
       },
       {
-        "id": "c5e-r4",
+        "id": "c5e-re13",
+        "chapterId": "c5-e-u3",
+        "lessonId": "c5-e-u3-l1",
+        "jumbled": "carrom / is / near the / the / board / bookshelf",
+        "correct": "The carrom board is near the bookshelf.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re14",
+        "chapterId": "c5-e-u3",
+        "lessonId": "c5-e-u3-l2",
+        "jumbled": "make / a / do not / noise",
+        "correct": "Do not make a noise.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re15",
+        "chapterId": "c5-e-u3",
+        "lessonId": "c5-e-u3-l2",
+        "jumbled": "hands / your / wash",
+        "correct": "Wash your hands.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re16",
         "chapterId": "c5-e-u4",
         "lessonId": "c5-e-u4-l1",
-        "jumbled": "largest / is / the / Solakia / Eidgah / Bangladesh / in",
-        "correct": "Solakia is the largest Eidgah in Bangladesh.",
+        "jumbled": "is / Bangladesh / Kishoreganj / in / northeastern",
+        "correct": "Kishoreganj is in northeastern Bangladesh.",
         "marks": 1
       },
       {
-        "id": "c5e-r5",
+        "id": "c5e-re17",
+        "chapterId": "c5-e-u4",
+        "lessonId": "c5-e-u4-l1",
+        "jumbled": "flows / river / Narasunda / the / through / town / the",
+        "correct": "The river Narasunda flows through the town.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re18",
+        "chapterId": "c5-e-u4",
+        "lessonId": "c5-e-u4-l1",
+        "jumbled": "Bangladesh / motherland / is / my",
+        "correct": "Bangladesh is my motherland.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re19",
+        "chapterId": "c5-e-u4",
+        "lessonId": "c5-e-u4-l2",
+        "jumbled": "great / artist / a / was / Zainul Abedin",
+        "correct": "Zainul Abedin was a great artist.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re20",
+        "chapterId": "c5-e-u4",
+        "lessonId": "c5-e-u4-l2",
+        "jumbled": "pet / have / cat / I / a",
+        "correct": "I have a pet cat.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re21",
         "chapterId": "c5-e-u5",
         "lessonId": "c5-e-u5-l1",
-        "jumbled": "clean / keep / will / I / school / the",
-        "correct": "I will keep the school clean.",
+        "jumbled": "council / today / is the / election / student",
+        "correct": "Today is the student council election.",
         "marks": 1
       },
       {
-        "id": "c5e-r6",
+        "id": "c5e-re22",
+        "chapterId": "c5-e-u5",
+        "lessonId": "c5-e-u5-l1",
+        "jumbled": "seventeen / are / candidates / competing",
+        "correct": "Seventeen candidates are competing.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re23",
+        "chapterId": "c5-e-u5",
+        "lessonId": "c5-e-u5-l2",
+        "jumbled": "clean / school / try to / I will / keep our",
+        "correct": "I will try to keep our school clean.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re24",
+        "chapterId": "c5-e-u5",
+        "lessonId": "c5-e-u5-l2",
+        "jumbled": "teacher / will / I / a / be",
+        "correct": "I will be a teacher.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re25",
+        "chapterId": "c5-e-u5",
+        "lessonId": "c5-e-u5-l2",
+        "jumbled": "homework / finish / he / tomorrow / will his / by",
+        "correct": "He will finish his homework by tomorrow.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re26",
         "chapterId": "c5-e-u6",
         "lessonId": "c5-e-u6-l1",
-        "jumbled": "city / Jakarta / of / capital / is / Indonesia / the",
+        "jumbled": "is made / islands / Indonesia / many / of / up",
+        "correct": "Indonesia is made up of many islands.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re27",
+        "chapterId": "c5-e-u6",
+        "lessonId": "c5-e-u6-l1",
+        "jumbled": "Jakarta / capital / is the / Indonesia / of / city",
         "correct": "Jakarta is the capital city of Indonesia.",
         "marks": 1
       },
       {
-        "id": "c5e-r7",
+        "id": "c5e-re28",
+        "chapterId": "c5-e-u6",
+        "lessonId": "c5-e-u6-l1",
+        "jumbled": "warm / is / weather / the / sunny / and usually",
+        "correct": "The weather is usually warm and sunny.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re29",
+        "chapterId": "c5-e-u6",
+        "lessonId": "c5-e-u6-l1",
+        "jumbled": "food / favourite / our / of / is / nasi goreng / one",
+        "correct": "One of our favourite foods is nasi goreng.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re30",
+        "chapterId": "c5-e-u6",
+        "lessonId": "c5-e-u6-l2",
+        "jumbled": "you / visit / I hope / will / someday / Indonesia",
+        "correct": "I hope you will visit Indonesia someday.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re31",
         "chapterId": "c5-e-u7",
         "lessonId": "c5-e-u7-l1",
-        "jumbled": "erosion / save / roots / Strong / coastal / land / from",
-        "correct": "Strong roots save land from coastal erosion.",
+        "jumbled": "mangrove / large / is a / the Sundarbans / forest",
+        "correct": "The Sundarbans is a large mangrove forest.",
         "marks": 1
       },
       {
-        "id": "c5e-r8",
+        "id": "c5e-re32",
+        "chapterId": "c5-e-u7",
+        "lessonId": "c5-e-u7-l1",
+        "jumbled": "protect / should / the Sundarbans / we",
+        "correct": "We should protect the Sundarbans.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re33",
+        "chapterId": "c5-e-u7",
+        "lessonId": "c5-e-u7-l2",
+        "jumbled": "Sundarbans / near / lived in / Suruj Mian / village / a small / the",
+        "correct": "Suruj Mian lived in a small village near the Sundarbans.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re34",
+        "chapterId": "c5-e-u7",
+        "lessonId": "c5-e-u7-l2",
+        "jumbled": "heavily / stormy / it rained / was a / it / night and",
+        "correct": "It was a stormy night and it rained heavily.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re35",
+        "chapterId": "c5-e-u7",
+        "lessonId": "c5-e-u7-l2",
+        "jumbled": "cyclone / protected / however / the Sundarbans / him from / the",
+        "correct": "However, the Sundarbans protected him from the cyclone.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re36",
         "chapterId": "c5-e-u8",
         "lessonId": "c5-e-u8-l1",
-        "jumbled": "at / reached / We / museum / 10 / a.m. / the",
-        "correct": "We reached the museum at 10 a.m.",
+        "jumbled": "planned / school / field / a / Farhana’s / trip",
+        "correct": "Farhana's school planned a field trip.",
         "marks": 1
       },
       {
-        "id": "c5e-r9",
-        "chapterId": "c5-e-u11",
-        "lessonId": "c5-e-u11-l1",
-        "jumbled": "use / sharpener / Can / your / please / I / ?",
-        "correct": "Can I use your sharpener please?",
+        "id": "c5e-re37",
+        "chapterId": "c5-e-u8",
+        "lessonId": "c5-e-u8-l1",
+        "jumbled": "bus / 9 a.m. / at / started / they / by",
+        "correct": "They started by bus at 9 a.m.",
         "marks": 1
       },
       {
-        "id": "c5e-r10",
-        "chapterId": "c5-e-u12",
-        "lessonId": "c5-e-u12-l1",
-        "jumbled": "too / shouldn't / eat / often / You / burgers",
-        "correct": "You shouldn't eat burgers too often.",
+        "id": "c5e-re38",
+        "chapterId": "c5-e-u8",
+        "lessonId": "c5-e-u8-l1",
+        "jumbled": "them / Mr. Kamal / guide / greeted / the",
+        "correct": "The guide Mr. Kamal greeted them.",
         "marks": 1
       },
       {
-        "id": "c5e-r11",
-        "chapterId": "c5-e-u13",
-        "lessonId": "c5-e-u13-l1",
-        "jumbled": "family / shared / They / funny / together / stories",
-        "correct": "They shared funny stories together.",
+        "id": "c5e-re39",
+        "chapterId": "c5-e-u8",
+        "lessonId": "c5-e-u8-l1",
+        "jumbled": "galleries / visiting / started / different / they",
+        "correct": "They started visiting different galleries.",
         "marks": 1
       },
       {
-        "id": "c5e-r12",
-        "chapterId": "c5-e-u14",
-        "lessonId": "c5-e-u14-l1",
-        "jumbled": "won / the / chess / competition / Lipi",
-        "correct": "Lipi won the chess competition.",
+        "id": "c5e-re40",
+        "chapterId": "c5-e-u8",
+        "lessonId": "c5-e-u8-l2",
+        "jumbled": "hour / make / an / minutes / sixty",
+        "correct": "Sixty minutes make an hour.",
         "marks": 1
       },
       {
-        "id": "c5e-r13",
-        "chapterId": "c5-e-u17",
-        "lessonId": "c5-e-u17-l1",
-        "jumbled": "reduce / pollution / We / can / air / all",
-        "correct": "We can all reduce air pollution.",
-        "marks": 1
-      },
-      {
-        "id": "c5e-r14",
-        "chapterId": "c5-e-u18",
-        "lessonId": "c5-e-u18-l1",
-        "jumbled": "tradition / long / a / Kantha / Nakshi / has",
-        "correct": "Nakshi Kantha has a long tradition.",
-        "marks": 1
-      },
-      {
-        "id": "c5e-r15",
-        "chapterId": "c5-e-u19",
-        "lessonId": "c5-e-u19-l1",
-        "jumbled": "the / gently / sun / The / down / shone",
-        "correct": "The sun shone down gently.",
-        "marks": 1
-      },
-      {
-        "id": "c5e-r16",
-        "chapterId": "c5-e-u20",
-        "lessonId": "c5-e-u20-l1",
-        "jumbled": "jar / crow / The / water / a / saw",
-        "correct": "The crow saw a water jar.",
-        "marks": 1
-      },
-      {
-        "id": "c5e-tp-u9r1",
+        "id": "c5e-re41",
         "chapterId": "c5-e-u9",
         "lessonId": "c5-e-u9-l1",
-        "jumbled": "listening / to / the / announcement / Sumon / is / .",
-        "correct": "Sumon is listening to the announcement.",
+        "jumbled": "sports / is / the / day / today / annual",
+        "correct": "Today is the annual sports day.",
         "marks": 1
       },
       {
-        "id": "c5e-tp-u10r1",
+        "id": "c5e-re42",
+        "chapterId": "c5-e-u9",
+        "lessonId": "c5-e-u9-l1",
+        "jumbled": "flags / field / decorated / the school / colourful / is with",
+        "correct": "The school field is decorated with colourful flags.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re43",
+        "chapterId": "c5-e-u9",
+        "lessonId": "c5-e-u9-l2",
+        "jumbled": "train / is / taking / Nishat / by / Dhaka / to / a",
+        "correct": "Nishat is taking a train to Dhaka.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re44",
+        "chapterId": "c5-e-u9",
+        "lessonId": "c5-e-u9-l2",
+        "jumbled": "on the / doors / left / open / will",
+        "correct": "Doors will open on the left.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re45",
+        "chapterId": "c5-e-u9",
+        "lessonId": "c5-e-u9-l2",
+        "jumbled": "gap / please / mind / the",
+        "correct": "Please mind the gap.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re46",
         "chapterId": "c5-e-u10",
         "lessonId": "c5-e-u10-l1",
-        "jumbled": "up / like / go / to / in / a / How / do / you / swing / ?",
+        "jumbled": "swing / in a / do / like / go up / to / how / you",
         "correct": "How do you like to go up in a swing?",
         "marks": 1
       },
       {
-        "id": "c5e-tp-u15r1",
+        "id": "c5e-re47",
+        "chapterId": "c5-e-u10",
+        "lessonId": "c5-e-u10-l1",
+        "jumbled": "see / can / wide / so / I",
+        "correct": "I can see so wide.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re48",
+        "chapterId": "c5-e-u10",
+        "lessonId": "c5-e-u10-l1",
+        "jumbled": "green / garden / look down / I / on the",
+        "correct": "I look down on the garden green.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re49",
+        "chapterId": "c5-e-u10",
+        "lessonId": "c5-e-u10-l1",
+        "jumbled": "flying / again / in the / I go / up / air",
+        "correct": "Up in the air I go flying again.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re50",
+        "chapterId": "c5-e-u10",
+        "lessonId": "c5-e-u10-l2",
+        "jumbled": "is / Stevenson / Louis / The Swing / written by / Robert",
+        "correct": "The Swing is written by Robert Louis Stevenson.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re51",
+        "chapterId": "c5-e-u11",
+        "lessonId": "c5-e-u11-l1",
+        "jumbled": "extra / have / pencil / an / you / do",
+        "correct": "Do you have an extra pencil?",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re52",
+        "chapterId": "c5-e-u11",
+        "lessonId": "c5-e-u11-l1",
+        "jumbled": "use / can / sharpener / your / I / please",
+        "correct": "Can I use your sharpener, please?",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re53",
+        "chapterId": "c5-e-u11",
+        "lessonId": "c5-e-u11-l2",
+        "jumbled": "left / turn / College / then / straight and / on / go / Road",
+        "correct": "Go straight and then turn left on College Road.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re54",
+        "chapterId": "c5-e-u11",
+        "lessonId": "c5-e-u11-l2",
+        "jumbled": "front / the / in / jeep / house / is / of the",
+        "correct": "The jeep is in front of the house.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re55",
+        "chapterId": "c5-e-u11",
+        "lessonId": "c5-e-u11-l2",
+        "jumbled": "park / opposite / school / is / the / to the",
+        "correct": "The school is opposite to the park.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re56",
+        "chapterId": "c5-e-u12",
+        "lessonId": "c5-e-u12-l1",
+        "jumbled": "energy / vitamins / fresh / to give / has / banana / you",
+        "correct": "Fresh banana has vitamins to give you energy.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re57",
+        "chapterId": "c5-e-u12",
+        "lessonId": "c5-e-u12-l1",
+        "jumbled": "foods / before / wash / must / properly / cooking / we",
+        "correct": "We must wash foods properly before cooking.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re58",
+        "chapterId": "c5-e-u12",
+        "lessonId": "c5-e-u12-l2",
+        "jumbled": "school / on / always / I / time / go to",
+        "correct": "I always go to school on time.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re59",
+        "chapterId": "c5-e-u12",
+        "lessonId": "c5-e-u12-l2",
+        "jumbled": "healthy / eat / you / vegetables / should / regularly",
+        "correct": "You should eat healthy vegetables regularly.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re60",
+        "chapterId": "c5-e-u12",
+        "lessonId": "c5-e-u12-l2",
+        "jumbled": "pure / must / drink / always / you / water",
+        "correct": "You must always drink pure water.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re61",
+        "chapterId": "c5-e-u13",
+        "lessonId": "c5-e-u13-l1",
+        "jumbled": "twins / class five / were / in / Naima and Masuk",
+        "correct": "Naima and Masuk were twins in class five.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re62",
+        "chapterId": "c5-e-u13",
+        "lessonId": "c5-e-u13-l1",
+        "jumbled": "of / was / always / home / their / full / happiness",
+        "correct": "Their home was always full of happiness.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re63",
+        "chapterId": "c5-e-u13",
+        "lessonId": "c5-e-u13-l1",
+        "jumbled": "spent / too much / on / children / screen / the / time",
+        "correct": "The children spent too much time on screen.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re64",
+        "chapterId": "c5-e-u13",
+        "lessonId": "c5-e-u13-l1",
+        "jumbled": "friends / outside / played / they / with / their / again",
+        "correct": "They played outside with their friends again.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re65",
+        "chapterId": "c5-e-u13",
+        "lessonId": "c5-e-u13-l2",
+        "jumbled": "new / prefixes / make / words / and suffixes",
+        "correct": "Prefixes and suffixes make new words.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re66",
+        "chapterId": "c5-e-u14",
+        "lessonId": "c5-e-u14-l1",
+        "jumbled": "village / lives / grandparents / small / in a / with her / Lipi",
+        "correct": "Lipi lives with her grandparents in a small village.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re67",
+        "chapterId": "c5-e-u14",
+        "lessonId": "c5-e-u14-l1",
+        "jumbled": "wheelchair / to / she / a / move / uses",
+        "correct": "She uses a wheelchair to move.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re68",
+        "chapterId": "c5-e-u14",
+        "lessonId": "c5-e-u14-l1",
+        "jumbled": "on / loves / school / to go to / Lipi / time",
+        "correct": "Lipi loves to go to school on time.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re69",
+        "chapterId": "c5-e-u14",
+        "lessonId": "c5-e-u14-l1",
+        "jumbled": "won / chess / the / finally / competition / she",
+        "correct": "She finally won the chess competition.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re70",
+        "chapterId": "c5-e-u14",
+        "lessonId": "c5-e-u14-l2",
+        "jumbled": "teacher / wants / to / Lipi / be / a",
+        "correct": "Lipi wants to be a teacher.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re71",
         "chapterId": "c5-e-u15",
         "lessonId": "c5-e-u15-l1",
-        "jumbled": "the / rose / saw / petals / Who / drop / from / the / ?",
+        "jumbled": "petals / rose / saw / who / from the / the / drop",
         "correct": "Who saw the petals drop from the rose?",
         "marks": 1
       },
       {
-        "id": "c5e-tp-u16r1",
-        "chapterId": "c5-e-u16",
-        "lessonId": "c5-e-u16-l1",
-        "jumbled": "loved / boy / a / There / was / tree / a / who / little / .",
-        "correct": "There was a tree who loved a little boy.",
+        "id": "c5e-re72",
+        "chapterId": "c5-e-u15",
+        "lessonId": "c5-e-u15-l1",
+        "jumbled": "on a / flash / bird / the / sunset / saw / the fish",
+        "correct": "The fish saw the sunset flash on a bird.",
         "marks": 1
       },
       {
-        "id": "c5e-tp-u20r1",
+        "id": "c5e-re73",
+        "chapterId": "c5-e-u15",
+        "lessonId": "c5-e-u15-l1",
+        "jumbled": "over / fog / came / sea / the / the",
+        "correct": "The fog came over the sea.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re74",
+        "chapterId": "c5-e-u15",
+        "lessonId": "c5-e-u15-l1",
+        "jumbled": "owl / sun / night / the / green light / saw the first / of the",
+        "correct": "The night owl saw the first green light of the sun.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re75",
+        "chapterId": "c5-e-u15",
+        "lessonId": "c5-e-u15-l1",
+        "jumbled": "fox / moss / gray / the / saw the / over the / creep / stone",
+        "correct": "The gray fox saw the moss creep over the stone.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re76",
+        "chapterId": "c5-e-u16",
+        "lessonId": "c5-e-u16-l1",
+        "jumbled": "boy / loved / tree / little / the / a",
+        "correct": "The tree loved a little boy.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re77",
+        "chapterId": "c5-e-u16",
+        "lessonId": "c5-e-u16-l1",
+        "jumbled": "sleep / shade / would / in / he / her",
+        "correct": "He would sleep in her shade.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re78",
+        "chapterId": "c5-e-u16",
+        "lessonId": "c5-e-u16-l1",
+        "jumbled": "city / apples / sold / boy / the / the / in the",
+        "correct": "The boy sold the apples in the city.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re79",
+        "chapterId": "c5-e-u16",
+        "lessonId": "c5-e-u16-l1",
+        "jumbled": "his / branches / he / build / cut off / to / house / her",
+        "correct": "He cut off her branches to build his house.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re80",
+        "chapterId": "c5-e-u16",
+        "lessonId": "c5-e-u16-l1",
+        "jumbled": "old / an / now / just / I am / stump",
+        "correct": "Now I am just an old stump.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re81",
+        "chapterId": "c5-e-u17",
+        "lessonId": "c5-e-u17-l1",
+        "jumbled": "air / cannot / live / we / without",
+        "correct": "We cannot live without air.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re82",
+        "chapterId": "c5-e-u17",
+        "lessonId": "c5-e-u17-l1",
+        "jumbled": "pollution / air / dust / smoke and / cause",
+        "correct": "Smoke and dust cause air pollution.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re83",
+        "chapterId": "c5-e-u17",
+        "lessonId": "c5-e-u17-l1",
+        "jumbled": "trees / clean / the / help / air / to",
+        "correct": "Trees help to clean the air.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re84",
+        "chapterId": "c5-e-u17",
+        "lessonId": "c5-e-u17-l1",
+        "jumbled": "short / ride / we / distances / bicycles for / can",
+        "correct": "We can ride bicycles for short distances.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re85",
+        "chapterId": "c5-e-u17",
+        "lessonId": "c5-e-u17-l2",
+        "jumbled": "make / a big / together / difference / we can",
+        "correct": "Together we can make a big difference.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re86",
+        "chapterId": "c5-e-u18",
+        "lessonId": "c5-e-u18-l1",
+        "jumbled": "moved / Adiba / York / to / New",
+        "correct": "Adiba moved to New York.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re87",
+        "chapterId": "c5-e-u18",
+        "lessonId": "c5-e-u18-l1",
+        "jumbled": "quilt / a / is / Kantha / handmade / Nakshi",
+        "correct": "Nakshi Kantha is a handmade quilt.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re88",
+        "chapterId": "c5-e-u18",
+        "lessonId": "c5-e-u18-l1",
+        "jumbled": "on it / pattern of / made a / she / flowers and / birds",
+        "correct": "She made a pattern of flowers and birds on it.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re89",
+        "chapterId": "c5-e-u18",
+        "lessonId": "c5-e-u18-l1",
+        "jumbled": "felt / quilt / happy / wrapped / herself / with the / she / when she",
+        "correct": "She felt happy when she wrapped herself with the quilt.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re90",
+        "chapterId": "c5-e-u18",
+        "lessonId": "c5-e-u18-l2",
+        "jumbled": "visits / every / once / Adiba / her grandmother / year",
+        "correct": "Adiba visits her grandmother once every year.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re91",
+        "chapterId": "c5-e-u19",
+        "lessonId": "c5-e-u19-l1",
+        "jumbled": "wind / the / argument / had / and the / sun / an",
+        "correct": "The wind and the sun had an argument.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re92",
+        "chapterId": "c5-e-u19",
+        "lessonId": "c5-e-u19-l1",
+        "jumbled": "jacket / his / winter / up / zipped / the man",
+        "correct": "The man zipped up his winter jacket.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re93",
+        "chapterId": "c5-e-u19",
+        "lessonId": "c5-e-u19-l1",
+        "jumbled": "clouds / sun / pulled / apart / the / the",
+        "correct": "The sun pulled the clouds apart.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re94",
+        "chapterId": "c5-e-u19",
+        "lessonId": "c5-e-u19-l2",
+        "jumbled": "stronger / Kabir / than / is / Sumon",
+        "correct": "Kabir is stronger than Sumon.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re95",
+        "chapterId": "c5-e-u19",
+        "lessonId": "c5-e-u19-l2",
+        "jumbled": "jungle / cheetah / animal / fastest / the / in the / is the",
+        "correct": "The cheetah is the fastest animal in the jungle.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re96",
         "chapterId": "c5-e-u20",
         "lessonId": "c5-e-u20-l1",
-        "jumbled": "happily / away / The / water / flew / drank / crow / and / the / .",
-        "correct": "The crow drank the water and flew away happily.",
+        "jumbled": "thirsty / was / tired / a / crow / and",
+        "correct": "A crow was tired and thirsty.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re97",
+        "chapterId": "c5-e-u20",
+        "lessonId": "c5-e-u20-l1",
+        "jumbled": "jar / the / at the / bottom / was / of the / water",
+        "correct": "The water was at the bottom of the jar.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re98",
+        "chapterId": "c5-e-u20",
+        "lessonId": "c5-e-u20-l1",
+        "jumbled": "beak / pebbles / picked up / with / the / the crow / its",
+        "correct": "The crow picked up the pebbles with its beak.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re99",
+        "chapterId": "c5-e-u20",
+        "lessonId": "c5-e-u20-l1",
+        "jumbled": "brim / rose / the / the water / to / of the jar",
+        "correct": "The water rose to the brim of the jar.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-re100",
+        "chapterId": "c5-e-u20",
+        "lessonId": "c5-e-u20-l1",
+        "jumbled": "happily / the / flew / crow / away",
+        "correct": "The crow flew away happily.",
+        "marks": 1
+      }
+    ],
+    "whQuestions": [
+      {
+        "id": "c5e-wh1",
+        "chapterId": "c5-e-u1",
+        "lessonId": "c5-e-u1-l1",
+        "statement": "Rina and Omar are in the public library.",
+        "underlined": "in the public library",
+        "expectedQuestion": "Where are Rina and Omar?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh2",
+        "chapterId": "c5-e-u1",
+        "lessonId": "c5-e-u1-l1",
+        "statement": "They came to the library to read books.",
+        "underlined": "to read books",
+        "expectedQuestion": "Why did they come to the library?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh3",
+        "chapterId": "c5-e-u1",
+        "lessonId": "c5-e-u1-l1",
+        "statement": "Rupa loves to read storybooks.",
+        "underlined": "storybooks",
+        "expectedQuestion": "What does Rupa love to read?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh4",
+        "chapterId": "c5-e-u1",
+        "lessonId": "c5-e-u1-l1",
+        "statement": "Omar enjoys reading biographies of famous people.",
+        "underlined": "Omar",
+        "expectedQuestion": "Who enjoys reading biographies of famous people?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh5",
+        "chapterId": "c5-e-u1",
+        "lessonId": "c5-e-u1-l1",
+        "statement": "They will come to the library tomorrow.",
+        "underlined": "tomorrow",
+        "expectedQuestion": "When will they come to the library?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh6",
+        "chapterId": "c5-e-u2",
+        "lessonId": "c5-e-u2-l1",
+        "statement": "Our school garden is in front of the big playground.",
+        "underlined": "in front of the big playground",
+        "expectedQuestion": "Where is our school garden?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh7",
+        "chapterId": "c5-e-u2",
+        "lessonId": "c5-e-u2-l1",
+        "statement": "A swarm of butterflies dances on the flowers.",
+        "underlined": "A swarm of butterflies",
+        "expectedQuestion": "What dances on the flowers?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh8",
+        "chapterId": "c5-e-u2",
+        "lessonId": "c5-e-u2-l1",
+        "statement": "Students use spades, rakes and sickles to clean the garden.",
+        "underlined": "spades, rakes and sickles",
+        "expectedQuestion": "What tools do students use to clean the garden?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh9",
+        "chapterId": "c5-e-u2",
+        "lessonId": "c5-e-u2-l1",
+        "statement": "We add compost to make the soil fertile.",
+        "underlined": "to make the soil fertile",
+        "expectedQuestion": "Why do we add compost to the soil?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh10",
+        "chapterId": "c5-e-u2",
+        "lessonId": "c5-e-u2-l2",
+        "statement": "She bought a pair of shoes.",
+        "underlined": "She",
+        "expectedQuestion": "Who bought a pair of shoes?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh11",
+        "chapterId": "c5-e-u3",
+        "lessonId": "c5-e-u3-l1",
+        "statement": "Erhan has come to play at Rayan’s home.",
+        "underlined": "at Rayan’s home",
+        "expectedQuestion": "Where has Erhan come to play?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh12",
+        "chapterId": "c5-e-u3",
+        "lessonId": "c5-e-u3-l1",
+        "statement": "Rayan’s little sister is sleeping in the next room.",
+        "underlined": "Rayan’s little sister",
+        "expectedQuestion": "Who is sleeping in the next room?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh13",
+        "chapterId": "c5-e-u3",
+        "lessonId": "c5-e-u3-l1",
+        "statement": "Erhan and Rayan want to play carrom.",
+        "underlined": "carrom",
+        "expectedQuestion": "What game do Erhan and Rayan want to play?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh14",
+        "chapterId": "c5-e-u3",
+        "lessonId": "c5-e-u3-l1",
+        "statement": "Erhan is drinking a glass of water because he is thirsty.",
+        "underlined": "because he is thirsty",
+        "expectedQuestion": "Why is Erhan drinking a glass of water?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh15",
+        "chapterId": "c5-e-u3",
+        "lessonId": "c5-e-u3-l1",
+        "statement": "The carrom board is near the bookshelf.",
+        "underlined": "near the bookshelf",
+        "expectedQuestion": "Where is the carrom board?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh16",
+        "chapterId": "c5-e-u4",
+        "lessonId": "c5-e-u4-l1",
+        "statement": "Fatiha lives in Kishoreganj.",
+        "underlined": "in Kishoreganj",
+        "expectedQuestion": "Where does Fatiha live?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh17",
+        "chapterId": "c5-e-u4",
+        "lessonId": "c5-e-u4-l1",
+        "statement": "Kishoreganj has 13 upazilas.",
+        "underlined": "13",
+        "expectedQuestion": "How many upazilas does Kishoreganj have?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh18",
+        "chapterId": "c5-e-u4",
+        "lessonId": "c5-e-u4-l1",
+        "statement": "The Narasunda river flows through the town.",
+        "underlined": "The Narasunda river",
+        "expectedQuestion": "Which river flows through the town?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh19",
+        "chapterId": "c5-e-u4",
+        "lessonId": "c5-e-u4-l1",
+        "statement": "The fort of Isha Khan is located in Jangalbari.",
+        "underlined": "in Jangalbari",
+        "expectedQuestion": "Where is the fort of Isha Khan located?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh20",
+        "chapterId": "c5-e-u4",
+        "lessonId": "c5-e-u4-l2",
+        "statement": "Kazi Nazrul Islam is called the Rebel Poet.",
+        "underlined": "Kazi Nazrul Islam",
+        "expectedQuestion": "Who is called the Rebel Poet?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh21",
+        "chapterId": "c5-e-u5",
+        "lessonId": "c5-e-u5-l1",
+        "statement": "The student council election is happening today.",
+        "underlined": "today",
+        "expectedQuestion": "When is the student council election happening?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh22",
+        "chapterId": "c5-e-u5",
+        "lessonId": "c5-e-u5-l1",
+        "statement": "Seventeen candidates are competing in the election.",
+        "underlined": "Seventeen",
+        "expectedQuestion": "How many candidates are competing in the election?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh23",
+        "chapterId": "c5-e-u5",
+        "lessonId": "c5-e-u5-l1",
+        "statement": "Sadia will assist the teachers to make the school better.",
+        "underlined": "Sadia",
+        "expectedQuestion": "Who will assist the teachers to make the school better?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh24",
+        "chapterId": "c5-e-u5",
+        "lessonId": "c5-e-u5-l2",
+        "statement": "We will go to the museum by bus next week.",
+        "underlined": "by bus",
+        "expectedQuestion": "How will we go to the museum next week?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh25",
+        "chapterId": "c5-e-u5",
+        "lessonId": "c5-e-u5-l2",
+        "statement": "Rashed Alam needs leave for two days because his mother is sick.",
+        "underlined": "because his mother is sick",
+        "expectedQuestion": "Why does Rashed Alam need leave for two days?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh26",
+        "chapterId": "c5-e-u6",
+        "lessonId": "c5-e-u6-l1",
+        "statement": "Intan wrote an email to Shahin.",
+        "underlined": "to Shahin",
+        "expectedQuestion": "Whom did Intan write an email to?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh27",
+        "chapterId": "c5-e-u6",
+        "lessonId": "c5-e-u6-l1",
+        "statement": "Indonesia has more than 17,000 islands.",
+        "underlined": "more than 17,000",
+        "expectedQuestion": "How many islands does Indonesia have?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh28",
+        "chapterId": "c5-e-u6",
+        "lessonId": "c5-e-u6-l1",
+        "statement": "Intan lives in Jakarta.",
+        "underlined": "in Jakarta",
+        "expectedQuestion": "Where does Intan live?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh29",
+        "chapterId": "c5-e-u6",
+        "lessonId": "c5-e-u6-l1",
+        "statement": "Nasi goreng is a favourite traditional food of Indonesia.",
+        "underlined": "Nasi goreng",
+        "expectedQuestion": "What is a favourite traditional food of Indonesia?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh30",
+        "chapterId": "c5-e-u6",
+        "lessonId": "c5-e-u6-l1",
+        "statement": "People love going to the beach because the weather is warm and sunny.",
+        "underlined": "because the weather is warm and sunny",
+        "expectedQuestion": "Why do people love going to the beach?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh31",
+        "chapterId": "c5-e-u7",
+        "lessonId": "c5-e-u7-l1",
+        "statement": "The Sundarbans is in the southwestern part of Bangladesh.",
+        "underlined": "in the southwestern part of Bangladesh",
+        "expectedQuestion": "Where is the Sundarbans located?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh32",
+        "chapterId": "c5-e-u7",
+        "lessonId": "c5-e-u7-l1",
+        "statement": "UNESCO declared it a World Heritage Site in 1997.",
+        "underlined": "in 1997",
+        "expectedQuestion": "When did UNESCO declare it a World Heritage Site?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh33",
+        "chapterId": "c5-e-u7",
+        "lessonId": "c5-e-u7-l1",
+        "statement": "Local people collect palm leaves, wood and honey from the forest.",
+        "underlined": "palm leaves, wood and honey",
+        "expectedQuestion": "What do local people collect from the forest?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh34",
+        "chapterId": "c5-e-u7",
+        "lessonId": "c5-e-u7-l1",
+        "statement": "The Sundarbans protects us from tsunamis and cyclones.",
+        "underlined": "from tsunamis and cyclones",
+        "expectedQuestion": "What does the Sundarbans protect us from?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh35",
+        "chapterId": "c5-e-u7",
+        "lessonId": "c5-e-u7-l2",
+        "statement": "Suruj Mian lived near the Sundarbans.",
+        "underlined": "Suruj Mian",
+        "expectedQuestion": "Who lived near the Sundarbans?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh36",
+        "chapterId": "c5-e-u8",
+        "lessonId": "c5-e-u8-l1",
+        "statement": "Farhana’s class started their trip at 9 a.m.",
+        "underlined": "at 9 a.m.",
+        "expectedQuestion": "When did Farhana’s class start their trip?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh37",
+        "chapterId": "c5-e-u8",
+        "lessonId": "c5-e-u8-l1",
+        "statement": "They went to the Liberation War Museum by bus.",
+        "underlined": "by bus",
+        "expectedQuestion": "How did they go to the Liberation War Museum?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh38",
+        "chapterId": "c5-e-u8",
+        "lessonId": "c5-e-u8-l1",
+        "statement": "The guide Mr. Kamal greeted the students.",
+        "underlined": "Mr. Kamal",
+        "expectedQuestion": "Who greeted the students?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh39",
+        "chapterId": "c5-e-u8",
+        "lessonId": "c5-e-u8-l1",
+        "statement": "They visited the museum at Agargaon, Dhaka.",
+        "underlined": "at Agargaon, Dhaka",
+        "expectedQuestion": "Where did they visit the museum?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh40",
+        "chapterId": "c5-e-u8",
+        "lessonId": "c5-e-u8-l1",
+        "statement": "They watched a documentary about the bravery of freedom fighters.",
+        "underlined": "a documentary about the bravery of freedom fighters",
+        "expectedQuestion": "What did they watch first?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh41",
+        "chapterId": "c5-e-u9",
+        "lessonId": "c5-e-u9-l1",
+        "statement": "The girls’ 100-metre race starts at 9:30 a.m.",
+        "underlined": "at 9:30 a.m.",
+        "expectedQuestion": "When does the girls’ 100-metre race start?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh42",
+        "chapterId": "c5-e-u9",
+        "lessonId": "c5-e-u9-l1",
+        "statement": "The boys’ red flag area is on the east side of the field.",
+        "underlined": "on the east side of the field",
+        "expectedQuestion": "Where is the boys’ red flag area?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh43",
+        "chapterId": "c5-e-u9",
+        "lessonId": "c5-e-u9-l2",
+        "statement": "Nishat is travelling from Rangpur to Dhaka by train.",
+        "underlined": "Nishat",
+        "expectedQuestion": "Who is travelling from Rangpur to Dhaka by train?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh44",
+        "chapterId": "c5-e-u9",
+        "lessonId": "c5-e-u9-l2",
+        "statement": "The Rangpur Express will depart in 15 minutes.",
+        "underlined": "in 15 minutes",
+        "expectedQuestion": "When will the Rangpur Express depart?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh45",
+        "chapterId": "c5-e-u9",
+        "lessonId": "c5-e-u9-l2",
+        "statement": "Rahat goes to Uttara by metro train.",
+        "underlined": "by metro train",
+        "expectedQuestion": "How does Rahat go to Uttara?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh46",
+        "chapterId": "c5-e-u10",
+        "lessonId": "c5-e-u10-l1",
+        "statement": "Going up in a swing is the pleasantest thing.",
+        "underlined": "Going up in a swing",
+        "expectedQuestion": "What is the pleasantest thing?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh47",
+        "chapterId": "c5-e-u10",
+        "lessonId": "c5-e-u10-l1",
+        "statement": "The child sees rivers, trees and cattle over the countryside.",
+        "underlined": "rivers, trees and cattle",
+        "expectedQuestion": "What does the child see over the countryside?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh48",
+        "chapterId": "c5-e-u10",
+        "lessonId": "c5-e-u10-l1",
+        "statement": "The speaker looks down on the green garden.",
+        "underlined": "on the green garden",
+        "expectedQuestion": "Where does the speaker look down?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh49",
+        "chapterId": "c5-e-u10",
+        "lessonId": "c5-e-u10-l1",
+        "statement": "The child goes up in a swing happily.",
+        "underlined": "happily",
+        "expectedQuestion": "How does the child go up in a swing?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh50",
+        "chapterId": "c5-e-u10",
+        "lessonId": "c5-e-u10-l2",
+        "statement": "Robert Louis Stevenson wrote \"The Swing\".",
+        "underlined": "Robert Louis Stevenson",
+        "expectedQuestion": "Who wrote \"The Swing\"?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh51",
+        "chapterId": "c5-e-u11",
+        "lessonId": "c5-e-u11-l1",
+        "statement": "Salma wants an extra pencil from Mamun.",
+        "underlined": "an extra pencil",
+        "expectedQuestion": "What does Salma want from Mamun?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh52",
+        "chapterId": "c5-e-u11",
+        "lessonId": "c5-e-u11-l1",
+        "statement": "The City Library is on College Road.",
+        "underlined": "on College Road",
+        "expectedQuestion": "Where is the City Library?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh53",
+        "chapterId": "c5-e-u11",
+        "lessonId": "c5-e-u11-l2",
+        "statement": "The jeep is in front of the house.",
+        "underlined": "The jeep",
+        "expectedQuestion": "What is in front of the house?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh54",
+        "chapterId": "c5-e-u11",
+        "lessonId": "c5-e-u11-l2",
+        "statement": "The girl stood behind the tree.",
+        "underlined": "behind the tree",
+        "expectedQuestion": "Where did the girl stand?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh55",
+        "chapterId": "c5-e-u11",
+        "lessonId": "c5-e-u11-l2",
+        "statement": "Jenny is going to the English Language Club.",
+        "underlined": "Jenny",
+        "expectedQuestion": "Who is going to the English Language Club?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh56",
+        "chapterId": "c5-e-u12",
+        "lessonId": "c5-e-u12-l1",
+        "statement": "Mong brought bread and banana for tiffin.",
+        "underlined": "bread and banana",
+        "expectedQuestion": "What did Mong bring for tiffin?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh57",
+        "chapterId": "c5-e-u12",
+        "lessonId": "c5-e-u12-l1",
+        "statement": "Fruits and vegetables keep us healthy because they give us vitamins.",
+        "underlined": "because they give us vitamins",
+        "expectedQuestion": "Why do fruits and vegetables keep us healthy?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh58",
+        "chapterId": "c5-e-u12",
+        "lessonId": "c5-e-u12-l2",
+        "statement": "Nusair went to a grocery shop.",
+        "underlined": "Nusair",
+        "expectedQuestion": "Who went to a grocery shop?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh59",
+        "chapterId": "c5-e-u12",
+        "lessonId": "c5-e-u12-l2",
+        "statement": "Sarah woke up late one morning.",
+        "underlined": "late",
+        "expectedQuestion": "How did Sarah wake up one morning?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh60",
+        "chapterId": "c5-e-u12",
+        "lessonId": "c5-e-u12-l2",
+        "statement": "Nusair lives at 44, Mohammadpur, Dhaka.",
+        "underlined": "at 44, Mohammadpur, Dhaka",
+        "expectedQuestion": "Where does Nusair live?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh61",
+        "chapterId": "c5-e-u13",
+        "lessonId": "c5-e-u13-l1",
+        "statement": "Mr. Rakib sent a black tablet from Italy.",
+        "underlined": "from Italy",
+        "expectedQuestion": "Where did Mr. Rakib send the black tablet from?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh62",
+        "chapterId": "c5-e-u13",
+        "lessonId": "c5-e-u13-l1",
+        "statement": "Naima loved to play badminton.",
+        "underlined": "badminton",
+        "expectedQuestion": "Which game did Naima love to play?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh63",
+        "chapterId": "c5-e-u13",
+        "lessonId": "c5-e-u13-l1",
+        "statement": "Rana called Naima and Masuk from the gate.",
+        "underlined": "Rana",
+        "expectedQuestion": "Who called Naima and Masuk from the gate?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh64",
+        "chapterId": "c5-e-u13",
+        "lessonId": "c5-e-u13-l1",
+        "statement": "The twins felt sleepy because they could not sleep at night.",
+        "underlined": "because they could not sleep at night",
+        "expectedQuestion": "Why did the twins feel sleepy?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh65",
+        "chapterId": "c5-e-u13",
+        "lessonId": "c5-e-u13-l1",
+        "statement": "The family shared funny stories every weekend.",
+        "underlined": "every weekend",
+        "expectedQuestion": "When did the family share funny stories?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh66",
+        "chapterId": "c5-e-u14",
+        "lessonId": "c5-e-u14-l1",
+        "statement": "Lipi lives with her grandparents in a small village.",
+        "underlined": "in a small village",
+        "expectedQuestion": "Where does Lipi live with her grandparents?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh67",
+        "chapterId": "c5-e-u14",
+        "lessonId": "c5-e-u14-l1",
+        "statement": "Lipi moves around using a wheelchair.",
+        "underlined": "using a wheelchair",
+        "expectedQuestion": "How does Lipi move around?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh68",
+        "chapterId": "c5-e-u14",
+        "lessonId": "c5-e-u14-l1",
+        "statement": "Ms. Anita helps Lipi sit comfortably in class.",
+        "underlined": "Ms. Anita",
+        "expectedQuestion": "Who helps Lipi sit comfortably in class?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh69",
+        "chapterId": "c5-e-u14",
+        "lessonId": "c5-e-u14-l1",
+        "statement": "Lipi won a crest and a wooden chess set.",
+        "underlined": "a crest and a wooden chess set",
+        "expectedQuestion": "What did Lipi win?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh70",
+        "chapterId": "c5-e-u14",
+        "lessonId": "c5-e-u14-l2",
+        "statement": "Lipi wants to set up a school for the local children.",
+        "underlined": "to set up a school for the local children",
+        "expectedQuestion": "Why does Lipi want to be a teacher?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh71",
+        "chapterId": "c5-e-u15",
+        "lessonId": "c5-e-u15-l1",
+        "statement": "The spider saw the petals drop from the rose.",
+        "underlined": "The spider",
+        "expectedQuestion": "Who saw the petals drop from the rose?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh72",
+        "chapterId": "c5-e-u15",
+        "lessonId": "c5-e-u15-l1",
+        "statement": "The fish saw the sunset flash on a bird.",
+        "underlined": "the sunset flash on a bird",
+        "expectedQuestion": "What did the fish see?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh73",
+        "chapterId": "c5-e-u15",
+        "lessonId": "c5-e-u15-l1",
+        "statement": "The sea pigeon saw fog come over the sea.",
+        "underlined": "over the sea",
+        "expectedQuestion": "Where did the fog come?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh74",
+        "chapterId": "c5-e-u15",
+        "lessonId": "c5-e-u15-l1",
+        "statement": "The night owl saw the first green light of the sun.",
+        "underlined": "The night owl",
+        "expectedQuestion": "Who saw the first green light of the sun?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh75",
+        "chapterId": "c5-e-u15",
+        "lessonId": "c5-e-u15-l1",
+        "statement": "The moss crept slowly over the stone.",
+        "underlined": "slowly",
+        "expectedQuestion": "How did the moss creep over the stone?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh76",
+        "chapterId": "c5-e-u16",
+        "lessonId": "c5-e-u16-l2",
+        "statement": "The boy loved the tree very much.",
+        "underlined": "The boy",
+        "expectedQuestion": "Who loved the tree very much?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh77",
+        "chapterId": "c5-e-u16",
+        "lessonId": "c5-e-u16-l2",
+        "statement": "He would sleep in her shade.",
+        "underlined": "in her shade",
+        "expectedQuestion": "Where would he sleep?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh78",
+        "chapterId": "c5-e-u16",
+        "lessonId": "c5-e-u16-l2",
+        "statement": "The boy sold the apples in the city.",
+        "underlined": "the apples",
+        "expectedQuestion": "What did the boy sell in the city?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh79",
+        "chapterId": "c5-e-u16",
+        "lessonId": "c5-e-u16-l2",
+        "statement": "The boy made a boat.",
+        "underlined": "a boat",
+        "expectedQuestion": "What did the boy make?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh80",
+        "chapterId": "c5-e-u16",
+        "lessonId": "c5-e-u16-l2",
+        "statement": "The boy could not climb the tree because he grew up.",
+        "underlined": "because he grew up",
+        "expectedQuestion": "Why could the boy not climb the tree?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh81",
+        "chapterId": "c5-e-u17",
+        "lessonId": "c5-e-u17-l1",
+        "statement": "Bidhan found an article in Saturday’s Daily News.",
+        "underlined": "Bidhan",
+        "expectedQuestion": "Who found an article in Saturday’s Daily News?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh82",
+        "chapterId": "c5-e-u17",
+        "lessonId": "c5-e-u17-l1",
+        "statement": "Factories, power plants and cars burn fossil fuels for energy.",
+        "underlined": "for energy",
+        "expectedQuestion": "Why do factories, power plants and cars burn fossil fuels?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh83",
+        "chapterId": "c5-e-u17",
+        "lessonId": "c5-e-u17-l1",
+        "statement": "Breathing polluted air causes asthma and bronchitis.",
+        "underlined": "asthma and bronchitis",
+        "expectedQuestion": "What diseases does breathing polluted air cause?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh84",
+        "chapterId": "c5-e-u17",
+        "lessonId": "c5-e-u17-l1",
+        "statement": "Trees help clean the air by absorbing harmful gases.",
+        "underlined": "by absorbing harmful gases",
+        "expectedQuestion": "How do trees help clean the air?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh85",
+        "chapterId": "c5-e-u17",
+        "lessonId": "c5-e-u17-l2",
+        "statement": "I like playing football because it is a fun sport.",
+        "underlined": "because it is a fun sport",
+        "expectedQuestion": "Why do you like playing football?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh86",
+        "chapterId": "c5-e-u18",
+        "lessonId": "c5-e-u18-l1",
+        "statement": "Adiba moved to New York with her parents.",
+        "underlined": "to New York",
+        "expectedQuestion": "Where did Adiba move with her parents?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh87",
+        "chapterId": "c5-e-u18",
+        "lessonId": "c5-e-u18-l1",
+        "statement": "Adiba visited her grandmother once every year.",
+        "underlined": "once every year",
+        "expectedQuestion": "How often did Adiba visit her grandmother?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh88",
+        "chapterId": "c5-e-u18",
+        "lessonId": "c5-e-u18-l1",
+        "statement": "Her grandmother gathered colourful pieces of old sarees.",
+        "underlined": "colourful pieces of old sarees",
+        "expectedQuestion": "What did her grandmother gather?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh89",
+        "chapterId": "c5-e-u18",
+        "lessonId": "c5-e-u18-l1",
+        "statement": "Her grandmother sent the Nakshi Kantha before Adiba’s birthday.",
+        "underlined": "before Adiba’s birthday",
+        "expectedQuestion": "When did her grandmother send the Nakshi Kantha?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh90",
+        "chapterId": "c5-e-u18",
+        "lessonId": "c5-e-u18-l1",
+        "statement": "Adiba’s grandmother sewed a quilt with patterns of flowers and birds.",
+        "underlined": "Adiba’s grandmother",
+        "expectedQuestion": "Who sewed a quilt with patterns of flowers and birds?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh91",
+        "chapterId": "c5-e-u19",
+        "lessonId": "c5-e-u19-l1",
+        "statement": "The Wind and the Sun saw a man in his winter jacket.",
+        "underlined": "a man in his winter jacket",
+        "expectedQuestion": "Whom did the Wind and the Sun see?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh92",
+        "chapterId": "c5-e-u19",
+        "lessonId": "c5-e-u19-l1",
+        "statement": "The man zipped up his jacket higher because of the storm.",
+        "underlined": "because of the storm",
+        "expectedQuestion": "Why did the man zip up his jacket higher?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh93",
+        "chapterId": "c5-e-u19",
+        "lessonId": "c5-e-u19-l1",
+        "statement": "The man rested under the shade of the tallest tree.",
+        "underlined": "under the shade of the tallest tree",
+        "expectedQuestion": "Where did the man rest?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh94",
+        "chapterId": "c5-e-u19",
+        "lessonId": "c5-e-u19-l1",
+        "statement": "The Sun won the contest gently.",
+        "underlined": "The Sun",
+        "expectedQuestion": "Who won the contest?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh95",
+        "chapterId": "c5-e-u19",
+        "lessonId": "c5-e-u19-l2",
+        "statement": "The cheetah is the fastest animal in the jungle.",
+        "underlined": "The cheetah",
+        "expectedQuestion": "Which animal is the fastest in the jungle?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh96",
+        "chapterId": "c5-e-u20",
+        "lessonId": "c5-e-u20-l1",
+        "statement": "The crow spotted a water jar in an open field.",
+        "underlined": "in an open field",
+        "expectedQuestion": "Where did the crow spot a water jar?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh97",
+        "chapterId": "c5-e-u20",
+        "lessonId": "c5-e-u20-l1",
+        "statement": "The crow dropped pebbles into the jar with its beak.",
+        "underlined": "with its beak",
+        "expectedQuestion": "How did the crow drop pebbles into the jar?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh98",
+        "chapterId": "c5-e-u20",
+        "lessonId": "c5-e-u20-l1",
+        "statement": "The crow drank the water when it rose to the brim.",
+        "underlined": "when it rose to the brim",
+        "expectedQuestion": "When did the crow drink the water?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh99",
+        "chapterId": "c5-e-u20",
+        "lessonId": "c5-e-u20-l2",
+        "statement": "A kind boy freed a trapped deer in the forest.",
+        "underlined": "A kind boy",
+        "expectedQuestion": "Who freed a trapped deer in the forest?",
+        "marks": 2
+      },
+      {
+        "id": "c5e-wh100",
+        "chapterId": "c5-e-u20",
+        "lessonId": "c5-e-u20-l2",
+        "statement": "The grateful deer guided the boy back to his village.",
+        "underlined": "back to his village",
+        "expectedQuestion": "Where did the grateful deer guide the boy?",
+        "marks": 2
+      }
+    ],
+    "punctuation": [
+      {
+        "id": "c5e-pu1",
+        "chapterId": "c5-e-u1",
+        "lessonId": "c5-e-u1-l1",
+        "unpunctuated": "hello my name is rina are you new here",
+        "punctuated": "Hello! My name is Rina. Are you new here?",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu2",
+        "chapterId": "c5-e-u1",
+        "lessonId": "c5-e-u1-l1",
+        "unpunctuated": "hi i am rupa",
+        "punctuated": "Hi! I am Rupa.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu3",
+        "chapterId": "c5-e-u1",
+        "lessonId": "c5-e-u1-l1",
+        "unpunctuated": "what kind of books do you like to read",
+        "punctuated": "What kind of books do you like to read?",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu4",
+        "chapterId": "c5-e-u1",
+        "lessonId": "c5-e-u1-l1",
+        "unpunctuated": "what about you omar",
+        "punctuated": "What about you, Omar?",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu5",
+        "chapterId": "c5-e-u1",
+        "lessonId": "c5-e-u1-l2",
+        "unpunctuated": "good morning how are you",
+        "punctuated": "Good morning! How are you?",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu6",
+        "chapterId": "c5-e-u2",
+        "lessonId": "c5-e-u2-l1",
+        "unpunctuated": "roses sunflowers jasmines and marigolds grow in our garden",
+        "punctuated": "Roses, sunflowers, jasmines and marigolds grow in our garden.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu7",
+        "chapterId": "c5-e-u2",
+        "lessonId": "c5-e-u2-l1",
+        "unpunctuated": "rayan jeba goutam and mong are friends",
+        "punctuated": "Rayan, Jeba, Goutam and Mong are friends.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu8",
+        "chapterId": "c5-e-u2",
+        "lessonId": "c5-e-u2-l1",
+        "unpunctuated": "magpie pigeon crow and parrot are birds",
+        "punctuated": "Magpie, pigeon, crow and parrot are birds.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu9",
+        "chapterId": "c5-e-u2",
+        "lessonId": "c5-e-u2-l1",
+        "unpunctuated": "i bought a pen yesterday",
+        "punctuated": "I bought a pen yesterday.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu10",
+        "chapterId": "c5-e-u2",
+        "lessonId": "c5-e-u2-l2",
+        "unpunctuated": "setu and fatima were late for class",
+        "punctuated": "Setu and Fatima were late for class.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu11",
+        "chapterId": "c5-e-u3",
+        "lessonId": "c5-e-u3-l1",
+        "unpunctuated": "erhan be quiet please my little sister is sleeping",
+        "punctuated": "Erhan, be quiet, please! My little sister is sleeping.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu12",
+        "chapterId": "c5-e-u3",
+        "lessonId": "c5-e-u3-l1",
+        "unpunctuated": "hello rayan are you there",
+        "punctuated": "Hello, Rayan, are you there?",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu13",
+        "chapterId": "c5-e-u3",
+        "lessonId": "c5-e-u3-l1",
+        "unpunctuated": "oh sorry i did not mean to be loud",
+        "punctuated": "Oh, sorry! I did not mean to be loud.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu14",
+        "chapterId": "c5-e-u3",
+        "lessonId": "c5-e-u3-l2",
+        "unpunctuated": "dont touch that",
+        "punctuated": "Don't touch that!",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu15",
+        "chapterId": "c5-e-u3",
+        "lessonId": "c5-e-u3-l2",
+        "unpunctuated": "please keep silent",
+        "punctuated": "Please, keep silent.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu16",
+        "chapterId": "c5-e-u4",
+        "lessonId": "c5-e-u4-l2",
+        "unpunctuated": "bangladesh is my motherland",
+        "punctuated": "Bangladesh is my motherland.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu17",
+        "chapterId": "c5-e-u4",
+        "lessonId": "c5-e-u4-l2",
+        "unpunctuated": "have you ever been to rangamati",
+        "punctuated": "Have you ever been to Rangamati?",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu18",
+        "chapterId": "c5-e-u4",
+        "lessonId": "c5-e-u4-l2",
+        "unpunctuated": "our class starts on sunday",
+        "punctuated": "Our class starts on Sunday.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu19",
+        "chapterId": "c5-e-u4",
+        "lessonId": "c5-e-u4-l2",
+        "unpunctuated": "zainul abedin was a great artist",
+        "punctuated": "Zainul Abedin was a great artist.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu20",
+        "chapterId": "c5-e-u4",
+        "lessonId": "c5-e-u4-l2",
+        "unpunctuated": "we enjoy our winter in december and january",
+        "punctuated": "We enjoy our winter in December and January.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu21",
+        "chapterId": "c5-e-u5",
+        "lessonId": "c5-e-u5-l1",
+        "unpunctuated": "who are the candidates",
+        "punctuated": "Who are the candidates?",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu22",
+        "chapterId": "c5-e-u5",
+        "lessonId": "c5-e-u5-l1",
+        "unpunctuated": "hello sadia what will you do if you win",
+        "punctuated": "Hello, Sadia! What will you do if you win?",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu23",
+        "chapterId": "c5-e-u5",
+        "lessonId": "c5-e-u5-l1",
+        "unpunctuated": "that sounds great good luck",
+        "punctuated": "That sounds great! Good luck.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu24",
+        "chapterId": "c5-e-u5",
+        "lessonId": "c5-e-u5-l2",
+        "unpunctuated": "where will she live",
+        "punctuated": "Where will she live?",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu25",
+        "chapterId": "c5-e-u5",
+        "lessonId": "c5-e-u5-l2",
+        "unpunctuated": "dear sir i am rashed alam of class five",
+        "punctuated": "Dear Sir, I am Rashed Alam of Class Five.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu26",
+        "chapterId": "c5-e-u6",
+        "lessonId": "c5-e-u6-l1",
+        "unpunctuated": "dear shahin how are you",
+        "punctuated": "Dear Shahin, How are you?",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu27",
+        "chapterId": "c5-e-u6",
+        "lessonId": "c5-e-u6-l1",
+        "unpunctuated": "bali java sumatra and kalimantan are big islands",
+        "punctuated": "Bali, Java, Sumatra and Kalimantan are big islands.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu28",
+        "chapterId": "c5-e-u6",
+        "lessonId": "c5-e-u6-l1",
+        "unpunctuated": "i live in jakarta indonesia",
+        "punctuated": "I live in Jakarta, Indonesia.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu29",
+        "chapterId": "c5-e-u6",
+        "lessonId": "c5-e-u6-l1",
+        "unpunctuated": "we celebrate eid ul fitr and independence day",
+        "punctuated": "We celebrate Eid-ul-Fitr and Independence Day.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu30",
+        "chapterId": "c5-e-u6",
+        "lessonId": "c5-e-u6-l1",
+        "unpunctuated": "take care and write me back soon",
+        "punctuated": "Take care and write me back soon.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu31",
+        "chapterId": "c5-e-u7",
+        "lessonId": "c5-e-u7-l1",
+        "unpunctuated": "the sundarbans is in khulna satkhira and bagerhat districts",
+        "punctuated": "The Sundarbans is in Khulna, Satkhira and Bagerhat districts.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu32",
+        "chapterId": "c5-e-u7",
+        "lessonId": "c5-e-u7-l1",
+        "unpunctuated": "have you ever visited a forest",
+        "punctuated": "Have you ever visited a forest?",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu33",
+        "chapterId": "c5-e-u7",
+        "lessonId": "c5-e-u7-l1",
+        "unpunctuated": "royal bengal tiger lives in the sundarbans",
+        "punctuated": "Royal Bengal Tiger lives in the Sundarbans.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu34",
+        "chapterId": "c5-e-u7",
+        "lessonId": "c5-e-u7-l2",
+        "unpunctuated": "suruj mian was scared during cyclone remal",
+        "punctuated": "Suruj Mian was scared during Cyclone 'Remal'.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu35",
+        "chapterId": "c5-e-u7",
+        "lessonId": "c5-e-u7-l1",
+        "unpunctuated": "local people collect palm leaves wood and honey",
+        "punctuated": "Local people collect palm leaves, wood and honey.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu36",
+        "chapterId": "c5-e-u8",
+        "lessonId": "c5-e-u8-l1",
+        "unpunctuated": "on a sunny morning they started for agargaon dhaka",
+        "punctuated": "On a sunny morning, they started for Agargaon, Dhaka.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu37",
+        "chapterId": "c5-e-u8",
+        "lessonId": "c5-e-u8-l1",
+        "unpunctuated": "mr khan went with farhana and rabeya",
+        "punctuated": "Mr. Khan went with Farhana and Rabeya.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu38",
+        "chapterId": "c5-e-u8",
+        "lessonId": "c5-e-u8-l1",
+        "unpunctuated": "how did the students reach the museum",
+        "punctuated": "How did the students reach the museum?",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu39",
+        "chapterId": "c5-e-u8",
+        "lessonId": "c5-e-u8-l1",
+        "unpunctuated": "finally they thanked mr kamal for his support",
+        "punctuated": "Finally, they thanked Mr. Kamal for his support.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu40",
+        "chapterId": "c5-e-u8",
+        "lessonId": "c5-e-u8-l2",
+        "unpunctuated": "date 04 june 2026 signature farhana akhter",
+        "punctuated": "Date: 04 June 2026. Signature: Farhana Akhter.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu41",
+        "chapterId": "c5-e-u9",
+        "lessonId": "c5-e-u9-l1",
+        "unpunctuated": "attention please good morning everyone",
+        "punctuated": "Attention, please! Good morning, everyone!",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu42",
+        "chapterId": "c5-e-u9",
+        "lessonId": "c5-e-u9-l1",
+        "unpunctuated": "lets go friends time for the 100 meter race",
+        "punctuated": "Let's go, friends! Time for the 100-meter race!",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu43",
+        "chapterId": "c5-e-u9",
+        "lessonId": "c5-e-u9-l2",
+        "unpunctuated": "what is the name of the train nishat is taking",
+        "punctuated": "What is the name of the train Nishat is taking?",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu44",
+        "chapterId": "c5-e-u9",
+        "lessonId": "c5-e-u9-l2",
+        "unpunctuated": "this train is bound for uttara north",
+        "punctuated": "This train is bound for Uttara North.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu45",
+        "chapterId": "c5-e-u9",
+        "lessonId": "c5-e-u9-l2",
+        "unpunctuated": "dont forget to take your belongings with you",
+        "punctuated": "Don't forget to take your belongings with you.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu46",
+        "chapterId": "c5-e-u10",
+        "lessonId": "c5-e-u10-l1",
+        "unpunctuated": "how do you like to go up in a swing",
+        "punctuated": "How do you like to go up in a swing?",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu47",
+        "chapterId": "c5-e-u10",
+        "lessonId": "c5-e-u10-l1",
+        "unpunctuated": "up in the air so blue",
+        "punctuated": "Up in the air so blue?",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu48",
+        "chapterId": "c5-e-u10",
+        "lessonId": "c5-e-u10-l1",
+        "unpunctuated": "oh i do think it the pleasantest thing",
+        "punctuated": "Oh, I do think it the pleasantest thing!",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu49",
+        "chapterId": "c5-e-u10",
+        "lessonId": "c5-e-u10-l1",
+        "unpunctuated": "what does the speaker see when the swing goes up",
+        "punctuated": "What does the speaker see when the swing goes up?",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu50",
+        "chapterId": "c5-e-u10",
+        "lessonId": "c5-e-u10-l1",
+        "unpunctuated": "do you have a swing at school or home",
+        "punctuated": "Do you have a swing at school or home?",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu51",
+        "chapterId": "c5-e-u11",
+        "lessonId": "c5-e-u11-l1",
+        "unpunctuated": "excuse me do you have an extra pencil",
+        "punctuated": "Excuse me. Do you have an extra pencil?",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu52",
+        "chapterId": "c5-e-u11",
+        "lessonId": "c5-e-u11-l1",
+        "unpunctuated": "sure salma here you are",
+        "punctuated": "Sure, Salma. Here you are.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu53",
+        "chapterId": "c5-e-u11",
+        "lessonId": "c5-e-u11-l1",
+        "unpunctuated": "im sorry i dont have a sharpener",
+        "punctuated": "I'm sorry. I don't have a sharpener.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu54",
+        "chapterId": "c5-e-u11",
+        "lessonId": "c5-e-u11-l1",
+        "unpunctuated": "why not here is my drawing book",
+        "punctuated": "Why not? Here is my drawing book.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu55",
+        "chapterId": "c5-e-u11",
+        "lessonId": "c5-e-u11-l2",
+        "unpunctuated": "could you tell me how to get there",
+        "punctuated": "Could you tell me how to get there?",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu56",
+        "chapterId": "c5-e-u12",
+        "lessonId": "c5-e-u12-l1",
+        "unpunctuated": "its tiffin time lets eat together",
+        "punctuated": "It's tiffin time. Let's eat together.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu57",
+        "chapterId": "c5-e-u12",
+        "lessonId": "c5-e-u12-l1",
+        "unpunctuated": "oh this banana looks fresh",
+        "punctuated": "Oh! This banana looks fresh.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu58",
+        "chapterId": "c5-e-u12",
+        "lessonId": "c5-e-u12-l1",
+        "unpunctuated": "no mong eating hastily causes digestion problems",
+        "punctuated": "No, Mong! Eating hastily causes digestion problems.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu59",
+        "chapterId": "c5-e-u12",
+        "lessonId": "c5-e-u12-l2",
+        "unpunctuated": "could you speak slowly please",
+        "punctuated": "Could you speak slowly, please?",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu60",
+        "chapterId": "c5-e-u12",
+        "lessonId": "c5-e-u12-l2",
+        "unpunctuated": "get well soon sarah your friend nusair",
+        "punctuated": "Get well soon, Sarah! Your friend, Nusair.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu61",
+        "chapterId": "c5-e-u13",
+        "lessonId": "c5-e-u13-l1",
+        "unpunctuated": "naima masuk their friend rana called from the gate",
+        "punctuated": "Naima! Masuk! Their friend Rana called from the gate.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu62",
+        "chapterId": "c5-e-u13",
+        "lessonId": "c5-e-u13-l1",
+        "unpunctuated": "not now naima replied",
+        "punctuated": "'Not now!' Naima replied.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu63",
+        "chapterId": "c5-e-u13",
+        "lessonId": "c5-e-u13-l1",
+        "unpunctuated": "just five more minutes ma masuk shouted",
+        "punctuated": "'Just five more minutes, Ma!' Masuk shouted.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu64",
+        "chapterId": "c5-e-u13",
+        "lessonId": "c5-e-u13-l1",
+        "unpunctuated": "youre so unfair he screamed",
+        "punctuated": "'You're so unfair!' he screamed.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu65",
+        "chapterId": "c5-e-u13",
+        "lessonId": "c5-e-u13-l1",
+        "unpunctuated": "where did mr rakib live",
+        "punctuated": "Where did Mr. Rakib live?",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu66",
+        "chapterId": "c5-e-u14",
+        "lessonId": "c5-e-u14-l1",
+        "unpunctuated": "where does lipi live",
+        "punctuated": "Where does Lipi live?",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu67",
+        "chapterId": "c5-e-u14",
+        "lessonId": "c5-e-u14-l1",
+        "unpunctuated": "she loves listening to stories drawing pictures and playing chess",
+        "punctuated": "She loves listening to stories, drawing pictures and playing chess.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu68",
+        "chapterId": "c5-e-u14",
+        "lessonId": "c5-e-u14-l1",
+        "unpunctuated": "ms anita congratulated lipi warmly",
+        "punctuated": "Ms. Anita congratulated Lipi warmly.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu69",
+        "chapterId": "c5-e-u14",
+        "lessonId": "c5-e-u14-l2",
+        "unpunctuated": "what competition has lipi won at school",
+        "punctuated": "What competition has Lipi won at school?",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu70",
+        "chapterId": "c5-e-u14",
+        "lessonId": "c5-e-u14-l2",
+        "unpunctuated": "he wants to be a doctor",
+        "punctuated": "He wants to be a doctor.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu71",
+        "chapterId": "c5-e-u15",
+        "lessonId": "c5-e-u15-l1",
+        "unpunctuated": "do you like flowers",
+        "punctuated": "Do you like flowers?",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu72",
+        "chapterId": "c5-e-u15",
+        "lessonId": "c5-e-u15-l1",
+        "unpunctuated": "i said the spider but nobody knows",
+        "punctuated": "I, said the spider, but nobody knows.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu73",
+        "chapterId": "c5-e-u15",
+        "lessonId": "c5-e-u15-l1",
+        "unpunctuated": "i said the sea pigeon only me",
+        "punctuated": "I, said the sea pigeon, only me.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu74",
+        "chapterId": "c5-e-u15",
+        "lessonId": "c5-e-u15-l2",
+        "unpunctuated": "who saw the moss creep over the stone",
+        "punctuated": "Who saw the moss creep over the stone?",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu75",
+        "chapterId": "c5-e-u15",
+        "lessonId": "c5-e-u15-l2",
+        "unpunctuated": "how do you feel after reading the poem",
+        "punctuated": "How do you feel after reading the poem?",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu76",
+        "chapterId": "c5-e-u16",
+        "lessonId": "c5-e-u16-l1",
+        "unpunctuated": "come boy come and climb up my trunk",
+        "punctuated": "Come, Boy, come and climb up my trunk.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu77",
+        "chapterId": "c5-e-u16",
+        "lessonId": "c5-e-u16-l1",
+        "unpunctuated": "can you give me some money",
+        "punctuated": "Can you give me some money?",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu78",
+        "chapterId": "c5-e-u16",
+        "lessonId": "c5-e-u16-l1",
+        "unpunctuated": "im sorry said the tree i have no money",
+        "punctuated": "'I'm sorry,' said the tree. 'I have no money.'",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu79",
+        "chapterId": "c5-e-u16",
+        "lessonId": "c5-e-u16-l2",
+        "unpunctuated": "whose book is this",
+        "punctuated": "Whose book is this?",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu80",
+        "chapterId": "c5-e-u16",
+        "lessonId": "c5-e-u16-l2",
+        "unpunctuated": "which colour do you prefer red or blue",
+        "punctuated": "Which colour do you prefer, red or blue?",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu81",
+        "chapterId": "c5-e-u17",
+        "lessonId": "c5-e-u17-l1",
+        "unpunctuated": "saturday september 27 2026 daily news",
+        "punctuated": "Saturday, September 27, 2026 — Daily News.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu82",
+        "chapterId": "c5-e-u17",
+        "lessonId": "c5-e-u17-l1",
+        "unpunctuated": "smoke dust and chemicals cause air pollution",
+        "punctuated": "Smoke, dust and chemicals cause air pollution.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu83",
+        "chapterId": "c5-e-u17",
+        "lessonId": "c5-e-u17-l1",
+        "unpunctuated": "fossil fuels are coal oil and natural gas",
+        "punctuated": "Fossil fuels are coal, oil and natural gas.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu84",
+        "chapterId": "c5-e-u17",
+        "lessonId": "c5-e-u17-l1",
+        "unpunctuated": "remember every effort helps",
+        "punctuated": "Remember, every effort helps!",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu85",
+        "chapterId": "c5-e-u17",
+        "lessonId": "c5-e-u17-l2",
+        "unpunctuated": "today was another tough day in the city",
+        "punctuated": "Today was another tough day in the city.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu86",
+        "chapterId": "c5-e-u18",
+        "lessonId": "c5-e-u18-l1",
+        "unpunctuated": "adiba moved to new york with her parents",
+        "punctuated": "Adiba moved to New York with her parents.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu87",
+        "chapterId": "c5-e-u18",
+        "lessonId": "c5-e-u18-l1",
+        "unpunctuated": "her grandmother lives in a village in bangladesh",
+        "punctuated": "Her grandmother lives in a village in Bangladesh.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu88",
+        "chapterId": "c5-e-u18",
+        "lessonId": "c5-e-u18-l1",
+        "unpunctuated": "how long did it take to complete the kantha",
+        "punctuated": "How long did it take to complete the Kantha?",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu89",
+        "chapterId": "c5-e-u18",
+        "lessonId": "c5-e-u18-l1",
+        "unpunctuated": "it took many days and nights to finish",
+        "punctuated": "It took many days and nights to finish.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu90",
+        "chapterId": "c5-e-u18",
+        "lessonId": "c5-e-u18-l2",
+        "unpunctuated": "the quilt was cozy warm and colourful",
+        "punctuated": "The quilt was cozy, warm and colourful.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu91",
+        "chapterId": "c5-e-u19",
+        "lessonId": "c5-e-u19-l1",
+        "unpunctuated": "i am the most powerful said the wind",
+        "punctuated": "'I am the most powerful!' said the wind.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu92",
+        "chapterId": "c5-e-u19",
+        "lessonId": "c5-e-u19-l1",
+        "unpunctuated": "brrr what a cold and windy day",
+        "punctuated": "Brrr! What a cold and windy day!",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu93",
+        "chapterId": "c5-e-u19",
+        "lessonId": "c5-e-u19-l1",
+        "unpunctuated": "oh this is impossible said the wind",
+        "punctuated": "'Oh! This is impossible,' said the wind.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu94",
+        "chapterId": "c5-e-u19",
+        "lessonId": "c5-e-u19-l1",
+        "unpunctuated": "wow the weather is strange around here",
+        "punctuated": "Wow! The weather is strange around here!",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu95",
+        "chapterId": "c5-e-u19",
+        "lessonId": "c5-e-u19-l1",
+        "unpunctuated": "oh its so hot",
+        "punctuated": "Oh, it's so hot!",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu96",
+        "chapterId": "c5-e-u20",
+        "lessonId": "c5-e-u20-l1",
+        "unpunctuated": "a crow was tired and thirsty",
+        "punctuated": "A crow was tired and thirsty.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu97",
+        "chapterId": "c5-e-u20",
+        "lessonId": "c5-e-u20-l1",
+        "unpunctuated": "the crow picked up the pebbles one by one",
+        "punctuated": "The crow picked up the pebbles one by one.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu98",
+        "chapterId": "c5-e-u20",
+        "lessonId": "c5-e-u20-l1",
+        "unpunctuated": "then it flew away happily",
+        "punctuated": "Then, it flew away happily.",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu99",
+        "chapterId": "c5-e-u20",
+        "lessonId": "c5-e-u20-l1",
+        "unpunctuated": "writing a story is fun",
+        "punctuated": "Writing a story is fun!",
+        "marks": 1
+      },
+      {
+        "id": "c5e-pu100",
+        "chapterId": "c5-e-u20",
+        "lessonId": "c5-e-u20-l2",
+        "unpunctuated": "who are the characters in the story",
+        "punctuated": "Who are the characters in the story?",
         "marks": 1
       }
     ],
@@ -26215,6 +34589,62 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
       },
       {
         "id": "c5e-op2",
+        "chapterId": "c5-e-u1",
+        "lessonId": "c5-e-u1-l1",
+        "word": "Famous",
+        "opposite": "Unknown",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op3",
+        "chapterId": "c5-e-u1",
+        "lessonId": "c5-e-u1-l1",
+        "word": "Borrow",
+        "opposite": "Lend",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op4",
+        "chapterId": "c5-e-u1",
+        "lessonId": "c5-e-u1-l1",
+        "word": "Interesting",
+        "opposite": "Boring",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op5",
+        "chapterId": "c5-e-u1",
+        "lessonId": "c5-e-u1-l2",
+        "word": "Up",
+        "opposite": "Down",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op6",
+        "chapterId": "c5-e-u2",
+        "lessonId": "c5-e-u2-l1",
+        "word": "Lovely",
+        "opposite": "Ugly",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op7",
+        "chapterId": "c5-e-u2",
+        "lessonId": "c5-e-u2-l1",
+        "word": "Big",
+        "opposite": "Small",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op8",
+        "chapterId": "c5-e-u2",
+        "lessonId": "c5-e-u2-l1",
+        "word": "Sweet",
+        "opposite": "Bitter",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op9",
         "chapterId": "c5-e-u2",
         "lessonId": "c5-e-u2-l1",
         "word": "Fertile",
@@ -26222,15 +34652,55 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "marks": 1
       },
       {
-        "id": "c5e-op3",
-        "chapterId": "c5-e-u3",
-        "lessonId": "c5-e-u3-l1",
-        "word": "Loudly",
-        "opposite": "Quietly / Softly",
+        "id": "c5e-op10",
+        "chapterId": "c5-e-u2",
+        "lessonId": "c5-e-u2-l1",
+        "word": "Joy",
+        "opposite": "Sorrow",
         "marks": 1
       },
       {
-        "id": "c5e-op4",
+        "id": "c5e-op11",
+        "chapterId": "c5-e-u3",
+        "lessonId": "c5-e-u3-l1",
+        "word": "Dark",
+        "opposite": "Light",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op12",
+        "chapterId": "c5-e-u3",
+        "lessonId": "c5-e-u3-l1",
+        "word": "Dirty",
+        "opposite": "Clean",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op13",
+        "chapterId": "c5-e-u3",
+        "lessonId": "c5-e-u3-l1",
+        "word": "Weak",
+        "opposite": "Strong",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op14",
+        "chapterId": "c5-e-u3",
+        "lessonId": "c5-e-u3-l1",
+        "word": "Quiet",
+        "opposite": "Loud",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op15",
+        "chapterId": "c5-e-u3",
+        "lessonId": "c5-e-u3-l1",
+        "word": "Near",
+        "opposite": "Far",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op16",
         "chapterId": "c5-e-u4",
         "lessonId": "c5-e-u4-l1",
         "word": "Largest",
@@ -26238,7 +34708,87 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "marks": 1
       },
       {
-        "id": "c5e-op5",
+        "id": "c5e-op17",
+        "chapterId": "c5-e-u4",
+        "lessonId": "c5-e-u4-l1",
+        "word": "Proud",
+        "opposite": "Ashamed",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op18",
+        "chapterId": "c5-e-u4",
+        "lessonId": "c5-e-u4-l1",
+        "word": "True",
+        "opposite": "False",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op19",
+        "chapterId": "c5-e-u4",
+        "lessonId": "c5-e-u4-l1",
+        "word": "Popular",
+        "opposite": "Unpopular",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op20",
+        "chapterId": "c5-e-u4",
+        "lessonId": "c5-e-u4-l1",
+        "word": "Great",
+        "opposite": "Ordinary",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op21",
+        "chapterId": "c5-e-u5",
+        "lessonId": "c5-e-u5-l1",
+        "word": "Win",
+        "opposite": "Lose",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op22",
+        "chapterId": "c5-e-u5",
+        "lessonId": "c5-e-u5-l1",
+        "word": "Better",
+        "opposite": "Worse",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op23",
+        "chapterId": "c5-e-u5",
+        "lessonId": "c5-e-u5-l1",
+        "word": "Poor",
+        "opposite": "Rich",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op24",
+        "chapterId": "c5-e-u5",
+        "lessonId": "c5-e-u5-l2",
+        "word": "Present",
+        "opposite": "Absent",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op25",
+        "chapterId": "c5-e-u5",
+        "lessonId": "c5-e-u5-l2",
+        "word": "Sick",
+        "opposite": "Healthy",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op26",
+        "chapterId": "c5-e-u6",
+        "lessonId": "c5-e-u6-l1",
+        "word": "Happy",
+        "opposite": "Sad",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op27",
         "chapterId": "c5-e-u6",
         "lessonId": "c5-e-u6-l1",
         "word": "Warm",
@@ -26246,15 +34796,87 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "marks": 1
       },
       {
-        "id": "c5e-op6",
-        "chapterId": "c5-e-u7",
-        "lessonId": "c5-e-u7-l1",
-        "word": "Strong",
-        "opposite": "Weak",
+        "id": "c5e-op28",
+        "chapterId": "c5-e-u6",
+        "lessonId": "c5-e-u6-l1",
+        "word": "Sunny",
+        "opposite": "Cloudy",
         "marks": 1
       },
       {
-        "id": "c5e-op7",
+        "id": "c5e-op29",
+        "chapterId": "c5-e-u6",
+        "lessonId": "c5-e-u6-l1",
+        "word": "Friend",
+        "opposite": "Enemy",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op30",
+        "chapterId": "c5-e-u6",
+        "lessonId": "c5-e-u6-l1",
+        "word": "Same",
+        "opposite": "Different",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op31",
+        "chapterId": "c5-e-u7",
+        "lessonId": "c5-e-u7-l1",
+        "word": "Safe",
+        "opposite": "Unsafe / Dangerous",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op32",
+        "chapterId": "c5-e-u7",
+        "lessonId": "c5-e-u7-l1",
+        "word": "Natural",
+        "opposite": "Artificial",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op33",
+        "chapterId": "c5-e-u7",
+        "lessonId": "c5-e-u7-l1",
+        "word": "Protect",
+        "opposite": "Harm / Destroy",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op34",
+        "chapterId": "c5-e-u7",
+        "lessonId": "c5-e-u7-l1",
+        "word": "Home",
+        "opposite": "Abroad",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op35",
+        "chapterId": "c5-e-u7",
+        "lessonId": "c5-e-u7-l2",
+        "word": "Scared",
+        "opposite": "Brave",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op36",
+        "chapterId": "c5-e-u8",
+        "lessonId": "c5-e-u8-l1",
+        "word": "Start",
+        "opposite": "Finish / End",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op37",
+        "chapterId": "c5-e-u8",
+        "lessonId": "c5-e-u8-l1",
+        "word": "Arrive",
+        "opposite": "Depart / Leave",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op38",
         "chapterId": "c5-e-u8",
         "lessonId": "c5-e-u8-l1",
         "word": "Bravery",
@@ -26262,7 +34884,111 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "marks": 1
       },
       {
-        "id": "c5e-op8",
+        "id": "c5e-op39",
+        "chapterId": "c5-e-u8",
+        "lessonId": "c5-e-u8-l2",
+        "word": "Day",
+        "opposite": "Night",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op40",
+        "chapterId": "c5-e-u8",
+        "lessonId": "c5-e-u8-l2",
+        "word": "Midnight",
+        "opposite": "Midday / Noon",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op41",
+        "chapterId": "c5-e-u9",
+        "lessonId": "c5-e-u9-l1",
+        "word": "West",
+        "opposite": "East",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op42",
+        "chapterId": "c5-e-u9",
+        "lessonId": "c5-e-u9-l1",
+        "word": "South",
+        "opposite": "North",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op43",
+        "chapterId": "c5-e-u9",
+        "lessonId": "c5-e-u9-l2",
+        "word": "Left",
+        "opposite": "Right",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op44",
+        "chapterId": "c5-e-u9",
+        "lessonId": "c5-e-u9-l1",
+        "word": "First",
+        "opposite": "Last",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op45",
+        "chapterId": "c5-e-u9",
+        "lessonId": "c5-e-u9-l2",
+        "word": "Pleasant",
+        "opposite": "Unpleasant",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op46",
+        "chapterId": "c5-e-u10",
+        "lessonId": "c5-e-u10-l1",
+        "word": "High",
+        "opposite": "Low",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op47",
+        "chapterId": "c5-e-u10",
+        "lessonId": "c5-e-u10-l1",
+        "word": "Wide",
+        "opposite": "Narrow",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op48",
+        "chapterId": "c5-e-u10",
+        "lessonId": "c5-e-u10-l1",
+        "word": "Child",
+        "opposite": "Adult",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op49",
+        "chapterId": "c5-e-u10",
+        "lessonId": "c5-e-u10-l1",
+        "word": "Ever",
+        "opposite": "Never",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op50",
+        "chapterId": "c5-e-u10",
+        "lessonId": "c5-e-u10-l1",
+        "word": "Over",
+        "opposite": "Under",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op51",
+        "chapterId": "c5-e-u11",
+        "lessonId": "c5-e-u11-l1",
+        "word": "Polite",
+        "opposite": "Rude",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op52",
         "chapterId": "c5-e-u11",
         "lessonId": "c5-e-u11-l1",
         "word": "Remember",
@@ -26270,424 +34996,2500 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "marks": 1
       },
       {
-        "id": "c5e-op9",
+        "id": "c5e-op53",
+        "chapterId": "c5-e-u11",
+        "lessonId": "c5-e-u11-l2",
+        "word": "Open",
+        "opposite": "Close",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op54",
+        "chapterId": "c5-e-u11",
+        "lessonId": "c5-e-u11-l2",
+        "word": "Inside",
+        "opposite": "Outside",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op55",
+        "chapterId": "c5-e-u11",
+        "lessonId": "c5-e-u11-l2",
+        "word": "Front",
+        "opposite": "Back / Behind",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op56",
         "chapterId": "c5-e-u12",
         "lessonId": "c5-e-u12-l1",
-        "word": "Healthy",
-        "opposite": "Unhealthy / Sick",
+        "word": "Fresh",
+        "opposite": "Stale",
         "marks": 1
       },
       {
-        "id": "c5e-op10",
+        "id": "c5e-op57",
+        "chapterId": "c5-e-u12",
+        "lessonId": "c5-e-u12-l1",
+        "word": "Harmful",
+        "opposite": "Beneficial",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op58",
+        "chapterId": "c5-e-u12",
+        "lessonId": "c5-e-u12-l2",
+        "word": "Quickly",
+        "opposite": "Slowly",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op59",
+        "chapterId": "c5-e-u12",
+        "lessonId": "c5-e-u12-l2",
+        "word": "Always",
+        "opposite": "Never",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op60",
+        "chapterId": "c5-e-u12",
+        "lessonId": "c5-e-u12-l2",
+        "word": "Early",
+        "opposite": "Late",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op61",
         "chapterId": "c5-e-u13",
         "lessonId": "c5-e-u13-l1",
-        "word": "Happiness",
-        "opposite": "Sadness",
+        "word": "Bright",
+        "opposite": "Dim",
         "marks": 1
       },
       {
-        "id": "c5e-op11",
+        "id": "c5e-op62",
+        "chapterId": "c5-e-u13",
+        "lessonId": "c5-e-u13-l1",
+        "word": "Fair",
+        "opposite": "Unfair",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op63",
+        "chapterId": "c5-e-u13",
+        "lessonId": "c5-e-u13-l1",
+        "word": "Agree",
+        "opposite": "Disagree",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op64",
+        "chapterId": "c5-e-u13",
+        "lessonId": "c5-e-u13-l1",
+        "word": "Sleepy",
+        "opposite": "Awake / Alert",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op65",
+        "chapterId": "c5-e-u13",
+        "lessonId": "c5-e-u13-l1",
+        "word": "Complete",
+        "opposite": "Incomplete",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op66",
         "chapterId": "c5-e-u14",
         "lessonId": "c5-e-u14-l1",
-        "word": "Front",
-        "opposite": "Back",
+        "word": "Help",
+        "opposite": "Hinder",
         "marks": 1
       },
       {
-        "id": "c5e-op12",
+        "id": "c5e-op67",
+        "chapterId": "c5-e-u14",
+        "lessonId": "c5-e-u14-l1",
+        "word": "Clear",
+        "opposite": "Unclear / Blurry",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op68",
+        "chapterId": "c5-e-u14",
+        "lessonId": "c5-e-u14-l1",
+        "word": "Warmly",
+        "opposite": "Coldly",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op69",
+        "chapterId": "c5-e-u14",
+        "lessonId": "c5-e-u14-l1",
+        "word": "Special",
+        "opposite": "Ordinary",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op70",
+        "chapterId": "c5-e-u14",
+        "lessonId": "c5-e-u14-l1",
+        "word": "Future",
+        "opposite": "Past",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op71",
+        "chapterId": "c5-e-u15",
+        "lessonId": "c5-e-u15-l1",
+        "word": "Drop",
+        "opposite": "Rise / Lift",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op72",
+        "chapterId": "c5-e-u15",
+        "lessonId": "c5-e-u15-l1",
+        "word": "Sunset",
+        "opposite": "Sunrise",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op73",
+        "chapterId": "c5-e-u15",
+        "lessonId": "c5-e-u15-l1",
+        "word": "Nobody",
+        "opposite": "Everybody",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op74",
+        "chapterId": "c5-e-u15",
+        "lessonId": "c5-e-u15-l1",
+        "word": "Secret",
+        "opposite": "Known / Public",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op75",
+        "chapterId": "c5-e-u15",
+        "lessonId": "c5-e-u15-l1",
+        "word": "Alone",
+        "opposite": "Together",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op76",
         "chapterId": "c5-e-u16",
         "lessonId": "c5-e-u16-l1",
-        "word": "Generous",
-        "opposite": "Selfish",
+        "word": "Give",
+        "opposite": "Take",
         "marks": 1
       },
       {
-        "id": "c5e-op13",
+        "id": "c5e-op77",
+        "chapterId": "c5-e-u16",
+        "lessonId": "c5-e-u16-l1",
+        "word": "Young",
+        "opposite": "Old",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op78",
+        "chapterId": "c5-e-u16",
+        "lessonId": "c5-e-u16-l1",
+        "word": "Noisy",
+        "opposite": "Quiet",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op79",
+        "chapterId": "c5-e-u16",
+        "lessonId": "c5-e-u16-l1",
+        "word": "Tired",
+        "opposite": "Energetic / Fresh",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op80",
+        "chapterId": "c5-e-u16",
+        "lessonId": "c5-e-u16-l1",
+        "word": "Busy",
+        "opposite": "Free / Idle",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op81",
         "chapterId": "c5-e-u17",
         "lessonId": "c5-e-u17-l1",
-        "word": "Clean",
-        "opposite": "Dirty / Polluted",
+        "word": "Rise",
+        "opposite": "Fall",
         "marks": 1
       },
       {
-        "id": "c5e-op15",
+        "id": "c5e-op82",
+        "chapterId": "c5-e-u17",
+        "lessonId": "c5-e-u17-l1",
+        "word": "Short",
+        "opposite": "Long",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op83",
+        "chapterId": "c5-e-u17",
+        "lessonId": "c5-e-u17-l1",
+        "word": "Tough",
+        "opposite": "Easy",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op84",
+        "chapterId": "c5-e-u17",
+        "lessonId": "c5-e-u17-l1",
+        "word": "Reduce",
+        "opposite": "Increase",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op85",
+        "chapterId": "c5-e-u17",
+        "lessonId": "c5-e-u17-l1",
+        "word": "Alive",
+        "opposite": "Dead",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op86",
+        "chapterId": "c5-e-u18",
+        "lessonId": "c5-e-u18-l1",
+        "word": "Love",
+        "opposite": "Hate",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op87",
+        "chapterId": "c5-e-u18",
+        "lessonId": "c5-e-u18-l1",
+        "word": "Cozy",
+        "opposite": "Uncomfortable",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op88",
+        "chapterId": "c5-e-u18",
+        "lessonId": "c5-e-u18-l1",
+        "word": "Rural",
+        "opposite": "Urban",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op89",
+        "chapterId": "c5-e-u18",
+        "lessonId": "c5-e-u18-l2",
+        "word": "Begin",
+        "opposite": "End",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op90",
+        "chapterId": "c5-e-u18",
+        "lessonId": "c5-e-u18-l1",
+        "word": "Handmade",
+        "opposite": "Machine-made",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op91",
         "chapterId": "c5-e-u19",
         "lessonId": "c5-e-u19-l1",
-        "word": "Winner",
-        "opposite": "Loser",
+        "word": "Stronger",
+        "opposite": "Weaker",
         "marks": 1
+      },
+      {
+        "id": "c5e-op92",
+        "chapterId": "c5-e-u19",
+        "lessonId": "c5-e-u19-l1",
+        "word": "Gently",
+        "opposite": "Harshly",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op93",
+        "chapterId": "c5-e-u19",
+        "lessonId": "c5-e-u19-l1",
+        "word": "Fast",
+        "opposite": "Slow",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op94",
+        "chapterId": "c5-e-u19",
+        "lessonId": "c5-e-u19-l1",
+        "word": "Possible",
+        "opposite": "Impossible",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op95",
+        "chapterId": "c5-e-u19",
+        "lessonId": "c5-e-u19-l2",
+        "word": "Tallest",
+        "opposite": "Shortest",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op96",
+        "chapterId": "c5-e-u20",
+        "lessonId": "c5-e-u20-l1",
+        "word": "Bottom",
+        "opposite": "Top",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op97",
+        "chapterId": "c5-e-u20",
+        "lessonId": "c5-e-u20-l1",
+        "word": "Dry",
+        "opposite": "Wet",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op98",
+        "chapterId": "c5-e-u20",
+        "lessonId": "c5-e-u20-l1",
+        "word": "Clever",
+        "opposite": "Foolish",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op99",
+        "chapterId": "c5-e-u20",
+        "lessonId": "c5-e-u20-l1",
+        "word": "Empty",
+        "opposite": "Full",
+        "marks": 1
+      },
+      {
+        "id": "c5e-op100",
+        "chapterId": "c5-e-u20",
+        "lessonId": "c5-e-u20-l1",
+        "word": "Free",
+        "opposite": "Trapped / Captive",
+        "marks": 1
+      }
+    ],
+    "matching": [
+      {
+        "id": "c5e-mat1",
+        "chapterId": "c5-e-u1",
+        "lessonId": "c5-e-u1-l1",
+        "left": [
+          "(a) Public Library",
+          "(b) Rupa",
+          "(c) Omar",
+          "(d) Rina",
+          "(e) en-JOY"
+        ],
+        "right": [
+          "(1) Word stressed on the second syllable",
+          "(2) Place where Rina, Omar and Rupa meet",
+          "(3) Loves storybooks and waits for a library card",
+          "(4) Enjoys reading biographies of famous people",
+          "(5) Finds science fiction very interesting"
+        ],
+        "marks": 5,
+        "answers": [
+          "(a) Public Library — (2) Place where Rina, Omar and Rupa meet",
+          "(b) Rupa — (3) Loves storybooks and waits for a library card",
+          "(c) Omar — (4) Enjoys reading biographies of famous people",
+          "(d) Rina — (5) Finds science fiction very interesting",
+          "(e) en-JOY — (1) Word stressed on the second syllable"
+        ]
+      },
+      {
+        "id": "c5e-mat2",
+        "chapterId": "c5-e-u2",
+        "lessonId": "c5-e-u2-l2",
+        "left": [
+          "(a) A swarm of",
+          "(b) A group of",
+          "(c) A set of",
+          "(d) A flock of",
+          "(e) A bunch of"
+        ],
+        "right": [
+          "(1) flowers",
+          "(2) butterflies/bees",
+          "(3) frogs",
+          "(4) gardening tools",
+          "(5) birds"
+        ],
+        "marks": 5,
+        "answers": [
+          "(a) A swarm of — (2) butterflies/bees",
+          "(b) A group of — (3) frogs",
+          "(c) A set of — (4) gardening tools",
+          "(d) A flock of — (5) birds",
+          "(e) A bunch of — (1) flowers"
+        ]
+      },
+      {
+        "id": "c5e-mat3",
+        "chapterId": "c5-e-u3",
+        "lessonId": "c5-e-u3-l1",
+        "left": [
+          "(a) Erhan",
+          "(b) Little sister",
+          "(c) Warm water",
+          "(d) Dirty board",
+          "(e) Be quiet"
+        ],
+        "right": [
+          "(1) An example of an imperative sentence",
+          "(2) Came to play carrom at Rayan’s home",
+          "(3) Sleeping quietly in the next room",
+          "(4) Preferred by both Erhan and Rayan",
+          "(5) Cleaned before starting the game"
+        ],
+        "marks": 5,
+        "answers": [
+          "(a) Erhan — (2) Came to play carrom at Rayan’s home",
+          "(b) Little sister — (3) Sleeping quietly in the next room",
+          "(c) Warm water — (4) Preferred by both Erhan and Rayan",
+          "(d) Dirty board — (5) Cleaned before starting the game",
+          "(e) Be quiet — (1) An example of an imperative sentence"
+        ]
+      },
+      {
+        "id": "c5e-mat4",
+        "chapterId": "c5-e-u4",
+        "lessonId": "c5-e-u4-l1",
+        "left": [
+          "(a) Solakia",
+          "(b) Narasunda",
+          "(c) Chandrabati",
+          "(d) Zainul Abedin",
+          "(e) Maimansingha Gitika"
+        ],
+        "right": [
+          "(1) Rich folk ballad heritage of this region",
+          "(2) Largest Eidgah ground in Kishoreganj",
+          "(3) River flowing through Kishoreganj town",
+          "(4) First female poet of Bangla literature",
+          "(5) Famous painter from Kishoreganj"
+        ],
+        "marks": 5,
+        "answers": [
+          "(a) Solakia — (2) Largest Eidgah ground in Kishoreganj",
+          "(b) Narasunda — (3) River flowing through Kishoreganj town",
+          "(c) Chandrabati — (4) First female poet of Bangla literature",
+          "(d) Zainul Abedin — (5) Famous painter from Kishoreganj",
+          "(e) Maimansingha Gitika — (1) Rich folk ballad heritage of this region"
+        ]
+      },
+      {
+        "id": "c5e-mat5",
+        "chapterId": "c5-e-u5",
+        "lessonId": "c5-e-u5-l1",
+        "left": [
+          "(a) Student council",
+          "(b) Sadia",
+          "(c) Upala",
+          "(d) Simple Future",
+          "(e) Rashed Alam"
+        ],
+        "right": [
+          "(1) Applied for two days’ leave in advance",
+          "(2) School election with 17 candidates",
+          "(3) Promised to assist teachers and clean school",
+          "(4) Spoke with the television reporter",
+          "(5) Tense using \"will\" for plans"
+        ],
+        "marks": 5,
+        "answers": [
+          "(a) Student council — (2) School election with 17 candidates",
+          "(b) Sadia — (3) Promised to assist teachers and clean school",
+          "(c) Upala — (4) Spoke with the television reporter",
+          "(d) Simple Future — (5) Tense using \"will\" for plans",
+          "(e) Rashed Alam — (1) Applied for two days’ leave in advance"
+        ]
+      },
+      {
+        "id": "c5e-mat6",
+        "chapterId": "c5-e-u6",
+        "lessonId": "c5-e-u6-l1",
+        "left": [
+          "(a) Jakarta",
+          "(b) Bali",
+          "(c) Nasi goreng",
+          "(d) Intan",
+          "(e) Email address"
+        ],
+        "right": [
+          "(1) Typed in the \"To\" box before sending",
+          "(2) Capital city of Indonesia",
+          "(3) World-famous sea beach island",
+          "(4) Indonesian food similar to fried rice",
+          "(5) Student who emailed his friend Shahin"
+        ],
+        "marks": 5,
+        "answers": [
+          "(a) Jakarta — (2) Capital city of Indonesia",
+          "(b) Bali — (3) World-famous sea beach island",
+          "(c) Nasi goreng — (4) Indonesian food similar to fried rice",
+          "(d) Intan — (5) Student who emailed his friend Shahin",
+          "(e) Email address — (1) Typed in the \"To\" box before sending"
+        ]
+      },
+      {
+        "id": "c5e-mat7",
+        "chapterId": "c5-e-u7",
+        "lessonId": "c5-e-u7-l1",
+        "left": [
+          "(a) Sundarbans",
+          "(b) 1997",
+          "(c) Mangrove roots",
+          "(d) Irrawaddy dolphins",
+          "(e) Suruj Mian"
+        ],
+        "right": [
+          "(1) Villager protected during Cyclone Remal",
+          "(2) Large mangrove forest in Khulna region",
+          "(3) Year UNESCO named it a World Heritage Site",
+          "(4) Protect land from coastal erosion",
+          "(5) Wildlife found in the Sundarbans"
+        ],
+        "marks": 5,
+        "answers": [
+          "(a) Sundarbans — (2) Large mangrove forest in Khulna region",
+          "(b) 1997 — (3) Year UNESCO named it a World Heritage Site",
+          "(c) Mangrove roots — (4) Protect land from coastal erosion",
+          "(d) Irrawaddy dolphins — (5) Wildlife found in the Sundarbans",
+          "(e) Suruj Mian — (1) Villager protected during Cyclone Remal"
+        ]
+      },
+      {
+        "id": "c5e-mat8",
+        "chapterId": "c5-e-u8",
+        "lessonId": "c5-e-u8-l1",
+        "left": [
+          "(a) Agargaon, Dhaka",
+          "(b) Mr. Kamal",
+          "(c) 9:00 a.m.",
+          "(d) Quarter to eleven",
+          "(e) Departure Card"
+        ],
+        "right": [
+          "(1) Form with passport B01234567 and flight BG037",
+          "(2) Location of the Liberation War Museum",
+          "(3) Museum guide who welcomed students",
+          "(4) Time when school bus departed",
+          "(5) Time shown as 10:45 on a clock"
+        ],
+        "marks": 5,
+        "answers": [
+          "(a) Agargaon, Dhaka — (2) Location of the Liberation War Museum",
+          "(b) Mr. Kamal — (3) Museum guide who welcomed students",
+          "(c) 9:00 a.m. — (4) Time when school bus departed",
+          "(d) Quarter to eleven — (5) Time shown as 10:45 on a clock",
+          "(e) Departure Card — (1) Form with passport B01234567 and flight BG037"
+        ]
+      },
+      {
+        "id": "c5e-mat9",
+        "chapterId": "c5-e-u9",
+        "lessonId": "c5-e-u9-l1",
+        "left": [
+          "(a) Green flag (west)",
+          "(b) Blue flag (south)",
+          "(c) Rangpur Express",
+          "(d) Uttara North",
+          "(e) Wall magazine"
+        ],
+        "right": [
+          "(1) Requires a school notice inviting writings",
+          "(2) Girls’ 100-metre race area at 9:30 a.m.",
+          "(3) Boys’ tennis ball throw at 10:15 a.m.",
+          "(4) Train bound for Dhaka on Platform 2",
+          "(5) Destination of Rahat’s metro rail journey"
+        ],
+        "marks": 5,
+        "answers": [
+          "(a) Green flag (west) — (2) Girls’ 100-metre race area at 9:30 a.m.",
+          "(b) Blue flag (south) — (3) Boys’ tennis ball throw at 10:15 a.m.",
+          "(c) Rangpur Express — (4) Train bound for Dhaka on Platform 2",
+          "(d) Uttara North — (5) Destination of Rahat’s metro rail journey",
+          "(e) Wall magazine — (1) Requires a school notice inviting writings"
+        ]
+      },
+      {
+        "id": "c5e-mat10",
+        "chapterId": "c5-e-u10",
+        "lessonId": "c5-e-u10-l1",
+        "left": [
+          "(a) Robert Louis Stevenson",
+          "(b) Air so blue",
+          "(c) Over the countryside",
+          "(d) Garden green",
+          "(e) blue / do"
+        ],
+        "right": [
+          "(1) Example of a rhyming pair from the poem",
+          "(2) Poet of \"The Swing\"",
+          "(3) Where the swing flies high",
+          "(4) Rivers, trees and cattle seen below",
+          "(5) Seen right above the brown roof"
+        ],
+        "marks": 5,
+        "answers": [
+          "(a) Robert Louis Stevenson — (2) Poet of \"The Swing\"",
+          "(b) Air so blue — (3) Where the swing flies high",
+          "(c) Over the countryside — (4) Rivers, trees and cattle seen below",
+          "(d) Garden green — (5) Seen right above the brown roof",
+          "(e) blue / do — (1) Example of a rhyming pair from the poem"
+        ]
+      },
+      {
+        "id": "c5e-mat11",
+        "chapterId": "c5-e-u11",
+        "lessonId": "c5-e-u11-l1",
+        "left": [
+          "(a) Excuse me",
+          "(b) Can I / May I",
+          "(c) City Library",
+          "(d) Opposite to",
+          "(e) Go straight"
+        ],
+        "right": [
+          "(1) Common phrase used in giving directions",
+          "(2) Polite phrase to draw someone’s attention",
+          "(3) Modal expressions for polite requests",
+          "(4) Located on College Road next to government college",
+          "(5) Preposition comparing school and park"
+        ],
+        "marks": 5,
+        "answers": [
+          "(a) Excuse me — (2) Polite phrase to draw someone’s attention",
+          "(b) Can I / May I — (3) Modal expressions for polite requests",
+          "(c) City Library — (4) Located on College Road next to government college",
+          "(d) Opposite to — (5) Preposition comparing school and park",
+          "(e) Go straight — (1) Common phrase used in giving directions"
+        ]
+      },
+      {
+        "id": "c5e-mat12",
+        "chapterId": "c5-e-u12",
+        "lessonId": "c5-e-u12-l1",
+        "left": [
+          "(a) Singara",
+          "(b) Olive",
+          "(c) Mango",
+          "(d) Bitter gourd",
+          "(e) Must"
+        ],
+        "right": [
+          "(1) Modal verb for a compulsory rule",
+          "(2) Spicy food snack",
+          "(3) Sour fruit taste",
+          "(4) Sweet ripe fruit",
+          "(5) Bitter healthy vegetable"
+        ],
+        "marks": 5,
+        "answers": [
+          "(a) Singara — (2) Spicy food snack",
+          "(b) Olive — (3) Sour fruit taste",
+          "(c) Mango — (4) Sweet ripe fruit",
+          "(d) Bitter gourd — (5) Bitter healthy vegetable",
+          "(e) Must — (1) Modal verb for a compulsory rule"
+        ]
+      },
+      {
+        "id": "c5e-mat13",
+        "chapterId": "c5-e-u13",
+        "lessonId": "c5-e-u13-l1",
+        "left": [
+          "(a) twins",
+          "(b) tablet",
+          "(c) grumpy",
+          "(d) ashamed",
+          "(e) promise"
+        ],
+        "right": [
+          "(1) to tell someone that you will definitely do something",
+          "(2) two children born at the same time to the same mother",
+          "(3) a device with a screen used for watching videos and reading",
+          "(4) easily annoyed or unhappy",
+          "(5) to feel bad or embarrassed about something"
+        ],
+        "marks": 5,
+        "answers": [
+          "(a) twins — (2) two children born at the same time to the same mother",
+          "(b) tablet — (3) a device with a screen used for watching videos and reading",
+          "(c) grumpy — (4) easily annoyed or unhappy",
+          "(d) ashamed — (5) to feel bad or embarrassed about something",
+          "(e) promise — (1) to tell someone that you will definitely do something"
+        ]
+      },
+      {
+        "id": "c5e-mat14",
+        "chapterId": "c5-e-u14",
+        "lessonId": "c5-e-u14-l1",
+        "left": [
+          "(a) Lipi",
+          "(b) Ms. Anita",
+          "(c) Chess",
+          "(d) Wooden chess & crest",
+          "(e) want to be"
+        ],
+        "right": [
+          "(1) Expression used for future profession",
+          "(2) Champion girl using a wheelchair",
+          "(3) Class teacher who inspired Lipi",
+          "(4) Competition that Lipi won at school",
+          "(5) Prizes received by Lipi on prize day"
+        ],
+        "marks": 5,
+        "answers": [
+          "(a) Lipi — (2) Champion girl using a wheelchair",
+          "(b) Ms. Anita — (3) Class teacher who inspired Lipi",
+          "(c) Chess — (4) Competition that Lipi won at school",
+          "(d) Wooden chess & crest — (5) Prizes received by Lipi on prize day",
+          "(e) want to be — (1) Expression used for future profession"
+        ]
+      },
+      {
+        "id": "c5e-mat15",
+        "chapterId": "c5-e-u15",
+        "lessonId": "c5-e-u15-l2",
+        "left": [
+          "(a) rose",
+          "(b) sea",
+          "(c) sun",
+          "(d) bird",
+          "(e) stone"
+        ],
+        "right": [
+          "(1) alone",
+          "(2) knows",
+          "(3) me",
+          "(4) one",
+          "(5) heard"
+        ],
+        "marks": 5,
+        "answers": [
+          "(a) rose — (2) knows",
+          "(b) sea — (3) me",
+          "(c) sun — (4) one",
+          "(d) bird — (5) heard",
+          "(e) stone — (1) alone"
+        ]
+      },
+      {
+        "id": "c5e-mat16",
+        "chapterId": "c5-e-u16",
+        "lessonId": "c5-e-u16-l1",
+        "left": [
+          "(a) Leaves",
+          "(b) Apples",
+          "(c) Branches",
+          "(d) Trunk",
+          "(e) Old stump"
+        ],
+        "right": [
+          "(1) Quiet place left to sit and rest",
+          "(2) Made into crowns for forest games",
+          "(3) Sold in the city for money",
+          "(4) Cut off to build a warm house",
+          "(5) Cut down to build a boat"
+        ],
+        "marks": 5,
+        "answers": [
+          "(a) Leaves — (2) Made into crowns for forest games",
+          "(b) Apples — (3) Sold in the city for money",
+          "(c) Branches — (4) Cut off to build a warm house",
+          "(d) Trunk — (5) Cut down to build a boat",
+          "(e) Old stump — (1) Quiet place left to sit and rest"
+        ]
+      },
+      {
+        "id": "c5e-mat17",
+        "chapterId": "c5-e-u17",
+        "lessonId": "c5-e-u17-l1",
+        "left": [
+          "(a) Fossil fuels",
+          "(b) Asthma",
+          "(c) Ozone layer",
+          "(d) Planting trees",
+          "(e) Topic sentence"
+        ],
+        "right": [
+          "(1) First main idea sentence of a paragraph",
+          "(2) Coal, oil and natural gas",
+          "(3) Disease caused by polluted air",
+          "(4) Protects Earth from sun’s harmful rays",
+          "(5) Absorbs harmful gases and frees oxygen"
+        ],
+        "marks": 5,
+        "answers": [
+          "(a) Fossil fuels — (2) Coal, oil and natural gas",
+          "(b) Asthma — (3) Disease caused by polluted air",
+          "(c) Ozone layer — (4) Protects Earth from sun’s harmful rays",
+          "(d) Planting trees — (5) Absorbs harmful gases and frees oxygen",
+          "(e) Topic sentence — (1) First main idea sentence of a paragraph"
+        ]
+      },
+      {
+        "id": "c5e-mat18",
+        "chapterId": "c5-e-u18",
+        "lessonId": "c5-e-u18-l1",
+        "left": [
+          "(a) stitch",
+          "(b) quilt",
+          "(c) wrap",
+          "(d) pattern",
+          "(e) tradition"
+        ],
+        "right": [
+          "(1) a way of doing something that has existed for a long time",
+          "(2) to sew pieces of cloth",
+          "(3) a warm blanket made by sewing pieces of cloth together",
+          "(4) to put cloth over something to cover it",
+          "(5) a design that repeats shapes, colours and lines"
+        ],
+        "marks": 5,
+        "answers": [
+          "(a) stitch — (2) to sew pieces of cloth",
+          "(b) quilt — (3) a warm blanket made by sewing pieces of cloth together",
+          "(c) wrap — (4) to put cloth over something to cover it",
+          "(d) pattern — (5) a design that repeats shapes, colours and lines",
+          "(e) tradition — (1) a way of doing something that has existed for a long time"
+        ]
+      },
+      {
+        "id": "c5e-mat19",
+        "chapterId": "c5-e-u19",
+        "lessonId": "c5-e-u19-l1",
+        "left": [
+          "(a) Wind",
+          "(b) Sun",
+          "(c) Winter jacket",
+          "(d) faster",
+          "(e) most beautiful"
+        ],
+        "right": [
+          "(1) Superlative form of multi-syllable adjective",
+          "(2) Blew cold gusts and storms fiercely",
+          "(3) Stopped rain and warmed air gently",
+          "(4) Object in the strength contest",
+          "(5) Comparative form of one-syllable adjective"
+        ],
+        "marks": 5,
+        "answers": [
+          "(a) Wind — (2) Blew cold gusts and storms fiercely",
+          "(b) Sun — (3) Stopped rain and warmed air gently",
+          "(c) Winter jacket — (4) Object in the strength contest",
+          "(d) faster — (5) Comparative form of one-syllable adjective",
+          "(e) most beautiful — (1) Superlative form of multi-syllable adjective"
+        ]
+      },
+      {
+        "id": "c5e-mat20",
+        "chapterId": "c5-e-u20",
+        "lessonId": "c5-e-u20-l1",
+        "left": [
+          "(a) Thirsty crow",
+          "(b) Open field",
+          "(c) Pebbles",
+          "(d) Brim of the jar",
+          "(e) Title & Ending"
+        ],
+        "right": [
+          "(1) Important parts of a complete story",
+          "(2) Main character looking for water",
+          "(3) Setting where the jar was found",
+          "(4) Dropped one by one to raise water",
+          "(5) Top edge reached by rising water"
+        ],
+        "marks": 5,
+        "answers": [
+          "(a) Thirsty crow — (2) Main character looking for water",
+          "(b) Open field — (3) Setting where the jar was found",
+          "(c) Pebbles — (4) Dropped one by one to raise water",
+          "(d) Brim of the jar — (5) Top edge reached by rising water",
+          "(e) Title & Ending — (1) Important parts of a complete story"
+        ]
+      }
+    ],
+    "shortQuestions": [
+      {
+        "id": "c5e-s1",
+        "chapterId": "c5-e-u1",
+        "lessonId": "c5-e-u1-l1",
+        "question": "Where did Rina and Omar meet Rupa and why did they go there?",
+        "answer": "They met at the public library where Rina and Omar went to read books.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s2",
+        "chapterId": "c5-e-u1",
+        "lessonId": "c5-e-u1-l1",
+        "question": "Which kinds of books do Rina, Omar and Rupa prefer?",
+        "answer": "Omar enjoys biographies of famous people, Rupa loves storybooks, and both Rina and Rupa like science fiction.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s3",
+        "chapterId": "c5-e-u1",
+        "lessonId": "c5-e-u1-l2",
+        "question": "When do our voices go up and when do they go down?",
+        "answer": "Our voices go up for greetings and Yes/No questions, and go down for statements and Wh-questions.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s4",
+        "chapterId": "c5-e-u2",
+        "lessonId": "c5-e-u2-l1",
+        "question": "Name four flowers and three tools used in Our School Garden.",
+        "answer": "Flowers: roses, sunflowers, jasmines and marigolds. Tools: spades, rakes and sickles.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s5",
+        "chapterId": "c5-e-u2",
+        "lessonId": "c5-e-u2-l1",
+        "question": "How do students take care of their school garden?",
+        "answer": "They water the plants, remove weeds regularly and add compost to keep the soil fertile.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s6",
+        "chapterId": "c5-e-u2",
+        "lessonId": "c5-e-u2-l2",
+        "question": "Give two examples of collective nouns from Unit 2.",
+        "answer": "A swarm of butterflies; a flock of birds (also a group of frogs, a set of gardening tools).",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s7",
+        "chapterId": "c5-e-u3",
+        "lessonId": "c5-e-u3-l1",
+        "question": "Why did Rayan request Erhan to speak softly?",
+        "answer": "Because Rayan’s little sister was sleeping in the next room.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s8",
+        "chapterId": "c5-e-u3",
+        "lessonId": "c5-e-u3-l1",
+        "question": "Where was the carrom board and why did they clean it?",
+        "answer": "It was near the bookshelf in the dark; they turned on the light and cleaned it because it was dirty.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s9",
+        "chapterId": "c5-e-u3",
+        "lessonId": "c5-e-u3-l2",
+        "question": "Write two imperative sentences from Unit 3.",
+        "answer": "1. Speak in a low voice. 2. Be quiet, please. / Don’t be noisy.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s10",
+        "chapterId": "c5-e-u4",
+        "lessonId": "c5-e-u4-l1",
+        "question": "How did Fatiha learn about her home district Kishoreganj?",
+        "answer": "With help from her grandfather, she learnt its naming story and gathered facts about the district.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s11",
+        "chapterId": "c5-e-u4",
+        "lessonId": "c5-e-u4-l1",
+        "question": "Name three tourist attractions and two famous writers from Kishoreganj.",
+        "answer": "Attractions: Solakia Eidgah, Shahidi Mosque, Fort of Isha Khan (Jangalbari). Writers: Chandrabati, Upendrakishore Roy, Sukumar Roy.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s12",
+        "chapterId": "c5-e-u4",
+        "lessonId": "c5-e-u4-l2",
+        "question": "When do we use capital letters in English writing?",
+        "answer": "At the beginning of sentences, for people’s names/titles, places/countries, days/months/holidays, and the pronoun \"I\".",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s13",
+        "chapterId": "c5-e-u5",
+        "lessonId": "c5-e-u5-l1",
+        "question": "Who can compete in the student council election and how many are competing?",
+        "answer": "Any student from class three to class five; seventeen candidates are competing for seven positions.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s14",
+        "chapterId": "c5-e-u5",
+        "lessonId": "c5-e-u5-l1",
+        "question": "What does candidate Sadia plan to do if she wins?",
+        "answer": "She will assist teachers to improve the school, keep the school clean, and help students with their needs.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s15",
+        "chapterId": "c5-e-u5",
+        "lessonId": "c5-e-u5-l2",
+        "question": "List four essential parts of a formal application to the Headteacher.",
+        "answer": "Date and recipient address, Subject, Salutation, Body, and Closing with student signature.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s16",
+        "chapterId": "c5-e-u6",
+        "lessonId": "c5-e-u6-l1",
+        "question": "Name four main islands of Indonesia mentioned by Intan.",
+        "answer": "Bali, Java, Sumatra and Kalimantan.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s17",
+        "chapterId": "c5-e-u6",
+        "lessonId": "c5-e-u6-l1",
+        "question": "What foods, arts and festivals did Intan describe in his email?",
+        "answer": "He mentioned traditional dances, music, the food nasi goreng, Eid-ul-Fitr and Independence Day.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s18",
+        "chapterId": "c5-e-u6",
+        "lessonId": "c5-e-u6-l2",
+        "question": "Why must we type the recipient address correctly before sending an email?",
+        "answer": "So the email reaches the exact right person when we press the Send button.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s19",
+        "chapterId": "c5-e-u7",
+        "lessonId": "c5-e-u7-l1",
+        "question": "Where is the Sundarbans situated and what status did UNESCO give it in 1997?",
+        "answer": "It is in southwestern Bangladesh (Khulna, Satkhira, Bagerhat) and became a UNESCO World Heritage Site in 1997.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s20",
+        "chapterId": "c5-e-u7",
+        "lessonId": "c5-e-u7-l1",
+        "question": "How does the Sundarbans protect Bangladesh and local people?",
+        "answer": "Mangrove roots stop coastal erosion, shield land from cyclones and tsunamis, and provide palm leaves, wood and honey.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s21",
+        "chapterId": "c5-e-u7",
+        "lessonId": "c5-e-u7-l1",
+        "question": "Name four animals living in the Sundarbans.",
+        "answer": "Royal Bengal Tiger, spotted deer, saltwater crocodile and Irrawaddy dolphins.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s22",
+        "chapterId": "c5-e-u8",
+        "lessonId": "c5-e-u8-l1",
+        "question": "Where did Farhana’s class go and who guided them?",
+        "answer": "They visited the Liberation War Museum at Agargaon, Dhaka, and were guided by Mr. Kamal.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s23",
+        "chapterId": "c5-e-u8",
+        "lessonId": "c5-e-u8-l1",
+        "question": "What war memories did they see inside the museum galleries?",
+        "answer": "Old war photographs, handwritten letters of freedom fighters, weapons and personal belongings of war heroes.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s24",
+        "chapterId": "c5-e-u8",
+        "lessonId": "c5-e-u8-l2",
+        "question": "Write in words: 10:15, 10:30, and 10:45.",
+        "answer": "10:15 = Quarter past ten; 10:30 = Half past ten; 10:45 = Quarter to eleven.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s25",
+        "chapterId": "c5-e-u9",
+        "lessonId": "c5-e-u9-l1",
+        "question": "Where and when were the girls’ and boys’ 100-metre races announced?",
+        "answer": "Girls at green flag (west) at 9:30 a.m.; boys at red flag (east) at 9:45 a.m.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s26",
+        "chapterId": "c5-e-u9",
+        "lessonId": "c5-e-u9-l2",
+        "question": "Which train did Nishat board, from which platform, and where was it bound?",
+        "answer": "Rangpur Express on Platform Number 2, bound for Dhaka.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s27",
+        "chapterId": "c5-e-u9",
+        "lessonId": "c5-e-u9-l2",
+        "question": "What metro train instructions did Rahat hear after Motijheel?",
+        "answer": "Bound for Uttara North, next station Bangladesh Secretariat, doors open on left, mind the gap and take belongings.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s28",
+        "chapterId": "c5-e-u10",
+        "lessonId": "c5-e-u10-l1",
+        "question": "What does the speaker see when high up in \"The Swing\"?",
+        "answer": "Wide view over the countryside with rivers, trees and cattle, plus the green garden and brown roof below.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s29",
+        "chapterId": "c5-e-u10",
+        "lessonId": "c5-e-u10-l1",
+        "question": "How does the speaker feel about swinging?",
+        "answer": "The speaker calls going up in a swing the pleasantest thing ever a child can do.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s30",
+        "chapterId": "c5-e-u10",
+        "lessonId": "c5-e-u10-l2",
+        "question": "List three rhyming pairs from \"The Swing\".",
+        "answer": "swing–thing, blue–do, wall–all, wide–countryside, brown–down.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s31",
+        "chapterId": "c5-e-u11",
+        "lessonId": "c5-e-u11-l1",
+        "question": "Write two ways Salma made polite requests to Mamun.",
+        "answer": "\"Excuse me. Do you have an extra pencil?\" and \"Can I also use your sharpener, please?\"",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s32",
+        "chapterId": "c5-e-u11",
+        "lessonId": "c5-e-u11-l1",
+        "question": "How did Mamun direct Salma to the City Library?",
+        "answer": "Go straight and turn left on College Road; it is next to the government college on her right.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s33",
+        "chapterId": "c5-e-u11",
+        "lessonId": "c5-e-u11-l2",
+        "question": "Name four prepositions of place taught in Unit 11.",
+        "answer": "behind, in front of, next to, opposite to, outside.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s34",
+        "chapterId": "c5-e-u12",
+        "lessonId": "c5-e-u12-l1",
+        "question": "Why did Mong advise Sarah not to eat chicken burgers every day?",
+        "answer": "Because eating burgers regularly can make us fat and sick.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s35",
+        "chapterId": "c5-e-u12",
+        "lessonId": "c5-e-u12-l1",
+        "question": "What healthy foods did Mong and Sarah discuss during tiffin time?",
+        "answer": "Bread, fresh banana with vitamins, noodles with sliced eggs and green vegetables, and fruits.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s36",
+        "chapterId": "c5-e-u12",
+        "lessonId": "c5-e-u12-l2",
+        "question": "Name two adverbs of frequency and two adverbs of manner from Unit 12.",
+        "answer": "Frequency: always, usually, regularly, sometimes. Manner: properly, slowly, hastily.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s37",
+        "chapterId": "c5-e-u13",
+        "lessonId": "c5-e-u13-l1",
+        "question": "How did the black tablet from Mr. Rakib change Naima and Masuk’s habits?",
+        "answer": "They stopped playing outdoors with Rana, became grumpy and angry, could not sleep at night, and felt sleepy by day.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s38",
+        "chapterId": "c5-e-u13",
+        "lessonId": "c5-e-u13-l1",
+        "question": "How did the twins restore happiness at home?",
+        "answer": "They promised not to use the tablet without parents’ permission, shared weekend stories, and played outside again.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s39",
+        "chapterId": "c5-e-u13",
+        "lessonId": "c5-e-u13-l2",
+        "question": "Form new words from \"happy\", \"agree\", \"appear\" using prefixes or suffixes.",
+        "answer": "happy -> unhappy / happiness; agree -> disagree / agreement; appear -> disappear / appearance.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s40",
+        "chapterId": "c5-e-u14",
+        "lessonId": "c5-e-u14-l1",
+        "question": "How do classmates and Ms. Anita help Lipi at school?",
+        "answer": "Classmates help her sit on the front bench and invite her to play; Ms. Anita sets her table to see the board clearly.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s41",
+        "chapterId": "c5-e-u14",
+        "lessonId": "c5-e-u14-l1",
+        "question": "Which competition did Lipi win and what prizes did she get?",
+        "answer": "She won the school chess competition and received a crest and a wooden chess set.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s42",
+        "chapterId": "c5-e-u14",
+        "lessonId": "c5-e-u14-l2",
+        "question": "Why does Lipi want to be a teacher?",
+        "answer": "Because Ms. Anita inspires her, and Lipi dreams of opening a school for local children.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s43",
+        "chapterId": "c5-e-u15",
+        "lessonId": "c5-e-u15-l1",
+        "question": "Who saw the petals drop and who saw the sunset flash on a bird?",
+        "answer": "The spider saw the petals drop from the rose; the fish saw the sunset flash on a bird.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s44",
+        "chapterId": "c5-e-u15",
+        "lessonId": "c5-e-u15-l1",
+        "question": "What did the sea pigeon, night owl and gray fox see?",
+        "answer": "Sea pigeon saw fog over the sea; night owl saw the first green light of the sun; gray fox saw moss on the stone.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s45",
+        "chapterId": "c5-e-u15",
+        "lessonId": "c5-e-u15-l2",
+        "question": "Write five rhyming pairs from \"The Secret Song\".",
+        "answer": "rose–knows, bird–heard, sea–me, sun–one, stone–alone.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s46",
+        "chapterId": "c5-e-u16",
+        "lessonId": "c5-e-u16-l1",
+        "question": "What things did the boy take from the Giving Tree during his life?",
+        "answer": "Leaves for crowns, apples for money, branches to build a house, trunk to build a boat, and her stump to rest.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s47",
+        "chapterId": "c5-e-u16",
+        "lessonId": "c5-e-u16-l1",
+        "question": "Could the tree still help the boy when it became an old stump? How?",
+        "answer": "Yes, she gladly gave the tired old man a quiet place to sit down and rest.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s48",
+        "chapterId": "c5-e-u16",
+        "lessonId": "c5-e-u16-l2",
+        "question": "Which Wh-words ask about reasons, places, time and possession?",
+        "answer": "Reasons: Why; Places: Where; Time: When; Possession: Whose.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s49",
+        "chapterId": "c5-e-u17",
+        "lessonId": "c5-e-u17-l1",
+        "question": "What are the main causes of air pollution mentioned in Unit 17?",
+        "answer": "Smoke, dust, chemicals and burning fossil fuels (coal, oil and natural gas) in factories, power plants and cars.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s50",
+        "chapterId": "c5-e-u17",
+        "lessonId": "c5-e-u17-l1",
+        "question": "How does air pollution harm our health and the Earth?",
+        "answer": "It causes asthma and bronchitis, drives global warming and harms the protective ozone layer.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s51",
+        "chapterId": "c5-e-u17",
+        "lessonId": "c5-e-u17-l2",
+        "question": "How do trees and bicycles help fight air pollution?",
+        "answer": "Trees absorb harmful gases and release oxygen; walking or cycling avoids burning fossil fuels.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s52",
+        "chapterId": "c5-e-u18",
+        "lessonId": "c5-e-u18-l1",
+        "question": "How did Adiba’s grandmother make the Nakshi Kantha?",
+        "answer": "She gathered colourful pieces of old sarees and spent many days stitching patterns of flowers and birds.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s53",
+        "chapterId": "c5-e-u18",
+        "lessonId": "c5-e-u18-l1",
+        "question": "Why was the Nakshi Kantha special to Adiba in New York?",
+        "answer": "Its stitch, colour and pattern told a story and symbolised her grandmother’s love and Bangladesh’s tradition.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s54",
+        "chapterId": "c5-e-u18",
+        "lessonId": "c5-e-u18-l2",
+        "question": "Write the past tense forms of: live, decide, begin, take, tell, feel.",
+        "answer": "lived, decided, began, took, told, felt.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s55",
+        "chapterId": "c5-e-u19",
+        "lessonId": "c5-e-u19-l1",
+        "question": "What happened when the Wind tried to remove the man’s winter jacket?",
+        "answer": "The wind turned rain into a storm, but the shivering man only zipped his jacket higher.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s56",
+        "chapterId": "c5-e-u19",
+        "lessonId": "c5-e-u19-l1",
+        "question": "How did the Sun succeed where the Wind failed?",
+        "answer": "The Sun stopped the rain, separated the clouds, and warmed the air until the sweating man took off his jacket.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s57",
+        "chapterId": "c5-e-u19",
+        "lessonId": "c5-e-u19-l2",
+        "question": "Write comparative and superlative forms for: close, happy, good, careful.",
+        "answer": "closer/closest; happier/happiest; better/best; more careful/most careful.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s58",
+        "chapterId": "c5-e-u20",
+        "lessonId": "c5-e-u20-l1",
+        "question": "How did the thirsty crow raise the water in the jar?",
+        "answer": "It dropped pebbles one by one with its beak until the water rose to the brim.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s59",
+        "chapterId": "c5-e-u20",
+        "lessonId": "c5-e-u20-l2",
+        "question": "List the six elements/questions used to plan a story on page 108.",
+        "answer": "Characters, Plot/Settings, Problems/Challenges, Solutions, Ending, and Story Title.",
+        "marks": 2
+      },
+      {
+        "id": "c5e-s60",
+        "chapterId": "c5-e-u20",
+        "lessonId": "c5-e-u20-l2",
+        "question": "Briefly describe the picture story of Activity 4.1 (p.110).",
+        "answer": "A kind boy frees a deer trapped in a net; later when lost in the forest, the deer family guides him safely home.",
+        "marks": 2
+      }
+    ],
+    "broadQuestions": [
+      {
+        "id": "c5e-b1",
+        "chapterId": "c5-e-u1",
+        "lessonId": "c5-e-u1-l1",
+        "question": "Write 5 sentences about how Rina, Omar and Rupa met at the Public Library.",
+        "answer": "1. Rina and Omar went to the public library to read books. 2. They saw a new girl named Rupa looking at books on the bookshelves. 3. Rupa told them her family had just moved to the neighbourhood. 4. Omar likes biographies, while Rina and Rupa both enjoy science fiction. 5. Since Rupa is waiting for her library card, they plan to meet there tomorrow after school.",
+        "marks": 5
+      },
+      {
+        "id": "c5e-b2",
+        "chapterId": "c5-e-u1",
+        "lessonId": "c5-e-u1-l2",
+        "question": "Write 5 sentences about why reading books in a library is helpful for students.",
+        "answer": "1. A library gives students a quiet and peaceful place to read. 2. We can find storybooks, biographies and science fiction on the bookshelves. 3. With a library card, students can borrow books to read at home. 4. Visiting the library helps us make new friends who love learning. 5. Regular reading builds good vocabulary and imagination.",
+        "marks": 5
+      },
+      {
+        "id": "c5e-b3",
+        "chapterId": "c5-e-u2",
+        "lessonId": "c5-e-u2-l1",
+        "question": "Write 5 sentences describing \"Our School Garden\" based on Unit 2.",
+        "answer": "1. Our school has a lovely garden enclosed by a fence in front of the big playground. 2. Beautiful flowers like roses, sunflowers, jasmines and marigolds bloom there. 3. A swarm of butterflies dances over the flowers, and a flock of birds sings on nearby trees. 4. Students work together using spades, rakes and sickles to clean the garden. 5. We water plants, remove weeds and add compost to keep the soil fertile.",
+        "marks": 5
+      },
+      {
+        "id": "c5e-b4",
+        "chapterId": "c5-e-u2",
+        "lessonId": "c5-e-u2-l2",
+        "question": "Following Exercise 4.4 (p.11), write 5 sentences about visiting a farm or garden using collective nouns.",
+        "answer": "1. A herd of cows is grazing in the green field beside our farm. 2. A flock of birds is sitting on the branches of a big mango tree. 3. We saw a swarm of butterflies flying joyfully over bright marigolds. 4. A group of students brought a set of gardening tools to plant saplings. 5. My mother carried a bunch of fresh flowers back home.",
+        "marks": 5
+      },
+      {
+        "id": "c5e-b5",
+        "chapterId": "c5-e-u3",
+        "lessonId": "c5-e-u3-l1",
+        "question": "Write 5 sentences summarizing the conversation between Erhan and Rayan in Unit 3.",
+        "answer": "1. Erhan went to play at Rayan’s house, where Rayan’s little sister was sleeping in the next room. 2. Rayan requested Erhan politely to be quiet and speak in a low voice. 3. When Erhan felt thirsty, Rayan brought him a glass of warm water. 4. They found the carrom board near the bookshelf and turned on the light. 5. After cleaning the dirty board together, they played carrom peacefully.",
+        "marks": 5
+      },
+      {
+        "id": "c5e-b6",
+        "chapterId": "c5-e-u3",
+        "lessonId": "c5-e-u3-l2",
+        "question": "Write 5 imperative sentences for your younger brother/friend based on Unit 3 Activity 4.1.",
+        "answer": "1. Be quiet, please, while I am studying. 2. Help me carry my school bag, please. 3. Clean the blackboard before the teacher arrives. 4. Let us play cricket together in the afternoon. 5. Do not go out in the heavy rain.",
+        "marks": 5
+      },
+      {
+        "id": "c5e-b7",
+        "chapterId": "c5-e-u4",
+        "lessonId": "c5-e-u4-l1",
+        "question": "Write a short composition of 5–6 sentences on \"My Home District: Kishoreganj\" following Unit 4.",
+        "answer": "1. Kishoreganj is one of the largest districts in northeastern Bangladesh with an area of 2,688 square kilometres. 2. It has 8 municipalities and 13 upazilas, and the Narasunda river flows right through the town. 3. Most lyrics of Maimansingha Gitika were composed in this culturally rich region. 4. It is home to Chandrabati, Upendrakishore Roy, Sukumar Roy and painter Zainul Abedin. 5. Solakia, the largest Eidgah, Shahidi Mosque and the Fort of Isha Khan in Jangalbari are famous attractions.",
+        "marks": 5
+      },
+      {
+        "id": "c5e-b8",
+        "chapterId": "c5-e-u4",
+        "lessonId": "c5-e-u4-l2",
+        "question": "Write 5 sentences describing the naming story and natural beauty of Kishoreganj.",
+        "answer": "1. Fatiha learnt from her grandfather that Kishoreganj was named after a landlord, Brojakishore or Nandakishore Pramanik. 2. He established a business centre called a \"ganj\" beside the Brahmaputra river. 3. Five rivers—Old Brahmaputra, Meghna, Kaalni, Suti and Narasunda—cross this district. 4. Wide haors, green fields and quiet rivers give the land rare beauty. 5. Many folk tales and palas grew around this scenic countryside.",
+        "marks": 5
+      },
+      {
+        "id": "c5e-b9",
+        "chapterId": "c5-e-u5",
+        "lessonId": "c5-e-u5-l2",
+        "question": "Write a formal application to your Headteacher for two days’ leave in advance (following p.28).",
+        "answer": "21 April 2026\nThe Headteacher\nRaipur Government Primary School, Lakshmipur\nSubject: Application for leave in advance.\nDear Sir,\nWith due respect, I state that I am Rashed Alam of Class Five, Roll 04. My mother is very sick and needs help taking medicines timely, so I need leave from 22 to 23 April 2026. Kindly grant me two days’ leave in advance.\nYours obediently,\nRashed Alam, Class Five, Section A, Roll 04.",
+        "marks": 5
+      },
+      {
+        "id": "c5e-b10",
+        "chapterId": "c5-e-u5",
+        "lessonId": "c5-e-u5-l2",
+        "question": "Imagine you are elected to the Student Council. Write 5 sentences in Simple Future Tense about your plans.",
+        "answer": "1. If elected to the student council, I will assist teachers to make our school better. 2. I will organize weekly clean-up teams to keep classrooms and yards spotless. 3. I will help younger students borrow books cleanly from the school library. 4. Our team will plant flowering plants around the school playground. 5. We will listen kindly to every classmate’s needs and ideas.",
+        "marks": 5
+      },
+      {
+        "id": "c5e-b11",
+        "chapterId": "c5-e-u6",
+        "lessonId": "c5-e-u6-l1",
+        "question": "Write 5 sentences summarizing what Intan wrote to Shahin about Indonesia.",
+        "answer": "1. Intan wrote an email from Jakarta, the capital of Indonesia, to his friend Shahin. 2. Indonesia is made up of more than 17,000 islands including Bali, Java, Sumatra and Kalimantan. 3. Bali is one of the world’s most famous sea beaches with warm and sunny weather. 4. The country is renowned for traditional dances, music and the dish nasi goreng. 5. People celebrate Eid-ul-Fitr and Independence Day with joy and invited Shahin to visit someday.",
+        "marks": 5
+      },
+      {
+        "id": "c5e-b12",
+        "chapterId": "c5-e-u6",
+        "lessonId": "c5-e-u6-l2",
+        "question": "Write a short email to your friend describing Pahela Baishakh or Eid-ul-Fitr in Bangladesh (Activity 4.1 p.34).",
+        "answer": "To: intan_jakarta@gmail.com\nSubject: Eid-ul-Fitr celebration in Bangladesh\nDear Intan,\nI am happy to write to you about Eid-ul-Fitr, our biggest joyful festival. People wear new clothes, attend Eid prayers in the morning, and visit relatives. We prepare sweet semai and tasty dishes to share with neighbours. I hope you will visit Bangladesh next Eid!\nYour friend,\nShahin",
+        "marks": 5
+      },
+      {
+        "id": "c5e-b13",
+        "chapterId": "c5-e-u7",
+        "lessonId": "c5-e-u7-l1",
+        "question": "Write 5 sentences explaining how the Sundarbans helps and protects Bangladesh.",
+        "answer": "1. The Sundarbans is a vast mangrove forest in Khulna, Satkhira and Bagerhat districts. 2. Its strong mangrove roots prevent big waves and coastal erosion. 3. It guards our country like a green shield against cyclones, tsunamis and tidal waves. 4. It gives a safe habitat to the Royal Bengal Tiger, spotted deer and Irrawaddy dolphins. 5. It also supplies palm leaves, wood and honey to local people for their livelihood.",
+        "marks": 5
+      },
+      {
+        "id": "c5e-b14",
+        "chapterId": "c5-e-u7",
+        "lessonId": "c5-e-u7-l2",
+        "question": "Retell the 5-sentence story of Suruj Mian during Cyclone Remal (Activity 3.1 p.37).",
+        "answer": "1. Suruj Mian lived in a small village near the Sundarbans. 2. On the night of Cyclone \"Remal\", it was stormy and rained heavily. 3. He felt very scared during that fierce night. 4. He feared that his house, cattle and everything would be washed away. 5. However, the thick mangrove trees of the Sundarbans shielded his village from the cyclone.",
+        "marks": 5
+      },
+      {
+        "id": "c5e-b15",
+        "chapterId": "c5-e-u8",
+        "lessonId": "c5-e-u8-l1",
+        "question": "Write 5–6 sentences describing a memorable field trip to the Liberation War Museum using a.m. and p.m.",
+        "answer": "1. Our Class Five visited the Liberation War Museum at Agargaon, Dhaka. 2. We started from school by bus at 9:00 a.m. and reached the museum at 10:00 a.m. 3. Guide Mr. Kamal welcomed us and showed a documentary on the bravery of freedom fighters. 4. At 10:30 a.m., we walked through galleries of war photos, letters and weapons. 5. We left at 12:30 p.m. and returned to school at 1:30 p.m. with unforgettable memories.",
+        "marks": 5
+      },
+      {
+        "id": "c5e-b16",
+        "chapterId": "c5-e-u8",
+        "lessonId": "c5-e-u8-l2",
+        "question": "Write 5 rules of telling time in English (use a.m., p.m., half past, quarter past, quarter to).",
+        "answer": "1. Hours from 12 midnight to 11:59 midday are written as a.m., while 12 noon to 11:59 night are p.m. 2. Sixty minutes make an hour and thirty minutes make half an hour. 3. We read 10:15 as \"quarter past ten\" and 10:30 as \"half past ten\". 4. When fifteen minutes remain before eleven (10:45), we say \"quarter to eleven\". 5. Using exact time helps us catch trains, join school events and plan trips.",
+        "marks": 5
+      },
+      {
+        "id": "c5e-b17",
+        "chapterId": "c5-e-u9",
+        "lessonId": "c5-e-u9-l2",
+        "question": "Write a short school notice inviting writings for the Class Five Wall Magazine (Activity 4.1 p.51).",
+        "answer": "NOTICE — CLASS FIVE WALL MAGAZINE\nAll students of Class Five are invited to submit original short stories, rhymes, poems and jokes (within 100 words each) for our upcoming wall magazine. Write neatly on clean paper with your name and roll number. Submit your writings to the class captain by 15 May 2026.",
+        "marks": 5
+      },
+      {
+        "id": "c5e-b18",
+        "chapterId": "c5-e-u9",
+        "lessonId": "c5-e-u9-l1",
+        "question": "Write 5 sentences summarizing Sumon’s Annual Sports Day announcement.",
+        "answer": "1. Sumon’s school held its Annual Sports Day on a brightly decorated field. 2. Over the loudspeaker, teachers announced schedules and flag areas clearly. 3. Girls in the 100m race gathered at the green flag on the west side for 9:30 a.m., and boys at the red flag on the east for 9:45 a.m. 4. For tennis ball throw, boys reported at the blue flag (south) at 10:15 a.m. and girls at the yellow flag (north) at 10:30 a.m. 5. Cub-scout volunteers guided every student safely throughout the events.",
+        "marks": 5
+      },
+      {
+        "id": "c5e-b19",
+        "chapterId": "c5-e-u10",
+        "lessonId": "c5-e-u10-l1",
+        "question": "Write 5 sentences explaining what happens in Robert Louis Stevenson’s poem \"The Swing\".",
+        "answer": "1. In \"The Swing\", a joyful child describes flying up and down on a garden swing. 2. The speaker thinks swinging up into the blue sky is the pleasantest thing a child can do. 3. When soaring over the garden wall, the child sees rivers, trees and cattle across the countryside. 4. Looking downward, the child sees the green garden and the brown roof of the house. 5. The gentle rhythm of flying up and down brings pure delight and freedom.",
+        "marks": 5
+      },
+      {
+        "id": "c5e-b20",
+        "chapterId": "c5-e-u10",
+        "lessonId": "c5-e-u10-l2",
+        "question": "Write 5 sentences about your own experience riding a swing in nature.",
+        "answer": "1. We have a sturdy wooden swing tied to a large mango tree behind our school. 2. When I sit on the swing during break time, the cool breeze touches my face. 3. Going high up lets me look over the playground fence and green paddy fields. 4. Looking down, I see classmates cheering and butterflies hovering near flowers. 5. Swinging makes me feel happy, energetic and free like a bird.",
+        "marks": 5
+      },
+      {
+        "id": "c5e-b21",
+        "chapterId": "c5-e-u11",
+        "lessonId": "c5-e-u11-l2",
+        "question": "Following Map Activity 4.3 (p.60), tell Jenny how to walk from \"Start journey\" to the English Language Club.",
+        "answer": "To reach the English Language Club from your starting point, first walk straight ahead along the main road past the Post Office on your right and Train Station on your left. Turn right at the junction beside the Bank and Masjid. Continue straight along that road passing the Library on your left, and you will find the English Language Club next to it on the left side.",
+        "marks": 5
+      },
+      {
+        "id": "c5e-b22",
+        "chapterId": "c5-e-u11",
+        "lessonId": "c5-e-u11-l1",
+        "question": "Write 5 polite request-and-response pairs for daily classroom situations (Activity 3.1.1 p.58).",
+        "answer": "1. A: Could you give me a glass of water, please? B: Sure, here you go. 2. A: Would you please open the door? B: Yes, of course. 3. A: Can you close the window, please? B: Certainly! 4. A: May I play with your toy? B: Sorry, it is broken right now. 5. A: Could you give me your phone number? B: Sure, let me write it down.",
+        "marks": 5
+      },
+      {
+        "id": "c5e-b23",
+        "chapterId": "c5-e-u12",
+        "lessonId": "c5-e-u12-l2",
+        "question": "Write a short letter to your cousin Mamun advising him to eat healthy foods instead of junk food (Activity 4.1 p.68).",
+        "answer": "10 October 2026\nDear Mamun,\nI heard you often fall sick because you love eating burgers and sugary snacks. Fresh fruits, green leafy vegetables, eggs and milk give vitamins and keep us strong. You should avoid junk food and must always drink pure water. Remember to eat slowly so your food digests properly.\nYour cousin,\nNusair",
+        "marks": 5
+      },
+      {
+        "id": "c5e-b24",
+        "chapterId": "c5-e-u12",
+        "lessonId": "c5-e-u12-l1",
+        "question": "Write 5 rules for healthy eating habits based on Unit 12.",
+        "answer": "1. Always include fresh fruits and leafy vegetables in daily meals. 2. Avoid eating chicken burgers, sweet cakes and sugary drinks too often. 3. Always wash fruits and vegetables properly before cooking or eating. 4. Drink plenty of clean, pure water every day. 5. Take your time at meals and chew food slowly to avoid digestion problems.",
+        "marks": 5
+      },
+      {
+        "id": "c5e-b25",
+        "chapterId": "c5-e-u13",
+        "lessonId": "c5-e-u13-l1",
+        "question": "Write a short paragraph of 5–6 sentences on \"Why Students Should Limit Screen Time\" based on Unit 13.",
+        "answer": "1. Using tablets or smartphones for too long harms children’s sleep and health. 2. Like Naima and Masuk, excessive screen time makes students tired, grumpy and unable to sleep at night. 3. Spending hours indoors watching videos keeps children away from outdoor games and friends. 4. Students should never use digital screens without their parents’ permission. 5. Playing football or badminton and sharing family stories create true happiness.",
+        "marks": 5
+      },
+      {
+        "id": "c5e-b26",
+        "chapterId": "c5-e-u13",
+        "lessonId": "c5-e-u13-l2",
+        "question": "Write 5 sentences showing how prefixes and suffixes form new words from Unit 13.",
+        "answer": "1. Adding prefix \"un-\" to \"happy\" forms \"unhappy\", meaning sad. 2. Adding suffix \"-ness\" to \"happy\" makes the noun \"happiness\". 3. The prefix \"dis-\" turns \"agree\" into \"disagree\", meaning have a different view. 4. Suffix \"-ful\" added to \"help\" makes \"helpful\", showing someone who helps others. 5. Suffix \"-ly\" changes \"quick\" into the adverb \"quickly\".",
+        "marks": 5
+      },
+      {
+        "id": "c5e-b27",
+        "chapterId": "c5-e-u14",
+        "lessonId": "c5-e-u14-l1",
+        "question": "Write 5–6 sentences about Lipi, \"The Champion Girl\", and how she inspires us.",
+        "answer": "1. Lipi lives in a village and uses a wheelchair to move because she cannot walk. 2. With kind support from her mother, classmates and teacher Ms. Anita, she attends school happily. 3. While others play outside, Lipi enjoys drawing, listening to stories and playing chess. 4. Staying focused and calm, she won the school chess competition and received a crest and wooden chess set. 5. Inspired by Ms. Anita, Lipi dreams of becoming a teacher and opening a school for local children.",
+        "marks": 5
+      },
+      {
+        "id": "c5e-b28",
+        "chapterId": "c5-e-u14",
+        "lessonId": "c5-e-u14-l2",
+        "question": "Write 5 sentences on how we should help classmates with special needs at school (Activity 4.2 p.78).",
+        "answer": "1. We should greet classmates with special needs warmly and invite them into every activity. 2. Like Lipi’s classmates, we can help friends using wheelchairs move smoothly and sit in the front bench. 3. We should speak clearly and patiently for friends who have trouble hearing or seeing. 4. Never tease anyone; instead share notes and explain lessons kindly. 5. Everyone deserves equal respect and friendship at school.",
+        "marks": 5
+      },
+      {
+        "id": "c5e-b29",
+        "chapterId": "c5-e-u15",
+        "lessonId": "c5-e-u15-l1",
+        "question": "Write 5 sentences describing the five quiet moments in nature from \"The Secret Song\".",
+        "answer": "1. Margaret Wise Brown’s poem shows how quiet creatures observe hidden wonders of nature. 2. First, the spider watches the delicate petals drop from a rose. 3. Second, the fish sees the evening sunset flash gently on a passing bird. 4. Third, the sea pigeon notices thick fog rolling over the wide sea. 5. Finally, the night owl sees the first green sunlight and the gray fox watches moss creep over a stone.",
+        "marks": 5
+      },
+      {
+        "id": "c5e-b30",
+        "chapterId": "c5-e-u15",
+        "lessonId": "c5-e-u15-l2",
+        "question": "Make 5 meaningful sentences using the vocabulary from Activity 4.1 (p.81): petals, sunset, fog, sea, gray.",
+        "answer": "1. Petals: Red rose petals fell softly onto the grass. 2. Sunset: The golden sunset looked peaceful over the river. 3. Fog: Thick winter fog covered the open sea early in the morning. 4. Sea: Big waves rolled across the deep blue sea. 5. Gray: A small gray fox walked quietly beside the old stone.",
+        "marks": 5
+      },
+      {
+        "id": "c5e-b31",
+        "chapterId": "c5-e-u16",
+        "lessonId": "c5-e-u16-l1",
+        "question": "Summarize the moral story \"The Giving Tree\" in 5–6 sentences.",
+        "answer": "1. Once a loving tree shared leaves, shade and branches with a playful little boy. 2. As he grew up and wanted money, she gladly let him take and sell her apples. 3. Later, she allowed him to cut her branches to build a house to keep warm. 4. Even later, she sacrificed her trunk so the sad man could build a boat and sail away. 5. Years later, as only an old stump, she happily gave the tired old man a quiet seat to rest.",
+        "marks": 5
+      },
+      {
+        "id": "c5e-b32",
+        "chapterId": "c5-e-u16",
+        "lessonId": "c5-e-u16-l2",
+        "question": "Write 5 sentences on what we learn from \"The Giving Tree\" about caring for nature.",
+        "answer": "1. Trees selflessly give us shade, fruits, wood, oxygen and shelter throughout our lives. 2. Unlike the careless boy who took everything without giving back, we must show gratitude to nature. 3. Cutting down trees carelessly leaves our environment bare and lonely. 4. Whenever we use timber, we must plant and nurture new saplings right away. 5. Protecting trees keeps both people and wildlife happy for future generations.",
+        "marks": 5
+      },
+      {
+        "id": "c5e-b33",
+        "chapterId": "c5-e-u17",
+        "lessonId": "c5-e-u17-l1",
+        "question": "Write a paragraph of 5–6 sentences on \"Air Pollution and How to Reduce It\" based on Unit 17.",
+        "answer": "1. Air is essential for all living beings, yet smoke, dust and chemicals pollute it badly. 2. Burning fossil fuels like coal, oil and natural gas in cars and factories releases toxic gases. 3. Polluted air causes diseases such as asthma, drives global warming and harms the ozone layer. 4. Planting trees helps clean the air because trees absorb harmful gases and release fresh oxygen. 5. Walking or riding bicycles for short distances helps every citizen protect our shared air.",
+        "marks": 5
+      },
+      {
+        "id": "c5e-b34",
+        "chapterId": "c5-e-u17",
+        "lessonId": "c5-e-u17-l2",
+        "question": "Write a short 5-sentence diary entry imagining you are a city tree affected by air pollution (Activity 4.1 p.95).",
+        "answer": "Date: 27 September 2026.\nToday was another tough day standing beside the busy city road. All day, black smoke and thick dust from cars coated my green leaves and made the air hard to breathe. My branches felt tired, yet I kept filtering out harmful pollutants and releasing clean oxygen for people passing by. How happy I would feel if children planted more friends beside me and rode bicycles instead!",
+        "marks": 5
+      },
+      {
+        "id": "c5e-b35",
+        "chapterId": "c5-e-u18",
+        "lessonId": "c5-e-u18-l1",
+        "question": "Write 5–6 sentences about Adiba’s Nakshi Kantha based on Unit 18.",
+        "answer": "1. Adiba moved from Bangladesh to New York with her parents when she was in Class Five. 2. Missing her dear granddaughter, Adiba’s village grandmother sewed a special Nakshi Kantha for her birthday. 3. She gathered colourful pieces of old sarees and spent many days stitching flowers and birds on the quilt. 4. Before Adiba’s birthday, the handmade quilt arrived and filled her heart with joy. 5. Wrapping herself in the cozy Kantha reminded Adiba of her grandmother’s love and Bangladesh’s rich heritage.",
+        "marks": 5
+      },
+      {
+        "id": "c5e-b36",
+        "chapterId": "c5-e-u18",
+        "lessonId": "c5-e-u18-l2",
+        "question": "Write 5 sentences describing a cultural craft of Bangladesh in Simple Past Tense.",
+        "answer": "1. Last winter, I visited my grandmother’s village and watched women stitch Nakshi Kanthas. 2. They collected soft old sarees and colourful threads. 3. With patient care, they drew patterns of lotuses, leaves and birds on the cloth. 4. Grandmother finished a bright quilt in two weeks and gifted it to me. 5. I wrapped myself in the warm quilt and cherished our rural craft heritage.",
+        "marks": 5
+      },
+      {
+        "id": "c5e-b37",
+        "chapterId": "c5-e-u19",
+        "lessonId": "c5-e-u19-l1",
+        "question": "Retell the story \"The Wind and the Sun\" in 5–6 sentences.",
+        "answer": "1. The Wind and the Sun argued over who was stronger and started a contest over a man wearing a winter jacket. 2. Whoever could make the man remove his jacket first would win. 3. The Wind blew fiercely and caused a stormy rain, but the shivering man only zipped his jacket tighter. 4. Next, the Sun stopped the storm, separated the clouds, and shone gently upon the traveller. 5. Soon the man grew warm, began to sweat, happily removed his jacket, and rested under a tree—proving kindness wins.",
+        "marks": 5
+      },
+      {
+        "id": "c5e-b38",
+        "chapterId": "c5-e-u19",
+        "lessonId": "c5-e-u19-l2",
+        "question": "Following Exercise 4.1 (p.105), write 6 sentences comparing people/things using fast/faster/fastest and warm/warmer/warmest.",
+        "answer": "1. A bicycle is fast. 2. A bus runs faster than a bicycle. 3. An aeroplane is the fastest vehicle of all. 4. Early morning sunlight is warm. 5. Midday sunshine feels warmer than morning light. 6. Summer afternoon is the warmest time of the year.",
+        "marks": 5
+      },
+      {
+        "id": "c5e-b39",
+        "chapterId": "c5-e-u20",
+        "lessonId": "c5-e-u20-l1",
+        "question": "Write the story \"The Crow and the Jar\" in 5–6 clear sentences with a suitable moral.",
+        "answer": "The Crow and the Jar\nOne hot day, a tired and thirsty crow searched everywhere for water and spotted a jar. The water lay far at the bottom, out of reach of its beak. Seeing small pebbles nearby, the clever crow picked them up one by one and dropped them into the jar. Slowly, the water rose to the brim. The crow drank happily and flew away, proving that patience and intelligence overcome hardship.",
+        "marks": 5
+      },
+      {
+        "id": "c5e-b40",
+        "chapterId": "c5-e-u20",
+        "lessonId": "c5-e-u20-l2",
+        "question": "Write the story shown in pictures on page 110 (Activity 4.1): \"Kindness Rewarded / The Boy and the Deer\".",
+        "answer": "The Boy and the Rescued Deer\nOne day a kind village boy found a spotted deer trapped in a hunter’s net inside a forest. He carefully untied the ropes and set the frightened deer free. Later, the boy lost his way at a fork in the forest paths. Suddenly, the rescued deer and its parent appeared and gently guided the boy right back to his village edge before returning safely to the woods.",
+        "marks": 5
       }
     ],
     "poemCompletion": [
       {
         "id": "c5e-pc1",
         "chapterId": "c5-e-u10",
-        "title": "The Swing (Robert Louis Stevenson)",
-        "prompt": "Complete the first four lines of 'The Swing':",
+        "lessonId": "c5-e-u10-l1",
+        "title": "The Swing",
+        "poet": "Robert Louis Stevenson",
+        "prompt": "Write the first eight lines of the poem \"The Swing\" accurately with punctuation:",
         "lines": [
           "How do you like to go up in a swing,",
           "Up in the air so blue?",
           "Oh, I do think it the pleasantest thing",
-          "Ever a child can do!"
+          "Ever a child can do!",
+          "Up in the air and over the wall,",
+          "Till I can see so wide,",
+          "Rivers and trees and cattle and all",
+          "Over the countryside—"
         ],
-        "marks": 4
+        "marks": 5
       },
       {
         "id": "c5e-pc2",
-        "chapterId": "c5-e-u15",
-        "title": "The Secret Song (Margaret Wise Brown)",
-        "prompt": "Write the first stanza of 'The Secret Song':",
+        "chapterId": "c5-e-u10",
+        "lessonId": "c5-e-u10-l2",
+        "title": "The Swing (Stanzas 2 & 3)",
+        "poet": "Robert Louis Stevenson",
+        "prompt": "Write the second and third stanzas (8 lines) of the poem \"The Swing\":",
         "lines": [
-          "Who saw the petals",
-          "drop from the rose?",
-          "I, said the spider,",
-          "But nobody knows."
+          "Up in the air and over the wall,",
+          "Till I can see so wide,",
+          "Rivers and trees and cattle and all",
+          "Over the countryside—",
+          "Till I look down on the garden green,",
+          "Down on the roof so brown—",
+          "Up in the air I go flying again,",
+          "Up in the air and down!"
         ],
-        "marks": 4
+        "marks": 5
       },
       {
         "id": "c5e-pc3",
         "chapterId": "c5-e-u15",
-        "title": "The Secret Song (Stanza 2)",
-        "prompt": "Write the second stanza of 'The Secret Song':",
+        "lessonId": "c5-e-u15-l1",
+        "title": "The Secret Song",
+        "poet": "Margaret Wise Brown",
+        "prompt": "Write the first two stanzas (8 lines) of the poem \"The Secret Song\":",
         "lines": [
+          "Who saw the petals",
+          "drop from the rose?",
+          "I, said the spider,",
+          "But nobody knows.",
           "Who saw the sunset",
           "flash on a bird?",
           "I, said the fish,",
           "But nobody heard."
         ],
-        "marks": 4
+        "marks": 5
+      },
+      {
+        "id": "c5e-pc4",
+        "chapterId": "c5-e-u15",
+        "lessonId": "c5-e-u15-l2",
+        "title": "The Secret Song (Stanzas 3 & 4)",
+        "poet": "Margaret Wise Brown",
+        "prompt": "Write the third and fourth stanzas (8 lines) of the poem \"The Secret Song\":",
+        "lines": [
+          "Who saw the fog",
+          "come over the sea?",
+          "I, said the sea pigeon,",
+          "Only me.",
+          "Who saw the first",
+          "green light of the sun?",
+          "I, said the night owl,",
+          "The only one."
+        ],
+        "marks": 5
       }
     ],
-    "punctuation": [
+    "dialogue": [
       {
-        "id": "c5e-pn1",
+        "id": "c5e-dl1",
         "chapterId": "c5-e-u1",
         "lessonId": "c5-e-u1-l1",
-        "unpunctuated": "hello my name is rina are you new here",
-        "punctuated": "\"Hello! My name is Rina. Are you new here?\"",
-        "marks": 2
+        "context": "Complete the dialogue at the Public Library between Rina, Omar and Rupa (Unit 1):",
+        "conversation": [
+          {
+            "speaker": "Rina",
+            "text": "Hello! My name is Rina. Are you new here?"
+          },
+          {
+            "speaker": "Rupa",
+            "text": "Hi! I'm Rupa. My family has just moved to this neighbourhood."
+          },
+          {
+            "speaker": "Omar",
+            "text": "What kind of books do you like to read, Rupa?",
+            "isBlank": true
+          },
+          {
+            "speaker": "Rupa",
+            "text": "I love to read storybooks and science fiction. See you tomorrow!"
+          }
+        ],
+        "marks": 5
       },
       {
-        "id": "c5e-pn2",
-        "chapterId": "c5-e-u3",
-        "lessonId": "c5-e-u3-l1",
-        "unpunctuated": "erhan be quiet please my little sister is sleeping",
-        "punctuated": "\"Erhan, be quiet, please! My little sister is sleeping.\"",
-        "marks": 2
-      },
-      {
-        "id": "c5e-pn3",
-        "chapterId": "c5-e-u4",
-        "lessonId": "c5-e-u4-l1",
-        "unpunctuated": "zainul abedin chandrabati and sukumar roy came from kishoreganj",
-        "punctuated": "Zainul Abedin, Chandrabati, and Sukumar Roy came from Kishoreganj.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-pn4",
-        "chapterId": "c5-e-u6",
-        "lessonId": "c5-e-u6-l1",
-        "unpunctuated": "i live in jakarta the capital city of indonesia",
-        "punctuated": "I live in Jakarta, the capital city of Indonesia.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-pn5",
-        "chapterId": "c5-e-u8",
-        "lessonId": "c5-e-u8-l1",
-        "unpunctuated": "farhana and rabeya went to the liberation war museum at agargaon dhaka",
-        "punctuated": "Farhana and Rabeya went to the Liberation War Museum at Agargaon, Dhaka.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-pn6",
-        "chapterId": "c5-e-u11",
-        "lessonId": "c5-e-u11-l1",
-        "unpunctuated": "sure salma here you are",
-        "punctuated": "\"Sure, Salma. Here you are.\"",
-        "marks": 2
-      },
-      {
-        "id": "c5e-pn7",
-        "chapterId": "c5-e-u14",
-        "lessonId": "c5-e-u14-l1",
-        "unpunctuated": "ms anita congratulated lipi for winning chess",
-        "punctuated": "Ms. Anita congratulated Lipi for winning chess.",
-        "marks": 2
-      },
-      {
-        "id": "c5e-pn8",
-        "chapterId": "c5-e-u19",
-        "lessonId": "c5-e-u19-l1",
-        "unpunctuated": "im the most powerful said the wind",
-        "punctuated": "\"I am the most powerful!\" said the wind.",
-        "marks": 2
-      }
-    ],
-    "whQuestions": [
-      {
-        "id": "c5e-wh1",
-        "chapterId": "c5-e-u1",
-        "lessonId": "c5-e-u1-l1",
-        "statement": "Rina and Omar are in the public library.",
-        "underlined": "in the public library",
-        "expectedQuestion": "Where are Rina and Omar?",
-        "marks": 1
-      },
-      {
-        "id": "c5e-wh2",
+        "id": "c5e-dl2",
         "chapterId": "c5-e-u2",
         "lessonId": "c5-e-u2-l1",
-        "statement": "Students add compost to make the soil fertile.",
-        "underlined": "to make the soil fertile",
-        "expectedQuestion": "Why do students add compost?",
-        "marks": 1
+        "context": "Complete the conversation between two classmates planning to clean the School Garden (Unit 2):",
+        "conversation": [
+          {
+            "speaker": "Jeba",
+            "text": "Rayan, look at the weeds growing near the marigold plants!"
+          },
+          {
+            "speaker": "Rayan",
+            "text": "Yes! Today is our turn to clean the garden. What tools should we bring?",
+            "isBlank": true
+          },
+          {
+            "speaker": "Jeba",
+            "text": "Let us fetch the set of spades, rakes and sickles, plus some compost."
+          },
+          {
+            "speaker": "Rayan",
+            "text": "Great idea! That will keep the soil fertile and help the flowers bloom.",
+            "isBlank": true
+          }
+        ],
+        "marks": 5
       },
       {
-        "id": "c5e-wh3",
+        "id": "c5e-dl3",
         "chapterId": "c5-e-u3",
         "lessonId": "c5-e-u3-l1",
-        "statement": "Rayan's little sister is sleeping in the next room.",
-        "underlined": "sleeping",
-        "expectedQuestion": "What is Rayan's little sister doing?",
-        "marks": 1
+        "context": "Complete the dialogue between Erhan and Rayan playing quietly at home (Unit 3):",
+        "conversation": [
+          {
+            "speaker": "Erhan",
+            "text": "Hello, Rayan! Are you there? Let us play carrom!"
+          },
+          {
+            "speaker": "Rayan",
+            "text": "Erhan, be quiet, please! My little sister is sleeping in the next room.",
+            "isBlank": true
+          },
+          {
+            "speaker": "Erhan",
+            "text": "Oh, sorry. I did not mean to be loud. Could I have a glass of water, please?"
+          },
+          {
+            "speaker": "Rayan",
+            "text": "Sure, here is some warm water. Now let us clean the board and play softly.",
+            "isBlank": true
+          }
+        ],
+        "marks": 5
       },
       {
-        "id": "c5e-wh4",
+        "id": "c5e-dl4",
         "chapterId": "c5-e-u4",
         "lessonId": "c5-e-u4-l1",
-        "statement": "The river Narasunda flows through Kishoreganj town.",
-        "underlined": "The river Narasunda",
-        "expectedQuestion": "Which river flows through Kishoreganj town?",
-        "marks": 1
+        "context": "Complete the dialogue between Fatiha and her Grandfather about Kishoreganj (Unit 4):",
+        "conversation": [
+          {
+            "speaker": "Fatiha",
+            "text": "Hello, grandpa. Are you free to talk now? How did our district get named Kishoreganj?"
+          },
+          {
+            "speaker": "Grandfather",
+            "text": "Well, a landlord named Brojakishore Pramanik set up a business centre or ganj here.",
+            "isBlank": true
+          },
+          {
+            "speaker": "Fatiha",
+            "text": "That's really interesting! Can I read books to learn more about Kishoreganj?"
+          },
+          {
+            "speaker": "Grandfather",
+            "text": "Oh, sure! We will also look up Solakia, the Narasunda river and Zainul Abedin.",
+            "isBlank": true
+          }
+        ],
+        "marks": 5
       },
       {
-        "id": "c5e-wh5",
+        "id": "c5e-dl5",
         "chapterId": "c5-e-u5",
         "lessonId": "c5-e-u5-l1",
-        "statement": "Today is the student council election.",
-        "underlined": "the student council election",
-        "expectedQuestion": "What is happening at school today?",
-        "marks": 1
+        "context": "Complete the interview between the TV Reporter and candidate Sadia (Unit 5):",
+        "conversation": [
+          {
+            "speaker": "Reporter",
+            "text": "Hello, Sadia. Seventeen students are competing for seven council positions. What will you do if you win?"
+          },
+          {
+            "speaker": "Sadia",
+            "text": "I will assist the teachers to make our school better and help students with their needs.",
+            "isBlank": true
+          },
+          {
+            "speaker": "Reporter",
+            "text": "Will you also keep the classrooms and playground tidy?"
+          },
+          {
+            "speaker": "Sadia",
+            "text": "Yes, I will certainly try my best to keep the whole school clean!",
+            "isBlank": true
+          }
+        ],
+        "marks": 5
       },
       {
-        "id": "c5e-wh6",
+        "id": "c5e-dl6",
         "chapterId": "c5-e-u6",
         "lessonId": "c5-e-u6-l1",
-        "statement": "Intan lives in Jakarta.",
-        "underlined": "in Jakarta",
-        "expectedQuestion": "Where does Intan live?",
-        "marks": 1
+        "context": "Complete the dialogue between Shahin and his friend talking about Intan’s email (Unit 6):",
+        "conversation": [
+          {
+            "speaker": "Friend",
+            "text": "Shahin, who sent you that interesting email from abroad today?"
+          },
+          {
+            "speaker": "Shahin",
+            "text": "My friend Intan sent it from Jakarta, the capital city of Indonesia.",
+            "isBlank": true
+          },
+          {
+            "speaker": "Friend",
+            "text": "What did Intan write about Indonesian beaches and food?"
+          },
+          {
+            "speaker": "Shahin",
+            "text": "He wrote about sunny Bali, over 17,000 islands and tasty fried rice called nasi goreng.",
+            "isBlank": true
+          }
+        ],
+        "marks": 5
       },
       {
-        "id": "c5e-wh7",
+        "id": "c5e-dl7",
         "chapterId": "c5-e-u7",
         "lessonId": "c5-e-u7-l1",
-        "statement": "The Sundarbans is in the southwestern part of Bangladesh.",
-        "underlined": "in the southwestern part",
-        "expectedQuestion": "Where is the Sundarbans located?",
-        "marks": 1
+        "context": "Complete the dialogue between two students discussing the Sundarbans (Unit 7):",
+        "conversation": [
+          {
+            "speaker": "Student A",
+            "text": "Why is the Sundarbans so important for the southwestern coast of Bangladesh?"
+          },
+          {
+            "speaker": "Student B",
+            "text": "Strong mangrove roots prevent coastal erosion and shield us from cyclones and tsunamis.",
+            "isBlank": true
+          },
+          {
+            "speaker": "Student A",
+            "text": "What rare animals live there?"
+          },
+          {
+            "speaker": "Student B",
+            "text": "The Royal Bengal Tiger, spotted deer, saltwater crocodiles and Irrawaddy dolphins.",
+            "isBlank": true
+          }
+        ],
+        "marks": 5
       },
       {
-        "id": "c5e-wh8",
+        "id": "c5e-dl8",
         "chapterId": "c5-e-u8",
         "lessonId": "c5-e-u8-l1",
-        "statement": "They reached the museum at 10 a.m.",
-        "underlined": "at 10 a.m.",
-        "expectedQuestion": "When did they reach the museum?",
-        "marks": 1
+        "context": "Complete the conversation between Farhana and her mother after the museum field trip (Unit 8):",
+        "conversation": [
+          {
+            "speaker": "Mother",
+            "text": "Welcome home, Farhana! When did your bus reach the Liberation War Museum?"
+          },
+          {
+            "speaker": "Farhana",
+            "text": "We started at 9 a.m. and reached Agargaon at 10 a.m., where guide Mr. Kamal greeted us.",
+            "isBlank": true
+          },
+          {
+            "speaker": "Mother",
+            "text": "What did you enjoy seeing most inside the galleries?"
+          },
+          {
+            "speaker": "Farhana",
+            "text": "We watched a short documentary and saw handwritten letters and photos of brave freedom fighters.",
+            "isBlank": true
+          }
+        ],
+        "marks": 5
       },
       {
-        "id": "c5e-wh9",
+        "id": "c5e-dl9",
+        "chapterId": "c5-e-u9",
+        "lessonId": "c5-e-u9-l2",
+        "context": "Complete the dialogue between Nishat and a station attendant (Unit 9):",
+        "conversation": [
+          {
+            "speaker": "Nishat",
+            "text": "Excuse me, did the loudspeaker announce the Rangpur Express to Dhaka?"
+          },
+          {
+            "speaker": "Attendant",
+            "text": "Yes, the Rangpur Express is ready for boarding on Platform Number 2.",
+            "isBlank": true
+          },
+          {
+            "speaker": "Nishat",
+            "text": "Thank you! How much time is left before departure?"
+          },
+          {
+            "speaker": "Attendant",
+            "text": "It is scheduled to depart in 15 minutes. Have a pleasant journey!",
+            "isBlank": true
+          }
+        ],
+        "marks": 5
+      },
+      {
+        "id": "c5e-dl10",
+        "chapterId": "c5-e-u10",
+        "lessonId": "c5-e-u10-l1",
+        "context": "Complete the dialogue between two friends sharing feelings after reading \"The Swing\" (Unit 10):",
+        "conversation": [
+          {
+            "speaker": "Friend A",
+            "text": "Who wrote the lovely poem \"The Swing\" in Unit 10?"
+          },
+          {
+            "speaker": "Friend B",
+            "text": "Robert Louis Stevenson wrote it. He calls swinging the pleasantest thing a child can do.",
+            "isBlank": true
+          },
+          {
+            "speaker": "Friend A",
+            "text": "What can the child see from up in the blue air?"
+          },
+          {
+            "speaker": "Friend B",
+            "text": "Rivers, trees and cattle over the countryside, plus the green garden and brown roof below.",
+            "isBlank": true
+          }
+        ],
+        "marks": 5
+      },
+      {
+        "id": "c5e-dl11",
         "chapterId": "c5-e-u11",
         "lessonId": "c5-e-u11-l1",
-        "statement": "Salma requested Mamun for an extra pencil.",
-        "underlined": "an extra pencil",
-        "expectedQuestion": "What did Salma request Mamun for?",
-        "marks": 1
+        "context": "Complete the classroom request dialogue between Salma and Mamun (Unit 11):",
+        "conversation": [
+          {
+            "speaker": "Salma",
+            "text": "Excuse me, Mamun. Do you have an extra pencil?"
+          },
+          {
+            "speaker": "Mamun",
+            "text": "Sure, Salma. Here you are."
+          },
+          {
+            "speaker": "Salma",
+            "text": "Thanks! Can I also use your sharpener, please?",
+            "isBlank": true
+          },
+          {
+            "speaker": "Mamun",
+            "text": "I'm sorry. I don't have a sharpener right now, Salma.",
+            "isBlank": true
+          }
+        ],
+        "marks": 5
       },
       {
-        "id": "c5e-wh10",
+        "id": "c5e-dl12",
+        "chapterId": "c5-e-u12",
+        "lessonId": "c5-e-u12-l1",
+        "context": "Complete the tiffin conversation between Sarah, Mong and Shihab (Unit 12):",
+        "conversation": [
+          {
+            "speaker": "Sarah",
+            "text": "Mong, I wish to eat a chicken burger every day for tiffin."
+          },
+          {
+            "speaker": "Mong",
+            "text": "You should not eat burgers too often, Sarah, or you will get fat and sick.",
+            "isBlank": true
+          },
+          {
+            "speaker": "Shihab",
+            "text": "Let us eat our snacks quickly before the bell rings!"
+          },
+          {
+            "speaker": "Sarah",
+            "text": "Wait, eating hastily causes digestion problems, so we should eat slowly.",
+            "isBlank": true
+          }
+        ],
+        "marks": 5
+      },
+      {
+        "id": "c5e-dl13",
         "chapterId": "c5-e-u13",
         "lessonId": "c5-e-u13-l1",
-        "statement": "Mr. Rakib sent the black tablet from Italy.",
-        "underlined": "from Italy",
-        "expectedQuestion": "Where did Mr. Rakib send the tablet from?",
-        "marks": 1
+        "context": "Complete the family dialogue between Naima, Masuk and their father (Unit 13):",
+        "conversation": [
+          {
+            "speaker": "Father",
+            "text": "Naima and Masuk, why are you looking so sleepy and grumpy these days?"
+          },
+          {
+            "speaker": "Naima",
+            "text": "We are sorry, Dad. We have been spending too much time watching videos on the tablet.",
+            "isBlank": true
+          },
+          {
+            "speaker": "Father",
+            "text": "Screens take away your sleep and keep you away from schoolwork and friends."
+          },
+          {
+            "speaker": "Masuk",
+            "text": "We promise not to use the tablet without permission and will play outside with Rana again.",
+            "isBlank": true
+          }
+        ],
+        "marks": 5
       },
       {
-        "id": "c5e-wh11",
+        "id": "c5e-dl14",
         "chapterId": "c5-e-u14",
         "lessonId": "c5-e-u14-l1",
-        "statement": "Lipi won a crest and a wooden chess set.",
-        "underlined": "Lipi",
-        "expectedQuestion": "Who won a crest and a wooden chess set?",
-        "marks": 1
+        "context": "Complete the dialogue congratulating Lipi after her chess victory (Unit 14):",
+        "conversation": [
+          {
+            "speaker": "Ms. Anita",
+            "text": "Congratulations, Lipi! You stayed so focused and won the school chess competition!"
+          },
+          {
+            "speaker": "Lipi",
+            "text": "Thank you, Madam! Your encouragement and table arrangement helped me see the board clearly.",
+            "isBlank": true
+          },
+          {
+            "speaker": "Ms. Anita",
+            "text": "You received a crest and a wooden chess set. What do you want to be when you grow up?"
+          },
+          {
+            "speaker": "Lipi",
+            "text": "I want to be a teacher just like you and set up a school for village children.",
+            "isBlank": true
+          }
+        ],
+        "marks": 5
       },
       {
-        "id": "c5e-wh12",
-        "chapterId": "c5-e-u17",
-        "lessonId": "c5-e-u17-l1",
-        "statement": "Burning fossil fuels creates harmful smoke.",
-        "underlined": "Burning fossil fuels",
-        "expectedQuestion": "What creates harmful smoke?",
-        "marks": 1
+        "id": "c5e-dl15",
+        "chapterId": "c5-e-u15",
+        "lessonId": "c5-e-u15-l1",
+        "context": "Complete the dialogue discussing nature imagery in \"The Secret Song\" (Unit 15):",
+        "conversation": [
+          {
+            "speaker": "Teacher",
+            "text": "Who saw the petals drop from the rose in Margaret Wise Brown’s poem?"
+          },
+          {
+            "speaker": "Student",
+            "text": "The spider saw the petals drop, though nobody knows.",
+            "isBlank": true
+          },
+          {
+            "speaker": "Teacher",
+            "text": "And which two creatures watched the sea fog and the moss on the stone?"
+          },
+          {
+            "speaker": "Student",
+            "text": "The sea pigeon saw the fog over the sea, and the gray fox saw the moss.",
+            "isBlank": true
+          }
+        ],
+        "marks": 5
       },
       {
-        "id": "c5e-wh13",
-        "chapterId": "c5-e-u18",
-        "lessonId": "c5-e-u18-l1",
-        "statement": "Adiba's grandmother lives in a village in Bangladesh.",
-        "underlined": "in a village in Bangladesh",
-        "expectedQuestion": "Where does Adiba's grandmother live?",
-        "marks": 1
-      },
-      {
-        "id": "c5e-wh14",
-        "chapterId": "c5-e-u19",
-        "lessonId": "c5-e-u19-l1",
-        "statement": "The Sun won by shining gently.",
-        "underlined": "by shining gently",
-        "expectedQuestion": "How did the Sun win?",
-        "marks": 1
-      },
-      {
-        "id": "c5e-wh15",
-        "chapterId": "c5-e-u20",
-        "lessonId": "c5-e-u20-l1",
-        "statement": "The crow dropped pebbles into the jar to drink water.",
-        "underlined": "to drink water",
-        "expectedQuestion": "Why did the crow drop pebbles into the jar?",
-        "marks": 1
-      },
-      {
-        "id": "c5e-tp-u16w1",
+        "id": "c5e-dl16",
         "chapterId": "c5-e-u16",
         "lessonId": "c5-e-u16-l1",
-        "statement": "The boy climbed up the trunk to play in her shade.",
-        "underlined": "to play in her shade",
-        "expectedQuestion": "Why did the boy climb up the trunk?",
-        "marks": 1
+        "context": "Complete the dialogue discussing the moral of \"The Giving Tree\" (Unit 16):",
+        "conversation": [
+          {
+            "speaker": "Friend A",
+            "text": "What things did the kind tree give to the boy as he grew older?"
+          },
+          {
+            "speaker": "Friend B",
+            "text": "She gave him apples for money, branches to build a house, and her trunk for a boat.",
+            "isBlank": true
+          },
+          {
+            "speaker": "Friend A",
+            "text": "What was left of the tree when the tired old man returned?"
+          },
+          {
+            "speaker": "Friend B",
+            "text": "Only an old stump was left, yet she gladly offered him a quiet seat to rest.",
+            "isBlank": true
+          }
+        ],
+        "marks": 5
       },
       {
-        "id": "c5e-tp-u20w1",
-        "chapterId": "c5-e-u20",
-        "lessonId": "c5-e-u20-l1",
-        "statement": "The thirsty crow was looking for water.",
-        "underlined": "for water",
-        "expectedQuestion": "What was the thirsty crow looking for?",
-        "marks": 1
-      }
-    ],
-    "translation": [
-      {
-        "id": "c5e-tr1",
-        "chapterId": "c5-e-u1",
-        "lessonId": "c5-e-u1-l1",
-        "source": "রুপা বই পড়তে খুব ভালোবাসে।",
-        "target": "Rupa loves reading books.",
-        "direction": "bn_to_en",
-        "marks": 1
-      },
-      {
-        "id": "c5e-tr2",
-        "chapterId": "c5-e-u2",
-        "lessonId": "c5-e-u2-l1",
-        "source": "আমাদের বিদ্যালয়ে একটি সুন্দর বাগান আছে।",
-        "target": "Our school has a lovely garden.",
-        "direction": "bn_to_en",
-        "marks": 1
-      },
-      {
-        "id": "c5e-tr3",
-        "chapterId": "c5-e-u3",
-        "lessonId": "c5-e-u3-l1",
-        "source": "দয়া করে আস্তে কথা বলো।",
-        "target": "Please speak in a low voice.",
-        "direction": "bn_to_en",
-        "marks": 1
-      },
-      {
-        "id": "c5e-tr4",
-        "chapterId": "c5-e-u4",
-        "lessonId": "c5-e-u4-l1",
-        "source": "নরসুন্দা নদী কিশোরগঞ্জ শহরের মধ্য দিয়ে বয়ে গেছে।",
-        "target": "The Narasunda river flows through Kishoreganj town.",
-        "direction": "bn_to_en",
-        "marks": 1
-      },
-      {
-        "id": "c5e-tr5",
-        "chapterId": "c5-e-u6",
-        "lessonId": "c5-e-u6-l1",
-        "source": "ইন্দোনেশিয়া হাজার হাজার দ্বীপ নিয়ে গঠিত।",
-        "target": "Indonesia is made up of thousands of islands.",
-        "direction": "bn_to_en",
-        "marks": 1
-      },
-      {
-        "id": "c5e-tr6",
-        "chapterId": "c5-e-u7",
-        "lessonId": "c5-e-u7-l1",
-        "source": "সুন্দরবন বাংলাদেশের দক্ষিণ-পশ্চিমাঞ্চলে অবস্থিত।",
-        "target": "The Sundarbans is in the southwestern part of Bangladesh.",
-        "direction": "bn_to_en",
-        "marks": 1
-      },
-      {
-        "id": "c5e-tr7",
-        "chapterId": "c5-e-u8",
-        "lessonId": "c5-e-u8-l1",
-        "source": "আমরা ঢাকার মুক্তিযুদ্ধ জাদুঘর পরিদর্শন করেছি।",
-        "target": "We visited the Liberation War Museum in Dhaka.",
-        "direction": "bn_to_en",
-        "marks": 1
-      },
-      {
-        "id": "c5e-tr8",
-        "chapterId": "c5-e-u11",
-        "lessonId": "c5-e-u11-l1",
-        "source": "আমি কি দয়া করে তোমার কলমটি ব্যবহার করতে পারি?",
-        "target": "Can I use your pen, please?",
-        "direction": "bn_to_en",
-        "marks": 1
-      },
-      {
-        "id": "c5e-tr9",
-        "chapterId": "c5-e-u13",
-        "lessonId": "c5-e-u13-l1",
-        "source": "পরিবারের সাথে সময় কাটানো আনন্দের।",
-        "target": "Spending time with family brings joy.",
-        "direction": "bn_to_en",
-        "marks": 1
-      },
-      {
-        "id": "c5e-tr10",
-        "chapterId": "c5-e-u14",
-        "lessonId": "c5-e-u14-l1",
-        "source": "লিপি বিদ্যালয়ের দাবা প্রতিযোগিতায় জয়ী হয়েছে।",
-        "target": "Lipi won the school chess competition.",
-        "direction": "bn_to_en",
-        "marks": 1
-      },
-      {
-        "id": "c5e-tr11",
+        "id": "c5e-dl17",
         "chapterId": "c5-e-u17",
         "lessonId": "c5-e-u17-l1",
-        "source": "গাছ লাগালে বায়ুদূষণ কমে।",
-        "target": "Planting trees reduces air pollution.",
-        "direction": "bn_to_en",
-        "marks": 1
+        "context": "Complete the dialogue between Bidhan and his classmate on Air Pollution (Unit 17):",
+        "conversation": [
+          {
+            "speaker": "Classmate",
+            "text": "Bidhan, what did the Daily News article say causes air pollution?"
+          },
+          {
+            "speaker": "Bidhan",
+            "text": "Burning fossil fuels like coal, oil and natural gas releases smoke and harmful chemicals.",
+            "isBlank": true
+          },
+          {
+            "speaker": "Classmate",
+            "text": "How can school students help reduce air pollution?"
+          },
+          {
+            "speaker": "Bidhan",
+            "text": "We can plant trees to absorb harmful gases and ride bicycles or walk for short trips.",
+            "isBlank": true
+          }
+        ],
+        "marks": 5
       },
       {
-        "id": "c5e-tr12",
+        "id": "c5e-dl18",
+        "chapterId": "c5-e-u18",
+        "lessonId": "c5-e-u18-l1",
+        "context": "Complete the dialogue between Adiba and her father about her Nakshi Kantha (Unit 18):",
+        "conversation": [
+          {
+            "speaker": "Adiba",
+            "text": "Look, Dad! Grandmother sent me this colourful Nakshi Kantha for my birthday in New York!"
+          },
+          {
+            "speaker": "Father",
+            "text": "She spent many days sewing old sarees into patterns of flowers and birds for you.",
+            "isBlank": true
+          },
+          {
+            "speaker": "Adiba",
+            "text": "It feels so soft and warm! Why are the stitches so detailed?"
+          },
+          {
+            "speaker": "Father",
+            "text": "Every stitch, colour and pattern tells a story of love and our Bangladeshi tradition.",
+            "isBlank": true
+          }
+        ],
+        "marks": 5
+      },
+      {
+        "id": "c5e-dl19",
         "chapterId": "c5-e-u19",
         "lessonId": "c5-e-u19-l1",
-        "source": "কোমলতা শক্তির চেয়ে বেশি শক্তিশালী।",
-        "target": "Gentleness is stronger than force.",
-        "direction": "bn_to_en",
-        "marks": 1
+        "context": "Complete the dialogue discussing the lesson of \"The Wind and the Sun\" (Unit 19):",
+        "conversation": [
+          {
+            "speaker": "Student A",
+            "text": "Why could the fierce Wind not make the man remove his winter jacket?"
+          },
+          {
+            "speaker": "Student B",
+            "text": "Because the cold gusts and rain made the man shiver and zip his jacket even higher.",
+            "isBlank": true
+          },
+          {
+            "speaker": "Student A",
+            "text": "How did the Sun win the contest?"
+          },
+          {
+            "speaker": "Student B",
+            "text": "The Sun stopped the storm and shone warmly until the man sweated and took off his jacket.",
+            "isBlank": true
+          }
+        ],
+        "marks": 5
+      },
+      {
+        "id": "c5e-dl20",
+        "chapterId": "c5-e-u20",
+        "lessonId": "c5-e-u20-l1",
+        "context": "Complete the dialogue planning a story in Class Five (Unit 20):",
+        "conversation": [
+          {
+            "speaker": "Friend A",
+            "text": "In \"The Crow and the Jar\", how did the clever crow get water to drink?"
+          },
+          {
+            "speaker": "Friend B",
+            "text": "It dropped small pebbles one by one into the jar so the water rose to the brim.",
+            "isBlank": true
+          },
+          {
+            "speaker": "Friend A",
+            "text": "What four main parts should we plan when writing our own story?"
+          },
+          {
+            "speaker": "Friend B",
+            "text": "We should plan the Title, Beginning, Middle and End clearly.",
+            "isBlank": true
+          }
+        ],
+        "marks": 5
+      }
+    ],
+    "formFillup": [
+      {
+        "id": "c5e-ff1",
+        "chapterId": "c5-e-u8",
+        "lessonId": "c5-e-u8-l2",
+        "formTitle": "A FIELD TRIP TO MUSEUM — REGISTRATION FORM",
+        "fields": [
+          {
+            "label": "1. Name",
+            "value": "Farhana Akhter"
+          },
+          {
+            "label": "2. Class & Section",
+            "value": "Class Five, Section A"
+          },
+          {
+            "label": "3. Roll No.",
+            "value": "08"
+          },
+          {
+            "label": "4. Present Address",
+            "value": "21/2 Narinda Road, Ward 41, Wari, Sutrapur, Dhaka"
+          },
+          {
+            "label": "5. Date & Signature",
+            "value": "04 June 2026 / Farhana Akhter"
+          }
+        ],
+        "marks": 5
+      },
+      {
+        "id": "c5e-ff2",
+        "chapterId": "c5-e-u8",
+        "lessonId": "c5-e-u8-l2",
+        "formTitle": "DEPARTURE CARD (Suppose Passport: B01234567, Expiry: 31 Dec 2030, Flight: BG037)",
+        "fields": [
+          {
+            "label": "1. Name",
+            "value": "Rashed Alam"
+          },
+          {
+            "label": "2. Nationality",
+            "value": "Bangladeshi"
+          },
+          {
+            "label": "3. Passport Number",
+            "value": "B01234567"
+          },
+          {
+            "label": "4. Date of Expiry",
+            "value": "31 December 2030"
+          },
+          {
+            "label": "5. Flight Number",
+            "value": "BG037"
+          }
+        ],
+        "marks": 5
+      },
+      {
+        "id": "c5e-ff3",
+        "chapterId": "c5-e-u5",
+        "lessonId": "c5-e-u5-l2",
+        "formTitle": "SCHOOL LIBRARY MEMBERSHIP CARD APPLICATION FORM",
+        "fields": [
+          {
+            "label": "1. Applicant Name",
+            "value": "Rupa Akter"
+          },
+          {
+            "label": "2. Class & Section",
+            "value": "Class Five, Section A"
+          },
+          {
+            "label": "3. Roll Number",
+            "value": "05"
+          },
+          {
+            "label": "4. School Name",
+            "value": "Raipur Government Primary School"
+          },
+          {
+            "label": "5. Favourite Book Type",
+            "value": "Storybooks and Science Fiction"
+          }
+        ],
+        "marks": 5
+      },
+      {
+        "id": "c5e-ff4",
+        "chapterId": "c5-e-u1",
+        "lessonId": "c5-e-u1-l1",
+        "formTitle": "PUBLIC LIBRARY NEW MEMBER CARD",
+        "fields": [
+          {
+            "label": "1. Member Name",
+            "value": "Omar Faruk"
+          },
+          {
+            "label": "2. Class",
+            "value": "Class Five"
+          },
+          {
+            "label": "3. Neighbourhood / Address",
+            "value": "Station Road, Kishoreganj"
+          },
+          {
+            "label": "4. Preferred Book Category",
+            "value": "Biographies of Famous People"
+          },
+          {
+            "label": "5. Issue Date",
+            "value": "12 March 2026"
+          }
+        ],
+        "marks": 5
+      },
+      {
+        "id": "c5e-ff5",
+        "chapterId": "c5-e-u9",
+        "lessonId": "c5-e-u9-l2",
+        "formTitle": "CLASS FIVE WALL MAGAZINE SUBMISSION FORM",
+        "fields": [
+          {
+            "label": "1. Student Name",
+            "value": "Sumon Hasan"
+          },
+          {
+            "label": "2. Class & Roll",
+            "value": "Class Five, Roll 11"
+          },
+          {
+            "label": "3. Item Type (Story/Rhyme/Poem/Joke)",
+            "value": "Poem"
+          },
+          {
+            "label": "4. Title of Writing",
+            "value": "Our Green School Garden"
+          },
+          {
+            "label": "5. Word Count & Date",
+            "value": "85 words / 10 May 2026"
+          }
+        ],
+        "marks": 5
       }
     ],
     "oneWord": [
@@ -26695,64 +37497,80 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c5e-ow1",
         "chapterId": "c5-e-u1",
         "lessonId": "c5-e-u1-l1",
-        "phrase": "A place where books are kept for reading and borrowing",
-        "answer": "Library",
+        "phrase": "Written story of a famous person’s life",
+        "answer": "Biography",
         "marks": 1
       },
       {
         "id": "c5e-ow2",
         "chapterId": "c5-e-u2",
         "lessonId": "c5-e-u2-l1",
-        "phrase": "Decayed plants and organic matter used to fertilize soil",
+        "phrase": "Decayed plant food added to make soil fertile",
         "answer": "Compost",
         "marks": 1
       },
       {
         "id": "c5e-ow3",
-        "chapterId": "c5-e-u5",
-        "lessonId": "c5-e-u5-l1",
-        "phrase": "A person standing for an election",
-        "answer": "Candidate",
+        "chapterId": "c5-e-u4",
+        "lessonId": "c5-e-u4-l1",
+        "phrase": "Largest Eidgah prayer ground located in Kishoreganj",
+        "answer": "Solakia",
         "marks": 1
       },
       {
         "id": "c5e-ow4",
-        "chapterId": "c5-e-u6",
-        "lessonId": "c5-e-u6-l1",
-        "phrase": "A piece of land completely surrounded by water",
-        "answer": "Island",
+        "chapterId": "c5-e-u5",
+        "lessonId": "c5-e-u5-l1",
+        "phrase": "A person standing for election",
+        "answer": "Candidate",
         "marks": 1
       },
       {
         "id": "c5e-ow5",
-        "chapterId": "c5-e-u8",
-        "lessonId": "c5-e-u8-l1",
-        "phrase": "A building where objects of historical interest are exhibited",
-        "answer": "Museum",
+        "chapterId": "c5-e-u6",
+        "lessonId": "c5-e-u6-l1",
+        "phrase": "Land surrounded on all sides by water",
+        "answer": "Island",
         "marks": 1
       },
       {
         "id": "c5e-ow6",
-        "chapterId": "c5-e-u13",
-        "lessonId": "c5-e-u13-l1",
-        "phrase": "Two children born at the same birth",
-        "answer": "Twins",
+        "chapterId": "c5-e-u8",
+        "lessonId": "c5-e-u8-l1",
+        "phrase": "A place displaying historical letters, photos and heroes’ belongings",
+        "answer": "Museum",
         "marks": 1
       },
       {
         "id": "c5e-ow7",
-        "chapterId": "c5-e-u14",
-        "lessonId": "c5-e-u14-l1",
-        "phrase": "A chair fitted with wheels for people unable to walk",
-        "answer": "Wheelchair",
+        "chapterId": "c5-e-u13",
+        "lessonId": "c5-e-u13-l1",
+        "phrase": "Two children born to the same mother at the same time",
+        "answer": "Twins",
         "marks": 1
       },
       {
         "id": "c5e-ow8",
+        "chapterId": "c5-e-u14",
+        "lessonId": "c5-e-u14-l1",
+        "phrase": "A chair with wheels helping someone move comfortably",
+        "answer": "Wheelchair",
+        "marks": 1
+      },
+      {
+        "id": "c5e-ow9",
         "chapterId": "c5-e-u18",
         "lessonId": "c5-e-u18-l1",
-        "phrase": "A warm blanket made by sewing pieces of cloth together",
+        "phrase": "A warm handmade blanket stitched from pieces of cloth",
         "answer": "Quilt",
+        "marks": 1
+      },
+      {
+        "id": "c5e-ow10",
+        "chapterId": "c5-e-u20",
+        "lessonId": "c5-e-u20-l1",
+        "phrase": "Small smooth stones dropped into the water jar by a crow",
+        "answer": "Pebbles",
         "marks": 1
       }
     ],
@@ -26780,7 +37598,7 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
           "Silent",
           "Noisy",
           "Loud",
-          "Wild"
+          "Rough"
         ],
         "answer": "Silent",
         "marks": 1
@@ -26805,12 +37623,12 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "lessonId": "c5-e-u7-l1",
         "word": "Protect",
         "synonyms": [
-          "Save / Guard",
+          "Guard",
           "Destroy",
           "Hurt",
-          "Lose"
+          "Pollute"
         ],
-        "answer": "Save / Guard",
+        "answer": "Guard",
         "marks": 1
       },
       {
@@ -26829,6 +37647,34 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
       },
       {
         "id": "c5e-sy6",
+        "chapterId": "c5-e-u12",
+        "lessonId": "c5-e-u12-l1",
+        "word": "Tasty",
+        "synonyms": [
+          "Delicious",
+          "Sour",
+          "Stale",
+          "Bitter"
+        ],
+        "answer": "Delicious",
+        "marks": 1
+      },
+      {
+        "id": "c5e-sy7",
+        "chapterId": "c5-e-u13",
+        "lessonId": "c5-e-u13-l1",
+        "word": "Ashamed",
+        "synonyms": [
+          "Embarrassed",
+          "Proud",
+          "Happy",
+          "Loud"
+        ],
+        "answer": "Embarrassed",
+        "marks": 1
+      },
+      {
+        "id": "c5e-sy8",
         "chapterId": "c5-e-u18",
         "lessonId": "c5-e-u18-l1",
         "word": "Tradition",
@@ -26840,6 +37686,126 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         ],
         "answer": "Custom",
         "marks": 1
+      },
+      {
+        "id": "c5e-sy9",
+        "chapterId": "c5-e-u19",
+        "lessonId": "c5-e-u19-l1",
+        "word": "Powerful",
+        "synonyms": [
+          "Strong",
+          "Weak",
+          "Tiny",
+          "Sleepy"
+        ],
+        "answer": "Strong",
+        "marks": 1
+      },
+      {
+        "id": "c5e-sy10",
+        "chapterId": "c5-e-u20",
+        "lessonId": "c5-e-u20-l1",
+        "word": "Happily",
+        "synonyms": [
+          "Joyfully",
+          "Sadly",
+          "Slowly",
+          "Roughly"
+        ],
+        "answer": "Joyfully",
+        "marks": 1
+      }
+    ],
+    "translation": [
+      {
+        "id": "c5e-tr1",
+        "chapterId": "c5-e-u1",
+        "lessonId": "c5-e-u1-l1",
+        "source": "আমি গল্পের বই পড়তে ভালোবাসি।",
+        "target": "I love to read storybooks.",
+        "direction": "bn_to_en",
+        "marks": 2
+      },
+      {
+        "id": "c5e-tr2",
+        "chapterId": "c5-e-u3",
+        "lessonId": "c5-e-u3-l1",
+        "source": "দয়া করে চুপ থাকো, আমার ছোট বোন ঘুমাচ্ছে।",
+        "target": "Please be quiet; my little sister is sleeping.",
+        "direction": "bn_to_en",
+        "marks": 2
+      },
+      {
+        "id": "c5e-tr3",
+        "chapterId": "c5-e-u4",
+        "lessonId": "c5-e-u4-l1",
+        "source": "কিশোরগঞ্জ বাংলাদেশের অন্যতম বৃহৎ জেলা।",
+        "target": "Kishoreganj is one of the largest districts in Bangladesh.",
+        "direction": "bn_to_en",
+        "marks": 2
+      },
+      {
+        "id": "c5e-tr4",
+        "chapterId": "c5-e-u7",
+        "lessonId": "c5-e-u7-l1",
+        "source": "সুন্দরবন প্রাকৃতিক দুর্যোগ থেকে আমাদের রক্ষা করে।",
+        "target": "The Sundarbans protects us from natural disasters.",
+        "direction": "bn_to_en",
+        "marks": 2
+      },
+      {
+        "id": "c5e-tr5",
+        "chapterId": "c5-e-u8",
+        "lessonId": "c5-e-u8-l1",
+        "source": "আমরা সকাল ৯টায় বাসে করে জাদুঘরের উদ্দেশ্যে রওনা দিলাম।",
+        "target": "We started for the museum by bus at 9 a.m.",
+        "direction": "bn_to_en",
+        "marks": 2
+      },
+      {
+        "id": "c5e-tr6",
+        "chapterId": "c5-e-u12",
+        "lessonId": "c5-e-u12-l2",
+        "source": "আমাদের নিয়মিত শাকসবজি ও ফলমূল খাওয়া উচিত।",
+        "target": "We should eat vegetables and fruits regularly.",
+        "direction": "bn_to_en",
+        "marks": 2
+      },
+      {
+        "id": "c5e-tr7",
+        "chapterId": "c5-e-u14",
+        "lessonId": "c5-e-u14-l1",
+        "source": "লিপি বিদ্যালয়ের দাবা প্রতিযোগিতায় জয়ী হয়েছে।",
+        "target": "Lipi has won the school chess competition.",
+        "direction": "bn_to_en",
+        "marks": 2
+      },
+      {
+        "id": "c5e-tr8",
+        "chapterId": "c5-e-u17",
+        "lessonId": "c5-e-u17-l1",
+        "source": "গাছ ক্ষতিকর গ্যাস শোষণ করে এবং অক্সিজেন ত্যাগ করে।",
+        "target": "Trees absorb harmful gases and release oxygen.",
+        "direction": "bn_to_en",
+        "marks": 2
+      },
+      {
+        "id": "c5e-tr9",
+        "chapterId": "c5-e-u18",
+        "lessonId": "c5-e-u18-l1",
+        "source": "নকশিকাঁথা আমাদের দেশের একটি ঐতিহ্যবাহী হাতের সেলাই করা কাঁথা।",
+        "target": "Nakshi Kantha is a traditional handmade quilt of our country.",
+        "direction": "bn_to_en",
+        "marks": 2
+      },
+      {
+        "id": "c5e-tr10",
+        "chapterId": "c5-e-u20",
+        "lessonId": "c5-e-u20-l1",
+        "source": "তৃষ্ণার্ত কাকটি কলসিতে পাথরের টুকরো ফেলল।",
+        "target": "The thirsty crow dropped pebbles into the jar.",
+        "direction": "bn_to_en",
+        "marks": 2
       }
     ],
     "spelling": [
@@ -26859,6 +37825,20 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
       },
       {
         "id": "c5e-sp2",
+        "chapterId": "c5-e-u2",
+        "lessonId": "c5-e-u2-l1",
+        "incorrect": "Buterfly",
+        "correct": "Butterfly",
+        "options": [
+          "Butterfly",
+          "Buterfly",
+          "Butterfli",
+          "Baterfly"
+        ],
+        "marks": 1
+      },
+      {
+        "id": "c5e-sp3",
         "chapterId": "c5-e-u4",
         "lessonId": "c5-e-u4-l1",
         "incorrect": "Municpality",
@@ -26872,7 +37852,7 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "marks": 1
       },
       {
-        "id": "c5e-sp3",
+        "id": "c5e-sp4",
         "chapterId": "c5-e-u5",
         "lessonId": "c5-e-u5-l1",
         "incorrect": "Candidat",
@@ -26886,7 +37866,7 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "marks": 1
       },
       {
-        "id": "c5e-sp4",
+        "id": "c5e-sp5",
         "chapterId": "c5-e-u7",
         "lessonId": "c5-e-u7-l1",
         "incorrect": "Mangrov",
@@ -26900,7 +37880,7 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "marks": 1
       },
       {
-        "id": "c5e-sp5",
+        "id": "c5e-sp6",
         "chapterId": "c5-e-u8",
         "lessonId": "c5-e-u8-l1",
         "incorrect": "Muesum",
@@ -26914,7 +37894,21 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "marks": 1
       },
       {
-        "id": "c5e-sp6",
+        "id": "c5e-sp7",
+        "chapterId": "c5-e-u12",
+        "lessonId": "c5-e-u12-l1",
+        "incorrect": "Vejitable",
+        "correct": "Vegetable",
+        "options": [
+          "Vegetable",
+          "Vejitable",
+          "Vegtable",
+          "Vegitabel"
+        ],
+        "marks": 1
+      },
+      {
+        "id": "c5e-sp8",
         "chapterId": "c5-e-u14",
         "lessonId": "c5-e-u14-l1",
         "incorrect": "Competishon",
@@ -26928,7 +37922,7 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "marks": 1
       },
       {
-        "id": "c5e-sp7",
+        "id": "c5e-sp9",
         "chapterId": "c5-e-u17",
         "lessonId": "c5-e-u17-l1",
         "incorrect": "Atmosphear",
@@ -26942,7 +37936,7 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "marks": 1
       },
       {
-        "id": "c5e-sp8",
+        "id": "c5e-sp10",
         "chapterId": "c5-e-u18",
         "lessonId": "c5-e-u18-l1",
         "incorrect": "Tradishon",
@@ -26954,114 +37948,6 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
           "Tradision"
         ],
         "marks": 1
-      }
-    ],
-    "dialogue": [
-      {
-        "id": "c5e-dl1",
-        "chapterId": "c5-e-u11",
-        "lessonId": "c5-e-u11-l1",
-        "context": "Polite conversation in the classroom between Salma and Mamun (Making Requests)",
-        "conversation": [
-          {
-            "speaker": "Salma",
-            "text": "Excuse me. Do you have an extra pencil?"
-          },
-          {
-            "speaker": "Mamun",
-            "text": "Sure, Salma. Here you are."
-          },
-          {
-            "speaker": "Salma",
-            "text": "______________________________?",
-            "isBlank": true
-          },
-          {
-            "speaker": "Mamun",
-            "text": "Of course! Please take it and return it when you finish."
-          }
-        ],
-        "marks": 4
-      },
-      {
-        "id": "c5e-dl2",
-        "chapterId": "c5-e-u1",
-        "lessonId": "c5-e-u1-l1",
-        "context": "Meeting a new classmate Rupa at the Public Library",
-        "conversation": [
-          {
-            "speaker": "Rina",
-            "text": "Hello! My name is Rina. Are you new in this neighbourhood?"
-          },
-          {
-            "speaker": "Rupa",
-            "text": "Hi! I'm Rupa. Yes, my family just moved here."
-          },
-          {
-            "speaker": "Omar",
-            "text": "It seems you enjoy reading books. ______________________________?",
-            "isBlank": true
-          },
-          {
-            "speaker": "Rupa",
-            "text": "I love reading storybooks about nature and adventure."
-          }
-        ],
-        "marks": 4
-      }
-    ],
-    "formFillup": [
-      {
-        "id": "c5e-ff1",
-        "chapterId": "c5-e-u1",
-        "lessonId": "c5-e-u1-l1",
-        "formTitle": "PUBLIC LIBRARY MEMBERSHIP REGISTRATION FORM",
-        "fields": [
-          {
-            "label": "1. Applicant's Name",
-            "placeholder": "Your Full Name"
-          },
-          {
-            "label": "2. Class & School",
-            "placeholder": "Class 5"
-          },
-          {
-            "label": "3. Father's / Mother's Name"
-          },
-          {
-            "label": "4. Neighbourhood / Address"
-          },
-          {
-            "label": "5. Favourite Type of Book",
-            "placeholder": "Storybooks / Science"
-          }
-        ],
-        "marks": 5
-      },
-      {
-        "id": "c5e-ff2",
-        "chapterId": "c5-e-u8",
-        "lessonId": "c5-e-u8-l1",
-        "formTitle": "SCHOOL FIELD TRIP REGISTRATION FORM (MUSEUM VISIT)",
-        "fields": [
-          {
-            "label": "1. Student's Name"
-          },
-          {
-            "label": "2. Class & Roll No."
-          },
-          {
-            "label": "3. Guardian's Mobile Number"
-          },
-          {
-            "label": "4. Class Teacher's Name",
-            "placeholder": "Mr. Khan"
-          },
-          {
-            "label": "5. Student Signature"
-          }
-        ],
-        "marks": 5
       }
     ]
   },
@@ -100802,6 +111688,12 @@ export function buildRichExamFromPool(
     if (catKey === "fillInTheBlanks") return normalizeDedupText(item.sentence as string);
     if (catKey === "trueFalse") return normalizeDedupText(item.statement as string);
     if (catKey === "mcq" || catKey === "shortQuestions" || catKey === "broadQuestions") return normalizeDedupText(item.question as string);
+    if (catKey === "whQuestions") return normalizeDedupText((item.expectedQuestion as string) || (item.statement as string));
+    if (catKey === "translation") return normalizeDedupText((item.source as string) || (item.target as string));
+    if (catKey === "matching") {
+      const left = Array.isArray(item.left) ? item.left : [];
+      if (left.length > 0) return left.map(v => normalizeDedupText(String(v))).join("|");
+    }
     if (catKey === "mentalMath" || catKey === "timeMeasurement") return normalizeDedupText(item.problem as string);
     if (catKey === "relationSymbols") return normalizeDedupText(`${(item.left as string) || ""} ${(item.right as string) || ""}`);
     if (catKey === "placeValue") return normalizeDedupText(`${(item.number as string) || ""} ${(item.digit as string) || ""}`);
@@ -101038,6 +111930,13 @@ export function buildDynamicExamFromPool(
 
   // 📖 Seen Comprehension (পাঠ্যাংশ ভিত্তিক মূল্যায়ন) - শুধুমাত্র ইংরেজি বিষয়ের জন্য প্রযোজ্য
   if (subjectKey === "english" && seenConfig && seenConfig.enabled) {
+    const validLessons = selectedLessonIds?.filter(id => id && id !== "__none__") || [];
+    const validChapters = selectedChapterIds?.filter(id => id && id !== "__none__") || [];
+    const isExplicitNone =
+      (Boolean(selectedChapterIds?.includes("__none__")) && validChapters.length === 0) ||
+      (Boolean(selectedLessonIds?.includes("__none__")) && validLessons.length === 0);
+    const hasExplicitFilter = isExplicitNone || validLessons.length > 0 || validChapters.length > 0;
+
     let passage: SeenPassageItem | undefined;
     if (seenConfig.passageId && seenConfig.passageId !== "auto") {
       passage = findPassageById(seenConfig.passageId);
@@ -101045,11 +111944,11 @@ export function buildDynamicExamFromPool(
       passage = matchPassageForLessons(classId, subjectKey, selectedLessonIds, selectedChapterIds);
     }
 
-    // 💡 Fallback: If selected lessons have no matching passage, fall back to first passage of the subject
-    if (!passage) {
+    // Only fall back when full-book mode is active (never leak unselected units during chapter/unit selection)
+    if (!passage && !hasExplicitFilter) {
       const subjectPassages = getPassagesForSubject(classId, subjectKey);
       if (subjectPassages && subjectPassages.length > 0) {
-        passage = subjectPassages[0];
+        passage = subjectPassages[Math.floor(Math.random() * subjectPassages.length)];
       }
     }
 

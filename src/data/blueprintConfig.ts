@@ -115,14 +115,29 @@ export function getDefaultBlueprint(
     }
   } else if (preset === "annual") {
     // 🎯 বার্ষিক পরীক্ষা: ১০০ নম্বর
-    if (blueprint["mcq"]) { blueprint["mcq"].enabled = true; blueprint["mcq"].count = 10; blueprint["mcq"].marksPerQuestion = 1; } // 10
-    if (blueprint["fillInTheBlanks"]) { blueprint["fillInTheBlanks"].enabled = true; blueprint["fillInTheBlanks"].count = 10; blueprint["fillInTheBlanks"].marksPerQuestion = 1; } // 10
-    if (blueprint["trueFalse"]) { blueprint["trueFalse"].enabled = true; blueprint["trueFalse"].count = 10; blueprint["trueFalse"].marksPerQuestion = 1; } // 10
-    if (blueprint["matching"]) { blueprint["matching"].enabled = true; blueprint["matching"].count = 1; blueprint["matching"].marksPerQuestion = 10; } // 10
-    if (blueprint["rearrange"]) { blueprint["rearrange"].enabled = true; blueprint["rearrange"].count = 5; blueprint["rearrange"].marksPerQuestion = 2; } // 10
-    if (blueprint["shortQuestions"]) { blueprint["shortQuestions"].enabled = true; blueprint["shortQuestions"].count = 10; blueprint["shortQuestions"].marksPerQuestion = 2; } // 20
-    if (blueprint["broadQuestions"]) { blueprint["broadQuestions"].enabled = true; blueprint["broadQuestions"].count = 4; blueprint["broadQuestions"].marksPerQuestion = 5; } // 20
-    if (blueprint["poemCompletion"]) { blueprint["poemCompletion"].enabled = true; blueprint["poemCompletion"].count = 1; blueprint["poemCompletion"].marksPerQuestion = 10; } // 10
+    if (subjectKey === "english" && !isEarlyClass) {
+      // 🇬🇧 ইংরেজি ৩য়–৫ম শ্রেণি বার্ষিক: পার্ট-এ (সিন প্যাসেজ ২৫) + পার্ট-বি (ব্যাকরণ, শব্দভাণ্ডার ও রচনা ৭৫) = ১০০ নম্বর
+      if (blueprint["rearrange"]) { blueprint["rearrange"].enabled = true; blueprint["rearrange"].count = 5; blueprint["rearrange"].marksPerQuestion = 2; } // 10
+      if (blueprint["whQuestions"]) { blueprint["whQuestions"].enabled = true; blueprint["whQuestions"].count = 5; blueprint["whQuestions"].marksPerQuestion = 2; } // 10
+      if (blueprint["punctuation"]) { blueprint["punctuation"].enabled = true; blueprint["punctuation"].count = 5; blueprint["punctuation"].marksPerQuestion = 1; } // 5
+      if (blueprint["oppositeWords"]) { blueprint["oppositeWords"].enabled = true; blueprint["oppositeWords"].count = 5; blueprint["oppositeWords"].marksPerQuestion = 1; } // 5
+      if (blueprint["matching"]) { blueprint["matching"].enabled = true; blueprint["matching"].count = 1; blueprint["matching"].marksPerQuestion = 5; } // 5
+      if (blueprint["wordMeaning"]) { blueprint["wordMeaning"].enabled = true; blueprint["wordMeaning"].count = 5; blueprint["wordMeaning"].marksPerQuestion = 1; } // 5
+      if (blueprint["dialogue"]) { blueprint["dialogue"].enabled = true; blueprint["dialogue"].count = 1; blueprint["dialogue"].marksPerQuestion = 5; } // 5
+      if (blueprint["formFillup"]) { blueprint["formFillup"].enabled = true; blueprint["formFillup"].count = 1; blueprint["formFillup"].marksPerQuestion = 5; } // 5
+      if (blueprint["shortQuestions"]) { blueprint["shortQuestions"].enabled = true; blueprint["shortQuestions"].count = 5; blueprint["shortQuestions"].marksPerQuestion = 2; } // 10
+      if (blueprint["poemCompletion"]) { blueprint["poemCompletion"].enabled = true; blueprint["poemCompletion"].count = 1; blueprint["poemCompletion"].marksPerQuestion = 5; } // 5
+      if (blueprint["broadQuestions"]) { blueprint["broadQuestions"].enabled = true; blueprint["broadQuestions"].count = 2; blueprint["broadQuestions"].marksPerQuestion = 5; } // 10
+    } else {
+      if (blueprint["mcq"]) { blueprint["mcq"].enabled = true; blueprint["mcq"].count = 10; blueprint["mcq"].marksPerQuestion = 1; } // 10
+      if (blueprint["fillInTheBlanks"]) { blueprint["fillInTheBlanks"].enabled = true; blueprint["fillInTheBlanks"].count = 10; blueprint["fillInTheBlanks"].marksPerQuestion = 1; } // 10
+      if (blueprint["trueFalse"]) { blueprint["trueFalse"].enabled = true; blueprint["trueFalse"].count = 10; blueprint["trueFalse"].marksPerQuestion = 1; } // 10
+      if (blueprint["matching"]) { blueprint["matching"].enabled = true; blueprint["matching"].count = 1; blueprint["matching"].marksPerQuestion = 10; } // 10
+      if (blueprint["rearrange"]) { blueprint["rearrange"].enabled = true; blueprint["rearrange"].count = 5; blueprint["rearrange"].marksPerQuestion = 2; } // 10
+      if (blueprint["shortQuestions"]) { blueprint["shortQuestions"].enabled = true; blueprint["shortQuestions"].count = 10; blueprint["shortQuestions"].marksPerQuestion = 2; } // 20
+      if (blueprint["broadQuestions"]) { blueprint["broadQuestions"].enabled = true; blueprint["broadQuestions"].count = 4; blueprint["broadQuestions"].marksPerQuestion = 5; } // 20
+      if (blueprint["poemCompletion"]) { blueprint["poemCompletion"].enabled = true; blueprint["poemCompletion"].count = 1; blueprint["poemCompletion"].marksPerQuestion = 10; } // 10
+    }
   } else {
     // 🎯 NCTB সরকারি সামষ্টিক মূল্যায়ন ২০২৬ (NCTB Summative)
     if (isEarlyClass) {

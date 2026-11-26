@@ -2041,12 +2041,12 @@ export const EXAM_DATABASE: Record<string, ExamQuestionItem> = {
         "chapterId": "c3-e-u1",
         "question": "Where does Jerin study?",
         "options": [
-          "Mohonpur Primary School",
-          "Joypur Primary School",
+          "Mohonpur Government Primary School",
+          "Chechua Government Primary School",
           "Dhaka Ideal School",
           "Chittagong High School"
         ],
-        "answer": "Mohonpur Primary School",
+        "answer": "Mohonpur Government Primary School",
         "marks": 1
       },
       {
@@ -2054,51 +2054,51 @@ export const EXAM_DATABASE: Record<string, ExamQuestionItem> = {
         "chapterId": "c3-e-u2",
         "question": "What is Sabiha's father's profession?",
         "options": [
-          "School teacher",
+          "Teacher",
           "Doctor",
           "Banker",
           "Shopkeeper"
         ],
-        "answer": "School teacher",
+        "answer": "Teacher",
         "marks": 1
       },
       {
         "id": "c3e-m3",
         "chapterId": "c3-e-u5",
-        "question": "Where is Porshi's school located?",
+        "question": "What is the name of Porshi's school in Kushtia?",
         "options": [
-          "Joypur, Kushtia",
-          "Mohonpur, Rajshahi",
-          "Dhanmondi, Dhaka",
-          "Bandarban"
+          "Chechua Government Primary School",
+          "Mohonpur Government Primary School",
+          "Dhanmondi Primary School",
+          "Kazipara Government Primary School"
         ],
-        "answer": "Joypur, Kushtia",
+        "answer": "Chechua Government Primary School",
         "marks": 1
       },
       {
         "id": "c3e-m4",
         "chapterId": "c3-e-u6",
-        "question": "How many times a day should we brush our teeth?",
+        "question": "Why should we wash our hands properly with soap and water?",
         "options": [
-          "Once a week",
-          "Once a day",
-          "Twice a day",
-          "Four times a day"
+          "To spread germs",
+          "To clean germs and stay healthy",
+          "To waste clean water",
+          "To spoil food"
         ],
-        "answer": "Twice a day",
+        "answer": "To clean germs and stay healthy",
         "marks": 1
       },
       {
         "id": "c3e-m5",
         "chapterId": "c3-e-u8",
-        "question": "What was the ant doing during the sunny summer days?",
+        "question": "What was the ant carrying to her house in the summer?",
         "options": [
-          "Dancing and singing",
-          "Sleeping under a tree",
-          "Storing food for winter",
-          "Swimming in the river"
+          "A green leaf",
+          "An ear of corn",
+          "A small pebble",
+          "A flower"
         ],
-        "answer": "Storing food for winter",
+        "answer": "An ear of corn",
         "marks": 1
       }
     ],
@@ -2113,14 +2113,14 @@ export const EXAM_DATABASE: Record<string, ExamQuestionItem> = {
       {
         "id": "c3e-f2",
         "chapterId": "c3-e-u2",
-        "sentence": "Sabiha's father is a school ____.",
-        "answer": "teacher",
+        "sentence": "Sabiha's mother, Mrs. Afroza Begum, is a ____.",
+        "answer": "banker",
         "marks": 1
       },
       {
         "id": "c3e-f3",
         "chapterId": "c3-e-u5",
-        "sentence": "Rani uses a ____ because she cannot walk.",
+        "sentence": "Rani joins lessons outside the classroom in a ____.",
         "answer": "wheelchair",
         "marks": 1
       },
@@ -2134,8 +2134,8 @@ export const EXAM_DATABASE: Record<string, ExamQuestionItem> = {
       {
         "id": "c3e-f5",
         "chapterId": "c3-e-u7",
-        "sentence": "Always ____ the tap tightly after using water.",
-        "answer": "close / turn off",
+        "sentence": "Always ____ the tap when you brush your teeth.",
+        "answer": "turn off",
         "marks": 1
       }
     ],
@@ -2143,7 +2143,7 @@ export const EXAM_DATABASE: Record<string, ExamQuestionItem> = {
       {
         "id": "c3e-tf1",
         "chapterId": "c3-e-u1",
-        "statement": "Jerin reads in Class 3 at Mohonpur Primary School.",
+        "statement": "Jerin is in class 3 at Mohonpur Government Primary School.",
         "isTrue": true,
         "answer": "True",
         "marks": 1
@@ -2151,7 +2151,7 @@ export const EXAM_DATABASE: Record<string, ExamQuestionItem> = {
       {
         "id": "c3e-tf2",
         "chapterId": "c3-e-u2",
-        "statement": "Sabiha's mother is a homemaker.",
+        "statement": "Sabiha's mother Mrs. Afroza Begum is a banker.",
         "isTrue": true,
         "answer": "True",
         "marks": 1
@@ -2159,7 +2159,7 @@ export const EXAM_DATABASE: Record<string, ExamQuestionItem> = {
       {
         "id": "c3e-tf3",
         "chapterId": "c3-e-u5",
-        "statement": "Rani's classmates help her move her wheelchair and play together.",
+        "statement": "Every Thursday, Rani and her friends borrow story books from the school library.",
         "isTrue": true,
         "answer": "True",
         "marks": 1
@@ -2167,7 +2167,7 @@ export const EXAM_DATABASE: Record<string, ExamQuestionItem> = {
       {
         "id": "c3e-tf4",
         "chapterId": "c3-e-u6",
-        "statement": "We should wash our hands with soap before eating any meal.",
+        "statement": "We should wash our hands with soap before and after eating food.",
         "isTrue": true,
         "answer": "True",
         "marks": 1
@@ -2175,9 +2175,9 @@ export const EXAM_DATABASE: Record<string, ExamQuestionItem> = {
       {
         "id": "c3e-tf5",
         "chapterId": "c3-e-u8",
-        "statement": "The grasshopper worked hard all summer to prepare for winter.",
+        "statement": "The grasshopper worked hard all summer to store food for winter.",
         "isTrue": false,
-        "answer": "False",
+        "answer": "False (He sang and danced all summer)",
         "marks": 1
       }
     ],
@@ -2189,22 +2189,22 @@ export const EXAM_DATABASE: Record<string, ExamQuestionItem> = {
         "(b) Rani",
         "(c) Osman",
         "(d) Oyshi",
-        "(e) Shihab"
+        "(e) Shihab & Kaniz"
       ],
       "right": [
-        "(1) Enjoys village life",
-        "(2) Lives near a village pond",
-        "(3) Attentive classmate in Kushtia",
-        "(4) Uses a wheelchair outside class",
-        "(5) Has a rooftop garden"
+        "(1) Goes fishing with his father",
+        "(2) Walk to school along the river",
+        "(3) Goes to Chechua Government Primary School",
+        "(4) Joins outside lessons in a wheelchair",
+        "(5) Attends art class on Friday and Saturday"
       ],
       "marks": 5,
       "answers": [
-        "(a) Porshi — (3) Attentive classmate in Kushtia",
-        "(b) Rani — (4) Uses a wheelchair outside class",
-        "(c) Osman — (1) Enjoys village life",
-        "(d) Oyshi — (5) Has a rooftop garden",
-        "(e) Shihab — (2) Lives near a village pond"
+        "(a) Porshi — (3) Goes to Chechua Government Primary School",
+        "(b) Rani — (4) Joins outside lessons in a wheelchair",
+        "(c) Osman — (1) Goes fishing with his father",
+        "(d) Oyshi — (5) Attends art class on Friday and Saturday",
+        "(e) Shihab & Kaniz — (2) Walk to school along the river"
       ]
     },
     "shortQuestions": [
@@ -2212,35 +2212,35 @@ export const EXAM_DATABASE: Record<string, ExamQuestionItem> = {
         "id": "c3e-s1",
         "chapterId": "c3-e-u1",
         "question": "Who is Jerin and which school does she go to?",
-        "answer": "Jerin is an 8-year-old student who reads in Class 3 at Mohonpur Primary School.",
+        "answer": "Jerin is an 8-year-old girl in Class 3 at Mohonpur Government Primary School.",
         "marks": 2
       },
       {
         "id": "c3e-s2",
         "chapterId": "c3-e-u3",
-        "question": "Write two classroom commands given by your English teacher.",
-        "answer": "1. Stand up and open your book. 2. Raise your hand to ask a question.",
+        "question": "Write two simple drill commands from Unit 3.",
+        "answer": "1. Keep your head upright. 2. Look to the front.",
         "marks": 2
       },
       {
         "id": "c3e-s3",
         "chapterId": "c3-e-u5",
-        "question": "How do classmates in Joypur school help Rani?",
-        "answer": "They wheel her gently, help her reach the desk, and include her in all fun activities.",
+        "question": "How does Rani join lessons outside the classroom?",
+        "answer": "Rani joins lessons outside the classroom in a wheelchair.",
         "marks": 2
       },
       {
         "id": "c3e-s4",
         "chapterId": "c3-e-u6",
-        "question": "When are the two most essential times to wash hands with soap?",
-        "answer": "The two most essential times are before eating meals and after using the toilet.",
+        "question": "When should we wash our hands according to Unit 6?",
+        "answer": "We should wash hands before and after eating food, after using the toilet, after playing outside, and after touching pets or garbage.",
         "marks": 2
       },
       {
         "id": "c3e-s5",
         "chapterId": "c3-e-u8",
-        "question": "What is the moral of the story 'The Ant and the Grasshopper'?",
-        "answer": "Timely hard work and preparing for the future brings safety, whereas laziness leads to suffering.",
+        "question": "What happens to the grasshopper in winter?",
+        "answer": "The grasshopper finds no food to eat, starves, and becomes sad.",
         "marks": 2
       }
     ],
@@ -2248,29 +2248,29 @@ export const EXAM_DATABASE: Record<string, ExamQuestionItem> = {
       {
         "id": "c3e-b1",
         "chapterId": "c3-e-u1",
-        "question": "Write 5 sentences introducing yourself (your name, age, class, school name, and favorite subject).",
-        "answer": "1. My name is Jerin. 2. I am 8 years old. 3. I read in Class 3. 4. My school name is Mohonpur Primary School. 5. My favorite subject is English.",
+        "question": "Write 5 sentences introducing yourself (your name, age, class, school name, and favourite subject).",
+        "answer": "1. My name is Jerin. 2. I am 8 years old. 3. I am in Class 3. 4. My school name is Mohonpur Government Primary School. 5. My favourite subject is English.",
         "marks": 10
       },
       {
         "id": "c3e-b2",
         "chapterId": "c3-e-u2",
         "question": "Write 5 sentences about Sabiha's family based on Unit 2.",
-        "answer": "1. Sabiha is an eight-year-old girl reading in Class 3. 2. There are four members in her family. 3. Her father is a respected school teacher. 4. Her mother is a loving homemaker. 5. She has a sweet little brother who is two years old.",
+        "answer": "1. Sabiha is a student in Class 3. 2. There are four members in her family. 3. Her father, Mr. Aminul Islam, is a teacher. 4. Her mother, Mrs. Afroza Begum, is a banker. 5. Her brother is only one year old.",
         "marks": 10
       },
       {
         "id": "c3e-b3",
         "chapterId": "c3-e-u6",
-        "question": "Describe the 6 standard steps of washing hands properly with soap and clean water.",
-        "answer": "1. Wet your hands thoroughly with clean running water. 2. Apply enough soap to lather both hands. 3. Rub palms together in circular motions. 4. Rub the back of each hand and clean between your fingers. 5. Wash your thumbs and fingertips carefully. 6. Rinse hands completely with clean water and dry with a clean towel.",
+        "question": "Write the 6 ordered steps of washing hands properly from Unit 6, Lesson 2.",
+        "answer": "1. Open the tap, wet your hands with clean water, and turn the tap off. 2. Put soap on your hands. 3. Rub your hands for at least 20 seconds. 4. Rub the back of your hands, between fingers, and under the nails. 5. Rinse your hands with clean water. 6. Wipe your hands with a clean towel.",
         "marks": 10
       },
       {
         "id": "c3e-b4",
         "chapterId": "c3-e-u8",
         "question": "Write 5 sentences summarizing the story 'The Ant and the Grasshopper'.",
-        "answer": "1. On a sunny summer day, a grasshopper was singing merrily while an ant worked hard storing grains. 2. The grasshopper mocked the ant for working instead of playing. 3. The ant advised the grasshopper to prepare food for the upcoming winter. 4. When freezing winter arrived with heavy snow, the ant had plenty of food, but the grasshopper was starving. 5. The grasshopper learned that timely hard work and planning are essential for life.",
+        "answer": "1. An ant and a grasshopper are two good friends living in a grassy field. 2. In a sunny summer morning, the grasshopper dances and sings while the ant stores ears of corn. 3. The ant asks the grasshopper to collect corn for winter, but he does not listen. 4. In cold winter, leaves fall and the starving grasshopper finds no food. 5. Meanwhile, the ant has plenty of food and lives happily at her cozy home.",
         "marks": 10
       }
     ]
@@ -2818,66 +2818,66 @@ export const EXAM_DATABASE: Record<string, ExamQuestionItem> = {
       {
         "id": "c4e-m1",
         "chapterId": "c4-e-u1",
-        "question": "Where is Fariha from in Unit 1?",
+        "question": "Where does Fariha live in Unit 1?",
         "options": [
           "Sylhet",
-          "Chattogram",
+          "Safipur",
           "Khulna",
           "Rajshahi"
         ],
-        "answer": "Chattogram",
+        "answer": "Safipur",
         "marks": 1
       },
       {
         "id": "c4e-m2",
         "chapterId": "c4-e-u5",
-        "question": "What is the primary role of the Little Doctor Team in school?",
+        "question": "When does Aliya suggest students take deworming tablets?",
         "options": [
-          "Checking basic health and hygiene",
-          "Teaching English",
-          "Driving a school bus",
-          "Cooking school meals"
+          "Before sleeping",
+          "After a meal",
+          "Early morning on an empty stomach",
+          "During sports"
         ],
-        "answer": "Checking basic health and hygiene",
+        "answer": "After a meal",
         "marks": 1
       },
       {
         "id": "c4e-m3",
         "chapterId": "c4-e-u8",
-        "question": "What was Alvi's grandfather's profession?",
+        "question": "What does Rahat's father Mr. Rakib Ahmed do?",
         "options": [
-          "A retired school teacher",
-          "A lawyer",
-          "A banker",
-          "A shopkeeper"
+          "He has a grocery shop in the village market",
+          "He is a doctor",
+          "He is a banker",
+          "He is a retired teacher"
         ],
-        "answer": "A retired school teacher",
+        "answer": "He has a grocery shop in the village market",
         "marks": 1
       },
       {
         "id": "c4e-m4",
         "chapterId": "c4-e-u15",
-        "question": "Which human activity causes severe air pollution?",
+        "question": "Which river do Nusair and Samin walk along on their way to school?",
         "options": [
-          "Planting green trees",
-          "Black smoke from vehicles and factories",
-          "Drinking pure water",
-          "Cleaning classrooms"
+          "The Padma",
+          "The Jamuna",
+          "The Buriganga",
+          "The Meghna"
         ],
-        "answer": "Black smoke from vehicles and factories",
+        "answer": "The Buriganga",
         "marks": 1
       },
       {
         "id": "c4e-m5",
         "chapterId": "c4-e-u16",
-        "question": "Where does Pasang live?",
+        "question": "Who did Zarin meet at the airport in Nepal?",
         "options": [
-          "In Nepal",
-          "In Bhutan",
-          "In India",
-          "In Bangladesh"
+          "Biraj Thapa",
+          "Dorje",
+          "Pasang",
+          "Riad"
         ],
-        "answer": "In Nepal",
+        "answer": "Biraj Thapa",
         "marks": 1
       }
     ],
@@ -2885,36 +2885,36 @@ export const EXAM_DATABASE: Record<string, ExamQuestionItem> = {
       {
         "id": "c4e-f1",
         "chapterId": "c4-e-u1",
-        "sentence": "Fariha and Shuvo are students in Class ____.",
-        "answer": "4",
+        "sentence": "Mrs. Nasima Begum is the ____ teacher of Fariha and Shuvo.",
+        "answer": "English",
         "marks": 1
       },
       {
         "id": "c4e-f2",
         "chapterId": "c4-e-u5",
-        "sentence": "We must wash our hands with soap before ____ and after using the toilet.",
-        "answer": "meals",
+        "sentence": "You need to finish prepared oral saline within ____ hours.",
+        "answer": "12 / twelve",
         "marks": 1
       },
       {
         "id": "c4e-f3",
         "chapterId": "c4-e-u8",
-        "sentence": "Alvi lives with his ____ in a peaceful village.",
-        "answer": "family",
+        "sentence": "Rahat and Rita go to ____ Government Primary School in Rangpur.",
+        "answer": "Kazipara",
         "marks": 1
       },
       {
         "id": "c4e-f4",
         "chapterId": "c4-e-u14",
-        "sentence": "In the poem 'Tears of the Earth', cutting down trees makes the Earth ____.",
-        "answer": "sad / cry",
+        "sentence": "In the poem 'Tears of the Earth', the ocean cries loud because of ____.",
+        "answer": "pain",
         "marks": 1
       },
       {
         "id": "c4e-f5",
         "chapterId": "c4-e-u15",
-        "sentence": "Dumping polythene bags into drains causes serious water ____.",
-        "answer": "pollution",
+        "sentence": "Black smoke from vehicles pollutes the ____.",
+        "answer": "air",
         "marks": 1
       }
     ],
@@ -2922,7 +2922,7 @@ export const EXAM_DATABASE: Record<string, ExamQuestionItem> = {
       {
         "id": "c4e-tf1",
         "chapterId": "c4-e-u1",
-        "statement": "Fariha and Shuvo introduce themselves politely to each other.",
+        "statement": "Shuvo is 9 years old and likes to make kites.",
         "isTrue": true,
         "answer": "True",
         "marks": 1
@@ -2930,7 +2930,7 @@ export const EXAM_DATABASE: Record<string, ExamQuestionItem> = {
       {
         "id": "c4e-tf2",
         "chapterId": "c4-e-u5",
-        "statement": "The Little Doctors check height, weight, and fingernails of their peers.",
+        "statement": "Aliya responds quickly with a first aid box when a student feels sick or gets hurt.",
         "isTrue": true,
         "answer": "True",
         "marks": 1
@@ -2938,7 +2938,7 @@ export const EXAM_DATABASE: Record<string, ExamQuestionItem> = {
       {
         "id": "c4e-tf3",
         "chapterId": "c4-e-u8",
-        "statement": "Alvi's grandfather assists him in his studies and loves gardening.",
+        "statement": "Mrs. Nasrin Ahmed works at the Upazila Family Planning Centre.",
         "isTrue": true,
         "answer": "True",
         "marks": 1
@@ -2946,7 +2946,7 @@ export const EXAM_DATABASE: Record<string, ExamQuestionItem> = {
       {
         "id": "c4e-tf4",
         "chapterId": "c4-e-u14",
-        "statement": "The poem 'Tears of the Earth' encourages us to plant more trees to heal the Earth.",
+        "statement": "A small effort can help make our earth right and safe for you and me.",
         "isTrue": true,
         "answer": "True",
         "marks": 1
@@ -2954,7 +2954,7 @@ export const EXAM_DATABASE: Record<string, ExamQuestionItem> = {
       {
         "id": "c4e-tf5",
         "chapterId": "c4-e-u16",
-        "statement": "Pasang enjoys walking to school across the mountain paths.",
+        "statement": "Dashain is the favourite festival in Nepal and lasts for 15 days.",
         "isTrue": true,
         "answer": "True",
         "marks": 1
@@ -2964,62 +2964,62 @@ export const EXAM_DATABASE: Record<string, ExamQuestionItem> = {
       "id": "c4e-mat1",
       "chapterId": "c4-e-u5",
       "left": [
-        "(a) Little Doctor",
-        "(b) Soap & Water",
-        "(c) Fingernails",
-        "(d) Healthy habits",
-        "(e) Clean Water"
+        "(a) Aliya",
+        "(b) Oral saline",
+        "(c) Deworming tablets",
+        "(d) First aid box",
+        "(e) Safe water"
       ],
       "right": [
-        "(1) Essential for washing hands",
-        "(2) Keep us cheerful and strong",
-        "(3) Prevents waterborne diseases",
-        "(4) Inspects health & cleanliness",
-        "(5) Must be kept short and trimmed"
+        "(1) Must be finished within 12 hours",
+        "(2) Taken after a meal",
+        "(3) Advised to students for staying healthy",
+        "(4) Little doctor of her school",
+        "(5) Used when a student feels sick or gets hurt"
       ],
       "marks": 5,
       "answers": [
-        "(a) Little Doctor — (4) Inspects health & cleanliness",
-        "(b) Soap & Water — (1) Essential for washing hands",
-        "(c) Fingernails — (5) Must be kept short and trimmed",
-        "(d) Healthy habits — (2) Keep us cheerful and strong",
-        "(e) Clean Water — (3) Prevents waterborne diseases"
+        "(a) Aliya — (4) Little doctor of her school",
+        "(b) Oral saline — (1) Must be finished within 12 hours",
+        "(c) Deworming tablets — (2) Taken after a meal",
+        "(d) First aid box — (5) Used when a student feels sick or gets hurt",
+        "(e) Safe water — (3) Advised to students for staying healthy"
       ]
     },
     "shortQuestions": [
       {
         "id": "c4e-s1",
         "chapterId": "c4-e-u1",
-        "question": "How do you introduce yourself to a new classmate?",
-        "answer": "Hello! My name is [Name]. I am in Class 4. Nice to meet you!",
+        "question": "Who are Fariha and Shuvo, and what are their hobbies?",
+        "answer": "Fariha lives in Safipur and likes to play with her friends, while Shuvo is 9 years old and likes to make kites.",
         "marks": 2
       },
       {
         "id": "c4e-s2",
         "chapterId": "c4-e-u5",
-        "question": "Mention two duties performed by the Little Doctor Team in your school.",
-        "answer": "1. Checking height, weight, and eyesight. 2. Teaching proper handwashing with soap before meals.",
+        "question": "Mention two duties Aliya performs as a little doctor.",
+        "answer": "1. She measures the height, weight, and temperature of students. 2. She helps distribute deworming tablets and vitamin capsules.",
         "marks": 2
       },
       {
         "id": "c4e-s3",
         "chapterId": "c4-e-u8",
-        "question": "Who are the family members of Alvi?",
-        "answer": "Alvi lives with his parents, younger sister, and loving grandparents.",
+        "question": "Who are the grandparents of Rahat and Rita, and how old are they?",
+        "answer": "Their grandfather is Mr. Amir Ahmed (70 years old) and their grandmother is Mrs. Razia Ahmed (64 years old).",
         "marks": 2
       },
       {
         "id": "c4e-s4",
         "chapterId": "c4-e-u14",
-        "question": "Why is the Earth weeping in the poem 'Tears of the Earth'?",
-        "answer": "Because humans are cutting down trees indiscriminately and polluting nature.",
+        "question": "Why is the ocean crying loud in 'Tears of the Earth'?",
+        "answer": "Because of pain caused by a lot of waste instead of rain.",
         "marks": 2
       },
       {
         "id": "c4e-s5",
         "chapterId": "c4-e-u16",
-        "question": "What does Pasang love doing in his free time?",
-        "answer": "Pasang loves playing with his friends and enjoying the scenic beauty of the mountains.",
+        "question": "What did Biraj Thapa tell Zarin about Dashain?",
+        "answer": "He said Dashain is his favourite festival, lasts for 15 days, and people sing, dance, eat, fly kites, put on tika, and visit relatives.",
         "marks": 2
       }
     ],
@@ -3027,22 +3027,22 @@ export const EXAM_DATABASE: Record<string, ExamQuestionItem> = {
       {
         "id": "c4e-b1",
         "chapterId": "c4-e-u5",
-        "question": "Write a short composition of 5-7 sentences about 'The Little Doctor Team in My School'.",
-        "answer": "1. In our school, we have an active Little Doctor Team. 2. Students from Class 4 and 5 are selected as members. 3. Every month, they check our height, weight, and eyesight. 4. They teach us to wash hands with soap before meals. 5. They guide us to keep our fingernails clean and short. 6. A local medical doctor trains our little doctors every year. 7. We are very proud of our helpful Little Doctor Team.",
+        "question": "Write 5-7 sentences about what a Little Doctor does at school based on Unit 5.",
+        "answer": "1. A little doctor works for the physical wellbeing of students in school. 2. Like Aliya, she visits classes and measures height, weight, and temperature. 3. She helps distribute deworming tablets and vitamin capsules among students. 4. She advises them to take deworming tablets after a meal, drink safe water, and wash hands before food. 5. She keeps health records of students. 6. When someone feels sick or gets hurt, she responds quickly with a first aid box and informs teachers in emergencies.",
         "marks": 5
       },
       {
         "id": "c4e-b2",
         "chapterId": "c4-e-u8",
-        "question": "Write 5-7 sentences about 'My Family'.",
-        "answer": "1. I live in a warm and happy family with six members. 2. My father works hard and my mother takes caring steps for everyone. 3. My grandparents tell us fascinating moral stories every evening. 4. My younger sibling and I go to school together with joy. 5. We always share our meals and spend quality leisure time together. 6. We respect and help each other during difficulties. 7. I am deeply thankful to God for blessed family life.",
+        "question": "Write 5-7 sentences about 'My Family' following the clues in Unit 8.",
+        "answer": "1. I live in a happy family in a quiet town. 2. There are four members in my family: my father, my mother, my younger sister, and me. 3. My father works in a school and my mother works in an office. 4. They love us dearly and help us with our studies every evening. 5. On holidays, we visit our grandparents and spend quality time together. 6. I feel proud and grateful to have such a loving family.",
         "marks": 5
       },
       {
         "id": "c4e-b3",
         "chapterId": "c4-e-u15",
-        "question": "Write 5-7 sentences describing how we can prevent environment pollution.",
-        "answer": "1. We must plant more green trees around our houses and schools. 2. We should never throw plastic packets or bottles into ponds and drains. 3. Dustbins should always be used to dispose of household garbage. 4. We should use bicycles or walk for short trips instead of motorized vehicles. 5. Industries should filter smoke and purify liquid waste before release. 6. Awareness campaigns should be conducted among students. 7. Keeping nature clean keeps all living beings healthy.",
+        "question": "Write 5-7 sentences about environment pollution and how we can keep our surroundings clean based on Unit 15.",
+        "answer": "1. Environment pollution is a serious problem in our towns and rivers today. 2. Throwing trash, waste, and dirty drain water into rivers like the Buriganga causes water pollution. 3. Black smoke from cars and buses causes air pollution that makes people sick. 4. Loud horns from vehicles cause harmful sound pollution. 5. We must always put garbage in dustbins instead of streets or rivers. 6. Planting trees and avoiding unnecessary honking keep our environment clean and peaceful.",
         "marks": 5
       }
     ]
@@ -5037,7 +5037,7 @@ export const EXAM_DATABASE: Record<string, ExamQuestionItem> = {
       {
         "id": "c5e-tf5",
         "chapterId": "c5-e-u19",
-        "statement": "The Wind won the contest by blowing off the traveller's jacket.",
+        "statement": "The Wind won the contest by blowing off the man's winter jacket.",
         "isTrue": false,
         "answer": "False (The Sun won by shining gently)",
         "marks": 1

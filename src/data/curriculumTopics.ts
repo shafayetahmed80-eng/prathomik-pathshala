@@ -1392,7 +1392,7 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "id": "c3-e-u1",
           "unitNumber": 1,
           "name": "Unit 1: Greetings, Farewells, Introductions and Numbers",
-          "description": "Greetings, saying goodbye, self-introduction (Jerin at Mohonpur Primary), and numbers 1–30 (in figures and words)",
+          "description": "Greetings, saying goodbye, self-introduction (Jerin at Mohonpur Government Primary School), and numbers 1–30 (in figures and words)",
           "pageRange": "pp. 1–20",
           "lessons": [
             {
@@ -1404,13 +1404,13 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
             {
               "id": "c3-e-u1-l2",
               "name": "Lesson 2: Talking about myself (A, B, C)",
-              "page": "pp. 3–4",
-              "description": "Sharing personal details"
+              "page": "pp. 3–5",
+              "description": "Sharing favourite game, colour, flower, and subject"
             },
             {
               "id": "c3-e-u1-l3",
-              "name": "Lesson 3: Greetings (A, B, C, D)",
-              "page": "pp. 5–7",
+              "name": "Lesson 3: Greetings (A, B, C)",
+              "page": "pp. 6–7",
               "description": "Good morning, Good afternoon, Good evening"
             },
             {
@@ -1423,30 +1423,30 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
               "id": "c3-e-u1-l5",
               "name": "Lesson 5: Goodbye 2 (A, B, C)",
               "page": "pp. 10–11",
-              "description": "Parting phrases and daily dialogues"
+              "description": "Goodbye song and good night phrases"
             },
             {
               "id": "c3-e-u1-l6",
-              "name": "Lesson 6: Numbers 1–30 (A, B, C, D)",
+              "name": "Lesson 6: Numbers 1–30 (A, B, C)",
               "page": "pp. 12–14",
-              "description": "Counting and writing figures 1 to 30"
+              "description": "Counting, calendar dates, and writing numbers 1 to 30"
             },
             {
               "id": "c3-e-u1-l7",
-              "name": "Lesson 7: Introducing myself - Jerin (A, B, C, D)",
-              "page": "pp. 15–17",
-              "description": "Jerin, 8 years old, Class 3, Mohonpur Primary School"
+              "name": "Lesson 7: Introducing myself - Jerin (A, B, C)",
+              "page": "pp. 15–16",
+              "description": "Jerin, 8 years old, Class 3, Mohonpur Government Primary School"
             },
             {
               "id": "c3-e-u1-l8",
-              "name": "Lesson 8: Introducing someone (A, B, C, D)",
-              "page": "pp. 18–19",
-              "description": "Introducing classmates and teachers"
+              "name": "Lesson 8: Introducing someone (A, B)",
+              "page": "pp. 17–18",
+              "description": "Introducing classmates and friends politely"
             },
             {
               "id": "c3-e-u1-l9",
               "name": "Lesson 9: Numbers 11–20 in words (A, B, C)",
-              "page": "p. 20",
+              "page": "pp. 19–20",
               "description": "Spelling numbers 11 to 20 in English words"
             }
           ]
@@ -1462,37 +1462,37 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
               "id": "c3-e-u2-l1",
               "name": "Lesson 1: Talking with friends - Faria & Farzana",
               "page": "pp. 21–22",
-              "description": "Conversations between two classmates"
+              "description": "Conversations between Rishat & Sujana, Faria & Farzana"
             },
             {
               "id": "c3-e-u2-l2",
-              "name": "Lesson 2: Numbers 31–50 (A, B, C)",
-              "page": "pp. 23–24",
+              "name": "Lesson 2: Numbers 31–50 (A, B, C, D, E)",
+              "page": "pp. 23–25",
               "description": "Counting and writing numbers 31 to 50"
             },
             {
               "id": "c3-e-u2-l3",
               "name": "Lesson 3: My family - Sabiha's family",
-              "page": "pp. 25–27",
-              "description": "Sabiha, teacher father, homemaker mother, little brother"
+              "page": "pp. 26–27",
+              "description": "Sabiha (Class 3), teacher father Mr. Aminul Islam, banker mother Mrs. Afroza Begum, 1-year-old brother"
             },
             {
               "id": "c3-e-u2-l4",
               "name": "Lesson 4: Rhyme: It's a Happy House",
-              "page": "pp. 28–29",
-              "description": "Singing and reciting family rhyme"
+              "page": "p. 28",
+              "description": "Rhyme naming house parts (window, door, roof, floor)"
             },
             {
               "id": "c3-e-u2-l5",
               "name": "Lesson 5: My friend - Sunil & Rahat",
-              "page": "pp. 30–31",
-              "description": "Friendship, sharing tiffin and playing together"
+              "page": "pp. 29–30",
+              "description": "Sunil and best friend Rahat (8 years old), good at English, playing football"
             },
             {
               "id": "c3-e-u2-l6",
-              "name": "Lesson 6: Numbers 51–70 (A, B, C)",
-              "page": "pp. 32–33",
-              "description": "Counting and writing numbers 51 to 70"
+              "name": "Lesson 6: Numbers 51–70 (A–F)",
+              "page": "pp. 31–33",
+              "description": "Counting, even and odd numbers from 51 to 70"
             }
           ]
         },
@@ -1500,44 +1500,44 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "id": "c3-e-u3",
           "unitNumber": 3,
           "name": "Unit 3: Commands, Instructions, Requests and Numbers",
-          "description": "Classroom commands, making paper kites, using a thermometer, school library cards, polite requests, and numbers 71–90",
+          "description": "Drill & classroom commands, making a simple paper kite with A4 paper, rhyme 'Hello Hello', using a thermometer, school library card Dos/Don'ts, polite requests, and numbers 71–90",
           "pageRange": "pp. 34–47",
           "lessons": [
             {
               "id": "c3-e-u3-l1",
-              "name": "Lesson 1: Simple commands (A, B, C)",
-              "page": "pp. 34–36",
-              "description": "Stand up, sit down, open book, touch ear"
+              "name": "Lesson 1: Simple commands (A–E)",
+              "page": "pp. 34–37",
+              "description": "Drill commands, attention position, breathing exercise"
             },
             {
               "id": "c3-e-u3-l2",
-              "name": "Lesson 2: Following instructions - Making a paper kite",
-              "page": "pp. 37–39",
-              "description": "Steps to make a kite with paper, sticks, and string"
+              "name": "Lesson 2: Following instructions - Making a simple kite",
+              "page": "pp. 38–39",
+              "description": "Steps to make a kite with A4 paper, staple, hole punch, and string"
             },
             {
               "id": "c3-e-u3-l3",
               "name": "Lesson 3: Rhyme: Hello Hello",
               "page": "pp. 40–41",
-              "description": "Interactive classroom greeting rhyme"
+              "description": "Action greeting rhyme (clap hands, stretch up, touch toes, turn around) & Can you... please?"
             },
             {
               "id": "c3-e-u3-l4",
               "name": "Lesson 4: Thermometer & School Library Card",
-              "page": "pp. 42–44",
-              "description": "Using a clinical thermometer and filling library cards"
+              "page": "pp. 42–43",
+              "description": "Using a simple thermometer and school library card Dos & Don'ts"
             },
             {
               "id": "c3-e-u3-l5",
-              "name": "Lesson 5: Making polite requests",
-              "page": "pp. 45–46",
-              "description": "Can I borrow... please? Sure, here you are."
+              "name": "Lesson 5: Making requests and responding properly",
+              "page": "pp. 44–45",
+              "description": "Can I borrow... please? Could you...? Sure / Of course"
             },
             {
               "id": "c3-e-u3-l6",
-              "name": "Lesson 6: Numbers 71–90 (A, B, C)",
-              "page": "p. 47",
-              "description": "Counting and writing numbers 71 to 90"
+              "name": "Lesson 6: Numbers 71–90 (A–F)",
+              "page": "pp. 46–47",
+              "description": "Counting, missing numbers, and rearranging numbers 71 to 90"
             }
           ]
         },
@@ -1545,36 +1545,36 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "id": "c3-e-u4",
           "unitNumber": 4,
           "name": "Unit 4: Let's Play with Sounds and Numbers",
-          "description": "Phonics vowel sounds (/æ/, /e/, /ɪ/, /i:/, /ɑː/, /ʌ/), rhyme 'Row, Row, Row Your Boat', numbers 91–100, and ordinal numbers (1st–12th) & Calendar 2026",
+          "description": "Phonics middle vowel sounds (/æ/, /e/, /ɪ/, /i:/, /ɑː/, /ʌ/), rhyme 'Row, Row, Row Your Boat', numbers 91–100, and ordinal numbers (1st–12th) & Calendar 2026",
           "pageRange": "pp. 48–64",
           "lessons": [
             {
               "id": "c3-e-u4-l1",
               "name": "Lesson 1: Middle sounds /æ/ & /e/",
-              "page": "pp. 48–50",
-              "description": "cat, hat, bat vs bed, red, pen"
+              "page": "pp. 48–51",
+              "description": "bag, mat, hat, cat vs pen, hen, red, net"
             },
             {
               "id": "c3-e-u4-l2",
               "name": "Lesson 2: Middle sounds /ɪ/ & /i:/",
-              "page": "pp. 51–53",
-              "description": "bin, pin, tin vs jeep, sheep"
+              "page": "pp. 52–53",
+              "description": "tin, pin, hill, pill vs bean, sleep, sheep, feed"
             },
             {
               "id": "c3-e-u4-l3",
               "name": "Lesson 3: Rhyme: Row, Row, Row Your Boat",
               "page": "pp. 54–55",
-              "description": "Gently down the stream rhyme"
+              "description": "Rowing rhyme featuring crocodile, polar bear, and lion"
             },
             {
               "id": "c3-e-u4-l4",
               "name": "Lesson 4: Middle sounds /ɑː/ & /ʌ/",
               "page": "pp. 56–58",
-              "description": "car, jar vs cup, hut, sun"
+              "description": "cart, heart, bard, card vs cut, hut, bud, hush"
             },
             {
               "id": "c3-e-u4-l5",
-              "name": "Lesson 5: Numbers 91–100 (A, B, C)",
+              "name": "Lesson 5: Numbers 91–100 (A–F)",
               "page": "pp. 59–60",
               "description": "Counting and writing numbers 91 to 100"
             },
@@ -1582,7 +1582,7 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
               "id": "c3-e-u4-l6",
               "name": "Lesson 6: Ordinal numbers (1st–12th) & Calendar 2026",
               "page": "pp. 61–64",
-              "description": "1st to 12th ordinals and 12 months of the year"
+              "description": "1st to 12th ordinals and 12 months of Calendar 2026"
             }
           ]
         },
@@ -1590,38 +1590,38 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "id": "c3-e-u5",
           "unitNumber": 5,
           "name": "Unit 5: Their Days",
-          "description": "Porshi's joyful school time in Kushtia, inclusive education with Rani (wheelchair friend), Osman's village life, Oyshi's city life (rooftop garden & mobile library), and rhyme 'Rain Rain Go Away'",
+          "description": "Porshi's joyful school time (Chechua Govt. Primary School, Kushtia), Rani in a wheelchair, Osman's village life, Oyshi's city life (rooftop garden & Wednesday mobile library), and rhyme 'Rain Rain Go Away'",
           "pageRange": "pp. 65–82",
           "lessons": [
             {
               "id": "c3-e-u5-l1",
               "name": "Lesson 1: Joyful school time 1 - Porshi in Kushtia",
               "page": "pp. 65–67",
-              "description": "Joypur Govt. Primary School, student groups, gardening"
+              "description": "Chechua Government Primary School, cleaning groups (Padma, Meghna, Jamuna, Surma) on Thursdays"
             },
             {
               "id": "c3-e-u5-l2",
-              "name": "Lesson 2: Inclusive education 2 - Rani in wheelchair",
+              "name": "Lesson 2: Joyful school time 2 - Rani & Porshi",
               "page": "pp. 68–71",
-              "description": "Classmates helping Rani and playing together joyfully"
+              "description": "Neighbours, Sunday seat plan, outside lessons in wheelchair, Thursday library books, noun/pronoun/verb"
             },
             {
               "id": "c3-e-u5-l3",
               "name": "Lesson 3: Osman's village life",
               "page": "pp. 72–75",
-              "description": "Helping feed cattle, morning village routine, ha-du-du"
+              "description": "Early morning routine, school, evening study, fishing with father, Friday village library"
             },
             {
               "id": "c3-e-u5-l4",
-              "name": "Lesson 4: Oyshi's city life - Rooftop garden & Mobile library",
+              "name": "Lesson 4: Oyshi's city life",
               "page": "pp. 76–80",
-              "description": "Dhaka city apartment, tomatoes, mobile library storybooks"
+              "description": "Zebra crossing, foot overbridge, rooftop garden, Shishu Academy art class (Fri/Sat), Mobile Library (Wed)"
             },
             {
               "id": "c3-e-u5-l5",
               "name": "Lesson 5: Rhyme: Rain Rain Go Away",
               "page": "pp. 81–82",
-              "description": "Classic children's rainy day rhyme"
+              "description": "Family members (daddy, mommy, brother, sister, baby) wanting to play"
             }
           ]
         },
@@ -1629,26 +1629,26 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "id": "c3-e-u6",
           "unitNumber": 6,
           "name": "Unit 6: Cleanliness",
-          "description": "Good daily hygiene habits (Nusair & Jesmin Akter), 6 steps of washing hands with soap, and knowing when to wash hands",
+          "description": "Good habits (Nusair & Jesmin Akter), steps of washing hands properly, when to wash hands, and singular/plural nouns",
           "pageRange": "pp. 83–96",
           "lessons": [
             {
               "id": "c3-e-u6-l1",
-              "name": "Lesson 1: Good habits - Nusair's cleanliness routine",
-              "page": "pp. 83–86",
-              "description": "Brushing teeth twice daily, trimming nails, tidy uniform"
+              "name": "Lesson 1: Good habits - Nusair & Jesmin Akter",
+              "page": "pp. 83–88",
+              "description": "Playing in field, dirt/germs under fingernails, washing hands with soap and water; plural nouns"
             },
             {
               "id": "c3-e-u6-l2",
-              "name": "Lesson 2: Steps of washing hands - 6 standard steps",
-              "page": "pp. 87–91",
-              "description": "6 standard steps of washing hands with soap & clean water"
+              "name": "Lesson 2: Steps of washing hands",
+              "page": "pp. 89–92",
+              "description": "Washing hands properly: clean water, soap, 20 seconds rubbing, backs/fingers/nails, clean towel"
             },
             {
               "id": "c3-e-u6-l3",
               "name": "Lesson 3: When to wash our hands",
-              "page": "pp. 92–96",
-              "description": "Before eating, after toilet, after touching animals, after playing"
+              "page": "pp. 93–96",
+              "description": "Before/after eating, after toilet, coughing/sneezing, touching pets or garbage"
             }
           ]
         },
@@ -1656,32 +1656,32 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "id": "c3-e-u7",
           "unitNumber": 7,
           "name": "Unit 7: Save Our Water",
-          "description": "Shihab & Kaniz observing water pollution, essential uses of water, practical water conservation tips, and rhyme 'Sing a Rainbow'",
+          "description": "Shihab & Kaniz observing river water pollution, uses of water, practical water saving tips, and rhyme 'Sing a Rainbow'",
           "pageRange": "pp. 97–108",
           "lessons": [
             {
               "id": "c3-e-u7-l1",
-              "name": "Lesson 1: Water pollution - Shihab & Kaniz at the village pond",
+              "name": "Lesson 1: Water pollution - Shihab & Kaniz",
               "page": "pp. 97–100",
-              "description": "Observing dirty water, plastic bottles, fish diseases"
+              "description": "Walking along the river, observing rubbish, plastic bottles, polythene bags putting fish in danger"
             },
             {
               "id": "c3-e-u7-l2",
-              "name": "Lesson 2: Uses of water - Why water is life",
+              "name": "Lesson 2: Uses of water",
               "page": "pp. 101–103",
-              "description": "Drinking, cooking, washing, farming, and living beings"
+              "description": "Oceans, rivers, rain, ponds; drinking, cooking, bathing, cleaning, farming"
             },
             {
               "id": "c3-e-u7-l3",
-              "name": "Lesson 3: Saving water - Preventing wastage",
+              "name": "Lesson 3: Saving water",
               "page": "pp. 104–106",
-              "description": "Closing running taps, repairing leaky pipes, conserving water"
+              "description": "Six daily water-saving tips: turning off taps, moderate soap/water, drinking full glass, careful watering"
             },
             {
               "id": "c3-e-u7-l4",
               "name": "Lesson 4: Rhyme: Sing a Rainbow",
               "page": "pp. 107–108",
-              "description": "Colors of the rainbow rhyme"
+              "description": "Seven rainbow colours (red, yellow, indigo, green, violet, orange, blue) and 'can' modal verb"
             }
           ]
         },
@@ -1689,20 +1689,20 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "id": "c3-e-u8",
           "unitNumber": 8,
           "name": "Unit 8: Facts and Fables",
-          "description": "Aesop's classic fable 'The Ant and the Grasshopper', and celebrating the Hill Festival (Anika & Savana, Phool Biju, Mul Biju, Gajjya Pajjya in Bandarban)",
-          "pageRange": "pp. 109–129",
+          "description": "Aesop's fable 'The Ant and the Grasshopper', punctuation/continuous tense/negative forms, and 'Enjoying a hill festival' (Anika & Savana: Phool Biju, Mulbiju, Gajjya Pajjya)",
+          "pageRange": "pp. 109–123",
           "lessons": [
             {
               "id": "c3-e-u8-l1",
-              "name": "Lesson 1: Story: The Ant and the Grasshopper",
-              "page": "pp. 109–119",
-              "description": "Aesop's fable on hard work, winter storing, and diligence"
+              "name": "Lesson 1: The Ant and the Grasshopper",
+              "page": "pp. 109–114",
+              "description": "Storing ears of corn for winter vs summer singing/dancing; exclamation/question/comma punctuation"
             },
             {
               "id": "c3-e-u8-l2",
-              "name": "Lesson 2: Story: Enjoying a hill festival - Biju in Bandarban",
-              "page": "pp. 120–129",
-              "description": "Phool Biju (floating flowers), Mul Biju (Pachan dish), Gajjya Pajjya"
+              "name": "Lesson 2: Enjoying a hill festival - Anika & Savana",
+              "page": "pp. 115–123",
+              "description": "Phool Biju (floating flowers), Mulbiju (spraying water), Gajjya Pajjya (cultural shows), negative sentences"
             }
           ]
         }
@@ -2347,26 +2347,20 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "id": "c4-e-u1",
           "unitNumber": 1,
           "name": "Unit 1: Introducing One Another",
-          "description": "Greetings, introducing yourself and friends, meeting new classmates and polite classroom interaction",
+          "description": "English teacher Nasima Begum, Fariha (Safipur) & Shuvo (9 years, kites), greeting expressions by time of day",
           "pageRange": "pp. 1–3",
           "lessons": [
             {
               "id": "c4-e-u1-l1",
-              "name": "Lesson 1: Self-introduction & Greetings",
-              "page": "p. 1",
-              "description": "Hello, I am... What's your name? Nice to meet you"
+              "name": "Lesson 1: Self-introduction & Peer Introduction (1.1–2.2)",
+              "page": "pp. 1–2",
+              "description": "Nasima Begum welcoming class, Fariha & Shuvo introducing themselves and each other"
             },
             {
               "id": "c4-e-u1-l2",
-              "name": "Lesson 2: Introducing friends and classmates",
-              "page": "p. 2",
-              "description": "This is my friend... He/She is in Class 4"
-            },
-            {
-              "id": "c4-e-u1-l3",
-              "name": "Lesson 3: Conversational courtesy and polite questions",
+              "name": "Lesson 2: Expressions for Greetings & Pairwork (3.1–4.2)",
               "page": "p. 3",
-              "description": "Asking and answering daily introductory questions"
+              "description": "Good morning, Good afternoon (after 2 p.m.), Good evening (after sunset)"
             }
           ]
         },
@@ -2374,20 +2368,20 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "id": "c4-e-u2",
           "unitNumber": 2,
           "name": "Unit 2: Have a Great Day",
-          "description": "Wishing someone a good day, daily greetings, and positive conversation habits",
+          "description": "The Good Morning Song and closing conversation wishes (Have a great/good/nice day, Wishing you a wonderful day, Enjoy your day)",
           "pageRange": "pp. 4–5",
           "lessons": [
             {
               "id": "c4-e-u2-l1",
-              "name": "Lesson 1: Morning greetings and good wishes",
+              "name": "Lesson 1: Good Morning Song (1.1–2.1)",
               "page": "p. 4",
-              "description": "Have a great day, Take care, See you tomorrow"
+              "description": "Singing 'Good morning! How are you today? I'm fine, I wish you a good day'"
             },
             {
               "id": "c4-e-u2-l2",
-              "name": "Lesson 2: Daily morning dialogues",
+              "name": "Lesson 2: Closing Wishes Expressions (3.1–4.1)",
               "page": "p. 5",
-              "description": "Greeting family members and teachers in the morning"
+              "description": "Using Have a great day, Wishing you a wonderful day, Enjoy your day"
             }
           ]
         },
@@ -2395,20 +2389,20 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "id": "c4-e-u3",
           "unitNumber": 3,
           "name": "Unit 3: My School Assembly",
-          "description": "School morning assembly, national anthem, daily pledge, and physical exercises",
+          "description": "Razib at Azimia Government Primary School (Chandpur), daily morning assembly activities, and Prepositions (at, in)",
           "pageRange": "pp. 6–8",
           "lessons": [
             {
               "id": "c4-e-u3-l1",
-              "name": "Lesson 1: The School Assembly Routine",
-              "page": "p. 6",
-              "description": "Standing in line, discipline, reciting national anthem"
+              "name": "Lesson 1: The School Assembly Story - Razib (1.1–2.2)",
+              "page": "pp. 6–7",
+              "description": "Holy books, national anthem, saluting national flag, oath, and physical exercises"
             },
             {
               "id": "c4-e-u3-l2",
-              "name": "Lesson 2: Assembly commands and PT exercises",
-              "page": "p. 7",
-              "description": "Attention, Stand at ease, Exercise drill"
+              "name": "Lesson 2: Prepositions at and in (3.1–4.2)",
+              "page": "p. 8",
+              "description": "Using 'at' for small places/exact times and 'in' for large places"
             }
           ]
         },
@@ -2416,20 +2410,20 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "id": "c4-e-u4",
           "unitNumber": 4,
           "name": "Unit 4: Enjoying Annual Sports",
-          "description": "Annual sports day at school, running, jumping, cheering and sportsmanship",
+          "description": "Conversation between Rahat (100-metre race, long jump) and Ripa (skipping), Short Form of Verbs, and informal wishes",
           "pageRange": "pp. 9–11",
           "lessons": [
             {
               "id": "c4-e-u4-l1",
-              "name": "Lesson 1: Annual Sports Events",
-              "page": "p. 9",
-              "description": "100m sprint, high jump, relay race, prize distribution"
+              "name": "Lesson 1: Ripa & Rahat on Annual Sports (1.1–2.1)",
+              "page": "pp. 9–10",
+              "description": "100-metre race, long jump, skipping, and friendly good wishes"
             },
             {
               "id": "c4-e-u4-l2",
-              "name": "Lesson 2: Cheering friends and fair play",
-              "page": "p. 10",
-              "description": "Being a supportive classmate and celebrating winning"
+              "name": "Lesson 2: Short Form of Verbs & Expressions (3.1–4.1)",
+              "page": "p. 11",
+              "description": "I'm, How's, He's, She's, They're, I'll, we'll, we've and informal greetings"
             }
           ]
         },
@@ -2437,20 +2431,20 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "id": "c4-e-u5",
           "unitNumber": 5,
           "name": "Unit 5: The Little Doctor",
-          "description": "School first aid, health tips, caring for sick or hurt friends, hygiene habits",
+          "description": "Aliya the little doctor (height, weight, temperature, deworming tablets, vitamin capsules, first aid box), Oral Saline (within 12 hours), Articles (a, an, the), and Can/Could requests",
           "pageRange": "pp. 12–17",
           "lessons": [
             {
               "id": "c4-e-u5-l1",
-              "name": "Lesson 1: School First Aid Corner",
+              "name": "Lesson 1: Aliya the Little Doctor & Articles (1.1–4.1)",
               "page": "pp. 12–14",
-              "description": "Bandages, thermometer, washing wounds with clean water"
+              "description": "Deworming tablets after meal, safe water, first aid box, and articles a/an/the"
             },
             {
               "id": "c4-e-u5-l2",
-              "name": "Lesson 2: Health rules and cleanliness",
+              "name": "Lesson 2: Oral Saline & Can/Could Requests (5.1–5.3)",
               "page": "pp. 15–17",
-              "description": "Drinking boiled water, washing hands before eating"
+              "description": "Making oral saline (half litre water, pinch of salt, handful gur/sugar) & polite requests"
             }
           ]
         },
@@ -2458,20 +2452,20 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "id": "c4-e-u6",
           "unitNumber": 6,
           "name": "Unit 6: Sounds and Numbers",
-          "description": "English pronunciation, phonics sounds, counting numbers and ordinal sequence",
+          "description": "Two-syllable words (mor-ning, tea-cher, ti-ger, etc.), Riad at the jute factory (550 workers, 1000 taka shoes, Best Worker Award), numbers 101–1000, and ordinals 11th–30th",
           "pageRange": "pp. 18–21",
           "lessons": [
             {
               "id": "c4-e-u6-l1",
-              "name": "Lesson 1: Phonics and Word Sounds",
+              "name": "Lesson 1: Two-Syllable Words & Riad's Story (1.1–5.3)",
               "page": "pp. 18–19",
-              "description": "Vowel and consonant sounds, rhyming words"
+              "description": "Dividing words into two syllables and reading about Riad in a jute factory"
             },
             {
               "id": "c4-e-u6-l2",
-              "name": "Lesson 2: Numbers 1 to 100 & Ordinals",
+              "name": "Lesson 2: Numbers 101–1000 & Ordinals 11th–30th (5.4–5.9)",
               "page": "pp. 20–21",
-              "description": "Counting in tens, 1st, 2nd, 3rd up to 10th"
+              "description": "Three-digit numbers in words and ordinal numbers eleventh to thirtieth"
             }
           ]
         },
@@ -2479,20 +2473,20 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "id": "c4-e-u7",
           "unitNumber": 7,
           "name": "Unit 7: Telling the Time",
-          "description": "Reading analog and digital clocks, hours and minutes, telling daily schedule",
+          "description": "Mitu & Jerin's class and Friday cleanliness campaign schedule, Uses of a.m. and p.m., and reading analog/digital clocks",
           "pageRange": "pp. 22–26",
           "lessons": [
             {
               "id": "c4-e-u7-l1",
-              "name": "Lesson 1: O'clock, Half Past and Quarter Past",
+              "name": "Lesson 1: Mitu & Jerin Dialogue & a.m./p.m. (1.1–3.1)",
               "page": "pp. 22–24",
-              "description": "Reading clock hands, exact hours and half hours"
+              "description": "9.00 a.m. Bangla, 10.00 a.m. Art and Craft, 9.00 a.m.–12.30 p.m. campaign, a.m./p.m. rules"
             },
             {
               "id": "c4-e-u7-l2",
-              "name": "Lesson 2: Daily time routine",
+              "name": "Lesson 2: Daily Routine & Reading Clocks (3.2–4.3)",
               "page": "pp. 25–26",
-              "description": "What time do you wake up? What time is it now?"
+              "description": "Half past, quarter past, o'clock and digital clock reading"
             }
           ]
         },
@@ -2500,20 +2494,20 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "id": "c4-e-u8",
           "unitNumber": 8,
           "name": "Unit 8: My Family",
-          "description": "Family members, occupations, daily responsibilities, grandparents and helping at home",
+          "description": "Rahat & Rita (Kazipara Govt. Primary School, Rangpur), parents Mr. Rakib Ahmed & Mrs. Nasrin Ahmed, grandparents Mr. Amir Ahmed (70) & Mrs. Razia Ahmed (64), Nouns, Personal Pronouns, and Rhyme 'Happy Family'",
           "pageRange": "pp. 27–33",
           "lessons": [
             {
               "id": "c4-e-u8-l1",
-              "name": "Lesson 1: Family Members & Occupations",
-              "page": "pp. 27–29",
-              "description": "Father, mother, brother, sister and what they do"
+              "name": "Lesson 1: Rahat's Family & Nouns (1.1–3.1.1)",
+              "page": "pp. 27–30",
+              "description": "Kazipara Govt. Primary School, grocery shop, Family Planning Centre, noun categories"
             },
             {
               "id": "c4-e-u8-l2",
-              "name": "Lesson 2: Helping at Home & Caring for Grandparents",
-              "page": "pp. 30–33",
-              "description": "Daily household chores and respect for elders"
+              "name": "Lesson 2: Personal Pronouns & Happy Family Rhyme (3.2–5.2)",
+              "page": "pp. 31–33",
+              "description": "Subject/object pronouns and reciting 'Happy Family'"
             }
           ]
         },
@@ -2521,20 +2515,20 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "id": "c4-e-u9",
           "unitNumber": 9,
           "name": "Unit 9: Gardening",
-          "description": "School and home garden, planting seeds, watering, vegetables, green environment",
+          "description": "Rina's garden (spade, cow dung, nursery, tomatoes, onions, beans), Taslima & Monir, Countable & Uncountable Nouns, Opposite Words, and Simple Past Tense",
           "pageRange": "pp. 34–40",
           "lessons": [
             {
               "id": "c4-e-u9-l1",
-              "name": "Lesson 1: Planting Flowers & Vegetables",
+              "name": "Lesson 1: Rina's Garden & Countable Nouns (1.1–3.1)",
               "page": "pp. 34–37",
-              "description": "Seeds, soil, sunshine, water and growing tomatoes & roses"
+              "description": "Flower & vegetable garden, singular/plural rules, uncountable nouns"
             },
             {
               "id": "c4-e-u9-l2",
-              "name": "Lesson 2: Keeping Our Garden Clean & Green",
+              "name": "Lesson 2: Opposite Words & Simple Past Tense (3.2–4.1)",
               "page": "pp. 38–40",
-              "description": "Weeding, watering every morning, nature love"
+              "description": "Taslima & Monir's gardens, antonyms (small/big, fast/slow), regular/irregular past tense"
             }
           ]
         },
@@ -2542,20 +2536,20 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "id": "c4-e-u10",
           "unitNumber": 10,
           "name": "Unit 10: A Letter to a Friend",
-          "description": "Letter format, heading, greeting, body, closing, envelope addressing and sharing news",
+          "description": "Mamun's letter (44, Aftabnagar, Badda, Dhaka; 01 April, 2026) to Hasib Ahmed (Ramgarh, Khagrachari), parts of an informal letter, and envelope addressing",
           "pageRange": "pp. 41–45",
           "lessons": [
             {
               "id": "c4-e-u10-l1",
-              "name": "Lesson 1: Structure of an Informal Letter",
+              "name": "Lesson 1: Mamun's Letter to Hasib (1.1–2.1)",
               "page": "pp. 41–43",
-              "description": "Date, address, Dear friend, closing love"
+              "description": "Reading Mamun's vegetable garden letter and identifying parts of a letter"
             },
             {
               "id": "c4-e-u10-l2",
-              "name": "Lesson 2: Writing and sending a letter",
+              "name": "Lesson 2: Writing a Personal Letter & Envelope (3.1–4.2)",
               "page": "pp. 44–45",
-              "description": "Writing about village life and filling post stamp"
+              "description": "Top-right date/address, salutation, three paragraphs, closings, and envelope format"
             }
           ]
         },
@@ -2563,20 +2557,20 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "id": "c4-e-u11",
           "unitNumber": 11,
           "name": "Unit 11: A Holiday Trip",
-          "description": "Holiday travel experience, visiting scenic places in Bangladesh, trains, rivers and nature",
+          "description": "Tarek's letter to Salma about visiting Gazipur Safari Park (lions, elephants, birds by fenced minibus), Present Perfect Tense, and Group Trip Plan Organiser",
           "pageRange": "pp. 46–50",
           "lessons": [
             {
               "id": "c4-e-u11-l1",
-              "name": "Lesson 1: Journey to Cox's Bazar & Sreemangal",
-              "page": "pp. 46–48",
-              "description": "Travelling with family, scenic beauty, green tea hills"
+              "name": "Lesson 1: Tarek's Visit to Gazipur Safari Park (1.1–2.1)",
+              "page": "pp. 46–47",
+              "description": "Bangladeshi tourist spots and Tarek's Safari Park letter to Salma"
             },
             {
               "id": "c4-e-u11-l2",
-              "name": "Lesson 2: My memorable holiday experience",
-              "page": "pp. 49–50",
-              "description": "Describing holiday memories and writing a short diary"
+              "name": "Lesson 2: Present Perfect Tense & Trip Planner (3.1–4.2)",
+              "page": "pp. 48–50",
+              "description": "have/has + past participle, making a group trip plan"
             }
           ]
         },
@@ -2584,20 +2578,20 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "id": "c4-e-u12",
           "unitNumber": 12,
           "name": "Unit 12: Making Friends",
-          "description": "Friendship qualities, mutual support, sharing toys and books, inclusive play",
+          "description": "Rubel and Rajib welcoming new boy Biplob in the playground, Anika & Parvin inviting Nipa, and polite expressions for greeting, suggesting plans, agreeing, and ending conversations",
           "pageRange": "pp. 51–56",
           "lessons": [
             {
               "id": "c4-e-u12-l1",
-              "name": "Lesson 1: How to make a good friend",
+              "name": "Lesson 1: Rubel, Rajib & Biplob Dialogue (1.1–2.2)",
               "page": "pp. 51–53",
-              "description": "Sharing, listening, playing together without fighting"
+              "description": "Welcoming a new classmate to play football, friendliness & politeness"
             },
             {
               "id": "c4-e-u12-l2",
-              "name": "Lesson 2: Inclusive friendship with everyone",
+              "name": "Lesson 2: Expressions for Requests, Agreeing & Closing (3.1–4.1)",
               "page": "pp. 54–56",
-              "description": "Welcoming new students in the classroom"
+              "description": "Making plans, agreeing, polite disagreeing, and Anika-Parvin-Nipa dialogue"
             }
           ]
         },
@@ -2605,20 +2599,20 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "id": "c4-e-u13",
           "unitNumber": 13,
           "name": "Unit 13: Planning to Visit the Book Fair",
-          "description": "Amar Ekushey Boi Mela, buying storybooks, meeting authors, love for reading",
+          "description": "Joseph, Rajib, Taposi & Biplob planning to visit a book fair, Sequence Words (First, Next, Then, After that, Finally), and Application Forms (Library, Junior English Olympiad, Science Club)",
           "pageRange": "pp. 57–63",
           "lessons": [
             {
               "id": "c4-e-u13-l1",
-              "name": "Lesson 1: The Ekushey Book Fair",
+              "name": "Lesson 1: Book Fair Plan & Sequence Words (1.1–4.2)",
               "page": "pp. 57–60",
-              "description": "Book stalls, publishers, colourful children's books"
+              "description": "Using First, Next, Then, After that, Finally for planned events"
             },
             {
               "id": "c4-e-u13-l2",
-              "name": "Lesson 2: Choosing and buying books",
+              "name": "Lesson 2: Filling Membership & Application Forms (5.1–5.3)",
               "page": "pp. 61–63",
-              "description": "Dialogue with book seller and reading storybooks"
+              "description": "Biplob's Mirpur Library Form, Kaniz Fatema's Olympiad Form, Science Club Form"
             }
           ]
         },
@@ -2626,20 +2620,20 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "id": "c4-e-u14",
           "unitNumber": 14,
           "name": "Unit 14: Poem: Tears of the Earth",
-          "description": "Recitation of environmental poem, saving Mother Earth, stopping deforestation",
+          "description": "12-line environmental poem 'Tears of the Earth' by Abdullah Al-Mamun, vocabulary (hide, sore, fade, heavy, instead, effort), and Rhyming Words",
           "pageRange": "pp. 64–66",
           "lessons": [
             {
               "id": "c4-e-u14-l1",
-              "name": "Lesson 1: Poem Recitation & Rhyme",
+              "name": "Lesson 1: Poem Reading & Vocabulary (1.1–2.3)",
               "page": "pp. 64–65",
-              "description": "Reading aloud with rhythm and correct intonation"
+              "description": "Reciting 'Tears of the Earth' by Abdullah Al-Mamun and word meanings"
             },
             {
               "id": "c4-e-u14-l2",
-              "name": "Lesson 2: Caring for Nature & Earth",
+              "name": "Lesson 2: Rhyming Words & Promise to the Earth (3.1–4.3)",
               "page": "p. 66",
-              "description": "Planting trees, saving rivers, clean green Earth"
+              "description": "Rhyming pairs (bright–daylight, pain–rain, sea–me) and Happy/Sad Earth"
             }
           ]
         },
@@ -2647,20 +2641,20 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "id": "c4-e-u15",
           "unitNumber": 15,
           "name": "Unit 15: Environment Pollution",
-          "description": "Air, water and soil pollution, plastic waste, keeping surroundings clean and healthy",
+          "description": "Nusair and Samin walking to Armanitola Govt. Primary School along the Buriganga (water, air, and sound pollution), and Present Continuous Tense",
           "pageRange": "pp. 67–70",
           "lessons": [
             {
               "id": "c4-e-u15-l1",
-              "name": "Lesson 1: Types and Causes of Pollution",
+              "name": "Lesson 1: Nusair & Samin Along the Buriganga (1.1–2.2)",
               "page": "pp. 67–68",
-              "description": "Smoke from vehicles, throwing trash in canals, plastic waste"
+              "description": "Observing river waste, vehicle black smoke, and loud horns in old Dhaka"
             },
             {
               "id": "c4-e-u15-l2",
-              "name": "Lesson 2: How we can prevent pollution",
+              "name": "Lesson 2: Present Continuous Tense & Safety Poster (3.1–4.2)",
               "page": "pp. 69–70",
-              "description": "Using dustbins, recycling, planting trees"
+              "description": "Subject + am/is/are + verb-ing and preventing environment pollution"
             }
           ]
         },
@@ -2668,20 +2662,20 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "id": "c4-e-u16",
           "unitNumber": 16,
           "name": "Unit 16: Talking with a Nepalese Boy",
-          "description": "Cultural exchange dialogue, Nepal's culture, mountains, friendly conversation",
+          "description": "Zarin meeting Biraj Thapa at Nepal airport (1,310 mountains, Mount Everest, Kathmandu temples, 15-day Dashain festival), Adjectives, and Yes/No & Wh-Questions",
           "pageRange": "pp. 71–76",
           "lessons": [
             {
               "id": "c4-e-u16-l1",
-              "name": "Lesson 1: Meeting Dorje from Nepal",
+              "name": "Lesson 1: Dialogue between Zarin and Biraj Thapa (1.1–2.2)",
               "page": "pp. 71–73",
-              "description": "Kathmandu, Himalayan mountains, greetings in Nepali"
+              "description": "Learning about Nepal, Mount Everest, Kathmandu, and Dashain festival"
             },
             {
               "id": "c4-e-u16-l2",
-              "name": "Lesson 2: Sharing Bangladeshi & Nepalese culture",
+              "name": "Lesson 2: Adjectives & Making Yes/No and Wh-Questions (3.1–4.2)",
               "page": "pp. 74–76",
-              "description": "Food, traditional dress and national symbols"
+              "description": "Identifying describing words and forming Yes/No vs Wh-questions"
             }
           ]
         },
@@ -2689,20 +2683,20 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "id": "c4-e-u17",
           "unitNumber": 17,
           "name": "Unit 17: The Land of Mountains",
-          "description": "Himalayas, Mount Everest, scenic natural wonders and geographical awareness",
+          "description": "Nepal geography (Mount Everest climbed by Hillary & Tenzing Norgay in 1953, Phewa Lake in Pokhara, Chitwan National Park, Kathmandu), Punctuation Marks (. , ?), and Bangladesh tourist spots",
           "pageRange": "pp. 77–81",
           "lessons": [
             {
               "id": "c4-e-u17-l1",
-              "name": "Lesson 1: High Peaks of the World",
-              "page": "pp. 77–79",
-              "description": "Everest, trekking, snowy mountains and glaciers"
+              "name": "Lesson 1: Mountains, Lakes & Forests of Nepal (1.1–2.2)",
+              "page": "pp. 77–78",
+              "description": "Everest, Annapurna, Manaslu, Daulagiri, Phewa Lake, Chitwan National Park"
             },
             {
               "id": "c4-e-u17-l2",
-              "name": "Lesson 2: Describing geographical landscapes",
-              "page": "pp. 80–81",
-              "description": "Mountains, hills, valleys and rivers vocabulary"
+              "name": "Lesson 2: Capital Letters, Punctuation & Bangladesh Spots (3.1–4.2)",
+              "page": "pp. 79–81",
+              "description": "Using capital letters, commas, full stops, question marks, and Ahsan Manzil/Cox's Bazar/Sundarbans"
             }
           ]
         },
@@ -2710,20 +2704,20 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "id": "c4-e-u18",
           "unitNumber": 18,
           "name": "Unit 18: Caring for Others",
-          "description": "Community service, helping elderly citizens, empathy for differently abled people",
-          "pageRange": "pp. 82–86",
+          "description": "Abid & Neelima helping needy people, Story 'Kindness Shines' (thirsty mother, spring, dog -> silver jar, old woman -> gold jar -> diamond jar), and Past Continuous Tense",
+          "pageRange": "pp. 82–91",
           "lessons": [
             {
               "id": "c4-e-u18-l1",
-              "name": "Lesson 1: Helping Hands in Society",
+              "name": "Lesson 1: Abid & Neelima + Rearrange Sentences (1.1–1.3)",
               "page": "pp. 82–84",
-              "description": "Helping someone cross the street, sharing umbrella"
+              "description": "Collecting food/clothes, making posters, showing kindness to people in need"
             },
             {
               "id": "c4-e-u18-l2",
-              "name": "Lesson 2: Empathy and Kindness in Daily Life",
-              "page": "pp. 85–86",
-              "description": "Being kind to animals, smiling and moral values"
+              "name": "Lesson 2: Story 'Kindness Shines' & Past Continuous Tense (2.1–4.1)",
+              "page": "pp. 85–91",
+              "description": "Silver, gold, and diamond jars story and using was/were + verb-ing"
             }
           ]
         }
@@ -4012,20 +4006,20 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "id": "c5-e-u1",
           "unitNumber": 1,
           "name": "Unit 1: At the Library",
-          "description": "Rina, Omar and Rupa in the public library, borrowing books, reading preferences, stressed syllables and stressed words",
+          "description": "Rina, Omar and Rupa in the public library, reading preferences (storybooks, biographies, science fiction), stressed syllables and intonation",
           "pageRange": "pp. 1–6",
           "lessons": [
             {
               "id": "c5-e-u1-l1",
               "name": "Lesson 1: Meeting at the Public Library",
               "page": "pp. 1–2",
-              "description": "Dialogue between Rina, Omar and Rupa about books and stories"
+              "description": "Dialogue between Rina, Omar and new neighbour Rupa about books and library cards"
             },
             {
               "id": "c5-e-u1-l2",
-              "name": "Lesson 2: Language Focus - Stressed Syllables & Words",
+              "name": "Lesson 2: Language Focus - Stress and Intonation",
               "page": "pp. 3–6",
-              "description": "Word stress in English, rising/falling intonation and library cards"
+              "description": "Stressed syllables, stressed words in sentences and rising/falling intonation"
             }
           ]
         },
@@ -4033,20 +4027,20 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "id": "c5-e-u2",
           "unitNumber": 2,
           "name": "Unit 2: Our School Garden",
-          "description": "Classroom gardening project, planting vegetables and flowers, team collaboration and collective nouns",
+          "description": "Taking care of the school garden (flowers, compost, gardening tools), word categories and Language Focus on Common & Collective Nouns",
           "pageRange": "pp. 7–11",
           "lessons": [
             {
               "id": "c5-e-u2-l1",
-              "name": "Lesson 1: Planning and Planting the School Garden",
+              "name": "Lesson 1: Taking Care of Our School Garden",
               "page": "pp. 7–8",
-              "description": "Working together to grow marigolds, tomatoes and green chilies"
+              "description": "Roses, sunflowers, jasmines, marigolds, compost and gardening tools (spades, rakes, sickles)"
             },
             {
               "id": "c5-e-u2-l2",
-              "name": "Lesson 2: Language Focus - Collective Nouns",
+              "name": "Lesson 2: Language Focus - Common & Collective Nouns",
               "page": "pp. 9–11",
-              "description": "Bunch of flowers, bouquet, team of students, flock of birds"
+              "description": "Swarm of butterflies, group of frogs, flock of birds, set of tools and jumbled sentences"
             }
           ]
         },
@@ -4054,20 +4048,20 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "id": "c5-e-u3",
           "unitNumber": 3,
           "name": "Unit 3: Be Quiet, Please",
-          "description": "Etiquette in hospitals, libraries and quiet zones, imperative sentences and giving polite commands",
+          "description": "Erhan and Rayan playing carrom quietly while Rayan's little sister sleeps; antonym pairs and Language Focus on Imperative Sentences",
           "pageRange": "pp. 12–15",
           "lessons": [
             {
               "id": "c5-e-u3-l1",
-              "name": "Lesson 1: Public Place Rules & Manners",
+              "name": "Lesson 1: Playing Quietly at Home",
               "page": "pp. 12–13",
-              "description": "Quiet zones in hospitals, silence in reading halls"
+              "description": "Dialogue between Erhan and Rayan, warm water, clean carrom board and opposite words"
             },
             {
               "id": "c5-e-u3-l2",
               "name": "Lesson 2: Language Focus - Imperative Sentences",
               "page": "pp. 14–15",
-              "description": "Commands, instructions and gentle prohibitions (Do not...)"
+              "description": "Commands, instructions, polite requests ('Be quiet, please', 'Don't...', 'Let's...')"
             }
           ]
         },
@@ -4075,20 +4069,20 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "id": "c5-e-u4",
           "unitNumber": 4,
           "name": "Unit 4: My Home District",
-          "description": "Exploring home districts Kishoreganj and Bagerhat, historic landmarks, Proper nouns and capitalization",
+          "description": "Fatiha's article on Kishoreganj (naming story, rivers, famous writers & tourist places), Capital Letters and Articles (a, an, the)",
           "pageRange": "pp. 16–23",
           "lessons": [
             {
               "id": "c5-e-u4-l1",
-              "name": "Lesson 1: Kishoreganj & Bagerhat Heritage",
-              "page": "pp. 16–19",
-              "description": "Shat Gombuj Mosque, Solakia Eid ground, rivers and monuments"
+              "name": "Lesson 1: Naming & Famous Landmarks of Kishoreganj",
+              "page": "pp. 16–20",
+              "description": "Fatiha and grandfather, 8 municipalities, 13 upazilas, Narasunda river, Solakia, Chandrabati, Zainul Abedin"
             },
             {
               "id": "c5-e-u4-l2",
-              "name": "Lesson 2: Language Focus - Capital Letters & Proper Nouns",
-              "page": "pp. 20–23",
-              "description": "Rules of capitalizing names of places, rivers and personalities"
+              "name": "Lesson 2: Language Focus - Capital Letters & Articles",
+              "page": "pp. 21–23",
+              "description": "Capitalization rules and using a, an, the before nouns"
             }
           ]
         },
@@ -4096,20 +4090,20 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "id": "c5-e-u5",
           "unitNumber": 5,
           "name": "Unit 5: Student Council",
-          "description": "School student council election, democratic participation, leadership roles and formal application writing",
+          "description": "TV reporter, Upala and candidate Sadia at school student council election; Simple Future Tense and formal application writing",
           "pageRange": "pp. 24–29",
           "lessons": [
             {
               "id": "c5-e-u5-l1",
               "name": "Lesson 1: Election of the Student Council",
-              "page": "pp. 24–26",
-              "description": "Voting for council members, duties of student leaders"
+              "page": "pp. 24–25",
+              "description": "17 candidates from classes 3-5 competing for 7 positions; Sadia's school improvement plans"
             },
             {
               "id": "c5-e-u5-l2",
-              "name": "Lesson 2: Language Focus - Formal Application Writing",
-              "page": "pp. 27–29",
-              "description": "Parts of an application to the Headteacher (Subject, Salutation, Body, Signature)"
+              "name": "Lesson 2: Simple Future Tense & Formal Applications",
+              "page": "pp. 26–29",
+              "description": "Using 'will' for future plans, Rashed Alam's leave application and library card application"
             }
           ]
         },
@@ -4117,20 +4111,20 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "id": "c5-e-u6",
           "unitNumber": 6,
           "name": "Unit 6: An Email from Indonesia",
-          "description": "Pen pal communication, an email describing Indonesian cultural festivals, batik art and writing emails",
+          "description": "Intan's email from Jakarta to Shahin describing Indonesia (17,000+ islands, Bali, nasi goreng, Eid-ul-Fitr) and parts of an email",
           "pageRange": "pp. 30–34",
           "lessons": [
             {
               "id": "c5-e-u6-l1",
-              "name": "Lesson 1: Reading an Email from a Friend Abroad",
-              "page": "pp. 30–31",
-              "description": "Indonesian traditions, food, festivals and daily school life"
+              "name": "Lesson 1: Intan's Email About Indonesia",
+              "page": "pp. 30–32",
+              "description": "Bali, Java, Sumatra, Kalimantan, Jakarta, traditional dances, music and nasi goreng"
             },
             {
               "id": "c5-e-u6-l2",
               "name": "Lesson 2: Language Focus - Writing an Email",
-              "page": "pp. 32–34",
-              "description": "Subject line, email greeting, formatting and replying to a friend"
+              "page": "pp. 33–34",
+              "description": "Nine parts of an email (To, Subject, Greeting, Body, Closing) and writing about festivals"
             }
           ]
         },
@@ -4138,20 +4132,20 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "id": "c5-e-u7",
           "unitNumber": 7,
           "name": "Unit 7: The Sundarbans",
-          "description": "The world's largest mangrove forest, Royal Bengal Tiger, deer, honey collectors (Mowals) and wildlife conservation",
+          "description": "World Heritage mangrove forest in Khulna, Satkhira and Bagerhat; coastal protection, wildlife and Suruj Mian during Cyclone Remal",
           "pageRange": "pp. 35–38",
           "lessons": [
             {
               "id": "c5-e-u7-l1",
               "name": "Lesson 1: Wonders of the Sundarbans",
               "page": "pp. 35–36",
-              "description": "Mangrove ecosystem, rivers, tiger and spotted deer"
+              "description": "UNESCO 1997 heritage forest, Royal Bengal Tiger, Irrawaddy dolphins, palm leaves, wood & honey"
             },
             {
               "id": "c5-e-u7-l2",
-              "name": "Lesson 2: Protecting Our Wildlife and Forests",
+              "name": "Lesson 2: Coastal Safety & Cyclone Remal Story",
               "page": "pp. 37–38",
-              "description": "Why we must stop deforestation and save endangered species"
+              "description": "How mangrove roots guard against cyclones and tsunamis; Suruj Mian's story"
             }
           ]
         },
@@ -4159,20 +4153,20 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "id": "c5-e-u8",
           "unitNumber": 8,
           "name": "Unit 8: A Field Trip to Remember",
-          "description": "Educational school excursion to a historic museum, observation skills, telling time and itinerary planning",
+          "description": "Farhana's class field trip to Liberation War Museum (Agargaon, Dhaka); telling time (a.m./p.m., quarter past/to) and filling forms",
           "pageRange": "pp. 39–46",
           "lessons": [
             {
               "id": "c5-e-u8-l1",
-              "name": "Lesson 1: The Exciting Field Trip",
-              "page": "pp. 39–42",
-              "description": "Visiting archaeological ruins, taking notes, guided tour"
+              "name": "Lesson 1: Trip to the Liberation War Museum",
+              "page": "pp. 39–41",
+              "description": "Farhana, Rabeya, teacher Mr. Khan and guide Mr. Kamal; galleries and war memories"
             },
             {
               "id": "c5-e-u8-l2",
-              "name": "Lesson 2: Language Focus - Telling Exact Time",
-              "page": "pp. 43–46",
-              "description": "Quarter to, half past, minutes past on clock faces"
+              "name": "Lesson 2: Telling Exact Time & Filling Out Forms",
+              "page": "pp. 42–46",
+              "description": "Clock reading (half past, quarter past/to, a.m./p.m.), Registration Form & Departure Card"
             }
           ]
         },
@@ -4180,20 +4174,20 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "id": "c5-e-u9",
           "unitNumber": 9,
           "name": "Unit 9: Get Ready to Listen",
-          "description": "School public address announcements, audio listening comprehension and following complex verbal instructions",
+          "description": "Public announcements at Sumon's Sports Day, Nishat's Rangpur Express train and Rahat's metro rail ride; wall magazine notice writing",
           "pageRange": "pp. 47–51",
           "lessons": [
             {
               "id": "c5-e-u9-l1",
-              "name": "Lesson 1: School PA Announcements",
+              "name": "Lesson 1: Annual Sports Day Announcement",
               "page": "pp. 47–48",
-              "description": "Listening for important information, sports notices, timetable changes"
+              "description": "100m race and tennis ball throw schedules, flag colours, directions and cub-scout volunteers"
             },
             {
               "id": "c5-e-u9-l2",
-              "name": "Lesson 2: Active Listening and Note-taking",
+              "name": "Lesson 2: Railway, Metro Announcements & Notices",
               "page": "pp. 49–51",
-              "description": "Answering specific comprehension questions from spoken text"
+              "description": "Rangpur Express (Platform 2), Dhaka Metro Rail (Motijheel to Uttara North) and notice writing"
             }
           ]
         },
@@ -4201,20 +4195,20 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "id": "c5-e-u10",
           "unitNumber": 10,
           "name": "Unit 10: Poem: The Swing",
-          "description": "Recitation of Robert Louis Stevenson's classic poem 'The Swing', rhyme scheme and imagery of nature",
+          "description": "Recitation of Robert Louis Stevenson's classic poem 'The Swing', rhyme pairs and joyful imagery of nature",
           "pageRange": "pp. 52–53",
           "lessons": [
             {
               "id": "c5-e-u10-l1",
               "name": "Lesson 1: How do you like to go up in a swing?",
               "page": "p. 52",
-              "description": "Poem recitation, expressive reading and visualization"
+              "description": "Poem recitation of all three stanzas with expression and rhythm"
             },
             {
               "id": "c5-e-u10-l2",
-              "name": "Lesson 2: Rhyme, Rhythm and Vocabulary",
+              "name": "Lesson 2: Rhyme, Nature Imagery & Comprehension",
               "page": "p. 53",
-              "description": "Blue, wall, garden green; finding rhyming pairs"
+              "description": "Garden green, roof so brown, cattle, countryside and rhyming pairs"
             }
           ]
         },
@@ -4222,20 +4216,20 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "id": "c5-e-u11",
           "unitNumber": 11,
           "name": "Unit 11: Making Requests",
-          "description": "Polite expressions: 'Could you please...', 'May I...', courteous dialogue in daily situations",
+          "description": "Salma and Mamun making and responding politely to requests, giving directions to City Library and prepositions of place",
           "pageRange": "pp. 54–60",
           "lessons": [
             {
               "id": "c5-e-u11-l1",
-              "name": "Lesson 1: Polite Requests in Class and Home",
-              "page": "pp. 54–56",
-              "description": "Could you pass me the book? Sure, with pleasure!"
+              "name": "Lesson 1: Making & Responding to Polite Requests",
+              "page": "pp. 54–57",
+              "description": "Excuse me, Can I / Could you / May I, and polite affirmative/negative responses"
             },
             {
               "id": "c5-e-u11-l2",
-              "name": "Lesson 2: Responding politely to requests",
-              "page": "pp. 57–60",
-              "description": "Agreeing willingly or declining politely with a reason"
+              "name": "Lesson 2: Giving Directions & Prepositions of Place",
+              "page": "pp. 58–60",
+              "description": "Go straight, turn left/right, behind, in front of, next to, opposite to, outside"
             }
           ]
         },
@@ -4243,20 +4237,20 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "id": "c5-e-u12",
           "unitNumber": 12,
           "name": "Unit 12: Eating Healthy",
-          "description": "Nutritious foods, balanced diet, avoiding junk snacks, Language Focus on Adverbs of manner",
+          "description": "Shihab, Sarah and Mong's tiffin discussion on healthy vs sugary food; Adjectives, Adverbs, Modal Verbs (should/must) & Letter Writing",
           "pageRange": "pp. 61–68",
           "lessons": [
             {
               "id": "c5-e-u12-l1",
-              "name": "Lesson 1: Sarah's Balanced Diet Discussion",
+              "name": "Lesson 1: Healthy Foods at Tiffin Break",
               "page": "pp. 61–64",
-              "description": "Fresh fruits, green leafy vegetables, milk, fish and eggs"
+              "description": "Fruits, vegetables, describing taste (sour, bitter, spicy, sweet) and Adjectives"
             },
             {
               "id": "c5-e-u12-l2",
-              "name": "Lesson 2: Language Focus - Adverbs of Manner",
+              "name": "Lesson 2: Adverbs, Modal Verbs & Health Letter",
               "page": "pp. 65–68",
-              "description": "Chew slowly, eat healthily, speak softly, listen carefully"
+              "description": "Frequency/manner adverbs, should/shouldn't/must and Nusair's letter to Sarah"
             }
           ]
         },
@@ -4264,20 +4258,20 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "id": "c5-e-u13",
           "unitNumber": 13,
           "name": "Unit 13: Quality Time Together",
-          "description": "Balancing digital screen time with outdoor play, family conversations, board games and digital detox",
+          "description": "Twins Naima and Masuk overcoming tablet addiction through family time and outdoor play; Language Focus on Prefixes & Suffixes",
           "pageRange": "pp. 69–73",
           "lessons": [
             {
               "id": "c5-e-u13-l1",
-              "name": "Lesson 1: Screens vs Family Time",
+              "name": "Lesson 1: Naima, Masuk and the Black Tablet",
               "page": "pp. 69–71",
-              "description": "Putting away smartphones during dinner, chatting with grandparents"
+              "description": "Gift from Mr. Rakib in Italy, excessive screen time effects and parents' gentle guidance"
             },
             {
               "id": "c5-e-u13-l2",
-              "name": "Lesson 2: Healthy Daily Habits and Outdoor Fun",
+              "name": "Lesson 2: Language Focus - Prefixes & Suffixes",
               "page": "pp. 72–73",
-              "description": "Playing sports, reading books, storytelling with siblings"
+              "description": "Forming new words with un-, dis-, re-, ir- and -ly, -ness, -ment, -tion, -ful"
             }
           ]
         },
@@ -4285,20 +4279,20 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "id": "c5-e-u14",
           "unitNumber": 14,
           "name": "Unit 14: The Champion Girl",
-          "description": "Inspiring sports story of a Bangladeshi girl athlete, hard work, discipline and national pride",
+          "description": "Lipi uses a wheelchair, gets kind support from Ms. Anita and classmates, wins the school chess competition; 'want to be...'",
           "pageRange": "pp. 74–78",
           "lessons": [
             {
               "id": "c5-e-u14-l1",
-              "name": "Lesson 1: The Journey of a Young Champion",
+              "name": "Lesson 1: Lipi's School Life and Chess Victory",
               "page": "pp. 74–76",
-              "description": "Practicing running at dawn, supportive coach and family"
+              "description": "Winning the chess contest (crest & wooden chess set) and dreaming of becoming a teacher"
             },
             {
               "id": "c5-e-u14-l2",
-              "name": "Lesson 2: Overcoming Obstacles & Winning Gold",
+              "name": "Lesson 2: Language Focus - Talking About Professions (want to be)",
               "page": "pp. 77–78",
-              "description": "Determination, perseverance and achieving dreams"
+              "description": "Using 'want to be / wants to be' and helping friends with special needs at school"
             }
           ]
         },
@@ -4306,20 +4300,20 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "id": "c5-e-u15",
           "unitNumber": 15,
           "name": "Unit 15: Poem: The Secret Song",
-          "description": "Recitation of nature poem 'The Secret Song', melody of bird songs and natural wonders",
+          "description": "Recitation of Margaret Wise Brown's nature poem 'The Secret Song' (spider, fish, sea pigeon, night owl, gray fox) and rhyming words",
           "pageRange": "pp. 79–81",
           "lessons": [
             {
               "id": "c5-e-u15-l1",
               "name": "Lesson 1: Reading and Reciting 'The Secret Song'",
               "page": "pp. 79–80",
-              "description": "Listening to the melody of nature and bird songs"
+              "description": "Five creatures observing quiet wonders in nature and poem comprehension"
             },
             {
               "id": "c5-e-u15-l2",
-              "name": "Lesson 2: Poetic imagery and appreciation",
+              "name": "Lesson 2: Rhyming Words & Nature Vocabulary",
               "page": "p. 81",
-              "description": "Understanding metaphors, personification and rhymes"
+              "description": "Rhyming pairs (rose-knows, bird-heard, sea-me, sun-one, stone-alone) and sentence making"
             }
           ]
         },
@@ -4327,20 +4321,20 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "id": "c5-e-u16",
           "unitNumber": 16,
           "name": "Unit 16: The Giving Tree",
-          "description": "Classic moral fable of the selfless tree and the boy, nature's unconditional gifts, gratitude",
+          "description": "Adaptation of Shel Silverstein's moral tale of a selfless tree and a boy; Language Focus on making Wh-questions",
           "pageRange": "pp. 82–90",
           "lessons": [
             {
               "id": "c5-e-u16-l1",
-              "name": "Lesson 1: The Boy and the Loving Apple Tree",
-              "page": "pp. 82–85",
-              "description": "Apples, branches, trunk and the tree giving everything"
+              "name": "Lesson 1: The Boy and the Loving Tree",
+              "page": "pp. 82–86",
+              "description": "Giving leaves, apples, branches for a house, trunk for a boat, and a stump for rest"
             },
             {
               "id": "c5-e-u16-l2",
-              "name": "Lesson 2: Moral Reflection - Protecting Our Trees",
-              "page": "pp. 86–90",
-              "description": "Gratitude towards nature, planting more trees, moral lessons"
+              "name": "Lesson 2: Language Focus - Wh-questions",
+              "page": "pp. 87–90",
+              "description": "Forming questions with Who, What, When, Where, Why, Which, How, Whom, Whose"
             }
           ]
         },
@@ -4348,20 +4342,20 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "id": "c5-e-u17",
           "unitNumber": 17,
           "name": "Unit 17: The Air We Share",
-          "description": "Air pollution challenges, newspaper report analysis, Language Focus on writing a paragraph",
+          "description": "Bidhan's newspaper article on air pollution (fossil fuels, asthma, global warming, ozone layer, planting trees) and Paragraph Writing",
           "pageRange": "pp. 91–96",
           "lessons": [
             {
               "id": "c5-e-u17-l1",
-              "name": "Lesson 1: Clean Air vs Air Pollution",
+              "name": "Lesson 1: Air Pollution & Saving the Earth",
               "page": "pp. 91–93",
-              "description": "Brick kilns, factory smoke, dust, respiratory health"
+              "description": "Causes of air pollution, coal/oil/natural gas, cycling and role of trees absorbing harmful gases"
             },
             {
               "id": "c5-e-u17-l2",
-              "name": "Lesson 2: Language Focus - Writing a Paragraph",
+              "name": "Lesson 2: Language Focus - Paragraph & Diary Writing",
               "page": "pp. 94–96",
-              "description": "Topic sentence, supporting details, concluding sentence"
+              "description": "Topic sentence, supporting sentences, details, closing sentence and tree diary entry"
             }
           ]
         },
@@ -4369,20 +4363,20 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "id": "c5-e-u18",
           "unitNumber": 18,
           "name": "Unit 18: Nakshi Kantha",
-          "description": "Artistic traditional embroidered quilts of rural Bengal, needlework heritage and cultural identity",
+          "description": "Adiba in New York receiving a handmade Nakshi Kantha stitched by her Bangladeshi grandmother; Language Focus on Simple Past Tense",
           "pageRange": "pp. 97–99",
           "lessons": [
             {
               "id": "c5-e-u18-l1",
-              "name": "Lesson 1: History and Beauty of Nakshi Kantha",
+              "name": "Lesson 1: Adiba's Birthday Gift from Bangladesh",
               "page": "pp. 97–98",
-              "description": "Old cloth, coloured threads, motifs of birds, trees and flowers"
+              "description": "Word meanings (stitch, quilt, wrap, pattern, tradition) and Adiba's story"
             },
             {
               "id": "c5-e-u18-l2",
-              "name": "Lesson 2: Appreciating Rural Folk Crafts",
+              "name": "Lesson 2: Language Focus - Simple Past Tense",
               "page": "p. 99",
-              "description": "Traditional artisans, pride in Bangladeshi cultural heritage"
+              "description": "Regular (-d/-ed) and irregular past verb forms (began, made, took, told, felt)"
             }
           ]
         },
@@ -4390,20 +4384,20 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "id": "c5-e-u19",
           "unitNumber": 19,
           "name": "Unit 19: The Wind and the Sun",
-          "description": "Aesop's fable of gentle warmth triumphing over harsh force, Language Focus on Degrees of Adjectives",
+          "description": "Contest between the Wind and the Sun to remove a walking man's winter jacket; Language Focus on Comparison of Adjectives",
           "pageRange": "pp. 100–105",
           "lessons": [
             {
               "id": "c5-e-u19-l1",
               "name": "Lesson 1: Story of the Wind and the Sun",
               "page": "pp. 100–102",
-              "description": "Contest to remove the traveler's coat; warmth wins"
+              "description": "Gentle warmth succeeding where storm and harsh wind failed"
             },
             {
               "id": "c5-e-u19-l2",
-              "name": "Lesson 2: Language Focus - Degrees of Comparison",
+              "name": "Lesson 2: Language Focus - Comparison of Adjectives",
               "page": "pp. 103–105",
-              "description": "Positive, Comparative (-er) and Superlative (-est) forms"
+              "description": "Positive, comparative (-er/more) and superlative (-est/most) degrees of adjectives"
             }
           ]
         },
@@ -4411,20 +4405,20 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "id": "c5-e-u20",
           "unitNumber": 20,
           "name": "Unit 20: Writing a Story",
-          "description": "Creative story writing techniques, characters, setting, problem and solution, narrative flow",
+          "description": "'The Crow and the Jar' model story, planning story elements (characters, setting, problem, solution) and writing picture stories",
           "pageRange": "pp. 106–112",
           "lessons": [
             {
               "id": "c5-e-u20-l1",
-              "name": "Lesson 1: Elements of a Story",
+              "name": "Lesson 1: The Crow and the Jar & Story Elements",
               "page": "pp. 106–108",
-              "description": "Characters, setting, beginning, middle and moral ending"
+              "description": "How the thirsty crow used pebbles to raise water to the brim and elements of a story"
             },
             {
               "id": "c5-e-u20-l2",
-              "name": "Lesson 2: Writing Your Own Short Story",
+              "name": "Lesson 2: Planning & Writing a Picture Story",
               "page": "pp. 109–112",
-              "description": "Drafting, editing and illustrating a story with title"
+              "description": "Title, Beginning, Middle, End and writing the rescued deer story from pictures"
             }
           ]
         }

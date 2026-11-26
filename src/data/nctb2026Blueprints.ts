@@ -383,17 +383,72 @@ export const NCTB_2026_BLUEPRINTS: Record<string, NctbExamBlueprint> = {
     totalMarks: 70,
     duration: "2 hours 30 mins",
     recommendedMode: "exam",
-    notes: "According to NCTB 2026 Assessment Guideline, Page 39.",
+    notes: "According to NCTB 2026 Assessment Structure: Part A (Seen Comprehension 25) + Part B (Grammar, Vocabulary & Writing 45) = 70 Marks.",
     sections: [
-      { itemNo: 1, name: "Multiple Choice Questions / True or False", marksPerQuestion: 1, totalMarks: 5, type: "mcq", instructions: "Read the text from EFT and choose the best answer (1×5=5)" },
-      { itemNo: 2, name: "Fill in the blanks with words from the box", marksPerQuestion: 1, totalMarks: 5, type: "fillInTheBlanks", instructions: "Fill in the blanks using suitable words from the box (1×5=5)" },
-      { itemNo: 3, name: "Short questions from text (5 questions)", marksPerQuestion: 2, totalMarks: 10, type: "shortQuestions", instructions: "Answer the following short questions based on the passage (2×5=10)" },
-      { itemNo: 4, name: "Matching words with their meanings", marksPerQuestion: 2, totalMarks: 10, type: "matching", instructions: "Match words in Column A with their meanings in Column B (2×5=10)" },
-      { itemNo: 5, name: "Writing numbers in words / Ordinal numbers", marksPerQuestion: 2, totalMarks: 10, type: "shortQuestions", instructions: "Write the numbers in words or ordinal forms (2×5=10)" },
-      { itemNo: 6, name: "Rearranging words to make meaningful sentences", marksPerQuestion: 2, totalMarks: 10, type: "shortQuestions", instructions: "Rearrange the given words in correct order to make meaningful sentences (2×5=10)" },
-      { itemNo: 7, name: "Using capital letters and punctuation marks", marksPerQuestion: 1, totalMarks: 5, type: "shortQuestions", instructions: "Rewrite the sentences using capital letters and correct punctuation marks (1×5=5)" },
-      { itemNo: 8, name: "Grammar: Parts of speech / Prepositions / Tenses", marksPerQuestion: 1, totalMarks: 5, type: "shortQuestions", instructions: "Answer the grammar questions as directed (1×5=5)" },
-      { itemNo: 9, name: "Writing short composition with clues", marksPerQuestion: 10, totalMarks: 10, type: "broadQuestions", instructions: "Write at least five sentences about the given topic (10 marks)" }
+      { itemNo: 1, name: "Part A: Seen Passage - Multiple Choice Questions", marksPerQuestion: 1, totalMarks: 5, type: "mcq", instructions: "Choose the best answer from the alternatives (1×5=5)" },
+      { itemNo: 2, name: "Part A: Seen Passage - Fill in the blanks with clues", marksPerQuestion: 1, totalMarks: 5, type: "fillInTheBlanks", instructions: "Fill in the blanks using suitable words from the box (1×5=5)" },
+      { itemNo: 3, name: "Part A: Seen Passage - True / False", marksPerQuestion: 1, totalMarks: 5, type: "trueFalse", instructions: "Write 'True' for correct statement or 'False' for incorrect statement (1×5=5)" },
+      { itemNo: 4, name: "Part A: Seen Passage - Short Questions", marksPerQuestion: 2, totalMarks: 10, type: "shortQuestions", instructions: "Answer the following short questions based on the passage (2×5=10)" },
+      { itemNo: 5, name: "Part B: Rearranging words to make meaningful sentences", marksPerQuestion: 1, totalMarks: 5, type: "special", instructions: "Rearrange the words in correct order to make meaningful sentences (1×5=5)" },
+      { itemNo: 6, name: "Part B: Making Wh-Questions", marksPerQuestion: 2, totalMarks: 10, type: "special", instructions: "Make Wh-questions from the given sentences with the underlined words (2×5=10)" },
+      { itemNo: 7, name: "Part B: Using capital letters and punctuation marks", marksPerQuestion: 1, totalMarks: 5, type: "special", instructions: "Rewrite the sentences using capital letters and correct punctuation marks (1×5=5)" },
+      { itemNo: 8, name: "Part B: Opposite Words", marksPerQuestion: 1, totalMarks: 5, type: "special", instructions: "Write the opposite words for the following (1×5=5)" },
+      { itemNo: 9, name: "Part B: Matching Column A with Column B", marksPerQuestion: 1, totalMarks: 5, type: "matching", instructions: "Match the items of Column A with Column B (1×5=5)" },
+      { itemNo: 10, name: "Part B: Completing Dialogue", marksPerQuestion: 5, totalMarks: 5, type: "special", instructions: "Complete the conversation thoughtfully (5 marks)" },
+      { itemNo: 11, name: "Part B: Writing Rhyme / Poem Lines from Memory", marksPerQuestion: 5, totalMarks: 5, type: "special", instructions: "Write the lines of the rhyme/poem from memory (5 marks)" },
+      { itemNo: 12, name: "Part B: Short Composition / Descriptive Question", marksPerQuestion: 5, totalMarks: 5, type: "broadQuestions", instructions: "Write 5-7 sentences about the given topic (5 marks)" }
+    ]
+  },
+
+  "class-4-english": {
+    classId: "class-4",
+    subjectKey: "english",
+    subjectName: "English",
+    examType: "summative",
+    examName: "Terminal Summative Assessment 2026",
+    totalMarks: 70,
+    duration: "2 hours 30 mins",
+    recommendedMode: "exam",
+    notes: "According to NCTB 2026 Class 4 English Structure: Part A (Seen Comprehension 25) + Part B (Grammar, Vocabulary & Writing 45) = 70 Marks.",
+    sections: [
+      { itemNo: 1, name: "Part A: Seen Passage - Multiple Choice Questions", marksPerQuestion: 1, totalMarks: 5, type: "mcq", instructions: "Choose the best answer from the alternatives (1×5=5)" },
+      { itemNo: 2, name: "Part A: Seen Passage - Fill in the blanks with clues", marksPerQuestion: 1, totalMarks: 5, type: "fillInTheBlanks", instructions: "Fill in the blanks using suitable words from the box (1×5=5)" },
+      { itemNo: 3, name: "Part A: Seen Passage - True / False", marksPerQuestion: 1, totalMarks: 5, type: "trueFalse", instructions: "Write 'True' for correct statement or 'False' for incorrect statement (1×5=5)" },
+      { itemNo: 4, name: "Part A: Seen Passage - Short Questions", marksPerQuestion: 2, totalMarks: 10, type: "shortQuestions", instructions: "Answer the following short questions based on the passage (2×5=10)" },
+      { itemNo: 5, name: "Part B: Rearranging words to make meaningful sentences", marksPerQuestion: 1, totalMarks: 5, type: "special", instructions: "Rearrange the words in correct order to make meaningful sentences (1×5=5)" },
+      { itemNo: 6, name: "Part B: Making Wh-Questions", marksPerQuestion: 2, totalMarks: 10, type: "special", instructions: "Make Wh-questions from the given sentences with the underlined words (2×5=10)" },
+      { itemNo: 7, name: "Part B: Using capital letters and punctuation marks", marksPerQuestion: 1, totalMarks: 5, type: "special", instructions: "Rewrite the sentences using capital letters and correct punctuation marks (1×5=5)" },
+      { itemNo: 8, name: "Part B: Opposite Words", marksPerQuestion: 1, totalMarks: 5, type: "special", instructions: "Write the opposite words for the following (1×5=5)" },
+      { itemNo: 9, name: "Part B: Matching Column A with Column B", marksPerQuestion: 1, totalMarks: 5, type: "matching", instructions: "Match the items of Column A with Column B (1×5=5)" },
+      { itemNo: 10, name: "Part B: Completing Dialogue", marksPerQuestion: 5, totalMarks: 5, type: "special", instructions: "Complete the conversation thoughtfully (5 marks)" },
+      { itemNo: 11, name: "Part B: Writing Rhyme / Poem Lines from Memory", marksPerQuestion: 5, totalMarks: 5, type: "special", instructions: "Write the lines of the rhyme/poem from memory (5 marks)" },
+      { itemNo: 12, name: "Part B: Short Composition / Descriptive Question", marksPerQuestion: 5, totalMarks: 5, type: "broadQuestions", instructions: "Write 5-7 sentences about the given topic (5 marks)" }
+    ]
+  },
+
+  "class-5-english": {
+    classId: "class-5",
+    subjectKey: "english",
+    subjectName: "English",
+    examType: "summative",
+    examName: "Terminal Summative Assessment 2026",
+    totalMarks: 70,
+    duration: "2 hours 30 mins",
+    recommendedMode: "exam",
+    notes: "According to NCTB 2026 Class 5 English Structure: Part A (Seen Comprehension 25) + Part B (Grammar, Vocabulary & Writing 45) = 70 Marks.",
+    sections: [
+      { itemNo: 1, name: "Part A: Seen Passage - Multiple Choice Questions", marksPerQuestion: 1, totalMarks: 5, type: "mcq", instructions: "Choose the best answer from the alternatives (1×5=5)" },
+      { itemNo: 2, name: "Part A: Seen Passage - Fill in the blanks with clues", marksPerQuestion: 1, totalMarks: 5, type: "fillInTheBlanks", instructions: "Fill in the blanks using suitable words from the box (1×5=5)" },
+      { itemNo: 3, name: "Part A: Seen Passage - True / False", marksPerQuestion: 1, totalMarks: 5, type: "trueFalse", instructions: "Write 'True' for correct statement or 'False' for incorrect statement (1×5=5)" },
+      { itemNo: 4, name: "Part A: Seen Passage - Short Questions", marksPerQuestion: 2, totalMarks: 10, type: "shortQuestions", instructions: "Answer the following short questions based on the passage (2×5=10)" },
+      { itemNo: 5, name: "Part B: Rearranging words to make meaningful sentences", marksPerQuestion: 1, totalMarks: 5, type: "special", instructions: "Rearrange the words in correct order to make meaningful sentences (1×5=5)" },
+      { itemNo: 6, name: "Part B: Making Wh-Questions", marksPerQuestion: 2, totalMarks: 10, type: "special", instructions: "Make Wh-questions from the given sentences with the underlined words (2×5=10)" },
+      { itemNo: 7, name: "Part B: Using capital letters and punctuation marks", marksPerQuestion: 1, totalMarks: 5, type: "special", instructions: "Rewrite the sentences using capital letters and correct punctuation marks (1×5=5)" },
+      { itemNo: 8, name: "Part B: Opposite Words", marksPerQuestion: 1, totalMarks: 5, type: "special", instructions: "Write the opposite words for the following (1×5=5)" },
+      { itemNo: 9, name: "Part B: Matching Column A with Column B", marksPerQuestion: 1, totalMarks: 5, type: "matching", instructions: "Match the items of Column A with Column B (1×5=5)" },
+      { itemNo: 10, name: "Part B: Completing Dialogue", marksPerQuestion: 5, totalMarks: 5, type: "special", instructions: "Complete the conversation thoughtfully (5 marks)" },
+      { itemNo: 11, name: "Part B: Writing Poem Lines from Memory", marksPerQuestion: 5, totalMarks: 5, type: "special", instructions: "Write the poem lines with poet name from memory (5 marks)" },
+      { itemNo: 12, name: "Part B: Short Composition / Letter / Application", marksPerQuestion: 5, totalMarks: 5, type: "broadQuestions", instructions: "Write a short composition, letter, or application on the given topic (5 marks)" }
     ]
   },
 

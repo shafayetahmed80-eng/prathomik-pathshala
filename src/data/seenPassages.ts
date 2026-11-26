@@ -8,180 +8,180 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
     "unitNumber": 1,
     "unitTitle": "Unit 1: Greetings, Farewells, Introductions and Numbers",
     "lessonId": "c3-e-u1-l7",
-    "lessonTitle": "Lesson 7: Introducing myself - Jerin",
+    "lessonTitle": "Lesson 7: Introducing myself",
     "title": "Introducing Jerin",
-    "sourceText": "Hello! I am Jerin. I am eight years old. I'm in Class 3 at Mohonpur Primary School. I live with my family in Mohonpur. My father is a teacher and my mother is a banker. My brother is two years old. We are a very happy family.",
+    "sourceText": "Hello! I'm Jerin. I'm 8 years old. I'm in class 3 at Mohonpur Government Primary School. I live with my family in Mohonpur. In the morning at school, Zahid and Sakiba talk about their favourite subjects and games. Zahid likes cricket best, and Sakiba says English is her favourite subject. Everyone enjoys introducing themselves and making new friends politely.",
     "clues": [
       "eight",
-      "Class 3",
+      "Government",
       "Mohonpur",
-      "teacher",
-      "banker",
-      "two",
+      "cricket",
+      "English",
       "family",
-      "Primary"
+      "class 3",
+      "friends"
     ],
     "mcq": [
       {
-        "id": "c3e-u1-m1",
+        "id": "c3e-u1l7-m1",
         "marks": 1,
         "question": "How old is Jerin?",
         "options": [
-          "Six years old",
           "Seven years old",
           "Eight years old",
-          "Nine years old"
+          "Nine years old",
+          "Ten years old"
         ],
         "answer": "Eight years old"
       },
       {
-        "id": "c3e-u1-m2",
+        "id": "c3e-u1l7-m2",
         "marks": 1,
-        "question": "What class is Jerin in?",
+        "question": "Which school does Jerin attend?",
         "options": [
-          "Class 2",
-          "Class 3",
-          "Class 4",
-          "Class 5"
+          "Chechua Government Primary School",
+          "Mohonpur Government Primary School",
+          "Dhaka Ideal School",
+          "Kushtia Primary School"
         ],
-        "answer": "Class 3"
+        "answer": "Mohonpur Government Primary School"
       },
       {
-        "id": "c3e-u1-m3",
+        "id": "c3e-u1l7-m3",
         "marks": 1,
-        "question": "Where does Jerin live?",
+        "question": "Where does Jerin live with her family?",
         "options": [
-          "Dhaka",
-          "Mohonpur",
-          "Khulna",
-          "Sylhet"
+          "In Mohonpur",
+          "In Kushtia",
+          "In Sylhet",
+          "In Rajshahi"
         ],
-        "answer": "Mohonpur"
+        "answer": "In Mohonpur"
       },
       {
-        "id": "c3e-u1-m4",
+        "id": "c3e-u1l7-m4",
         "marks": 1,
-        "question": "What does Jerin's father do?",
+        "question": "What is Zahid's favourite game?",
         "options": [
-          "He is a doctor",
-          "He is a teacher",
-          "He is a farmer",
-          "He is a banker"
+          "Football",
+          "Cricket",
+          "Badminton",
+          "Chess"
         ],
-        "answer": "He is a teacher"
+        "answer": "Cricket"
       },
       {
-        "id": "c3e-u1-m5",
+        "id": "c3e-u1l7-m5",
         "marks": 1,
-        "question": "How old is Jerin's brother?",
+        "question": "What is Sakiba's favourite subject?",
         "options": [
-          "One year old",
-          "Two years old",
-          "Three years old",
-          "Four years old"
+          "Bangla",
+          "Mathematics",
+          "English",
+          "Science"
         ],
-        "answer": "Two years old"
+        "answer": "English"
       }
     ],
     "fillInTheBlanks": [
       {
-        "id": "c3e-u1-f1",
+        "id": "c3e-u1l7-f1",
         "marks": 1,
         "sentence": "Jerin is ________ years old.",
         "answer": "eight"
       },
       {
-        "id": "c3e-u1-f2",
+        "id": "c3e-u1l7-f2",
         "marks": 1,
-        "sentence": "Jerin reads at Mohonpur ________ School.",
-        "answer": "Primary"
+        "sentence": "She reads at Mohonpur ________ Primary School.",
+        "answer": "Government"
       },
       {
-        "id": "c3e-u1-f3",
-        "marks": 1,
-        "sentence": "Her mother is a ________.",
-        "answer": "banker"
-      },
-      {
-        "id": "c3e-u1-f4",
-        "marks": 1,
-        "sentence": "Jerin's father is a ________.",
-        "answer": "teacher"
-      },
-      {
-        "id": "c3e-u1-f5",
+        "id": "c3e-u1l7-f3",
         "marks": 1,
         "sentence": "Jerin lives with her ________ in Mohonpur.",
         "answer": "family"
+      },
+      {
+        "id": "c3e-u1l7-f4",
+        "marks": 1,
+        "sentence": "Zahid's favourite game is ________.",
+        "answer": "cricket"
+      },
+      {
+        "id": "c3e-u1l7-f5",
+        "marks": 1,
+        "sentence": "Sakiba's favourite subject is ________.",
+        "answer": "English"
       }
     ],
     "trueFalse": [
       {
-        "id": "c3e-u1-t1",
+        "id": "c3e-u1l7-t1",
         "marks": 1,
-        "statement": "Jerin is nine years old.",
-        "isTrue": false,
-        "answer": "False (Jerin is eight years old.)"
-      },
-      {
-        "id": "c3e-u1-t2",
-        "marks": 1,
-        "statement": "Jerin is a student of Class 3.",
+        "statement": "Jerin is eight years old and reads in Class 3.",
         "isTrue": true,
         "answer": "True"
       },
       {
-        "id": "c3e-u1-t3",
+        "id": "c3e-u1l7-t2",
         "marks": 1,
-        "statement": "Jerin's father is a doctor.",
+        "statement": "Jerin studies at Joypur Government Primary School.",
         "isTrue": false,
-        "answer": "False (Her father is a teacher.)"
+        "answer": "False (She studies at Mohonpur Government Primary School.)"
       },
       {
-        "id": "c3e-u1-t4",
+        "id": "c3e-u1l7-t3",
         "marks": 1,
-        "statement": "Jerin lives in Mohonpur.",
+        "statement": "Jerin lives alone in a city hostel.",
+        "isTrue": false,
+        "answer": "False (She lives with her family in Mohonpur.)"
+      },
+      {
+        "id": "c3e-u1l7-t4",
+        "marks": 1,
+        "statement": "Cricket is Zahid’s favourite game.",
         "isTrue": true,
         "answer": "True"
       },
       {
-        "id": "c3e-u1-t5",
+        "id": "c3e-u1l7-t5",
         "marks": 1,
-        "statement": "Her brother is three years old.",
-        "isTrue": false,
-        "answer": "False (Her brother is two years old.)"
+        "statement": "English is Sakiba’s favourite subject.",
+        "isTrue": true,
+        "answer": "True"
       }
     ],
     "shortQuestions": [
       {
-        "id": "c3e-u1-s1",
+        "id": "c3e-u1l7-s1",
         "marks": 2,
         "question": "How old is Jerin?",
-        "answer": "Jerin is eight years old."
+        "answer": "Jerin is 8 years old."
       },
       {
-        "id": "c3e-u1-s2",
+        "id": "c3e-u1l7-s2",
         "marks": 2,
-        "question": "What school does Jerin go to?",
-        "answer": "Jerin goes to Mohonpur Primary School."
+        "question": "What is the full name of Jerin’s school?",
+        "answer": "The full name of her school is Mohonpur Government Primary School."
       },
       {
-        "id": "c3e-u1-s3",
+        "id": "c3e-u1l7-s3",
         "marks": 2,
-        "question": "Where does Jerin live?",
-        "answer": "Jerin lives in Mohonpur with her family."
+        "question": "Who does Jerin live with, and where?",
+        "answer": "Jerin lives with her family in Mohonpur."
       },
       {
-        "id": "c3e-u1-s4",
+        "id": "c3e-u1l7-s4",
         "marks": 2,
-        "question": "What do Jerin's parents do?",
-        "answer": "Jerin's father is a teacher and her mother is a banker."
+        "question": "What is Zahid’s favourite game?",
+        "answer": "Cricket is Zahid’s favourite game."
       },
       {
-        "id": "c3e-u1-s5",
+        "id": "c3e-u1l7-s5",
         "marks": 2,
-        "question": "How old is Jerin's little brother?",
-        "answer": "Jerin's brother is two years old."
+        "question": "Which subject do both Sakiba and Zahid like?",
+        "answer": "Both Sakiba and Zahid like English."
       }
     ]
   },
@@ -192,24 +192,24 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
     "unitNumber": 2,
     "unitTitle": "Unit 2: My Friends, Family and Numbers",
     "lessonId": "c3-e-u2-l3",
-    "lessonTitle": "Lesson 3: My family - Sabiha's family",
+    "lessonTitle": "Lesson 3: My family",
     "title": "Sabiha's Family",
-    "sourceText": "Sabiha is eight years old. She is a student of Class 3. There are four members in her family. Her father, Mr. Aminul Islam, is a primary school teacher. Her mother, Mrs. Fatema Begum, is a caring homemaker. Sabiha has a younger brother named Alvi. Alvi is only three years old. They live in a peaceful village and love each other dearly.",
+    "sourceText": "I'm Sabiha. I'm a student. I'm in class three. There are four members in my family. My father Mr. Aminul Islam is a teacher. My mother Mrs. Afroza Begum is a banker. My brother is only one year old. We care for one another and live together happily in our house.",
     "clues": [
-      "student",
+      "three",
       "four",
       "teacher",
-      "homemaker",
-      "brother",
-      "village",
-      "three",
-      "eight"
+      "Afroza",
+      "banker",
+      "one",
+      "Sabiha",
+      "family"
     ],
     "mcq": [
       {
-        "id": "c3e-u2-m1",
+        "id": "c3e-u2l3-m1",
         "marks": 1,
-        "question": "How many members are there in Sabiha's family?",
+        "question": "How many members are there in Sabiha’s family?",
         "options": [
           "Three",
           "Four",
@@ -219,153 +219,153 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
         "answer": "Four"
       },
       {
-        "id": "c3e-u2-m2",
+        "id": "c3e-u2l3-m2",
         "marks": 1,
-        "question": "What does Sabiha's father do?",
+        "question": "What is Sabiha's father's name and occupation?",
         "options": [
-          "He is a doctor",
-          "He is a teacher",
-          "He is an engineer",
-          "He is a farmer"
+          "Mr. Aminul Islam, a teacher",
+          "Mr. Rafiqul Islam, a doctor",
+          "Mr. Karim, a farmer",
+          "Mr. Hasan, a banker"
         ],
-        "answer": "He is a teacher"
+        "answer": "Mr. Aminul Islam, a teacher"
       },
       {
-        "id": "c3e-u2-m3",
+        "id": "c3e-u2l3-m3",
         "marks": 1,
         "question": "What is Sabiha's mother's name?",
         "options": [
-          "Fatema Begum",
-          "Ranu Begum",
-          "Nasrin Akter",
-          "Jesmin Begum"
+          "Mrs. Fatema Begum",
+          "Mrs. Afroza Begum",
+          "Mrs. Nasrin Begum",
+          "Mrs. Jesmin Akter"
         ],
-        "answer": "Fatema Begum"
+        "answer": "Mrs. Afroza Begum"
       },
       {
-        "id": "c3e-u2-m4",
+        "id": "c3e-u2l3-m4",
         "marks": 1,
-        "question": "How old is Sabiha's brother Alvi?",
+        "question": "What does Sabiha's mother do?",
         "options": [
+          "She is a homemaker",
+          "She is a nurse",
+          "She is a banker",
+          "She is a pilot"
+        ],
+        "answer": "She is a banker"
+      },
+      {
+        "id": "c3e-u2l3-m5",
+        "marks": 1,
+        "question": "How old is Sabiha's younger brother?",
+        "options": [
+          "One year old",
           "Two years old",
           "Three years old",
-          "Four years old",
           "Five years old"
         ],
-        "answer": "Three years old"
-      },
-      {
-        "id": "c3e-u2-m5",
-        "marks": 1,
-        "question": "Where does Sabiha's family live?",
-        "options": [
-          "In a noisy city",
-          "In a peaceful village",
-          "In a town",
-          "In an apartment"
-        ],
-        "answer": "In a peaceful village"
+        "answer": "One year old"
       }
     ],
     "fillInTheBlanks": [
       {
-        "id": "c3e-u2-f1",
+        "id": "c3e-u2l3-f1",
         "marks": 1,
-        "sentence": "Sabiha is ________ years old.",
-        "answer": "eight"
+        "sentence": "Sabiha is a student in class ________.",
+        "answer": "three"
       },
       {
-        "id": "c3e-u2-f2",
+        "id": "c3e-u2l3-f2",
         "marks": 1,
-        "sentence": "There are ________ members in Sabiha's family.",
+        "sentence": "There are ________ members in Sabiha’s family.",
         "answer": "four"
       },
       {
-        "id": "c3e-u2-f3",
+        "id": "c3e-u2l3-f3",
         "marks": 1,
-        "sentence": "Her father is a primary school ________.",
+        "sentence": "Her father Mr. Aminul Islam is a ________.",
         "answer": "teacher"
       },
       {
-        "id": "c3e-u2-f4",
+        "id": "c3e-u2l3-f4",
         "marks": 1,
-        "sentence": "Her mother is a caring ________.",
-        "answer": "homemaker"
+        "sentence": "Her mother Mrs. Afroza Begum is a ________.",
+        "answer": "banker"
       },
       {
-        "id": "c3e-u2-f5",
+        "id": "c3e-u2l3-f5",
         "marks": 1,
-        "sentence": "Alvi is Sabiha's younger ________.",
-        "answer": "brother"
+        "sentence": "Her brother is only ________ year old.",
+        "answer": "one"
       }
     ],
     "trueFalse": [
       {
-        "id": "c3e-u2-t1",
+        "id": "c3e-u2l3-t1",
         "marks": 1,
-        "statement": "Sabiha is in Class 4.",
+        "statement": "Sabiha is in class four.",
         "isTrue": false,
-        "answer": "False (She is a student of Class 3.)"
+        "answer": "False (Sabiha is in class three.)"
       },
       {
-        "id": "c3e-u2-t2",
+        "id": "c3e-u2l3-t2",
         "marks": 1,
         "statement": "Mr. Aminul Islam is a teacher.",
         "isTrue": true,
         "answer": "True"
       },
       {
-        "id": "c3e-u2-t3",
+        "id": "c3e-u2l3-t3",
         "marks": 1,
-        "statement": "Alvi is five years old.",
-        "isTrue": false,
-        "answer": "False (Alvi is only three years old.)"
-      },
-      {
-        "id": "c3e-u2-t4",
-        "marks": 1,
-        "statement": "Sabiha's mother is a homemaker.",
+        "statement": "Mrs. Afroza Begum is a banker.",
         "isTrue": true,
         "answer": "True"
       },
       {
-        "id": "c3e-u2-t5",
+        "id": "c3e-u2l3-t4",
         "marks": 1,
-        "statement": "Sabiha's family lives in a peaceful village.",
+        "statement": "Sabiha's brother is three years old.",
+        "isTrue": false,
+        "answer": "False (Her brother is only one year old.)"
+      },
+      {
+        "id": "c3e-u2l3-t5",
+        "marks": 1,
+        "statement": "There are four members in Sabiha’s family.",
         "isTrue": true,
         "answer": "True"
       }
     ],
     "shortQuestions": [
       {
-        "id": "c3e-u2-s1",
+        "id": "c3e-u2l3-s1",
         "marks": 2,
-        "question": "How old is Sabiha?",
-        "answer": "Sabiha is eight years old."
+        "question": "What class is Sabiha in?",
+        "answer": "Sabiha is in class three."
       },
       {
-        "id": "c3e-u2-s2",
+        "id": "c3e-u2l3-s2",
         "marks": 2,
-        "question": "How many members are there in Sabiha's family?",
-        "answer": "There are four members in Sabiha's family."
+        "question": "How many members are there in her family?",
+        "answer": "There are four members in her family."
       },
       {
-        "id": "c3e-u2-s3",
+        "id": "c3e-u2l3-s3",
         "marks": 2,
-        "question": "What do Sabiha's father and mother do?",
-        "answer": "Her father is a primary school teacher and her mother is a homemaker."
+        "question": "What does Sabiha’s father do?",
+        "answer": "Her father, Mr. Aminul Islam, is a teacher."
       },
       {
-        "id": "c3e-u2-s4",
+        "id": "c3e-u2l3-s4",
         "marks": 2,
-        "question": "What is Sabiha's brother's name and how old is he?",
-        "answer": "His name is Alvi and he is three years old."
+        "question": "What is Sabiha’s mother’s name and job?",
+        "answer": "Her mother’s name is Mrs. Afroza Begum and she is a banker."
       },
       {
-        "id": "c3e-u2-s5",
+        "id": "c3e-u2l3-s5",
         "marks": 2,
-        "question": "Where do Sabiha and her family live?",
-        "answer": "They live in a peaceful village."
+        "question": "How old is Sabiha’s brother?",
+        "answer": "Her brother is only one year old."
       }
     ]
   },
@@ -376,77 +376,77 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
     "unitNumber": 2,
     "unitTitle": "Unit 2: My Friends, Family and Numbers",
     "lessonId": "c3-e-u2-l5",
-    "lessonTitle": "Lesson 5: My friend - Sunil & Rahat",
+    "lessonTitle": "Lesson 5: My friend",
     "title": "Sunil and Rahat's Friendship",
-    "sourceText": "Sunil and Rahat are classmates and best friends. Both of them read in Class 3 at school. Every morning, they walk to school together. During the tiffin break, they sit under a big banyan tree and share their homemade food. Sunil loves drawing pictures, while Rahat loves reading adventure stories. In the afternoon, they play football with other friends in the school ground.",
+    "sourceText": "I am Sunil. I am eight years old. I have many friends, and Rahat is my best friend. He is also eight years old. He lives near my house and we go to the same school. Rahat is good at English. In the afternoon, we play football.",
     "clues": [
-      "friends",
-      "classmates",
-      "tiffin",
-      "banyan",
-      "share",
-      "drawing",
+      "eight",
+      "Rahat",
+      "same",
+      "house",
+      "English",
       "football",
-      "afternoon"
+      "afternoon",
+      "friends"
     ],
     "mcq": [
       {
         "id": "c3e-u2l5-m1",
         "marks": 1,
-        "question": "What class do Sunil and Rahat read in?",
+        "question": "How old is Sunil?",
         "options": [
-          "Class 2",
-          "Class 3",
-          "Class 4",
-          "Class 5"
+          "Seven years old",
+          "Eight years old",
+          "Nine years old",
+          "Ten years old"
         ],
-        "answer": "Class 3"
+        "answer": "Eight years old"
       },
       {
         "id": "c3e-u2l5-m2",
         "marks": 1,
-        "question": "How do they go to school every morning?",
+        "question": "Who is Sunil’s best friend?",
         "options": [
-          "By bus",
-          "By rickshaw",
-          "They walk together",
-          "By bicycle"
+          "Osman",
+          "Shihab",
+          "Rahat",
+          "Nusair"
         ],
-        "answer": "They walk together"
+        "answer": "Rahat"
       },
       {
         "id": "c3e-u2l5-m3",
         "marks": 1,
-        "question": "Where do they sit during the tiffin break?",
+        "question": "Where does Rahat live?",
         "options": [
-          "Inside the classroom",
-          "Under a big banyan tree",
-          "On the roof",
-          "At the library"
+          "Near Sunil’s house",
+          "Far from the village",
+          "In Rajshahi",
+          "Across the river"
         ],
-        "answer": "Under a big banyan tree"
+        "answer": "Near Sunil’s house"
       },
       {
         "id": "c3e-u2l5-m4",
         "marks": 1,
-        "question": "What does Sunil love doing?",
+        "question": "Which subject is Rahat good at?",
         "options": [
-          "Singing songs",
-          "Drawing pictures",
-          "Playing cricket",
-          "Catching fish"
+          "Bangla",
+          "Mathematics",
+          "English",
+          "Science"
         ],
-        "answer": "Drawing pictures"
+        "answer": "English"
       },
       {
         "id": "c3e-u2l5-m5",
         "marks": 1,
-        "question": "What game do they play in the afternoon?",
+        "question": "What do Sunil and Rahat play in the afternoon?",
         "options": [
           "Cricket",
           "Football",
-          "Carrom",
-          "Ludo"
+          "Ha-du-du",
+          "Badminton"
         ],
         "answer": "Football"
       }
@@ -455,31 +455,31 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
       {
         "id": "c3e-u2l5-f1",
         "marks": 1,
-        "sentence": "Sunil and Rahat are best ________.",
+        "sentence": "Sunil has many ________.",
         "answer": "friends"
       },
       {
         "id": "c3e-u2l5-f2",
         "marks": 1,
-        "sentence": "They sit under a big ________ tree during tiffin break.",
-        "answer": "banyan"
+        "sentence": "________ is Sunil’s best friend.",
+        "answer": "Rahat"
       },
       {
         "id": "c3e-u2l5-f3",
         "marks": 1,
-        "sentence": "They ________ their homemade food with each other.",
-        "answer": "share"
+        "sentence": "Rahat lives near Sunil’s ________.",
+        "answer": "house"
       },
       {
         "id": "c3e-u2l5-f4",
         "marks": 1,
-        "sentence": "Sunil loves ________ pictures.",
-        "answer": "drawing"
+        "sentence": "Rahat is good at ________.",
+        "answer": "English"
       },
       {
         "id": "c3e-u2l5-f5",
         "marks": 1,
-        "sentence": "In the afternoon, they play ________ in the school ground.",
+        "sentence": "They play ________ in the afternoon.",
         "answer": "football"
       }
     ],
@@ -487,69 +487,69 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
       {
         "id": "c3e-u2l5-t1",
         "marks": 1,
-        "statement": "Sunil and Rahat read in Class 4.",
+        "statement": "Sunil is seven years old.",
         "isTrue": false,
-        "answer": "False (Both read in Class 3.)"
+        "answer": "False (Sunil is eight years old.)"
       },
       {
         "id": "c3e-u2l5-t2",
         "marks": 1,
-        "statement": "They walk to school together every morning.",
+        "statement": "Rahat is also eight years old.",
         "isTrue": true,
         "answer": "True"
       },
       {
         "id": "c3e-u2l5-t3",
         "marks": 1,
-        "statement": "Rahat dislikes reading stories.",
+        "statement": "Sunil and Rahat go to different schools.",
         "isTrue": false,
-        "answer": "False (Rahat loves reading adventure stories.)"
+        "answer": "False (They go to the same school.)"
       },
       {
         "id": "c3e-u2l5-t4",
         "marks": 1,
-        "statement": "They share their tiffin under a banyan tree.",
+        "statement": "Rahat is good at English.",
         "isTrue": true,
         "answer": "True"
       },
       {
         "id": "c3e-u2l5-t5",
         "marks": 1,
-        "statement": "They play cricket in the afternoon.",
-        "isTrue": false,
-        "answer": "False (They play football with other friends.)"
+        "statement": "They play football in the afternoon.",
+        "isTrue": true,
+        "answer": "True"
       }
     ],
     "shortQuestions": [
       {
         "id": "c3e-u2l5-s1",
         "marks": 2,
-        "question": "Who are Sunil and Rahat?",
-        "answer": "Sunil and Rahat are classmates and best friends reading in Class 3."
+        "question": "How old is Sunil?",
+        "answer": "Sunil is eight years old."
       },
       {
         "id": "c3e-u2l5-s2",
         "marks": 2,
-        "question": "How do they go to school?",
-        "answer": "They walk to school together every morning."
+        "question": "What is Sunil's best friend's name?",
+        "answer": "His best friend's name is Rahat."
       },
       {
         "id": "c3e-u2l5-s3",
         "marks": 2,
-        "question": "What do they do during the tiffin break?",
-        "answer": "They sit under a big banyan tree and share their homemade food."
+        "question": "Where does Rahat live?",
+        "answer": "Rahat lives near Sunil’s house."
       },
       {
         "id": "c3e-u2l5-s4",
         "marks": 2,
-        "question": "What does Sunil love doing?",
-        "answer": "Sunil loves drawing pictures."
+        "question": "What subject is Rahat good at?",
+        "answer": "Rahat is good at English."
       },
       {
         "id": "c3e-u2l5-s5",
         "marks": 2,
-        "question": "What game do they play in the afternoon?",
-        "answer": "They play football with other friends in the school ground."
+        "question": "What do they do in the afternoon?",
+        "answer": "In the afternoon, they play football."
       }
     ]
   },
@@ -560,180 +560,180 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
     "unitNumber": 3,
     "unitTitle": "Unit 3: Commands, Instructions, Requests and Numbers",
     "lessonId": "c3-e-u3-l2",
-    "lessonTitle": "Lesson 2: Following instructions - Making a paper kite",
-    "title": "Making a Colorful Paper Kite",
-    "sourceText": "Making a paper kite is fun and easy. First, take a square piece of thin coloured paper. Next, get two thin bamboo sticks. Place one stick straight down the middle of the paper. Bend the second stick into an arc across the paper. Fasten the sticks securely with strong glue and tape. Then, tie a long piece of light string to the sticks. Finally, attach colourful paper ribbons at the bottom for the tail. Now your kite is ready to fly in the windy sky!",
+    "lessonTitle": "Lesson 2: Following and giving instructions",
+    "title": "Instructions for Making a Simple Kite",
+    "sourceText": "Making a simple paper kite is enjoyable if we follow clear steps. First, fold your A4 paper in half like you are folding a card. Next, take the top corner and place it on the opposite side, then do the same on the other side and staple them in place. Make a tail for your kite. Then put a hole punch around 1-2 cm from the staple and press to make a hole. Thread the string through the hole and tie it in place. Hold the end of the string and wave it around to fly it!",
     "clues": [
-      "kite",
-      "square",
-      "bamboo",
-      "glue",
-      "string",
-      "ribbons",
+      "A4",
+      "card",
+      "opposite",
+      "staple",
       "tail",
-      "windy"
+      "punch",
+      "string",
+      "fly"
     ],
     "mcq": [
       {
         "id": "c3e-u3l2-m1",
         "marks": 1,
-        "question": "What shape of paper is needed to make a kite?",
+        "question": "What paper is used first to make a simple kite in Lesson 2?",
         "options": [
-          "Circle",
-          "Square",
-          "Triangle",
-          "Oval"
+          "A4 paper",
+          "Cardboard sheet",
+          "Newspaper sheet",
+          "Tissue paper"
         ],
-        "answer": "Square"
+        "answer": "A4 paper"
       },
       {
         "id": "c3e-u3l2-m2",
         "marks": 1,
-        "question": "How many bamboo sticks are needed?",
+        "question": "How do you fold the A4 paper first?",
         "options": [
-          "One",
-          "Two",
-          "Three",
-          "Four"
+          "In quarters",
+          "In half like folding a card",
+          "Into a circle",
+          "Into a tube"
         ],
-        "answer": "Two"
+        "answer": "In half like folding a card"
       },
       {
         "id": "c3e-u3l2-m3",
         "marks": 1,
-        "question": "How should the second bamboo stick be shaped?",
+        "question": "What holds the folded corners in place?",
         "options": [
-          "Straight",
-          "Into an arc",
-          "In a circle",
-          "Broken"
+          "Bamboo sticks",
+          "Wet clay",
+          "A staple",
+          "Iron nails"
         ],
-        "answer": "Into an arc"
+        "answer": "A staple"
       },
       {
         "id": "c3e-u3l2-m4",
         "marks": 1,
-        "question": "What is attached at the bottom of the kite?",
+        "question": "Where do you press the hole punch?",
         "options": [
-          "Stones",
-          "Colourful paper ribbons for the tail",
-          "Leaves",
-          "Cloth"
+          "At the bottom tip",
+          "1-2 cm from the staple",
+          "Right on the corner",
+          "On the kite tail"
         ],
-        "answer": "Colourful paper ribbons for the tail"
+        "answer": "1-2 cm from the staple"
       },
       {
         "id": "c3e-u3l2-m5",
         "marks": 1,
-        "question": "Where is the kite flown?",
+        "question": "What do you thread through the punched hole?",
         "options": [
-          "Under the bed",
-          "Inside a dark room",
-          "In the windy sky",
-          "In water"
+          "A wire",
+          "String",
+          "A pencil",
+          "A straw"
         ],
-        "answer": "In the windy sky"
+        "answer": "String"
       }
     ],
     "fillInTheBlanks": [
       {
         "id": "c3e-u3l2-f1",
         "marks": 1,
-        "sentence": "Making a paper ________ is fun and easy.",
-        "answer": "kite"
+        "sentence": "Fold your ________ paper in half like a card.",
+        "answer": "A4"
       },
       {
         "id": "c3e-u3l2-f2",
         "marks": 1,
-        "sentence": "Take a ________ piece of thin coloured paper.",
-        "answer": "square"
+        "sentence": "Place the top corner on the ________ side.",
+        "answer": "opposite"
       },
       {
         "id": "c3e-u3l2-f3",
         "marks": 1,
-        "sentence": "You need two thin ________ sticks.",
-        "answer": "bamboo"
+        "sentence": "________ the folded sides securely in place.",
+        "answer": "Staple"
       },
       {
         "id": "c3e-u3l2-f4",
         "marks": 1,
-        "sentence": "Fasten the sticks securely with strong ________.",
-        "answer": "glue"
+        "sentence": "Make a ________ for your kite and punch a hole.",
+        "answer": "tail"
       },
       {
         "id": "c3e-u3l2-f5",
         "marks": 1,
-        "sentence": "Attach colourful ribbons at the bottom for the ________.",
-        "answer": "tail"
+        "sentence": "Thread the ________ through the hole and tie it.",
+        "answer": "string"
       }
     ],
     "trueFalse": [
       {
         "id": "c3e-u3l2-t1",
         "marks": 1,
-        "statement": "A square piece of paper is used to make a kite.",
+        "statement": "First, fold your A4 paper in half like a card.",
         "isTrue": true,
         "answer": "True"
       },
       {
         "id": "c3e-u3l2-t2",
         "marks": 1,
-        "statement": "Five bamboo sticks are needed to make a kite.",
+        "statement": "You need two bamboo sticks for this simple A4 kite.",
         "isTrue": false,
-        "answer": "False (Only two thin bamboo sticks are needed.)"
+        "answer": "False (It uses A4 paper, a staple, hole punch, and string.)"
       },
       {
         "id": "c3e-u3l2-t3",
         "marks": 1,
-        "statement": "The sticks are fastened with glue and tape.",
+        "statement": "You press a hole punch 1-2 cm from the staple.",
         "isTrue": true,
         "answer": "True"
       },
       {
         "id": "c3e-u3l2-t4",
         "marks": 1,
-        "statement": "A kite does not need any string.",
-        "isTrue": false,
-        "answer": "False (A long piece of light string is tied to fly it.)"
+        "statement": "You should make a tail for your kite.",
+        "isTrue": true,
+        "answer": "True"
       },
       {
         "id": "c3e-u3l2-t5",
         "marks": 1,
-        "statement": "The kite flies high in the windy sky.",
-        "isTrue": true,
-        "answer": "True"
+        "statement": "A simple kite needs no string to fly.",
+        "isTrue": false,
+        "answer": "False (Thread the string through the hole and tie it.)"
       }
     ],
     "shortQuestions": [
       {
         "id": "c3e-u3l2-s1",
         "marks": 2,
-        "question": "What materials do you need to make a paper kite?",
-        "answer": "We need coloured paper, two bamboo sticks, glue, tape, string and paper ribbons."
+        "question": "What items are used to make the simple kite in Unit 3, Lesson 2?",
+        "answer": "A4 paper, a staple, a hole punch, string, and optional coloured papers/stickers for decoration."
       },
       {
         "id": "c3e-u3l2-s2",
         "marks": 2,
-        "question": "What shape of paper is required?",
-        "answer": "A square piece of thin coloured paper is required."
+        "question": "How is the A4 paper folded at the very first step?",
+        "answer": "It is folded in half like you are folding a card."
       },
       {
         "id": "c3e-u3l2-s3",
         "marks": 2,
-        "question": "How is the second stick placed?",
-        "answer": "The second stick is bent into an arc across the paper."
+        "question": "How far from the staple should the hole be punched?",
+        "answer": "The hole should be punched around 1-2 cm from the staple."
       },
       {
         "id": "c3e-u3l2-s4",
         "marks": 2,
-        "question": "Why are paper ribbons attached at the bottom?",
-        "answer": "Paper ribbons are attached at the bottom to make the kite's tail."
+        "question": "What should you do after tying the string through the hole?",
+        "answer": "Hold the end of the string and wave it around to fly the kite."
       },
       {
         "id": "c3e-u3l2-s5",
         "marks": 2,
-        "question": "When is the kite ready to fly?",
-        "answer": "After tying the string and attaching the tail, the kite is ready to fly in the windy sky."
+        "question": "How can you decorate your kite for the Kite Festival?",
+        "answer": "You can decorate it with coloured papers, stickers, and paint."
       }
     ]
   },
@@ -744,180 +744,180 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
     "unitNumber": 3,
     "unitTitle": "Unit 3: Commands, Instructions, Requests and Numbers",
     "lessonId": "c3-e-u3-l4",
-    "lessonTitle": "Lesson 4: Thermometer & School Library Card",
-    "title": "Our School Library Rules",
-    "sourceText": "Our school has a bright and quiet library. Every student of Class 3 has a library card with their name, roll number and photograph. Students can borrow one storybook at a time for seven days. Inside the library, everyone must maintain strict silence. We should turn the pages gently and keep the books clean. Reading books opens our minds and helps us learn many new things about the world.",
+    "lessonTitle": "Lesson 4: Following and giving instructions",
+    "title": "Using a Thermometer & School Library Instructions",
+    "sourceText": "In Lesson 4, we learn two useful sets of instructions. To measure body temperature with a simple thermometer, shake it well, put the tip under your armpit touching the skin, press your arm for 2 to 3 minutes, then hold it at eye level to read the mercury line and wash it. On a school library card, we also follow clear Dos and Don’ts: use the books with maximum care, return books timely, pay library fees regularly, keep books face up, and never fold pages, write inside, or damage a book.",
     "clues": [
-      "library",
-      "card",
-      "borrow",
-      "silence",
-      "pages",
-      "clean",
-      "learn",
-      "seven"
+      "temperature",
+      "armpit",
+      "mercury",
+      "care",
+      "timely",
+      "fold",
+      "write",
+      "eye"
     ],
     "mcq": [
       {
         "id": "c3e-u3l4-m1",
         "marks": 1,
-        "question": "What does every student need to borrow books?",
+        "question": "How long should you leave the thermometer under your armpit?",
         "options": [
-          "Money",
-          "A library card",
-          "A toy",
-          "A bell"
+          "10 seconds",
+          "2 to 3 minutes",
+          "10 minutes",
+          "1 hour"
         ],
-        "answer": "A library card"
+        "answer": "2 to 3 minutes"
       },
       {
         "id": "c3e-u3l4-m2",
         "marks": 1,
-        "question": "For how many days can a student borrow a storybook?",
+        "question": "Which line inside the thermometer shows body temperature?",
         "options": [
-          "Three days",
-          "Five days",
-          "Seven days",
-          "Ten days"
+          "Water line",
+          "Mercury line",
+          "Ink line",
+          "Pencil line"
         ],
-        "answer": "Seven days"
+        "answer": "Mercury line"
       },
       {
         "id": "c3e-u3l4-m3",
         "marks": 1,
-        "question": "How many books can a student borrow at a time?",
+        "question": "Which of these is a library card \"Do\"?",
         "options": [
-          "One",
-          "Two",
-          "Three",
-          "Four"
+          "Fold over the pages",
+          "Write inside the book",
+          "Return the book timely",
+          "Damage the book cover"
         ],
-        "answer": "One"
+        "answer": "Return the book timely"
       },
       {
         "id": "c3e-u3l4-m4",
         "marks": 1,
-        "question": "What must everyone maintain inside the library?",
+        "question": "Which action is a library card \"Don’t\"?",
         "options": [
-          "Loud singing",
-          "Strict silence",
-          "Running",
-          "Eating snacks"
+          "Use books with care",
+          "Keep the book face up",
+          "Write inside a book",
+          "Pay library fees regularly"
         ],
-        "answer": "Strict silence"
+        "answer": "Write inside a book"
       },
       {
         "id": "c3e-u3l4-m5",
         "marks": 1,
-        "question": "How should we turn the pages of a book?",
+        "question": "What should you do after recording your temperature?",
         "options": [
-          "Roughly",
-          "Tearing them",
-          "Gently",
-          "Fast"
+          "Throw the thermometer",
+          "Wash the thermometer",
+          "Break the tip",
+          "Leave it on the floor"
         ],
-        "answer": "Gently"
+        "answer": "Wash the thermometer"
       }
     ],
     "fillInTheBlanks": [
       {
         "id": "c3e-u3l4-f1",
         "marks": 1,
-        "sentence": "Our school has a bright and quiet ________.",
-        "answer": "library"
+        "sentence": "Put the tip of the thermometer under your ________.",
+        "answer": "armpit"
       },
       {
         "id": "c3e-u3l4-f2",
         "marks": 1,
-        "sentence": "Every student has a library ________ with their photo.",
-        "answer": "card"
+        "sentence": "Hold the thermometer at ________ level to read it.",
+        "answer": "eye"
       },
       {
         "id": "c3e-u3l4-f3",
         "marks": 1,
-        "sentence": "Students can borrow a storybook for ________ days.",
-        "answer": "seven"
+        "sentence": "Use the library books with maximum ________.",
+        "answer": "care"
       },
       {
         "id": "c3e-u3l4-f4",
         "marks": 1,
-        "sentence": "Inside the library, everyone must maintain strict ________.",
-        "answer": "silence"
+        "sentence": "Do not ________ over the pages of a library book.",
+        "answer": "fold"
       },
       {
         "id": "c3e-u3l4-f5",
         "marks": 1,
-        "sentence": "Reading books helps us ________ new things about the world.",
-        "answer": "learn"
+        "sentence": "Please return the borrowed book ________.",
+        "answer": "timely"
       }
     ],
     "trueFalse": [
       {
         "id": "c3e-u3l4-t1",
         "marks": 1,
-        "statement": "Students should make loud noise in the library.",
-        "isTrue": false,
-        "answer": "False (Everyone must maintain strict silence.)"
-      },
-      {
-        "id": "c3e-u3l4-t2",
-        "marks": 1,
-        "statement": "A library card has the student's name and photo.",
+        "statement": "You should shake the thermometer well before placing it under your armpit.",
         "isTrue": true,
         "answer": "True"
       },
       {
+        "id": "c3e-u3l4-t2",
+        "marks": 1,
+        "statement": "Students should write notes inside library books with a pen.",
+        "isTrue": false,
+        "answer": "False (Don’t write inside a book.)"
+      },
+      {
         "id": "c3e-u3l4-t3",
         "marks": 1,
-        "statement": "Students can borrow five books at a time.",
-        "isTrue": false,
-        "answer": "False (Students can borrow one storybook at a time.)"
+        "statement": "You should always keep a book face up.",
+        "isTrue": true,
+        "answer": "True"
       },
       {
         "id": "c3e-u3l4-t4",
         "marks": 1,
-        "statement": "We should turn book pages gently.",
+        "statement": "Leave the thermometer under your arm for 2 to 3 minutes.",
         "isTrue": true,
         "answer": "True"
       },
       {
         "id": "c3e-u3l4-t5",
         "marks": 1,
-        "statement": "Reading books helps our mind learn new things.",
-        "isTrue": true,
-        "answer": "True"
+        "statement": "Students do not need to pay library fees regularly.",
+        "isTrue": false,
+        "answer": "False (Pay your library fees regularly.)"
       }
     ],
     "shortQuestions": [
       {
         "id": "c3e-u3l4-s1",
         "marks": 2,
-        "question": "What is written on a student's library card?",
-        "answer": "A student's name, roll number and photograph are on the card."
+        "question": "Where should you put the tip of a thermometer when taking temperature?",
+        "answer": "Put the tip under your armpit so that it touches your skin."
       },
       {
         "id": "c3e-u3l4-s2",
         "marks": 2,
-        "question": "How many books can a student borrow at a time?",
-        "answer": "A student can borrow one storybook at a time for seven days."
+        "question": "How do you read the temperature on a thermometer?",
+        "answer": "Hold it at eye level and follow the mercury line that shows the temperature."
       },
       {
         "id": "c3e-u3l4-s3",
         "marks": 2,
-        "question": "What is the most important rule inside the library?",
-        "answer": "The most important rule is to maintain strict silence."
+        "question": "Write two \"Dos\" from the school library card.",
+        "answer": "1. Use the books with maximum care. 2. Please return the book timely."
       },
       {
         "id": "c3e-u3l4-s4",
         "marks": 2,
-        "question": "How should we care for library books?",
-        "answer": "We should turn pages gently and always keep books clean."
+        "question": "Write two \"Don’ts\" from the school library card.",
+        "answer": "1. Don't fold over the pages. 2. Don't write inside a book."
       },
       {
         "id": "c3e-u3l4-s5",
         "marks": 2,
-        "question": "Why is reading books beneficial?",
-        "answer": "Reading books opens our minds and helps us learn about the world."
+        "question": "Why should we follow library rules?",
+        "answer": "Following library rules keeps books clean, safe, and available for everyone."
       }
     ]
   },
@@ -928,180 +928,180 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
     "unitNumber": 4,
     "unitTitle": "Unit 4: Let's Play with Sounds and Numbers",
     "lessonId": "c3-e-u4-l2",
-    "lessonTitle": "Lesson 2: Breakfast with Fazle and Anita",
-    "title": "Fazle and Anita's Healthy Breakfast",
-    "sourceText": "It is seven o'clock in the morning. Fazle and Anita are sitting at the table to have breakfast. Anita likes boiled eggs, sweet bananas and fresh mangoes. She also drinks a glass of warm milk every morning. Fazle likes hot ruti, mixed vegetables and a cup of tea. They know healthy food makes them strong, active and cheerful. They always wash their hands with soap and water before eating.",
+    "lessonTitle": "Lesson 2: Say the middle sounds /ɪ/ and /i:/",
+    "title": "Playing with Middle Vowel Sounds and Rhymes",
+    "sourceText": "In Unit 4, we play with English vowel sounds. Words like bag, mat, hat, and cat have the short middle sound /æ/, while pen, hen, red, and net have /e/. In a fun sentence, ten men look into a tiger’s den and see no tiger, but a fat red hen! Next, words like tin, pin, hill, and pill have the short middle sound /ɪ/, while bean, sleep, sheep, and feed have the long vowel sound /i:/. Finally, cart, heart, bard, and card share /ɑː/, whereas cut, hut, bud, and hush share /ʌ/.",
     "clues": [
-      "morning",
-      "breakfast",
-      "eggs",
-      "milk",
-      "vegetables",
-      "healthy",
-      "strong",
-      "soap"
+      "middle",
+      "tiger",
+      "red",
+      "tin",
+      "sheep",
+      "heart",
+      "hut",
+      "sounds"
     ],
     "mcq": [
       {
-        "id": "c3e-u4-m1",
+        "id": "c3e-u4l2-m1",
         "marks": 1,
-        "question": "What time is it in the morning?",
+        "question": "What do the ten men see inside the tiger’s den?",
         "options": [
-          "Six o'clock",
-          "Seven o'clock",
-          "Eight o'clock",
-          "Nine o'clock"
+          "A fierce tiger",
+          "A fat red hen",
+          "A sleeping sheep",
+          "A brown cat"
         ],
-        "answer": "Seven o'clock"
+        "answer": "A fat red hen"
       },
       {
-        "id": "c3e-u4-m2",
+        "id": "c3e-u4l2-m2",
         "marks": 1,
-        "question": "What fruit does Anita like?",
+        "question": "Which pair of words has the short /ɪ/ middle sound?",
         "options": [
-          "Apples",
-          "Bananas and mangoes",
-          "Guavas",
-          "Oranges"
+          "tin, hill",
+          "bean, sheep",
+          "cart, card",
+          "bag, cat"
         ],
-        "answer": "Bananas and mangoes"
+        "answer": "tin, hill"
       },
       {
-        "id": "c3e-u4-m3",
+        "id": "c3e-u4l2-m3",
         "marks": 1,
-        "question": "What does Fazle like to eat?",
+        "question": "Which word has the long vowel sound /i:/?",
         "options": [
-          "Ice cream",
-          "Hot ruti and mixed vegetables",
-          "Biscuits",
-          "Chocolates"
+          "pin",
+          "pill",
+          "sleep",
+          "net"
         ],
-        "answer": "Hot ruti and mixed vegetables"
+        "answer": "sleep"
       },
       {
-        "id": "c3e-u4-m4",
+        "id": "c3e-u4l2-m4",
         "marks": 1,
-        "question": "Why do they eat healthy food?",
+        "question": "Which group shares the middle /æ/ sound?",
         "options": [
-          "To fall sick",
-          "To be strong and active",
-          "To sleep late",
-          "To be lazy"
+          "cat, mat, bag",
+          "pen, red, hen",
+          "cut, bud, hut",
+          "feed, bean, sheep"
         ],
-        "answer": "To be strong and active"
+        "answer": "cat, mat, bag"
       },
       {
-        "id": "c3e-u4-m5",
+        "id": "c3e-u4l2-m5",
         "marks": 1,
-        "question": "What do they wash their hands with before eating?",
+        "question": "Which word has the /ɑː/ middle sound like \"cart\"?",
         "options": [
-          "Mud",
-          "Soap and water",
-          "Oil",
-          "Cloth only"
+          "cut",
+          "heart",
+          "hut",
+          "hush"
         ],
-        "answer": "Soap and water"
+        "answer": "heart"
       }
     ],
     "fillInTheBlanks": [
       {
-        "id": "c3e-u4-f1",
+        "id": "c3e-u4l2-f1",
         "marks": 1,
-        "sentence": "Fazle and Anita are having ________ in the morning.",
-        "answer": "breakfast"
+        "sentence": "Ten men look into a ________ den.",
+        "answer": "tiger's"
       },
       {
-        "id": "c3e-u4-f2",
+        "id": "c3e-u4l2-f2",
         "marks": 1,
-        "sentence": "Anita drinks a glass of warm ________ every morning.",
-        "answer": "milk"
+        "sentence": "They see a fat ________ hen.",
+        "answer": "red"
       },
       {
-        "id": "c3e-u4-f3",
+        "id": "c3e-u4l2-f3",
         "marks": 1,
-        "sentence": "Fazle likes hot ruti and mixed ________.",
-        "answer": "vegetables"
+        "sentence": "The words ________ and pin have the short /ɪ/ sound.",
+        "answer": "tin"
       },
       {
-        "id": "c3e-u4-f4",
+        "id": "c3e-u4l2-f4",
         "marks": 1,
-        "sentence": "Healthy food makes our body ________ and active.",
-        "answer": "strong"
+        "sentence": "The word ________ has the long /i:/ sound.",
+        "answer": "sheep"
       },
       {
-        "id": "c3e-u4-f5",
+        "id": "c3e-u4l2-f5",
         "marks": 1,
-        "sentence": "They wash their hands with ________ and water before eating.",
-        "answer": "soap"
+        "sentence": "The words ________ and hut have the short /ʌ/ sound.",
+        "answer": "cut"
       }
     ],
     "trueFalse": [
       {
-        "id": "c3e-u4-t1",
+        "id": "c3e-u4l2-t1",
         "marks": 1,
-        "statement": "Anita dislikes mangoes and bananas.",
+        "statement": "The ten men see a sleeping tiger inside the den.",
         "isTrue": false,
-        "answer": "False (Anita likes sweet bananas and fresh mangoes.)"
+        "answer": "False (They see no tiger, but a fat red hen.)"
       },
       {
-        "id": "c3e-u4-t2",
+        "id": "c3e-u4l2-t2",
         "marks": 1,
-        "statement": "Anita drinks a glass of milk every morning.",
+        "statement": "\"Bean\" and \"feed\" have the long middle sound /i:/.",
         "isTrue": true,
         "answer": "True"
       },
       {
-        "id": "c3e-u4-t3",
+        "id": "c3e-u4l2-t3",
         "marks": 1,
-        "statement": "Healthy food makes us weak.",
+        "statement": "\"Pen\" and \"pan\" have the same middle vowel sound.",
         "isTrue": false,
-        "answer": "False (Healthy food makes us strong and active.)"
+        "answer": "False (\"Pen\" has /e/ while \"pan\" has /æ/.)"
       },
       {
-        "id": "c3e-u4-t4",
+        "id": "c3e-u4l2-t4",
         "marks": 1,
-        "statement": "Fazle and Anita wash their hands before eating.",
+        "statement": "\"Hill\" and \"pill\" share the short middle vowel sound /ɪ/.",
         "isTrue": true,
         "answer": "True"
       },
       {
-        "id": "c3e-u4-t5",
+        "id": "c3e-u4l2-t5",
         "marks": 1,
-        "statement": "Fazle likes hot ruti and mixed vegetables.",
+        "statement": "\"Cart\" and \"card\" have the middle sound /ɑː/.",
         "isTrue": true,
         "answer": "True"
       }
     ],
     "shortQuestions": [
       {
-        "id": "c3e-u4-s1",
+        "id": "c3e-u4l2-s1",
         "marks": 2,
-        "question": "What are Fazle and Anita doing in the morning?",
-        "answer": "Fazle and Anita are sitting at the table to have breakfast."
+        "question": "Write two words with the /æ/ sound and two words with /e/.",
+        "answer": "/æ/: bag, cat. /e/: pen, hen."
       },
       {
-        "id": "c3e-u4-s2",
+        "id": "c3e-u4l2-s2",
         "marks": 2,
-        "question": "What foods does Anita like?",
-        "answer": "Anita likes boiled eggs, sweet bananas, fresh mangoes and milk."
+        "question": "What did the ten men find inside the tiger’s den?",
+        "answer": "They found no tiger, only a fat red hen."
       },
       {
-        "id": "c3e-u4-s3",
+        "id": "c3e-u4l2-s3",
         "marks": 2,
-        "question": "What does Fazle like for breakfast?",
-        "answer": "Fazle likes hot ruti, mixed vegetables and a cup of tea."
+        "question": "Write four words that have the long /i:/ sound.",
+        "answer": "bean, sleep, sheep, feed."
       },
       {
-        "id": "c3e-u4-s4",
+        "id": "c3e-u4l2-s4",
         "marks": 2,
-        "question": "Why is eating healthy food important?",
-        "answer": "Healthy food makes our body strong, energetic and active."
+        "question": "Write four words that have the short /ɪ/ sound.",
+        "answer": "tin, pin, hill, pill."
       },
       {
-        "id": "c3e-u4-s5",
+        "id": "c3e-u4l2-s5",
         "marks": 2,
-        "question": "What should we do before having any meal?",
-        "answer": "We should always wash our hands thoroughly with soap and water."
+        "question": "Give two examples each for /ɑː/ and /ʌ/ sounds.",
+        "answer": "/ɑː/: cart, heart. /ʌ/: cut, hut."
       }
     ]
   },
@@ -1112,18 +1112,17 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
     "unitNumber": 4,
     "unitTitle": "Unit 4: Let's Play with Sounds and Numbers",
     "lessonId": "c3-e-u4-l6",
-    "lessonTitle": "Lesson 6: Ordinal numbers (1st–12th) & Calendar 2026",
-    "title": "The Calendar and the Twelve Months",
-    "sourceText": "A calendar shows the days, weeks and months of a year. There are twelve months in an English year. January is the first month, and December is the twelfth and last month of the year. There are three hundred and sixty-five days in a normal year. Each week has seven days. Seven months have thirty-one days, while four months have thirty days. February is a special month with twenty-eight days. The calendar helps us plan our school days and holidays.",
+    "lessonTitle": "Lesson 6: Ordinal numbers",
+    "title": "Calendar 2026 and the Twelve Months",
+    "sourceText": "Calendar 2026 shows all twelve months and the seven days of each week from Sunday to Saturday. January is the first (1st) month of the year, February is the second (2nd), March is the third (3rd), and December is the twelfth (12th) month of the year. We always use a capital letter for the first letter in the names of the months, such as February, March, and December. In Calendar 2026, February has 28 days while January, March, May, July, August, October, and December have 31 days.",
     "clues": [
-      "calendar",
       "twelve",
-      "January",
-      "December",
-      "seven",
-      "February",
-      "holidays",
+      "Saturday",
+      "first",
       "twelfth",
+      "capital",
+      "28",
+      "January",
       "months"
     ],
     "mcq": [
@@ -1142,10 +1141,10 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
       {
         "id": "c3e-u4l6-m2",
         "marks": 1,
-        "question": "Which is the first month of the year?",
+        "question": "Which is the first (1st) month of the year?",
         "options": [
-          "February",
           "January",
+          "February",
           "March",
           "December"
         ],
@@ -1154,10 +1153,10 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
       {
         "id": "c3e-u4l6-m3",
         "marks": 1,
-        "question": "Which is the last month of the year?",
+        "question": "Which is the twelfth (12th) month of the year?",
         "options": [
-          "November",
           "October",
+          "November",
           "December",
           "January"
         ],
@@ -1166,33 +1165,33 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
       {
         "id": "c3e-u4l6-m4",
         "marks": 1,
-        "question": "How many days are there in a week?",
+        "question": "Which day comes last in the Calendar 2026 weekly row (Sun to Sat)?",
         "options": [
-          "Five",
-          "Six",
-          "Seven",
-          "Eight"
+          "Sunday",
+          "Friday",
+          "Saturday",
+          "Thursday"
         ],
-        "answer": "Seven"
+        "answer": "Saturday"
       },
       {
         "id": "c3e-u4l6-m5",
         "marks": 1,
-        "question": "How many days does February usually have?",
+        "question": "How many days does February have in Calendar 2026?",
         "options": [
-          "Twenty-eight",
-          "Thirty",
-          "Thirty-one",
-          "Twenty-nine"
+          "28 days",
+          "29 days",
+          "30 days",
+          "31 days"
         ],
-        "answer": "Twenty-eight"
+        "answer": "28 days"
       }
     ],
     "fillInTheBlanks": [
       {
         "id": "c3e-u4l6-f1",
         "marks": 1,
-        "sentence": "There are ________ months in an English year.",
+        "sentence": "There are ________ months in the calendar.",
         "answer": "twelve"
       },
       {
@@ -1210,49 +1209,49 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
       {
         "id": "c3e-u4l6-f4",
         "marks": 1,
-        "sentence": "Each week has ________ days.",
-        "answer": "seven"
+        "sentence": "We use a ________ letter for the first letter of each month.",
+        "answer": "capital"
       },
       {
         "id": "c3e-u4l6-f5",
         "marks": 1,
-        "sentence": "A calendar helps us plan our school days and ________.",
-        "answer": "holidays"
+        "sentence": "In Calendar 2026, February has ________ days.",
+        "answer": "28"
       }
     ],
     "trueFalse": [
       {
         "id": "c3e-u4l6-t1",
         "marks": 1,
-        "statement": "There are ten months in a year.",
+        "statement": "January is the second month of the year.",
         "isTrue": false,
-        "answer": "False (There are twelve months in a year.)"
+        "answer": "False (January is the first month of the year.)"
       },
       {
         "id": "c3e-u4l6-t2",
         "marks": 1,
-        "statement": "January is the first month of the year.",
+        "statement": "Every month name begins with a capital letter.",
         "isTrue": true,
         "answer": "True"
       },
       {
         "id": "c3e-u4l6-t3",
         "marks": 1,
-        "statement": "A week has eight days.",
-        "isTrue": false,
-        "answer": "False (Each week has seven days.)"
-      },
-      {
-        "id": "c3e-u4l6-t4",
-        "marks": 1,
-        "statement": "December is the last month of the year.",
+        "statement": "A week on Calendar 2026 starts on Sunday and ends on Saturday.",
         "isTrue": true,
         "answer": "True"
       },
       {
+        "id": "c3e-u4l6-t4",
+        "marks": 1,
+        "statement": "December has 30 days in Calendar 2026.",
+        "isTrue": false,
+        "answer": "False (December has 31 days.)"
+      },
+      {
         "id": "c3e-u4l6-t5",
         "marks": 1,
-        "statement": "February usually has twenty-eight days.",
+        "statement": "March is the third (3rd) month of the year.",
         "isTrue": true,
         "answer": "True"
       }
@@ -1267,26 +1266,26 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
       {
         "id": "c3e-u4l6-s2",
         "marks": 2,
-        "question": "What are the first and last months of the year?",
-        "answer": "January is the first month, and December is the last month."
+        "question": "Write the ordinal numbers for one, two, and three.",
+        "answer": "First (1st), second (2nd), and third (3rd)."
       },
       {
         "id": "c3e-u4l6-s3",
         "marks": 2,
-        "question": "How many days are there in a normal year?",
-        "answer": "There are 365 days in a normal year."
+        "question": "Which letter rule applies to the names of the months?",
+        "answer": "We always use a capital letter for the first letter in the names of the months."
       },
       {
         "id": "c3e-u4l6-s4",
         "marks": 2,
-        "question": "How many days does February usually have?",
-        "answer": "February usually has twenty-eight days."
+        "question": "How many days does February have in Calendar 2026?",
+        "answer": "February has 28 days in Calendar 2026."
       },
       {
         "id": "c3e-u4l6-s5",
         "marks": 2,
-        "question": "How does a calendar help us in daily life?",
-        "answer": "A calendar helps us know dates and plan school days and holidays."
+        "question": "Which is the eleventh month and which is the twelfth month?",
+        "answer": "November is the eleventh month, and December is the twelfth month."
       }
     ]
   },
@@ -1297,146 +1296,146 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
     "unitNumber": 5,
     "unitTitle": "Unit 5: Their Days",
     "lessonId": "c3-e-u5-l1",
-    "lessonTitle": "Lesson 1: Joyful school time 1 - Porshi in Kushtia",
-    "title": "Porshi's Joyful School Time in Kushtia",
-    "sourceText": "Porshi is eight years old and reads in Class 3 at Joypur Government Primary School in Kushtia. She loves going to school every day. The school day begins with the morning assembly, national anthem and physical exercises. In the classroom, teacher divides students into small friendly groups to solve puzzles and read poems. During the break, Porshi and her friends water the flower garden in front of their school building. School is a place of great joy and learning for Porshi.",
+    "lessonTitle": "Lesson 1: Joyful school time 1",
+    "title": "Porshi's Joyful School Time at Chechua",
+    "sourceText": "Porshi lives in Kushtia. She goes to Chechua Government Primary School. She is in class three. There are some student groups in the school, and every group includes students of classes three, four and five. A teacher leads a group, while the Headteacher also leads a group and supervises others. Every Thursday, the groups clean the school by turns: Padma cleans the classroom in the 1st week, Meghna cleans the playground in the 2nd week, Jamuna cleans the wash block in the 3rd week, and Surma cleans the garden in the 4th week. They always use bins and enjoy the cleaning activities.",
     "clues": [
-      "Porshi",
-      "Joypur",
+      "Chechua",
+      "Thursday",
+      "Headteacher",
+      "Padma",
+      "Jamuna",
+      "bins",
       "Kushtia",
-      "assembly",
-      "anthem",
-      "groups",
-      "garden",
-      "learning"
+      "Surma"
     ],
     "mcq": [
       {
         "id": "c3e-u5l1-m1",
         "marks": 1,
-        "question": "Where is Joypur Government Primary School located?",
+        "question": "What is the name of Porshi’s school?",
         "options": [
-          "Dhaka",
-          "Kushtia",
-          "Rajshahi",
-          "Sylhet"
+          "Chechua Government Primary School",
+          "Mohonpur Government Primary School",
+          "Joypur Government Primary School",
+          "Fulbari Primary School"
         ],
-        "answer": "Kushtia"
+        "answer": "Chechua Government Primary School"
       },
       {
         "id": "c3e-u5l1-m2",
         "marks": 1,
-        "question": "How does the school day begin?",
+        "question": "On which day do the groups clean the school by turns?",
         "options": [
-          "With exams",
-          "With morning assembly and national anthem",
-          "With lunch break",
-          "With sports"
+          "Every Sunday",
+          "Every Tuesday",
+          "Every Thursday",
+          "Every Friday"
         ],
-        "answer": "With morning assembly and national anthem"
+        "answer": "Every Thursday"
       },
       {
         "id": "c3e-u5l1-m3",
         "marks": 1,
-        "question": "How does the teacher divide students in class?",
+        "question": "Who supervises all the student groups?",
         "options": [
-          "By height",
-          "Into small friendly groups",
-          "By roll number",
-          "Individually"
+          "The Headteacher",
+          "Only class 5 students",
+          "Parents",
+          "Guards"
         ],
-        "answer": "Into small friendly groups"
+        "answer": "The Headteacher"
       },
       {
         "id": "c3e-u5l1-m4",
         "marks": 1,
-        "question": "What do Porshi and her friends do during break?",
+        "question": "Which area does the Padma group clean in the 1st week?",
         "options": [
-          "Fight",
-          "Water the flower garden",
-          "Sleep",
-          "Leave school"
+          "Wash block",
+          "Classroom",
+          "Playground",
+          "Garden"
         ],
-        "answer": "Water the flower garden"
+        "answer": "Classroom"
       },
       {
         "id": "c3e-u5l1-m5",
         "marks": 1,
-        "question": "How does Porshi feel about her school?",
+        "question": "In which week does Jamuna group clean the wash block?",
         "options": [
-          "Bored",
-          "Fearful",
-          "Filled with great joy and learning",
-          "Angry"
+          "1st week",
+          "2nd week",
+          "3rd week",
+          "4th week"
         ],
-        "answer": "Filled with great joy and learning"
+        "answer": "3rd week"
       }
     ],
     "fillInTheBlanks": [
       {
         "id": "c3e-u5l1-f1",
         "marks": 1,
-        "sentence": "Porshi reads at ________ Government Primary School.",
-        "answer": "Joypur"
+        "sentence": "Porshi goes to ________ Government Primary School.",
+        "answer": "Chechua"
       },
       {
         "id": "c3e-u5l1-f2",
         "marks": 1,
-        "sentence": "Her school is located in ________ district.",
+        "sentence": "Porshi lives in ________.",
         "answer": "Kushtia"
       },
       {
         "id": "c3e-u5l1-f3",
         "marks": 1,
-        "sentence": "The morning assembly starts with the national ________.",
-        "answer": "anthem"
+        "sentence": "Every ________, the student groups clean the school by turns.",
+        "answer": "Thursday"
       },
       {
         "id": "c3e-u5l1-f4",
         "marks": 1,
-        "sentence": "Students work in friendly ________ to solve puzzles.",
-        "answer": "groups"
+        "sentence": "In the 3rd week, ________ group cleans the wash block.",
+        "answer": "Jamuna"
       },
       {
         "id": "c3e-u5l1-f5",
         "marks": 1,
-        "sentence": "During break, they water the flower ________.",
-        "answer": "garden"
+        "sentence": "The students always use ________ when cleaning.",
+        "answer": "bins"
       }
     ],
     "trueFalse": [
       {
         "id": "c3e-u5l1-t1",
         "marks": 1,
-        "statement": "Porshi hates going to school.",
+        "statement": "Porshi lives in Jashore.",
         "isTrue": false,
-        "answer": "False (Porshi loves going to school every day.)"
+        "answer": "False (Porshi lives in Kushtia.)"
       },
       {
         "id": "c3e-u5l1-t2",
         "marks": 1,
-        "statement": "Porshi's school is in Kushtia.",
+        "statement": "Every group includes students from classes three, four and five.",
         "isTrue": true,
         "answer": "True"
       },
       {
         "id": "c3e-u5l1-t3",
         "marks": 1,
-        "statement": "The school day begins with physical exercises.",
+        "statement": "The Headteacher supervises the student groups.",
         "isTrue": true,
         "answer": "True"
       },
       {
         "id": "c3e-u5l1-t4",
         "marks": 1,
-        "statement": "There is no flower garden in Porshi's school.",
+        "statement": "Students rarely use bins when cleaning.",
         "isTrue": false,
-        "answer": "False (There is a flower garden in front of the school.)"
+        "answer": "False (They always use bins.)"
       },
       {
         "id": "c3e-u5l1-t5",
         "marks": 1,
-        "statement": "School is a place of joy for Porshi.",
+        "statement": "Surma group cleans the garden in the 4th week.",
         "isTrue": true,
         "answer": "True"
       }
@@ -1445,32 +1444,32 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
       {
         "id": "c3e-u5l1-s1",
         "marks": 2,
-        "question": "What is the name of Porshi's school and where is it?",
-        "answer": "Her school is Joypur Government Primary School in Kushtia."
+        "question": "Where does Porshi live?",
+        "answer": "Porshi lives in Kushtia."
       },
       {
         "id": "c3e-u5l1-s2",
         "marks": 2,
-        "question": "What happens in the morning assembly?",
-        "answer": "Students sing the national anthem and do physical exercises."
+        "question": "What does Padma group clean in the 1st week?",
+        "answer": "Padma group cleans the classroom in the 1st week."
       },
       {
         "id": "c3e-u5l1-s3",
         "marks": 2,
-        "question": "How do students study in the classroom?",
-        "answer": "The teacher divides them into small friendly groups to solve puzzles."
+        "question": "Who supervises the groups of students?",
+        "answer": "The Headteacher supervises the groups of students."
       },
       {
         "id": "c3e-u5l1-s4",
         "marks": 2,
-        "question": "What do Porshi and her friends do during the break?",
-        "answer": "They water the flower garden in front of their school building."
+        "question": "When does Surma group clean the garden?",
+        "answer": "Surma group cleans the garden in the 4th week."
       },
       {
         "id": "c3e-u5l1-s5",
         "marks": 2,
-        "question": "Why does Porshi love her school?",
-        "answer": "School is a place of great joy, friendship and learning for Porshi."
+        "question": "How many classes are there in each student group?",
+        "answer": "There are three classes (classes three, four and five) in each group."
       }
     ]
   },
@@ -1481,146 +1480,146 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
     "unitNumber": 5,
     "unitTitle": "Unit 5: Their Days",
     "lessonId": "c3-e-u5-l2",
-    "lessonTitle": "Lesson 2: Inclusive education 2 - Rani in wheelchair",
-    "title": "Rani and Her Caring Friends",
-    "sourceText": "Rani and Porshi are neighbours. Rani is a special need student. Every day, she goes to school with Porshi. They are attentive in the class. Every Sunday, students change their seats, but Rani always sits in the same chair. Sometimes, teachers give lessons outside the classroom, and Rani joins those classes in a wheelchair. Rani and her friends enjoy audio and video clips and borrow story books from the school library every Thursday.",
+    "lessonTitle": "Lesson 2: Joyful school time 2",
+    "title": "Rani and Porshi at School",
+    "sourceText": "Rani and Porshi are neighbours. Rani is a special need student. Every day, she goes to school with Porshi. They are attentive in the class. Every Sunday, students change their seats. But Rani always sits in the same chair. The students follow the sitting plan in the class. Rani and her friends enjoy group work, pairwork, roleplay, and project work. Sometimes, teachers give lessons outside the classroom. Rani joins these classes in a wheelchair. They also like audio and video clips. Every Thursday, students borrow story books from the school library.",
     "clues": [
+      "neighbours",
+      "Sunday",
+      "same",
       "wheelchair",
-      "cheerful",
-      "caring",
-      "ramp",
-      "games",
-      "recitation",
-      "kind",
-      "valued"
+      "library",
+      "Thursday",
+      "audio",
+      "attentive"
     ],
     "mcq": [
       {
         "id": "c3e-u5l2-m1",
         "marks": 1,
-        "question": "What does Rani use to move around?",
+        "question": "How does Rani join lessons outside the classroom?",
         "options": [
-          "Crutches",
-          "A wheelchair",
-          "A bicycle",
-          "A walking stick"
+          "By running",
+          "In a wheelchair",
+          "On a bicycle",
+          "By bus"
         ],
-        "answer": "A wheelchair"
+        "answer": "In a wheelchair"
       },
       {
         "id": "c3e-u5l2-m2",
         "marks": 1,
-        "question": "Who helps Rani push her wheelchair into class?",
+        "question": "When do the students change their seats in class?",
         "options": [
-          "Her cousin",
-          "Her friend Porshi",
-          "The guard",
-          "A driver"
+          "Every Sunday",
+          "Every Monday",
+          "Every Wednesday",
+          "Every Thursday"
         ],
-        "answer": "Her friend Porshi"
+        "answer": "Every Sunday"
       },
       {
         "id": "c3e-u5l2-m3",
         "marks": 1,
-        "question": "How does Rani enter the classroom smoothly?",
+        "question": "Who goes to school with Rani every day?",
         "options": [
-          "Through stairs",
-          "Up the ramp",
-          "By lift",
-          "Through window"
+          "Oyshi",
+          "Her neighbour Porshi",
+          "Osman",
+          "Savana"
         ],
-        "answer": "Up the ramp"
+        "answer": "Her neighbour Porshi"
       },
       {
         "id": "c3e-u5l2-m4",
         "marks": 1,
-        "question": "What is Rani very good at?",
+        "question": "Where does Rani always sit even when seats change?",
         "options": [
-          "High jump",
-          "Recitation and storytelling",
-          "Running race",
-          "Swimming"
+          "In the same chair",
+          "Outside the room",
+          "On the floor",
+          "At the back gate"
         ],
-        "answer": "Recitation and storytelling"
+        "answer": "In the same chair"
       },
       {
         "id": "c3e-u5l2-m5",
         "marks": 1,
-        "question": "How is every child treated in Rani's school?",
+        "question": "When do students borrow story books from the school library?",
         "options": [
-          "Ignored",
-          "Valued and respected equally",
-          "Scolded",
-          "Separated"
+          "Every Sunday",
+          "Every Tuesday",
+          "Every Thursday",
+          "Every Saturday"
         ],
-        "answer": "Valued and respected equally"
+        "answer": "Every Thursday"
       }
     ],
     "fillInTheBlanks": [
       {
         "id": "c3e-u5l2-f1",
         "marks": 1,
-        "sentence": "Rani uses a ________ to move around.",
-        "answer": "wheelchair"
+        "sentence": "Rani and Porshi are ________.",
+        "answer": "neighbours"
       },
       {
         "id": "c3e-u5l2-f2",
         "marks": 1,
-        "sentence": "Her classmates are very kind and ________.",
-        "answer": "caring"
+        "sentence": "Every ________, students change their seats.",
+        "answer": "Sunday"
       },
       {
         "id": "c3e-u5l2-f3",
         "marks": 1,
-        "sentence": "Porshi helps Rani push her wheelchair up the ________.",
-        "answer": "ramp"
+        "sentence": "Rani always sits in the ________ chair.",
+        "answer": "same"
       },
       {
         "id": "c3e-u5l2-f4",
         "marks": 1,
-        "sentence": "Rani is very good at ________ and storytelling.",
-        "answer": "recitation"
+        "sentence": "Rani joins outside classes in a ________.",
+        "answer": "wheelchair"
       },
       {
         "id": "c3e-u5l2-f5",
         "marks": 1,
-        "sentence": "Every child in the school is ________ equally.",
-        "answer": "valued"
+        "sentence": "Every Thursday, students borrow story books from the school ________.",
+        "answer": "library"
       }
     ],
     "trueFalse": [
       {
         "id": "c3e-u5l2-t1",
         "marks": 1,
-        "statement": "Rani can run fast with her legs.",
-        "isTrue": false,
-        "answer": "False (Rani cannot walk with her legs; she uses a wheelchair.)"
+        "statement": "Rani and Porshi are neighbours and go to school together.",
+        "isTrue": true,
+        "answer": "True"
       },
       {
         "id": "c3e-u5l2-t2",
         "marks": 1,
-        "statement": "Rani's classmates are kind and helpful.",
-        "isTrue": true,
-        "answer": "True"
+        "statement": "Rani changes her chair every Sunday like the other students.",
+        "isTrue": false,
+        "answer": "False (Rani always sits in the same chair.)"
       },
       {
         "id": "c3e-u5l2-t3",
         "marks": 1,
-        "statement": "Rani is kept alone during games time.",
-        "isTrue": false,
-        "answer": "False (Teachers arrange games so Rani can play with everyone.)"
-      },
-      {
-        "id": "c3e-u5l2-t4",
-        "marks": 1,
-        "statement": "Rani is skilled in recitation and storytelling.",
+        "statement": "Rani joins outside classroom lessons in a wheelchair.",
         "isTrue": true,
         "answer": "True"
       },
       {
+        "id": "c3e-u5l2-t4",
+        "marks": 1,
+        "statement": "The students dislike audio and video clips in class.",
+        "isTrue": false,
+        "answer": "False (They like audio and video clips used in classes.)"
+      },
+      {
         "id": "c3e-u5l2-t5",
         "marks": 1,
-        "statement": "All children are respected equally in Rani's school.",
+        "statement": "Students borrow story books from the school library every Thursday.",
         "isTrue": true,
         "answer": "True"
       }
@@ -1629,32 +1628,32 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
       {
         "id": "c3e-u5l2-s1",
         "marks": 2,
-        "question": "Why does Rani use a wheelchair?",
-        "answer": "Rani cannot walk with her legs, so she uses a wheelchair to move."
+        "question": "Who is a special need student?",
+        "answer": "Rani is a special need student."
       },
       {
         "id": "c3e-u5l2-s2",
         "marks": 2,
-        "question": "How does Porshi help Rani in the morning?",
-        "answer": "Porshi helps push Rani's wheelchair up the ramp into the classroom."
+        "question": "How does Rani join lessons outside the classroom?",
+        "answer": "Rani joins lessons outside the classroom in a wheelchair."
       },
       {
         "id": "c3e-u5l2-s3",
         "marks": 2,
-        "question": "What does the teacher arrange during games time?",
-        "answer": "The teacher arranges special passing ball games so Rani can participate."
+        "question": "Where do the students borrow story books from every Thursday?",
+        "answer": "The students borrow story books from the school library."
       },
       {
         "id": "c3e-u5l2-s4",
         "marks": 2,
-        "question": "What skills is Rani good at?",
-        "answer": "Rani is very good at recitation and storytelling."
+        "question": "Name three class activities Rani and her friends enjoy.",
+        "answer": "They enjoy group work, pairwork, roleplay, and project work."
       },
       {
         "id": "c3e-u5l2-s5",
         "marks": 2,
-        "question": "What lesson do we learn from Rani's school?",
-        "answer": "We learn that all children should be respected, helped and included equally."
+        "question": "Who goes to school with Rani every day?",
+        "answer": "Her neighbour Porshi goes to school with Rani every day."
       }
     ]
   },
@@ -1667,144 +1666,144 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
     "lessonId": "c3-e-u5-l3",
     "lessonTitle": "Lesson 3: Osman's village life",
     "title": "Osman's Village Life",
-    "sourceText": "Osman lives in a quiet green village surrounded by paddy fields and trees. He wakes up early when the birds start singing. First, he helps his elder brother feed green grass to their cows and goats. Then he eats hot rice and lentils for breakfast and walks along the muddy village path to school. In the afternoon, Osman and his friends gather on the open green field to play ha-du-du and hide-and-seek. In the evening, he finishes his homework under the soft light of a lamp. Osman loves the fresh air and simplicity of his village.",
+    "sourceText": "Osman lives in a village. He gets up early in the morning. First, he gets ready for breakfast. Then he brushes his teeth and studies for some time. After study, he prepares for school. Osman returns home in the afternoon. Again, he studies in the evening. In the afternoon, Osman plays with his friends. Sometimes, he goes fishing in the river with his father. Every Friday, he borrows story books from the village library. In his free time, Osman goes around the village to see birds, trees, and paddy fields. Osman is proud of his village.",
     "clues": [
       "village",
-      "cows",
-      "grass",
-      "lentils",
-      "ha-du-du",
-      "homework",
-      "fresh",
-      "singing"
+      "brushes",
+      "evening",
+      "fishing",
+      "father",
+      "library",
+      "paddy",
+      "proud"
     ],
     "mcq": [
       {
         "id": "c3e-u5l3-m1",
         "marks": 1,
-        "question": "Where does Osman live?",
+        "question": "Where does Osman borrow story books from every Friday?",
         "options": [
-          "In a big town",
-          "In a quiet green village",
-          "In an apartment",
-          "Near the sea"
+          "The school",
+          "His father",
+          "The village library",
+          "The market"
         ],
-        "answer": "In a quiet green village"
+        "answer": "The village library"
       },
       {
         "id": "c3e-u5l3-m2",
         "marks": 1,
-        "question": "What does Osman do first in the morning?",
+        "question": "When does Osman study?",
         "options": [
-          "Plays video games",
-          "Feeds grass to cows and goats",
-          "Watches TV",
-          "Sleeps again"
+          "Only in the afternoon",
+          "Only in free time",
+          "In the morning and the evening",
+          "Only on Friday"
         ],
-        "answer": "Feeds grass to cows and goats"
+        "answer": "In the morning and the evening"
       },
       {
         "id": "c3e-u5l3-m3",
         "marks": 1,
-        "question": "What does Osman eat for breakfast?",
+        "question": "With whom does Osman sometimes go fishing in the river?",
         "options": [
-          "Bread and butter",
-          "Hot rice and lentils",
-          "Noodles",
-          "Burger"
+          "His brother",
+          "His uncle",
+          "His father",
+          "His teacher"
         ],
-        "answer": "Hot rice and lentils"
+        "answer": "His father"
       },
       {
         "id": "c3e-u5l3-m4",
         "marks": 1,
-        "question": "What game does Osman play in the afternoon?",
+        "question": "What does Osman see when he walks around his village in free time?",
         "options": [
-          "Cricket",
-          "Ha-du-du and hide-and-seek",
-          "Badminton",
-          "Chess"
+          "Tall skyscrapers",
+          "Birds, trees, and paddy fields",
+          "Trains and buses",
+          "Traffic lights"
         ],
-        "answer": "Ha-du-du and hide-and-seek"
+        "answer": "Birds, trees, and paddy fields"
       },
       {
         "id": "c3e-u5l3-m5",
         "marks": 1,
-        "question": "What does Osman love about his village?",
+        "question": "How does Osman feel about his village?",
         "options": [
-          "Pollution",
-          "Traffic jams",
-          "Fresh air and simplicity",
-          "Tall buildings"
+          "Bored",
+          "Upset",
+          "Proud",
+          "Angry"
         ],
-        "answer": "Fresh air and simplicity"
+        "answer": "Proud"
       }
     ],
     "fillInTheBlanks": [
       {
         "id": "c3e-u5l3-f1",
         "marks": 1,
-        "sentence": "Osman lives in a quiet green ________.",
+        "sentence": "Osman lives in a ________.",
         "answer": "village"
       },
       {
         "id": "c3e-u5l3-f2",
         "marks": 1,
-        "sentence": "He feeds green ________ to their cows and goats.",
-        "answer": "grass"
+        "sentence": "Sometimes, he goes ________ in the river with his father.",
+        "answer": "fishing"
       },
       {
         "id": "c3e-u5l3-f3",
         "marks": 1,
-        "sentence": "He eats hot rice and ________ for breakfast.",
-        "answer": "lentils"
+        "sentence": "Every Friday, he borrows story books from the village ________.",
+        "answer": "library"
       },
       {
         "id": "c3e-u5l3-f4",
         "marks": 1,
-        "sentence": "In the afternoon, they play ________ on the green field.",
-        "answer": "ha-du-du"
+        "sentence": "Again, he studies in the ________.",
+        "answer": "evening"
       },
       {
         "id": "c3e-u5l3-f5",
         "marks": 1,
-        "sentence": "Osman loves the ________ air of his village.",
-        "answer": "fresh"
+        "sentence": "Osman is ________ of his village.",
+        "answer": "proud"
       }
     ],
     "trueFalse": [
       {
         "id": "c3e-u5l3-t1",
         "marks": 1,
-        "statement": "Osman lives in a crowded city.",
+        "statement": "Osman gets up late in the afternoon.",
         "isTrue": false,
-        "answer": "False (Osman lives in a quiet green village.)"
+        "answer": "False (He gets up early in the morning.)"
       },
       {
         "id": "c3e-u5l3-t2",
         "marks": 1,
-        "statement": "Osman feeds the domestic animals in the morning.",
+        "statement": "Osman goes fishing in the river with his father sometimes.",
         "isTrue": true,
         "answer": "True"
       },
       {
         "id": "c3e-u5l3-t3",
         "marks": 1,
-        "statement": "Osman walks to school along a village path.",
+        "statement": "Every Friday, Osman borrows story books from the village library.",
         "isTrue": true,
         "answer": "True"
       },
       {
         "id": "c3e-u5l3-t4",
         "marks": 1,
-        "statement": "Osman plays video games in the afternoon.",
+        "statement": "Osman plays with his friends in the morning before breakfast.",
         "isTrue": false,
-        "answer": "False (He plays ha-du-du and hide-and-seek outside.)"
+        "answer": "False (He plays with his friends in the afternoon.)"
       },
       {
         "id": "c3e-u5l3-t5",
         "marks": 1,
-        "statement": "Osman finishes his homework in the evening.",
+        "statement": "Osman is proud of his village.",
         "isTrue": true,
         "answer": "True"
       }
@@ -1814,31 +1813,31 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
         "id": "c3e-u5l3-s1",
         "marks": 2,
         "question": "Where does Osman live?",
-        "answer": "Osman lives in a quiet green village surrounded by paddy fields."
+        "answer": "Osman lives in a village."
       },
       {
         "id": "c3e-u5l3-s2",
         "marks": 2,
-        "question": "How does Osman help his elder brother in the morning?",
-        "answer": "He helps feed green grass to their cows and goats."
+        "question": "What does Osman do in the early morning?",
+        "answer": "He gets up early, gets ready for breakfast, brushes his teeth, and studies before preparing for school."
       },
       {
         "id": "c3e-u5l3-s3",
         "marks": 2,
-        "question": "What does Osman have for breakfast?",
-        "answer": "Osman eats hot rice and lentils for breakfast."
+        "question": "Who does Osman go fishing with in the river?",
+        "answer": "Sometimes he goes fishing in the river with his father."
       },
       {
         "id": "c3e-u5l3-s4",
         "marks": 2,
-        "question": "What games does Osman play in the afternoon?",
-        "answer": "He plays ha-du-du and hide-and-seek with friends on the open field."
+        "question": "Where does Osman borrow story books from every Friday?",
+        "answer": "He borrows story books from the village library every Friday."
       },
       {
         "id": "c3e-u5l3-s5",
         "marks": 2,
-        "question": "Why does Osman love his village life?",
-        "answer": "He loves the fresh air, green nature and peaceful simplicity."
+        "question": "What does Osman see in his free time around the village?",
+        "answer": "He sees birds, trees, and paddy fields around the village."
       }
     ]
   },
@@ -1849,180 +1848,180 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
     "unitNumber": 5,
     "unitTitle": "Unit 5: Their Days",
     "lessonId": "c3-e-u5-l4",
-    "lessonTitle": "Lesson 4: Oyshi's city life - Rooftop garden & Mobile library",
-    "title": "Oyshi's City Life and Rooftop Garden",
-    "sourceText": "Oyshi lives with her parents in a sixth-floor apartment in Dhaka city. Although there are no big open fields near her home, Oyshi has a wonderful rooftop garden. She and her father grow red tomatoes, green chilies, coriander and marigold flowers in clay pots. Every Friday afternoon, a colourful mobile library bus arrives near their apartment building. Oyshi eagerly runs to the bus to return her old book and borrow new illustrated fairy tales and science books. Oyshi enjoys her lively city life very much.",
+    "lessonTitle": "Lesson 4: Oyshi's city life",
+    "title": "Oyshi's City Life",
+    "sourceText": "Oyshi and her family live in a city. Oyshi goes to school with her father. After school, she returns home with her mother. They always use the zebra crossing and foot overbridge. Oyshi plays with her brother in the afternoon. They have a beautiful rooftop garden. Oyshi helps her parents with gardening and waters the plants. She likes to live in a green city. Every Friday and Saturday, Oyshi attends an art class at 'Bangladesh Shishu Academy'. She borrows story books from the 'Mobile Library of Bishwo Shahitto Kendro' on Wednesday. Oyshi loves her city very much.",
     "clues": [
-      "apartment",
+      "city",
+      "father",
+      "zebra",
       "rooftop",
-      "garden",
-      "tomatoes",
-      "mobile",
-      "library",
-      "fairy",
-      "Friday"
+      "Saturday",
+      "Wednesday",
+      "brother",
+      "plants"
     ],
     "mcq": [
       {
         "id": "c3e-u5l4-m1",
         "marks": 1,
-        "question": "Where does Oyshi live?",
+        "question": "With whom does Oyshi go to school?",
         "options": [
-          "In Kushtia",
-          "In Dhaka city",
-          "In Bandarban",
-          "In Sylhet"
+          "Her father",
+          "Her brother",
+          "Her mother",
+          "Her uncle"
         ],
-        "answer": "In Dhaka city"
+        "answer": "Her father"
       },
       {
         "id": "c3e-u5l4-m2",
         "marks": 1,
-        "question": "Which floor of the apartment does Oyshi live on?",
+        "question": "How many days a week does Oyshi attend the art class at Bangladesh Shishu Academy?",
         "options": [
-          "Second floor",
-          "Fourth floor",
-          "Sixth floor",
-          "Eighth floor"
+          "One day",
+          "Two days",
+          "Three days",
+          "Four days"
         ],
-        "answer": "Sixth floor"
+        "answer": "Two days"
       },
       {
         "id": "c3e-u5l4-m3",
         "marks": 1,
-        "question": "Where is Oyshi's garden located?",
+        "question": "On which day does Oyshi borrow story books from the Mobile Library?",
         "options": [
-          "In a park",
-          "On the rooftop",
-          "Inside balcony",
-          "On the street"
+          "Sunday",
+          "Tuesday",
+          "Wednesday",
+          "Friday"
         ],
-        "answer": "On the rooftop"
+        "answer": "Wednesday"
       },
       {
         "id": "c3e-u5l4-m4",
         "marks": 1,
-        "question": "What plants grow in Oyshi's rooftop garden?",
+        "question": "What do Oyshi and her parents use to cross busy city roads safely?",
         "options": [
-          "Mango trees",
-          "Tomatoes, chilies and marigolds",
-          "Jackfruit trees",
-          "Pineapples"
+          "Zebra crossing and foot overbridge",
+          "Wooden boat",
+          "Rope bridge",
+          "School bus only"
         ],
-        "answer": "Tomatoes, chilies and marigolds"
+        "answer": "Zebra crossing and foot overbridge"
       },
       {
         "id": "c3e-u5l4-m5",
         "marks": 1,
-        "question": "When does the mobile library bus arrive?",
+        "question": "A \"green city\" is a city where we find more ____.",
         "options": [
-          "Every Monday",
-          "Every Friday afternoon",
-          "Every Sunday",
-          "At night"
+          "shops",
+          "trees",
+          "factories",
+          "cars"
         ],
-        "answer": "Every Friday afternoon"
+        "answer": "trees"
       }
     ],
     "fillInTheBlanks": [
       {
         "id": "c3e-u5l4-f1",
         "marks": 1,
-        "sentence": "Oyshi lives in a sixth-floor ________ in Dhaka.",
-        "answer": "apartment"
+        "sentence": "Oyshi and her family live in a ________.",
+        "answer": "city"
       },
       {
         "id": "c3e-u5l4-f2",
         "marks": 1,
-        "sentence": "Oyshi has a wonderful ________ garden.",
-        "answer": "rooftop"
+        "sentence": "They always use the ________ crossing and foot overbridge.",
+        "answer": "zebra"
       },
       {
         "id": "c3e-u5l4-f3",
         "marks": 1,
-        "sentence": "She grows red ________ and green chilies in clay pots.",
-        "answer": "tomatoes"
+        "sentence": "They have a beautiful ________ garden.",
+        "answer": "rooftop"
       },
       {
         "id": "c3e-u5l4-f4",
         "marks": 1,
-        "sentence": "A colourful ________ library bus arrives every Friday.",
-        "answer": "mobile"
+        "sentence": "Every Friday and ________, Oyshi attends an art class.",
+        "answer": "Saturday"
       },
       {
         "id": "c3e-u5l4-f5",
         "marks": 1,
-        "sentence": "Oyshi loves borrowing illustrated ________ tales.",
-        "answer": "fairy"
+        "sentence": "She borrows story books from the Mobile Library on ________.",
+        "answer": "Wednesday"
       }
     ],
     "trueFalse": [
       {
         "id": "c3e-u5l4-t1",
         "marks": 1,
-        "statement": "Oyshi lives in a village.",
+        "statement": "Oyshi lives in a remote village.",
         "isTrue": false,
-        "answer": "False (Oyshi lives in an apartment in Dhaka city.)"
+        "answer": "False (Oyshi and her family live in a city.)"
       },
       {
         "id": "c3e-u5l4-t2",
         "marks": 1,
-        "statement": "Oyshi grows tomatoes and chilies in clay pots.",
+        "statement": "Oyshi waters the plants in their rooftop garden.",
         "isTrue": true,
         "answer": "True"
       },
       {
         "id": "c3e-u5l4-t3",
         "marks": 1,
-        "statement": "A mobile library bus visits on Friday afternoons.",
+        "statement": "Oyshi attends her art class at Bangladesh Shishu Academy on Friday and Saturday.",
         "isTrue": true,
         "answer": "True"
       },
       {
         "id": "c3e-u5l4-t4",
         "marks": 1,
-        "statement": "Oyshi dislikes reading books.",
+        "statement": "She borrows story books from the Mobile Library on Friday.",
         "isTrue": false,
-        "answer": "False (Oyshi eagerly borrows fairy tales and science books.)"
+        "answer": "False (She borrows books on Wednesday.)"
       },
       {
         "id": "c3e-u5l4-t5",
         "marks": 1,
-        "statement": "Oyshi's garden is on the ground.",
-        "isTrue": false,
-        "answer": "False (Her garden is on the rooftop.)"
+        "statement": "Oyshi loves her city very much.",
+        "isTrue": true,
+        "answer": "True"
       }
     ],
     "shortQuestions": [
       {
         "id": "c3e-u5l4-s1",
         "marks": 2,
-        "question": "Where does Oyshi live?",
-        "answer": "Oyshi lives in a sixth-floor apartment in Dhaka city."
+        "question": "Where does Oyshi live and with whom does she return from school?",
+        "answer": "Oyshi lives in a city and returns from school with her mother."
       },
       {
         "id": "c3e-u5l4-s2",
         "marks": 2,
-        "question": "Where is Oyshi's garden and what grows there?",
-        "answer": "Her garden is on the rooftop, growing tomatoes, chilies and flowers in pots."
+        "question": "What does she use to cross the road safely?",
+        "answer": "She always uses the zebra crossing and foot overbridge."
       },
       {
         "id": "c3e-u5l4-s3",
         "marks": 2,
-        "question": "Who helps Oyshi care for the rooftop garden?",
-        "answer": "Oyshi's father helps her care for the rooftop garden."
+        "question": "How does Oyshi help her parents at home?",
+        "answer": "She helps her parents with gardening and waters the plants in their rooftop garden."
       },
       {
         "id": "c3e-u5l4-s4",
         "marks": 2,
-        "question": "What arrives near her apartment on Friday afternoon?",
-        "answer": "A colourful mobile library bus arrives near her apartment."
+        "question": "Where and when does she attend her art class?",
+        "answer": "She attends an art class at 'Bangladesh Shishu Academy' every Friday and Saturday."
       },
       {
         "id": "c3e-u5l4-s5",
         "marks": 2,
-        "question": "What kinds of books does Oyshi borrow?",
-        "answer": "Oyshi borrows illustrated fairy tales and interesting science books."
+        "question": "When does Oyshi borrow story books from the Mobile Library?",
+        "answer": "She borrows story books from the 'Mobile Library of Bishwo Shahitto Kendro' on Wednesday."
       }
     ]
   },
@@ -2033,146 +2032,146 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
     "unitNumber": 6,
     "unitTitle": "Unit 6: Cleanliness",
     "lessonId": "c3-e-u6-l1",
-    "lessonTitle": "Lesson 1: Good habits - Nusair's cleanliness routine",
-    "title": "Nusair's Cleanliness and Daily Hygiene",
-    "sourceText": "Nusair is a neat and healthy boy who studies in Class 3. He strictly follows good cleanliness habits every single day. He brushes his teeth twice a day—once after waking up in the morning and once before going to bed at night. He takes a refreshing bath daily with clean water and toilet soap. Every Friday, he trims his fingernails and toenails so that dirt cannot enter his mouth. He always wears clean and ironed school uniform. Because of his clean habits, Nusair rarely falls ill.",
+    "lessonTitle": "Lesson 1: Good habits",
+    "title": "Nusair's Cleanliness Habit",
+    "sourceText": "Little boy Nusair loves to play with his friends. He enjoys playing in the field. Sometimes, he comes back home with dirty clothes and shoes. Nusair’s mother is Jesmin Akter. One day she notices some dirt under Nusair’s fingernails. She tells him, \"There are germs in the dirt. Don’t touch your mouth, nose or eyes with dirty hands. Dirt can make you sick. So, wash your hands properly to clean the germs.\" Nusair does not know how to wash his hands properly. His mother shows him how to clean hands with soap and water and tells him, \"Always wash your hands before eating and after playing.\" From that day Nusair never forgets to wash his hands regularly.",
     "clues": [
-      "cleanliness",
-      "brushes",
-      "twice",
-      "bath",
+      "friends",
+      "Jesmin",
+      "fingernails",
+      "germs",
+      "sick",
       "soap",
-      "trims",
-      "uniform",
-      "healthy"
+      "eating",
+      "regularly"
     ],
     "mcq": [
       {
         "id": "c3e-u6l1-m1",
         "marks": 1,
-        "question": "How many times does Nusair brush his teeth daily?",
+        "question": "Where does Nusair enjoy playing with his friends?",
         "options": [
-          "Once",
-          "Twice a day",
-          "Three times",
-          "Once a week"
+          "In the kitchen",
+          "In the field",
+          "Inside a bus",
+          "On a boat"
         ],
-        "answer": "Twice a day"
+        "answer": "In the field"
       },
       {
         "id": "c3e-u6l1-m2",
         "marks": 1,
-        "question": "When does Nusair brush his teeth at night?",
+        "question": "Who is Jesmin Akter?",
         "options": [
-          "Before dinner",
-          "Before going to bed",
-          "At midnight",
-          "Never"
+          "Nusair's sister",
+          "Nusair's teacher",
+          "Nusair's mother",
+          "Nusair's doctor"
         ],
-        "answer": "Before going to bed"
+        "answer": "Nusair's mother"
       },
       {
         "id": "c3e-u6l1-m3",
         "marks": 1,
-        "question": "When does Nusair trim his nails?",
+        "question": "Where does Jesmin Akter notice dirt on Nusair?",
         "options": [
-          "Every Monday",
-          "Every Friday",
-          "Every Sunday",
-          "Once a month"
+          "In his hair",
+          "Under his fingernails",
+          "On his ears",
+          "Inside his pocket"
         ],
-        "answer": "Every Friday"
+        "answer": "Under his fingernails"
       },
       {
         "id": "c3e-u6l1-m4",
         "marks": 1,
-        "question": "Why does Nusair trim his nails regularly?",
+        "question": "What does Jesmin Akter tell Nusair not to touch with dirty hands?",
         "options": [
-          "To look tall",
-          "So that dirt cannot enter his mouth",
-          "To paint them",
-          "For fun"
+          "Mouth, nose or eyes",
+          "Shoes and clothes",
+          "Books and pencils",
+          "Football and bat"
         ],
-        "answer": "So that dirt cannot enter his mouth"
+        "answer": "Mouth, nose or eyes"
       },
       {
         "id": "c3e-u6l1-m5",
         "marks": 1,
-        "question": "What kind of uniform does Nusair wear?",
+        "question": "What makes Nusair healthy from that day?",
         "options": [
-          "Dirty and torn",
-          "Clean and ironed",
-          "Wet uniform",
-          "Party clothes"
+          "Never going outside",
+          "Washing his hands regularly with soap and water",
+          "Playing in mud all day",
+          "Skipping meals"
         ],
-        "answer": "Clean and ironed"
+        "answer": "Washing his hands regularly with soap and water"
       }
     ],
     "fillInTheBlanks": [
       {
         "id": "c3e-u6l1-f1",
         "marks": 1,
-        "sentence": "Nusair is a neat and ________ boy of Class 3.",
-        "answer": "healthy"
+        "sentence": "Nusair’s mother is ________ Akter.",
+        "answer": "Jesmin"
       },
       {
         "id": "c3e-u6l1-f2",
         "marks": 1,
-        "sentence": "He ________ his teeth twice every day.",
-        "answer": "brushes"
+        "sentence": "She notices dirt under Nusair’s ________.",
+        "answer": "fingernails"
       },
       {
         "id": "c3e-u6l1-f3",
         "marks": 1,
-        "sentence": "He takes a daily bath with water and ________.",
-        "answer": "soap"
+        "sentence": "There are harmful ________ in the dirt.",
+        "answer": "germs"
       },
       {
         "id": "c3e-u6l1-f4",
         "marks": 1,
-        "sentence": "Every Friday, Nusair ________ his nails.",
-        "answer": "trims"
+        "sentence": "Dirt can make us ________.",
+        "answer": "sick"
       },
       {
         "id": "c3e-u6l1-f5",
         "marks": 1,
-        "sentence": "Nusair wears a clean school ________.",
-        "answer": "uniform"
+        "sentence": "His mother shows him how to wash hands with ________ and water.",
+        "answer": "soap"
       }
     ],
     "trueFalse": [
       {
         "id": "c3e-u6l1-t1",
         "marks": 1,
-        "statement": "Nusair brushes his teeth once a week.",
+        "statement": "Nusair loves to play alone.",
         "isTrue": false,
-        "answer": "False (He brushes his teeth twice a day.)"
+        "answer": "False (Nusair loves to play with his friends.)"
       },
       {
         "id": "c3e-u6l1-t2",
         "marks": 1,
-        "statement": "Nusair takes a bath daily with soap and clean water.",
-        "isTrue": true,
-        "answer": "True"
+        "statement": "Nusair first notices the dirt under his fingernails himself.",
+        "isTrue": false,
+        "answer": "False (His mother Jesmin Akter notices it.)"
       },
       {
         "id": "c3e-u6l1-t3",
         "marks": 1,
-        "statement": "Long nails can store dangerous dirt.",
+        "statement": "Germs are found in dirt.",
         "isTrue": true,
         "answer": "True"
       },
       {
         "id": "c3e-u6l1-t4",
         "marks": 1,
-        "statement": "Nusair falls sick very often.",
+        "statement": "Before his mother showed him, Nusair already knew how to wash hands properly.",
         "isTrue": false,
-        "answer": "False (Because of his clean habits, he rarely falls ill.)"
+        "answer": "False (Nusair did not know how to wash hands properly at first.)"
       },
       {
         "id": "c3e-u6l1-t5",
         "marks": 1,
-        "statement": "He wears clean and ironed clothes.",
+        "statement": "Nusair follows what his mother says and stays healthy.",
         "isTrue": true,
         "answer": "True"
       }
@@ -2181,32 +2180,32 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
       {
         "id": "c3e-u6l1-s1",
         "marks": 2,
-        "question": "How often does Nusair brush his teeth?",
-        "answer": "Nusair brushes his teeth twice a day—in the morning and before bed."
+        "question": "How does Nusair look sometimes when he comes back home from playing?",
+        "answer": "Sometimes he comes back home with dirty clothes and shoes."
       },
       {
         "id": "c3e-u6l1-s2",
         "marks": 2,
-        "question": "Why does Nusair trim his nails every Friday?",
-        "answer": "He trims his nails so that dirt and germs cannot enter his mouth."
+        "question": "Who notices dirt under Nusair’s fingernails?",
+        "answer": "His mother Jesmin Akter notices dirt under his fingernails."
       },
       {
         "id": "c3e-u6l1-s3",
         "marks": 2,
-        "question": "What does Nusair use for his daily bath?",
-        "answer": "Nusair takes a bath daily with clean water and toilet soap."
+        "question": "Why should we wash our hands properly?",
+        "answer": "We need to wash hands properly to clean the germs so that dirt cannot make us sick."
       },
       {
         "id": "c3e-u6l1-s4",
         "marks": 2,
-        "question": "What kind of uniform does he wear to school?",
-        "answer": "He always wears a clean and ironed school uniform."
+        "question": "What advice does Jesmin Akter give to Nusair?",
+        "answer": "She advises him not to touch his mouth, nose or eyes with dirty hands and to wash hands before eating and after playing."
       },
       {
         "id": "c3e-u6l1-s5",
         "marks": 2,
-        "question": "What is the benefit of Nusair's good habits?",
-        "answer": "Because of his cleanliness habits, Nusair stays healthy and rarely falls ill."
+        "question": "What good habit keeps Nusair healthy?",
+        "answer": "Washing his hands regularly with soap and water keeps Nusair healthy."
       }
     ]
   },
@@ -2217,77 +2216,77 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
     "unitNumber": 6,
     "unitTitle": "Unit 6: Cleanliness",
     "lessonId": "c3-e-u6-l2",
-    "lessonTitle": "Lesson 2: Steps of washing hands - 6 standard steps",
-    "title": "Six Steps of Washing Hands",
-    "sourceText": "Washing hands properly is the best way to prevent germs and diseases. Doctors recommend six steps to wash our hands. First, wet your hands with clean running water and apply soap. Second, rub your palms together. Third, rub the back of both hands. Fourth, clean between your fingers. Fifth, rub around your thumbs. Sixth, rub your fingertips on the palms and wash your wrists. Rinse thoroughly with water and dry with a clean towel. We must always wash our hands before eating, after using the toilet, and after coughing, sneezing or touching pets.",
+    "lessonTitle": "Lesson 2: Steps of washing hands",
+    "title": "Proper Steps of Washing Hands",
+    "sourceText": "Dirty hands can spread germs. So, washing hands is important and is the best way to prevent germs. Follow these steps to wash your hands properly: 1. Open the tap and wet your hands with clean water. 2. Turn the tap off. 3. Apply soap on your hands. 4. Rub your hands for at least 20 seconds. 5. Clean the back of your hands, between fingers and under the nails. 6. Open the tap and rinse your hands well with clean water. 7. Turn the tap off again. 8. Wipe your hands with a clean towel. We must also wash hands before and after eating food, after using the toilet, after sneezing, and after touching garbage or pets.",
     "clues": [
       "germs",
-      "six",
+      "water",
       "soap",
-      "palms",
-      "fingers",
-      "thumbs",
-      "wrists",
+      "20",
+      "nails",
+      "rinse",
+      "towel",
       "toilet"
     ],
     "mcq": [
       {
         "id": "c3e-u6l2-m1",
         "marks": 1,
-        "question": "How many steps of washing hands do doctors recommend?",
+        "question": "What is the best way to prevent germs?",
         "options": [
-          "Three",
-          "Four",
-          "Five",
-          "Six"
+          "Keeping dirt",
+          "Washing hands properly",
+          "Running fast",
+          "Wiping hands on uniform"
         ],
-        "answer": "Six"
+        "answer": "Washing hands properly"
       },
       {
         "id": "c3e-u6l2-m2",
         "marks": 1,
-        "question": "What should you apply after wetting hands?",
+        "question": "How long should you rub your hands with soap?",
         "options": [
-          "Oil",
-          "Soap",
-          "Mud",
-          "Powder"
+          "At least 2 seconds",
+          "At least 5 seconds",
+          "At least 20 seconds",
+          "For 5 minutes"
         ],
-        "answer": "Soap"
+        "answer": "At least 20 seconds"
       },
       {
         "id": "c3e-u6l2-m3",
         "marks": 1,
-        "question": "Why should we wash our hands properly?",
+        "question": "What should you do after wetting your hands and before rubbing soap?",
         "options": [
-          "To waste water",
-          "To prevent germs and diseases",
-          "To get cold",
-          "To waste soap"
+          "Turn the tap off",
+          "Break the tap",
+          "Leave the water running",
+          "Touch garbage"
         ],
-        "answer": "To prevent germs and diseases"
+        "answer": "Turn the tap off"
       },
       {
         "id": "c3e-u6l2-m4",
         "marks": 1,
-        "question": "When MUST we wash our hands?",
+        "question": "Which areas must you clean while rubbing soap?",
         "options": [
-          "Before eating and after using the toilet",
-          "Only on birthdays",
-          "Only in summer",
-          "Never"
+          "Only palms",
+          "Back of hands, between fingers, and under nails",
+          "Only fingertips",
+          "Shoes only"
         ],
-        "answer": "Before eating and after using the toilet"
+        "answer": "Back of hands, between fingers, and under nails"
       },
       {
         "id": "c3e-u6l2-m5",
         "marks": 1,
-        "question": "What should we dry our hands with?",
+        "question": "What should you use to wipe your hands after rinsing?",
         "options": [
-          "Shirt",
-          "Dirty cloth",
+          "A dirty cloth",
           "A clean towel",
-          "Hair"
+          "Paper garbage",
+          "Muddy hands"
         ],
         "answer": "A clean towel"
       }
@@ -2296,67 +2295,67 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
       {
         "id": "c3e-u6l2-f1",
         "marks": 1,
-        "sentence": "Washing hands prevents harmful ________ and diseases.",
+        "sentence": "Dirty hands can spread harmful ________.",
         "answer": "germs"
       },
       {
         "id": "c3e-u6l2-f2",
         "marks": 1,
-        "sentence": "Doctors recommend ________ standard steps of handwashing.",
-        "answer": "six"
+        "sentence": "Rub your hands with soap for at least ________ seconds.",
+        "answer": "20"
       },
       {
         "id": "c3e-u6l2-f3",
         "marks": 1,
-        "sentence": "Rub your ________ together with soap.",
-        "answer": "palms"
+        "sentence": "Clean the back of your hands, fingers and under the ________.",
+        "answer": "nails"
       },
       {
         "id": "c3e-u6l2-f4",
         "marks": 1,
-        "sentence": "Clean between your ________ and around your thumbs.",
-        "answer": "fingers"
+        "sentence": "________ your hands well with clean water.",
+        "answer": "Rinse"
       },
       {
         "id": "c3e-u6l2-f5",
         "marks": 1,
-        "sentence": "Always wash your hands after using the ________.",
-        "answer": "toilet"
+        "sentence": "Wipe your hands with a clean ________.",
+        "answer": "towel"
       }
     ],
     "trueFalse": [
       {
         "id": "c3e-u6l2-t1",
         "marks": 1,
-        "statement": "We should only wash hands with water without soap.",
-        "isTrue": false,
-        "answer": "False (We must use soap and water to kill germs.)"
-      },
-      {
-        "id": "c3e-u6l2-t2",
-        "marks": 1,
-        "statement": "Washing hands protects us from diseases.",
+        "statement": "Dirt spreads germs from dirty hands.",
         "isTrue": true,
         "answer": "True"
       },
       {
+        "id": "c3e-u6l2-t2",
+        "marks": 1,
+        "statement": "Washing hands cannot prevent germs.",
+        "isTrue": false,
+        "answer": "False (Washing hands is the best way to prevent germs.)"
+      },
+      {
         "id": "c3e-u6l2-t3",
         "marks": 1,
-        "statement": "We should clean between our fingers and thumbs.",
+        "statement": "Turn the tap off while rubbing your hands with soap.",
         "isTrue": true,
         "answer": "True"
       },
       {
         "id": "c3e-u6l2-t4",
         "marks": 1,
-        "statement": "There is no need to wash hands after touching pets.",
+        "statement": "Cleaning the back of the hands is not important.",
         "isTrue": false,
-        "answer": "False (We must wash hands after touching animals or pets.)"
+        "answer": "False (We must clean the back of hands, between fingers, and under nails.)"
       },
       {
         "id": "c3e-u6l2-t5",
         "marks": 1,
-        "statement": "We should dry our hands with a clean towel.",
+        "statement": "We must wash our hands after using the toilet and touching garbage.",
         "isTrue": true,
         "answer": "True"
       }
@@ -2365,32 +2364,32 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
       {
         "id": "c3e-u6l2-s1",
         "marks": 2,
-        "question": "Why is handwashing important for students?",
-        "answer": "Handwashing kills germs and protects students from dangerous diseases."
+        "question": "How can we prevent germs on our hands?",
+        "answer": "We can prevent germs by washing our hands properly with clean water and soap."
       },
       {
         "id": "c3e-u6l2-s2",
         "marks": 2,
-        "question": "How many steps are recommended for washing hands?",
-        "answer": "Doctors recommend six standard steps for washing hands thoroughly."
+        "question": "Which things do you need to wash and dry hands?",
+        "answer": "We need clean water, soap, and a clean towel."
       },
       {
         "id": "c3e-u6l2-s3",
         "marks": 2,
-        "question": "Name two areas of hands we must clean with soap.",
-        "answer": "We must clean between fingers, thumbs, wrists and palms."
+        "question": "Which parts of your hands should you clean properly?",
+        "answer": "We should clean palms, the back of hands, between fingers, and under the nails."
       },
       {
         "id": "c3e-u6l2-s4",
         "marks": 2,
-        "question": "Mention two times when we must wash our hands.",
-        "answer": "We must wash hands before eating meals and after using the toilet."
+        "question": "How long should we rub our hands with soap?",
+        "answer": "We should rub our hands with soap for at least 20 seconds."
       },
       {
         "id": "c3e-u6l2-s5",
         "marks": 2,
-        "question": "What should you do after rinsing your hands?",
-        "answer": "We should dry our hands completely with a clean towel."
+        "question": "Name three occasions when we must wash our hands.",
+        "answer": "Before eating food, after using the toilet, and after touching a pet or garbage."
       }
     ]
   },
@@ -2401,146 +2400,146 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
     "unitNumber": 7,
     "unitTitle": "Unit 7: Save Our Water",
     "lessonId": "c3-e-u7-l1",
-    "lessonTitle": "Lesson 1: Water pollution - Shihab & Kaniz at the village pond",
-    "title": "Shihab and Kaniz at the Village Pond",
-    "sourceText": "One sunny afternoon, Shihab and Kaniz went to visit their village pond. They were saddened to see that the water looked murky and dirty. People were throwing empty plastic packets, bottles and kitchen garbage into the water. Nearby, some villagers were bathing cattle and washing greasy clothes. Shihab told Kaniz that polluted water spreads cholera, typhoid and diarrhea. They decided to talk to the village school headteacher and arrange a student rally to stop water pollution and protect their village pond.",
+    "lessonTitle": "Lesson 1: Water pollution",
+    "title": "Shihab and Kaniz at the River",
+    "sourceText": "Shihab and Kaniz are walking to school along the river. At one place, they stop to see something. Some people are bathing in the river. Some are washing their clothes. A man throws some rubbish into the river. Shihab and Kaniz become upset. They request the man, \"Please, don’t throw the rubbish into the river. It pollutes the water.\" Shihab and Kaniz also see some polythene bags, plastic bottles and some other things floating on the river. Shihab explains that sometimes fish get caught into polythene bags, putting them in danger. They decide we must keep water clean.",
     "clues": [
-      "pond",
-      "murky",
+      "river",
+      "clothes",
+      "rubbish",
+      "upset",
+      "polythene",
       "plastic",
-      "garbage",
-      "polluted",
-      "diseases",
-      "headteacher",
-      "protect"
+      "danger",
+      "clean"
     ],
     "mcq": [
       {
         "id": "c3e-u7l1-m1",
         "marks": 1,
-        "question": "Where did Shihab and Kaniz go one sunny afternoon?",
+        "question": "Where are Shihab and Kaniz walking along on their way to school?",
         "options": [
-          "To the cinema",
-          "To the village pond",
-          "To the market",
-          "To the sea"
+          "Along the railway",
+          "Along the river",
+          "Inside the market",
+          "Across the hill"
         ],
-        "answer": "To the village pond"
+        "answer": "Along the river"
       },
       {
         "id": "c3e-u7l1-m2",
         "marks": 1,
-        "question": "How did the pond water look?",
+        "question": "Why do Shihab and Kaniz become upset?",
         "options": [
-          "Clear and sparkling",
-          "Murky and dirty",
-          "Blue and cold",
-          "Frozen"
+          "They miss the bus",
+          "A man throws rubbish into the river",
+          "It starts raining heavily",
+          "They lose their book"
         ],
-        "answer": "Murky and dirty"
+        "answer": "A man throws rubbish into the river"
       },
       {
         "id": "c3e-u7l1-m3",
         "marks": 1,
-        "question": "What were people throwing into the pond?",
+        "question": "What objects do they see floating on the river?",
         "options": [
-          "Fish feed",
-          "Plastic packets, bottles and garbage",
-          "Coins",
-          "Flowers"
+          "Polythene bags and plastic bottles",
+          "Wooden toys and paper kites",
+          "Red flowers and leaves",
+          "Footballs and cricket bats"
         ],
-        "answer": "Plastic packets, bottles and garbage"
+        "answer": "Polythene bags and plastic bottles"
       },
       {
         "id": "c3e-u7l1-m4",
         "marks": 1,
-        "question": "What diseases are spread by polluted water?",
+        "question": "How do fish get put in danger in the polluted river?",
         "options": [
-          "Headache",
-          "Cholera, typhoid and diarrhea",
-          "Broken leg",
-          "Toothache"
+          "They swim too fast",
+          "They get caught into polythene bags",
+          "They jump onto trees",
+          "People give them clean food"
         ],
-        "answer": "Cholera, typhoid and diarrhea"
+        "answer": "They get caught into polythene bags"
       },
       {
         "id": "c3e-u7l1-m5",
         "marks": 1,
-        "question": "Who did Shihab and Kaniz decide to talk to?",
+        "question": "What do Shihab and Kaniz tell their classmates at school?",
         "options": [
-          "The village headteacher",
-          "A shopkeeper",
-          "A farmer",
-          "The police"
+          "How to pollute water",
+          "How to keep the water clean and safe",
+          "To throw bottles into ponds",
+          "To stop going to school"
         ],
-        "answer": "The village headteacher"
+        "answer": "How to keep the water clean and safe"
       }
     ],
     "fillInTheBlanks": [
       {
         "id": "c3e-u7l1-f1",
         "marks": 1,
-        "sentence": "Shihab and Kaniz visited their village ________.",
-        "answer": "pond"
+        "sentence": "Shihab and Kaniz are walking along the ________.",
+        "answer": "river"
       },
       {
         "id": "c3e-u7l1-f2",
         "marks": 1,
-        "sentence": "The pond water looked ________ and dirty.",
-        "answer": "murky"
+        "sentence": "Some people are washing their ________ in the river.",
+        "answer": "clothes"
       },
       {
         "id": "c3e-u7l1-f3",
         "marks": 1,
-        "sentence": "People were dumping plastic bottles and ________.",
-        "answer": "garbage"
+        "sentence": "Throwing ________ into the river pollutes the water.",
+        "answer": "rubbish"
       },
       {
         "id": "c3e-u7l1-f4",
         "marks": 1,
-        "sentence": "________ water spreads cholera and diarrhea.",
-        "answer": "polluted"
+        "sentence": "Fish get caught in ________ bags and fall into danger.",
+        "answer": "polythene"
       },
       {
         "id": "c3e-u7l1-f5",
         "marks": 1,
-        "sentence": "They decided to ________ their village pond.",
-        "answer": "protect"
+        "sentence": "We must keep the river water ________.",
+        "answer": "clean"
       }
     ],
     "trueFalse": [
       {
         "id": "c3e-u7l1-t1",
         "marks": 1,
-        "statement": "The village pond water was crystal clean.",
-        "isTrue": false,
-        "answer": "False (The water was murky and dirty.)"
+        "statement": "Shihab and Kaniz go to the same school.",
+        "isTrue": true,
+        "answer": "True"
       },
       {
         "id": "c3e-u7l1-t2",
         "marks": 1,
-        "statement": "Throwing plastic into ponds pollutes water.",
-        "isTrue": true,
-        "answer": "True"
+        "statement": "Kaniz sees people catching fish in the river.",
+        "isTrue": false,
+        "answer": "False (People were bathing, washing clothes, and throwing rubbish.)"
       },
       {
         "id": "c3e-u7l1-t3",
         "marks": 1,
-        "statement": "Bathing cattle in pond water makes it cleaner.",
-        "isTrue": false,
-        "answer": "False (Bathing cattle pollutes the water.)"
-      },
-      {
-        "id": "c3e-u7l1-t4",
-        "marks": 1,
-        "statement": "Polluted water causes waterborne diseases.",
+        "statement": "Rubbish makes the river water dirty.",
         "isTrue": true,
         "answer": "True"
       },
       {
+        "id": "c3e-u7l1-t4",
+        "marks": 1,
+        "statement": "Fish can swim easily in dirty, plastic-filled water.",
+        "isTrue": false,
+        "answer": "False (Fish cannot swim easily and get caught in polythene bags.)"
+      },
+      {
         "id": "c3e-u7l1-t5",
         "marks": 1,
-        "statement": "Students can take steps to stop water pollution.",
+        "statement": "Shihab and Kaniz ask the man not to throw rubbish into the river.",
         "isTrue": true,
         "answer": "True"
       }
@@ -2549,32 +2548,32 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
       {
         "id": "c3e-u7l1-s1",
         "marks": 2,
-        "question": "Where did Shihab and Kaniz go?",
-        "answer": "Shihab and Kaniz went to visit their village pond."
+        "question": "What do Shihab and Kaniz see people doing in the river?",
+        "answer": "They see some people bathing, some washing clothes, and a man throwing rubbish into the river."
       },
       {
         "id": "c3e-u7l1-s2",
         "marks": 2,
-        "question": "Why were Shihab and Kaniz saddened?",
-        "answer": "They were saddened because the pond water was murky, dirty and polluted."
+        "question": "Why do Shihab and Kaniz feel upset?",
+        "answer": "They feel upset because a man throws rubbish into the river and pollutes the water."
       },
       {
         "id": "c3e-u7l1-s3",
         "marks": 2,
-        "question": "How were people polluting the pond water?",
-        "answer": "People threw plastic and garbage, bathed cattle, and washed greasy clothes."
+        "question": "What things do they see floating on the river?",
+        "answer": "They see polythene bags, plastic bottles, and rubbish floating on the river."
       },
       {
         "id": "c3e-u7l1-s4",
         "marks": 2,
-        "question": "What illnesses can polluted water cause?",
-        "answer": "Polluted water can cause cholera, typhoid and diarrhea."
+        "question": "Why are the fish in danger?",
+        "answer": "Fish are in danger because they cannot swim easily and sometimes get caught in polythene bags."
       },
       {
         "id": "c3e-u7l1-s5",
         "marks": 2,
-        "question": "What did Shihab and Kaniz decide to do?",
-        "answer": "They decided to talk to their headteacher and arrange a student rally to protect the pond."
+        "question": "What do Shihab and Kaniz discuss when they reach school?",
+        "answer": "They share the story with friends and discuss how to keep water clean and safe."
       }
     ]
   },
@@ -2585,146 +2584,146 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
     "unitNumber": 7,
     "unitTitle": "Unit 7: Save Our Water",
     "lessonId": "c3-e-u7-l3",
-    "lessonTitle": "Lesson 3: Saving water - Preventing wastage",
-    "title": "Why Water is Life and How to Save It",
-    "sourceText": "Water is called life because no living creature or plant can survive without it. We need clean water for drinking, cooking meals, bathing, washing utensils, and growing crops in the fields. However, pure water is very precious and limited. We must never waste water unnecessarily. Always turn off the water tap tightly while brushing your teeth or washing dishes. If you notice any leaky pipe or broken tap, inform adults immediately to fix it. Saving every single drop of water today will protect our future tomorrow.",
+    "lessonTitle": "Lesson 3: Saving water",
+    "title": "Uses of Water and Ways to Save Water",
+    "sourceText": "Water is called life. All humans, animals and plants need water to live. Oceans, rivers, rain and ponds are the main sources of water. Farmers use water to grow crops. Since the need for clean water is increasing, we must start saving water now. Follow these tips every day: turn off the tap when you brush your teeth and after you wash your face, do not use too much soap to wash hands, do not use too much water when bathing, drink all the water in the glass, and do not misuse water while watering plants in the garden.",
     "clues": [
-      "water",
-      "survive",
-      "drinking",
-      "precious",
-      "waste",
-      "tightly",
-      "leaky",
-      "protect"
+      "life",
+      "Oceans",
+      "crops",
+      "tap",
+      "soap",
+      "glass",
+      "garden",
+      "save"
     ],
     "mcq": [
       {
         "id": "c3e-u7l3-m1",
         "marks": 1,
-        "question": "Why is water called life?",
+        "question": "What should you do with the tap when you brush your teeth?",
         "options": [
-          "It is free",
-          "No creature or plant can survive without it",
-          "It is colourful",
-          "It is sweet"
+          "Brush quickly",
+          "Turn off the tap",
+          "Turn on the tap fully",
+          "Leave it dripping"
         ],
-        "answer": "No creature or plant can survive without it"
+        "answer": "Turn off the tap"
       },
       {
         "id": "c3e-u7l3-m2",
         "marks": 1,
-        "question": "What is clean water used for?",
+        "question": "When you use too much soap to wash hands, you ____.",
         "options": [
-          "Drinking and cooking",
-          "Bathing and farming",
-          "Growing crops",
-          "All of the above"
+          "save water",
+          "feel better",
+          "misuse water",
+          "make water"
         ],
-        "answer": "All of the above"
+        "answer": "misuse water"
       },
       {
         "id": "c3e-u7l3-m3",
         "marks": 1,
-        "question": "What should we do with taps while brushing teeth?",
+        "question": "When you drink all the water in your glass, you ____.",
         "options": [
-          "Leave them running",
-          "Turn them off tightly",
-          "Break them",
-          "Open fully"
+          "waste water",
+          "save water",
+          "pollute water",
+          "lose water"
         ],
-        "answer": "Turn them off tightly"
+        "answer": "save water"
       },
       {
         "id": "c3e-u7l3-m4",
         "marks": 1,
-        "question": "What should you do if you notice a leaky pipe?",
+        "question": "Which are the main sources of water mentioned in Unit 7?",
         "options": [
-          "Ignore it",
-          "Inform adults immediately to fix it",
-          "Play with water",
-          "Run away"
+          "Oceans, rivers, rain and ponds",
+          "Trees and soil",
+          "Roads and buildings",
+          "Plastics and rubbish"
         ],
-        "answer": "Inform adults immediately to fix it"
+        "answer": "Oceans, rivers, rain and ponds"
       },
       {
         "id": "c3e-u7l3-m5",
         "marks": 1,
-        "question": "What does saving water protect?",
+        "question": "Why do farmers need water?",
         "options": [
-          "Our future",
-          "Nothing",
-          "The walls",
-          "The sky"
+          "To pollute ponds",
+          "To grow crops",
+          "To paint walls",
+          "To burn rubbish"
         ],
-        "answer": "Our future"
+        "answer": "To grow crops"
       }
     ],
     "fillInTheBlanks": [
       {
         "id": "c3e-u7l3-f1",
         "marks": 1,
-        "sentence": "No living plant or animal can ________ without water.",
-        "answer": "survive"
+        "sentence": "Water is called ________.",
+        "answer": "life"
       },
       {
         "id": "c3e-u7l3-f2",
         "marks": 1,
-        "sentence": "Pure water is very ________ and limited.",
-        "answer": "precious"
+        "sentence": "Farmers use water to grow ________.",
+        "answer": "crops"
       },
       {
         "id": "c3e-u7l3-f3",
         "marks": 1,
-        "sentence": "We must never ________ water unnecessarily.",
-        "answer": "waste"
+        "sentence": "Turn off the ________ after you wash your face.",
+        "answer": "tap"
       },
       {
         "id": "c3e-u7l3-f4",
         "marks": 1,
-        "sentence": "Turn off the water tap ________ while brushing teeth.",
-        "answer": "tightly"
+        "sentence": "Do not use too much ________ when washing hands.",
+        "answer": "soap"
       },
       {
         "id": "c3e-u7l3-f5",
         "marks": 1,
-        "sentence": "Saving water will ________ our future tomorrow.",
-        "answer": "protect"
+        "sentence": "Drink all the water in the ________ to avoid wastage.",
+        "answer": "glass"
       }
     ],
     "trueFalse": [
       {
         "id": "c3e-u7l3-t1",
         "marks": 1,
-        "statement": "Plants can live happily without water.",
-        "isTrue": false,
-        "answer": "False (No plant can survive without water.)"
+        "statement": "All humans, animals and plants need water to live.",
+        "isTrue": true,
+        "answer": "True"
       },
       {
         "id": "c3e-u7l3-t2",
         "marks": 1,
-        "statement": "Pure drinking water is limited and precious.",
-        "isTrue": true,
-        "answer": "True"
+        "statement": "Trees and crops are the main sources of water.",
+        "isTrue": false,
+        "answer": "False (Oceans, rivers, rain and ponds are main sources of water.)"
       },
       {
         "id": "c3e-u7l3-t3",
         "marks": 1,
-        "statement": "We should leave taps running while washing plates.",
-        "isTrue": false,
-        "answer": "False (We should turn off taps tightly to prevent wastage.)"
-      },
-      {
-        "id": "c3e-u7l3-t4",
-        "marks": 1,
-        "statement": "Leaky pipes should be repaired immediately.",
+        "statement": "Pollution damages the quality of water.",
         "isTrue": true,
         "answer": "True"
       },
       {
+        "id": "c3e-u7l3-t4",
+        "marks": 1,
+        "statement": "Using too much soap helps save water.",
+        "isTrue": false,
+        "answer": "False (Too much soap misuses water when rinsing.)"
+      },
+      {
         "id": "c3e-u7l3-t5",
         "marks": 1,
-        "statement": "Every single drop of water is valuable.",
+        "statement": "We should not misuse water while watering plants in the garden.",
         "isTrue": true,
         "answer": "True"
       }
@@ -2733,32 +2732,32 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
       {
         "id": "c3e-u7l3-s1",
         "marks": 2,
-        "question": "Why is water called 'life'?",
-        "answer": "Water is called life because no human, animal or plant can survive without it."
+        "question": "What are the main sources of water?",
+        "answer": "Oceans, rivers, rain and ponds are the main sources of water."
       },
       {
         "id": "c3e-u7l3-s2",
         "marks": 2,
-        "question": "Mention three important uses of clean water.",
-        "answer": "We use water for drinking, cooking meals, and growing crops."
+        "question": "What do we do with water in our everyday life?",
+        "answer": "We use water for drinking, cooking, bathing, cleaning, and growing crops."
       },
       {
         "id": "c3e-u7l3-s3",
         "marks": 2,
-        "question": "How can students prevent water wastage at home?",
-        "answer": "Students can turn off running taps tightly and never waste water."
+        "question": "Why do plants and trees take water from the soil?",
+        "answer": "Plants and trees take water from the soil for their growth."
       },
       {
         "id": "c3e-u7l3-s4",
         "marks": 2,
-        "question": "What should you do if you see a broken or leaky pipe?",
-        "answer": "We should immediately inform adults or teachers to fix the leak."
+        "question": "Mention three tips for saving water at home.",
+        "answer": "1. Turn off the tap while brushing teeth. 2. Drink all the water in the glass. 3. Do not use too much water while bathing."
       },
       {
         "id": "c3e-u7l3-s5",
         "marks": 2,
-        "question": "Why should we save water today?",
-        "answer": "Saving water today will protect our environment and ensure our future tomorrow."
+        "question": "Where should we throw rubbish so water stays clean?",
+        "answer": "We must keep rubbish in a fixed place and never throw it into ponds, rivers or oceans."
       }
     ]
   },
@@ -2769,146 +2768,146 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
     "unitNumber": 8,
     "unitTitle": "Unit 8: Facts and Fables",
     "lessonId": "c3-e-u8-l1",
-    "lessonTitle": "Lesson 1: Story: The Ant and the Grasshopper",
+    "lessonTitle": "Lesson 1: The Ant and the Grasshopper",
     "title": "The Ant and the Grasshopper",
-    "sourceText": "It was a hot and sunny summer day. A little ant was working hard from morning till evening, collecting grains of wheat and storing them safely for the winter. In the nearby green field, a merry grasshopper was singing, dancing and hopping lazily. The grasshopper laughed and asked, 'Why do you work so hard in summer? Come and sing with me!' The ant replied, 'I am storing food for the freezing winter when no crops will grow.' Soon, winter arrived with cold wind and thick snow. The grasshopper had no food and was shivering and hungry. But the wise ant was warm inside his cozy home, enjoying plenty of delicious food.",
+    "sourceText": "An ant and a grasshopper are two good friends living in a grassy field. On a sunny summer morning, the grasshopper is enjoying the sun, dancing and singing happily. He does not usually like to work. The ant passes by, carrying an ear of corn to her house to store food for the winter. The grasshopper laughs and says, \"Hey Ant! Why do you work hard all the time? Come and join me.\" The ant replies, \"Oh Grasshopper! Winter is coming. Let’s collect some corns together.\" The grasshopper does not listen. When winter arrives, days become very cold and leaves fall everywhere. The grasshopper finds no food and starves sadly, while the ant passes winter happily at her cozy home.",
     "clues": [
-      "summer",
+      "grassy",
+      "corn",
       "winter",
-      "storing",
-      "hungry",
-      "ant",
-      "grasshopper",
-      "food",
-      "grains"
+      "laughs",
+      "starves",
+      "leaves",
+      "cozy",
+      "dancing"
     ],
     "mcq": [
       {
         "id": "c3e-u8l1-m1",
         "marks": 1,
-        "question": "What season was it at the start of the story?",
+        "question": "What is the grasshopper doing on the sunny summer morning?",
         "options": [
-          "Winter",
-          "Summer",
-          "Rainy season",
-          "Autumn"
+          "Carrying corns",
+          "Dancing, singing and enjoying the sun",
+          "Making a house",
+          "Collecting leaves"
         ],
-        "answer": "Summer"
+        "answer": "Dancing, singing and enjoying the sun"
       },
       {
         "id": "c3e-u8l1-m2",
         "marks": 1,
-        "question": "What was the ant doing in summer?",
+        "question": "What is the ant carrying to her house?",
         "options": [
-          "Sleeping",
-          "Working hard and storing food",
-          "Singing songs",
-          "Swimming"
+          "An ear of corn",
+          "A green leaf",
+          "A drop of water",
+          "A yellow flower"
         ],
-        "answer": "Working hard and storing food"
+        "answer": "An ear of corn"
       },
       {
         "id": "c3e-u8l1-m3",
         "marks": 1,
-        "question": "What was the grasshopper doing in the green field?",
+        "question": "How does the grasshopper pass the winter?",
         "options": [
-          "Studying",
-          "Singing, dancing and hopping lazily",
-          "Cooking",
-          "Building home"
+          "Singing and dancing",
+          "Without food and starving",
+          "Working hard",
+          "Playing football"
         ],
-        "answer": "Singing, dancing and hopping lazily"
+        "answer": "Without food and starving"
       },
       {
         "id": "c3e-u8l1-m4",
         "marks": 1,
-        "question": "What happened when winter arrived?",
+        "question": "How does the ant pass the winter?",
         "options": [
-          "It became hot",
-          "Cold wind and snow fell",
-          "Flowers bloomed",
-          "The sun became hotter"
+          "Sadly without food",
+          "Happily at her cozy home",
+          "In search of food",
+          "Shivering outside"
         ],
-        "answer": "Cold wind and snow fell"
+        "answer": "Happily at her cozy home"
       },
       {
         "id": "c3e-u8l1-m5",
         "marks": 1,
-        "question": "Why was the ant happy and warm in winter?",
+        "question": "Where do the ant and the grasshopper live?",
         "options": [
-          "He was singing",
-          "He had plenty of stored food",
-          "He had a coat",
-          "He danced"
+          "In a grassy field",
+          "In a dark cave",
+          "Inside a school",
+          "On a mountain"
         ],
-        "answer": "He had plenty of stored food"
+        "answer": "In a grassy field"
       }
     ],
     "fillInTheBlanks": [
       {
         "id": "c3e-u8l1-f1",
         "marks": 1,
-        "sentence": "The ant was working hard on a sunny ________ day.",
-        "answer": "summer"
+        "sentence": "The ant and the grasshopper live in a ________ field.",
+        "answer": "grassy"
       },
       {
         "id": "c3e-u8l1-f2",
         "marks": 1,
-        "sentence": "The ant was collecting grains of ________.",
-        "answer": "food"
+        "sentence": "The ant carries an ear of ________ to her house.",
+        "answer": "corn"
       },
       {
         "id": "c3e-u8l1-f3",
         "marks": 1,
-        "sentence": "The ant was ________ food for the cold winter.",
-        "answer": "storing"
+        "sentence": "In winter, the ________ start to fall everywhere.",
+        "answer": "leaves"
       },
       {
         "id": "c3e-u8l1-f4",
         "marks": 1,
-        "sentence": "The lazy ________ sang and danced all day.",
-        "answer": "grasshopper"
+        "sentence": "The grasshopper ________ and becomes sad in winter.",
+        "answer": "starves"
       },
       {
         "id": "c3e-u8l1-f5",
         "marks": 1,
-        "sentence": "In winter, the grasshopper had no food and was very ________.",
-        "answer": "hungry"
+        "sentence": "The ant lives happily at her ________ home in winter.",
+        "answer": "cozy"
       }
     ],
     "trueFalse": [
       {
         "id": "c3e-u8l1-t1",
         "marks": 1,
-        "statement": "The ant was lazy and slept all summer.",
-        "isTrue": false,
-        "answer": "False (The ant worked very hard collecting food.)"
-      },
-      {
-        "id": "c3e-u8l1-t2",
-        "marks": 1,
-        "statement": "The grasshopper sang and danced in the field.",
+        "statement": "The ant and the grasshopper live in a grassy field.",
         "isTrue": true,
         "answer": "True"
       },
       {
+        "id": "c3e-u8l1-t2",
+        "marks": 1,
+        "statement": "The grasshopper usually likes to work very hard.",
+        "isTrue": false,
+        "answer": "False (He does not usually like to work.)"
+      },
+      {
         "id": "c3e-u8l1-t3",
         "marks": 1,
-        "statement": "The ant stored food for the freezing winter.",
+        "statement": "The ant invites the grasshopper to collect corns together for winter.",
         "isTrue": true,
         "answer": "True"
       },
       {
         "id": "c3e-u8l1-t4",
         "marks": 1,
-        "statement": "The grasshopper had plenty of food in winter.",
+        "statement": "In winter, the ant has no food to eat.",
         "isTrue": false,
-        "answer": "False (The grasshopper had no food and was hungry.)"
+        "answer": "False (The ant has plenty of food.)"
       },
       {
         "id": "c3e-u8l1-t5",
         "marks": 1,
-        "statement": "The ant was warm and safe in his cozy home.",
+        "statement": "The grasshopper starves in winter because he did not store food.",
         "isTrue": true,
         "answer": "True"
       }
@@ -2917,32 +2916,32 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
       {
         "id": "c3e-u8l1-s1",
         "marks": 2,
-        "question": "What was the ant doing in summer?",
-        "answer": "The ant was working hard and collecting grains of food for the winter."
+        "question": "Where do the ant and the grasshopper live?",
+        "answer": "The ant and the grasshopper live in a grassy field."
       },
       {
         "id": "c3e-u8l1-s2",
         "marks": 2,
-        "question": "What did the grasshopper do during summer?",
-        "answer": "The grasshopper was singing, dancing and hopping lazily in the field."
+        "question": "What does the ant carry to her house?",
+        "answer": "The ant carries an ear of corn to her house."
       },
       {
         "id": "c3e-u8l1-s3",
         "marks": 2,
-        "question": "Why did the ant store food in advance?",
-        "answer": "The ant stored food because in winter snow falls and no food grows."
+        "question": "What does the grasshopper say to the ant?",
+        "answer": "He asks why she works hard all the time and tells her to join him and enjoy the sun."
       },
       {
         "id": "c3e-u8l1-s4",
         "marks": 2,
-        "question": "What happened to the grasshopper in winter?",
-        "answer": "In winter, the grasshopper had no food and was shivering with hunger."
+        "question": "What does the ant say in reply?",
+        "answer": "The ant says winter is coming and invites him to collect corns together."
       },
       {
         "id": "c3e-u8l1-s5",
         "marks": 2,
-        "question": "What is the moral lesson of this fable?",
-        "answer": "We must work hard today to prepare for tomorrow and never be lazy."
+        "question": "What happens to the grasshopper in the winter?",
+        "answer": "He finds no food to eat, starves, and becomes sad."
       }
     ]
   },
@@ -2953,147 +2952,146 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
     "unitNumber": 8,
     "unitTitle": "Unit 8: Facts and Fables",
     "lessonId": "c3-e-u8-l2",
-    "lessonTitle": "Lesson 2: Story: Enjoying a hill festival - Biju in Bandarban",
-    "title": "Enjoying the Biju Festival in Bandarban",
-    "sourceText": "Savana and her friend Anika live in the beautiful hilly district of Bandarban. Every year in mid-April, they celebrate the traditional Biju festival to welcome the new year. The festival lasts for three joyful days. On the first day, called Phool Biju, children wake up at dawn, collect wild forest flowers and float them in the river with prayers for peace. The second day is Mul Biju, when delicious traditional mixed vegetable dish called 'Pachan' is prepared with more than thirty herbs. The third day is Gajjya Pajjya, a peaceful day of rest and visiting elders for blessings. The hill festival fills everyone's heart with joy, harmony and unity.",
+    "lessonTitle": "Lesson 2: Enjoying a hill festival",
+    "title": "Anika and Savana Enjoying the Hill Festival",
+    "sourceText": "Hello! I am Anika. I live in the plain land. I like to attend hill festivals, so I am in the hills to visit my friend Savana. She welcomes me to her house, spraying water upon me, and her parents greet me. The house is decorated with colours and flowers, and they entertain me with various food items. Today is Phool Biju. On this day, hill girls float flowers wishing a happy new year. The next day is Mulbiju. Young boys and girls spray water on each other, believing it washes away sorrows of life. Then comes the new year’s day, called Gajjya Pajjya, celebrated with cultural shows and carnivals.",
     "clues": [
-      "Bandarban",
-      "Biju",
-      "festival",
+      "plain",
+      "Savana",
       "flowers",
-      "Phool",
-      "Pachan",
-      "three",
-      "harmony",
-      "peace"
+      "Phool Biju",
+      "Mulbiju",
+      "sorrows",
+      "Gajjya Pajjya",
+      "carnivals"
     ],
     "mcq": [
       {
         "id": "c3e-u8l2-m1",
         "marks": 1,
-        "question": "In which district do Savana and Anika live?",
+        "question": "Where does Anika live?",
         "options": [
-          "Bandarban",
-          "Cox's Bazar",
-          "Rangamati",
-          "Khagrachhari"
+          "In the hill forest",
+          "In the plain land",
+          "On an island",
+          "In a desert"
         ],
-        "answer": "Bandarban"
+        "answer": "In the plain land"
       },
       {
         "id": "c3e-u8l2-m2",
         "marks": 1,
-        "question": "What festival do they celebrate in mid-April?",
+        "question": "Who is Anika’s friend in the hills?",
         "options": [
-          "Eid",
-          "Biju festival",
-          "Puja",
-          "Christmas"
+          "Rani",
+          "Savana",
+          "Kaniz",
+          "Porshi"
         ],
-        "answer": "Biju festival"
+        "answer": "Savana"
       },
       {
         "id": "c3e-u8l2-m3",
         "marks": 1,
-        "question": "What is the first day of Biju called?",
+        "question": "What do hill girls do on Phool Biju day?",
         "options": [
-          "Mul Biju",
-          "Phool Biju",
-          "Gajjya Pajjya",
-          "New Biju"
+          "Play football",
+          "Float flowers wishing a happy new year",
+          "Plant wheat",
+          "Fly paper kites"
         ],
-        "answer": "Phool Biju"
+        "answer": "Float flowers wishing a happy new year"
       },
       {
         "id": "c3e-u8l2-m4",
         "marks": 1,
-        "question": "What do children float in the river on Phool Biju?",
+        "question": "Why do young boys and girls spray water on each other on Mulbiju?",
         "options": [
-          "Paper boats",
-          "Wild forest flowers",
-          "Coins",
-          "Leaves"
+          "To water paddy fields",
+          "They believe it washes away sorrows of life",
+          "To wash dirty bicycles",
+          "Because it is raining"
         ],
-        "answer": "Wild forest flowers"
+        "answer": "They believe it washes away sorrows of life"
       },
       {
         "id": "c3e-u8l2-m5",
         "marks": 1,
-        "question": "What is the special dish cooked on Mul Biju?",
+        "question": "What is the new year’s day called in the story?",
         "options": [
-          "Biryani",
-          "Pachan",
-          "Kheer",
-          "Pitha"
+          "Phool Biju",
+          "Mulbiju",
+          "Gajjya Pajjya",
+          "Pahela Falgun"
         ],
-        "answer": "Pachan"
+        "answer": "Gajjya Pajjya"
       }
     ],
     "fillInTheBlanks": [
       {
         "id": "c3e-u8l2-f1",
         "marks": 1,
-        "sentence": "Savana and Anika celebrate the ________ festival in Bandarban.",
-        "answer": "Biju"
+        "sentence": "Anika lives in the ________ land and visits the hills.",
+        "answer": "plain"
       },
       {
         "id": "c3e-u8l2-f2",
         "marks": 1,
-        "sentence": "The festival lasts for ________ joyful days.",
-        "answer": "three"
+        "sentence": "Savana welcomes Anika by spraying ________ upon her.",
+        "answer": "water"
       },
       {
         "id": "c3e-u8l2-f3",
         "marks": 1,
-        "sentence": "On Phool Biju, children float ________ in the river.",
-        "answer": "flowers"
+        "sentence": "On ________, hill girls float flowers wishing a happy new year.",
+        "answer": "Phool Biju"
       },
       {
         "id": "c3e-u8l2-f4",
         "marks": 1,
-        "sentence": "The traditional mixed vegetable dish is called ________.",
-        "answer": "Pachan"
+        "sentence": "They believe spraying water on Mulbiju washes away ________ of life.",
+        "answer": "sorrows"
       },
       {
         "id": "c3e-u8l2-f5",
         "marks": 1,
-        "sentence": "The hill festival brings joy, unity and ________.",
-        "answer": "harmony"
+        "sentence": "On Gajjya Pajjya, cultural shows and ________ are arranged.",
+        "answer": "carnivals"
       }
     ],
     "trueFalse": [
       {
         "id": "c3e-u8l2-t1",
         "marks": 1,
-        "statement": "Biju is celebrated in the hilly district of Bandarban.",
+        "statement": "The name of the hill girl is Savana.",
         "isTrue": true,
         "answer": "True"
       },
       {
         "id": "c3e-u8l2-t2",
         "marks": 1,
-        "statement": "The Biju festival lasts for only one hour.",
+        "statement": "Savana welcomes a girl from the hill to her house.",
         "isTrue": false,
-        "answer": "False (The festival lasts for three joyful days.)"
+        "answer": "False (Savana welcomes Anika, who lives in the plain land.)"
       },
       {
         "id": "c3e-u8l2-t3",
         "marks": 1,
-        "statement": "Children float flowers in the river with prayers for peace.",
+        "statement": "On the day of Phool Biju, hill girls float flowers in the water.",
         "isTrue": true,
         "answer": "True"
       },
       {
         "id": "c3e-u8l2-t4",
         "marks": 1,
-        "statement": "Pachan is cooked with more than thirty herbs and vegetables.",
-        "isTrue": true,
-        "answer": "True"
+        "statement": "Spraying water on Mulbiju brings sorrows in life.",
+        "isTrue": false,
+        "answer": "False (They believe it washes away sorrows of life.)"
       },
       {
         "id": "c3e-u8l2-t5",
         "marks": 1,
-        "statement": "On the third day, children visit elders for blessings.",
+        "statement": "The new year’s day is called Gajjya Pajjya.",
         "isTrue": true,
         "answer": "True"
       }
@@ -3102,32 +3100,32 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
       {
         "id": "c3e-u8l2-s1",
         "marks": 2,
-        "question": "Where is the Biju festival celebrated and by whom?",
-        "answer": "It is celebrated in Bandarban by ethnic communities to welcome the new year."
+        "question": "Where does Anika live?",
+        "answer": "Anika lives in the plain land."
       },
       {
         "id": "c3e-u8l2-s2",
         "marks": 2,
-        "question": "How long does the Biju festival last?",
-        "answer": "The Biju festival lasts for three joyful days."
+        "question": "What is the name of the hill girl?",
+        "answer": "The name of the hill girl is Savana."
       },
       {
         "id": "c3e-u8l2-s3",
         "marks": 2,
-        "question": "What do children do on Phool Biju?",
-        "answer": "Children collect wild flowers and float them in the river with prayers for peace."
+        "question": "How does Savana welcome Anika to her house?",
+        "answer": "Savana welcomes Anika to her house by spraying water upon her."
       },
       {
         "id": "c3e-u8l2-s4",
         "marks": 2,
-        "question": "What is 'Pachan'?",
-        "answer": "'Pachan' is a traditional delicious vegetable dish cooked with more than thirty herbs."
+        "question": "Why do hill girls float flowers in the water on Phool Biju?",
+        "answer": "They float flowers in the water wishing a happy new year."
       },
       {
         "id": "c3e-u8l2-s5",
         "marks": 2,
-        "question": "What is done on Gajjya Pajjya, the third day?",
-        "answer": "It is a peaceful day of rest and visiting family elders for their blessings."
+        "question": "What do hill people do on Mulbiju and Gajjya Pajjya?",
+        "answer": "On Mulbiju young boys and girls spray water on each other, and on Gajjya Pajjya cultural shows and carnivals are arranged."
       }
     ]
   },
@@ -4380,1483 +4378,6 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
     ]
   },
   {
-    "id": "seen-c4e-2026-u1",
-    "classId": "class-4",
-    "subjectKey": "english",
-    "unitNumber": 1,
-    "unitTitle": "Unit 1: Introducing One Another",
-    "lessonId": "c4-e-u1-l1",
-    "lessonTitle": "Lesson 1: Greetings and Introductions",
-    "title": "Introducing One Another",
-    "sourceText": "Hello! My name is Tanvir. I am nine years old. I am in Class 4 at Dhanmondi Government Primary School. I live with my parents and younger sister in Dhaka. Today is our first day in the new class. Our English teacher is Mrs. Fatema Begum. She welcomes us warmly and asks each student to introduce themselves. My friend Raju says, 'I love playing football and reading storybooks.' We are all very excited to learn together this year.",
-    "clues": [
-      "nine",
-      "Class 4",
-      "Dhaka",
-      "Fatema",
-      "introduce",
-      "football",
-      "learn",
-      "sister"
-    ],
-    "mcq": [
-      {
-        "id": "c4e-26u1-m1",
-        "marks": 1,
-        "question": "How old is Tanvir?",
-        "options": [
-          "Eight years old",
-          "Nine years old",
-          "Ten years old",
-          "Seven years old"
-        ],
-        "answer": "Nine years old"
-      },
-      {
-        "id": "c4e-26u1-m2",
-        "marks": 1,
-        "question": "What class is Tanvir in?",
-        "options": [
-          "Class 3",
-          "Class 4",
-          "Class 5",
-          "Class 2"
-        ],
-        "answer": "Class 4"
-      },
-      {
-        "id": "c4e-26u1-m3",
-        "marks": 1,
-        "question": "Who is their English teacher?",
-        "options": [
-          "Mrs. Fatema Begum",
-          "Mrs. Salma Begum",
-          "Mr. Kamal Ahmed",
-          "Mr. Rafiqul Islam"
-        ],
-        "answer": "Mrs. Fatema Begum"
-      },
-      {
-        "id": "c4e-26u1-m4",
-        "marks": 1,
-        "question": "What does Raju love doing?",
-        "options": [
-          "Cricket and swimming",
-          "Football and reading storybooks",
-          "Drawing and singing",
-          "Watching cartoons"
-        ],
-        "answer": "Football and reading storybooks"
-      },
-      {
-        "id": "c4e-26u1-m5",
-        "marks": 1,
-        "question": "Who does Tanvir live with in Dhaka?",
-        "options": [
-          "Only his uncle",
-          "His parents and younger sister",
-          "His grandparents",
-          "His friend Raju"
-        ],
-        "answer": "His parents and younger sister"
-      }
-    ],
-    "fillInTheBlanks": [
-      {
-        "id": "c4e-26u1-f1",
-        "marks": 1,
-        "sentence": "Tanvir is _____ years old.",
-        "answer": "nine"
-      },
-      {
-        "id": "c4e-26u1-f2",
-        "marks": 1,
-        "sentence": "Tanvir is in _____ 4.",
-        "answer": "Class 4"
-      },
-      {
-        "id": "c4e-26u1-f3",
-        "marks": 1,
-        "sentence": "Tanvir lives in _____ with his family.",
-        "answer": "Dhaka"
-      },
-      {
-        "id": "c4e-26u1-f4",
-        "marks": 1,
-        "sentence": "Mrs. _____ Begum is their English teacher.",
-        "answer": "Fatema"
-      },
-      {
-        "id": "c4e-26u1-f5",
-        "marks": 1,
-        "sentence": "Raju loves playing _____ and reading storybooks.",
-        "answer": "football"
-      }
-    ],
-    "trueFalse": [
-      {
-        "id": "c4e-26u1-t1",
-        "marks": 1,
-        "statement": "Tanvir is a student of Class 4.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c4e-26u1-t2",
-        "marks": 1,
-        "statement": "Tanvir lives in Chattogram.",
-        "isTrue": false,
-        "answer": "False"
-      },
-      {
-        "id": "c4e-26u1-t3",
-        "marks": 1,
-        "statement": "Mrs. Fatema Begum is their English teacher.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c4e-26u1-t4",
-        "marks": 1,
-        "statement": "Raju dislikes playing football.",
-        "isTrue": false,
-        "answer": "False"
-      },
-      {
-        "id": "c4e-26u1-t5",
-        "marks": 1,
-        "statement": "Today is Tanvir's first day in the new class.",
-        "isTrue": true,
-        "answer": "True"
-      }
-    ],
-    "shortQuestions": [
-      {
-        "id": "c4e-26u1-s1",
-        "marks": 2,
-        "question": "Where does Tanvir live and who does he live with?",
-        "answer": "Tanvir lives in Dhaka with his parents and younger sister."
-      },
-      {
-        "id": "c4e-26u1-s2",
-        "marks": 2,
-        "question": "What is the name of Tanvir's school?",
-        "answer": "The name of Tanvir's school is Dhanmondi Government Primary School."
-      },
-      {
-        "id": "c4e-26u1-s3",
-        "marks": 2,
-        "question": "What did the English teacher ask the students to do?",
-        "answer": "The English teacher welcomed the students warmly and asked each student to introduce themselves."
-      },
-      {
-        "id": "c4e-26u1-s4",
-        "marks": 2,
-        "question": "What are Raju's hobbies?",
-        "answer": "Raju loves playing football and reading storybooks."
-      },
-      {
-        "id": "c4e-26u1-s5",
-        "marks": 2,
-        "question": "How did Mrs. Fatema Begum greet the students on the first day?",
-        "answer": "She welcomed them warmly and asked each student to introduce themselves."
-      }
-    ]
-  },
-  {
-    "id": "seen-c4e-2026-u5",
-    "classId": "class-4",
-    "subjectKey": "english",
-    "unitNumber": 5,
-    "unitTitle": "Unit 5: The Little Doctor",
-    "lessonId": "c4-e-u5-l1",
-    "lessonTitle": "Lesson 1: Health Checkup and Hygiene",
-    "title": "The Little Doctor Team",
-    "sourceText": "In our primary school, we have a special team called the Little Doctor Team. The members are students from Class 4 and Class 5. Every month, the little doctors check the height, weight, and eyesight of students. They teach us how to wash our hands properly with soap before meals and after using the toilet. They also tell us to keep our fingernails short and clean. Dr. Anis visits our school once a year to train our team. Being a little doctor helps us take care of our own health and help our friends stay healthy.",
-    "clues": [
-      "special",
-      "Class 4",
-      "height",
-      "soap",
-      "fingernails",
-      "Anis",
-      "health",
-      "clean"
-    ],
-    "mcq": [
-      {
-        "id": "c4e-26u5-m1",
-        "marks": 1,
-        "question": "Which classes participate in the Little Doctor Team?",
-        "options": [
-          "Class 1 and 2",
-          "Class 2 and 3",
-          "Class 4 and Class 5",
-          "Class 3 and 4"
-        ],
-        "answer": "Class 4 and Class 5"
-      },
-      {
-        "id": "c4e-26u5-m2",
-        "marks": 1,
-        "question": "What do the little doctors check every month?",
-        "options": [
-          "Height, weight, and eyesight",
-          "Teeth only",
-          "Uniform and hair",
-          "School bags"
-        ],
-        "answer": "Height, weight, and eyesight"
-      },
-      {
-        "id": "c4e-26u5-m3",
-        "marks": 1,
-        "question": "When should we wash our hands with soap?",
-        "options": [
-          "Only before sleeping",
-          "Before meals and after using the toilet",
-          "Only in the morning",
-          "Once a week"
-        ],
-        "answer": "Before meals and after using the toilet"
-      },
-      {
-        "id": "c4e-26u5-m4",
-        "marks": 1,
-        "question": "Who visits the school to train the Little Doctor Team?",
-        "options": [
-          "Dr. Anis",
-          "Dr. Kamal",
-          "Dr. Rafiq",
-          "Dr. Mitu"
-        ],
-        "answer": "Dr. Anis"
-      },
-      {
-        "id": "c4e-26u5-m5",
-        "marks": 1,
-        "question": "How should we keep our fingernails according to the team?",
-        "options": [
-          "Long and painted",
-          "Short and clean",
-          "Dirty and sharp",
-          "Long and thick"
-        ],
-        "answer": "Short and clean"
-      }
-    ],
-    "fillInTheBlanks": [
-      {
-        "id": "c4e-26u5-f1",
-        "marks": 1,
-        "sentence": "Our school has a _____ team called Little Doctor Team.",
-        "answer": "special"
-      },
-      {
-        "id": "c4e-26u5-f2",
-        "marks": 1,
-        "sentence": "The little doctors check students' _____, weight, and eyesight.",
-        "answer": "height"
-      },
-      {
-        "id": "c4e-26u5-f3",
-        "marks": 1,
-        "sentence": "We should wash our hands with _____.",
-        "answer": "soap"
-      },
-      {
-        "id": "c4e-26u5-f4",
-        "marks": 1,
-        "sentence": "Dr. _____ visits our school once a year.",
-        "answer": "Anis"
-      },
-      {
-        "id": "c4e-26u5-f5",
-        "marks": 1,
-        "sentence": "They tell us to keep our _____ short and clean.",
-        "answer": "fingernails"
-      }
-    ],
-    "trueFalse": [
-      {
-        "id": "c4e-26u5-t1",
-        "marks": 1,
-        "statement": "Little doctors are students from Class 4 and 5.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c4e-26u5-t2",
-        "marks": 1,
-        "statement": "We should keep our fingernails long and dirty.",
-        "isTrue": false,
-        "answer": "False"
-      },
-      {
-        "id": "c4e-26u5-t3",
-        "marks": 1,
-        "statement": "Dr. Anis visits the school to train the team.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c4e-26u5-t4",
-        "marks": 1,
-        "statement": "Washing hands with soap prevents diseases.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c4e-26u5-t5",
-        "marks": 1,
-        "statement": "Dr. Anis visits the school every week.",
-        "isTrue": false,
-        "answer": "False"
-      }
-    ],
-    "shortQuestions": [
-      {
-        "id": "c4e-26u5-s1",
-        "marks": 2,
-        "question": "What is the Little Doctor Team?",
-        "answer": "It is a special school team formed by students of Class 4 and 5 to promote health checkups and hygiene."
-      },
-      {
-        "id": "c4e-26u5-s2",
-        "marks": 2,
-        "question": "What health measurements do the little doctors take?",
-        "answer": "They check the height, weight, and eyesight of students every month."
-      },
-      {
-        "id": "c4e-26u5-s3",
-        "marks": 2,
-        "question": "Why is handwashing important?",
-        "answer": "Washing hands with soap before meals and after using the toilet removes germs and keeps us healthy."
-      },
-      {
-        "id": "c4e-26u5-s4",
-        "marks": 2,
-        "question": "Who trains the Little Doctor Team?",
-        "answer": "Dr. Anis visits the school once a year to train the Little Doctor Team."
-      },
-      {
-        "id": "c4e-26u5-s5",
-        "marks": 2,
-        "question": "What healthy habits do the little doctors teach students?",
-        "answer": "They teach students to wash hands with soap before meals and after using the toilet, and to keep fingernails short and clean."
-      }
-    ]
-  },
-  {
-    "id": "seen-c4e-2026-u8",
-    "classId": "class-4",
-    "subjectKey": "english",
-    "unitNumber": 8,
-    "unitTitle": "Unit 8: My Family",
-    "lessonId": "c4-e-u8-l1",
-    "lessonTitle": "Lesson 1: Alvi's Family",
-    "title": "Alvi and His Loving Family",
-    "sourceText": "My name is Alvi. I live in Rajshahi with my family. There are four members in my family: my father, my mother, my little brother Arif, and myself. My father is an English teacher in a high school. He loves teaching grammar and reading poems. My mother is a doctor at the upazila health complex. She helps sick people get well. In the evening, my mother helps me and Arif with our studies. On weekends, we all visit our grandparents in our village. We enjoy spending quality time together.",
-    "clues": [
-      "Rajshahi",
-      "four",
-      "English",
-      "doctor",
-      "health",
-      "studies",
-      "weekends",
-      "village"
-    ],
-    "mcq": [
-      {
-        "id": "c4e-26u8-m1",
-        "marks": 1,
-        "question": "Where does Alvi live?",
-        "options": [
-          "Dhaka",
-          "Rajshahi",
-          "Sylhet",
-          "Barishal"
-        ],
-        "answer": "Rajshahi"
-      },
-      {
-        "id": "c4e-26u8-m2",
-        "marks": 1,
-        "question": "How many members are there in Alvi's family?",
-        "options": [
-          "Three",
-          "Four",
-          "Five",
-          "Six"
-        ],
-        "answer": "Four"
-      },
-      {
-        "id": "c4e-26u8-m3",
-        "marks": 1,
-        "question": "What is Alvi's father?",
-        "options": [
-          "A doctor",
-          "An English teacher",
-          "A banker",
-          "A lawyer"
-        ],
-        "answer": "An English teacher"
-      },
-      {
-        "id": "c4e-26u8-m4",
-        "marks": 1,
-        "question": "What does Alvi's mother do?",
-        "options": [
-          "She is a doctor at the health complex",
-          "She is a pilot",
-          "She is a policewoman",
-          "She is a shopkeeper"
-        ],
-        "answer": "She is a doctor at the health complex"
-      },
-      {
-        "id": "c4e-26u8-m5",
-        "marks": 1,
-        "question": "When does Alvi's mother help him and Arif with their studies?",
-        "options": [
-          "In the morning",
-          "In the afternoon",
-          "In the evening",
-          "At midnight"
-        ],
-        "answer": "In the evening"
-      }
-    ],
-    "fillInTheBlanks": [
-      {
-        "id": "c4e-26u8-f1",
-        "marks": 1,
-        "sentence": "Alvi lives in _____ with his family.",
-        "answer": "Rajshahi"
-      },
-      {
-        "id": "c4e-26u8-f2",
-        "marks": 1,
-        "sentence": "There are _____ members in his family.",
-        "answer": "four"
-      },
-      {
-        "id": "c4e-26u8-f3",
-        "marks": 1,
-        "sentence": "Alvi's mother is a _____ at the upazila health complex.",
-        "answer": "doctor"
-      },
-      {
-        "id": "c4e-26u8-f4",
-        "marks": 1,
-        "sentence": "On weekends they visit their grandparents in the _____.",
-        "answer": "village"
-      },
-      {
-        "id": "c4e-26u8-f5",
-        "marks": 1,
-        "sentence": "Alvi's father is an _____ teacher in a high school.",
-        "answer": "English"
-      }
-    ],
-    "trueFalse": [
-      {
-        "id": "c4e-26u8-t1",
-        "marks": 1,
-        "statement": "Alvi has a little brother named Arif.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c4e-26u8-t2",
-        "marks": 1,
-        "statement": "Alvi's father teaches mathematics.",
-        "isTrue": false,
-        "answer": "False"
-      },
-      {
-        "id": "c4e-26u8-t3",
-        "marks": 1,
-        "statement": "Alvi's mother helps him and Arif with their studies.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c4e-26u8-t4",
-        "marks": 1,
-        "statement": "The family visits grandparents on weekends.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c4e-26u8-t5",
-        "marks": 1,
-        "statement": "Alvi's family lives in Dhaka.",
-        "isTrue": false,
-        "answer": "False"
-      }
-    ],
-    "shortQuestions": [
-      {
-        "id": "c4e-26u8-s1",
-        "marks": 2,
-        "question": "How many members are there in Alvi's family and who are they?",
-        "answer": "There are four members: Alvi, his father, his mother, and his younger brother Arif."
-      },
-      {
-        "id": "c4e-26u8-s2",
-        "marks": 2,
-        "question": "What does Alvi's father do?",
-        "answer": "Alvi's father is an English teacher in a high school."
-      },
-      {
-        "id": "c4e-26u8-s3",
-        "marks": 2,
-        "question": "Where does Alvi's mother work and how does she help people?",
-        "answer": "She works at an upazila health complex and helps sick people get well."
-      },
-      {
-        "id": "c4e-26u8-s4",
-        "marks": 2,
-        "question": "What does the family do on weekends?",
-        "answer": "On weekends, the family visits their grandparents in their village."
-      },
-      {
-        "id": "c4e-26u8-s5",
-        "marks": 2,
-        "question": "What does Alvi's father love doing?",
-        "answer": "Alvi's father loves teaching grammar and reading poems."
-      }
-    ]
-  },
-  {
-    "id": "seen-c4e-2026-u15",
-    "classId": "class-4",
-    "subjectKey": "english",
-    "unitNumber": 15,
-    "unitTitle": "Unit 15: Environment Pollution",
-    "lessonId": "c4-e-u15-l1",
-    "lessonTitle": "Lesson 1: Causes and Prevention of Pollution",
-    "title": "Protecting Our Environment",
-    "sourceText": "Our environment is made of air, water, soil, plants, and animals. Today, our environment is getting polluted in many ways. Smoke from factories and vehicles pollutes the air. Waste materials and plastic bottles thrown into rivers pollute the water. Loud horns and microphones cause noise pollution. We can stop pollution by planting more trees, using paper bags instead of polythene, and throwing rubbish into waste bins. A clean environment gives us good health and a happy life.",
-    "clues": [
-      "environment",
-      "polluted",
-      "vehicles",
-      "plastic",
-      "noise",
-      "trees",
-      "rubbish",
-      "health",
-      "water"
-    ],
-    "mcq": [
-      {
-        "id": "c4e-26u15-m1",
-        "marks": 1,
-        "question": "What pollutes the air?",
-        "options": [
-          "Smoke from factories and vehicles",
-          "Fresh flowers",
-          "River water",
-          "Green grass"
-        ],
-        "answer": "Smoke from factories and vehicles"
-      },
-      {
-        "id": "c4e-26u15-m2",
-        "marks": 1,
-        "question": "What causes water pollution?",
-        "options": [
-          "Planting trees",
-          "Throwing waste and plastic into rivers",
-          "Drinking water",
-          "Riding bicycles"
-        ],
-        "answer": "Throwing waste and plastic into rivers"
-      },
-      {
-        "id": "c4e-26u15-m3",
-        "marks": 1,
-        "question": "What causes noise pollution?",
-        "options": [
-          "Bird songs",
-          "Loud horns and microphones",
-          "Whispering",
-          "Soft rain"
-        ],
-        "answer": "Loud horns and microphones"
-      },
-      {
-        "id": "c4e-26u15-m4",
-        "marks": 1,
-        "question": "How can we keep our environment clean?",
-        "options": [
-          "By throwing rubbish everywhere",
-          "By planting trees and using waste bins",
-          "By cutting trees",
-          "By using more plastic"
-        ],
-        "answer": "By planting trees and using waste bins"
-      },
-      {
-        "id": "c4e-26u15-m5",
-        "marks": 1,
-        "question": "What kind of bags should we use instead of polythene?",
-        "options": [
-          "Plastic bags",
-          "Paper bags",
-          "Iron bags",
-          "Glass bags"
-        ],
-        "answer": "Paper bags"
-      }
-    ],
-    "fillInTheBlanks": [
-      {
-        "id": "c4e-26u15-f1",
-        "marks": 1,
-        "sentence": "Smoke from factories and _____ pollutes the air.",
-        "answer": "vehicles"
-      },
-      {
-        "id": "c4e-26u15-f2",
-        "marks": 1,
-        "sentence": "Plastic bottles thrown into rivers cause _____ pollution.",
-        "answer": "water"
-      },
-      {
-        "id": "c4e-26u15-f3",
-        "marks": 1,
-        "sentence": "Loud horns and microphones cause _____ pollution.",
-        "answer": "noise"
-      },
-      {
-        "id": "c4e-26u15-f4",
-        "marks": 1,
-        "sentence": "We can protect our nature by planting more _____.",
-        "answer": "trees"
-      },
-      {
-        "id": "c4e-26u15-f5",
-        "marks": 1,
-        "sentence": "We should throw _____ into waste bins.",
-        "answer": "rubbish"
-      }
-    ],
-    "trueFalse": [
-      {
-        "id": "c4e-26u15-t1",
-        "marks": 1,
-        "statement": "Smoke from vehicles pollutes the air.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c4e-26u15-t2",
-        "marks": 1,
-        "statement": "Plastic bottles thrown in rivers are good for fishes.",
-        "isTrue": false,
-        "answer": "False"
-      },
-      {
-        "id": "c4e-26u15-t3",
-        "marks": 1,
-        "statement": "Planting trees helps protect the environment.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c4e-26u15-t4",
-        "marks": 1,
-        "statement": "A clean environment gives us good health.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c4e-26u15-t5",
-        "marks": 1,
-        "statement": "Using loud horns and microphones causes noise pollution.",
-        "isTrue": true,
-        "answer": "True"
-      }
-    ],
-    "shortQuestions": [
-      {
-        "id": "c4e-26u15-s1",
-        "marks": 2,
-        "question": "What elements make up our environment?",
-        "answer": "Air, water, soil, plants, and animals make up our environment."
-      },
-      {
-        "id": "c4e-26u15-s2",
-        "marks": 2,
-        "question": "What are the main causes of air pollution?",
-        "answer": "Smoke from factories, vehicles, and brick kilns are the main causes of air pollution."
-      },
-      {
-        "id": "c4e-26u15-s3",
-        "marks": 2,
-        "question": "How does water get polluted?",
-        "answer": "Water gets polluted when waste materials, sewage, and plastic bottles are thrown into rivers and ponds."
-      },
-      {
-        "id": "c4e-26u15-s4",
-        "marks": 2,
-        "question": "Mention two ways we can prevent pollution.",
-        "answer": "We can prevent pollution by planting more trees and throwing rubbish into waste bins."
-      },
-      {
-        "id": "c4e-26u15-s5",
-        "marks": 2,
-        "question": "What causes noise pollution according to the passage?",
-        "answer": "Loud horns and microphones cause noise pollution."
-      }
-    ]
-  },
-  {
-    "id": "seen-c5e-2026-u1",
-    "classId": "class-5",
-    "subjectKey": "english",
-    "unitNumber": 1,
-    "unitTitle": "Unit 1: At the Library",
-    "lessonId": "c5-e-u1-l1",
-    "lessonTitle": "Lesson 1: Library Rules and Borrowing Books",
-    "title": "At the Library",
-    "sourceText": "Yesterday, Lima and her brother Rony visited the town public library for the first time. The library is a quiet place where people read books and study peacefully. The librarian, Mr. Shafiq, welcomed them and explained the library rules. 'You must keep silence, take care of the books, and return them within two weeks,' he said. Lima filled out a membership form and received her library card. She borrowed a book on the history of Bangladesh, while Rony chose a science fiction book. Both were delighted to become library members.",
-    "clues": [
-      "library",
-      "quiet",
-      "rules",
-      "silence",
-      "membership",
-      "Shafiq",
-      "history",
-      "borrowed",
-      "librarian"
-    ],
-    "mcq": [
-      {
-        "id": "c5e-26u1-m1",
-        "marks": 1,
-        "question": "Where did Lima and Rony visit yesterday?",
-        "options": [
-          "A amusement park",
-          "The town public library",
-          "A cinema hall",
-          "A football stadium"
-        ],
-        "answer": "The town public library"
-      },
-      {
-        "id": "c5e-26u1-m2",
-        "marks": 1,
-        "question": "Who is Mr. Shafiq?",
-        "options": [
-          "A doctor",
-          "The librarian",
-          "A police officer",
-          "A shopkeeper"
-        ],
-        "answer": "The librarian"
-      },
-      {
-        "id": "c5e-26u1-m3",
-        "marks": 1,
-        "question": "Within how many weeks must borrowed books be returned?",
-        "options": [
-          "One week",
-          "Two weeks",
-          "Three weeks",
-          "Four weeks"
-        ],
-        "answer": "Two weeks"
-      },
-      {
-        "id": "c5e-26u1-m4",
-        "marks": 1,
-        "question": "What book did Lima borrow?",
-        "options": [
-          "A poetry book",
-          "A book on the history of Bangladesh",
-          "A mathematics book",
-          "A comic book"
-        ],
-        "answer": "A book on the history of Bangladesh"
-      },
-      {
-        "id": "c5e-26u1-m5",
-        "marks": 1,
-        "question": "What kind of book did Rony borrow?",
-        "options": [
-          "History book",
-          "Science fiction book",
-          "Poetry book",
-          "Dictionary"
-        ],
-        "answer": "Science fiction book"
-      }
-    ],
-    "fillInTheBlanks": [
-      {
-        "id": "c5e-26u1-f1",
-        "marks": 1,
-        "sentence": "The library is a _____ place for studying.",
-        "answer": "quiet"
-      },
-      {
-        "id": "c5e-26u1-f2",
-        "marks": 1,
-        "sentence": "Mr. Shafiq is the _____ of the public library.",
-        "answer": "librarian"
-      },
-      {
-        "id": "c5e-26u1-f3",
-        "marks": 1,
-        "sentence": "Visitors must keep _____ inside the library.",
-        "answer": "silence"
-      },
-      {
-        "id": "c5e-26u1-f4",
-        "marks": 1,
-        "sentence": "Lima filled out a _____ form to get her card.",
-        "answer": "membership"
-      },
-      {
-        "id": "c5e-26u1-f5",
-        "marks": 1,
-        "sentence": "Lima borrowed a book on the _____ of Bangladesh.",
-        "answer": "history"
-      }
-    ],
-    "trueFalse": [
-      {
-        "id": "c5e-26u1-t1",
-        "marks": 1,
-        "statement": "Lima and Rony visited a noisy market.",
-        "isTrue": false,
-        "answer": "False"
-      },
-      {
-        "id": "c5e-26u1-t2",
-        "marks": 1,
-        "statement": "The librarian explained the library rules.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c5e-26u1-t3",
-        "marks": 1,
-        "statement": "Rony borrowed a science fiction book.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c5e-26u1-t4",
-        "marks": 1,
-        "statement": "Books can be kept for six months.",
-        "isTrue": false,
-        "answer": "False"
-      },
-      {
-        "id": "c5e-26u1-t5",
-        "marks": 1,
-        "statement": "Lima and Rony were happy to become library members.",
-        "isTrue": true,
-        "answer": "True"
-      }
-    ],
-    "shortQuestions": [
-      {
-        "id": "c5e-26u1-s1",
-        "marks": 2,
-        "question": "What is a library and why do people go there?",
-        "answer": "A library is a quiet place where people go to read books, gather knowledge, and study peacefully."
-      },
-      {
-        "id": "c5e-26u1-s2",
-        "marks": 2,
-        "question": "What rules did the librarian mention?",
-        "answer": "The librarian told them to maintain silence, take care of books, and return them within two weeks."
-      },
-      {
-        "id": "c5e-26u1-s3",
-        "marks": 2,
-        "question": "How did Lima become a member of the library?",
-        "answer": "Lima filled out a membership form and received her official library card."
-      },
-      {
-        "id": "c5e-26u1-s4",
-        "marks": 2,
-        "question": "Which books did Lima and Rony choose?",
-        "answer": "Lima chose a book on Bangladesh history, while Rony chose a science fiction book."
-      },
-      {
-        "id": "c5e-26u1-s5",
-        "marks": 2,
-        "question": "How did Mr. Shafiq welcome Lima and Rony?",
-        "answer": "Mr. Shafiq welcomed them warmly and explained the library rules."
-      }
-    ]
-  },
-  {
-    "id": "seen-c5e-2026-u7",
-    "classId": "class-5",
-    "subjectKey": "english",
-    "unitNumber": 7,
-    "unitTitle": "Unit 7: The Sundarbans",
-    "lessonId": "c5-e-u7-l1",
-    "lessonTitle": "Lesson 1: Mangrove Forest and Wildlife",
-    "title": "The Majesty of the Sundarbans",
-    "sourceText": "The Sundarbans is the largest mangrove forest in the world, located in the southwestern part of Bangladesh. It is named after the mangrove tree called 'Sundari', which grows abundantly there. The Sundarbans is crisscrossed by a network of tidal rivers, canals, and streams. It is the natural home of the majestic Royal Bengal Tiger, spotted deer, crocodiles, and wild boars. In 1997, UNESCO declared the Sundarbans a World Heritage Site. Many local people depend on the forest for collecting honey, fish, and Golpata. We must protect this unique forest and its wildlife from deforestation and poachers.",
-    "clues": [
-      "mangrove",
-      "Sundari",
-      "tidal",
-      "Royal",
-      "deer",
-      "UNESCO",
-      "honey",
-      "protect"
-    ],
-    "mcq": [
-      {
-        "id": "c5e-26u7-m1",
-        "marks": 1,
-        "question": "What is the Sundarbans famous for?",
-        "options": [
-          "Being the largest mangrove forest in the world",
-          "Having snow mountains",
-          "Being a large desert",
-          "Having tea gardens"
-        ],
-        "answer": "Being the largest mangrove forest in the world"
-      },
-      {
-        "id": "c5e-26u7-m2",
-        "marks": 1,
-        "question": "Which tree is the forest named after?",
-        "options": [
-          "Teak tree",
-          "Sundari tree",
-          "Banyan tree",
-          "Mango tree"
-        ],
-        "answer": "Sundari tree"
-      },
-      {
-        "id": "c5e-26u7-m3",
-        "marks": 1,
-        "question": "When did UNESCO declare the Sundarbans a World Heritage Site?",
-        "options": [
-          "In 1971",
-          "In 1997",
-          "In 2000",
-          "In 1985"
-        ],
-        "answer": "In 1997"
-      },
-      {
-        "id": "c5e-26u7-m4",
-        "marks": 1,
-        "question": "Which iconic animal lives in the Sundarbans?",
-        "options": [
-          "Polar bear",
-          "Royal Bengal Tiger",
-          "African lion",
-          "Kangaroo"
-        ],
-        "answer": "Royal Bengal Tiger"
-      },
-      {
-        "id": "c5e-26u7-m5",
-        "marks": 1,
-        "question": "What do many local people collect from the Sundarbans?",
-        "options": [
-          "Gold and silver",
-          "Honey, fish, and Golpata",
-          "Coal and oil",
-          "Apples and grapes"
-        ],
-        "answer": "Honey, fish, and Golpata"
-      }
-    ],
-    "fillInTheBlanks": [
-      {
-        "id": "c5e-26u7-f1",
-        "marks": 1,
-        "sentence": "The Sundarbans is the largest _____ forest in the world.",
-        "answer": "mangrove"
-      },
-      {
-        "id": "c5e-26u7-f2",
-        "marks": 1,
-        "sentence": "The forest is named after the _____ tree.",
-        "answer": "Sundari"
-      },
-      {
-        "id": "c5e-26u7-f3",
-        "marks": 1,
-        "sentence": "It is the home of the majestic _____ Bengal Tiger.",
-        "answer": "Royal"
-      },
-      {
-        "id": "c5e-26u7-f4",
-        "marks": 1,
-        "sentence": "In 1997, _____ declared it a World Heritage Site.",
-        "answer": "UNESCO"
-      },
-      {
-        "id": "c5e-26u7-f5",
-        "marks": 1,
-        "sentence": "We must _____ the Sundarbans from deforestation and poachers.",
-        "answer": "protect"
-      }
-    ],
-    "trueFalse": [
-      {
-        "id": "c5e-26u7-t1",
-        "marks": 1,
-        "statement": "The Sundarbans is located in northeastern Bangladesh.",
-        "isTrue": false,
-        "answer": "False"
-      },
-      {
-        "id": "c5e-26u7-t2",
-        "marks": 1,
-        "statement": "Spotted deer and crocodiles live in the Sundarbans.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c5e-26u7-t3",
-        "marks": 1,
-        "statement": "Local people collect honey and fish from the forest.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c5e-26u7-t4",
-        "marks": 1,
-        "statement": "We should destroy the forest for building factories.",
-        "isTrue": false,
-        "answer": "False"
-      },
-      {
-        "id": "c5e-26u7-t5",
-        "marks": 1,
-        "statement": "The Sundarbans is crisscrossed by tidal rivers, canals, and streams.",
-        "isTrue": true,
-        "answer": "True"
-      }
-    ],
-    "shortQuestions": [
-      {
-        "id": "c5e-26u7-s1",
-        "marks": 2,
-        "question": "Where is the Sundarbans located and why is it named so?",
-        "answer": "The Sundarbans is in southwestern Bangladesh and is named after the abundant 'Sundari' mangrove tree."
-      },
-      {
-        "id": "c5e-26u7-s2",
-        "marks": 2,
-        "question": "Which animals live in the Sundarbans?",
-        "answer": "Royal Bengal Tigers, spotted deer, wild boars, estuarine crocodiles, and many bird species live there."
-      },
-      {
-        "id": "c5e-26u7-s3",
-        "marks": 2,
-        "question": "What international recognition does the Sundarbans hold?",
-        "answer": "In 1997, UNESCO recognized the Sundarbans as a World Heritage Site."
-      },
-      {
-        "id": "c5e-26u7-s4",
-        "marks": 2,
-        "question": "Why must we protect the Sundarbans?",
-        "answer": "We must protect it to preserve its unique biodiversity, prevent climate disaster, and save endangered wildlife."
-      },
-      {
-        "id": "c5e-26u7-s5",
-        "marks": 2,
-        "question": "How do local people depend on the Sundarbans for their livelihood?",
-        "answer": "Many local people depend on the forest for collecting honey, fish, and Golpata."
-      }
-    ]
-  },
-  {
-    "id": "seen-c5e-2026-u16",
-    "classId": "class-5",
-    "subjectKey": "english",
-    "unitNumber": 16,
-    "unitTitle": "Unit 16: The Giving Tree",
-    "lessonId": "c5-e-u16-l1",
-    "lessonTitle": "Lesson 1: The Boy and the Generous Tree",
-    "title": "The Giving Tree",
-    "sourceText": "Once there was a large apple tree and a little boy who loved to play with it every day. The boy would climb its trunk, swing from its branches, and eat its sweet apples. The tree loved the boy very much. As years passed, the boy grew older and came back asking for money. The tree happily said, 'Take my apples and sell them in the city.' Later, the young man needed a house, so the tree gave him its sturdy branches to build a home. Finally, when the boy became an old tired man, the tree offered its quiet stump for him to sit and rest. The tree was always joyful giving selflessly to the one it loved.",
-    "clues": [
-      "apple",
-      "branches",
-      "money",
-      "city",
-      "sturdy",
-      "house",
-      "stump",
-      "selflessly",
-      "boy",
-      "apples"
-    ],
-    "mcq": [
-      {
-        "id": "c5e-26u16-m1",
-        "marks": 1,
-        "question": "What kind of tree was it in the story?",
-        "options": [
-          "A banyan tree",
-          "An apple tree",
-          "A mango tree",
-          "A coconut tree"
-        ],
-        "answer": "An apple tree"
-      },
-      {
-        "id": "c5e-26u16-m2",
-        "marks": 1,
-        "question": "What did the boy do with the apples when he needed money?",
-        "options": [
-          "Gave them to his friends",
-          "Sold them in the city",
-          "Threw them in the river",
-          "Ate all of them"
-        ],
-        "answer": "Sold them in the city"
-      },
-      {
-        "id": "c5e-26u16-m3",
-        "marks": 1,
-        "question": "What did the tree give the young man to build a house?",
-        "options": [
-          "Leaves",
-          "Its sturdy branches",
-          "Its roots",
-          "Apples"
-        ],
-        "answer": "Its sturdy branches"
-      },
-      {
-        "id": "c5e-26u16-m4",
-        "marks": 1,
-        "question": "What did the tree offer when the boy was an old man?",
-        "options": [
-          "Gold coins",
-          "Its quiet stump to sit and rest",
-          "A new coat",
-          "Delicious food"
-        ],
-        "answer": "Its quiet stump to sit and rest"
-      },
-      {
-        "id": "c5e-26u16-m5",
-        "marks": 1,
-        "question": "What did the little boy do with the tree's branches as a child?",
-        "options": [
-          "Burned them",
-          "Swung from them",
-          "Sold them",
-          "Painted them"
-        ],
-        "answer": "Swung from them"
-      }
-    ],
-    "fillInTheBlanks": [
-      {
-        "id": "c5e-26u16-f1",
-        "marks": 1,
-        "sentence": "The tree loved the little _____ very much.",
-        "answer": "boy"
-      },
-      {
-        "id": "c5e-26u16-f2",
-        "marks": 1,
-        "sentence": "The boy sold sweet _____ in the city to earn money.",
-        "answer": "apples"
-      },
-      {
-        "id": "c5e-26u16-f3",
-        "marks": 1,
-        "sentence": "The tree gave its sturdy _____ to build a house.",
-        "answer": "branches"
-      },
-      {
-        "id": "c5e-26u16-f4",
-        "marks": 1,
-        "sentence": "The old man sat on the tree's _____ to rest.",
-        "answer": "stump"
-      },
-      {
-        "id": "c5e-26u16-f5",
-        "marks": 1,
-        "sentence": "The tree gave gifts _____ to the boy it loved.",
-        "answer": "selflessly"
-      }
-    ],
-    "trueFalse": [
-      {
-        "id": "c5e-26u16-t1",
-        "marks": 1,
-        "statement": "The little boy loved to climb the apple tree.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c5e-26u16-t2",
-        "marks": 1,
-        "statement": "The tree refused to help the boy.",
-        "isTrue": false,
-        "answer": "False"
-      },
-      {
-        "id": "c5e-26u16-t3",
-        "marks": 1,
-        "statement": "The tree gave its branches to make a boat.",
-        "isTrue": false,
-        "answer": "False"
-      },
-      {
-        "id": "c5e-26u16-t4",
-        "marks": 1,
-        "statement": "The tree was happy giving selflessly.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c5e-26u16-t5",
-        "marks": 1,
-        "statement": "At the end, the old man sat on the tree's stump to rest.",
-        "isTrue": true,
-        "answer": "True"
-      }
-    ],
-    "shortQuestions": [
-      {
-        "id": "c5e-26u16-s1",
-        "marks": 2,
-        "question": "How did the boy play with the apple tree when he was young?",
-        "answer": "He climbed its trunk, swung from its branches, and ate its delicious apples."
-      },
-      {
-        "id": "c5e-26u16-s2",
-        "marks": 2,
-        "question": "How did the tree help the boy when he needed money?",
-        "answer": "The tree told him to pluck and sell all its apples in the city."
-      },
-      {
-        "id": "c5e-26u16-s3",
-        "marks": 2,
-        "question": "What did the tree provide for the boy to build a home?",
-        "answer": "The tree happily gave him its sturdy branches to build his house."
-      },
-      {
-        "id": "c5e-26u16-s4",
-        "marks": 2,
-        "question": "What moral lesson does the story teach us?",
-        "answer": "It teaches us unconditional love, selflessness, and the generous gifts that nature provides us."
-      },
-      {
-        "id": "c5e-26u16-s5",
-        "marks": 2,
-        "question": "Why did the old man need the tree's stump at the end?",
-        "answer": "Because he was old and tired and needed a quiet place to sit and rest."
-      }
-    ]
-  },
-  {
-    "id": "seen-c5e-2026-u18",
-    "classId": "class-5",
-    "subjectKey": "english",
-    "unitNumber": 18,
-    "unitTitle": "Unit 18: Nakshi Kantha",
-    "lessonId": "c5-e-u18-l1",
-    "lessonTitle": "Lesson 1: Traditional Craft of Bangladesh",
-    "title": "The Art of Nakshi Kantha",
-    "sourceText": "Nakshi Kantha is a traditional embroidered quilt of Bangladesh. The word 'naksha' means artistic pattern. Rural women make these beautiful quilts using old sarees, lungis, and colored threads. In the quiet rainy afternoons, women sit together in courtyards and sew intricate designs depicting flowers, birds, folk motifs, and village life. Jasimuddin's famous pastoral poem 'Nakshi Kanthar Math' made this traditional craft world-renowned. Today, Nakshi Kanthas are cherished not only across Bangladesh but also exported worldwide as precious cultural handicrafts.",
-    "clues": [
-      "traditional",
-      "embroidered",
-      "naksha",
-      "sarees",
-      "threads",
-      "Jasimuddin",
-      "motifs",
-      "handicrafts",
-      "pattern"
-    ],
-    "mcq": [
-      {
-        "id": "c5e-26u18-m1",
-        "marks": 1,
-        "question": "What does the word 'naksha' mean?",
-        "options": [
-          "Old clothes",
-          "Artistic pattern",
-          "Rainy weather",
-          "Village river"
-        ],
-        "answer": "Artistic pattern"
-      },
-      {
-        "id": "c5e-26u18-m2",
-        "marks": 1,
-        "question": "What materials are used to make Nakshi Kantha?",
-        "options": [
-          "Old sarees, lungis, and colored threads",
-          "Steel wires and plastic",
-          "Paper and glue",
-          "Wood and leather"
-        ],
-        "answer": "Old sarees, lungis, and colored threads"
-      },
-      {
-        "id": "c5e-26u18-m3",
-        "marks": 1,
-        "question": "Who wrote the famous poem 'Nakshi Kanthar Math'?",
-        "options": [
-          "Kazi Nazrul Islam",
-          "Rabindranath Tagore",
-          "Jasimuddin",
-          "Jibanananda Das"
-        ],
-        "answer": "Jasimuddin"
-      },
-      {
-        "id": "c5e-26u18-m4",
-        "marks": 1,
-        "question": "What motifs are commonly embroidered on Nakshi Kanthas?",
-        "options": [
-          "Cars and airplanes",
-          "Flowers, birds, and village life",
-          "Skyscrapers and bridges",
-          "Robots and computers"
-        ],
-        "answer": "Flowers, birds, and village life"
-      },
-      {
-        "id": "c5e-26u18-m5",
-        "marks": 1,
-        "question": "Where do rural women usually sit together to sew Nakshi Kantha?",
-        "options": [
-          "In factories",
-          "In courtyards",
-          "In markets",
-          "On boats"
-        ],
-        "answer": "In courtyards"
-      }
-    ],
-    "fillInTheBlanks": [
-      {
-        "id": "c5e-26u18-f1",
-        "marks": 1,
-        "sentence": "Nakshi Kantha is a _____ embroidered quilt.",
-        "answer": "traditional"
-      },
-      {
-        "id": "c5e-26u18-f2",
-        "marks": 1,
-        "sentence": "The word 'naksha' means artistic _____.",
-        "answer": "pattern"
-      },
-      {
-        "id": "c5e-26u18-f3",
-        "marks": 1,
-        "sentence": "Poet _____ wrote 'Nakshi Kanthar Math'.",
-        "answer": "Jasimuddin"
-      },
-      {
-        "id": "c5e-26u18-f4",
-        "marks": 1,
-        "sentence": "Nakshi Kanthas are exported as precious cultural _____.",
-        "answer": "handicrafts"
-      },
-      {
-        "id": "c5e-26u18-f5",
-        "marks": 1,
-        "sentence": "Rural women sew intricate designs depicting flowers, birds, and folk _____.",
-        "answer": "motifs"
-      }
-    ],
-    "trueFalse": [
-      {
-        "id": "c5e-26u18-t1",
-        "marks": 1,
-        "statement": "Nakshi Kantha is made using new silk cloth only.",
-        "isTrue": false,
-        "answer": "False"
-      },
-      {
-        "id": "c5e-26u18-t2",
-        "marks": 1,
-        "statement": "Rural women sit together to stitch Nakshi Kanthas.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c5e-26u18-t3",
-        "marks": 1,
-        "statement": "Nakshi Kanthar Math made this craft famous.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c5e-26u18-t4",
-        "marks": 1,
-        "statement": "Nakshi Kanthas are only known inside Bangladesh.",
-        "isTrue": false,
-        "answer": "False"
-      },
-      {
-        "id": "c5e-26u18-t5",
-        "marks": 1,
-        "statement": "Women often sew Nakshi Kanthas on rainy afternoons.",
-        "isTrue": true,
-        "answer": "True"
-      }
-    ],
-    "shortQuestions": [
-      {
-        "id": "c5e-26u18-s1",
-        "marks": 2,
-        "question": "What is Nakshi Kantha?",
-        "answer": "Nakshi Kantha is a traditional embroidered quilt of Bangladesh made with artistic hand-stitched patterns."
-      },
-      {
-        "id": "c5e-26u18-s2",
-        "marks": 2,
-        "question": "How do rural women create Nakshi Kanthas?",
-        "answer": "They layer old sarees or lungis and sew intricate designs using colored threads."
-      },
-      {
-        "id": "c5e-26u18-s3",
-        "marks": 2,
-        "question": "Which famous literary work celebrated Nakshi Kantha?",
-        "answer": "Jasimuddin's famous masterpiece narrative poem 'Nakshi Kanthar Math' celebrated it."
-      },
-      {
-        "id": "c5e-26u18-s4",
-        "marks": 2,
-        "question": "What designs are usually seen on Nakshi Kanthas?",
-        "answer": "Designs of flowers, birds, foliage, rural scenes, and traditional folk motifs are commonly depicted."
-      },
-      {
-        "id": "c5e-26u18-s5",
-        "marks": 2,
-        "question": "Why are Nakshi Kanthas exported worldwide today?",
-        "answer": "They are cherished and exported worldwide as precious traditional cultural handicrafts."
-      }
-    ]
-  },
-  {
     "id": "seen-c5b-2026-ch1",
     "classId": "class-5",
     "subjectKey": "bangla",
@@ -6813,933 +5334,186 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
     ]
   },
   {
-    "id": "seen-c4e-2026-u4",
-    "classId": "class-4",
+    "id": "seen-c5e-2026-u1",
+    "classId": "class-5",
     "subjectKey": "english",
-    "unitNumber": 4,
-    "unitTitle": "Unit 4: Enjoying Annual Sports",
-    "lessonId": "c4-e-u4-l1",
-    "lessonTitle": "Enjoying Annual Sports",
-    "title": "Annual Sports Day at School",
-    "sourceText": "It is a bright sunny morning at school. Today is the annual sports day. Students are very happy and excited. Rahat and Ripa are talking about the events. Rahat wants to take part in the 100-metre race and the long jump. Ripa enjoys skipping with a rope and wants to join the skipping race. Teachers blow the whistle and cheer for all participants. Ripa wishes Rahat good luck before his race begins.",
+    "unitNumber": 1,
+    "unitTitle": "Unit 1: At the Library",
+    "lessonId": "c5-e-u1-l1",
+    "lessonTitle": "Lesson 1: Meeting at the Public Library",
+    "title": "At the Library",
+    "sourceText": "Rina and Omar are in the public library. They have come to the library to read books. Today, they have seen a new girl in the library. She is looking for some books on the bookshelves. On their way back home, they become introduced and have a conversation. Rupa says her family has just moved to this neighbourhood. Rupa loves to read storybooks, Omar enjoys reading biographies of famous people, and Rina finds science fiction very interesting. Rupa is also fond of science fiction. She could not borrow any books today because she is waiting for the library card. They happily agree to meet at the library tomorrow after school.",
     "clues": [
-      "sports",
-      "excited",
-      "100-metre",
-      "long jump",
-      "skipping",
-      "whistle",
-      "luck",
-      "sunny",
-      "race"
-    ],
-    "mcq": [
-      {
-        "id": "c4e26u4-m1",
-        "marks": 1,
-        "question": "What event is happening at school today?",
-        "options": [
-          "Book Fair",
-          "Annual Sports Day",
-          "Science Exhibition",
-          "Art Contest"
-        ],
-        "answer": "Annual Sports Day"
-      },
-      {
-        "id": "c4e26u4-m2",
-        "marks": 1,
-        "question": "Which two events does Rahat want to join?",
-        "options": [
-          "Cricket and chess",
-          "100-metre race and long jump",
-          "Swimming and cycling",
-          "Football and skipping"
-        ],
-        "answer": "100-metre race and long jump"
-      },
-      {
-        "id": "c4e26u4-m3",
-        "marks": 1,
-        "question": "What event does Ripa enjoy?",
-        "options": [
-          "High jump",
-          "Shot put",
-          "Skipping with a rope",
-          "Relay race"
-        ],
-        "answer": "Skipping with a rope"
-      },
-      {
-        "id": "c4e26u4-m4",
-        "marks": 1,
-        "question": "How do the students feel on annual sports day?",
-        "options": [
-          "Sleepy",
-          "Happy and excited",
-          "Afraid",
-          "Bored"
-        ],
-        "answer": "Happy and excited"
-      },
-      {
-        "id": "c4e26u4-m5",
-        "marks": 1,
-        "question": "What does Ripa wish Rahat before his race?",
-        "options": [
-          "Good night",
-          "Good luck",
-          "Safe journey",
-          "Happy birthday"
-        ],
-        "answer": "Good luck"
-      }
-    ],
-    "fillInTheBlanks": [
-      {
-        "id": "c4e26u4-f1",
-        "marks": 1,
-        "sentence": "Rahat and Ripa are talking about their annual ____.",
-        "answer": "sports"
-      },
-      {
-        "id": "c4e26u4-f2",
-        "marks": 1,
-        "sentence": "Rahat wants to participate in the 100-metre ____ and long jump.",
-        "answer": "race"
-      },
-      {
-        "id": "c4e26u4-f3",
-        "marks": 1,
-        "sentence": "Ripa enjoys ____ with a rope.",
-        "answer": "skipping"
-      },
-      {
-        "id": "c4e26u4-f4",
-        "marks": 1,
-        "sentence": "Teachers blow the ____ and cheer for participants.",
-        "answer": "whistle"
-      },
-      {
-        "id": "c4e26u4-f5",
-        "marks": 1,
-        "sentence": "Ripa wishes good ____ to Rahat.",
-        "answer": "luck"
-      }
-    ],
-    "trueFalse": [
-      {
-        "id": "c4e26u4-tf1",
-        "marks": 1,
-        "statement": "Rahat and Ripa are upset about annual sports day.",
-        "isTrue": false,
-        "answer": "False (They are very happy and excited)"
-      },
-      {
-        "id": "c4e26u4-tf2",
-        "marks": 1,
-        "statement": "Rahat wants to take part in the 100-metre race.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c4e26u4-tf3",
-        "marks": 1,
-        "statement": "Ripa likes participating in skipping.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c4e26u4-tf4",
-        "marks": 1,
-        "statement": "Teachers stay inside the library during the races.",
-        "isTrue": false,
-        "answer": "False (Teachers blow the whistle and cheer)"
-      },
-      {
-        "id": "c4e26u4-tf5",
-        "marks": 1,
-        "statement": "Annual sports make students energetic and cheerful.",
-        "isTrue": true,
-        "answer": "True"
-      }
-    ],
-    "shortQuestions": [
-      {
-        "id": "c4e26u4-s1",
-        "marks": 2,
-        "question": "What sports events does Rahat want to participate in?",
-        "answer": "Rahat wants to participate in the 100-metre race and the long jump."
-      },
-      {
-        "id": "c4e26u4-s2",
-        "marks": 2,
-        "question": "Which game does Ripa enjoy playing?",
-        "answer": "Ripa enjoys skipping with a rope."
-      },
-      {
-        "id": "c4e26u4-s3",
-        "marks": 2,
-        "question": "Why do students look excited on annual sports day?",
-        "answer": "Because they enjoy taking part in races and cheering for their friends."
-      },
-      {
-        "id": "c4e26u4-s4",
-        "marks": 2,
-        "question": "What do teachers do during the sports events?",
-        "answer": "Teachers blow the whistle and cheer for all participants."
-      },
-      {
-        "id": "c4e26u4-s5",
-        "marks": 2,
-        "question": "What did Ripa wish Rahat before his race?",
-        "answer": "Ripa wished Rahat good luck before his race began."
-      }
-    ]
-  },
-  {
-    "id": "seen-c4e-2026-u9",
-    "classId": "class-4",
-    "subjectKey": "english",
-    "unitNumber": 9,
-    "unitTitle": "Unit 9: Gardening",
-    "lessonId": "c4-e-u9-l1",
-    "lessonTitle": "My Little Garden",
-    "title": "Gardening in Front of Our House",
-    "sourceText": "I have a beautiful garden in front of my house. I love gardening very much because plants make our surroundings green and fresh. In my garden, I grow flower plants like rose and marigold, as well as vegetable plants like tomato and bean. For gardening, I use seeds, rich soil, cow dung, a spade, a tub, and a watering pot. Every morning, I dig the soil lightly, remove weeds, and water the plants gently with my watering pot. Seeing blooming flowers gives me great joy.",
-    "clues": [
-      "garden",
-      "marigold",
-      "tomato",
-      "spade",
-      "watering pot",
-      "seeds",
-      "weeds",
-      "soil",
-      "fresh",
-      "watering",
-      "flower"
-    ],
-    "mcq": [
-      {
-        "id": "c4e26u9-m1",
-        "marks": 1,
-        "question": "Where is the garden situated?",
-        "options": [
-          "Behind the market",
-          "In front of the house",
-          "Beside a highway",
-          "Inside a shop"
-        ],
-        "answer": "In front of the house"
-      },
-      {
-        "id": "c4e26u9-m2",
-        "marks": 1,
-        "question": "Which flowers grow in the garden?",
-        "options": [
-          "Lotus and lily",
-          "Rose and marigold",
-          "Daisy and orchid",
-          "Tulip and dahlia"
-        ],
-        "answer": "Rose and marigold"
-      },
-      {
-        "id": "c4e26u9-m3",
-        "marks": 1,
-        "question": "Which tool is used to water the plants?",
-        "options": [
-          "Hammer",
-          "Watering pot",
-          "Scissors",
-          "Ruler"
-        ],
-        "answer": "Watering pot"
-      },
-      {
-        "id": "c4e26u9-m4",
-        "marks": 1,
-        "question": "What natural fertilizer is added to the soil?",
-        "options": [
-          "Plastic",
-          "Cow dung",
-          "Sand",
-          "Oil"
-        ],
-        "answer": "Cow dung"
-      },
-      {
-        "id": "c4e26u9-m5",
-        "marks": 1,
-        "question": "Which vegetables are grown in the garden?",
-        "options": [
-          "Potato and onion",
-          "Tomato and bean",
-          "Carrot and radish",
-          "Pea and cabbage"
-        ],
-        "answer": "Tomato and bean"
-      }
-    ],
-    "fillInTheBlanks": [
-      {
-        "id": "c4e26u9-f1",
-        "marks": 1,
-        "sentence": "Plants make our surroundings green and ____.",
-        "answer": "fresh"
-      },
-      {
-        "id": "c4e26u9-f2",
-        "marks": 1,
-        "sentence": "We use a ____ to dig the soil for planting seeds.",
-        "answer": "spade"
-      },
-      {
-        "id": "c4e26u9-f3",
-        "marks": 1,
-        "sentence": "Every morning I water the plants with my ____ pot.",
-        "answer": "watering"
-      },
-      {
-        "id": "c4e26u9-f4",
-        "marks": 1,
-        "sentence": "Rose and marigold are popular ____ plants.",
-        "answer": "flower"
-      },
-      {
-        "id": "c4e26u9-f5",
-        "marks": 1,
-        "sentence": "Removing ____ helps garden plants grow healthy.",
-        "answer": "weeds"
-      }
-    ],
-    "trueFalse": [
-      {
-        "id": "c4e26u9-tf1",
-        "marks": 1,
-        "statement": "The garden has both flowers and vegetables.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c4e26u9-tf2",
-        "marks": 1,
-        "statement": "A spade is used to paint pictures.",
-        "isTrue": false,
-        "answer": "False (A spade is used for digging soil)"
-      },
-      {
-        "id": "c4e26u9-tf3",
-        "marks": 1,
-        "statement": "Tomato and bean plants are grown in the garden.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c4e26u9-tf4",
-        "marks": 1,
-        "statement": "We should never water garden plants.",
-        "isTrue": false,
-        "answer": "False (Plants need regular watering)"
-      },
-      {
-        "id": "c4e26u9-tf5",
-        "marks": 1,
-        "statement": "Cow dung helps make the garden soil fertile.",
-        "isTrue": true,
-        "answer": "True"
-      }
-    ],
-    "shortQuestions": [
-      {
-        "id": "c4e26u9-s1",
-        "marks": 2,
-        "question": "Name three tools or items used for gardening.",
-        "answer": "Seeds, a spade, and a watering pot (also tubs and cow dung)."
-      },
-      {
-        "id": "c4e26u9-s2",
-        "marks": 2,
-        "question": "What flowers and vegetables are grown in the garden?",
-        "answer": "Rose and marigold flowers, and tomato and bean vegetables."
-      },
-      {
-        "id": "c4e26u9-s3",
-        "marks": 2,
-        "question": "How do you take care of your garden every morning?",
-        "answer": "By removing weeds, digging soil gently, and watering the plants."
-      },
-      {
-        "id": "c4e26u9-s4",
-        "marks": 2,
-        "question": "Where is the garden located and why does the speaker love gardening?",
-        "answer": "It is in front of the house, and the speaker loves it because plants make surroundings green and fresh."
-      },
-      {
-        "id": "c4e26u9-s5",
-        "marks": 2,
-        "question": "What gives great joy to the gardener?",
-        "answer": "Seeing blooming flowers in the garden gives great joy."
-      }
-    ]
-  },
-  {
-    "id": "seen-c4e-2026-u11",
-    "classId": "class-4",
-    "subjectKey": "english",
-    "unitNumber": 11,
-    "unitTitle": "Unit 11: A Holiday Trip",
-    "lessonId": "c4-e-u11-l1",
-    "lessonTitle": "Tourist Places of Bangladesh",
-    "title": "A Holiday Trip Across Bangladesh",
-    "sourceText": "Bangladesh has many beautiful historical and natural places to visit during holidays. Last winter, I went on a holiday trip with my family. First, we visited the National Martyrs' Memorial at Savar, built in memory of the martyrs of our Liberation War in 1971. Next, we travelled to Bagerhat to see the famous Shat Gambuj Mosque with its many domes built by Khan Jahan Ali. Later, we saw the lush green tea gardens in Sylhet and finally enjoyed the sunset at Cox's Bazar, the longest natural sea beach in the world.",
-    "clues": [
-      "Savar",
-      "1971",
-      "Shat Gambuj",
-      "Bagerhat",
-      "Sylhet",
-      "tea",
-      "Cox's Bazar",
-      "beach",
-      "domes",
-      "winter"
-    ],
-    "mcq": [
-      {
-        "id": "c4e26u11-m1",
-        "marks": 1,
-        "question": "Where is the National Martyrs' Memorial located?",
-        "options": [
-          "Bagerhat",
-          "Savar",
-          "Sylhet",
-          "Cox's Bazar"
-        ],
-        "answer": "Savar"
-      },
-      {
-        "id": "c4e26u11-m2",
-        "marks": 1,
-        "question": "Who built the Shat Gambuj Mosque in Bagerhat?",
-        "options": [
-          "Isa Khan",
-          "Khan Jahan Ali",
-          "Shaista Khan",
-          "Mir Jumla"
-        ],
-        "answer": "Khan Jahan Ali"
-      },
-      {
-        "id": "c4e26u11-m3",
-        "marks": 1,
-        "question": "What is Sylhet famous for?",
-        "options": [
-          "Snow mountains",
-          "Lush green tea gardens",
-          "Coral reefs",
-          "Desert dunes"
-        ],
-        "answer": "Lush green tea gardens"
-      },
-      {
-        "id": "c4e26u11-m4",
-        "marks": 1,
-        "question": "Which place has the longest natural sea beach in the world?",
-        "options": [
-          "Kuakata",
-          "Patenga",
-          "Cox's Bazar",
-          "Teknaf"
-        ],
-        "answer": "Cox's Bazar"
-      },
-      {
-        "id": "c4e26u11-m5",
-        "marks": 1,
-        "question": "In which year did our Liberation War take place?",
-        "options": [
-          "1952",
-          "1969",
-          "1971",
-          "1990"
-        ],
-        "answer": "1971"
-      }
-    ],
-    "fillInTheBlanks": [
-      {
-        "id": "c4e26u11-f1",
-        "marks": 1,
-        "sentence": "The National Martyrs' Memorial at Savar honours the martyrs of ____.",
-        "answer": "1971"
-      },
-      {
-        "id": "c4e26u11-f2",
-        "marks": 1,
-        "sentence": "Shat Gambuj Mosque in Bagerhat has many ____.",
-        "answer": "domes"
-      },
-      {
-        "id": "c4e26u11-f3",
-        "marks": 1,
-        "sentence": "Sylhet is well known for its green ____ gardens.",
-        "answer": "tea"
-      },
-      {
-        "id": "c4e26u11-f4",
-        "marks": 1,
-        "sentence": "Cox's Bazar is the longest natural sea ____ in the world.",
-        "answer": "beach"
-      },
-      {
-        "id": "c4e26u11-f5",
-        "marks": 1,
-        "sentence": "Our family went on the holiday trip last ____.",
-        "answer": "winter"
-      }
-    ],
-    "trueFalse": [
-      {
-        "id": "c4e26u11-tf1",
-        "marks": 1,
-        "statement": "The National Martyrs' Memorial is situated in Bagerhat.",
-        "isTrue": false,
-        "answer": "False (It is situated in Savar)"
-      },
-      {
-        "id": "c4e26u11-tf2",
-        "marks": 1,
-        "statement": "Khan Jahan Ali built the famous Shat Gambuj Mosque.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c4e26u11-tf3",
-        "marks": 1,
-        "statement": "Cox's Bazar is the longest natural sea beach in the world.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c4e26u11-tf4",
-        "marks": 1,
-        "statement": "Sylhet is covered in sandy deserts instead of tea gardens.",
-        "isTrue": false,
-        "answer": "False (Sylhet has lush green tea gardens)"
-      },
-      {
-        "id": "c4e26u11-tf5",
-        "marks": 1,
-        "statement": "Visiting historical places teaches us about our heritage.",
-        "isTrue": true,
-        "answer": "True"
-      }
-    ],
-    "shortQuestions": [
-      {
-        "id": "c4e26u11-s1",
-        "marks": 2,
-        "question": "Why was the National Martyrs' Memorial at Savar built?",
-        "answer": "It was built in memory of the martyrs of our Liberation War in 1971."
-      },
-      {
-        "id": "c4e26u11-s2",
-        "marks": 2,
-        "question": "Where is Shat Gambuj Mosque located and who built it?",
-        "answer": "It is located in Bagerhat and was built by Khan Jahan Ali."
-      },
-      {
-        "id": "c4e26u11-s3",
-        "marks": 2,
-        "question": "What natural wonders can tourists see in Sylhet and Cox's Bazar?",
-        "answer": "Green tea gardens in Sylhet and the longest natural sea beach in Cox's Bazar."
-      },
-      {
-        "id": "c4e26u11-s4",
-        "marks": 2,
-        "question": "When did the speaker go on the holiday trip and with whom?",
-        "answer": "The speaker went on the holiday trip last winter with their family."
-      },
-      {
-        "id": "c4e26u11-s5",
-        "marks": 2,
-        "question": "What did the family enjoy at Cox's Bazar?",
-        "answer": "They enjoyed the sunset at Cox's Bazar, the longest natural sea beach in the world."
-      }
-    ]
-  },
-  {
-    "id": "seen-c4e-2026-u13",
-    "classId": "class-4",
-    "subjectKey": "english",
-    "unitNumber": 13,
-    "unitTitle": "Unit 13: Planning to Visit the Book Fair",
-    "lessonId": "c4-e-u13-l1",
-    "lessonTitle": "A Weekend Plan for the Book Fair",
-    "title": "Planning to Visit the Book Fair",
-    "sourceText": "Last Friday, Rajib and his friends planned to visit the Ekushey Book Fair on the weekend. They were very excited because there were many colourful stalls displaying storybooks, science books, and poetry collections. Using clear sequence words, Rajib explained their plan. First, they would meet at the school gate at 3:00 PM. Next, they would enter the fairground together and visit the children's corner. Then, each friend would buy two storybooks. After that, they would take some snacks and share what books they picked. Finally, they would return home safely before evening.",
-    "clues": [
-      "Book Fair",
-      "First",
-      "Next",
-      "Then",
-      "After that",
-      "Finally",
-      "stalls",
+      "public library",
+      "bookshelves",
+      "neighbourhood",
       "storybooks",
-      "book",
-      "poetry"
+      "biographies",
+      "science fiction",
+      "library card",
+      "tomorrow"
     ],
     "mcq": [
       {
-        "id": "c4e26u13-m1",
-        "marks": 1,
-        "question": "Where did Rajib and his friends plan to go on the weekend?",
+        "id": "seen-c5e-u1-m1",
+        "question": "Where are Rina and Omar?",
         "options": [
-          "To the zoo",
-          "To the book fair",
-          "To a stadium",
-          "To a cinema"
+          "In a bookstore",
+          "In the public library",
+          "In a museum",
+          "At a train station"
         ],
-        "answer": "To the book fair"
+        "answer": "In the public library",
+        "marks": 1
       },
       {
-        "id": "c4e26u13-m2",
-        "marks": 1,
-        "question": "What words did Rajib use to show the order of activities?",
+        "id": "seen-c5e-u1-m2",
+        "question": "Who has just moved to the neighbourhood?",
         "options": [
-          "Past verbs",
-          "Sequence words like First, Next, Finally",
-          "Only adjectives",
-          "Names of months"
+          "Rina",
+          "Omar",
+          "Rupa",
+          "Sadia"
         ],
-        "answer": "Sequence words like First, Next, Finally"
+        "answer": "Rupa",
+        "marks": 1
       },
       {
-        "id": "c4e26u13-m3",
-        "marks": 1,
-        "question": "Where would they meet first at 3:00 PM?",
+        "id": "seen-c5e-u1-m3",
+        "question": "What kind of books does Omar enjoy reading?",
         "options": [
-          "At the bus stand",
-          "At the school gate",
-          "Inside a library",
-          "At a restaurant"
+          "Storybooks",
+          "Comic books",
+          "Biographies of famous people",
+          "Dictionaries"
         ],
-        "answer": "At the school gate"
+        "answer": "Biographies of famous people",
+        "marks": 1
       },
       {
-        "id": "c4e26u13-m4",
-        "marks": 1,
-        "question": "How many storybooks would each friend buy?",
+        "id": "seen-c5e-u1-m4",
+        "question": "Which type of books do both Rina and Rupa like?",
         "options": [
-          "One",
-          "Two",
-          "Five",
-          "Ten"
+          "Cookbooks",
+          "Science fiction",
+          "Travel guides",
+          "Grammar books"
         ],
-        "answer": "Two"
+        "answer": "Science fiction",
+        "marks": 1
       },
       {
-        "id": "c4e26u13-m5",
-        "marks": 1,
-        "question": "Why were they excited about the book fair?",
+        "id": "seen-c5e-u1-m5",
+        "question": "Why could Rupa not borrow any books today?",
         "options": [
-          "Free toys",
-          "Many colourful stalls of books",
-          "Loud music",
-          "Sports races"
+          "The library was closed",
+          "She forgot her bag",
+          "She is waiting for the library card",
+          "All books were borrowed"
         ],
-        "answer": "Many colourful stalls of books"
-      }
-    ],
-    "fillInTheBlanks": [
-      {
-        "id": "c4e26u13-f1",
-        "marks": 1,
-        "sentence": "Rajib and his friends planned to visit the ____ fair on the weekend.",
-        "answer": "book"
-      },
-      {
-        "id": "c4e26u13-f2",
-        "marks": 1,
-        "sentence": "____, they would meet at the school gate at 3:00 PM.",
-        "answer": "First"
-      },
-      {
-        "id": "c4e26u13-f3",
-        "marks": 1,
-        "sentence": "Each friend wanted to buy two ____ from the children's corner.",
-        "answer": "storybooks"
-      },
-      {
-        "id": "c4e26u13-f4",
-        "marks": 1,
-        "sentence": "Many stalls displayed storybooks, science books, and ____ collections.",
-        "answer": "poetry"
-      },
-      {
-        "id": "c4e26u13-f5",
-        "marks": 1,
-        "sentence": "____, they would return home safely before evening.",
-        "answer": "Finally"
+        "answer": "She is waiting for the library card",
+        "marks": 1
       }
     ],
     "trueFalse": [
       {
-        "id": "c4e26u13-tf1",
-        "marks": 1,
-        "statement": "Rajib planned the book fair trip alone without any friends.",
+        "id": "seen-c5e-u1-tf1",
+        "statement": "Rina and Omar came to the public library to read books.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u1-tf2",
+        "statement": "Rupa has lived in that neighbourhood for many years.",
         "isTrue": false,
-        "answer": "False (He planned it with his friends)"
+        "answer": "False (Her family has just moved there)",
+        "marks": 1
       },
       {
-        "id": "c4e26u13-tf2",
-        "marks": 1,
-        "statement": "Words like First, Next, Then, After that, Finally describe sequence.",
+        "id": "seen-c5e-u1-tf3",
+        "statement": "Omar enjoys reading biographies of famous people.",
         "isTrue": true,
-        "answer": "True"
+        "answer": "True",
+        "marks": 1
       },
       {
-        "id": "c4e26u13-tf3",
-        "marks": 1,
-        "statement": "They decided to meet at the school gate at 3:00 PM.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c4e26u13-tf4",
-        "marks": 1,
-        "statement": "No storybooks were available at the fair.",
+        "id": "seen-c5e-u1-tf4",
+        "statement": "Rupa borrowed three science fiction books today.",
         "isTrue": false,
-        "answer": "False (Many stalls displayed storybooks)"
+        "answer": "False (She could not borrow any because she is waiting for her library card)",
+        "marks": 1
       },
       {
-        "id": "c4e26u13-tf5",
-        "marks": 1,
-        "statement": "They planned to return home safely before evening.",
+        "id": "seen-c5e-u1-tf5",
+        "statement": "They plan to come back to the library tomorrow after school.",
         "isTrue": true,
-        "answer": "True"
-      }
-    ],
-    "shortQuestions": [
-      {
-        "id": "c4e26u13-s1",
-        "marks": 2,
-        "question": "Which five sequence words did Rajib use to describe the plan?",
-        "answer": "First, Next, Then, After that, and Finally."
-      },
-      {
-        "id": "c4e26u13-s2",
-        "marks": 2,
-        "question": "Why were Rajib and his friends excited about visiting the book fair?",
-        "answer": "Because there were many stalls with storybooks, science books, and poetry collections."
-      },
-      {
-        "id": "c4e26u13-s3",
-        "marks": 2,
-        "question": "What would they do after visiting the children's corner?",
-        "answer": "Each friend would buy two storybooks and then share snacks together."
-      },
-      {
-        "id": "c4e26u13-s4",
-        "marks": 2,
-        "question": "Where and when did Rajib and his friends plan to meet?",
-        "answer": "They planned to meet at the school gate at 3:00 PM."
-      },
-      {
-        "id": "c4e26u13-s5",
-        "marks": 2,
-        "question": "When did they plan to return home?",
-        "answer": "They planned to return home safely before evening."
-      }
-    ]
-  },
-  {
-    "id": "seen-c4e-2026-u17",
-    "classId": "class-4",
-    "subjectKey": "english",
-    "unitNumber": 17,
-    "unitTitle": "Unit 17: The Land of Mountains",
-    "lessonId": "c4-e-u17-l1",
-    "lessonTitle": "Exploring Nepal",
-    "title": "The Land of Mountains: Nepal",
-    "sourceText": "Nepal is our friendly neighbouring country in South Asia, famously known as the Land of Mountains. It has some of the highest peaks in the world, including Mount Everest, Mount Daulagiri, Mount Annapurna, and Mount Manaslu. Tourists love visiting Phewa Lake in Pokhara to enjoy calm waters reflecting the snowy peaks. Wildlife lovers explore Chitwan National Park, home to elephants, one-horned rhinos, tigers, and colourful birds. In Kathmandu, the capital city, visitors admire old buildings, palaces, and colourful temples.",
-    "clues": [
-      "Nepal",
-      "Everest",
-      "Pokhara",
-      "Phewa Lake",
-      "Chitwan",
-      "Kathmandu",
-      "rhinos",
-      "temples",
-      "Daulagiri",
-      "Phewa",
-      "snowy"
-    ],
-    "mcq": [
-      {
-        "id": "c4e26u17-m1",
-        "marks": 1,
-        "question": "Which country is known as 'The Land of Mountains'?",
-        "options": [
-          "Bhutan",
-          "Nepal",
-          "Sri Lanka",
-          "Maldives"
-        ],
-        "answer": "Nepal"
-      },
-      {
-        "id": "c4e26u17-m2",
-        "marks": 1,
-        "question": "Where is Phewa Lake situated?",
-        "options": [
-          "In Chitwan",
-          "In Pokhara",
-          "In Dhaka",
-          "In Sylhet"
-        ],
-        "answer": "In Pokhara"
-      },
-      {
-        "id": "c4e26u17-m3",
-        "marks": 1,
-        "question": "Which national park in Nepal has elephants, rhinos, and tigers?",
-        "options": [
-          "Sundarbans",
-          "Chitwan National Park",
-          "Lawachara",
-          "Kaziranga"
-        ],
-        "answer": "Chitwan National Park"
-      },
-      {
-        "id": "c4e26u17-m4",
-        "marks": 1,
-        "question": "What is the capital city of Nepal?",
-        "options": [
-          "Pokhara",
-          "Kathmandu",
-          "Thimphu",
-          "Patna"
-        ],
-        "answer": "Kathmandu"
-      },
-      {
-        "id": "c4e26u17-m5",
-        "marks": 1,
-        "question": "Which is the highest mountain peak mentioned in the text?",
-        "options": [
-          "Mount Annapurna",
-          "Mount Everest",
-          "Mount Daulagiri",
-          "Keokradong"
-        ],
-        "answer": "Mount Everest"
+        "answer": "True",
+        "marks": 1
       }
     ],
     "fillInTheBlanks": [
       {
-        "id": "c4e26u17-f1",
-        "marks": 1,
-        "sentence": "Nepal has high peaks like Mount Everest and Mount ____.",
-        "answer": "Daulagiri"
+        "id": "seen-c5e-u1-f1",
+        "sentence": "Rina and Omar have come to the ____ to read books.",
+        "answer": "public library",
+        "marks": 1
       },
       {
-        "id": "c4e26u17-f2",
-        "marks": 1,
-        "sentence": "Tourists enjoy boating on ____ Lake in Pokhara.",
-        "answer": "Phewa"
+        "id": "seen-c5e-u1-f2",
+        "sentence": "The new girl was looking for some books on the ____.",
+        "answer": "bookshelves",
+        "marks": 1
       },
       {
-        "id": "c4e26u17-f3",
-        "marks": 1,
-        "sentence": "Elephants, rhinos, and tigers can be seen in ____ National Park.",
-        "answer": "Chitwan"
+        "id": "seen-c5e-u1-f3",
+        "sentence": "Rupa's family has just moved to this ____.",
+        "answer": "neighbourhood",
+        "marks": 1
       },
       {
-        "id": "c4e26u17-f4",
-        "marks": 1,
-        "sentence": "Old palaces and colourful ____ attract visitors to Kathmandu.",
-        "answer": "temples"
+        "id": "seen-c5e-u1-f4",
+        "sentence": "Rupa loves to read ____.",
+        "answer": "storybooks",
+        "marks": 1
       },
       {
-        "id": "c4e26u17-f5",
-        "marks": 1,
-        "sentence": "Phewa Lake reflects the ____ mountain peaks.",
-        "answer": "snowy"
-      }
-    ],
-    "trueFalse": [
-      {
-        "id": "c4e26u17-tf1",
-        "marks": 1,
-        "statement": "Mount Everest and Mount Annapurna are mountains in Nepal.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c4e26u17-tf2",
-        "marks": 1,
-        "statement": "Phewa Lake is located inside Chitwan National Park.",
-        "isTrue": false,
-        "answer": "False (Phewa Lake is in Pokhara)"
-      },
-      {
-        "id": "c4e26u17-tf3",
-        "marks": 1,
-        "statement": "Chitwan National Park is famous for wildlife like rhinos and tigers.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c4e26u17-tf4",
-        "marks": 1,
-        "statement": "Kathmandu is the capital city of Nepal.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c4e26u17-tf5",
-        "marks": 1,
-        "statement": "Nepal is surrounded by huge oceans.",
-        "isTrue": false,
-        "answer": "False (Nepal is a land of mountains)"
+        "id": "seen-c5e-u1-f5",
+        "sentence": "Rupa is waiting for the ____ to borrow books.",
+        "answer": "library card",
+        "marks": 1
       }
     ],
     "shortQuestions": [
       {
-        "id": "c4e26u17-s1",
-        "marks": 2,
-        "question": "Name two high mountain peaks located in Nepal.",
-        "answer": "Mount Everest and Mount Daulagiri (or Mount Annapurna / Mount Manaslu)."
+        "id": "seen-c5e-u1-s1",
+        "question": "Where are Rina and Omar and why did they go there?",
+        "answer": "Rina and Omar are in the public library. They went there to read books.",
+        "marks": 2
       },
       {
-        "id": "c4e26u17-s2",
-        "marks": 2,
-        "question": "What animals can be seen in Chitwan National Park?",
-        "answer": "Elephants, one-horned rhinos, tigers, and colourful birds."
+        "id": "seen-c5e-u1-s2",
+        "question": "Who is the new person in the library?",
+        "answer": "Rupa is the new girl in the library; her family just moved to the neighbourhood.",
+        "marks": 2
       },
       {
-        "id": "c4e26u17-s3",
-        "marks": 2,
-        "question": "Why do tourists visit Kathmandu and Pokhara?",
-        "answer": "Tourists visit Kathmandu for its old palaces and temples, and Pokhara for beautiful Phewa Lake."
+        "id": "seen-c5e-u1-s3",
+        "question": "What kinds of books do Rina and Omar like?",
+        "answer": "Omar enjoys reading biographies of famous people, and Rina finds science fiction very interesting.",
+        "marks": 2
       },
       {
-        "id": "c4e26u17-s4",
-        "marks": 2,
-        "question": "Where is Nepal located and what is it famously called?",
-        "answer": "Nepal is our neighbouring country in South Asia, famously called the Land of Mountains."
+        "id": "seen-c5e-u1-s4",
+        "question": "What is Rupa's reading preference?",
+        "answer": "Rupa loves reading storybooks and is also fond of reading science fiction.",
+        "marks": 2
       },
       {
-        "id": "c4e26u17-s5",
-        "marks": 2,
-        "question": "What do tourists enjoy at Phewa Lake in Pokhara?",
-        "answer": "Tourists enjoy calm waters reflecting the snowy mountain peaks."
+        "id": "seen-c5e-u1-s5",
+        "question": "When will Rupa and Omar visit the library again?",
+        "answer": "They plan to come to the library tomorrow after school.",
+        "marks": 2
       }
     ]
   },
@@ -7750,182 +5524,366 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
     "unitNumber": 2,
     "unitTitle": "Unit 2: Our School Garden",
     "lessonId": "c5-e-u2-l1",
-    "lessonTitle": "Our School Garden",
+    "lessonTitle": "Lesson 1: Taking Care of Our School Garden",
     "title": "Our School Garden",
-    "sourceText": "Our school has a lovely garden in front of the big playground. A fence encloses the garden. In the garden, there are many beautiful flowers like roses, sunflowers, jasmines and marigolds. A swarm of butterflies dances on the flowers. There is a ditch near the corner of the garden where a group of frogs live. Sometimes, we see a flock of birds sitting on the nearby trees, singing sweet songs. On a selected day, students from each class work together to clean the garden using a set of gardening tools like spades, rakes, and sickles. We also water the plants, remove weeds, and add compost to the soil for making it fertile.",
+    "sourceText": "Our school has a lovely garden in front of the big playground. A fence encloses the garden. In the garden, there are many beautiful flowers like roses, sunflowers, jasmines and marigolds. A swarm of butterflies dances on the flowers, making the garden look very beautiful. There is a ditch near the corner of the garden where a group of frogs live. Sometimes, we see a flock of birds sitting on the nearby trees, singing sweet songs. On a selected day, students from each class work together to clean the garden using a set of gardening tools like spades, rakes, and sickles. They water the plants, remove the weeds regularly, and add compost to make the soil fertile.",
     "clues": [
-      "garden",
+      "playground",
       "fence",
       "butterflies",
-      "frogs",
-      "flock",
+      "marigolds",
+      "ditch",
       "spades",
+      "weeds",
       "compost",
-      "fertile",
-      "set",
-      "weeds"
+      "fertile"
     ],
     "mcq": [
       {
-        "id": "c5e26u2-m1",
-        "marks": 1,
-        "question": "Where is the school garden located?",
+        "id": "seen-c5e-u2-m1",
+        "question": "Where is the school garden situated?",
         "options": [
           "Behind the library",
           "In front of the big playground",
-          "Next to the market",
-          "On the school roof"
+          "Inside the classroom",
+          "Beside the gate"
         ],
-        "answer": "In front of the big playground"
+        "answer": "In front of the big playground",
+        "marks": 1
       },
       {
-        "id": "c5e26u2-m2",
-        "marks": 1,
-        "question": "Which collective noun is used for butterflies in the text?",
+        "id": "seen-c5e-u2-m2",
+        "question": "Which flowers grow in the school garden?",
         "options": [
-          "A flock",
-          "A herd",
-          "A swarm",
-          "A set"
+          "Roses, sunflowers, jasmines and marigolds",
+          "Lilies and lotus only",
+          "Only cacti",
+          "Tulips and orchids"
         ],
-        "answer": "A swarm"
+        "answer": "Roses, sunflowers, jasmines and marigolds",
+        "marks": 1
       },
       {
-        "id": "c5e26u2-m3",
-        "marks": 1,
-        "question": "Where do a group of frogs live?",
+        "id": "seen-c5e-u2-m3",
+        "question": "Where does the group of frogs live?",
         "options": [
           "Inside the classroom",
-          "In a ditch near the corner",
-          "On tall branches",
-          "Under a bench"
+          "Under the fence",
+          "In a ditch near the corner of the garden",
+          "On the roof"
         ],
-        "answer": "In a ditch near the corner"
+        "answer": "In a ditch near the corner of the garden",
+        "marks": 1
       },
       {
-        "id": "c5e26u2-m4",
-        "marks": 1,
-        "question": "What do students add to the soil to make it fertile?",
+        "id": "seen-c5e-u2-m4",
+        "question": "Which tools do students use to clean the garden?",
         "options": [
-          "Salt",
-          "Sand",
-          "Compost",
-          "Plastic"
-        ],
-        "answer": "Compost"
-      },
-      {
-        "id": "c5e26u2-m5",
-        "marks": 1,
-        "question": "Which tools are used by students to clean the garden?",
-        "options": [
-          "Spades, rakes, and sickles",
           "Pens and rulers",
-          "Brooms only",
-          "Saws and hammers"
+          "Spades, rakes and sickles",
+          "Hammers and nails",
+          "Brushes and buckets"
         ],
-        "answer": "Spades, rakes, and sickles"
-      }
-    ],
-    "fillInTheBlanks": [
-      {
-        "id": "c5e26u2-f1",
-        "marks": 1,
-        "sentence": "A ____ encloses our school garden.",
-        "answer": "fence"
+        "answer": "Spades, rakes and sickles",
+        "marks": 1
       },
       {
-        "id": "c5e26u2-f2",
-        "marks": 1,
-        "sentence": "A ____ of birds sits on the nearby trees singing sweet songs.",
-        "answer": "flock"
-      },
-      {
-        "id": "c5e26u2-f3",
-        "marks": 1,
-        "sentence": "Students use a ____ of gardening tools like spades, rakes, and sickles.",
-        "answer": "set"
-      },
-      {
-        "id": "c5e26u2-f4",
-        "marks": 1,
-        "sentence": "We remove ____ regularly so the flower plants grow well.",
-        "answer": "weeds"
-      },
-      {
-        "id": "c5e26u2-f5",
-        "marks": 1,
-        "sentence": "Adding ____ makes the garden soil rich and fertile.",
-        "answer": "compost"
+        "id": "seen-c5e-u2-m5",
+        "question": "Why do students add compost to the soil?",
+        "options": [
+          "To make the fence tall",
+          "To drive away birds",
+          "To make the soil fertile",
+          "To stop flowers blooming"
+        ],
+        "answer": "To make the soil fertile",
+        "marks": 1
       }
     ],
     "trueFalse": [
       {
-        "id": "c5e26u2-tf1",
-        "marks": 1,
-        "statement": "The garden has roses, sunflowers, jasmines, and marigolds.",
+        "id": "seen-c5e-u2-tf1",
+        "statement": "A fence encloses the school garden.",
         "isTrue": true,
-        "answer": "True"
+        "answer": "True",
+        "marks": 1
       },
       {
-        "id": "c5e26u2-tf2",
-        "marks": 1,
-        "statement": "No fence surrounds the school garden.",
+        "id": "seen-c5e-u2-tf2",
+        "statement": "A swarm of butterflies dances on the flowers.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u2-tf3",
+        "statement": "A herd of cows lives in the ditch near the corner.",
         "isTrue": false,
-        "answer": "False (A fence encloses the garden)"
+        "answer": "False (A group of frogs lives in the ditch)",
+        "marks": 1
       },
       {
-        "id": "c5e26u2-tf3",
-        "marks": 1,
-        "statement": "Students work together to clean the garden and water the plants.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c5e26u2-tf4",
-        "marks": 1,
-        "statement": "A flock of frogs lives inside the teachers' room.",
+        "id": "seen-c5e-u2-tf4",
+        "statement": "Only Class Five teachers clean the garden alone.",
         "isTrue": false,
-        "answer": "False (A group of frogs lives in a ditch near the corner)"
+        "answer": "False (Students from each class work together)",
+        "marks": 1
       },
       {
-        "id": "c5e26u2-tf5",
-        "marks": 1,
-        "statement": "The garden is full of plants and flowers that give joy and happiness.",
+        "id": "seen-c5e-u2-tf5",
+        "statement": "Students water the plants and remove weeds regularly.",
         "isTrue": true,
-        "answer": "True"
+        "answer": "True",
+        "marks": 1
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "seen-c5e-u2-f1",
+        "sentence": "The school garden is in front of the big ____.",
+        "answer": "playground",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u2-f2",
+        "sentence": "A ____ encloses the school garden.",
+        "answer": "fence",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u2-f3",
+        "sentence": "A swarm of ____ dances on the flowers.",
+        "answer": "butterflies",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u2-f4",
+        "sentence": "Students use a set of gardening tools like ____, rakes, and sickles.",
+        "answer": "spades",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u2-f5",
+        "sentence": "Students add ____ to the soil to make it fertile.",
+        "answer": "compost",
+        "marks": 1
       }
     ],
     "shortQuestions": [
       {
-        "id": "c5e26u2-s1",
-        "marks": 2,
-        "question": "Name four kinds of flowers that grow in the school garden.",
-        "answer": "Roses, sunflowers, jasmines, and marigolds."
+        "id": "seen-c5e-u2-s1",
+        "question": "Where is the lovely school garden located?",
+        "answer": "It is in front of the big playground and enclosed by a fence.",
+        "marks": 2
       },
       {
-        "id": "c5e26u2-s2",
-        "marks": 2,
-        "question": "What tools do the students use to care for the garden?",
-        "answer": "They use spades, rakes, and sickles."
+        "id": "seen-c5e-u2-s2",
+        "question": "Name four flowers seen in the school garden.",
+        "answer": "Roses, sunflowers, jasmines and marigolds grow in the garden.",
+        "marks": 2
       },
       {
-        "id": "c5e26u2-s3",
-        "marks": 2,
-        "question": "How do the students keep the soil fertile and the plants healthy?",
-        "answer": "They water the plants, remove weeds regularly, and add compost to the soil."
+        "id": "seen-c5e-u2-s3",
+        "question": "What living creatures can be seen near or in the garden?",
+        "answer": "A swarm of butterflies, a group of frogs in a ditch, and a flock of birds on nearby trees.",
+        "marks": 2
       },
       {
-        "id": "c5e26u2-s4",
-        "marks": 2,
-        "question": "Where is the school garden situated and what encloses it?",
-        "answer": "It is in front of the big playground and is enclosed by a fence."
+        "id": "seen-c5e-u2-s4",
+        "question": "What tools do the students use to clean the garden?",
+        "answer": "They use spades, rakes and sickles.",
+        "marks": 2
       },
       {
-        "id": "c5e26u2-s5",
-        "marks": 2,
-        "question": "Which living creatures are seen in and around the garden?",
-        "answer": "A swarm of butterflies, a group of frogs in a ditch, and a flock of birds on nearby trees."
+        "id": "seen-c5e-u2-s5",
+        "question": "How do the students take care of the garden?",
+        "answer": "They clean the garden, water the plants, remove weeds regularly and add compost to keep the soil fertile.",
+        "marks": 2
+      }
+    ]
+  },
+  {
+    "id": "seen-c5e-2026-u3",
+    "classId": "class-5",
+    "subjectKey": "english",
+    "unitNumber": 3,
+    "unitTitle": "Unit 3: Be Quiet, Please",
+    "lessonId": "c5-e-u3-l1",
+    "lessonTitle": "Lesson 1: Playing Quietly at Home",
+    "title": "Be Quiet, Please",
+    "sourceText": "Erhan has come to play at Rayan's home, where Rayan's little sister is sleeping in the next room. When Erhan calls loudly, Rayan politely asks him to be quiet so his sister does not wake up. Erhan apologises and suggests playing carrom. Rayan agrees on condition that they speak in a low voice and avoid being noisy. Because Erhan is thirsty, Rayan brings him a glass of water and tells him to drink slowly. Both boys prefer warm water instead of cold water. Next, Rayan points out that the carrom board is near the bookshelf. Since the corner is dark, Rayan turns on the light. Seeing the board looks dirty, they clean it first and begin playing peacefully.",
+    "clues": [
+      "little sister",
+      "sleeping",
+      "carrom",
+      "low voice",
+      "thirsty",
+      "warm water",
+      "bookshelf",
+      "dirty",
+      "clean"
+    ],
+    "mcq": [
+      {
+        "id": "seen-c5e-u3-m1",
+        "question": "Who has come to play at Rayan's home?",
+        "options": [
+          "Sumon",
+          "Erhan",
+          "Omar",
+          "Rahat"
+        ],
+        "answer": "Erhan",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u3-m2",
+        "question": "Why does Rayan ask Erhan to speak in a low voice?",
+        "options": [
+          "Because guests are eating",
+          "Because his little sister is sleeping",
+          "Because he is reading",
+          "Because the TV is on"
+        ],
+        "answer": "Because his little sister is sleeping",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u3-m3",
+        "question": "What game do Erhan and Rayan decide to play?",
+        "options": [
+          "Chess",
+          "Cricket",
+          "Carrom",
+          "Badminton"
+        ],
+        "answer": "Carrom",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u3-m4",
+        "question": "Where is the carrom board kept?",
+        "options": [
+          "Near the bookshelf",
+          "Under the bed",
+          "In the kitchen",
+          "Outside in the yard"
+        ],
+        "answer": "Near the bookshelf",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u3-m5",
+        "question": "What do the boys do when they find the carrom board dirty?",
+        "options": [
+          "Throw it away",
+          "Play football instead",
+          "Clean it first",
+          "Leave it dark"
+        ],
+        "answer": "Clean it first",
+        "marks": 1
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "seen-c5e-u3-tf1",
+        "statement": "Erhan visited Rayan at his home to play.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u3-tf2",
+        "statement": "Rayan's little sister was playing outside in the garden.",
+        "isTrue": false,
+        "answer": "False (She was sleeping in the next room)",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u3-tf3",
+        "statement": "Rayan brought Erhan a glass of water because he was thirsty.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u3-tf4",
+        "statement": "Both Erhan and Rayan preferred very cold water.",
+        "isTrue": false,
+        "answer": "False (Both preferred warm water)",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u3-tf5",
+        "statement": "Rayan turned on the light because the bookshelf corner was dark.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "seen-c5e-u3-f1",
+        "sentence": "Rayan's ____ is sleeping in the next room.",
+        "answer": "little sister",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u3-f2",
+        "sentence": "Rayan tells Erhan to speak in a ____ voice.",
+        "answer": "low",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u3-f3",
+        "sentence": "Both Erhan and Rayan prefer ____ water.",
+        "answer": "warm",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u3-f4",
+        "sentence": "The carrom board is kept near the ____.",
+        "answer": "bookshelf",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u3-f5",
+        "sentence": "The board looked ____, so they cleaned it before playing.",
+        "answer": "dirty",
+        "marks": 1
+      }
+    ],
+    "shortQuestions": [
+      {
+        "id": "seen-c5e-u3-s1",
+        "question": "Who is sleeping at Rayan’s house and where?",
+        "answer": "Rayan's little sister is sleeping in the next room.",
+        "marks": 2
+      },
+      {
+        "id": "seen-c5e-u3-s2",
+        "question": "What polite request does Rayan make when Erhan arrives?",
+        "answer": "Rayan asks Erhan to be quiet, speak in a low voice, and not be noisy.",
+        "marks": 2
+      },
+      {
+        "id": "seen-c5e-u3-s3",
+        "question": "What did Rayan bring for his thirsty friend?",
+        "answer": "He brought a glass of water and asked Erhan to drink slowly.",
+        "marks": 2
+      },
+      {
+        "id": "seen-c5e-u3-s4",
+        "question": "Where was the carrom board and why could Erhan not see it at first?",
+        "answer": "It was near the bookshelf, and Erhan could not see it because that spot was dark.",
+        "marks": 2
+      },
+      {
+        "id": "seen-c5e-u3-s5",
+        "question": "What did they do before starting the carrom game?",
+        "answer": "Rayan turned on the light and they cleaned the dirty carrom board.",
+        "marks": 2
       }
     ]
   },
@@ -7936,184 +5894,364 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
     "unitNumber": 4,
     "unitTitle": "Unit 4: My Home District",
     "lessonId": "c5-e-u4-l1",
-    "lessonTitle": "Fatiha's Article: My Home District",
+    "lessonTitle": "Lesson 1: Naming & Famous Landmarks of Kishoreganj",
     "title": "My Home District: Kishoreganj",
-    "sourceText": "Fatiha has written a small article about her home district, Kishoreganj, with help from her grandfather. Kishoreganj is one of the largest districts in northeastern Bangladesh. It has 8 municipalities and 13 upazilas, covering a total area of 2,688 square kilometres. Several rivers flow through it, including the Old Brahmaputra, the Meghna, the Kaalni, the Suti, and the Narasunda, which runs right through Kishoreganj town. The district enriched Bangla folk literature through Maimansingha Gitika and is proud of Chandrabati, Upendrakishore Roy, Sukumar Roy, and famous painter Zainul Abedin. Solakia, the largest Eidgah in the country, is also located in Kishoreganj Sadar.",
+    "sourceText": "Fatiha is a student of Class Five at Tomaltola Government Primary School in Kishoreganj. With help from her grandfather, she learnt that a landlord named Brojakishore Pramanik or Nandakishore Pramanik established a 'ganj' (business centre) on the bank of the Brahmaputra river, giving Kishoreganj its name. Situated in northeastern Bangladesh, Kishoreganj covers 2,688 square kilometres with 8 municipalities and 13 upazilas. The Old Brahmaputra, Meghna, Kaalni, Suti and Narasunda rivers flow through it, with the Narasunda passing through the town. Most lyrics of Maimansingha Gitika were composed here. It is home to the first female poet of Bangla literature Chandrabati, children's writers Upendrakishore Roy and Sukumar Roy, and great painter Zainul Abedin. Famous landmarks include Solakia (the largest Eidgah of the country), Shahidi Mosque, Pagla Mosque, the Shiva Temple of Chandrabati, and the fort of Isha Khan in Jangalbari.",
     "clues": [
       "Kishoreganj",
-      "municipalities",
+      "Brahmaputra",
       "Narasunda",
+      "Maimansingha Gitika",
       "Chandrabati",
       "Zainul Abedin",
       "Solakia",
-      "13 upazilas",
-      "folk",
-      "northeastern",
-      "2,688",
-      "Gitika",
-      "Zainul"
+      "Jangalbari"
     ],
     "mcq": [
       {
-        "id": "c5e26u4-m1",
-        "marks": 1,
-        "question": "Who helped Fatiha collect information about Kishoreganj?",
+        "id": "seen-c5e-u4-m1",
+        "question": "What does the word \"ganj\" mean in the naming of Kishoreganj?",
         "options": [
-          "Her uncle",
-          "Her grandfather",
-          "Her cousin",
-          "Her neighbour"
+          "A mountain peak",
+          "A business centre",
+          "A sea beach",
+          "A forest reserve"
         ],
-        "answer": "Her grandfather"
+        "answer": "A business centre",
+        "marks": 1
       },
       {
-        "id": "c5e26u4-m2",
-        "marks": 1,
+        "id": "seen-c5e-u4-m2",
         "question": "How many municipalities and upazilas are in Kishoreganj district?",
         "options": [
-          "5 municipalities and 10 upazilas",
+          "10 municipalities and 8 upazilas",
           "8 municipalities and 13 upazilas",
-          "6 municipalities and 12 upazilas",
-          "10 municipalities and 8 upazilas"
+          "13 municipalities and 8 upazilas",
+          "5 municipalities and 10 upazilas"
         ],
-        "answer": "8 municipalities and 13 upazilas"
+        "answer": "8 municipalities and 13 upazilas",
+        "marks": 1
       },
       {
-        "id": "c5e26u4-m3",
-        "marks": 1,
-        "question": "Which river flows through Kishoreganj town?",
+        "id": "seen-c5e-u4-m3",
+        "question": "Which river flows right through Kishoreganj town?",
         "options": [
-          "The Padma",
+          "The Buriganga",
           "The Narasunda",
-          "The Karnaphuli",
-          "The Teesta"
+          "The Surma",
+          "The Padma"
         ],
-        "answer": "The Narasunda"
+        "answer": "The Narasunda",
+        "marks": 1
       },
       {
-        "id": "c5e26u4-m4",
-        "marks": 1,
-        "question": "Who was the first female poet of Bangla literature from Kishoreganj?",
+        "id": "seen-c5e-u4-m4",
+        "question": "Who is known as the first female poet of Bangla literature from Kishoreganj?",
         "options": [
           "Begum Rokeya",
-          "Chandrabati",
           "Sufia Kamal",
+          "Chandrabati",
           "Kamini Roy"
         ],
-        "answer": "Chandrabati"
+        "answer": "Chandrabati",
+        "marks": 1
       },
       {
-        "id": "c5e26u4-m5",
-        "marks": 1,
-        "question": "What is Solakia in Kishoreganj Sadar famous for?",
+        "id": "seen-c5e-u4-m5",
+        "question": "Where is the fort of Isha Khan located?",
         "options": [
-          "Deepest lake",
-          "Largest Eidgah of the country",
-          "Highest bridge",
-          "Oldest port"
+          "In Egarosindur",
+          "In Jangalbari",
+          "In Solakia",
+          "In Nikli"
         ],
-        "answer": "Largest Eidgah of the country"
-      }
-    ],
-    "fillInTheBlanks": [
-      {
-        "id": "c5e26u4-f1",
-        "marks": 1,
-        "sentence": "Kishoreganj is situated in the ____ part of Bangladesh.",
-        "answer": "northeastern"
-      },
-      {
-        "id": "c5e26u4-f2",
-        "marks": 1,
-        "sentence": "The total area of Kishoreganj district is ____ square kilometres.",
-        "answer": "2,688"
-      },
-      {
-        "id": "c5e26u4-f3",
-        "marks": 1,
-        "sentence": "Most of the lyrics of Maimansingha ____ were composed in this land.",
-        "answer": "Gitika"
-      },
-      {
-        "id": "c5e26u4-f4",
-        "marks": 1,
-        "sentence": "Famous painter ____ Abedin also comes from Kishoreganj.",
-        "answer": "Zainul"
-      },
-      {
-        "id": "c5e26u4-f5",
-        "marks": 1,
-        "sentence": "____, the largest Eidgah of the country, is in Kishoreganj Sadar.",
-        "answer": "Solakia"
+        "answer": "In Jangalbari",
+        "marks": 1
       }
     ],
     "trueFalse": [
       {
-        "id": "c5e26u4-tf1",
-        "marks": 1,
-        "statement": "Fatiha wrote a small article on Kishoreganj with help from her grandfather.",
+        "id": "seen-c5e-u4-tf1",
+        "statement": "Fatiha studies at Tomaltola Government Primary School.",
         "isTrue": true,
-        "answer": "True"
+        "answer": "True",
+        "marks": 1
       },
       {
-        "id": "c5e26u4-tf2",
-        "marks": 1,
-        "statement": "Kishoreganj has 8 municipalities and 13 upazilas.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c5e26u4-tf3",
-        "marks": 1,
-        "statement": "The Jamuna river flows through Kishoreganj town.",
+        "id": "seen-c5e-u4-tf2",
+        "statement": "Kishoreganj is located in southwestern Bangladesh.",
         "isTrue": false,
-        "answer": "False (The Narasunda flows through the town)"
+        "answer": "False (It is situated in the northeastern part of Bangladesh)",
+        "marks": 1
       },
       {
-        "id": "c5e26u4-tf4",
-        "marks": 1,
-        "statement": "Upendrakishore Roy and Sukumar Roy are famous for children's literature.",
+        "id": "seen-c5e-u4-tf3",
+        "statement": "Most lyrics of Maimansingha Gitika were composed in Kishoreganj.",
         "isTrue": true,
-        "answer": "True"
+        "answer": "True",
+        "marks": 1
       },
       {
-        "id": "c5e26u4-tf5",
-        "marks": 1,
-        "statement": "Chandrabati was the first female poet of Bangla literature.",
+        "id": "seen-c5e-u4-tf4",
+        "statement": "Painter Zainul Abedin came from Kishoreganj.",
         "isTrue": true,
-        "answer": "True"
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u4-tf5",
+        "statement": "Solakia is the only tourist attraction in Kishoreganj.",
+        "isTrue": false,
+        "answer": "False (Shahidi Mosque, Pagla Mosque, Shiva Temple and Isha Khan fort are also there)",
+        "marks": 1
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "seen-c5e-u4-f1",
+        "sentence": "Fatiha asked her ____ about the naming of her home district.",
+        "answer": "grandfather",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u4-f2",
+        "sentence": "The total area of Kishoreganj district is 2,688 ____ kilometres.",
+        "answer": "square",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u4-f3",
+        "sentence": "The river ____ flows through Kishoreganj town.",
+        "answer": "Narasunda",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u4-f4",
+        "sentence": "____ and Sukumar Roy are popular for children’s literature.",
+        "answer": "Upendrakishore Roy",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u4-f5",
+        "sentence": "____ is the largest Eidgah of Bangladesh located in Kishoreganj Sadar.",
+        "answer": "Solakia",
+        "marks": 1
       }
     ],
     "shortQuestions": [
       {
-        "id": "c5e26u4-s1",
-        "marks": 2,
-        "question": "Which rivers run through Kishoreganj district?",
-        "answer": "The Old Brahmaputra, the Meghna, the Kaalni, the Suti, and the Narasunda."
+        "id": "seen-c5e-u4-s1",
+        "question": "How did Kishoreganj get its name?",
+        "answer": "A landlord named Brojakishore or Nandakishore Pramanik established a 'ganj' (business centre), and combining 'Kishore' and 'ganj' formed the name Kishoreganj.",
+        "marks": 2
       },
       {
-        "id": "c5e26u4-s2",
-        "marks": 2,
-        "question": "Name three famous cultural or literary figures from Kishoreganj.",
-        "answer": "Chandrabati, Upendrakishore Roy, Sukumar Roy, and painter Zainul Abedin."
+        "id": "seen-c5e-u4-s2",
+        "question": "What is Solakia famous for?",
+        "answer": "Solakia is famous as the largest Eidgah ground in Bangladesh, located in Kishoreganj Sadar.",
+        "marks": 2
       },
       {
-        "id": "c5e26u4-s3",
-        "marks": 2,
-        "question": "What is Solakia and where is it located?",
-        "answer": "Solakia is the largest Eidgah in the country, located in Kishoreganj Sadar."
+        "id": "seen-c5e-u4-s3",
+        "question": "Where is the fort of Isha Khan located?",
+        "answer": "The fort of Isha Khan is located in Jangalbari, Kishoreganj.",
+        "marks": 2
       },
       {
-        "id": "c5e26u4-s4",
-        "marks": 2,
-        "question": "What is the total area and administrative division of Kishoreganj?",
-        "answer": "It covers 2,688 square kilometres and has 8 municipalities and 13 upazilas."
+        "id": "seen-c5e-u4-s4",
+        "question": "Name four rivers that run through Kishoreganj district.",
+        "answer": "The Old Brahmaputra, the Meghna, the Kaalni, the Suti and the Narasunda.",
+        "marks": 2
       },
       {
-        "id": "c5e26u4-s5",
-        "marks": 2,
-        "question": "How did Kishoreganj enrich Bangla folk literature?",
-        "answer": "Through the traditional ballads of Maimansingha Gitika and its famous poets and writers."
+        "id": "seen-c5e-u4-s5",
+        "question": "Name three famous writers or artists born in Kishoreganj.",
+        "answer": "Chandrabati (first female poet), children’s writers Upendrakishore Roy and Sukumar Roy, and painter Zainul Abedin.",
+        "marks": 2
+      }
+    ]
+  },
+  {
+    "id": "seen-c5e-2026-u5",
+    "classId": "class-5",
+    "subjectKey": "english",
+    "unitNumber": 5,
+    "unitTitle": "Unit 5: Student Council",
+    "lessonId": "c5-e-u5-l1",
+    "lessonTitle": "Lesson 1: Election of the Student Council",
+    "title": "Student Council Election",
+    "sourceText": "Today is an exciting day at school because the student council election is taking place. A television reporter arrives and talks to a student named Upala. Upala explains that any student from class three to class five can stand as a candidate. In this election, seventeen candidates are competing for seven positions on the council. The reporter then speaks with Sadia, one of the candidates. When asked what she will do if she wins, Sadia says she will assist the teachers to make their school a better place. She also promises to try to keep the school clean and help fellow students with their needs.",
+    "clues": [
+      "student council",
+      "reporter",
+      "Upala",
+      "seventeen",
+      "seven positions",
+      "Sadia",
+      "assist",
+      "clean"
+    ],
+    "mcq": [
+      {
+        "id": "seen-c5e-u5-m1",
+        "question": "Who visited the school to report on the election?",
+        "options": [
+          "A police officer",
+          "A television reporter",
+          "A firefighter",
+          "A shopkeeper"
+        ],
+        "answer": "A television reporter",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u5-m2",
+        "question": "Students from which classes can compete as candidates?",
+        "options": [
+          "Class one to three",
+          "Class three to five",
+          "Class five only",
+          "Class two to four"
+        ],
+        "answer": "Class three to five",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u5-m3",
+        "question": "How many candidates are competing in total?",
+        "options": [
+          "Seven",
+          "Ten",
+          "Seventeen",
+          "Twenty"
+        ],
+        "answer": "Seventeen",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u5-m4",
+        "question": "For how many council positions are they competing?",
+        "options": [
+          "Five positions",
+          "Seven positions",
+          "Nine positions",
+          "Seventeen positions"
+        ],
+        "answer": "Seven positions",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u5-m5",
+        "question": "What does Sadia plan to do if she wins?",
+        "options": [
+          "Leave school early",
+          "Assist teachers, keep school clean, and help students",
+          "Play games all day",
+          "Only sit in the library"
+        ],
+        "answer": "Assist teachers, keep school clean, and help students",
+        "marks": 1
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "seen-c5e-u5-tf1",
+        "statement": "All students from class one to five can be candidates in the election.",
+        "isTrue": false,
+        "answer": "False (Students from class three to class five can be candidates)",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u5-tf2",
+        "statement": "Seventeen candidates are competing for seven positions.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u5-tf3",
+        "statement": "Students feel excited about the student council election.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u5-tf4",
+        "statement": "Sadia is one of the teachers organizing the vote.",
+        "isTrue": false,
+        "answer": "False (Sadia is one of the student candidates)",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u5-tf5",
+        "statement": "Sadia wants to help students with their needs if elected.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "seen-c5e-u5-f1",
+        "sentence": "Today is the ____ election at the school.",
+        "answer": "student council",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u5-f2",
+        "sentence": "A television ____ spoke with Upala and Sadia.",
+        "answer": "reporter",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u5-f3",
+        "sentence": "Students from class three to ____ can be candidates.",
+        "answer": "five",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u5-f4",
+        "sentence": "____ candidates are competing for seven positions.",
+        "answer": "Seventeen",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u5-f5",
+        "sentence": "Sadia wants to ____ the teachers to make the school a better place.",
+        "answer": "assist",
+        "marks": 1
+      }
+    ],
+    "shortQuestions": [
+      {
+        "id": "seen-c5e-u5-s1",
+        "question": "What special event is happening at the school?",
+        "answer": "The student council election is taking place at the school.",
+        "marks": 2
+      },
+      {
+        "id": "seen-c5e-u5-s2",
+        "question": "Who can become a candidate in the student council election?",
+        "answer": "Any student from class three to class five can be a candidate.",
+        "marks": 2
+      },
+      {
+        "id": "seen-c5e-u5-s3",
+        "question": "How many candidates are competing and for how many positions?",
+        "answer": "Seventeen candidates are competing for seven positions.",
+        "marks": 2
+      },
+      {
+        "id": "seen-c5e-u5-s4",
+        "question": "How did Upala say the students felt about the election?",
+        "answer": "Upala said they felt very excited about the election.",
+        "marks": 2
+      },
+      {
+        "id": "seen-c5e-u5-s5",
+        "question": "What will Sadia do if she wins the election?",
+        "answer": "She will assist the teachers to make the school better, try to keep the school clean, and help students with their needs.",
+        "marks": 2
       }
     ]
   },
@@ -8124,183 +6262,365 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
     "unitNumber": 6,
     "unitTitle": "Unit 6: An Email from Indonesia",
     "lessonId": "c5-e-u6-l1",
-    "lessonTitle": "An Email from Indonesia",
-    "title": "About My Country Indonesia",
-    "sourceText": "Intan wrote an email from Jakarta to his friend Shahin about his country, Indonesia. Indonesia is a big island nation made up of more than 17,000 islands. Some of its main islands are Bali, Java, Sumatra, and Kalimantan. Bali is one of the most popular sea beaches in the world, and the weather is usually warm and sunny. Intan lives in Jakarta, the capital city of Indonesia. The national language is Indonesian, though many people speak local languages too. One favourite traditional dish is nasi goreng, which is like fried rice, and people joyfully celebrate festivals such as Eid-ul-Fitr and Independence Day.",
+    "lessonTitle": "Lesson 1: Intan's Email About Indonesia",
+    "title": "An Email from Indonesia",
+    "sourceText": "Intan wrote an email from Jakarta to his friend Shahin (shahinahmed12@gmail.com) with the subject 'About my country Indonesia'. Indonesia is a big island nation made up of more than 17,000 islands. Some main islands are Bali, Java, Sumatra and Kalimantan. Bali is one of the most popular sea beaches in the world. Because the weather is usually warm and sunny, people love going to the beach. Intan lives in Jakarta, the capital city of Indonesia. Their national language is Indonesian, though many citizens also speak local languages. Indonesia is well known for traditional dances, music and tasty foods like nasi goreng (similar to fried rice), and people joyfully celebrate Eid-ul-Fitr and Independence Day.",
     "clues": [
       "Indonesia",
-      "17,000",
-      "Bali",
       "Jakarta",
+      "17,000 islands",
+      "Bali",
       "nasi goreng",
+      "warm and sunny",
       "Indonesian",
-      "Shahin",
-      "Intan",
-      "sunny",
-      "nasi",
-      "Independence"
+      "Eid-ul-Fitr"
     ],
     "mcq": [
       {
-        "id": "c5e26u6-m1",
-        "marks": 1,
-        "question": "Who sent the email about Indonesia to Shahin?",
+        "id": "seen-c5e-u6-m1",
+        "question": "To whom did Intan write the email?",
         "options": [
-          "Rina",
-          "Intan",
-          "Adiba",
-          "Sadia"
+          "Sadia",
+          "Shahin",
+          "Farhana",
+          "Rashed"
         ],
-        "answer": "Intan"
+        "answer": "Shahin",
+        "marks": 1
       },
       {
-        "id": "c5e26u6-m2",
-        "marks": 1,
-        "question": "About how many islands make up Indonesia?",
+        "id": "seen-c5e-u6-m2",
+        "question": "How many islands make up Indonesia?",
         "options": [
-          "Over 500",
-          "Over 2,000",
+          "More than 700",
+          "More than 1,700",
           "More than 17,000",
-          "Only 100"
+          "About 500"
         ],
-        "answer": "More than 17,000"
+        "answer": "More than 17,000",
+        "marks": 1
       },
       {
-        "id": "c5e26u6-m3",
-        "marks": 1,
-        "question": "What is the capital city of Indonesia?",
+        "id": "seen-c5e-u6-m3",
+        "question": "Which city is the capital of Indonesia?",
         "options": [
           "Bali",
           "Jakarta",
           "Sumatra",
-          "Bandung"
+          "Java"
         ],
-        "answer": "Jakarta"
+        "answer": "Jakarta",
+        "marks": 1
       },
       {
-        "id": "c5e26u6-m4",
-        "marks": 1,
-        "question": "What is 'nasi goreng' similar to?",
+        "id": "seen-c5e-u6-m4",
+        "question": "What is nasi goreng compared to in Intan’s email?",
         "options": [
-          "Sweet soup",
+          "Noodle soup",
           "Fried rice",
-          "Baked cake",
-          "Noodle salad"
+          "Sweet cake",
+          "Grilled fish"
         ],
-        "answer": "Fried rice"
+        "answer": "Fried rice",
+        "marks": 1
       },
       {
-        "id": "c5e26u6-m5",
-        "marks": 1,
-        "question": "Which island is famous as one of the world's most popular sea beaches?",
+        "id": "seen-c5e-u6-m5",
+        "question": "What is the weather in Indonesia usually like?",
         "options": [
-          "Kalimantan",
-          "Bali",
-          "Java",
-          "Sumatra"
+          "Snowy and freezing",
+          "Warm and sunny",
+          "Stormy every month",
+          "Dry desert heat"
         ],
-        "answer": "Bali"
-      }
-    ],
-    "fillInTheBlanks": [
-      {
-        "id": "c5e26u6-f1",
-        "marks": 1,
-        "sentence": "Indonesia is made up of more than ____ islands.",
-        "answer": "17,000"
-      },
-      {
-        "id": "c5e26u6-f2",
-        "marks": 1,
-        "sentence": "Intan lives in ____, the capital city of Indonesia.",
-        "answer": "Jakarta"
-      },
-      {
-        "id": "c5e26u6-f3",
-        "marks": 1,
-        "sentence": "The weather in Bali is usually warm and ____.",
-        "answer": "sunny"
-      },
-      {
-        "id": "c5e26u6-f4",
-        "marks": 1,
-        "sentence": "One favourite traditional food of Indonesia is ____ goreng.",
-        "answer": "nasi"
-      },
-      {
-        "id": "c5e26u6-f5",
-        "marks": 1,
-        "sentence": "Indonesians celebrate Eid-ul-Fitr and ____ Day.",
-        "answer": "Independence"
+        "answer": "Warm and sunny",
+        "marks": 1
       }
     ],
     "trueFalse": [
       {
-        "id": "c5e26u6-tf1",
-        "marks": 1,
-        "statement": "Intan wrote an email from Jakarta to his friend Shahin.",
+        "id": "seen-c5e-u6-tf1",
+        "statement": "Intan lives in Jakarta, the capital city of Indonesia.",
         "isTrue": true,
-        "answer": "True"
+        "answer": "True",
+        "marks": 1
       },
       {
-        "id": "c5e26u6-tf2",
-        "marks": 1,
-        "statement": "Bali is the capital city of Indonesia.",
+        "id": "seen-c5e-u6-tf2",
+        "statement": "Bali, Java, Sumatra and Kalimantan are main islands of Indonesia.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u6-tf3",
+        "statement": "Indonesian is the only language spoken anywhere in Indonesia.",
         "isTrue": false,
-        "answer": "False (Jakarta is the capital city)"
+        "answer": "False (Indonesian is the national language, and many people also speak local languages)",
+        "marks": 1
       },
       {
-        "id": "c5e26u6-tf3",
-        "marks": 1,
-        "statement": "Indonesia has more than 17,000 islands including Java and Sumatra.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c5e26u6-tf4",
-        "marks": 1,
-        "statement": "Indonesian is the national language of Indonesia.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c5e26u6-tf5",
-        "marks": 1,
-        "statement": "No festivals are celebrated in Indonesia.",
+        "id": "seen-c5e-u6-tf4",
+        "statement": "Nasi goreng is a famous traditional dance.",
         "isTrue": false,
-        "answer": "False (They celebrate Eid-ul-Fitr and Independence Day)"
+        "answer": "False (Nasi goreng is one of their favourite traditional foods, like fried rice)",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u6-tf5",
+        "statement": "People in Indonesia celebrate Eid-ul-Fitr and Independence Day.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "seen-c5e-u6-f1",
+        "sentence": "Intan sent an email to Shahin about his country ____.",
+        "answer": "Indonesia",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u6-f2",
+        "sentence": "____ is one of the most popular sea beaches in the world.",
+        "answer": "Bali",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u6-f3",
+        "sentence": "The capital city of Indonesia is ____.",
+        "answer": "Jakarta",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u6-f4",
+        "sentence": "People enjoy traditional ____, music and tasty foods.",
+        "answer": "dances",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u6-f5",
+        "sentence": "Intan’s favourite dish ____ is similar to fried rice.",
+        "answer": "nasi goreng",
+        "marks": 1
       }
     ],
     "shortQuestions": [
       {
-        "id": "c5e26u6-s1",
-        "marks": 2,
-        "question": "Name three main islands of Indonesia.",
-        "answer": "Bali, Java, Sumatra, and Kalimantan."
+        "id": "seen-c5e-u6-s1",
+        "question": "What is the subject of Intan’s email to Shahin?",
+        "answer": "The subject is 'About my country Indonesia'.",
+        "marks": 2
       },
       {
-        "id": "c5e26u6-s2",
-        "marks": 2,
-        "question": "What is Indonesia famous for according to Intan's email?",
-        "answer": "Its traditional dances, music, warm sunny beaches like Bali, and traditional food like nasi goreng."
+        "id": "seen-c5e-u6-s2",
+        "question": "Name four main islands of Indonesia mentioned in the email.",
+        "answer": "Bali, Java, Sumatra and Kalimantan.",
+        "marks": 2
       },
       {
-        "id": "c5e26u6-s3",
-        "marks": 2,
-        "question": "What language do people speak in Indonesia?",
-        "answer": "Their national language is Indonesian, and many people also speak local languages."
+        "id": "seen-c5e-u6-s3",
+        "question": "Why do people in Indonesia love visiting the beach?",
+        "answer": "Because the weather is usually warm and sunny, and Bali has one of the world’s most popular sea beaches.",
+        "marks": 2
       },
       {
-        "id": "c5e26u6-s4",
-        "marks": 2,
-        "question": "Who wrote the email about Indonesia and what is its capital city?",
-        "answer": "Intan wrote the email to Shahin, and the capital city of Indonesia is Jakarta."
+        "id": "seen-c5e-u6-s4",
+        "question": "What does Intan tell Shahin about languages in Indonesia?",
+        "answer": "Their national language is Indonesian, and many people also speak local languages.",
+        "marks": 2
       },
       {
-        "id": "c5e26u6-s5",
-        "marks": 2,
-        "question": "Which festivals do people in Indonesia celebrate joyfully?",
-        "answer": "People joyfully celebrate festivals such as Eid-ul-Fitr and Independence Day."
+        "id": "seen-c5e-u6-s5",
+        "question": "Which festivals and traditional arts make Indonesia famous?",
+        "answer": "Indonesia is famous for traditional dances, music, nasi goreng, Eid-ul-Fitr and Independence Day.",
+        "marks": 2
+      }
+    ]
+  },
+  {
+    "id": "seen-c5e-2026-u7",
+    "classId": "class-5",
+    "subjectKey": "english",
+    "unitNumber": 7,
+    "unitTitle": "Unit 7: The Sundarbans",
+    "lessonId": "c5-e-u7-l1",
+    "lessonTitle": "Lesson 1: Wonders of the Sundarbans",
+    "title": "The Sundarbans",
+    "sourceText": "The Sundarbans is a large forest of mangrove trees in the southwestern part of Bangladesh, located across Khulna, Satkhira and Bagerhat districts. The strong roots of the mangrove trees save the land from big waves and keep the soil safe from coastal erosion. In 1997, UNESCO declared the Sundarbans a World Heritage Site. It provides a home for rich wildlife including the Royal Bengal Tiger, spotted deer, saltwater crocodiles, Irrawaddy dolphins and colourful birds. Tourists from home and abroad visit here to admire its beauty. The forest also guards Bangladesh against tsunamis, cyclones and tidal waves, while supplying palm leaves, wood and honey to local people for their livelihood.",
+    "clues": [
+      "mangrove",
+      "southwestern",
+      "Khulna",
+      "UNESCO",
+      "1997",
+      "coastal erosion",
+      "Irrawaddy dolphins",
+      "cyclones",
+      "livelihood"
+    ],
+    "mcq": [
+      {
+        "id": "seen-c5e-u7-m1",
+        "question": "In which part of Bangladesh is the Sundarbans located?",
+        "options": [
+          "Northeastern part",
+          "Southwestern part",
+          "Northwestern part",
+          "Eastern hills"
+        ],
+        "answer": "Southwestern part",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u7-m2",
+        "question": "In which three districts is the Sundarbans situated?",
+        "options": [
+          "Sylhet, Sunamganj, Habiganj",
+          "Khulna, Satkhira, Bagerhat",
+          "Dhaka, Gazipur, Tangail",
+          "Rangpur, Dinajpur, Bogura"
+        ],
+        "answer": "Khulna, Satkhira, Bagerhat",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u7-m3",
+        "question": "When did UNESCO declare the Sundarbans a World Heritage Site?",
+        "options": [
+          "In 1971",
+          "In 1985",
+          "In 1997",
+          "In 2005"
+        ],
+        "answer": "In 1997",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u7-m4",
+        "question": "How do the strong mangrove roots help the land?",
+        "options": [
+          "They block sunlight",
+          "They save land from big waves and coastal erosion",
+          "They dry up rivers",
+          "They freeze ocean water"
+        ],
+        "answer": "They save land from big waves and coastal erosion",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u7-m5",
+        "question": "What do local people collect from the Sundarbans for their livelihood?",
+        "options": [
+          "Coal and oil",
+          "Palm leaves, wood and honey",
+          "Gold and silver",
+          "Bricks and sand"
+        ],
+        "answer": "Palm leaves, wood and honey",
+        "marks": 1
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "seen-c5e-u7-tf1",
+        "statement": "The Sundarbans is a large mangrove forest in Bangladesh.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u7-tf2",
+        "statement": "UNESCO declared the Sundarbans a World Heritage Site in 1997.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u7-tf3",
+        "statement": "Spotted deer and Irrawaddy dolphins live in the Sundarbans.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u7-tf4",
+        "statement": "The Sundarbans makes cyclones stronger when they hit the coast.",
+        "isTrue": false,
+        "answer": "False (It guards our land from tsunamis, cyclones and tidal waves)",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u7-tf5",
+        "statement": "Only local visitors are allowed to visit the Sundarbans.",
+        "isTrue": false,
+        "answer": "False (Visitors come from home and abroad)",
+        "marks": 1
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "seen-c5e-u7-f1",
+        "sentence": "The Sundarbans is a forest of ____ trees.",
+        "answer": "mangrove",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u7-f2",
+        "sentence": "Strong tree roots protect our land from coastal ____.",
+        "answer": "erosion",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u7-f3",
+        "sentence": "In ____, UNESCO declared the Sundarbans a World Heritage Site.",
+        "answer": "1997",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u7-f4",
+        "sentence": "The Royal Bengal Tiger and ____ dolphins live in this region.",
+        "answer": "Irrawaddy",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u7-f5",
+        "sentence": "Local people collect palm leaves, wood and ____ for their livelihood.",
+        "answer": "honey",
+        "marks": 1
+      }
+    ],
+    "shortQuestions": [
+      {
+        "id": "seen-c5e-u7-s1",
+        "question": "Where is the Sundarbans located in Bangladesh?",
+        "answer": "It is in the southwestern part of Bangladesh across Khulna, Satkhira and Bagerhat districts.",
+        "marks": 2
+      },
+      {
+        "id": "seen-c5e-u7-s2",
+        "question": "What kind of trees form the Sundarbans forest and how do their roots help?",
+        "answer": "Mangrove trees form the forest; their strong roots protect land from big waves and coastal erosion.",
+        "marks": 2
+      },
+      {
+        "id": "seen-c5e-u7-s3",
+        "question": "Name four wild animals found in the Sundarbans.",
+        "answer": "The Royal Bengal Tiger, spotted deer, saltwater crocodiles, Irrawaddy dolphins and many birds.",
+        "marks": 2
+      },
+      {
+        "id": "seen-c5e-u7-s4",
+        "question": "How does the Sundarbans shield our country during natural disasters?",
+        "answer": "It acts as a natural shield guarding the land from tsunamis, cyclones and tidal waves.",
+        "marks": 2
+      },
+      {
+        "id": "seen-c5e-u7-s5",
+        "question": "Why is it important for everyone to protect the Sundarbans?",
+        "answer": "To protect endangered wildlife, sustain local livelihoods, and keep Bangladesh safe from natural disasters.",
+        "marks": 2
       }
     ]
   },
@@ -8311,184 +6631,917 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
     "unitNumber": 8,
     "unitTitle": "Unit 8: A Field Trip to Remember",
     "lessonId": "c5-e-u8-l1",
-    "lessonTitle": "Visiting the Liberation War Museum",
+    "lessonTitle": "Lesson 1: Trip to the Liberation War Museum",
     "title": "A Field Trip to Remember",
-    "sourceText": "Farhana's school planned a field trip for the students of class five to the Liberation War Museum at Agargaon, Dhaka. First, the students filled out a registration form for the trip. On a sunny morning, their class teacher Mr. Khan went with them by bus at 9 a.m. Farhana sat next to her friend Rabeya, and they sang songs together. They reached the museum at 10 a.m., where the guide Mr. Kamal greeted them warmly. First, they watched a short documentary showing the bravery of the freedom fighters. Around half past ten, they visited the galleries displaying old photographs of war, handwritten letters, and weapons of our brave freedom fighters.",
+    "sourceText": "Farhana's school planned a field trip for the students of Class Five to the Liberation War Museum at Agargaon, Dhaka. First, students filled out a registration form. On a sunny morning, Farhana and her classmates left school by bus at 9 a.m. with their class teacher Mr. Khan. Sitting beside her friend Rabeya, Farhana sang songs cheerfully during the bus ride. They reached the museum at 10 a.m., where the welcoming guide Mr. Kamal greeted them. First, they watched a short documentary showing the bravery and patriotism of freedom fighters. Around 10:30 a.m., they explored the galleries displaying war photographs, handwritten letters, weapons and personal belongings of war heroes. They left at 12:30 p.m. and returned to school at 1:30 p.m.",
     "clues": [
-      "Farhana",
+      "Liberation War Museum",
       "Agargaon",
-      "Mr. Khan",
-      "Rabeya",
-      "Mr. Kamal",
       "9 a.m.",
+      "Mr. Khan",
+      "Mr. Kamal",
       "documentary",
       "galleries",
-      "registration",
-      "9",
-      "Kamal",
-      "letters"
+      "12:30 p.m.",
+      "1:30 p.m."
     ],
     "mcq": [
       {
-        "id": "c5e26u8-m1",
-        "marks": 1,
-        "question": "Where is the Liberation War Museum located?",
+        "id": "seen-c5e-u8-m1",
+        "question": "Where did Farhana and her Class Five friends go on their field trip?",
         "options": [
-          "Gulshan, Dhaka",
-          "Agargaon, Dhaka",
-          "Motijheel, Dhaka",
-          "Uttara, Dhaka"
+          "The National Zoo",
+          "The Liberation War Museum at Agargaon",
+          "Solakia Eidgah",
+          "The Sundarbans"
         ],
-        "answer": "Agargaon, Dhaka"
+        "answer": "The Liberation War Museum at Agargaon",
+        "marks": 1
       },
       {
-        "id": "c5e26u8-m2",
-        "marks": 1,
-        "question": "Who was the class teacher accompanying the students?",
+        "id": "seen-c5e-u8-m2",
+        "question": "Who accompanied the students from school as their class teacher?",
         "options": [
           "Mr. Kamal",
           "Mr. Khan",
           "Mr. Rakib",
-          "Mr. Hasan"
+          "Ms. Anita"
         ],
-        "answer": "Mr. Khan"
+        "answer": "Mr. Khan",
+        "marks": 1
       },
       {
-        "id": "c5e26u8-m3",
-        "marks": 1,
-        "question": "At what time did the bus reach the museum?",
+        "id": "seen-c5e-u8-m3",
+        "question": "At what time did they reach the museum?",
         "options": [
-          "8 a.m.",
-          "9 a.m.",
-          "10 a.m.",
-          "11 a.m."
+          "9:00 a.m.",
+          "10:00 a.m.",
+          "10:30 a.m.",
+          "12:30 p.m."
         ],
-        "answer": "10 a.m."
+        "answer": "10:00 a.m.",
+        "marks": 1
       },
       {
-        "id": "c5e26u8-m4",
-        "marks": 1,
-        "question": "Who greeted the students and guided them around the museum?",
+        "id": "seen-c5e-u8-m4",
+        "question": "Who welcomed and guided them through the museum?",
         "options": [
           "Mr. Kamal",
-          "Farhana",
-          "Rabeya",
-          "Sumon"
+          "Mr. Khan",
+          "Upala",
+          "Rabeya"
         ],
-        "answer": "Mr. Kamal"
+        "answer": "Mr. Kamal",
+        "marks": 1
       },
       {
-        "id": "c5e26u8-m5",
-        "marks": 1,
-        "question": "What did the students watch first at the museum?",
+        "id": "seen-c5e-u8-m5",
+        "question": "When did the students return to school?",
         "options": [
-          "A puppet show",
-          "A short documentary on freedom fighters",
-          "A magic trick",
-          "A cricket match"
+          "At 10:30 a.m.",
+          "At 12:30 p.m.",
+          "At 1:30 p.m.",
+          "At 3:00 p.m."
         ],
-        "answer": "A short documentary on freedom fighters"
-      }
-    ],
-    "fillInTheBlanks": [
-      {
-        "id": "c5e26u8-f1",
-        "marks": 1,
-        "sentence": "Students filled out a ____ form before going on the field trip.",
-        "answer": "registration"
-      },
-      {
-        "id": "c5e26u8-f2",
-        "marks": 1,
-        "sentence": "They started from school by bus at ____ a.m.",
-        "answer": "9"
-      },
-      {
-        "id": "c5e26u8-f3",
-        "marks": 1,
-        "sentence": "Farhana sat next to her friend ____ during the bus ride.",
-        "answer": "Rabeya"
-      },
-      {
-        "id": "c5e26u8-f4",
-        "marks": 1,
-        "sentence": "The museum guide, Mr. ____, welcomed the students warmly.",
-        "answer": "Kamal"
-      },
-      {
-        "id": "c5e26u8-f5",
-        "marks": 1,
-        "sentence": "The galleries displayed photographs, weapons, and handwritten ____.",
-        "answer": "letters"
+        "answer": "At 1:30 p.m.",
+        "marks": 1
       }
     ],
     "trueFalse": [
       {
-        "id": "c5e26u8-tf1",
-        "marks": 1,
-        "statement": "The class five students visited the Liberation War Museum in Agargaon.",
+        "id": "seen-c5e-u8-tf1",
+        "statement": "Students filled in a registration form before going on the field trip.",
         "isTrue": true,
-        "answer": "True"
+        "answer": "True",
+        "marks": 1
       },
       {
-        "id": "c5e26u8-tf2",
-        "marks": 1,
-        "statement": "Mr. Kamal was their bus driver.",
+        "id": "seen-c5e-u8-tf2",
+        "statement": "Farhana sat next to her friend Rabeya on the bus.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u8-tf3",
+        "statement": "They started visiting the different galleries at 9 a.m.",
         "isTrue": false,
-        "answer": "False (Mr. Kamal was the museum guide)"
+        "answer": "False (They left school at 9 a.m. and started visiting galleries around 10:30 a.m.)",
+        "marks": 1
       },
       {
-        "id": "c5e26u8-tf3",
-        "marks": 1,
-        "statement": "Farhana and Rabeya sang songs together on the bus.",
+        "id": "seen-c5e-u8-tf4",
+        "statement": "The short documentary inspired the students with the sacrifice of freedom fighters.",
         "isTrue": true,
-        "answer": "True"
+        "answer": "True",
+        "marks": 1
       },
       {
-        "id": "c5e26u8-tf4",
-        "marks": 1,
-        "statement": "They arrived at the museum at 2 p.m.",
+        "id": "seen-c5e-u8-tf5",
+        "statement": "They left the museum at 1:30 p.m.",
         "isTrue": false,
-        "answer": "False (They reached at 10 a.m.)"
+        "answer": "False (They left at 12:30 p.m. and reached school at 1:30 p.m.)",
+        "marks": 1
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "seen-c5e-u8-f1",
+        "sentence": "The Liberation War Museum is situated at ____ in Dhaka.",
+        "answer": "Agargaon",
+        "marks": 1
       },
       {
-        "id": "c5e26u8-tf5",
-        "marks": 1,
-        "statement": "The bravery and sacrifice of the freedom fighters inspired the students.",
-        "isTrue": true,
-        "answer": "True"
+        "id": "seen-c5e-u8-f2",
+        "sentence": "The students started from school by bus at ____.",
+        "answer": "9 a.m.",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u8-f3",
+        "sentence": "The museum guide, ____, welcomed the students warmly.",
+        "answer": "Mr. Kamal",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u8-f4",
+        "sentence": "They started visiting the galleries at half past ____ (10:30 a.m.).",
+        "answer": "ten",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u8-f5",
+        "sentence": "They left the museum at ____ p.m. and returned at 1:30 p.m.",
+        "answer": "12:30",
+        "marks": 1
       }
     ],
     "shortQuestions": [
       {
-        "id": "c5e26u8-s1",
-        "marks": 2,
-        "question": "When did the students start from school and when did they arrive?",
-        "answer": "They started from school at 9 a.m. and reached the museum at 10 a.m."
+        "id": "seen-c5e-u8-s1",
+        "question": "How did the students travel to the Liberation War Museum and when did they arrive?",
+        "answer": "They travelled by school bus leaving at 9 a.m. and arrived at 10 a.m.",
+        "marks": 2
       },
       {
-        "id": "c5e26u8-s2",
-        "marks": 2,
-        "question": "What items were displayed in the museum galleries?",
-        "answer": "Old photographs of war, handwritten letters of freedom fighters, and their weapons."
+        "id": "seen-c5e-u8-s2",
+        "question": "Who welcomed and guided the students inside the museum?",
+        "answer": "The museum guide Mr. Kamal welcomed and guided them warmly.",
+        "marks": 2
       },
       {
-        "id": "c5e26u8-s3",
-        "marks": 2,
-        "question": "How did the documentary affect Farhana and her classmates?",
-        "answer": "The bravery, patriotism, and sacrifice of the freedom fighters deeply inspired them."
+        "id": "seen-c5e-u8-s3",
+        "question": "How did watching the short documentary make the students feel?",
+        "answer": "The bravery, patriotism and sacrifice of freedom fighters shown in the documentary inspired them.",
+        "marks": 2
       },
       {
-        "id": "c5e26u8-s4",
-        "marks": 2,
-        "question": "Who accompanied the students from school and who guided them at the museum?",
-        "answer": "Their class teacher Mr. Khan accompanied them, and Mr. Kamal guided them at the museum."
+        "id": "seen-c5e-u8-s4",
+        "question": "What items did the students see displayed in the museum galleries?",
+        "answer": "Old war photographs, handwritten letters of freedom fighters, weapons and personal belongings of war heroes.",
+        "marks": 2
       },
       {
-        "id": "c5e26u8-s5",
-        "marks": 2,
-        "question": "What did the students do first before entering the galleries?",
-        "answer": "First, they watched a short documentary showing the bravery of the freedom fighters."
+        "id": "seen-c5e-u8-s5",
+        "question": "Write the timeline of when they left the museum and returned to school.",
+        "answer": "They left the museum at 12:30 p.m. and returned to school at 1:30 p.m.",
+        "marks": 2
+      }
+    ]
+  },
+  {
+    "id": "seen-c5e-2026-u9",
+    "classId": "class-5",
+    "subjectKey": "english",
+    "unitNumber": 9,
+    "unitTitle": "Unit 9: Get Ready to Listen",
+    "lessonId": "c5-e-u9-l1",
+    "lessonTitle": "Lesson 1: Annual Sports Day Announcement",
+    "title": "Announcements at Sports Day & Stations",
+    "sourceText": "Announcements help people get clear instructions in public places. On Annual Sports Day at Sumon's school, a voice over the loudspeaker announced the event schedule. Girls in the 100-metre race were asked to report at the green flag area on the west side for their 9:30 a.m. race, while boys in the 100-metre race gathered at the red flag on the east side for 9:45 a.m. Next, for the tennis ball throw, boys went to the blue flag on the south side at 10:15 a.m., and girls went to the yellow flag on the north side at 10:30 a.m. Elsewhere, Nishat listened at a railway station as the Rangpur Express to Dhaka boarded at Platform 2 to depart in 15 minutes, while Rahat heard on the Dhaka Metro Rail from Motijheel to Uttara North that the next station was Bangladesh Secretariat and doors would open on the left.",
+    "clues": [
+      "loudspeaker",
+      "green flag",
+      "9:30 a.m.",
+      "tennis ball throw",
+      "cub-scout",
+      "Rangpur Express",
+      "Platform Number 2",
+      "Bangladesh Secretariat"
+    ],
+    "mcq": [
+      {
+        "id": "seen-c5e-u9-m1",
+        "question": "Where should girls go for the 100-metre race on Sports Day?",
+        "options": [
+          "Red flag on the east side",
+          "Green flag on the west side",
+          "Blue flag on the south side",
+          "Yellow flag on the north side"
+        ],
+        "answer": "Green flag on the west side",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u9-m2",
+        "question": "What time does the boys’ tennis ball throw start?",
+        "options": [
+          "9:30 a.m.",
+          "9:45 a.m.",
+          "10:15 a.m.",
+          "10:30 a.m."
+        ],
+        "answer": "10:15 a.m.",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u9-m3",
+        "question": "Which platform should Nishat go to for the Rangpur Express?",
+        "options": [
+          "Platform 1",
+          "Platform 2",
+          "Platform 3",
+          "Platform 4"
+        ],
+        "answer": "Platform 2",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u9-m4",
+        "question": "Where is Rahat’s metro train bound for?",
+        "options": [
+          "Motijheel",
+          "Uttara North",
+          "Rangpur",
+          "Agargaon"
+        ],
+        "answer": "Uttara North",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u9-m5",
+        "question": "On which side will the metro doors open according to the announcement?",
+        "options": [
+          "On the right",
+          "On the left",
+          "At the front",
+          "At the back"
+        ],
+        "answer": "On the left",
+        "marks": 1
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "seen-c5e-u9-tf1",
+        "statement": "Sumon’s school field was decorated with colourful flags on Sports Day.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u9-tf2",
+        "statement": "The boys’ 100-metre race started at half past nine (9:30 a.m.).",
+        "isTrue": false,
+        "answer": "False (Girls started at 9:30 a.m.; boys started at quarter to ten, 9:45 a.m.)",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u9-tf3",
+        "statement": "Cub-scout volunteers were at the sports field to help the participants.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u9-tf4",
+        "statement": "Nishat’s train Rangpur Express was going from Dhaka to Rangpur.",
+        "isTrue": false,
+        "answer": "False (It was travelling from Rangpur to Dhaka)",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u9-tf5",
+        "statement": "On Rahat’s metro journey, the next station after Motijheel was Bangladesh Secretariat.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "seen-c5e-u9-f1",
+        "sentence": "Girls in the 100-metre race went to the ____ flag on the west side.",
+        "answer": "green",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u9-f2",
+        "sentence": "Boys in the tennis ball throw went to the blue flag at quarter past ten (____).",
+        "answer": "10:15 a.m.",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u9-f3",
+        "sentence": "The Rangpur Express was scheduled to depart in ____ minutes.",
+        "answer": "15",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u9-f4",
+        "sentence": "Nishat had to go to Platform Number ____ for her train.",
+        "answer": "2",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u9-f5",
+        "sentence": "Metro train passengers were reminded not to forget their ____.",
+        "answer": "belongings",
+        "marks": 1
+      }
+    ],
+    "shortQuestions": [
+      {
+        "id": "seen-c5e-u9-s1",
+        "question": "What were the two main events announced for Sumon’s Annual Sports Day?",
+        "answer": "The 100-metre race and the tennis ball throw.",
+        "marks": 2
+      },
+      {
+        "id": "seen-c5e-u9-s2",
+        "question": "When and where did girls report for their tennis ball throw?",
+        "answer": "Girls went to the yellow flag on the north side at half past ten (10:30 a.m.).",
+        "marks": 2
+      },
+      {
+        "id": "seen-c5e-u9-s3",
+        "question": "Which train did Nishat wait for and where was it going?",
+        "answer": "She waited for the Rangpur Express bound for Dhaka from Rangpur.",
+        "marks": 2
+      },
+      {
+        "id": "seen-c5e-u9-s4",
+        "question": "What should Rahat remember before getting off the metro train?",
+        "answer": "He should mind the gap and not forget to take his belongings with him.",
+        "marks": 2
+      },
+      {
+        "id": "seen-c5e-u9-s5",
+        "question": "Why are public loudspeaker announcements helpful at schools and stations?",
+        "answer": "They give clear directions, times, platform numbers and safety reminders to everyone.",
+        "marks": 2
+      }
+    ]
+  },
+  {
+    "id": "seen-c5e-2026-u10",
+    "classId": "class-5",
+    "subjectKey": "english",
+    "unitNumber": 10,
+    "unitTitle": "Unit 10: Poem: The Swing",
+    "lessonId": "c5-e-u10-l1",
+    "lessonTitle": "Lesson 1: How do you like to go up in a swing?",
+    "title": "Poem: The Swing",
+    "sourceText": "Poem: 'The Swing' by Robert Louis Stevenson.\nHow do you like to go up in a swing,\nUp in the air so blue?\nOh, I do think it the pleasantest thing\nEver a child can do!\n\nUp in the air and over the wall,\nTill I can see so wide,\nRivers and trees and cattle and all\nOver the countryside—\n\nTill I look down on the garden green,\nDown on the roof so brown—\nUp in the air I go flying again,\nUp in the air and down!",
+    "clues": [
+      "Robert Louis Stevenson",
+      "swing",
+      "pleasantest",
+      "over the wall",
+      "countryside",
+      "garden green",
+      "roof so brown",
+      "flying"
+    ],
+    "mcq": [
+      {
+        "id": "seen-c5e-u10-m1",
+        "question": "Who wrote the poem \"The Swing\"?",
+        "options": [
+          "Margaret Wise Brown",
+          "Robert Louis Stevenson",
+          "Shel Silverstein",
+          "William Wordsworth"
+        ],
+        "answer": "Robert Louis Stevenson",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u10-m2",
+        "question": "What does the child call the pleasantest thing a child can do?",
+        "options": [
+          "Playing carrom",
+          "Going up in a swing",
+          "Riding a bicycle",
+          "Swimming in a pond"
+        ],
+        "answer": "Going up in a swing",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u10-m3",
+        "question": "What does the speaker see over the countryside when high in the air?",
+        "options": [
+          "Cars and tall buildings",
+          "Rivers and trees and cattle",
+          "Boats and trains",
+          "Stars and the moon"
+        ],
+        "answer": "Rivers and trees and cattle",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u10-m4",
+        "question": "What colour is the garden seen from the swing?",
+        "options": [
+          "Yellow",
+          "Green",
+          "Brown",
+          "Blue"
+        ],
+        "answer": "Green",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u10-m5",
+        "question": "What colour is the roof that the speaker looks down on?",
+        "options": [
+          "Red",
+          "White",
+          "Brown",
+          "Grey"
+        ],
+        "answer": "Brown",
+        "marks": 1
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "seen-c5e-u10-tf1",
+        "statement": "The speaker thinks swinging up in the blue air is unpleasant.",
+        "isTrue": false,
+        "answer": "False (The speaker thinks it is the pleasantest thing a child can do)",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u10-tf2",
+        "statement": "When the swing goes over the wall, the speaker can see wide over the countryside.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u10-tf3",
+        "statement": "The speaker sees rivers, trees and cattle from the swing.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u10-tf4",
+        "statement": "The poem describes the roof as bright green.",
+        "isTrue": false,
+        "answer": "False (The garden is green and the roof is brown)",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u10-tf5",
+        "statement": "Going up in the air and down gives the child a feeling of flying.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "seen-c5e-u10-f1",
+        "sentence": "Going up in a swing is the ____ thing ever a child can do.",
+        "answer": "pleasantest",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u10-f2",
+        "sentence": "Up in the air and over the ____, the speaker can see so wide.",
+        "answer": "wall",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u10-f3",
+        "sentence": "The speaker sees rivers and trees and ____ over the countryside.",
+        "answer": "cattle",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u10-f4",
+        "sentence": "The child looks down on the ____ green and the roof so brown.",
+        "answer": "garden",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u10-f5",
+        "sentence": "At the end, the child goes ____ again, up in the air and down.",
+        "answer": "flying",
+        "marks": 1
+      }
+    ],
+    "shortQuestions": [
+      {
+        "id": "seen-c5e-u10-s1",
+        "question": "What is the poem \"The Swing\" about?",
+        "answer": "It is about a child enjoying the joyful feeling of going up and down on a swing.",
+        "marks": 2
+      },
+      {
+        "id": "seen-c5e-u10-s2",
+        "question": "How does the speaker feel while swinging high in the air?",
+        "answer": "The speaker feels thrilled and thinks swinging is the pleasantest thing a child can do.",
+        "marks": 2
+      },
+      {
+        "id": "seen-c5e-u10-s3",
+        "question": "What does the child see over the wall across the countryside?",
+        "answer": "The child sees rivers, trees, and cattle all over the countryside.",
+        "marks": 2
+      },
+      {
+        "id": "seen-c5e-u10-s4",
+        "question": "What does the speaker see when looking down from the swing?",
+        "answer": "The speaker looks down on the green garden and the brown roof.",
+        "marks": 2
+      },
+      {
+        "id": "seen-c5e-u10-s5",
+        "question": "Write four rhyming word pairs from the poem \"The Swing\".",
+        "answer": "swing–thing, blue–do, wall–all, wide–countryside, brown–down.",
+        "marks": 2
+      }
+    ]
+  },
+  {
+    "id": "seen-c5e-2026-u11",
+    "classId": "class-5",
+    "subjectKey": "english",
+    "unitNumber": 11,
+    "unitTitle": "Unit 11: Making Requests",
+    "lessonId": "c5-e-u11-l1",
+    "lessonTitle": "Lesson 1: Making & Responding to Polite Requests",
+    "title": "Making Requests and Giving Directions",
+    "sourceText": "In Unit 11, Salma politely asks her friend Mamun if he has an extra pencil. Mamun happily lends her one saying, 'Sure, Salma. Here you are.' Salma then asks if she can use his sharpener because she forgot hers, and Mamun politely apologises with a reason: 'I'm sorry. I don't have a sharpener.' When Mamun admires Salma's drawings, he notices her drawing book has only two pages left. Salma asks him to suggest a store to buy a new book. Mamun recommends the City Library on College Road, next to the government college. He gives clear directions: go straight and turn left on College Road, and the library will be on her right. Polite expressions like 'Excuse me', 'Can I / Could you / May I' help us speak courteously.",
+    "clues": [
+      "Excuse me",
+      "sharpener",
+      "drawing book",
+      "City Library",
+      "College Road",
+      "turn left",
+      "polite",
+      "government college"
+    ],
+    "mcq": [
+      {
+        "id": "seen-c5e-u11-m1",
+        "question": "What did Salma first ask Mamun to lend her?",
+        "options": [
+          "An eraser",
+          "An extra pencil",
+          "A ruler",
+          "A science book"
+        ],
+        "answer": "An extra pencil",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u11-m2",
+        "question": "Why could Mamun not lend Salma a sharpener?",
+        "options": [
+          "It was broken",
+          "He was using it",
+          "He did not have a sharpener",
+          "It was dirty"
+        ],
+        "answer": "He did not have a sharpener",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u11-m3",
+        "question": "Why did Salma need a new drawing book?",
+        "options": [
+          "She lost hers",
+          "She had only two pages left",
+          "Her dog tore it",
+          "It got wet"
+        ],
+        "answer": "She had only two pages left",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u11-m4",
+        "question": "Where is the City Library located according to Mamun?",
+        "options": [
+          "On Station Road",
+          "On College Road, next to the government college",
+          "Opposite the park",
+          "Behind the post office"
+        ],
+        "answer": "On College Road, next to the government college",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u11-m5",
+        "question": "Which expression draws someone’s attention politely?",
+        "options": [
+          "Hey you!",
+          "Excuse me.",
+          "Be quick!",
+          "Look here!"
+        ],
+        "answer": "Excuse me.",
+        "marks": 1
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "seen-c5e-u11-tf1",
+        "statement": "Mamun happily lent Salma an extra pencil.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u11-tf2",
+        "statement": "Salma forgot to bring her sharpener.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u11-tf3",
+        "statement": "It is polite to give a reason when we say \"no\" to a request.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u11-tf4",
+        "statement": "Mamun told Salma to turn right onto College Road to reach City Library.",
+        "isTrue": false,
+        "answer": "False (He told her to go straight and turn left on College Road)",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u11-tf5",
+        "statement": "We can use \"Could you\" or \"May I\" to make polite requests.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "seen-c5e-u11-f1",
+        "sentence": "We say ____ to draw someone’s attention politely.",
+        "answer": "Excuse me",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u11-f2",
+        "sentence": "Mamun admired the pictures Salma had coloured in her ____.",
+        "answer": "drawing book",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u11-f3",
+        "sentence": "Mamun suggested buying new items at the ____.",
+        "answer": "City Library",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u11-f4",
+        "sentence": "City Library is on College Road, ____ the government college.",
+        "answer": "next to",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u11-f5",
+        "sentence": "Go straight, turn left on College Road, and the library is on your ____.",
+        "answer": "right",
+        "marks": 1
+      }
+    ],
+    "shortQuestions": [
+      {
+        "id": "seen-c5e-u11-s1",
+        "question": "Write two polite request questions Salma used in the conversation.",
+        "answer": "'Excuse me. Do you have an extra pencil?' and 'Can I also use your sharpener, please?'",
+        "marks": 2
+      },
+      {
+        "id": "seen-c5e-u11-s2",
+        "question": "How should we refuse a polite request kindly?",
+        "answer": "We say \"I'm sorry, I can't / I don't...\" and give a polite reason.",
+        "marks": 2
+      },
+      {
+        "id": "seen-c5e-u11-s3",
+        "question": "Why did Salma decide to buy a new drawing book?",
+        "answer": "Because Mamun pointed out she had only two pages left in her drawing book.",
+        "marks": 2
+      },
+      {
+        "id": "seen-c5e-u11-s4",
+        "question": "What directions did Mamun give to reach the City Library?",
+        "answer": "Go straight and turn left on College Road; the library is next to the government college on the right.",
+        "marks": 2
+      },
+      {
+        "id": "seen-c5e-u11-s5",
+        "question": "Name four prepositions used in Unit 11 for giving locations.",
+        "answer": "behind, in front of, next to, opposite to, outside.",
+        "marks": 2
+      }
+    ]
+  },
+  {
+    "id": "seen-c5e-2026-u12",
+    "classId": "class-5",
+    "subjectKey": "english",
+    "unitNumber": 12,
+    "unitTitle": "Unit 12: Eating Healthy",
+    "lessonId": "c5-e-u12-l1",
+    "lessonTitle": "Lesson 1: Healthy Foods at Tiffin Break",
+    "title": "Eating Healthy at Tiffin Break",
+    "sourceText": "During tiffin time at school, Shihab, Sarah and Mong sit together to enjoy their snacks. Sarah wishes to eat a chicken burger every day, but Mong warns that eating burgers regularly makes people fat and sick. Shihab agrees that she shouldn't eat fast food too often. Mong has brought bread and a fresh banana, which gives vitamins and energy. Sarah’s tiffin has noodles cooked with sliced eggs and green vegetables. Shihab shows his sweet cake and juice, but Sarah gently reminds him that sugary foods are harmful for health and advises choosing fresh fruits and vegetables instead. Finally, when Mong tries to rush because break will end soon, Sarah explains that eating hastily causes digestion problems, so everyone should take time and eat slowly.",
+    "clues": [
+      "tiffin time",
+      "chicken burger",
+      "bread and banana",
+      "vitamins",
+      "green vegetables",
+      "sugary foods",
+      "digestion problems",
+      "eat slowly"
+    ],
+    "mcq": [
+      {
+        "id": "seen-c5e-u12-m1",
+        "question": "What food did Sarah wish to eat every day?",
+        "options": [
+          "Sweet cake",
+          "Chicken burger",
+          "Noodles and salad",
+          "Bread and honey"
+        ],
+        "answer": "Chicken burger",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u12-m2",
+        "question": "What healthy snack did Mong bring for his tiffin?",
+        "options": [
+          "Chips and juice",
+          "Bread and a banana",
+          "Fried chicken",
+          "Chocolate cake"
+        ],
+        "answer": "Bread and a banana",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u12-m3",
+        "question": "Why are sugary foods like sweet cake and packaged juice unhealthy?",
+        "options": [
+          "They have too many vitamins",
+          "They are harmful to our health",
+          "They are too sour",
+          "They take long to wash"
+        ],
+        "answer": "They are harmful to our health",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u12-m4",
+        "question": "What was added to Sarah’s noodles to make them delicious?",
+        "options": [
+          "Ice cream and syrup",
+          "Sliced eggs and green vegetables",
+          "Only salt",
+          "Chili powder"
+        ],
+        "answer": "Sliced eggs and green vegetables",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u12-m5",
+        "question": "What can eating hastily cause according to Sarah’s mom?",
+        "options": [
+          "Better eyesight",
+          "Digestion problems",
+          "Faster running",
+          "Clean hands"
+        ],
+        "answer": "Digestion problems",
+        "marks": 1
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "seen-c5e-u12-tf1",
+        "statement": "Eating chicken burgers every day can make us fat and sick.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u12-tf2",
+        "statement": "Fresh bananas contain vitamins that give us energy.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u12-tf3",
+        "statement": "We do not need to wash foods before cooking them.",
+        "isTrue": false,
+        "answer": "False (We must wash foods properly before cooking)",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u12-tf4",
+        "statement": "Sugary foods are always good for healthy growth.",
+        "isTrue": false,
+        "answer": "False (Sugary foods are harmful for health)",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u12-tf5",
+        "statement": "We should chew properly, take our time, and eat slowly.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "seen-c5e-u12-f1",
+        "sentence": "Shihab, Sarah and Mong sat together during ____ time.",
+        "answer": "tiffin",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u12-f2",
+        "sentence": "Fresh bananas have ____ to give us energy.",
+        "answer": "vitamins",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u12-f3",
+        "sentence": "We ____ eat fast food too often.",
+        "answer": "shouldn't",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u12-f4",
+        "sentence": "We ____ wash foods properly before cooking.",
+        "answer": "must",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u12-f5",
+        "sentence": "Eating ____ can cause digestion problems, so we should eat slowly.",
+        "answer": "hastily",
+        "marks": 1
+      }
+    ],
+    "shortQuestions": [
+      {
+        "id": "seen-c5e-u12-s1",
+        "question": "Who are the three friends talking during tiffin time?",
+        "answer": "Shihab, Sarah and Mong.",
+        "marks": 2
+      },
+      {
+        "id": "seen-c5e-u12-s2",
+        "question": "Why did Mong advise Sarah not to eat chicken burgers every day?",
+        "answer": "Because eating burgers regularly can make us fat and sick.",
+        "marks": 2
+      },
+      {
+        "id": "seen-c5e-u12-s3",
+        "question": "List the healthy foods mentioned in the tiffin conversation.",
+        "answer": "Bread, fresh banana, noodles with sliced eggs and green vegetables, fruits and vegetables.",
+        "marks": 2
+      },
+      {
+        "id": "seen-c5e-u12-s4",
+        "question": "Why should we avoid eating hastily?",
+        "answer": "Because eating hastily can cause digestion problems.",
+        "marks": 2
+      },
+      {
+        "id": "seen-c5e-u12-s5",
+        "question": "Give two sentences of advice using should / must from Unit 12.",
+        "answer": "1. You shouldn’t eat junk food too often. 2. We must wash foods properly before cooking.",
+        "marks": 2
       }
     ]
   },
@@ -8499,181 +7552,181 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
     "unitNumber": 13,
     "unitTitle": "Unit 13: Quality Time Together",
     "lessonId": "c5-e-u13-l1",
-    "lessonTitle": "Naima and Masuk's Lesson",
+    "lessonTitle": "Lesson 1: Naima, Masuk and the Black Tablet",
     "title": "Quality Time Together",
-    "sourceText": "Naima and Masuk were twins in Class Five. Naima loved playing badminton and Masuk loved playing football, and their parents Naeem Hasan and Mina Begum played with them in their free time. One day, a relative named Mr. Rakib sent a black tablet from Italy. Soon, the twins spent too much time watching videos and playing games instead of going outside when their friend Rana called. They stopped sleeping properly and became tired and grumpy. When their dad explained softly that screens were taking away their sleep, study, and friendships, the twins felt ashamed and promised never to use the tablet without permission. Soon they started sharing stories with family every weekend and playing outdoors again.",
+    "sourceText": "Naima and Masuk were twins studying in Class Five. Naima loved playing badminton and Masuk loved playing football. Their parents, Naeem Hasan and Mina Begum, often played with them so their home was always full of happiness. One day, their relative Mr. Rakib sent a black tablet from Italy. At first, the twins played games after finishing homework, but soon the bright screen became more exciting than playing outdoors with their friend Rana. Slowly, Naima and Masuk became grumpy, shouted at dinner time, could not sleep properly at night, and felt sleepy in class. Seeing their parents' sadness and hearing their father's gentle advice, the twins felt ashamed. They promised never to use the tablet without permission, started sharing funny weekend stories with their family, and played outdoors again.",
     "clues": [
       "twins",
       "badminton",
-      "tablet",
+      "Mr. Rakib",
       "Italy",
+      "black tablet",
       "grumpy",
-      "sleep",
+      "ashamed",
       "permission",
-      "outdoors",
-      "stories"
+      "weekend stories"
     ],
     "mcq": [
       {
-        "id": "c5e26u13-m1",
-        "marks": 1,
-        "question": "Which sports did the twins Naima and Masuk originally love?",
+        "id": "seen-c5e-u13-m1",
+        "question": "Which sports did the twins Naima and Masuk enjoy originally?",
         "options": [
-          "Chess and cricket",
+          "Cricket and chess",
           "Badminton and football",
-          "Tennis and hockey",
-          "Cycling and swimming"
+          "Swimming and cycling",
+          "Tennis and hockey"
         ],
-        "answer": "Badminton and football"
+        "answer": "Badminton and football",
+        "marks": 1
       },
       {
-        "id": "c5e26u13-m2",
-        "marks": 1,
-        "question": "Who sent the black tablet to them from Italy?",
+        "id": "seen-c5e-u13-m2",
+        "question": "Who sent the special box containing the black tablet from Italy?",
         "options": [
-          "Their friend Rana",
-          "Their close relative Mr. Rakib",
-          "Their school teacher",
-          "Their grandfather"
+          "Mr. Khan",
+          "Mr. Rakib",
+          "Mr. Kamal",
+          "Naeem Hasan"
         ],
-        "answer": "Their close relative Mr. Rakib"
+        "answer": "Mr. Rakib",
+        "marks": 1
       },
       {
-        "id": "c5e26u13-m3",
-        "marks": 1,
-        "question": "How did spending too much time on the tablet affect the twins?",
+        "id": "seen-c5e-u13-m3",
+        "question": "How did too much screen time affect the twins?",
         "options": [
-          "Made them healthier",
-          "Made them tired, sleepy, and grumpy",
-          "Improved their football",
-          "Made them run faster"
+          "They slept better",
+          "They became grumpy, tired, and could not sleep properly",
+          "They won school races",
+          "They read more library books"
         ],
-        "answer": "Made them tired, sleepy, and grumpy"
+        "answer": "They became grumpy, tired, and could not sleep properly",
+        "marks": 1
       },
       {
-        "id": "c5e26u13-m4",
-        "marks": 1,
+        "id": "seen-c5e-u13-m4",
         "question": "Who called Naima and Masuk from the gate to play outside?",
         "options": [
           "Rana",
-          "Shahin",
-          "Bidhan",
-          "Mamun"
+          "Sarah",
+          "Intan",
+          "Upala"
         ],
-        "answer": "Rana"
+        "answer": "Rana",
+        "marks": 1
       },
       {
-        "id": "c5e26u13-m5",
-        "marks": 1,
-        "question": "What did the twins promise at the end of the story?",
+        "id": "seen-c5e-u13-m5",
+        "question": "What did the twins promise after talking with their parents?",
         "options": [
-          "To buy another tablet",
-          "Not to use the tablet without parents' permission",
-          "To stay indoors forever",
-          "To stop going to school"
+          "To watch more videos",
+          "Not to use the tablet without their parents’ permission",
+          "To stop going to school",
+          "To sell the tablet"
         ],
-        "answer": "Not to use the tablet without parents' permission"
-      }
-    ],
-    "fillInTheBlanks": [
-      {
-        "id": "c5e26u13-f1",
-        "marks": 1,
-        "sentence": "Naima and Masuk were ____ who studied in Class Five.",
-        "answer": "twins"
-      },
-      {
-        "id": "c5e26u13-f2",
-        "marks": 1,
-        "sentence": "A special black ____ arrived from their relative in Italy.",
-        "answer": "tablet"
-      },
-      {
-        "id": "c5e26u13-f3",
-        "marks": 1,
-        "sentence": "Spending too much time on screens made them tired and ____.",
-        "answer": "grumpy"
-      },
-      {
-        "id": "c5e26u13-f4",
-        "marks": 1,
-        "sentence": "Excessive screen time began taking away their ____ and affecting schoolwork.",
-        "answer": "sleep"
-      },
-      {
-        "id": "c5e26u13-f5",
-        "marks": 1,
-        "sentence": "Every weekend, the family sat together and shared funny ____.",
-        "answer": "stories"
+        "answer": "Not to use the tablet without their parents’ permission",
+        "marks": 1
       }
     ],
     "trueFalse": [
       {
-        "id": "c5e26u13-tf1",
-        "marks": 1,
-        "statement": "Naeem Hasan and Mina Begum were happy when the twins became glued to screens.",
+        "id": "seen-c5e-u13-tf1",
+        "statement": "Naima and Masuk were twins in Class Five.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u13-tf2",
+        "statement": "The black tablet was sent by a close relative living in Indonesia.",
         "isTrue": false,
-        "answer": "False (They were worried and unhappy)"
+        "answer": "False (Mr. Rakib lived in Italy)",
+        "marks": 1
       },
       {
-        "id": "c5e26u13-tf2",
-        "marks": 1,
-        "statement": "Mr. Rakib sent the gift box from Italy.",
+        "id": "seen-c5e-u13-tf3",
+        "statement": "Overusing the screen hurt the twins’ sleep and schoolwork.",
         "isTrue": true,
-        "answer": "True"
+        "answer": "True",
+        "marks": 1
       },
       {
-        "id": "c5e26u13-tf3",
-        "marks": 1,
-        "statement": "Overusing the tablet harmed the twins' sleep and outdoor playtime.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c5e26u13-tf4",
-        "marks": 1,
-        "statement": "Their friend Rana encouraged them to watch more videos indoors.",
+        "id": "seen-c5e-u13-tf4",
+        "statement": "Naima and Masuk never felt sorry about shouting at dinner.",
         "isTrue": false,
-        "answer": "False (Rana called them to play outside)"
+        "answer": "False (They felt ashamed when they saw sadness in their parents’ eyes)",
+        "marks": 1
       },
       {
-        "id": "c5e26u13-tf5",
-        "marks": 1,
-        "statement": "Spending quality family time without screens made their home joyful again.",
+        "id": "seen-c5e-u13-tf5",
+        "statement": "Every weekend the family later sat together sharing funny stories.",
         "isTrue": true,
-        "answer": "True"
+        "answer": "True",
+        "marks": 1
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "seen-c5e-u13-f1",
+        "sentence": "Naima and Masuk’s parents were Naeem Hasan and ____.",
+        "answer": "Mina Begum",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u13-f2",
+        "sentence": "Mr. Rakib sent a black ____ from Italy.",
+        "answer": "tablet",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u13-f3",
+        "sentence": "Because of screen addiction, the twins often became ____ and angry.",
+        "answer": "grumpy",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u13-f4",
+        "sentence": "At night, they could not ____ properly because of the tablet.",
+        "answer": "sleep",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u13-f5",
+        "sentence": "The twins felt ____ and promised not to use the tablet without permission.",
+        "answer": "ashamed",
+        "marks": 1
       }
     ],
     "shortQuestions": [
       {
-        "id": "c5e26u13-s1",
-        "marks": 2,
-        "question": "Why did Naima and Masuk's parents become worried?",
-        "answer": "Because the twins spent too much time on the tablet, slept poorly, and became grumpy."
+        "id": "seen-c5e-u13-s1",
+        "question": "Who were Naima and Masuk and who were their parents?",
+        "answer": "They were Class Five twins whose parents were Naeem Hasan and Mina Begum.",
+        "marks": 2
       },
       {
-        "id": "c5e26u13-s2",
-        "marks": 2,
-        "question": "What problems did overuse of the tablet cause according to their father?",
-        "answer": "It wasted precious time, took away sleep, affected schoolwork, and kept them away from friends."
+        "id": "seen-c5e-u13-s2",
+        "question": "Where did Mr. Rakib live and what gift did he send?",
+        "answer": "Mr. Rakib lived in Italy and sent a box containing a black tablet.",
+        "marks": 2
       },
       {
-        "id": "c5e26u13-s3",
-        "marks": 2,
-        "question": "How did the family make their home full of joy again?",
-        "answer": "The twins stopped using the tablet without permission, played outdoors, and shared family stories every weekend."
+        "id": "seen-c5e-u13-s3",
+        "question": "How did the twins’ behaviour change after watching too many videos?",
+        "answer": "They became grumpy, got angry easily, refused to play with friends, shouted at their mother and could not sleep well.",
+        "marks": 2
       },
       {
-        "id": "c5e26u13-s4",
-        "marks": 2,
-        "question": "Which sports did Naima and Masuk enjoy before getting the tablet?",
-        "answer": "Naima loved playing badminton and Masuk loved playing football."
+        "id": "seen-c5e-u13-s4",
+        "question": "What problems did excessive screen time cause according to their father?",
+        "answer": "It wasted precious time, took away sleep, affected schoolwork and kept them away from friends.",
+        "marks": 2
       },
       {
-        "id": "c5e26u13-s5",
-        "marks": 2,
-        "question": "What did the twins promise after their father explained the harm of screens?",
-        "answer": "They felt ashamed and promised never to use the tablet without permission."
+        "id": "seen-c5e-u13-s5",
+        "question": "How did their home become full of joy again?",
+        "answer": "They stopped using the tablet without permission, played outside with friends again and shared funny stories with family every weekend.",
+        "marks": 2
       }
     ]
   },
@@ -8684,183 +7737,917 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
     "unitNumber": 14,
     "unitTitle": "Unit 14: The Champion Girl",
     "lessonId": "c5-e-u14-l1",
-    "lessonTitle": "Lipi: The Champion Girl",
+    "lessonTitle": "Lesson 1: Lipi's School Life and Chess Victory",
     "title": "The Champion Girl",
-    "sourceText": "Lipi lives with her grandparents in a small village and studies at a nearby primary school. Although she has a bright smile and wins everyone's heart, Lipi cannot walk like her friends and uses a wheelchair to move. Her classmates help her sit at the front bench and move around school, and her class teacher Ms. Anita arranges her table so she can clearly see the blackboard. Lipi loves drawing, listening to stories, and playing chess. When her school arranged a chess competition, Lipi stayed focused throughout the game and finally won. She received a crest and a wooden chess set. Inspired by Ms. Anita, Lipi dreams of becoming a teacher and opening a school for local children.",
+    "sourceText": "Lipi lives with her grandparents in a small village and studies at a nearby primary school. She has a bright smile, talks nicely, and wins everyone's heart. Although Lipi cannot walk like her friends and uses a wheelchair to move, she wakes up early every morning and loves reaching school on time. Her mother packs her school bag, her classmates help her sit at the front bench and invite her to play, and her class teacher Ms. Anita arranges her table so she can see the blackboard clearly. Lipi loves listening to stories, drawing pictures and playing chess. When her school held a chess competition, Lipi stayed focused and attentive, defeated her opponent warmly, and won the champion crest and a beautiful wooden chess set. Inspired by Ms. Anita, Lipi wants to be a teacher and set up a school for local children.",
     "clues": [
-      "Lipi",
       "wheelchair",
       "Ms. Anita",
-      "chess",
-      "crest",
-      "grandparents",
-      "teacher",
-      "special needs",
-      "front",
-      "Anita",
-      "special"
+      "front bench",
+      "blackboard",
+      "chess competition",
+      "attentive",
+      "wooden chess",
+      "teacher"
     ],
     "mcq": [
       {
-        "id": "c5e26u14-m1",
-        "marks": 1,
-        "question": "What does Lipi use to move around at school?",
+        "id": "seen-c5e-u14-m1",
+        "question": "How does Lipi move around at school?",
         "options": [
-          "Crutches",
-          "A bicycle",
-          "A wheelchair",
-          "Skates"
+          "With a bicycle",
+          "Using a wheelchair",
+          "By bus only",
+          "With crutches"
         ],
-        "answer": "A wheelchair"
+        "answer": "Using a wheelchair",
+        "marks": 1
       },
       {
-        "id": "c5e26u14-m2",
-        "marks": 1,
-        "question": "Who arranged Lipi's table so she could see the blackboard clearly?",
+        "id": "seen-c5e-u14-m2",
+        "question": "Who helps Lipi sit comfortably so she can see the blackboard clearly?",
         "options": [
-          "Her grandfather",
-          "Ms. Anita",
-          "Her friend",
-          "A doctor"
+          "Mr. Khan",
+          "Her class teacher Ms. Anita",
+          "Rabeya",
+          "Mr. Kamal"
         ],
-        "answer": "Ms. Anita"
+        "answer": "Her class teacher Ms. Anita",
+        "marks": 1
       },
       {
-        "id": "c5e26u14-m3",
-        "marks": 1,
-        "question": "Which indoor game does Lipi love playing and win a competition in?",
+        "id": "seen-c5e-u14-m3",
+        "question": "Which game does Lipi love playing when others play football or cricket?",
         "options": [
           "Carrom",
-          "Ludo",
           "Chess",
-          "Checkers"
+          "Badminton",
+          "Skipping"
         ],
-        "answer": "Chess"
+        "answer": "Chess",
+        "marks": 1
       },
       {
-        "id": "c5e26u14-m4",
-        "marks": 1,
-        "question": "What prize did Lipi receive at the prize-giving ceremony?",
+        "id": "seen-c5e-u14-m4",
+        "question": "What prizes did Lipi receive after winning the school chess competition?",
         "options": [
-          "A football",
-          "A crest and a wooden chess set",
-          "A bicycle",
-          "A trophy cup only"
+          "A golden cup and trophy",
+          "A crest and a set of beautiful wooden chess",
+          "A new bicycle",
+          "Storybooks only"
         ],
-        "answer": "A crest and a wooden chess set"
+        "answer": "A crest and a set of beautiful wooden chess",
+        "marks": 1
       },
       {
-        "id": "c5e26u14-m5",
-        "marks": 1,
-        "question": "What does Lipi want to become in the future?",
+        "id": "seen-c5e-u14-m5",
+        "question": "What does Lipi dream of becoming when she grows up?",
         "options": [
           "A pilot",
           "A doctor",
           "A teacher",
           "A singer"
         ],
-        "answer": "A teacher"
-      }
-    ],
-    "fillInTheBlanks": [
-      {
-        "id": "c5e26u14-f1",
-        "marks": 1,
-        "sentence": "Lipi uses a ____ to move around comfortably.",
-        "answer": "wheelchair"
-      },
-      {
-        "id": "c5e26u14-f2",
-        "marks": 1,
-        "sentence": "Her classmates help her sit at the ____ bench in class.",
-        "answer": "front"
-      },
-      {
-        "id": "c5e26u14-f3",
-        "marks": 1,
-        "sentence": "Lipi loves drawing pictures and playing ____.",
-        "answer": "chess"
-      },
-      {
-        "id": "c5e26u14-f4",
-        "marks": 1,
-        "sentence": "Ms. ____ is Lipi's caring class teacher and inspiration.",
-        "answer": "Anita"
-      },
-      {
-        "id": "c5e26u14-f5",
-        "marks": 1,
-        "sentence": "Lipi believes people with ____ needs can achieve amazing things.",
-        "answer": "special"
+        "answer": "A teacher",
+        "marks": 1
       }
     ],
     "trueFalse": [
       {
-        "id": "c5e26u14-tf1",
-        "marks": 1,
+        "id": "seen-c5e-u14-tf1",
         "statement": "Lipi lives with her grandparents in a small village.",
         "isTrue": true,
-        "answer": "True"
+        "answer": "True",
+        "marks": 1
       },
       {
-        "id": "c5e26u14-tf2",
-        "marks": 1,
-        "statement": "Her classmates leave Lipi alone and refuse to help her.",
+        "id": "seen-c5e-u14-tf2",
+        "statement": "Lipi’s classmates ignore her and leave her out of games.",
         "isTrue": false,
-        "answer": "False (Her classmates help her sit in front and invite her to join)"
+        "answer": "False (They help her sit at the front bench and invite her to join)",
+        "marks": 1
       },
       {
-        "id": "c5e26u14-tf3",
-        "marks": 1,
-        "statement": "Lipi won the school chess competition by staying focused and attentive.",
+        "id": "seen-c5e-u14-tf3",
+        "statement": "Her class teacher Ms. Anita arranged her table near the blackboard.",
         "isTrue": true,
-        "answer": "True"
+        "answer": "True",
+        "marks": 1
       },
       {
-        "id": "c5e26u14-tf4",
-        "marks": 1,
-        "statement": "Lipi wants to become a teacher and set up a school for local children.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c5e26u14-tf5",
-        "marks": 1,
-        "statement": "Lipi dislikes going to school because she uses a wheelchair.",
+        "id": "seen-c5e-u14-tf4",
+        "statement": "Lipi lost the first round of the school chess competition.",
         "isTrue": false,
-        "answer": "False (School is her favourite place)"
+        "answer": "False (She stayed focused and won the competition)",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u14-tf5",
+        "statement": "Lipi believes people with special needs can achieve amazing things.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "seen-c5e-u14-f1",
+        "sentence": "Lipi uses a ____ to move around comfortably.",
+        "answer": "wheelchair",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u14-f2",
+        "sentence": "Her classmates help her sit at the ____ bench of the class.",
+        "answer": "front",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u14-f3",
+        "sentence": "Her class teacher ____ is her inspiration.",
+        "answer": "Ms. Anita",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u14-f4",
+        "sentence": "Lipi remained focused and won the school ____ competition.",
+        "answer": "chess",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u14-f5",
+        "sentence": "Lipi dreams of setting up a ____ for the local children.",
+        "answer": "school",
+        "marks": 1
       }
     ],
     "shortQuestions": [
       {
-        "id": "c5e26u14-s1",
-        "marks": 2,
-        "question": "How do Lipi's classmates and teacher support her at school?",
-        "answer": "Classmates help her move around and sit at the front bench, and Ms. Anita arranges her table to face the blackboard clearly."
+        "id": "seen-c5e-u14-s1",
+        "question": "How does Lipi get ready for school every morning?",
+        "answer": "She wakes up early, gets dressed, eats breakfast on time, and her mother helps put books in her school bag.",
+        "marks": 2
       },
       {
-        "id": "c5e26u14-s2",
-        "marks": 2,
-        "question": "What prize did Lipi win at the chess competition?",
-        "answer": "She won a crest and a set of beautiful wooden chess pieces."
+        "id": "seen-c5e-u14-s2",
+        "question": "How do Lipi’s classmates and teacher Ms. Anita support her?",
+        "answer": "Classmates help her move and sit on the front bench; Ms. Anita arranges her table so she can see the blackboard clearly.",
+        "marks": 2
       },
       {
-        "id": "c5e26u14-s3",
-        "marks": 2,
-        "question": "What is Lipi's dream for the future?",
-        "answer": "Inspired by Ms. Anita, she wants to become a teacher and establish a school for local children."
+        "id": "seen-c5e-u14-s3",
+        "question": "Which competition did Lipi win and how did she win it?",
+        "answer": "She won the school chess competition by staying focused and attentive throughout the game.",
+        "marks": 2
       },
       {
-        "id": "c5e26u14-s4",
-        "marks": 2,
-        "question": "Who does Lipi live with and how does she move around?",
-        "answer": "Lipi lives with her grandparents in a small village and moves around using a wheelchair."
+        "id": "seen-c5e-u14-s4",
+        "question": "What awards did Lipi receive at the prize-giving ceremony?",
+        "answer": "She received a crest and a set of beautiful wooden chess.",
+        "marks": 2
       },
       {
-        "id": "c5e26u14-s5",
-        "marks": 2,
-        "question": "What activities does Lipi enjoy at school?",
-        "answer": "Lipi loves drawing, listening to stories, and playing chess."
+        "id": "seen-c5e-u14-s5",
+        "question": "Why does Lipi want to be a teacher in the future?",
+        "answer": "Because Ms. Anita is her inspiration, and she dreams of setting up a school to help local children learn.",
+        "marks": 2
+      }
+    ]
+  },
+  {
+    "id": "seen-c5e-2026-u15",
+    "classId": "class-5",
+    "subjectKey": "english",
+    "unitNumber": 15,
+    "unitTitle": "Unit 15: Poem: The Secret Song",
+    "lessonId": "c5-e-u15-l1",
+    "lessonTitle": "Lesson 1: Reading and Reciting 'The Secret Song'",
+    "title": "Poem: The Secret Song",
+    "sourceText": "Poem: 'The Secret Song' by Margaret Wise Brown.\nWho saw the petals\ndrop from the rose?\nI, said the spider,\nBut nobody knows.\n\nWho saw the sunset\nflash on a bird?\nI, said the fish,\nBut nobody heard.\n\nWho saw the fog\ncome over the sea?\nI, said the sea pigeon,\nOnly me.\n\nWho saw the first\ngreen light of the sun?\nI, said the night owl,\nThe only one.\n\nWho saw the moss\ncreep over the stone?\nI, said the gray fox,\nAll alone.",
+    "clues": [
+      "Margaret Wise Brown",
+      "petals",
+      "spider",
+      "sunset",
+      "fish",
+      "sea pigeon",
+      "night owl",
+      "gray fox"
+    ],
+    "mcq": [
+      {
+        "id": "seen-c5e-u15-m1",
+        "question": "Who saw the petals drop from the rose?",
+        "options": [
+          "The fish",
+          "The spider",
+          "The sea pigeon",
+          "The night owl"
+        ],
+        "answer": "The spider",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u15-m2",
+        "question": "What did the fish see?",
+        "options": [
+          "The petals drop",
+          "The sunset flash on a bird",
+          "Fog over the sea",
+          "Moss on the stone"
+        ],
+        "answer": "The sunset flash on a bird",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u15-m3",
+        "question": "Who saw the fog come over the sea?",
+        "options": [
+          "The gray fox",
+          "The night owl",
+          "The sea pigeon",
+          "The spider"
+        ],
+        "answer": "The sea pigeon",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u15-m4",
+        "question": "What did the night owl see?",
+        "options": [
+          "The sunset flash",
+          "The first green light of the sun",
+          "The fog on the river",
+          "Petals on grass"
+        ],
+        "answer": "The first green light of the sun",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u15-m5",
+        "question": "Who saw the moss creep over the stone all alone?",
+        "options": [
+          "The gray fox",
+          "The fish",
+          "The bird",
+          "The spider"
+        ],
+        "answer": "The gray fox",
+        "marks": 1
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "seen-c5e-u15-tf1",
+        "statement": "The poem \"The Secret Song\" was written by Margaret Wise Brown.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u15-tf2",
+        "statement": "Everyone heard about the sunset flashing on a bird.",
+        "isTrue": false,
+        "answer": "False (The fish saw it, \"But nobody heard\")",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u15-tf3",
+        "statement": "The sea pigeon was the only creature to see fog come over the sea.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u15-tf4",
+        "statement": "The gray fox saw the first green light of the sun.",
+        "isTrue": false,
+        "answer": "False (The night owl saw it; the gray fox saw moss creep over the stone)",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u15-tf5",
+        "statement": "In the poem, quiet creatures witness secret beauties of nature.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "seen-c5e-u15-f1",
+        "sentence": "The ____ saw the petals drop from the rose.",
+        "answer": "spider",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u15-f2",
+        "sentence": "The fish saw the ____ flash on a bird.",
+        "answer": "sunset",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u15-f3",
+        "sentence": "Only the sea ____ saw the fog come over the sea.",
+        "answer": "pigeon",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u15-f4",
+        "sentence": "The night ____ was the only one to see the first green light of the sun.",
+        "answer": "owl",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u15-f5",
+        "sentence": "The ____ fox saw the moss creep over the stone.",
+        "answer": "gray",
+        "marks": 1
+      }
+    ],
+    "shortQuestions": [
+      {
+        "id": "seen-c5e-u15-s1",
+        "question": "Who is the poet of \"The Secret Song\"?",
+        "answer": "Margaret Wise Brown.",
+        "marks": 2
+      },
+      {
+        "id": "seen-c5e-u15-s2",
+        "question": "Who saw the petals drop from the rose and what did it say?",
+        "answer": "The spider saw it and said, \"But nobody knows.\"",
+        "marks": 2
+      },
+      {
+        "id": "seen-c5e-u15-s3",
+        "question": "What did the fish witness in the second stanza?",
+        "answer": "The fish saw the sunset flash on a bird.",
+        "marks": 2
+      },
+      {
+        "id": "seen-c5e-u15-s4",
+        "question": "Which creature saw the first green light of the sun?",
+        "answer": "The night owl was the only one to see the first green light of the sun.",
+        "marks": 2
+      },
+      {
+        "id": "seen-c5e-u15-s5",
+        "question": "Name all five animals/creatures mentioned in \"The Secret Song\".",
+        "answer": "The spider, the fish, the sea pigeon, the night owl and the gray fox.",
+        "marks": 2
+      }
+    ]
+  },
+  {
+    "id": "seen-c5e-2026-u16",
+    "classId": "class-5",
+    "subjectKey": "english",
+    "unitNumber": 16,
+    "unitTitle": "Unit 16: The Giving Tree",
+    "lessonId": "c5-e-u16-l1",
+    "lessonTitle": "Lesson 1: The Boy and the Loving Tree",
+    "title": "The Giving Tree",
+    "sourceText": "Once there was a tree and she loved a little boy. Every day the boy gathered her leaves to make crowns, climbed up her trunk, swung from her branches, and slept in her shade. The tree was happy. As time passed, the boy grew older and stopped playing, leaving the tree often alone. Later, when the boy needed money, the kind tree told him to take and sell her apples in the city. Years later, when he wanted a warm house, the tree joyfully let him cut off her branches to build a house. Later still, when he was old and sad and wanted a boat to sail far away, the tree offered her trunk, and he cut it down. After a very long time, the boy returned old and tired. Having nothing left, the old stump happily offered him a quiet place to sit and rest.",
+    "clues": [
+      "crowns",
+      "branches",
+      "apples",
+      "money",
+      "house",
+      "trunk",
+      "boat",
+      "old stump",
+      "Shel Silverstein"
+    ],
+    "mcq": [
+      {
+        "id": "seen-c5e-u16-m1",
+        "question": "What did the little boy make from the tree’s leaves?",
+        "options": [
+          "Baskets",
+          "Crowns to play king of the forest",
+          "Paper kites",
+          "Fans"
+        ],
+        "answer": "Crowns to play king of the forest",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u16-m2",
+        "question": "What did the tree give the boy when he wanted money?",
+        "options": [
+          "Gold coins",
+          "Her apples to sell in the city",
+          "A wooden box",
+          "Dry leaves"
+        ],
+        "answer": "Her apples to sell in the city",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u16-m3",
+        "question": "Why did the boy cut off the tree’s branches?",
+        "options": [
+          "To make a fire",
+          "To build a house to keep warm",
+          "To make fences",
+          "To draw pictures"
+        ],
+        "answer": "To build a house to keep warm",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u16-m4",
+        "question": "What did the boy make after cutting down the tree’s trunk?",
+        "options": [
+          "Furniture",
+          "A boat to sail far away",
+          "A bridge",
+          "A cart"
+        ],
+        "answer": "A boat to sail far away",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u16-m5",
+        "question": "What did the tired old boy finally need at the end of the story?",
+        "options": [
+          "More money",
+          "Another house",
+          "A quiet place to sit and rest",
+          "More apples"
+        ],
+        "answer": "A quiet place to sit and rest",
+        "marks": 1
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "seen-c5e-u16-tf1",
+        "statement": "When the boy was young, he loved playing with the tree and sleeping in her shade.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u16-tf2",
+        "statement": "The tree had pockets full of money to hand to the boy.",
+        "isTrue": false,
+        "answer": "False (She had no money, only leaves and apples)",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u16-tf3",
+        "statement": "The boy built his house using the tree’s branches.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u16-tf4",
+        "statement": "The boy cut down the trunk and made tables and chairs.",
+        "isTrue": false,
+        "answer": "False (He made a boat to sail away)",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u16-tf5",
+        "statement": "Even as an old stump, the tree was happy to let the tired man sit and rest.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "seen-c5e-u16-f1",
+        "sentence": "When tired, the little boy would sleep in the tree’s ____.",
+        "answer": "shade",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u16-f2",
+        "sentence": "The boy gathered the tree’s ____ to sell them in the city.",
+        "answer": "apples",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u16-f3",
+        "sentence": "He cut off the tree’s branches to build his ____.",
+        "answer": "house",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u16-f4",
+        "sentence": "He cut down her trunk to make a ____ to sail away.",
+        "answer": "boat",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u16-f5",
+        "sentence": "At the end, the tree was just an old ____ offering a quiet place to rest.",
+        "answer": "stump",
+        "marks": 1
+      }
+    ],
+    "shortQuestions": [
+      {
+        "id": "seen-c5e-u16-s1",
+        "question": "How did the little boy play with the tree in his childhood?",
+        "answer": "He made crowns of leaves, climbed her trunk, swung from her branches, and slept in her shade.",
+        "marks": 2
+      },
+      {
+        "id": "seen-c5e-u16-s2",
+        "question": "What did the tree offer when the boy asked for money, a house, and a boat?",
+        "answer": "She gave her apples for money, her branches for a house, and her trunk for a boat.",
+        "marks": 2
+      },
+      {
+        "id": "seen-c5e-u16-s3",
+        "question": "How did the tree feel when the boy cut her trunk for a boat?",
+        "answer": "The text says she was happy, \"but not really.\"",
+        "marks": 2
+      },
+      {
+        "id": "seen-c5e-u16-s4",
+        "question": "Could the tree still help the boy when she was only an old stump?",
+        "answer": "Yes, she gave him a quiet place to sit down and rest.",
+        "marks": 2
+      },
+      {
+        "id": "seen-c5e-u16-s5",
+        "question": "What moral lesson do we learn from \"The Giving Tree\"?",
+        "answer": "Trees selflessly give everything to help humans, so we must love, respect and protect trees instead of cutting them down.",
+        "marks": 2
+      }
+    ]
+  },
+  {
+    "id": "seen-c5e-2026-u17",
+    "classId": "class-5",
+    "subjectKey": "english",
+    "unitNumber": 17,
+    "unitTitle": "Unit 17: The Air We Share",
+    "lessonId": "c5-e-u17-l1",
+    "lessonTitle": "Lesson 1: Air Pollution & Saving the Earth",
+    "title": "The Air We Share",
+    "sourceText": "Bidhan likes reading the newspaper and found an interesting article in the 'Daily News' titled 'The Air We Share'. Air is all around us, and we cannot live without breathing it. However, smoke, dust and chemicals cause air pollution. Burning fossil fuels like coal, oil and natural gas in factories, power plants and cars releases smoke and harmful gases. Breathing polluted air causes diseases such as asthma and bronchitis. Air pollution also causes global warming—a gradual rise in the Earth's temperature—and harms the ozone layer, which shields us from the sun's harmful rays. Fortunately, planting trees helps reduce pollution because trees absorb harmful gases, filter pollutants and release clean oxygen. Walking or riding bicycles for short distances also saves fuel and keeps the air fresh.",
+    "clues": [
+      "Bidhan",
+      "fossil fuels",
+      "coal",
+      "asthma",
+      "global warming",
+      "ozone layer",
+      "oxygen",
+      "bicycles"
+    ],
+    "mcq": [
+      {
+        "id": "seen-c5e-u17-m1",
+        "question": "Where did Bidhan read the article about air pollution?",
+        "options": [
+          "In a storybook",
+          "In a newspaper called Daily News",
+          "On a poster",
+          "In an email"
+        ],
+        "answer": "In a newspaper called Daily News",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u17-m2",
+        "question": "Which three items are examples of fossil fuels?",
+        "options": [
+          "Wood, paper, glass",
+          "Coal, oil and natural gas",
+          "Trees, grass and flowers",
+          "Sand, clay and water"
+        ],
+        "answer": "Coal, oil and natural gas",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u17-m3",
+        "question": "Which diseases can breathing polluted air cause?",
+        "options": [
+          "Toothache",
+          "Asthma and bronchitis",
+          "Bone fracture",
+          "Earache"
+        ],
+        "answer": "Asthma and bronchitis",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u17-m4",
+        "question": "What does the ozone layer in the atmosphere protect us from?",
+        "options": [
+          "Rainstorms",
+          "Harmful rays of the sun",
+          "Coastal waves",
+          "Cold winter wind"
+        ],
+        "answer": "Harmful rays of the sun",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u17-m5",
+        "question": "How do trees help keep the air clean?",
+        "options": [
+          "They burn fuel",
+          "They absorb harmful gases and release oxygen",
+          "They make dust",
+          "They block bicycles"
+        ],
+        "answer": "They absorb harmful gases and release oxygen",
+        "marks": 1
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "seen-c5e-u17-tf1",
+        "statement": "Humans and living beings cannot live without air.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u17-tf2",
+        "statement": "Coal, oil and natural gas are fossil fuels.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u17-tf3",
+        "statement": "Global warming means the Earth’s temperature is falling quickly.",
+        "isTrue": false,
+        "answer": "False (It means a gradual rise in the Earth’s temperature over time)",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u17-tf4",
+        "statement": "Planting trees is a great way to reduce air pollution.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u17-tf5",
+        "statement": "Riding bicycles for short distances uses a lot of fossil fuel.",
+        "isTrue": false,
+        "answer": "False (It does not need to use fossil fuels)",
+        "marks": 1
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "seen-c5e-u17-f1",
+        "sentence": "Smoke, dust and chemicals cause air ____.",
+        "answer": "pollution",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u17-f2",
+        "sentence": "Factories, power plants and cars burn fossil ____ to make energy.",
+        "answer": "fuels",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u17-f3",
+        "sentence": "Global warming means a gradual rise in the Earth’s ____.",
+        "answer": "temperature",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u17-f4",
+        "sentence": "The ____ layer protects us from the harmful rays of the sun.",
+        "answer": "ozone",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u17-f5",
+        "sentence": "Trees absorb harmful gases and release ____.",
+        "answer": "oxygen",
+        "marks": 1
+      }
+    ],
+    "shortQuestions": [
+      {
+        "id": "seen-c5e-u17-s1",
+        "question": "What causes air pollution according to Bidhan’s newspaper article?",
+        "answer": "Smoke, dust, chemicals and burning fossil fuels like coal, oil and natural gas in factories, power plants and cars.",
+        "marks": 2
+      },
+      {
+        "id": "seen-c5e-u17-s2",
+        "question": "Name two health problems caused by breathing polluted air.",
+        "answer": "Asthma and bronchitis.",
+        "marks": 2
+      },
+      {
+        "id": "seen-c5e-u17-s3",
+        "question": "What is global warming and why is the ozone layer important?",
+        "answer": "Global warming is the gradual rise in Earth’s temperature; the ozone layer protects us from the sun’s harmful rays.",
+        "marks": 2
+      },
+      {
+        "id": "seen-c5e-u17-s4",
+        "question": "How do trees reduce air pollution?",
+        "answer": "Trees absorb harmful gases, filter out pollutants and release clean oxygen.",
+        "marks": 2
+      },
+      {
+        "id": "seen-c5e-u17-s5",
+        "question": "Write two simple actions students can take to reduce air pollution.",
+        "answer": "Planting trees, and walking or riding bicycles for short distances instead of using fuel vehicles.",
+        "marks": 2
+      }
+    ]
+  },
+  {
+    "id": "seen-c5e-2026-u18",
+    "classId": "class-5",
+    "subjectKey": "english",
+    "unitNumber": 18,
+    "unitTitle": "Unit 18: Nakshi Kantha",
+    "lessonId": "c5-e-u18-l1",
+    "lessonTitle": "Lesson 1: Adiba's Birthday Gift from Bangladesh",
+    "title": "Nakshi Kantha",
+    "sourceText": "When Adiba was in Class Five, she moved to New York with her parents. Her grandmother lives in a village in Bangladesh, and Adiba is very fond of her. Adiba used to visit her grandmother once every year. Last year, her grandmother wanted to give Adiba something special on her birthday, so she decided to sew a traditional handmade quilt called a Nakshi Kantha. She began by gathering colourful pieces of old sarees and carefully stitched them together into beautiful patterns of flowers and birds. It took many days and nights to finish. When Adiba received the Nakshi Kantha before her birthday, she was filled with joy. Her father told her that every stitch, colour and pattern has a story, and wrapping herself in the quilt made Adiba feel her grandmother's love and Bangladesh's rich tradition.",
+    "clues": [
+      "Adiba",
+      "New York",
+      "grandmother",
+      "Nakshi Kantha",
+      "handmade quilt",
+      "old sarees",
+      "flowers and birds",
+      "tradition"
+    ],
+    "mcq": [
+      {
+        "id": "seen-c5e-u18-m1",
+        "question": "To which city did Adiba move with her parents in Class Five?",
+        "options": [
+          "London",
+          "Jakarta",
+          "New York",
+          "Dhaka"
+        ],
+        "answer": "New York",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u18-m2",
+        "question": "Who sewed a special Nakshi Kantha for Adiba’s birthday?",
+        "options": [
+          "Her mother",
+          "Her grandmother in Bangladesh",
+          "Her friend",
+          "Her aunt"
+        ],
+        "answer": "Her grandmother in Bangladesh",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u18-m3",
+        "question": "What materials did her grandmother gather to make the quilt?",
+        "options": [
+          "New silk coats",
+          "Colourful pieces of old sarees",
+          "Plastic sheets",
+          "Paper strips"
+        ],
+        "answer": "Colourful pieces of old sarees",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u18-m4",
+        "question": "What patterns did she stitch on the Nakshi Kantha?",
+        "options": [
+          "Cars and planes",
+          "Flowers and birds",
+          "Numbers and clocks",
+          "Buildings"
+        ],
+        "answer": "Flowers and birds",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u18-m5",
+        "question": "What did Adiba’s father explain about the Kantha?",
+        "options": [
+          "That it is machine-made",
+          "That its stitch, colour and pattern tell a story",
+          "That it was bought in a shop",
+          "That it cannot be washed"
+        ],
+        "answer": "That its stitch, colour and pattern tell a story",
+        "marks": 1
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "seen-c5e-u18-tf1",
+        "statement": "Adiba’s grandmother lived in New York with her.",
+        "isTrue": false,
+        "answer": "False (Her grandmother lived in a village in Bangladesh)",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u18-tf2",
+        "statement": "Nakshi Kantha is a traditional handmade quilt.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u18-tf3",
+        "statement": "It took her grandmother only one afternoon to finish the quilt.",
+        "isTrue": false,
+        "answer": "False (It took many days and nights to complete)",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u18-tf4",
+        "statement": "Adiba’s grandmother used colourful pieces of old sarees to make the quilt.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u18-tf5",
+        "statement": "The Nakshi Kantha was a symbol of her grandmother’s love and homeland’s tradition.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "seen-c5e-u18-f1",
+        "sentence": "Adiba used to visit her grandmother once every ____.",
+        "answer": "year",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u18-f2",
+        "sentence": "A Nakshi Kantha is a traditional handmade ____.",
+        "answer": "quilt",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u18-f3",
+        "sentence": "Grandmother made beautiful ____ of flowers and birds on the Kantha.",
+        "answer": "patterns",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u18-f4",
+        "sentence": "The stitch, colour and pattern of the Kantha had a ____ to tell.",
+        "answer": "story",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u18-f5",
+        "sentence": "The quilt symbolises the rich ____ of Adiba’s homeland.",
+        "answer": "tradition",
+        "marks": 1
+      }
+    ],
+    "shortQuestions": [
+      {
+        "id": "seen-c5e-u18-s1",
+        "question": "Where did Adiba move and where did her grandmother live?",
+        "answer": "Adiba moved to New York with her parents, while her grandmother lived in a village in Bangladesh.",
+        "marks": 2
+      },
+      {
+        "id": "seen-c5e-u18-s2",
+        "question": "What did Adiba’s grandmother gather to sew the Nakshi Kantha?",
+        "answer": "She gathered colourful pieces of old sarees.",
+        "marks": 2
+      },
+      {
+        "id": "seen-c5e-u18-s3",
+        "question": "What patterns did she stitch on the quilt and how long did it take?",
+        "answer": "She stitched patterns of flowers and birds, and it took many days and nights.",
+        "marks": 2
+      },
+      {
+        "id": "seen-c5e-u18-s4",
+        "question": "What did Adiba learn from her father about Nakshi Kantha?",
+        "answer": "She learnt that the stitch, colour and pattern of the Kantha tell a story.",
+        "marks": 2
+      },
+      {
+        "id": "seen-c5e-u18-s5",
+        "question": "How did Adiba feel when she wrapped herself with the quilt?",
+        "answer": "She felt happy and warm because it was a symbol of her grandmother’s love and Bangladesh’s rich tradition.",
+        "marks": 2
       }
     ]
   },
@@ -8871,181 +8658,3678 @@ export const SEEN_PASSAGES_POOL: SeenPassageItem[] = [
     "unitNumber": 19,
     "unitTitle": "Unit 19: The Wind and the Sun",
     "lessonId": "c5-e-u19-l1",
-    "lessonTitle": "The Wind and the Sun",
+    "lessonTitle": "Lesson 1: Story of the Wind and the Sun",
     "title": "The Wind and the Sun",
-    "sourceText": "Once, the Wind and the Sun had an argument about who was stronger. The Wind boasted that he could blow trees to the ground, push ships across oceans, and create tornadoes. Seeing a man walking along the road in a winter jacket, they held a contest: whoever could make the man remove his jacket first would be the winner. The Wind went first and blew a freezing gust, turning rain into a heavy storm. However, the shivering man only zipped his jacket tighter up to his nose. When the Sun took its turn, it gently parted the clouds, stopped the storm, and warmed the air calmly. Soon, feeling pleasantly warm on a sunny day, the man removed his jacket on his own.",
+    "sourceText": "The Wind and the Sun were having an argument about who was stronger. The Wind boasted that he could blow trees down, push ships across oceans and create tornadoes. Just then, they spotted a man walking along the road wearing a warm winter jacket. They agreed on a contest: whoever made the man remove his jacket first would win. The Wind tried first by blowing a cold gust and turning rain into a fierce storm. However, the shivering man only zipped his jacket higher to cover his nose. Giving up, the Wind stepped aside. Then the Sun took his turn. First, he shone gently to stop the rain and storm, making the man unzip his jacket. Next, the Sun pulled the clouds apart and warmed the air like hot summer. Sweating in the heat, the man happily took off his jacket and rested under the shade of the tallest tree. Thus, gentle warmth won.",
     "clues": [
       "argument",
-      "stronger",
-      "jacket",
+      "tornadoes",
+      "winter jacket",
       "contest",
       "storm",
       "zipped",
-      "gently",
-      "warm",
-      "force"
+      "unzipped",
+      "sweating",
+      "tallest tree"
     ],
     "mcq": [
       {
-        "id": "c5e26u19-m1",
-        "marks": 1,
-        "question": "What were the Wind and the Sun arguing about?",
+        "id": "seen-c5e-u19-m1",
+        "question": "Why were the Wind and the Sun arguing?",
         "options": [
-          "Who was brighter",
+          "Who could run faster",
           "Who was stronger",
-          "Who was taller",
-          "Who could rain more"
+          "Who could fly higher",
+          "Who owned the trees"
         ],
-        "answer": "Who was stronger"
+        "answer": "Who was stronger",
+        "marks": 1
       },
       {
-        "id": "c5e26u19-m2",
-        "marks": 1,
-        "question": "What was the goal of their contest?",
+        "id": "seen-c5e-u19-m2",
+        "question": "How did they decide to settle their contest?",
         "options": [
-          "To blow away a house",
-          "To make a man remove his jacket",
-          "To sink a boat",
-          "To freeze a lake"
+          "By lifting a rock",
+          "By seeing who could remove a man’s winter jacket first",
+          "By blowing out a candle",
+          "By melting snow"
         ],
-        "answer": "To make a man remove his jacket"
+        "answer": "By seeing who could remove a man’s winter jacket first",
+        "marks": 1
       },
       {
-        "id": "c5e26u19-m3",
-        "marks": 1,
-        "question": "What did the man do when the Wind blew its strongest gust?",
+        "id": "seen-c5e-u19-m3",
+        "question": "What happened when the Wind blew its strongest stormy gust?",
         "options": [
-          "Threw his jacket away",
-          "Zipped his jacket higher to his nose",
-          "Jumped into a river",
-          "Fell asleep"
+          "The man threw away his jacket",
+          "The man shivered and zipped his jacket higher",
+          "The man went swimming",
+          "The man ran home"
         ],
-        "answer": "Zipped his jacket higher to his nose"
+        "answer": "The man shivered and zipped his jacket higher",
+        "marks": 1
       },
       {
-        "id": "c5e26u19-m4",
-        "marks": 1,
-        "question": "How did the Sun win the contest?",
+        "id": "seen-c5e-u19-m4",
+        "question": "What did the Sun do first before making the day hot?",
         "options": [
-          "With a storm",
-          "By shining gently and warming the air",
-          "By blowing clouds",
-          "By shouting loudly"
+          "He created thunder",
+          "He shone enough to stop the rain and storm",
+          "He hid behind dark clouds",
+          "He blew cold air"
         ],
-        "answer": "By shining gently and warming the air"
+        "answer": "He shone enough to stop the rain and storm",
+        "marks": 1
       },
       {
-        "id": "c5e26u19-m5",
-        "marks": 1,
-        "question": "What moral does this story teach?",
+        "id": "seen-c5e-u19-m5",
+        "question": "Where did the man rest after taking off his jacket?",
         "options": [
-          "Force beats everything",
-          "Kindness and gentleness succeed better than force",
-          "Storms help travellers",
-          "Never wear a jacket"
+          "Inside a bus",
+          "Under the shade of the tallest tree",
+          "On top of a hill",
+          "At the library"
         ],
-        "answer": "Kindness and gentleness succeed better than force"
-      }
-    ],
-    "fillInTheBlanks": [
-      {
-        "id": "c5e26u19-f1",
-        "marks": 1,
-        "sentence": "The Wind and the Sun held a ____ over a traveller walking along the road.",
-        "answer": "contest"
-      },
-      {
-        "id": "c5e26u19-f2",
-        "marks": 1,
-        "sentence": "The traveller was wearing a warm winter ____.",
-        "answer": "jacket"
-      },
-      {
-        "id": "c5e26u19-f3",
-        "marks": 1,
-        "sentence": "When the freezing storm blew, the man ____ up his jacket tightly.",
-        "answer": "zipped"
-      },
-      {
-        "id": "c5e26u19-f4",
-        "marks": 1,
-        "sentence": "The Sun pulled the clouds apart and shone ____ down on the man.",
-        "answer": "gently"
-      },
-      {
-        "id": "c5e26u19-f5",
-        "marks": 1,
-        "sentence": "Warm kindness achieves what harsh ____ cannot.",
-        "answer": "force"
+        "answer": "Under the shade of the tallest tree",
+        "marks": 1
       }
     ],
     "trueFalse": [
       {
-        "id": "c5e26u19-tf1",
-        "marks": 1,
-        "statement": "The Wind easily blew off the traveller's jacket during the storm.",
+        "id": "seen-c5e-u19-tf1",
+        "statement": "The Wind boasted that he could push ships across the ocean.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u19-tf2",
+        "statement": "The Wind easily blew the man’s winter jacket off.",
         "isTrue": false,
-        "answer": "False (The man held and zipped his jacket tighter)"
+        "answer": "False (The man zipped the jacket higher to stay warm)",
+        "marks": 1
       },
       {
-        "id": "c5e26u19-tf2",
-        "marks": 1,
-        "statement": "The Wind boasted that he could push ships and make tornadoes.",
+        "id": "seen-c5e-u19-tf3",
+        "statement": "When the storm stopped, the man unzipped his jacket.",
         "isTrue": true,
-        "answer": "True"
+        "answer": "True",
+        "marks": 1
       },
       {
-        "id": "c5e26u19-tf3",
-        "marks": 1,
-        "statement": "The Sun increased the temperature gently after stopping the rain.",
+        "id": "seen-c5e-u19-tf4",
+        "statement": "As the Sun gently increased the temperature, the man began to sweat.",
         "isTrue": true,
-        "answer": "True"
+        "answer": "True",
+        "marks": 1
       },
       {
-        "id": "c5e26u19-tf4",
-        "marks": 1,
-        "statement": "Gentleness and warmth helped the Sun win the contest.",
-        "isTrue": true,
-        "answer": "True"
-      },
-      {
-        "id": "c5e26u19-tf5",
-        "marks": 1,
-        "statement": "The traveller never took off his winter jacket.",
+        "id": "seen-c5e-u19-tf5",
+        "statement": "Harsh force beat gentle warmth at the end of the contest.",
         "isTrue": false,
-        "answer": "False (He took it off when the Sun warmed him)"
+        "answer": "False (Gentle warmth by the Sun won the contest)",
+        "marks": 1
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "seen-c5e-u19-f1",
+        "sentence": "The Wind and the Sun were having an ____ about who was stronger.",
+        "answer": "argument",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u19-f2",
+        "sentence": "They saw a man walking in his ____ jacket.",
+        "answer": "winter",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u19-f3",
+        "sentence": "The man shivered and ____ up his jacket against the cold wind.",
+        "answer": "zipped",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u19-f4",
+        "sentence": "The Sun pulled the clouds apart and increased the ____.",
+        "answer": "temperature",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u19-f5",
+        "sentence": "The man began to ____, removed his jacket, and rested under a tree.",
+        "answer": "sweat",
+        "marks": 1
       }
     ],
     "shortQuestions": [
       {
-        "id": "c5e26u19-s1",
-        "marks": 2,
-        "question": "What contest did the Wind and the Sun agree upon?",
-        "answer": "Whoever could make a walking man take off his winter jacket first would win."
+        "id": "seen-c5e-u19-s1",
+        "question": "What did the Wind claim it could do to show its power?",
+        "answer": "The Wind claimed it could blow trees down, push ships across the ocean and make tornadoes.",
+        "marks": 2
       },
       {
-        "id": "c5e26u19-s2",
-        "marks": 2,
-        "question": "Why did the Wind fail to remove the man's jacket?",
-        "answer": "Because the cold storm made the man shiver and zip his jacket even tighter."
+        "id": "seen-c5e-u19-s2",
+        "question": "What did the walking man do when the Wind blew harder and made a storm?",
+        "answer": "He kept shivering and zipped his jacket higher up to his nose.",
+        "marks": 2
       },
       {
-        "id": "c5e26u19-s3",
-        "marks": 2,
-        "question": "How did the Sun succeed where the Wind failed?",
-        "answer": "The Sun gently cleared the clouds and warmed the air so the man took off his jacket willingly."
+        "id": "seen-c5e-u19-s3",
+        "question": "How did the Sun win the contest step by step?",
+        "answer": "First the Sun stopped the rain and storm, then parted the clouds and shone warmly until the sweating man removed his jacket.",
+        "marks": 2
       },
       {
-        "id": "c5e26u19-s4",
-        "marks": 2,
-        "question": "What did the Wind boast about before the contest?",
-        "answer": "The Wind boasted that he could blow trees to the ground, push ships across oceans, and create tornadoes."
+        "id": "seen-c5e-u19-s4",
+        "question": "Where did the man go after taking off his jacket?",
+        "answer": "He took a rest under the shade of the tallest tree nearby.",
+        "marks": 2
       },
       {
-        "id": "c5e26u19-s5",
+        "id": "seen-c5e-u19-s5",
+        "question": "What moral does \"The Wind and the Sun\" teach us?",
+        "answer": "Kindness and gentleness are stronger than harsh force or anger.",
+        "marks": 2
+      }
+    ]
+  },
+  {
+    "id": "seen-c5e-2026-u20",
+    "classId": "class-5",
+    "subjectKey": "english",
+    "unitNumber": 20,
+    "unitTitle": "Unit 20: Writing a Story",
+    "lessonId": "c5-e-u20-l1",
+    "lessonTitle": "Lesson 1: The Crow and the Jar & Story Elements",
+    "title": "The Crow and the Jar",
+    "sourceText": "A crow was tired and very thirsty on a hot day. It flew here and there looking for water. Suddenly, the crow spotted a jar in an open field. The crow flew down, sat on the edge of the jar, and looked inside. There was a little water, but it was far down at the bottom of the jar so the crow could not reach it. Looking around thoughtfully, the crow noticed some small pebbles lying near the jar. With a clever idea, the crow picked up the pebbles one by one with its beak and dropped them into the jar. Slowly, the water rose up to the brim of the jar. The crow drank the cool water happily and flew away. This story has a clear title, characters, setting, problem, solution and happy ending.",
+    "clues": [
+      "crow",
+      "thirsty",
+      "jar",
+      "bottom",
+      "pebbles",
+      "beak",
+      "brim",
+      "clever",
+      "setting"
+    ],
+    "mcq": [
+      {
+        "id": "seen-c5e-u20-m1",
+        "question": "Why was the crow flying here and there?",
+        "options": [
+          "Looking for sticks",
+          "Looking for water because it was thirsty",
+          "Looking for other crows",
+          "Looking for a nest"
+        ],
+        "answer": "Looking for water because it was thirsty",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u20-m2",
+        "question": "Why could the crow not drink the water at first?",
+        "options": [
+          "The water was frozen",
+          "The water was at the bottom of the jar",
+          "The jar was sealed shut",
+          "The water was salty"
+        ],
+        "answer": "The water was at the bottom of the jar",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u20-m3",
+        "question": "What did the crow see near the jar?",
+        "options": [
+          "Leaves and twigs",
+          "Some pebbles",
+          "A garden hose",
+          "Sand only"
+        ],
+        "answer": "Some pebbles",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u20-m4",
+        "question": "How did the crow raise the water level in the jar?",
+        "options": [
+          "By tipping the jar over",
+          "By dropping pebbles one by one with its beak",
+          "By digging under the jar",
+          "By calling a friend"
+        ],
+        "answer": "By dropping pebbles one by one with its beak",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u20-m5",
+        "question": "Where did the water rise before the crow drank it?",
+        "options": [
+          "Halfway down",
+          "To the brim of the jar",
+          "It spilled everywhere",
+          "To the middle"
+        ],
+        "answer": "To the brim of the jar",
+        "marks": 1
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "seen-c5e-u20-tf1",
+        "statement": "The crow was tired and thirsty.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u20-tf2",
+        "statement": "The jar was already overflowing with water when the crow found it.",
+        "isTrue": false,
+        "answer": "False (The water was at the bottom of the jar)",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u20-tf3",
+        "statement": "The crow used its beak to pick up pebbles and drop them into the jar.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u20-tf4",
+        "statement": "Dropping pebbles made the water level rise to the brim.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u20-tf5",
+        "statement": "The crow left the jar still feeling thirsty.",
+        "isTrue": false,
+        "answer": "False (It drank the water and flew away happily)",
+        "marks": 1
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "seen-c5e-u20-f1",
+        "sentence": "A crow was tired and ____ and searched everywhere for water.",
+        "answer": "thirsty",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u20-f2",
+        "sentence": "The water was at the ____ of the jar.",
+        "answer": "bottom",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u20-f3",
+        "sentence": "The crow saw some ____ near the jar.",
+        "answer": "pebbles",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u20-f4",
+        "sentence": "It dropped the pebbles using its ____.",
+        "answer": "beak",
+        "marks": 1
+      },
+      {
+        "id": "seen-c5e-u20-f5",
+        "sentence": "The water rose to the ____ of the jar so the crow could drink.",
+        "answer": "brim",
+        "marks": 1
+      }
+    ],
+    "shortQuestions": [
+      {
+        "id": "seen-c5e-u20-s1",
+        "question": "Where did the crow find the water jar and what was the problem?",
+        "answer": "It found a jar in an open field, but the water was too low at the bottom to reach.",
+        "marks": 2
+      },
+      {
+        "id": "seen-c5e-u20-s2",
+        "question": "How did the crow solve its problem cleverly?",
+        "answer": "It picked up nearby pebbles one by one with its beak and dropped them into the jar until the water rose to the brim.",
+        "marks": 2
+      },
+      {
+        "id": "seen-c5e-u20-s3",
+        "question": "What happened after the crow drank the water?",
+        "answer": "The crow quenched its thirst and flew away happily.",
+        "marks": 2
+      },
+      {
+        "id": "seen-c5e-u20-s4",
+        "question": "Name four key parts of a good story taught in Unit 20.",
+        "answer": "Title, Beginning, Middle and End.",
+        "marks": 2
+      },
+      {
+        "id": "seen-c5e-u20-s5",
+        "question": "What lesson can we learn from \"The Crow and the Jar\"?",
+        "answer": "Where there is a will, there is a way; patience and clever thinking solve tough problems.",
+        "marks": 2
+      }
+    ]
+  },
+  {
+    "id": "seen-c4e-2026-u1",
+    "classId": "class-4",
+    "subjectKey": "english",
+    "unitNumber": 1,
+    "unitTitle": "Unit 1: Introducing One Another",
+    "lessonId": "c4-e-u1-l1",
+    "lessonTitle": "Lesson 1: Self-introduction & Peer Introduction",
+    "title": "Nasima Begum Welcomes Fariha and Shuvo",
+    "sourceText": "Good morning! Mrs. Nasima Begum is the English teacher of Class 4. On the first day, she welcomes the students warmly and invites them to introduce one another. Shuvo says, 'I'm Shuvo. I'm 9 years old. I like to make kites.' Fariha says, 'I'm Fariha. I live in Safipur. I like to play with my friends.' Then Fariha and Shuvo present each other to the whole class politely. We also greet people according to the time of day: Good morning in the morning, Good afternoon after 2 p.m., and Good evening after sunset.",
+    "clues": [
+      "Nasima",
+      "Safipur",
+      "kites",
+      "friends",
+      "9",
+      "afternoon",
+      "sunset",
+      "English"
+    ],
+    "mcq": [
+      {
+        "id": "seen-c4e-2026-u1-m1",
+        "marks": 1,
+        "question": "Who is the English teacher in Unit 1?",
+        "options": [
+          "Mrs. Fatema Begum",
+          "Mrs. Nasima Begum",
+          "Mrs. Afroza Begum",
+          "Mrs. Razia Ahmed"
+        ],
+        "answer": "Mrs. Nasima Begum"
+      },
+      {
+        "id": "seen-c4e-2026-u1-m2",
+        "marks": 1,
+        "question": "Where does Fariha live?",
+        "options": [
+          "Chattogram",
+          "Safipur",
+          "Rangpur",
+          "Chandpur"
+        ],
+        "answer": "Safipur"
+      },
+      {
+        "id": "seen-c4e-2026-u1-m3",
+        "marks": 1,
+        "question": "How old is Shuvo?",
+        "options": [
+          "8 years old",
+          "9 years old",
+          "10 years old",
+          "11 years old"
+        ],
+        "answer": "9 years old"
+      },
+      {
+        "id": "seen-c4e-2026-u1-m4",
+        "marks": 1,
+        "question": "What does Shuvo like to do?",
+        "options": [
+          "Skip rope",
+          "Make kites",
+          "Play cricket",
+          "Read newspapers"
+        ],
+        "answer": "Make kites"
+      },
+      {
+        "id": "seen-c4e-2026-u1-m5",
+        "marks": 1,
+        "question": "When do we say \"Good afternoon\"?",
+        "options": [
+          "Early morning",
+          "After 2 p.m.",
+          "After sunset",
+          "At midnight"
+        ],
+        "answer": "After 2 p.m."
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "seen-c4e-2026-u1-f1",
+        "marks": 1,
+        "sentence": "Mrs. Nasima Begum is the ________ teacher.",
+        "answer": "English"
+      },
+      {
+        "id": "seen-c4e-2026-u1-f2",
+        "marks": 1,
+        "sentence": "Fariha lives in ________.",
+        "answer": "Safipur"
+      },
+      {
+        "id": "seen-c4e-2026-u1-f3",
+        "marks": 1,
+        "sentence": "Shuvo is ________ years old.",
+        "answer": "9"
+      },
+      {
+        "id": "seen-c4e-2026-u1-f4",
+        "marks": 1,
+        "sentence": "Shuvo likes to make ________.",
+        "answer": "kites"
+      },
+      {
+        "id": "seen-c4e-2026-u1-f5",
+        "marks": 1,
+        "sentence": "We say \"Good evening\" after ________.",
+        "answer": "sunset"
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "seen-c4e-2026-u1-t1",
+        "marks": 1,
+        "statement": "Mrs. Nasima Begum is a mathematics teacher.",
+        "isTrue": false,
+        "answer": "False (She is the English teacher.)"
+      },
+      {
+        "id": "seen-c4e-2026-u1-t2",
+        "marks": 1,
+        "statement": "Fariha lives in Safipur and likes to play with her friends.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "seen-c4e-2026-u1-t3",
+        "marks": 1,
+        "statement": "Shuvo is nine years old and likes making kites.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "seen-c4e-2026-u1-t4",
+        "marks": 1,
+        "statement": "We use \"Good afternoon\" after sunset.",
+        "isTrue": false,
+        "answer": "False (Good afternoon is used after 2 p.m.; Good evening after sunset.)"
+      },
+      {
+        "id": "seen-c4e-2026-u1-t5",
+        "marks": 1,
+        "statement": "Fariha and Shuvo introduce each other to the class.",
+        "isTrue": true,
+        "answer": "True"
+      }
+    ],
+    "shortQuestions": [
+      {
+        "id": "seen-c4e-2026-u1-s1",
         "marks": 2,
-        "question": "What moral lesson does the story of the Wind and the Sun teach?",
-        "answer": "It teaches that kindness and gentleness succeed better than harsh force."
+        "question": "What is the name of the English teacher?",
+        "answer": "Her name is Nasima Begum."
+      },
+      {
+        "id": "seen-c4e-2026-u1-s2",
+        "marks": 2,
+        "question": "How old is Shuvo and what does he like to do?",
+        "answer": "Shuvo is 9 years old and he likes to make kites."
+      },
+      {
+        "id": "seen-c4e-2026-u1-s3",
+        "marks": 2,
+        "question": "Where does Fariha live and what does she like?",
+        "answer": "Fariha lives in Safipur and likes to play with her friends."
+      },
+      {
+        "id": "seen-c4e-2026-u1-s4",
+        "marks": 2,
+        "question": "When should we use the expression \"Good evening\"?",
+        "answer": "We use \"Good evening\" after sunset."
+      },
+      {
+        "id": "seen-c4e-2026-u1-s5",
+        "marks": 2,
+        "question": "What did the students do after greeting their teacher?",
+        "answer": "They introduced themselves and presented each other to the class."
+      }
+    ]
+  },
+  {
+    "id": "seen-c4e-2026-u2",
+    "classId": "class-4",
+    "subjectKey": "english",
+    "unitNumber": 2,
+    "unitTitle": "Unit 2: Have a Great Day",
+    "lessonId": "c4-e-u2-l1",
+    "lessonTitle": "Lesson 1: Good Morning Song & Closing Wishes",
+    "title": "Singing the Good Morning Song",
+    "sourceText": "Every morning at school, students enjoy greeting their teacher and classmates cheerfully before beginning lessons. In Unit 2, the teacher says, 'Dear students, we are going to sing a good morning song.' Together they sing: 'Good morning! Good morning! How are you today? I'm fine, I'm fine. I wish you a good day. Hurrah!' Before closing a friendly conversation, we can use warm expressions such as Have a great day, Wishing you a wonderful day, Have a good day, Have a nice day, or Enjoy your day.",
+    "clues": [
+      "morning",
+      "today",
+      "fine",
+      "good",
+      "closing",
+      "wonderful",
+      "enjoy",
+      "cheerfully"
+    ],
+    "mcq": [
+      {
+        "id": "seen-c4e-2026-u2-m1",
+        "marks": 1,
+        "question": "What song do the teacher and students sing in Unit 2?",
+        "options": [
+          "Goodbye song",
+          "Good morning song",
+          "Rain rhyme",
+          "Alphabet song"
+        ],
+        "answer": "Good morning song"
+      },
+      {
+        "id": "seen-c4e-2026-u2-m2",
+        "marks": 1,
+        "question": "How does the singer reply to \"How are you today?\"",
+        "options": [
+          "I'm fine, I'm fine.",
+          "I'm tired.",
+          "See you tomorrow.",
+          "Good night."
+        ],
+        "answer": "I'm fine, I'm fine."
+      },
+      {
+        "id": "seen-c4e-2026-u2-m3",
+        "marks": 1,
+        "question": "When do we say \"Wish you a good day\"?",
+        "options": [
+          "While sleeping",
+          "Before closing a conversation",
+          "During a football match",
+          "In the dark night"
+        ],
+        "answer": "Before closing a conversation"
+      },
+      {
+        "id": "seen-c4e-2026-u2-m4",
+        "marks": 1,
+        "question": "Which expression has the same friendly wish as \"Have a good day\"?",
+        "options": [
+          "Wishing you a wonderful day.",
+          "Close the door.",
+          "Turn off the tap.",
+          "Who are you?"
+        ],
+        "answer": "Wishing you a wonderful day."
+      },
+      {
+        "id": "seen-c4e-2026-u2-m5",
+        "marks": 1,
+        "question": "Which cheerful word ends the song in activity 2.1?",
+        "options": [
+          "Hurrah!",
+          "Sorry!",
+          "Help!",
+          "Silence!"
+        ],
+        "answer": "Hurrah!"
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "seen-c4e-2026-u2-f1",
+        "marks": 1,
+        "sentence": "Good ________! How are you today?",
+        "answer": "morning"
+      },
+      {
+        "id": "seen-c4e-2026-u2-f2",
+        "marks": 1,
+        "sentence": "I'm ________, I'm fine. I wish you a good day.",
+        "answer": "fine"
+      },
+      {
+        "id": "seen-c4e-2026-u2-f3",
+        "marks": 1,
+        "sentence": "We say \"Have a great day\" before ________ a conversation.",
+        "answer": "closing"
+      },
+      {
+        "id": "seen-c4e-2026-u2-f4",
+        "marks": 1,
+        "sentence": "Another nice closing wish is \"________ you a wonderful day.\"",
+        "answer": "Wishing"
+      },
+      {
+        "id": "seen-c4e-2026-u2-f5",
+        "marks": 1,
+        "sentence": "\"________ your day\" is also a polite expression.",
+        "answer": "Enjoy"
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "seen-c4e-2026-u2-t1",
+        "marks": 1,
+        "statement": "Students sing the Good Morning Song together happily.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "seen-c4e-2026-u2-t2",
+        "marks": 1,
+        "statement": "The line \"Wishing you a wonderful day\" is used to insult someone.",
+        "isTrue": false,
+        "answer": "False (It is used to give warm closing wishes.)"
+      },
+      {
+        "id": "seen-c4e-2026-u2-t3",
+        "marks": 1,
+        "statement": "In the song, the answer to \"How are you today?\" is \"I am fine.\"",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "seen-c4e-2026-u2-t4",
+        "marks": 1,
+        "statement": "\"Enjoy your day\" can replace the last line of the song in activity 4.1.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "seen-c4e-2026-u2-t5",
+        "marks": 1,
+        "statement": "We should never wish our friends a good day.",
+        "isTrue": false,
+        "answer": "False (Good wishes spread politeness and friendliness.)"
+      }
+    ],
+    "shortQuestions": [
+      {
+        "id": "seen-c4e-2026-u2-s1",
+        "marks": 2,
+        "question": "What does the teacher ask students to sing in Unit 2?",
+        "answer": "The teacher asks them to sing a good morning song."
+      },
+      {
+        "id": "seen-c4e-2026-u2-s2",
+        "marks": 2,
+        "question": "Write two lines from the Good Morning Song.",
+        "answer": "Good morning! Good morning! / How are you today?"
+      },
+      {
+        "id": "seen-c4e-2026-u2-s3",
+        "marks": 2,
+        "question": "When do we say \"Have a great day\"?",
+        "answer": "We say it before closing a conversation."
+      },
+      {
+        "id": "seen-c4e-2026-u2-s4",
+        "marks": 2,
+        "question": "Write three expressions used instead of \"Wish you a good day\".",
+        "answer": "Have a great day, Have a nice day, and Enjoy your day."
+      },
+      {
+        "id": "seen-c4e-2026-u2-s5",
+        "marks": 2,
+        "question": "Why is it good to start the school day with friendly greetings?",
+        "answer": "It makes everyone cheerful, polite, and ready to learn together."
+      }
+    ]
+  },
+  {
+    "id": "seen-c4e-2026-u3",
+    "classId": "class-4",
+    "subjectKey": "english",
+    "unitNumber": 3,
+    "unitTitle": "Unit 3: My School Assembly",
+    "lessonId": "c4-e-u3-l1",
+    "lessonTitle": "Lesson 1: The School Assembly Routine",
+    "title": "Razib's School Assembly at Azimia School",
+    "sourceText": "I am Razib. I am in class four. I study at Azimia Government Primary School in Chandpur. Our school starts with the assembly in the morning. It is a gathering of all the teachers and students in the school field. Every class leads the assembly for a week in turns. At the beginning of the daily assembly, we recite from the holy books. Then we sing our national anthem and salute to the national flag. We also repeat the oath after the assembly leader. Finally, we do physical exercises. It is the best time to meet all the students and teachers of our school.",
+    "clues": [
+      "Azimia",
+      "Chandpur",
+      "morning",
+      "week",
+      "holy",
+      "anthem",
+      "oath",
+      "exercises"
+    ],
+    "mcq": [
+      {
+        "id": "seen-c4e-2026-u3-m1",
+        "marks": 1,
+        "question": "Which school does Razib go to?",
+        "options": [
+          "Azimia Government Primary School",
+          "Kazipara Government Primary School",
+          "Rampura Government Primary School",
+          "Armanitola Government Primary School"
+        ],
+        "answer": "Azimia Government Primary School"
+      },
+      {
+        "id": "seen-c4e-2026-u3-m2",
+        "marks": 1,
+        "question": "In which district is Razib’s school situated?",
+        "options": [
+          "Rangpur",
+          "Chandpur",
+          "Gazipur",
+          "Dhaka"
+        ],
+        "answer": "Chandpur"
+      },
+      {
+        "id": "seen-c4e-2026-u3-m3",
+        "marks": 1,
+        "question": "For how long does each class lead the assembly in turns?",
+        "options": [
+          "One day",
+          "One week",
+          "One month",
+          "One year"
+        ],
+        "answer": "One week"
+      },
+      {
+        "id": "seen-c4e-2026-u3-m4",
+        "marks": 1,
+        "question": "What is the very first activity at the beginning of the assembly?",
+        "options": [
+          "Playing football",
+          "Reciting from the holy books",
+          "Cleaning classrooms",
+          "Writing letters"
+        ],
+        "answer": "Reciting from the holy books"
+      },
+      {
+        "id": "seen-c4e-2026-u3-m5",
+        "marks": 1,
+        "question": "What do students do finally in the daily assembly?",
+        "options": [
+          "Go home",
+          "Do physical exercises",
+          "Wash hands",
+          "Read comics"
+        ],
+        "answer": "Do physical exercises"
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "seen-c4e-2026-u3-f1",
+        "marks": 1,
+        "sentence": "Razib studies at ________ Government Primary School.",
+        "answer": "Azimia"
+      },
+      {
+        "id": "seen-c4e-2026-u3-f2",
+        "marks": 1,
+        "sentence": "His school starts with the assembly in the ________.",
+        "answer": "morning"
+      },
+      {
+        "id": "seen-c4e-2026-u3-f3",
+        "marks": 1,
+        "sentence": "The assembly takes place in the school ________.",
+        "answer": "field"
+      },
+      {
+        "id": "seen-c4e-2026-u3-f4",
+        "marks": 1,
+        "sentence": "Students sing the national anthem and salute the national ________.",
+        "answer": "flag"
+      },
+      {
+        "id": "seen-c4e-2026-u3-f5",
+        "marks": 1,
+        "sentence": "Students repeat the ________ after the assembly leader.",
+        "answer": "oath"
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "seen-c4e-2026-u3-t1",
+        "marks": 1,
+        "statement": "Razib reads in class five.",
+        "isTrue": false,
+        "answer": "False (Razib is in class four.)"
+      },
+      {
+        "id": "seen-c4e-2026-u3-t2",
+        "marks": 1,
+        "statement": "Both teachers and students gather in the school field for assembly.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "seen-c4e-2026-u3-t3",
+        "marks": 1,
+        "statement": "Every class leads the assembly for a month in turns.",
+        "isTrue": false,
+        "answer": "False (Every class leads it for a week in turns.)"
+      },
+      {
+        "id": "seen-c4e-2026-u3-t4",
+        "marks": 1,
+        "statement": "Students sing the national anthem during the assembly.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "seen-c4e-2026-u3-t5",
+        "marks": 1,
+        "statement": "Physical exercises are done at the end of the assembly.",
+        "isTrue": true,
+        "answer": "True"
+      }
+    ],
+    "shortQuestions": [
+      {
+        "id": "seen-c4e-2026-u3-s1",
+        "marks": 2,
+        "question": "Which school does Razib attend and where is it?",
+        "answer": "He attends Azimia Government Primary School in Chandpur."
+      },
+      {
+        "id": "seen-c4e-2026-u3-s2",
+        "marks": 2,
+        "question": "Where does the morning assembly take place?",
+        "answer": "It takes place in the school field."
+      },
+      {
+        "id": "seen-c4e-2026-u3-s3",
+        "marks": 2,
+        "question": "How long does every class lead the assembly in turns?",
+        "answer": "Every class leads the assembly for a week in turns."
+      },
+      {
+        "id": "seen-c4e-2026-u3-s4",
+        "marks": 2,
+        "question": "Write three activities students do in the daily assembly.",
+        "answer": "1. Recite from holy books. 2. Sing national anthem and salute the flag. 3. Repeat the oath and do physical exercises."
+      },
+      {
+        "id": "seen-c4e-2026-u3-s5",
+        "marks": 2,
+        "question": "Why does Razib consider the assembly the best time?",
+        "answer": "Because it is the best time to meet all the students and teachers of the school."
+      }
+    ]
+  },
+  {
+    "id": "seen-c4e-2026-u4",
+    "classId": "class-4",
+    "subjectKey": "english",
+    "unitNumber": 4,
+    "unitTitle": "Unit 4: Enjoying Annual Sports",
+    "lessonId": "c4-e-u4-l1",
+    "lessonTitle": "Lesson 1: Ripa & Rahat on Annual Sports",
+    "title": "Ripa and Rahat Talking About Annual Sports",
+    "sourceText": "Rahat and Ripa are good classmates who are excited about their school's upcoming Annual Sports Day. In their conversation, Rahat says he looks happy because he is going to participate in the 100-metre race and the long jump. Ripa wishes him good luck warmly. Rahat asks if Ripa is taking part in any event, and Ripa happily replies that she is going to participate in skipping. Rahat wishes her all the best before saying goodbye and 'Have a great day.'",
+    "clues": [
+      "Annual Sports",
+      "100-metre",
+      "long jump",
+      "skipping",
+      "luck",
+      "excited",
+      "happy",
+      "best"
+    ],
+    "mcq": [
+      {
+        "id": "seen-c4e-2026-u4-m1",
+        "marks": 1,
+        "question": "Why does Rahat look happy in Unit 4?",
+        "options": [
+          "He bought a new kite",
+          "He is excited about their annual sports",
+          "He went to Gazipur",
+          "He found a silver jar"
+        ],
+        "answer": "He is excited about their annual sports"
+      },
+      {
+        "id": "seen-c4e-2026-u4-m2",
+        "marks": 1,
+        "question": "Which two events will Rahat participate in?",
+        "options": [
+          "100-metre race and long jump",
+          "High jump and swimming",
+          "Skipping and cycling",
+          "Chess and football"
+        ],
+        "answer": "100-metre race and long jump"
+      },
+      {
+        "id": "seen-c4e-2026-u4-m3",
+        "marks": 1,
+        "question": "Which event is Ripa going to participate in?",
+        "options": [
+          "100-metre race",
+          "Long jump",
+          "Skipping",
+          "Relay race"
+        ],
+        "answer": "Skipping"
+      },
+      {
+        "id": "seen-c4e-2026-u4-m4",
+        "marks": 1,
+        "question": "What short form of \"I am\" is taught in Unit 4?",
+        "options": [
+          "I'll",
+          "I'm",
+          "We're",
+          "They're"
+        ],
+        "answer": "I'm"
+      },
+      {
+        "id": "seen-c4e-2026-u4-m5",
+        "marks": 1,
+        "question": "How does Ripa wish Rahat before his events?",
+        "options": [
+          "Wish you good luck!",
+          "Go away!",
+          "Be quiet!",
+          "Never try!"
+        ],
+        "answer": "Wish you good luck!"
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "seen-c4e-2026-u4-f1",
+        "marks": 1,
+        "sentence": "Rahat and Ripa are talking about their ________ sports.",
+        "answer": "annual"
+      },
+      {
+        "id": "seen-c4e-2026-u4-f2",
+        "marks": 1,
+        "sentence": "Rahat will participate in the 100-metre race and ________ jump.",
+        "answer": "long"
+      },
+      {
+        "id": "seen-c4e-2026-u4-f3",
+        "marks": 1,
+        "sentence": "Ripa is going to participate in ________.",
+        "answer": "skipping"
+      },
+      {
+        "id": "seen-c4e-2026-u4-f4",
+        "marks": 1,
+        "sentence": "Ripa says to Rahat, \"Wish you good ________!\"",
+        "answer": "luck"
+      },
+      {
+        "id": "seen-c4e-2026-u4-f5",
+        "marks": 1,
+        "sentence": "\"________\" is the short form of \"How is\".",
+        "answer": "How's"
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "seen-c4e-2026-u4-t1",
+        "marks": 1,
+        "statement": "Rahat plans to run in the 100-metre race and do the long jump.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "seen-c4e-2026-u4-t2",
+        "marks": 1,
+        "statement": "Ripa is participating in the long jump.",
+        "isTrue": false,
+        "answer": "False (Ripa is participating in skipping.)"
+      },
+      {
+        "id": "seen-c4e-2026-u4-t3",
+        "marks": 1,
+        "statement": "Ripa wishes good luck to Rahat.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "seen-c4e-2026-u4-t4",
+        "marks": 1,
+        "statement": "We use short forms of verbs when speaking informally with friends.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "seen-c4e-2026-u4-t5",
+        "marks": 1,
+        "statement": "\"We've\" is the short form of \"we are\".",
+        "isTrue": false,
+        "answer": "False (\"We've\" is the short form of \"We have\".)"
+      }
+    ],
+    "shortQuestions": [
+      {
+        "id": "seen-c4e-2026-u4-s1",
+        "marks": 2,
+        "question": "What are Ripa and Rahat talking about?",
+        "answer": "They are talking about their school annual sports."
+      },
+      {
+        "id": "seen-c4e-2026-u4-s2",
+        "marks": 2,
+        "question": "Which events does Rahat want to join?",
+        "answer": "He wants to participate in the 100-metre race and long jump."
+      },
+      {
+        "id": "seen-c4e-2026-u4-s3",
+        "marks": 2,
+        "question": "What event does Ripa like to participate in?",
+        "answer": "Ripa likes to participate in skipping."
+      },
+      {
+        "id": "seen-c4e-2026-u4-s4",
+        "marks": 2,
+        "question": "What do Rahat and Ripa wish each other?",
+        "answer": "Ripa wishes Rahat good luck, and Rahat wishes her all the best and a great day."
+      },
+      {
+        "id": "seen-c4e-2026-u4-s5",
+        "marks": 2,
+        "question": "Write the short forms of \"I will\" and \"They are\".",
+        "answer": "I will = I'll, They are = They're."
+      }
+    ]
+  },
+  {
+    "id": "seen-c4e-2026-u5",
+    "classId": "class-4",
+    "subjectKey": "english",
+    "unitNumber": 5,
+    "unitTitle": "Unit 5: The Little Doctor",
+    "lessonId": "c4-e-u5-l1",
+    "lessonTitle": "Lesson 1: Aliya the Little Doctor",
+    "title": "Aliya the Little Doctor & Making Oral Saline",
+    "sourceText": "Aliya is a student of class four and one of the little doctors of her school. A little doctor works for the physical wellbeing of students. She visits classes to measure the height, weight and temperature of students, helps distribute deworming tablets and vitamin capsules, suggests taking deworming tablets after a meal, and advises everyone to drink safe water and wash hands before food. When someone feels sick or gets hurt, she responds quickly with a first aid box and informs teachers in emergencies. At home, Aliya also helps her mother make oral saline for her sick younger brother using half a litre of pure water, a pinch of salt with three fingers, and a handful of gur or sugar, which must be finished within 12 hours.",
+    "clues": [
+      "wellbeing",
+      "height",
+      "deworming",
+      "meal",
+      "first aid",
+      "saline",
+      "salt",
+      "12 hours"
+    ],
+    "mcq": [
+      {
+        "id": "seen-c4e-2026-u5-m1",
+        "marks": 1,
+        "question": "When should students take deworming tablets according to Aliya?",
+        "options": [
+          "Early in the morning",
+          "After a meal",
+          "During sports",
+          "At midnight"
+        ],
+        "answer": "After a meal"
+      },
+      {
+        "id": "seen-c4e-2026-u5-m2",
+        "marks": 1,
+        "question": "What does Aliya take measurements of during class visits?",
+        "options": [
+          "Books and desks",
+          "Height, weight and temperature",
+          "Uniform length",
+          "Shoes and bags"
+        ],
+        "answer": "Height, weight and temperature"
+      },
+      {
+        "id": "seen-c4e-2026-u5-m3",
+        "marks": 1,
+        "question": "How much pure drinking water is used to make oral saline in Unit 5?",
+        "options": [
+          "Half a litre",
+          "Five litres",
+          "One cup",
+          "Ten litres"
+        ],
+        "answer": "Half a litre"
+      },
+      {
+        "id": "seen-c4e-2026-u5-m4",
+        "marks": 1,
+        "question": "How much salt is added to oral saline?",
+        "options": [
+          "Two spoons",
+          "A pinch with three fingers",
+          "One handful",
+          "Half a kilogram"
+        ],
+        "answer": "A pinch with three fingers"
+      },
+      {
+        "id": "seen-c4e-2026-u5-m5",
+        "marks": 1,
+        "question": "Within how many hours must prepared oral saline be finished?",
+        "options": [
+          "6 hours",
+          "12 hours",
+          "24 hours",
+          "48 hours"
+        ],
+        "answer": "12 hours"
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "seen-c4e-2026-u5-f1",
+        "marks": 1,
+        "sentence": "Aliya works for the physical ________ of students.",
+        "answer": "wellbeing"
+      },
+      {
+        "id": "seen-c4e-2026-u5-f2",
+        "marks": 1,
+        "sentence": "Students should take deworming tablets after a ________.",
+        "answer": "meal"
+      },
+      {
+        "id": "seen-c4e-2026-u5-f3",
+        "marks": 1,
+        "sentence": "When a student gets hurt, Aliya brings a ________ box.",
+        "answer": "first aid"
+      },
+      {
+        "id": "seen-c4e-2026-u5-f4",
+        "marks": 1,
+        "sentence": "Add a ________ of salt and a handful of gur or sugar to half a litre of pure water.",
+        "answer": "pinch"
+      },
+      {
+        "id": "seen-c4e-2026-u5-f5",
+        "marks": 1,
+        "sentence": "Prepared oral saline must be finished within ________ hours.",
+        "answer": "12"
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "seen-c4e-2026-u5-t1",
+        "marks": 1,
+        "statement": "Aliya distributes deworming tablets and vitamin capsules among students.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "seen-c4e-2026-u5-t2",
+        "marks": 1,
+        "statement": "Students should take deworming tablets before eating any food.",
+        "isTrue": false,
+        "answer": "False (They should take them after a meal.)"
+      },
+      {
+        "id": "seen-c4e-2026-u5-t3",
+        "marks": 1,
+        "statement": "Aliya keeps the health records of the students.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "seen-c4e-2026-u5-t4",
+        "marks": 1,
+        "statement": "Oral saline can safely be used for three days after mixing.",
+        "isTrue": false,
+        "answer": "False (It must be finished within 12 hours.)"
+      },
+      {
+        "id": "seen-c4e-2026-u5-t5",
+        "marks": 1,
+        "statement": "Aliya politely requests her mother using \"Can\" and \"Could\" to make oral saline.",
+        "isTrue": true,
+        "answer": "True"
+      }
+    ],
+    "shortQuestions": [
+      {
+        "id": "seen-c4e-2026-u5-s1",
+        "marks": 2,
+        "question": "What does Aliya measure when visiting classes?",
+        "answer": "She measures the height, weight and temperature of students."
+      },
+      {
+        "id": "seen-c4e-2026-u5-s2",
+        "marks": 2,
+        "question": "When should students take deworming tablets?",
+        "answer": "Students should take deworming tablets after a meal."
+      },
+      {
+        "id": "seen-c4e-2026-u5-s3",
+        "marks": 2,
+        "question": "What does Aliya do if a student feels sick or gets hurt?",
+        "answer": "She responds quickly with a first aid box and informs teachers in an emergency."
+      },
+      {
+        "id": "seen-c4e-2026-u5-s4",
+        "marks": 2,
+        "question": "List the three main ingredients of oral saline taught in Lesson 5.",
+        "answer": "Half a litre of pure drinking water, a pinch of salt, and a handful of molasses (gur) or sugar."
+      },
+      {
+        "id": "seen-c4e-2026-u5-s5",
+        "marks": 2,
+        "question": "Why must we finish prepared oral saline within 12 hours?",
+        "answer": "Because after 12 hours it is no longer fresh or safe for the patient."
+      }
+    ]
+  },
+  {
+    "id": "seen-c4e-2026-u6",
+    "classId": "class-4",
+    "subjectKey": "english",
+    "unitNumber": 6,
+    "unitTitle": "Unit 6: Sounds and Numbers",
+    "lessonId": "c4-e-u6-l1",
+    "lessonTitle": "Lesson 1: Two-Syllable Words & Riad Story",
+    "title": "Riad the Honest Jute Factory Worker",
+    "sourceText": "Many people in our country work hard in factories for their living. Riad works in a jute factory where 550 people work. When Riad received his first salary in January, he was very excited and bought two exercise books for 120 taka, a pair of shoes for his son for 1000 taka, and fresh fruits for 400 taka. Riad always completes his duties with honesty and sincerity. Satisfied with his performance, the factory made his job permanent in the twelfth month (December). This year Riad received the Best Worker Award for his integrity and hard work.",
+    "clues": [
+      "550",
+      "jute",
+      "January",
+      "120",
+      "1000",
+      "400",
+      "twelfth",
+      "Award"
+    ],
+    "mcq": [
+      {
+        "id": "seen-c4e-2026-u6-m1",
+        "marks": 1,
+        "question": "How many people work in Riad’s jute factory?",
+        "options": [
+          "120 people",
+          "400 people",
+          "550 people",
+          "1000 people"
+        ],
+        "answer": "550 people"
+      },
+      {
+        "id": "seen-c4e-2026-u6-m2",
+        "marks": 1,
+        "question": "In which month did Riad receive his first salary?",
+        "options": [
+          "January",
+          "April",
+          "May",
+          "December"
+        ],
+        "answer": "January"
+      },
+      {
+        "id": "seen-c4e-2026-u6-m3",
+        "marks": 1,
+        "question": "How much did Riad pay for two exercise books?",
+        "options": [
+          "120 taka",
+          "400 taka",
+          "550 taka",
+          "1000 taka"
+        ],
+        "answer": "120 taka"
+      },
+      {
+        "id": "seen-c4e-2026-u6-m4",
+        "marks": 1,
+        "question": "When did the factory make Riad’s job permanent?",
+        "options": [
+          "In the fifth month",
+          "In the twelfth month",
+          "In January",
+          "After sports day"
+        ],
+        "answer": "In the twelfth month"
+      },
+      {
+        "id": "seen-c4e-2026-u6-m5",
+        "marks": 1,
+        "question": "Which award did Riad receive this year?",
+        "options": [
+          "Best Student Award",
+          "Best Teacher Award",
+          "Best Worker Award",
+          "Sports Trophy"
+        ],
+        "answer": "Best Worker Award"
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "seen-c4e-2026-u6-f1",
+        "marks": 1,
+        "sentence": "Riad works in a ________ factory.",
+        "answer": "jute"
+      },
+      {
+        "id": "seen-c4e-2026-u6-f2",
+        "marks": 1,
+        "sentence": "He paid ________ taka for a pair of shoes for his son.",
+        "answer": "1000"
+      },
+      {
+        "id": "seen-c4e-2026-u6-f3",
+        "marks": 1,
+        "sentence": "He bought fresh fruits with ________ taka.",
+        "answer": "400"
+      },
+      {
+        "id": "seen-c4e-2026-u6-f4",
+        "marks": 1,
+        "sentence": "Riad always performs his duties with honesty and ________.",
+        "answer": "sincerity"
+      },
+      {
+        "id": "seen-c4e-2026-u6-f5",
+        "marks": 1,
+        "sentence": "Workers like Riad are the true ________ of our country.",
+        "answer": "heroes"
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "seen-c4e-2026-u6-t1",
+        "marks": 1,
+        "statement": "550 people work in the jute factory where Riad works.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "seen-c4e-2026-u6-t2",
+        "marks": 1,
+        "statement": "Riad paid 400 taka for the pair of shoes.",
+        "isTrue": false,
+        "answer": "False (He paid 1000 taka for the shoes and 400 taka for fruits.)"
+      },
+      {
+        "id": "seen-c4e-2026-u6-t3",
+        "marks": 1,
+        "statement": "Riad’s job became permanent in the twelfth month.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "seen-c4e-2026-u6-t4",
+        "marks": 1,
+        "statement": "Riad received the Best Worker Award for his integrity and hard work.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "seen-c4e-2026-u6-t5",
+        "marks": 1,
+        "statement": "Words like \"tiger\", \"teacher\", and \"student\" each have three syllables.",
+        "isTrue": false,
+        "answer": "False (Each of these words has two syllables.)"
+      }
+    ],
+    "shortQuestions": [
+      {
+        "id": "seen-c4e-2026-u6-s1",
+        "marks": 2,
+        "question": "How many people work in Riad’s jute factory?",
+        "answer": "550 people work in the jute factory."
+      },
+      {
+        "id": "seen-c4e-2026-u6-s2",
+        "marks": 2,
+        "question": "What did Riad buy for his family with his first salary?",
+        "answer": "He bought two exercise books (120 taka), a pair of shoes (1000 taka), and fresh fruits (400 taka)."
+      },
+      {
+        "id": "seen-c4e-2026-u6-s3",
+        "marks": 2,
+        "question": "Why did the factory make his job permanent in the twelfth month?",
+        "answer": "Because they were satisfied with his honest performance and sincerity."
+      },
+      {
+        "id": "seen-c4e-2026-u6-s4",
+        "marks": 2,
+        "question": "What award did Riad receive and why?",
+        "answer": "He received the Best Worker Award for his integrity and hard work."
+      },
+      {
+        "id": "seen-c4e-2026-u6-s5",
+        "marks": 2,
+        "question": "Divide into two syllables: morning, teacher, student.",
+        "answer": "mor-ning, tea-cher, stu-dent."
+      }
+    ]
+  },
+  {
+    "id": "seen-c4e-2026-u7",
+    "classId": "class-4",
+    "subjectKey": "english",
+    "unitNumber": 7,
+    "unitTitle": "Unit 7: Telling the Time",
+    "lessonId": "c4-e-u7-l1",
+    "lessonTitle": "Lesson 1: Mitu & Jerin Dialogue & a.m./p.m.",
+    "title": "Mitu and Jerin Planning Their Day and Time",
+    "sourceText": "Mitu and Jerin are friends who study in different schools. Walking back home, Jerin shares that she had Bangla class at 9.00 a.m. and Art and Craft class at 10.00 a.m., which both friends love. Jerin also explains her plan for Friday's cleanliness campaign: she will join a small group of students and teachers, start the campaign at 9.00 a.m., and finish the programme by 12.30 p.m. In Unit 7, we learn to tell time accurately: a.m. (ante meridiem) is from midnight to 11:59 midday, and p.m. (post meridiem) is from noon to midnight.",
+    "clues": [
+      "Bangla",
+      "9.00 a.m.",
+      "10.00 a.m.",
+      "cleanliness",
+      "12.30 p.m.",
+      "midnight",
+      "noon",
+      "Friday"
+    ],
+    "mcq": [
+      {
+        "id": "seen-c4e-2026-u7-m1",
+        "marks": 1,
+        "question": "At what time did Jerin have Bangla class?",
+        "options": [
+          "8.00 a.m.",
+          "9.00 a.m.",
+          "10.00 a.m.",
+          "12.30 p.m."
+        ],
+        "answer": "9.00 a.m."
+      },
+      {
+        "id": "seen-c4e-2026-u7-m2",
+        "marks": 1,
+        "question": "Which class took place at 10.00 a.m.?",
+        "options": [
+          "Mathematics",
+          "Art and Craft",
+          "Science",
+          "Sports"
+        ],
+        "answer": "Art and Craft"
+      },
+      {
+        "id": "seen-c4e-2026-u7-m3",
+        "marks": 1,
+        "question": "What programme will Jerin attend this Friday?",
+        "options": [
+          "Book fair",
+          "Cleanliness campaign",
+          "Cricket match",
+          "Singing show"
+        ],
+        "answer": "Cleanliness campaign"
+      },
+      {
+        "id": "seen-c4e-2026-u7-m4",
+        "marks": 1,
+        "question": "When will the Friday cleanliness programme end?",
+        "options": [
+          "9.00 a.m.",
+          "11.30 a.m.",
+          "12.30 p.m.",
+          "4.00 p.m."
+        ],
+        "answer": "12.30 p.m."
+      },
+      {
+        "id": "seen-c4e-2026-u7-m5",
+        "marks": 1,
+        "question": "What does \"a.m.\" stand for in telling time?",
+        "options": [
+          "After morning",
+          "Ante meridiem",
+          "At midnight",
+          "Afternoon minute"
+        ],
+        "answer": "Ante meridiem"
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "seen-c4e-2026-u7-f1",
+        "marks": 1,
+        "sentence": "Mitu and Jerin study in ________ schools.",
+        "answer": "different"
+      },
+      {
+        "id": "seen-c4e-2026-u7-f2",
+        "marks": 1,
+        "sentence": "Jerin had ________ class at 9.00 a.m.",
+        "answer": "Bangla"
+      },
+      {
+        "id": "seen-c4e-2026-u7-f3",
+        "marks": 1,
+        "sentence": "The cleanliness campaign will start on Friday at ________ a.m.",
+        "answer": "9.00"
+      },
+      {
+        "id": "seen-c4e-2026-u7-f4",
+        "marks": 1,
+        "sentence": "The cleanliness programme will end by ________ p.m.",
+        "answer": "12.30"
+      },
+      {
+        "id": "seen-c4e-2026-u7-f5",
+        "marks": 1,
+        "sentence": "We use ________ (post meridiem) for time between noon and midnight.",
+        "answer": "p.m."
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "seen-c4e-2026-u7-t1",
+        "marks": 1,
+        "statement": "Mitu and Jerin study in the exact same school.",
+        "isTrue": false,
+        "answer": "False (They study in different schools.)"
+      },
+      {
+        "id": "seen-c4e-2026-u7-t2",
+        "marks": 1,
+        "statement": "Both Mitu and Jerin love the Art and Craft period.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "seen-c4e-2026-u7-t3",
+        "marks": 1,
+        "statement": "Teachers will also join the students in the Friday cleanliness campaign.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "seen-c4e-2026-u7-t4",
+        "marks": 1,
+        "statement": "Half past seven in the evening is written as 7:30 a.m.",
+        "isTrue": false,
+        "answer": "False (Evening time is 7:30 p.m.)"
+      },
+      {
+        "id": "seen-c4e-2026-u7-t5",
+        "marks": 1,
+        "statement": "We use a.m. for hours from midnight until 11:59 at midday.",
+        "isTrue": true,
+        "answer": "True"
+      }
+    ],
+    "shortQuestions": [
+      {
+        "id": "seen-c4e-2026-u7-s1",
+        "marks": 2,
+        "question": "What time did Jerin have Bangla class and Art and Craft class?",
+        "answer": "She had Bangla class at 9.00 a.m. and Art and Craft class at 10.00 a.m."
+      },
+      {
+        "id": "seen-c4e-2026-u7-s2",
+        "marks": 2,
+        "question": "What is Jerin’s plan for this Friday?",
+        "answer": "She is going to attend a cleanliness campaign with a small group of students and teachers."
+      },
+      {
+        "id": "seen-c4e-2026-u7-s3",
+        "marks": 2,
+        "question": "When will the cleanliness campaign start and end?",
+        "answer": "It will start at 9.00 a.m. and end by 12.30 p.m."
+      },
+      {
+        "id": "seen-c4e-2026-u7-s4",
+        "marks": 2,
+        "question": "What is the difference between a.m. and p.m.?",
+        "answer": "a.m. covers midnight to 11:59 midday, while p.m. covers noon to 11:59 at night."
+      },
+      {
+        "id": "seen-c4e-2026-u7-s5",
+        "marks": 2,
+        "question": "How do you write \"half past nine in the morning\" in figures?",
+        "answer": "9:30 a.m."
+      }
+    ]
+  },
+  {
+    "id": "seen-c4e-2026-u8",
+    "classId": "class-4",
+    "subjectKey": "english",
+    "unitNumber": 8,
+    "unitTitle": "Unit 8: My Family",
+    "lessonId": "c4-e-u8-l1",
+    "lessonTitle": "Lesson 1: Family Members & Occupations",
+    "title": "Rahat and Rita's Family in Rangpur",
+    "sourceText": "Rahat and his family live in a small village in Rangpur. Rahat is nine years old and in class four. His younger sister Rita is seven years old and in class two. They both go to Kazipara Government Primary School. Their father, Mr. Rakib Ahmed (39), runs a grocery shop in the village market. Their mother, Mrs. Nasrin Ahmed (34), works at the Upazila Family Planning Centre. Rahat's grandfather, Mr. Amir Ahmed (70), and grandmother, Mrs. Razia Ahmed (64), live with them and spend joyful time with their grandchildren, who also love visiting their uncle's house to play with cousins.",
+    "clues": [
+      "Rangpur",
+      "Rita",
+      "Kazipara",
+      "Rakib",
+      "Nasrin",
+      "Amir",
+      "Razia",
+      "cousins"
+    ],
+    "mcq": [
+      {
+        "id": "seen-c4e-2026-u8-m1",
+        "marks": 1,
+        "question": "Where do Rahat and his family live?",
+        "options": [
+          "Rajshahi",
+          "Rangpur",
+          "Chandpur",
+          "Sylhet"
+        ],
+        "answer": "Rangpur"
+      },
+      {
+        "id": "seen-c4e-2026-u8-m2",
+        "marks": 1,
+        "question": "What school do Rahat and Rita attend?",
+        "options": [
+          "Azimia Govt. Primary",
+          "Kazipara Govt. Primary",
+          "Mirpur Govt. Primary",
+          "Chechua Govt. Primary"
+        ],
+        "answer": "Kazipara Govt. Primary"
+      },
+      {
+        "id": "seen-c4e-2026-u8-m3",
+        "marks": 1,
+        "question": "What does Rahat’s father Mr. Rakib Ahmed do?",
+        "options": [
+          "Retired teacher",
+          "Has a grocery shop in the village market",
+          "Doctor",
+          "Pilot"
+        ],
+        "answer": "Has a grocery shop in the village market"
+      },
+      {
+        "id": "seen-c4e-2026-u8-m4",
+        "marks": 1,
+        "question": "Where does Mrs. Nasrin Ahmed work?",
+        "options": [
+          "Village bank",
+          "Upazila Family Planning Centre",
+          "Nursery",
+          "Primary school"
+        ],
+        "answer": "Upazila Family Planning Centre"
+      },
+      {
+        "id": "seen-c4e-2026-u8-m5",
+        "marks": 1,
+        "question": "How old are Rahat’s grandfather Amir Ahmed and grandmother Razia Ahmed?",
+        "options": [
+          "70 and 64 years old",
+          "60 and 55 years old",
+          "75 and 70 years old",
+          "39 and 34 years old"
+        ],
+        "answer": "70 and 64 years old"
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "seen-c4e-2026-u8-f1",
+        "marks": 1,
+        "sentence": "Rahat is in class four and his sister ________ is in class two.",
+        "answer": "Rita"
+      },
+      {
+        "id": "seen-c4e-2026-u8-f2",
+        "marks": 1,
+        "sentence": "Mr. Rakib Ahmed has a ________ shop in the village market.",
+        "answer": "grocery"
+      },
+      {
+        "id": "seen-c4e-2026-u8-f3",
+        "marks": 1,
+        "sentence": "Mrs. Nasrin Ahmed is ________ years old.",
+        "answer": "34"
+      },
+      {
+        "id": "seen-c4e-2026-u8-f4",
+        "marks": 1,
+        "sentence": "Mr. Amir Ahmed is ________ years old.",
+        "answer": "70"
+      },
+      {
+        "id": "seen-c4e-2026-u8-f5",
+        "marks": 1,
+        "sentence": "Rahat and Rita love to play with their ________ at their uncle’s house.",
+        "answer": "cousins"
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "seen-c4e-2026-u8-t1",
+        "marks": 1,
+        "statement": "Rita is older than Rahat.",
+        "isTrue": false,
+        "answer": "False (Rita is 7 years old; Rahat is 9 years old.)"
+      },
+      {
+        "id": "seen-c4e-2026-u8-t2",
+        "marks": 1,
+        "statement": "Both Rahat and Rita go to Kazipara Government Primary School.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "seen-c4e-2026-u8-t3",
+        "marks": 1,
+        "statement": "Mrs. Razia Ahmed is Rahat’s aunt.",
+        "isTrue": false,
+        "answer": "False (Mrs. Razia Ahmed is his grandmother.)"
+      },
+      {
+        "id": "seen-c4e-2026-u8-t4",
+        "marks": 1,
+        "statement": "Rahat’s grandparents live with the family and spend time with them.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "seen-c4e-2026-u8-t5",
+        "marks": 1,
+        "statement": "Mr. Rakib Ahmed is 39 years old.",
+        "isTrue": true,
+        "answer": "True"
+      }
+    ],
+    "shortQuestions": [
+      {
+        "id": "seen-c4e-2026-u8-s1",
+        "marks": 2,
+        "question": "Who is Rita and which class is she in?",
+        "answer": "Rita is Rahat’s seven-year-old younger sister and she is in class two."
+      },
+      {
+        "id": "seen-c4e-2026-u8-s2",
+        "marks": 2,
+        "question": "What is Rahat’s father’s name and occupation?",
+        "answer": "His father is Mr. Rakib Ahmed, and he has a grocery shop in the village market."
+      },
+      {
+        "id": "seen-c4e-2026-u8-s3",
+        "marks": 2,
+        "question": "Who is Mrs. Nasrin Ahmed and where does she work?",
+        "answer": "She is Rahat’s mother and she works at the Upazila Family Planning Centre."
+      },
+      {
+        "id": "seen-c4e-2026-u8-s4",
+        "marks": 2,
+        "question": "Who are Rahat and Rita’s grandparents?",
+        "answer": "Mr. Amir Ahmed (70) is their grandfather and Mrs. Razia Ahmed (64) is their grandmother."
+      },
+      {
+        "id": "seen-c4e-2026-u8-s5",
+        "marks": 2,
+        "question": "What do Rahat and Rita do when they visit their uncle’s house?",
+        "answer": "They love to play with their cousins."
+      }
+    ]
+  },
+  {
+    "id": "seen-c4e-2026-u9",
+    "classId": "class-4",
+    "subjectKey": "english",
+    "unitNumber": 9,
+    "unitTitle": "Unit 9: Gardening",
+    "lessonId": "c4-e-u9-l1",
+    "lessonTitle": "Lesson 1: Rina and Her Family Garden",
+    "title": "Rina's Flower and Vegetable Garden",
+    "sourceText": "Rina wanted to make a garden in front of her house, so she discussed it with her father. They used a spade to dig the land and prepared the soil with cow dung. From a nearby nursery, they bought colourful flower plants, tubs, and a watering pot. Rina watered the plants early every morning in her leisure time, and soon butterflies visited the blooming flowers. Seeing Rina's success, her mother wanted to grow vegetables there too. Together they planted seeds and grew tomatoes, onions, and beans, enjoying fresh vegetables in daily meals. Her friends Taslima and Monir also started gardening.",
+    "clues": [
+      "spade",
+      "cow dung",
+      "nursery",
+      "tubs",
+      "morning",
+      "tomatoes",
+      "butterflies",
+      "beans"
+    ],
+    "mcq": [
+      {
+        "id": "seen-c4e-2026-u9-m1",
+        "marks": 1,
+        "question": "Where did Rina make her garden?",
+        "options": [
+          "Behind her school",
+          "In front of her house",
+          "On the roof",
+          "Beside a river"
+        ],
+        "answer": "In front of her house"
+      },
+      {
+        "id": "seen-c4e-2026-u9-m2",
+        "marks": 1,
+        "question": "What tool did Rina and her father use to dig the land?",
+        "options": [
+          "A hammer",
+          "A spade",
+          "A ruler",
+          "A spoon"
+        ],
+        "answer": "A spade"
+      },
+      {
+        "id": "seen-c4e-2026-u9-m3",
+        "marks": 1,
+        "question": "How did they prepare the soil for planting?",
+        "options": [
+          "With plastic",
+          "With cow dung",
+          "With chalk",
+          "With pebbles"
+        ],
+        "answer": "With cow dung"
+      },
+      {
+        "id": "seen-c4e-2026-u9-m4",
+        "marks": 1,
+        "question": "Which vegetables did Rina help her mother grow?",
+        "options": [
+          "Potatoes and cabbage",
+          "Tomatoes, onions and beans",
+          "Carrots and pumpkins",
+          "Chilies and corn"
+        ],
+        "answer": "Tomatoes, onions and beans"
+      },
+      {
+        "id": "seen-c4e-2026-u9-m5",
+        "marks": 1,
+        "question": "Who visited Rina’s blooming flower garden?",
+        "options": [
+          "Monkeys",
+          "Elephants",
+          "Butterflies",
+          "Tigers"
+        ],
+        "answer": "Butterflies"
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "seen-c4e-2026-u9-f1",
+        "marks": 1,
+        "sentence": "Rina and her father bought flower plants from a nearby ________.",
+        "answer": "nursery"
+      },
+      {
+        "id": "seen-c4e-2026-u9-f2",
+        "marks": 1,
+        "sentence": "They used a ________ pot to water the plants.",
+        "answer": "watering"
+      },
+      {
+        "id": "seen-c4e-2026-u9-f3",
+        "marks": 1,
+        "sentence": "Rina watered the plants early in the ________.",
+        "answer": "morning"
+      },
+      {
+        "id": "seen-c4e-2026-u9-f4",
+        "marks": 1,
+        "sentence": "Rina helped her mother grow tomatoes, onions and ________.",
+        "answer": "beans"
+      },
+      {
+        "id": "seen-c4e-2026-u9-f5",
+        "marks": 1,
+        "sentence": "Gardening became their favourite ________.",
+        "answer": "pastime"
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "seen-c4e-2026-u9-t1",
+        "marks": 1,
+        "statement": "Rina made her garden all alone without talking to her father.",
+        "isTrue": false,
+        "answer": "False (She discussed it and worked with her father.)"
+      },
+      {
+        "id": "seen-c4e-2026-u9-t2",
+        "marks": 1,
+        "statement": "They bought flower plants, tubs, and a watering pot from a nursery.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "seen-c4e-2026-u9-t3",
+        "marks": 1,
+        "statement": "Taslima watered her small flower garden regularly and saw it grow fast.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "seen-c4e-2026-u9-t4",
+        "marks": 1,
+        "statement": "Monir watered his big vegetable garden regularly so all plants grew fast.",
+        "isTrue": false,
+        "answer": "False (Monir watered irregularly, so growth was slow.)"
+      },
+      {
+        "id": "seen-c4e-2026-u9-t5",
+        "marks": 1,
+        "statement": "Countable nouns like \"leaf\" and \"tomato\" have plural forms.",
+        "isTrue": true,
+        "answer": "True"
+      }
+    ],
+    "shortQuestions": [
+      {
+        "id": "seen-c4e-2026-u9-s1",
+        "marks": 2,
+        "question": "Why was Rina excited in Unit 9?",
+        "answer": "She was excited to make a colourful garden in front of her house with her father."
+      },
+      {
+        "id": "seen-c4e-2026-u9-s2",
+        "marks": 2,
+        "question": "How did Rina’s father help her prepare the garden?",
+        "answer": "He dug the land with a spade, mixed cow dung into the soil, and bought flower plants, tubs, and a watering pot."
+      },
+      {
+        "id": "seen-c4e-2026-u9-s3",
+        "marks": 2,
+        "question": "What vegetables did Rina and her mother grow?",
+        "answer": "They grew tomatoes, onions, and beans."
+      },
+      {
+        "id": "seen-c4e-2026-u9-s4",
+        "marks": 2,
+        "question": "Why did Taslima’s garden bloom quickly while Monir’s grew slowly?",
+        "answer": "Taslima watered regularly, whereas Monir watered his plants irregularly."
+      },
+      {
+        "id": "seen-c4e-2026-u9-s5",
+        "marks": 2,
+        "question": "Give two countable nouns and two uncountable nouns from Unit 9.",
+        "answer": "Countable: spade, tomato. Uncountable: land, water (or leisure)."
+      }
+    ]
+  },
+  {
+    "id": "seen-c4e-2026-u10",
+    "classId": "class-4",
+    "subjectKey": "english",
+    "unitNumber": 10,
+    "unitTitle": "Unit 10: A Letter to a Friend",
+    "lessonId": "c4-e-u10-l1",
+    "lessonTitle": "Lesson 1: Mamun's Letter to Hasib",
+    "title": "Mamun's Letter About His Vegetable Garden",
+    "sourceText": "On 01 April, 2026, Mamun wrote a friendly letter from 44, Aftabnagar, Badda, Dhaka to his friend Hasib Ahmed living in South Garjantali, Ramgarh, Khagrachari. Starting with the salutation 'Dear Hasib,', Mamun first wrote he was glad to hear from him. In the body paragraph, Mamun shared how he spends free time in his vegetable garden, growing tomatoes, beans, and cucumbers from small seeds. In the last paragraph, he invited Hasib to visit sometime and taste fresh vegetables, ending with 'Write back soon! Your friend, Mamun.' A personal letter has clear parts: sender's address and date at top right, salutation, three paragraphs, closing, and signature.",
+    "clues": [
+      "Aftabnagar",
+      "Hasib",
+      "salutation",
+      "cucumbers",
+      "tomatoes",
+      "three",
+      "signature",
+      "Khagrachari"
+    ],
+    "mcq": [
+      {
+        "id": "seen-c4e-2026-u10-m1",
+        "marks": 1,
+        "question": "Who wrote the letter in Unit 10?",
+        "options": [
+          "Hasib Ahmed",
+          "Mamun",
+          "Tarek",
+          "Razib"
+        ],
+        "answer": "Mamun"
+      },
+      {
+        "id": "seen-c4e-2026-u10-m2",
+        "marks": 1,
+        "question": "Where does Hasib Ahmed live?",
+        "options": [
+          "44, Aftabnagar, Dhaka",
+          "South Garjantali, Ramgarh, Khagrachari",
+          "Safipur",
+          "Rangpur"
+        ],
+        "answer": "South Garjantali, Ramgarh, Khagrachari"
+      },
+      {
+        "id": "seen-c4e-2026-u10-m3",
+        "marks": 1,
+        "question": "Which vegetables are growing in Mamun’s garden?",
+        "options": [
+          "Potatoes and peas",
+          "Tomatoes, beans and cucumbers",
+          "Carrots and onions",
+          "Spinach and radishes"
+        ],
+        "answer": "Tomatoes, beans and cucumbers"
+      },
+      {
+        "id": "seen-c4e-2026-u10-m4",
+        "marks": 1,
+        "question": "Where should you write your address and date in a personal letter?",
+        "options": [
+          "Top right side",
+          "Bottom left corner",
+          "Inside the signature",
+          "Middle of page"
+        ],
+        "answer": "Top right side"
+      },
+      {
+        "id": "seen-c4e-2026-u10-m5",
+        "marks": 1,
+        "question": "What is \"Dear Hasib,\" called in a letter?",
+        "options": [
+          "Closing",
+          "Salutation",
+          "Envelope",
+          "Address"
+        ],
+        "answer": "Salutation"
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "seen-c4e-2026-u10-f1",
+        "marks": 1,
+        "sentence": "Mamun lives at 44, Aftabnagar, Badda, ________.",
+        "answer": "Dhaka"
+      },
+      {
+        "id": "seen-c4e-2026-u10-f2",
+        "marks": 1,
+        "sentence": "Mamun wrote the letter on ________ April, 2026.",
+        "answer": "01"
+      },
+      {
+        "id": "seen-c4e-2026-u10-f3",
+        "marks": 1,
+        "sentence": "\"Dear Hasib,\" is the ________ of the letter.",
+        "answer": "salutation"
+      },
+      {
+        "id": "seen-c4e-2026-u10-f4",
+        "marks": 1,
+        "sentence": "A personal letter should have ________ paragraphs.",
+        "answer": "three"
+      },
+      {
+        "id": "seen-c4e-2026-u10-f5",
+        "marks": 1,
+        "sentence": "When writing to a close friend or family, we can end with \"________\".",
+        "answer": "Love / Lots of love"
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "seen-c4e-2026-u10-t1",
+        "marks": 1,
+        "statement": "Hasib wrote the letter to Mamun about a book fair.",
+        "isTrue": false,
+        "answer": "False (Mamun wrote to Hasib about his vegetable garden.)"
+      },
+      {
+        "id": "seen-c4e-2026-u10-t2",
+        "marks": 1,
+        "statement": "Mamun expects ripe red tomatoes in his garden soon.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "seen-c4e-2026-u10-t3",
+        "marks": 1,
+        "statement": "A personal letter has sender address and date on the top right side.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "seen-c4e-2026-u10-t4",
+        "marks": 1,
+        "statement": "\"Yours sincerely\" is used only for very close family members.",
+        "isTrue": false,
+        "answer": "False (\"Yours sincerely\" is used when you do not know the person very well.)"
+      },
+      {
+        "id": "seen-c4e-2026-u10-t5",
+        "marks": 1,
+        "statement": "Hasib’s address goes under \"To,\" if Mamun replies on an envelope.",
+        "isTrue": true,
+        "answer": "True"
+      }
+    ],
+    "shortQuestions": [
+      {
+        "id": "seen-c4e-2026-u10-s1",
+        "marks": 2,
+        "question": "Who wrote the letter in Unit 10 and to whom?",
+        "answer": "Mamun wrote the letter to his friend Hasib Ahmed."
+      },
+      {
+        "id": "seen-c4e-2026-u10-s2",
+        "marks": 2,
+        "question": "What vegetables has Mamun grown in his garden?",
+        "answer": "He has grown tomatoes, beans, and cucumbers."
+      },
+      {
+        "id": "seen-c4e-2026-u10-s3",
+        "marks": 2,
+        "question": "List five main parts of a personal letter.",
+        "answer": "1. Address & date, 2. Salutation, 3. Body (3 paragraphs), 4. Closing, 5. Name/Signature."
+      },
+      {
+        "id": "seen-c4e-2026-u10-s4",
+        "marks": 2,
+        "question": "What are the roles of the three paragraphs in a letter?",
+        "answer": "First: reason for writing; Second: details (body); Third: expectations / request for a reply."
+      },
+      {
+        "id": "seen-c4e-2026-u10-s5",
+        "marks": 2,
+        "question": "What closing did Mamun write at the end of his letter?",
+        "answer": "He wrote \"Your friend, Mamun\"."
+      }
+    ]
+  },
+  {
+    "id": "seen-c4e-2026-u11",
+    "classId": "class-4",
+    "subjectKey": "english",
+    "unitNumber": 11,
+    "unitTitle": "Unit 11: A Holiday Trip",
+    "lessonId": "c4-e-u11-l1",
+    "lessonTitle": "Lesson 1: Tarek's Visit to Gazipur Safari Park",
+    "title": "Tarek's Holiday Trip to Gazipur Safari Park",
+    "sourceText": "Recently, Tarek visited the Safari Park in Gazipur with his parents and wrote a letter dated 18 May, 2026 from Lalbagh, Gazipur to his friend Salma. Starting their journey early in the morning, they collected tickets at the entry gate. The park authority arranged a minibus with a fence to drive around the park. From the bus, Tarek spotted lions relaxing on the grass, elephants spraying water with their trunks, and many colourful birds. Back home, Tarek has written a short article on his visit, drawn pictures, and made a photo album with photographs printed by his father.",
+    "clues": [
+      "Safari Park",
+      "Gazipur",
+      "minibus",
+      "lions",
+      "elephants",
+      "article",
+      "album",
+      "Salma"
+    ],
+    "mcq": [
+      {
+        "id": "seen-c4e-2026-u11-m1",
+        "marks": 1,
+        "question": "Where did Tarek visit with his parents?",
+        "options": [
+          "Shat Gambuj Mosque",
+          "Safari Park in Gazipur",
+          "Sylhet Tea Gardens",
+          "Sundarbans"
+        ],
+        "answer": "Safari Park in Gazipur"
+      },
+      {
+        "id": "seen-c4e-2026-u11-m2",
+        "marks": 1,
+        "question": "To whom did Tarek write about his holiday trip?",
+        "options": [
+          "Hasib",
+          "Salma",
+          "Zarin",
+          "Nipa"
+        ],
+        "answer": "Salma"
+      },
+      {
+        "id": "seen-c4e-2026-u11-m3",
+        "marks": 1,
+        "question": "How did Tarek and his parents tour inside the Safari Park?",
+        "options": [
+          "On foot",
+          "In a minibus with fence",
+          "By boat",
+          "On bicycles"
+        ],
+        "answer": "In a minibus with fence"
+      },
+      {
+        "id": "seen-c4e-2026-u11-m4",
+        "marks": 1,
+        "question": "What were the elephants doing in the park?",
+        "options": [
+          "Climbing trees",
+          "Spraying water with their trunks",
+          "Sleeping in cages",
+          "Jumping over fences"
+        ],
+        "answer": "Spraying water with their trunks"
+      },
+      {
+        "id": "seen-c4e-2026-u11-m5",
+        "marks": 1,
+        "question": "What did Tarek make with the photos printed by his father?",
+        "options": [
+          "A paper kite",
+          "A photo album",
+          "A poster",
+          "A library card"
+        ],
+        "answer": "A photo album"
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "seen-c4e-2026-u11-f1",
+        "marks": 1,
+        "sentence": "Tarek visited the Safari Park in ________ with his parents.",
+        "answer": "Gazipur"
+      },
+      {
+        "id": "seen-c4e-2026-u11-f2",
+        "marks": 1,
+        "sentence": "They collected entry ________ at the gate.",
+        "answer": "tickets"
+      },
+      {
+        "id": "seen-c4e-2026-u11-f3",
+        "marks": 1,
+        "sentence": "They spotted ________ relaxing on the grass.",
+        "answer": "lions"
+      },
+      {
+        "id": "seen-c4e-2026-u11-f4",
+        "marks": 1,
+        "sentence": "Tarek has written a short ________ about his visit.",
+        "answer": "article"
+      },
+      {
+        "id": "seen-c4e-2026-u11-f5",
+        "marks": 1,
+        "sentence": "Tarek’s mother suggested publishing his article in the ________.",
+        "answer": "newspaper"
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "seen-c4e-2026-u11-t1",
+        "marks": 1,
+        "statement": "Tarek went to Gazipur Safari Park alone by train.",
+        "isTrue": false,
+        "answer": "False (He went with his parents.)"
+      },
+      {
+        "id": "seen-c4e-2026-u11-t2",
+        "marks": 1,
+        "statement": "The park authority provided a fenced minibus for visitors.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "seen-c4e-2026-u11-t3",
+        "marks": 1,
+        "statement": "Elephants were spraying water with their trunks.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "seen-c4e-2026-u11-t4",
+        "marks": 1,
+        "statement": "Tarek wrote a short article and drew pictures after returning.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "seen-c4e-2026-u11-t5",
+        "marks": 1,
+        "statement": "Unit 11 teaches Present Perfect Tense using \"have/has + past participle\".",
+        "isTrue": true,
+        "answer": "True"
+      }
+    ],
+    "shortQuestions": [
+      {
+        "id": "seen-c4e-2026-u11-s1",
+        "marks": 2,
+        "question": "Where did Tarek visit on his holiday and with whom?",
+        "answer": "He visited the Safari Park in Gazipur with his parents."
+      },
+      {
+        "id": "seen-c4e-2026-u11-s2",
+        "marks": 2,
+        "question": "What animals did Tarek see inside the Safari Park?",
+        "answer": "He saw lions, elephants, and many colourful birds."
+      },
+      {
+        "id": "seen-c4e-2026-u11-s3",
+        "marks": 2,
+        "question": "What were the lions and elephants doing?",
+        "answer": "The lions were relaxing on the grass, and the elephants were spraying water with their trunks."
+      },
+      {
+        "id": "seen-c4e-2026-u11-s4",
+        "marks": 2,
+        "question": "How did Tarek ride safely around the park?",
+        "answer": "He rode in a minibus with a fence arranged by the park authority."
+      },
+      {
+        "id": "seen-c4e-2026-u11-s5",
+        "marks": 2,
+        "question": "What three things did Tarek do after returning from the trip?",
+        "answer": "He wrote a short article, drew some pictures, and made a photo album."
+      }
+    ]
+  },
+  {
+    "id": "seen-c4e-2026-u12",
+    "classId": "class-4",
+    "subjectKey": "english",
+    "unitNumber": 12,
+    "unitTitle": "Unit 12: Making Friends",
+    "lessonId": "c4-e-u12-l1",
+    "lessonTitle": "Lesson 1: Rubel, Rajib & Biplob Dialogue",
+    "title": "Making Friends on the School Playground",
+    "sourceText": "One day, Rubel and Rajib noticed a new boy sitting alone in a corner of the playground. They walked up to greet him kindly. The new boy introduced himself as Biplob, who had recently moved to the area. Rubel invited Biplob to join their football game. Biplob hesitated because he was not very good at football, so Rajib encouraged him warmly, promising to show him some tricks and inviting him to a friendly match tomorrow. Biplob thanked them happily for becoming his friends. Good friends are smart, kind, polite, and inclusive toward newcomers like Biplob and Nipa.",
+    "clues": [
+      "playground",
+      "Biplob",
+      "moved",
+      "football",
+      "tricks",
+      "friendly",
+      "kind",
+      "welcome"
+    ],
+    "mcq": [
+      {
+        "id": "seen-c4e-2026-u12-m1",
+        "marks": 1,
+        "question": "Where did Rubel and Rajib find Biplob sitting alone?",
+        "options": [
+          "In the library",
+          "At a corner of the playground",
+          "Inside a bus",
+          "At the market"
+        ],
+        "answer": "At a corner of the playground"
+      },
+      {
+        "id": "seen-c4e-2026-u12-m2",
+        "marks": 1,
+        "question": "Why was Biplob new to the school area?",
+        "options": [
+          "He moved there recently",
+          "He came from Nepal",
+          "He lost his bag",
+          "He wanted to play chess"
+        ],
+        "answer": "He moved there recently"
+      },
+      {
+        "id": "seen-c4e-2026-u12-m3",
+        "marks": 1,
+        "question": "Why did Biplob hesitate to play football at first?",
+        "options": [
+          "He felt sick",
+          "He was not very good at football",
+          "He had no shoes",
+          "It was raining"
+        ],
+        "answer": "He was not very good at football"
+      },
+      {
+        "id": "seen-c4e-2026-u12-m4",
+        "marks": 1,
+        "question": "How did Rajib encourage Biplob?",
+        "options": [
+          "Laughed at him",
+          "Offered to show him some tricks",
+          "Left him alone",
+          "Walked away"
+        ],
+        "answer": "Offered to show him some tricks"
+      },
+      {
+        "id": "seen-c4e-2026-u12-m5",
+        "marks": 1,
+        "question": "Which expression in Unit 12 is used to agree warmly?",
+        "options": [
+          "Sounds good! / I’d love to!",
+          "Maybe never.",
+          "Leave now.",
+          "I hate games."
+        ],
+        "answer": "Sounds good! / I’d love to!"
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "seen-c4e-2026-u12-f1",
+        "marks": 1,
+        "sentence": "Rubel and Rajib noticed Biplob sitting ________ at a corner.",
+        "answer": "alone"
+      },
+      {
+        "id": "seen-c4e-2026-u12-f2",
+        "marks": 1,
+        "sentence": "Biplob had recently ________ to their area.",
+        "answer": "moved"
+      },
+      {
+        "id": "seen-c4e-2026-u12-f3",
+        "marks": 1,
+        "sentence": "Rajib said, \"Don’t worry, Biplob. We can show you some ________.\"",
+        "answer": "tricks"
+      },
+      {
+        "id": "seen-c4e-2026-u12-f4",
+        "marks": 1,
+        "sentence": "They plan to play a ________ match tomorrow.",
+        "answer": "friendly"
+      },
+      {
+        "id": "seen-c4e-2026-u12-f5",
+        "marks": 1,
+        "sentence": "In Activity 3.1.1, Anika and Parvin invite a new student named ________.",
+        "answer": "Nipa"
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "seen-c4e-2026-u12-t1",
+        "marks": 1,
+        "statement": "Rubel and Rajib ignored the new boy sitting in the corner.",
+        "isTrue": false,
+        "answer": "False (They greeted him warmly and made him their friend.)"
+      },
+      {
+        "id": "seen-c4e-2026-u12-t2",
+        "marks": 1,
+        "statement": "Biplob felt happy and thanked Rubel and Rajib for being his friends.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "seen-c4e-2026-u12-t3",
+        "marks": 1,
+        "statement": "Saying \"Maybe next time\" is a polite way to disagree or decline.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "seen-c4e-2026-u12-t4",
+        "marks": 1,
+        "statement": "Unit 12 includes helpful phrases for greeting, introducing, making plans, and ending talks.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "seen-c4e-2026-u12-t5",
+        "marks": 1,
+        "statement": "Anika and Parvin refused to teach Nipa how to pass a football.",
+        "isTrue": false,
+        "answer": "False (They promised to show her the techniques.)"
+      }
+    ],
+    "shortQuestions": [
+      {
+        "id": "seen-c4e-2026-u12-s1",
+        "marks": 2,
+        "question": "Why was Biplob sitting alone in the playground?",
+        "answer": "He was a new boy who had recently moved to the area and did not know everyone yet."
+      },
+      {
+        "id": "seen-c4e-2026-u12-s2",
+        "marks": 2,
+        "question": "What game did Rubel invite Biplob to join?",
+        "answer": "Rubel invited him to join their football game."
+      },
+      {
+        "id": "seen-c4e-2026-u12-s3",
+        "marks": 2,
+        "question": "How did Rubel and Rajib make Biplob feel welcome?",
+        "answer": "They introduced themselves politely, invited him to play, and offered to teach him football tricks."
+      },
+      {
+        "id": "seen-c4e-2026-u12-s4",
+        "marks": 2,
+        "question": "Write two expressions for greeting and two for ending a conversation from Unit 12.",
+        "answer": "Greeting: Hi! / Hello! Ending: See you tomorrow. / Bye."
+      },
+      {
+        "id": "seen-c4e-2026-u12-s5",
+        "marks": 2,
+        "question": "Mention three good qualities of a true friend.",
+        "answer": "Kind, helpful, and polite."
+      }
+    ]
+  },
+  {
+    "id": "seen-c4e-2026-u13",
+    "classId": "class-4",
+    "subjectKey": "english",
+    "unitNumber": 13,
+    "unitTitle": "Unit 13: Planning to Visit the Book Fair",
+    "lessonId": "c4-e-u13-l1",
+    "lessonTitle": "Lesson 1: Book Fair Plan & Sequence Words",
+    "title": "Planning a Weekend Visit to the Book Fair",
+    "sourceText": "Joseph, Rajib, Taposi, and Biplob planned to visit a book fair starting on Saturday. At first, Biplob was unsure, saying 'Maybe next time!' until Rajib and Joseph told him about colourful stalls full of story books, comics, and magazines. Convinced, Biplob agreed happily. Rajib then explained their step-by-step plan using sequence words: 'First, we'll meet at the park on Saturday morning. Next, we'll go straight to the fairground. Then, we will walk around the book stalls and find new books we like. After that, we will sit together and have some snacks. Finally, in the evening, we'll leave the fairground.' Later, Biplob also filled out a school library membership form.",
+    "clues": [
+      "Saturday",
+      "comics",
+      "First",
+      "Next",
+      "Then",
+      "Finally",
+      "snacks",
+      "library"
+    ],
+    "mcq": [
+      {
+        "id": "seen-c4e-2026-u13-m1",
+        "marks": 1,
+        "question": "Who was unsure about joining the book fair visit at first?",
+        "options": [
+          "Joseph",
+          "Rajib",
+          "Biplob",
+          "Taposi"
+        ],
+        "answer": "Biplob"
+      },
+      {
+        "id": "seen-c4e-2026-u13-m2",
+        "marks": 1,
+        "question": "When were the friends planning to visit the book fair?",
+        "options": [
+          "Friday night",
+          "Saturday",
+          "Monday morning",
+          "Wednesday"
+        ],
+        "answer": "Saturday"
+      },
+      {
+        "id": "seen-c4e-2026-u13-m3",
+        "marks": 1,
+        "question": "What items did Rajib say would be displayed at the book stalls?",
+        "options": [
+          "Vegetables",
+          "Story books, comics and magazines",
+          "Shoes and clothes",
+          "Toys only"
+        ],
+        "answer": "Story books, comics and magazines"
+      },
+      {
+        "id": "seen-c4e-2026-u13-m4",
+        "marks": 1,
+        "question": "Where did they plan to meet first on Saturday morning?",
+        "options": [
+          "At the park",
+          "Inside the library",
+          "At the river",
+          "At the zoo"
+        ],
+        "answer": "At the park"
+      },
+      {
+        "id": "seen-c4e-2026-u13-m5",
+        "marks": 1,
+        "question": "Which sequence word comes at the very end of a planned event?",
+        "options": [
+          "First",
+          "Next",
+          "Then",
+          "Finally"
+        ],
+        "answer": "Finally"
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "seen-c4e-2026-u13-f1",
+        "marks": 1,
+        "sentence": "Joseph and his friends planned to visit a book ________.",
+        "answer": "fair"
+      },
+      {
+        "id": "seen-c4e-2026-u13-f2",
+        "marks": 1,
+        "sentence": "At first, ________ was not sure about going.",
+        "answer": "Biplob"
+      },
+      {
+        "id": "seen-c4e-2026-u13-f3",
+        "marks": 1,
+        "sentence": "________, they will meet at the park on Saturday morning.",
+        "answer": "First"
+      },
+      {
+        "id": "seen-c4e-2026-u13-f4",
+        "marks": 1,
+        "sentence": "After buying books, they will sit together and have some ________.",
+        "answer": "snacks"
+      },
+      {
+        "id": "seen-c4e-2026-u13-f5",
+        "marks": 1,
+        "sentence": "To borrow school books, Biplob filled out a library ________ form.",
+        "answer": "membership"
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "seen-c4e-2026-u13-t1",
+        "marks": 1,
+        "statement": "Taposi refused to join the book fair trip.",
+        "isTrue": false,
+        "answer": "False (Taposi gladly agreed to join.)"
+      },
+      {
+        "id": "seen-c4e-2026-u13-t2",
+        "marks": 1,
+        "statement": "Many stalls at the book fair display story books, comics, and magazines.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "seen-c4e-2026-u13-t3",
+        "marks": 1,
+        "statement": "They planned to leave the fairground finally in the evening.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "seen-c4e-2026-u13-t4",
+        "marks": 1,
+        "statement": "Words like First, Next, Then, After that, and Finally tell the sequence of plans.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "seen-c4e-2026-u13-t5",
+        "marks": 1,
+        "statement": "In Lesson 5.2, Kaniz Fatema wants to join the Junior English Olympiad.",
+        "isTrue": true,
+        "answer": "True"
+      }
+    ],
+    "shortQuestions": [
+      {
+        "id": "seen-c4e-2026-u13-s1",
+        "marks": 2,
+        "question": "Who wanted to visit the book fair together?",
+        "answer": "Joseph, Rajib, Taposi, and Biplob."
+      },
+      {
+        "id": "seen-c4e-2026-u13-s2",
+        "marks": 2,
+        "question": "How did Rajib convince Biplob to join them?",
+        "answer": "He explained that stalls display story books, comics, and magazines where Biplob could buy books he liked."
+      },
+      {
+        "id": "seen-c4e-2026-u13-s3",
+        "marks": 2,
+        "question": "List the five sequence words taught in Unit 13.",
+        "answer": "First, Next, Then, After that, Finally."
+      },
+      {
+        "id": "seen-c4e-2026-u13-s4",
+        "marks": 2,
+        "question": "What did they plan to do after walking around the book stalls?",
+        "answer": "They planned to sit together and have some snacks, and finally leave in the evening."
+      },
+      {
+        "id": "seen-c4e-2026-u13-s5",
+        "marks": 2,
+        "question": "Which school did Biplob Barua fill the library membership form for?",
+        "answer": "Mirpur Government Primary School."
+      }
+    ]
+  },
+  {
+    "id": "seen-c4e-2026-u14",
+    "classId": "class-4",
+    "subjectKey": "english",
+    "unitNumber": 14,
+    "unitTitle": "Unit 14: Poem: Tears of the Earth",
+    "lessonId": "c4-e-u14-l1",
+    "lessonTitle": "Lesson 1: Poem Reading & Vocabulary",
+    "title": "Poem: Tears of the Earth by Abdullah Al-Mamun",
+    "sourceText": "The poem 'Tears of the Earth' by Abdullah Al-Mamun warns us about how pollution hurts nature. The poet writes that the once clear and bright river now hides its tears from sunny daylight. The sky seems dim, the soil is sore, and trees cannot dance just like before. Birds are no longer seen nearby, flowers fade in smoky air with dark shade, and the ocean cries loudly in pain because it receives waste instead of rain. Yet the poem ends with hope: a small effort can make it right and give us a beautiful sight if we love both land and sea and keep Earth safe.",
+    "clues": [
+      "Abdullah Al-Mamun",
+      "river",
+      "dim",
+      "smoky",
+      "ocean",
+      "waste",
+      "effort",
+      "safe"
+    ],
+    "mcq": [
+      {
+        "id": "seen-c4e-2026-u14-m1",
+        "marks": 1,
+        "question": "Who wrote the poem \"Tears of the Earth\"?",
+        "options": [
+          "Jasimuddin",
+          "Abdullah Al-Mamun",
+          "Rabindranath Tagore",
+          "Robert Stevenson"
+        ],
+        "answer": "Abdullah Al-Mamun"
+      },
+      {
+        "id": "seen-c4e-2026-u14-m2",
+        "marks": 1,
+        "question": "Why is the ocean crying loud in the poem?",
+        "options": [
+          "Because fish swim fast",
+          "Because of pain from lots of waste",
+          "Because boats float on it",
+          "Because of bright daylight"
+        ],
+        "answer": "Because of pain from lots of waste"
+      },
+      {
+        "id": "seen-c4e-2026-u14-m3",
+        "marks": 1,
+        "question": "What happens to the flowers in smoky air?",
+        "options": [
+          "They grow bigger",
+          "They get fade",
+          "They dance fast",
+          "They shine like gems"
+        ],
+        "answer": "They get fade"
+      },
+      {
+        "id": "seen-c4e-2026-u14-m4",
+        "marks": 1,
+        "question": "What does the word \"sore\" mean in the poem?",
+        "options": [
+          "Sweet",
+          "Painful or hurting",
+          "Quiet",
+          "Weightless"
+        ],
+        "answer": "Painful or hurting"
+      },
+      {
+        "id": "seen-c4e-2026-u14-m5",
+        "marks": 1,
+        "question": "What pair of words rhyme in the poem?",
+        "options": [
+          "bright – daylight",
+          "sky – ocean",
+          "tree – pain",
+          "waste – bird"
+        ],
+        "answer": "bright – daylight"
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "seen-c4e-2026-u14-f1",
+        "marks": 1,
+        "sentence": "Once the river was clear and ________.",
+        "answer": "bright"
+      },
+      {
+        "id": "seen-c4e-2026-u14-f2",
+        "marks": 1,
+        "sentence": "The sky seems dim, the ________ has sore.",
+        "answer": "soil"
+      },
+      {
+        "id": "seen-c4e-2026-u14-f3",
+        "marks": 1,
+        "sentence": "The flowers get fade in ________ air with heavy dark shade.",
+        "answer": "smoky"
+      },
+      {
+        "id": "seen-c4e-2026-u14-f4",
+        "marks": 1,
+        "sentence": "The ocean cries loud with a lot of ________ instead of rain.",
+        "answer": "waste"
+      },
+      {
+        "id": "seen-c4e-2026-u14-f5",
+        "marks": 1,
+        "sentence": "A small ________ can make it right and give us a beautiful sight.",
+        "answer": "effort"
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "seen-c4e-2026-u14-t1",
+        "marks": 1,
+        "statement": "According to the poem, the river is still crystal clear and bright today.",
+        "isTrue": false,
+        "answer": "False (It now hides its tears from sunny daylight.)"
+      },
+      {
+        "id": "seen-c4e-2026-u14-t2",
+        "marks": 1,
+        "statement": "Abdullah Al-Mamun is the poet of \"Tears of the Earth\".",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "seen-c4e-2026-u14-t3",
+        "marks": 1,
+        "statement": "Birds are staying far away and flowers fade because of smoky air.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "seen-c4e-2026-u14-t4",
+        "marks": 1,
+        "statement": "The word \"effort\" means \"trying hard to do something\".",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "seen-c4e-2026-u14-t5",
+        "marks": 1,
+        "statement": "The poem teaches that we are powerless to help our planet.",
+        "isTrue": false,
+        "answer": "False (A small effort can make it right.)"
+      }
+    ],
+    "shortQuestions": [
+      {
+        "id": "seen-c4e-2026-u14-s1",
+        "marks": 2,
+        "question": "Who is the poet of \"Tears of the Earth\"?",
+        "answer": "Abdullah Al-Mamun is the poet."
+      },
+      {
+        "id": "seen-c4e-2026-u14-s2",
+        "marks": 2,
+        "question": "Why is the earth crying in the poem?",
+        "answer": "Because pollution hurts the river, sky, soil, trees, birds, flowers, and ocean."
+      },
+      {
+        "id": "seen-c4e-2026-u14-s3",
+        "marks": 2,
+        "question": "What happens to trees, birds, and flowers in the poem?",
+        "answer": "Trees cannot dance like before, birds are not seen near, and flowers fade in smoky air."
+      },
+      {
+        "id": "seen-c4e-2026-u14-s4",
+        "marks": 2,
+        "question": "How can we make Earth right and safe again according to the last lines?",
+        "answer": "With a small effort and by loving both land and sea to keep Earth safe."
+      },
+      {
+        "id": "seen-c4e-2026-u14-s5",
+        "marks": 2,
+        "question": "Write two pairs of rhyming words from the poem.",
+        "answer": "bright – daylight; pain – rain (or fade – shade, sea – me)."
+      }
+    ]
+  },
+  {
+    "id": "seen-c4e-2026-u15",
+    "classId": "class-4",
+    "subjectKey": "english",
+    "unitNumber": 15,
+    "unitTitle": "Unit 15: Environment Pollution",
+    "lessonId": "c4-e-u15-l1",
+    "lessonTitle": "Lesson 1: Nusair & Samin Along the Buriganga",
+    "title": "Nusair and Samin Witness Pollution in Dhaka",
+    "sourceText": "Nusair and Samin are two friends studying at Armanitola Government Primary School in old Dhaka. Every morning, they walk to school along the river Buriganga. Along the way, they see people throwing trash and waste into the river while dirty water from drains flows into it, turning the river water black and foul-smelling. Walking past busy roads, they also see black smoke from cars and buses polluting the air and hear loud vehicle horns hurting their ears. Realising clean air and water are vital for healthy living, they promise each other to do their best to keep the environment clean and peaceful.",
+    "clues": [
+      "Armanitola",
+      "Buriganga",
+      "drains",
+      "black smoke",
+      "horns",
+      "sound",
+      "healthy",
+      "promise"
+    ],
+    "mcq": [
+      {
+        "id": "seen-c4e-2026-u15-m1",
+        "marks": 1,
+        "question": "Which school do Nusair and Samin attend?",
+        "options": [
+          "Armanitola Government Primary School",
+          "Azimia Government Primary School",
+          "Mirpur Government Primary School",
+          "Rampura Primary School"
+        ],
+        "answer": "Armanitola Government Primary School"
+      },
+      {
+        "id": "seen-c4e-2026-u15-m2",
+        "marks": 1,
+        "question": "Along which river do Nusair and Samin walk to school?",
+        "options": [
+          "Padma",
+          "Buriganga",
+          "Jamuna",
+          "Narasunda"
+        ],
+        "answer": "Buriganga"
+      },
+      {
+        "id": "seen-c4e-2026-u15-m3",
+        "marks": 1,
+        "question": "What causes air pollution on their way to school?",
+        "options": [
+          "Drain water",
+          "Black smoke from vehicles",
+          "Green trees",
+          "School bells"
+        ],
+        "answer": "Black smoke from vehicles"
+      },
+      {
+        "id": "seen-c4e-2026-u15-m4",
+        "marks": 1,
+        "question": "Why do Nusair and Samin often cover their ears with their hands?",
+        "options": [
+          "It is cold",
+          "Loud horns from vehicles hurt their ears",
+          "Friends are singing",
+          "Birds are chirping"
+        ],
+        "answer": "Loud horns from vehicles hurt their ears"
+      },
+      {
+        "id": "seen-c4e-2026-u15-m5",
+        "marks": 1,
+        "question": "What promise do Nusair and Samin make to each other?",
+        "options": [
+          "To stop walking to school",
+          "To do their best to keep the environment clean and peaceful",
+          "To throw trash in drains",
+          "To buy noisy cars"
+        ],
+        "answer": "To do their best to keep the environment clean and peaceful"
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "seen-c4e-2026-u15-f1",
+        "marks": 1,
+        "sentence": "Nusair and Samin study at Armanitola Government Primary School in old ________.",
+        "answer": "Dhaka"
+      },
+      {
+        "id": "seen-c4e-2026-u15-f2",
+        "marks": 1,
+        "sentence": "The river ________ water looks black and smells bad.",
+        "answer": "Buriganga"
+      },
+      {
+        "id": "seen-c4e-2026-u15-f3",
+        "marks": 1,
+        "sentence": "Black ________ from cars and buses pollutes the air.",
+        "answer": "smoke"
+      },
+      {
+        "id": "seen-c4e-2026-u15-f4",
+        "marks": 1,
+        "sentence": "Loud horns from vehicles cause ________ pollution.",
+        "answer": "sound"
+      },
+      {
+        "id": "seen-c4e-2026-u15-f5",
+        "marks": 1,
+        "sentence": "Clean air and ________ help us stay healthy.",
+        "answer": "water"
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "seen-c4e-2026-u15-t1",
+        "marks": 1,
+        "statement": "Loud horns from cars and buses cause air pollution.",
+        "isTrue": false,
+        "answer": "False (Loud horns cause sound pollution.)"
+      },
+      {
+        "id": "seen-c4e-2026-u15-t2",
+        "marks": 1,
+        "statement": "Dirty water from drains flowing into the Buriganga pollutes the river.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "seen-c4e-2026-u15-t3",
+        "marks": 1,
+        "statement": "Breathing polluted air can make people sick.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "seen-c4e-2026-u15-t4",
+        "marks": 1,
+        "statement": "People are not responsible for environment pollution.",
+        "isTrue": false,
+        "answer": "False (Human actions are responsible for environment pollution.)"
+      },
+      {
+        "id": "seen-c4e-2026-u15-t5",
+        "marks": 1,
+        "statement": "Nusair and Samin promise to keep their environment clean and peaceful.",
+        "isTrue": true,
+        "answer": "True"
+      }
+    ],
+    "shortQuestions": [
+      {
+        "id": "seen-c4e-2026-u15-s1",
+        "marks": 2,
+        "question": "Which school do Nusair and Samin go to and where is it?",
+        "answer": "They go to Armanitola Government Primary School in old Dhaka."
+      },
+      {
+        "id": "seen-c4e-2026-u15-s2",
+        "marks": 2,
+        "question": "How does water pollution happen in the Buriganga river?",
+        "answer": "Water pollution happens when people throw trash and waste and dirty drain water flows into the river."
+      },
+      {
+        "id": "seen-c4e-2026-u15-s3",
+        "marks": 2,
+        "question": "How does air pollution happen in their text?",
+        "answer": "Air pollution happens when black smoke comes out from passing cars and buses."
+      },
+      {
+        "id": "seen-c4e-2026-u15-s4",
+        "marks": 2,
+        "question": "What causes sound pollution on the road?",
+        "answer": "Vehicles honking their horns very loudly causes sound pollution."
+      },
+      {
+        "id": "seen-c4e-2026-u15-s5",
+        "marks": 2,
+        "question": "Why do Nusair and Samin cover their ears while walking?",
+        "answer": "Because loud vehicle horns hurt their ears and make them feel uneasy."
+      }
+    ]
+  },
+  {
+    "id": "seen-c4e-2026-u16",
+    "classId": "class-4",
+    "subjectKey": "english",
+    "unitNumber": 16,
+    "unitTitle": "Unit 16: Talking with a Nepalese Boy",
+    "lessonId": "c4-e-u16-l1",
+    "lessonTitle": "Lesson 1: Dialogue between Zarin and Biraj Thapa",
+    "title": "Zarin Meets Biraj Thapa in Nepal",
+    "sourceText": "Last year Zarin visited Nepal with her parents and met a friendly Nepalese boy named Biraj Thapa at the airport. Zarin shared that her English teacher had told her Nepal is a beautiful country with 1,310 mountains. Biraj happily added that Nepal is home to Mount Everest, the highest mountain in the world, which many foreign tourists visit and climb every year. They also spoke about Kathmandu, the capital city known for many old and large temples. When Zarin asked about Biraj's favourite festival, he told her about Dashain, a vibrant 15-day festival of singing, dancing, feasting, flying kites, wearing tika on foreheads, and visiting family and friends.",
+    "clues": [
+      "Zarin",
+      "Biraj Thapa",
+      "1,310",
+      "Everest",
+      "Kathmandu",
+      "temples",
+      "Dashain",
+      "15"
+    ],
+    "mcq": [
+      {
+        "id": "seen-c4e-2026-u16-m1",
+        "marks": 1,
+        "question": "Whom did Zarin meet at the airport in Nepal?",
+        "options": [
+          "Pasang",
+          "Dorje",
+          "Biraj Thapa",
+          "Tenzing"
+        ],
+        "answer": "Biraj Thapa"
+      },
+      {
+        "id": "seen-c4e-2026-u16-m2",
+        "marks": 1,
+        "question": "How many mountains are in Nepal according to Zarin’s English teacher?",
+        "options": [
+          "130 mountains",
+          "1,310 mountains",
+          "15 mountains",
+          "550 mountains"
+        ],
+        "answer": "1,310 mountains"
+      },
+      {
+        "id": "seen-c4e-2026-u16-m3",
+        "marks": 1,
+        "question": "What is the capital city of Nepal?",
+        "options": [
+          "Pokhara",
+          "Kathmandu",
+          "Thimphu",
+          "Dhaka"
+        ],
+        "answer": "Kathmandu"
+      },
+      {
+        "id": "seen-c4e-2026-u16-m4",
+        "marks": 1,
+        "question": "What is Biraj Thapa’s favourite festival?",
+        "options": [
+          "Biju",
+          "Dashain",
+          "Book Fair",
+          "Pahela Boishakh"
+        ],
+        "answer": "Dashain"
+      },
+      {
+        "id": "seen-c4e-2026-u16-m5",
+        "marks": 1,
+        "question": "For how many days does the Dashain festival last?",
+        "options": [
+          "3 days",
+          "7 days",
+          "15 days",
+          "30 days"
+        ],
+        "answer": "15 days"
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "seen-c4e-2026-u16-f1",
+        "marks": 1,
+        "sentence": "Last year Zarin visited ________ with her parents.",
+        "answer": "Nepal"
+      },
+      {
+        "id": "seen-c4e-2026-u16-f2",
+        "marks": 1,
+        "sentence": "Mount ________ is the highest mountain in the world.",
+        "answer": "Everest"
+      },
+      {
+        "id": "seen-c4e-2026-u16-f3",
+        "marks": 1,
+        "sentence": "Kathmandu has many old and large ________.",
+        "answer": "temples"
+      },
+      {
+        "id": "seen-c4e-2026-u16-f4",
+        "marks": 1,
+        "sentence": "Dashain lasts for ________ days.",
+        "answer": "15"
+      },
+      {
+        "id": "seen-c4e-2026-u16-f5",
+        "marks": 1,
+        "sentence": "During Dashain, people also fly ________ and put on tika.",
+        "answer": "kites"
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "seen-c4e-2026-u16-t1",
+        "marks": 1,
+        "statement": "Zarin met Biraj Thapa at the railway station in Dhaka.",
+        "isTrue": false,
+        "answer": "False (She met him at the airport in Nepal.)"
+      },
+      {
+        "id": "seen-c4e-2026-u16-t2",
+        "marks": 1,
+        "statement": "Nepal has Mount Everest, the highest mountain in the world.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "seen-c4e-2026-u16-t3",
+        "marks": 1,
+        "statement": "Kathmandu is the capital of Nepal.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "seen-c4e-2026-u16-t4",
+        "marks": 1,
+        "statement": "During Dashain, people stay silent and sad for 15 days.",
+        "isTrue": false,
+        "answer": "False (They sing, dance, eat, fly kites, and visit relatives.)"
+      },
+      {
+        "id": "seen-c4e-2026-u16-t5",
+        "marks": 1,
+        "statement": "Questions answered with Yes or No are called Yes/No questions.",
+        "isTrue": true,
+        "answer": "True"
+      }
+    ],
+    "shortQuestions": [
+      {
+        "id": "seen-c4e-2026-u16-s1",
+        "marks": 2,
+        "question": "Where did Zarin go with her parents last year?",
+        "answer": "Zarin went to Nepal with her parents."
+      },
+      {
+        "id": "seen-c4e-2026-u16-s2",
+        "marks": 2,
+        "question": "Who did Zarin talk with at the airport?",
+        "answer": "She talked with a Nepalese boy named Biraj Thapa."
+      },
+      {
+        "id": "seen-c4e-2026-u16-s3",
+        "marks": 2,
+        "question": "What is the highest mountain in the world and why do tourists visit Nepal?",
+        "answer": "Mount Everest is the highest mountain, and tourists visit Nepal to see or climb it."
+      },
+      {
+        "id": "seen-c4e-2026-u16-s4",
+        "marks": 2,
+        "question": "What can visitors see in Kathmandu?",
+        "answer": "Visitors can see many old and large temples in Kathmandu."
+      },
+      {
+        "id": "seen-c4e-2026-u16-s5",
+        "marks": 2,
+        "question": "Describe what people do during Dashain.",
+        "answer": "During the 15-day Dashain festival, people sing, dance, eat a lot, fly kites, put on tika, and visit family and friends."
+      }
+    ]
+  },
+  {
+    "id": "seen-c4e-2026-u17",
+    "classId": "class-4",
+    "subjectKey": "english",
+    "unitNumber": 17,
+    "unitTitle": "Unit 17: The Land of Mountains",
+    "lessonId": "c4-e-u17-l1",
+    "lessonTitle": "Lesson 1: Mountains, Lakes & Forests of Nepal",
+    "title": "The Land of Mountains: Nepal and Its Wonders",
+    "sourceText": "Nepal is a land of beauty filled with mountains, hills, lakes, forests, and colourful temples. It is famous for high mountains such as Mount Everest, Mount Annapurna, Mount Manaslu, and Mount Daulagiri. Sir Edmund Hillary and Tenzing Norgay were the first climbers to reach the summit of Mount Everest in 1953. Beyond its peaks, Pokhara offers Phewa Lake, where tourists enjoy boat rides and see the reflection of mountains in clear water. In Chitwan National Park, visitors can spot elephants, rhinos, tigers, and colourful birds. In Kathmandu, people admire old buildings, palaces, music, dances, and joyful festival foods.",
+    "clues": [
+      "Everest",
+      "1953",
+      "Phewa",
+      "Pokhara",
+      "Chitwan",
+      "rhinos",
+      "palaces",
+      "reflection"
+    ],
+    "mcq": [
+      {
+        "id": "seen-c4e-2026-u17-m1",
+        "marks": 1,
+        "question": "Who were the first people to reach the summit of Mount Everest?",
+        "options": [
+          "Biraj and Zarin",
+          "Sir Edmund Hillary and Tenzing Norgay",
+          "Nusair and Samin",
+          "Abid and Neelima"
+        ],
+        "answer": "Sir Edmund Hillary and Tenzing Norgay"
+      },
+      {
+        "id": "seen-c4e-2026-u17-m2",
+        "marks": 1,
+        "question": "In which year did climbers first reach the summit of Mount Everest?",
+        "options": [
+          "1947",
+          "1953",
+          "1971",
+          "2026"
+        ],
+        "answer": "1953"
+      },
+      {
+        "id": "seen-c4e-2026-u17-m3",
+        "marks": 1,
+        "question": "Where is the famous Phewa Lake located?",
+        "options": [
+          "Kathmandu",
+          "Pokhara",
+          "Chitwan",
+          "Gazipur"
+        ],
+        "answer": "Pokhara"
+      },
+      {
+        "id": "seen-c4e-2026-u17-m4",
+        "marks": 1,
+        "question": "Which park in Nepal is home to elephants, rhinos, and tigers?",
+        "options": [
+          "Safari Park",
+          "Chitwan National Park",
+          "Sundarbans",
+          "Zainul Park"
+        ],
+        "answer": "Chitwan National Park"
+      },
+      {
+        "id": "seen-c4e-2026-u17-m5",
+        "marks": 1,
+        "question": "What makes Phewa Lake especially lovely for boat riders?",
+        "options": [
+          "Loud traffic horns",
+          "Reflection of the mountains in clear water",
+          "Dry desert sand",
+          "Polythene bags"
+        ],
+        "answer": "Reflection of the mountains in clear water"
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "seen-c4e-2026-u17-f1",
+        "marks": 1,
+        "sentence": "Sir Edmund Hillary and Tenzing Norgay reached the summit of Everest in ________.",
+        "answer": "1953"
+      },
+      {
+        "id": "seen-c4e-2026-u17-f2",
+        "marks": 1,
+        "sentence": "Phewa Lake is located in ________.",
+        "answer": "Pokhara"
+      },
+      {
+        "id": "seen-c4e-2026-u17-f3",
+        "marks": 1,
+        "sentence": "Tourists see the ________ of mountains in Phewa Lake’s clear water.",
+        "answer": "reflection"
+      },
+      {
+        "id": "seen-c4e-2026-u17-f4",
+        "marks": 1,
+        "sentence": "In ________ National Park, visitors can see elephants, rhinos and tigers.",
+        "answer": "Chitwan"
+      },
+      {
+        "id": "seen-c4e-2026-u17-f5",
+        "marks": 1,
+        "sentence": "Kathmandu has many colourful old buildings, ________, and temples.",
+        "answer": "palaces"
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "seen-c4e-2026-u17-t1",
+        "marks": 1,
+        "statement": "Mount Annapurna and Mount Manaslu are two high mountains in Nepal.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "seen-c4e-2026-u17-t2",
+        "marks": 1,
+        "statement": "Tenzing Norgay and Sir Edmund Hillary climbed Everest in 1971.",
+        "isTrue": false,
+        "answer": "False (They reached the summit in 1953.)"
+      },
+      {
+        "id": "seen-c4e-2026-u17-t3",
+        "marks": 1,
+        "statement": "Tourists can ride boats on Phewa Lake in Pokhara.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "seen-c4e-2026-u17-t4",
+        "marks": 1,
+        "statement": "Chitwan National Park has green forests, elephants, rhinos, and tigers.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "seen-c4e-2026-u17-t5",
+        "marks": 1,
+        "statement": "A comma (,) is used when listing items before joining the last two with and/or.",
+        "isTrue": true,
+        "answer": "True"
+      }
+    ],
+    "shortQuestions": [
+      {
+        "id": "seen-c4e-2026-u17-s1",
+        "marks": 2,
+        "question": "Name three high mountains of Nepal mentioned in Unit 17.",
+        "answer": "Mount Everest, Mount Annapurna, and Mount Daulagiri (or Mount Manaslu)."
+      },
+      {
+        "id": "seen-c4e-2026-u17-s2",
+        "marks": 2,
+        "question": "Who first reached the summit of Mount Everest and when?",
+        "answer": "Sir Edmund Hillary and Tenzing Norgay first reached the summit in 1953."
+      },
+      {
+        "id": "seen-c4e-2026-u17-s3",
+        "marks": 2,
+        "question": "Why is Phewa Lake attractive to tourists?",
+        "answer": "Visitors can ride boats on Phewa Lake and enjoy seeing mountain reflections in the clear water."
+      },
+      {
+        "id": "seen-c4e-2026-u17-s4",
+        "marks": 2,
+        "question": "What animals can be seen in Chitwan National Park?",
+        "answer": "Elephants, rhinos, tigers, and colourful birds can be seen there."
+      },
+      {
+        "id": "seen-c4e-2026-u17-s5",
+        "marks": 2,
+        "question": "Name three scenic tourist spots of Bangladesh featured in Lesson 4.1.",
+        "answer": "Ahsan Manzil (Dhaka), Cox’s Bazar, and the Sundarbans (also Bandarban and Shat Gambuj Mosque)."
+      }
+    ]
+  },
+  {
+    "id": "seen-c4e-2026-u18",
+    "classId": "class-4",
+    "subjectKey": "english",
+    "unitNumber": 18,
+    "unitTitle": "Unit 18: Caring for Others",
+    "lessonId": "c4-e-u18-l2",
+    "lessonTitle": "Lesson 2: Story 'Kindness Shines'",
+    "title": "Kindness Shines: The Little Girl and the Shining Jar",
+    "sourceText": "Abid and Neelima care deeply about needy people and collect food and clothes to help them. They remind us of the touching story 'Kindness Shines'. Once, a little girl lived with her mother in a house in the woods. When her mother grew very ill and thirsty in the dark night, the girl ran through the woods to a spring with a glass and jar. On her way back, she shared water with a thirsty dog, turning her jar into a silver jar with more water. Later, she kindly gave water to an old woman, changing the jar into gold with sparkling water. After finally giving the water to quench her mother's thirst, the gold jar turned into a shining diamond jar full of gems.",
+    "clues": [
+      "woods",
+      "spring",
+      "dog",
+      "silver",
+      "old woman",
+      "gold",
+      "diamond",
+      "kindness"
+    ],
+    "mcq": [
+      {
+        "id": "seen-c4e-2026-u18-m1",
+        "marks": 1,
+        "question": "Why did the little girl go to the spring in the dark night?",
+        "options": [
+          "To play a game",
+          "To bring clean, cold water for her sick mother",
+          "To look for gems",
+          "To feed goats"
+        ],
+        "answer": "To bring clean, cold water for her sick mother"
+      },
+      {
+        "id": "seen-c4e-2026-u18-m2",
+        "marks": 1,
+        "question": "Whom did the little girl help first on her way home?",
+        "options": [
+          "An old woman",
+          "A thirsty dog",
+          "Abid and Neelima",
+          "A farmer"
+        ],
+        "answer": "A thirsty dog"
+      },
+      {
+        "id": "seen-c4e-2026-u18-m3",
+        "marks": 1,
+        "question": "What happened to the jar after she gave water to the dog?",
+        "options": [
+          "It broke on stones",
+          "It changed into a silver jar with more water",
+          "It dried up completely",
+          "It turned into wood"
+        ],
+        "answer": "It changed into a silver jar with more water"
+      },
+      {
+        "id": "seen-c4e-2026-u18-m4",
+        "marks": 1,
+        "question": "What did the jar turn into when she gave water to the old woman?",
+        "options": [
+          "A clay pot",
+          "A gold jar with sparkling water",
+          "A plastic bottle",
+          "A glass cup"
+        ],
+        "answer": "A gold jar with sparkling water"
+      },
+      {
+        "id": "seen-c4e-2026-u18-m5",
+        "marks": 1,
+        "question": "How did the jar look at the end of the story after her mother drank?",
+        "options": [
+          "Empty glass",
+          "A diamond jar full of shining gems",
+          "Rusty tin",
+          "Broken glass"
+        ],
+        "answer": "A diamond jar full of shining gems"
+      }
+    ],
+    "fillInTheBlanks": [
+      {
+        "id": "seen-c4e-2026-u18-f1",
+        "marks": 1,
+        "sentence": "The little girl lived with her mother in a house in the ________.",
+        "answer": "woods"
+      },
+      {
+        "id": "seen-c4e-2026-u18-f2",
+        "marks": 1,
+        "sentence": "She filled her jar with cold water at a ________.",
+        "answer": "spring"
+      },
+      {
+        "id": "seen-c4e-2026-u18-f3",
+        "marks": 1,
+        "sentence": "After helping the thirsty dog, the jar turned into ________.",
+        "answer": "silver"
+      },
+      {
+        "id": "seen-c4e-2026-u18-f4",
+        "marks": 1,
+        "sentence": "After helping the old woman, it turned into a ________ jar.",
+        "answer": "gold"
+      },
+      {
+        "id": "seen-c4e-2026-u18-f5",
+        "marks": 1,
+        "sentence": "In the end, it became a ________ jar full of shining gems.",
+        "answer": "diamond"
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "seen-c4e-2026-u18-t1",
+        "marks": 1,
+        "statement": "The little girl drank all the spring water herself along the road.",
+        "isTrue": false,
+        "answer": "False (She did not drink any; she saved it for her dog, old woman, and mother.)"
+      },
+      {
+        "id": "seen-c4e-2026-u18-t2",
+        "marks": 1,
+        "statement": "There were stones on the path in the dark night.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "seen-c4e-2026-u18-t3",
+        "marks": 1,
+        "statement": "Helping the thirsty dog turned the jar into silver.",
+        "isTrue": true,
+        "answer": "True"
+      },
+      {
+        "id": "seen-c4e-2026-u18-t4",
+        "marks": 1,
+        "statement": "Helping the old woman turned the jar into diamond right away.",
+        "isTrue": false,
+        "answer": "False (It turned into gold first, then diamond after her mother drank.)"
+      },
+      {
+        "id": "seen-c4e-2026-u18-t5",
+        "marks": 1,
+        "statement": "In Unit 18, Abid and Neelima collect food and clothes for people in need.",
+        "isTrue": true,
+        "answer": "True"
+      }
+    ],
+    "shortQuestions": [
+      {
+        "id": "seen-c4e-2026-u18-s1",
+        "marks": 2,
+        "question": "Why did Abid feel sad at the start of Unit 18?",
+        "answer": "He felt sad because he saw poor people living on the streets with a shortage of food and clothes."
+      },
+      {
+        "id": "seen-c4e-2026-u18-s2",
+        "marks": 2,
+        "question": "How can Abid and Neelima help people in need?",
+        "answer": "They can collect food and clothes, ask friends and relatives to help, and make posters."
+      },
+      {
+        "id": "seen-c4e-2026-u18-s3",
+        "marks": 2,
+        "question": "Whom did the little girl help on her way back from the spring?",
+        "answer": "First she helped a thirsty dog, and then she helped an old woman."
+      },
+      {
+        "id": "seen-c4e-2026-u18-s4",
+        "marks": 2,
+        "question": "How did the jar change each time she showed kindness?",
+        "answer": "It turned into a silver jar after helping the dog, a gold jar after helping the old woman, and finally a diamond jar after helping her mother."
+      },
+      {
+        "id": "seen-c4e-2026-u18-s5",
+        "marks": 2,
+        "question": "What is the message of \"Kindness Shines\"?",
+        "answer": "Showing kindness and caring for others in need brings wonderful blessings and joy."
       }
     ]
   }
@@ -9070,30 +12354,43 @@ export function matchPassageForLessons(
   const pool = getPassagesForSubject(classId, subjectKey);
   if (pool.length === 0) return undefined;
 
+  const validLessonIds = selectedLessonIds?.filter(id => id && id !== "__none__") || [];
+  const validChapterIds = selectedChapterIds?.filter(id => id && id !== "__none__") || [];
+  const isExplicitlyNone =
+    (Boolean(selectedChapterIds?.includes("__none__")) && validChapterIds.length === 0) ||
+    (Boolean(selectedLessonIds?.includes("__none__")) && validLessonIds.length === 0);
+
+  if (isExplicitlyNone) return undefined;
+
+  const pickOne = (items: SeenPassageItem[]) =>
+    items.length > 0 ? items[Math.floor(Math.random() * items.length)] : undefined;
+
   // 1. Try to match by specific lessonId
-  if (selectedLessonIds && selectedLessonIds.length > 0) {
-    const matched = pool.find(p => p.lessonId && selectedLessonIds.includes(p.lessonId));
-    if (matched) return matched;
+  if (validLessonIds.length > 0) {
+    const lessonMatches = pool.filter(p => p.lessonId && validLessonIds.includes(p.lessonId));
+    if (lessonMatches.length > 0) return pickOne(lessonMatches);
   }
 
-  // 2. Try to match by unit/chapter
-  if (selectedChapterIds && selectedChapterIds.length > 0) {
-    const matched = pool.find(p => selectedChapterIds.some(cid => 
+  // 2. Try to match strictly by unit/chapter
+  if (validChapterIds.length > 0) {
+    const chapterMatches = pool.filter(p => validChapterIds.some(cid =>
       cid === `c4-e-u${p.unitNumber}` ||
       cid === `c5-e-u${p.unitNumber}` ||
       cid === `c3-e-u${p.unitNumber}` ||
       cid === `c5-b-ch${p.unitNumber}` ||
       cid === `c4-b-ch${p.unitNumber}` ||
       cid === `c3-b-ch${p.unitNumber}` ||
-      cid.includes(`unit-${p.unitNumber}`) || 
-      cid.includes(`chapter-${p.unitNumber}`) || 
-      cid.includes(`-u${p.unitNumber}`) ||
-      cid.includes(`-ch${p.unitNumber}`) ||
-      cid.includes(`b-u${p.unitNumber}`)
+      cid.endsWith(`-u${p.unitNumber}`) ||
+      cid.endsWith(`-ch${p.unitNumber}`) ||
+      cid.includes(`unit-${p.unitNumber}`) ||
+      cid.includes(`chapter-${p.unitNumber}`)
     ));
-    if (matched) return matched;
+    return pickOne(chapterMatches);
   }
 
-  // 3. Fallback to first available passage in pool
-  return pool[0];
+  // Strictly prevent cross-unit leak when specific lessons were chosen with no matching passage
+  if (validLessonIds.length > 0) return undefined;
+
+  // 3. Full-book mode (no explicit filter): pick random available passage in pool
+  return pickOne(pool);
 }
