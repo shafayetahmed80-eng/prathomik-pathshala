@@ -320,14 +320,54 @@ export const NCTB_2026_BLUEPRINTS: Record<string, NctbExamBlueprint> = {
     totalMarks: 70,
     duration: "২ ঘণ্টা ৩০ মিনিট",
     recommendedMode: "exam",
-    notes: "এনসিটিবি ২০২৬ নির্দেশিকার পৃষ্ঠা ৪৭ অনুযায়ী বিজ্ঞানের ৭০ নম্বরের সুনির্দিষ্ট কাঠামো।",
+    notes: "এনসিটিবি ২০২৬ নির্দেশিকার পৃষ্ঠা ৪৭ অনুযায়ী ৩য় শ্রেণির প্রাথমিক বিজ্ঞানের ৭০ নম্বরের সুনির্দিষ্ট কাঠামো।",
     sections: [
       { itemNo: 1, name: "বহুনির্বাচনি প্রশ্ন (১০টি)", marksPerQuestion: 1, totalMarks: 10, type: "mcq", cognitiveDomain: "জ্ঞান ৪টি, অনুধাবন ৩টি, প্রয়োগ ২টি, উচ্চতর দক্ষতা ১টি", instructions: "সঠিক উত্তরটির পাশে টিক চিহ্ন দাও বা খাতায় লেখো (১×১০=১০)" },
       { itemNo: 2, name: "শূন্যস্থান পূরণ (৫টি)", marksPerQuestion: 1, totalMarks: 5, type: "fillInTheBlanks", cognitiveDomain: "জ্ঞান ৫টি", instructions: "উপযুক্ত শব্দ বসিয়ে শূন্যস্থান পূরণ করো (১×৫=৫)" },
       { itemNo: 3, name: "শুদ্ধ ও অশুদ্ধ নির্বাচন (৫টি)", marksPerQuestion: 1, totalMarks: 5, type: "trueFalse", cognitiveDomain: "জ্ঞান ৫টি", instructions: "বাক্যটি শুদ্ধ হলে 'শুদ্ধ' এবং ভুল হলে 'অশুদ্ধ' লেখো (১×৫=৫)" },
-      { itemNo: 4, name: "মিলকরণ (৫টি বাক্য, ডানপাশে ২টি অতিরিক্ত বিকল্পসহ)", marksPerQuestion: 1, totalMarks: 5, type: "matching", cognitiveDomain: "অনুধাবন ৫টি", instructions: "বামপাশের বাক্যাংশের সাথে ডানপাশের বাক্যাংশ মেলাও (ডানপাশে ২টি অতিরিক্ত থাকবে) (১×৫=৫)" },
-      { itemNo: 5, name: "সংক্ষিপ্ত উত্তর প্রশ্ন (৭টির মধ্যে ৫টি)", marksPerQuestion: 3, totalMarks: 15, toAnswer: 5, totalQuestions: 7, type: "shortQuestions", cognitiveDomain: "জ্ঞান ৩টি, অনুধাবন ২টি, প্রয়োগ ১টি, উচ্চতর দক্ষতা ১টি", instructions: "যেকোনো ৫টি প্রশ্নের সংক্ষিপ্ত উত্তর দাও (৩×৫=১৫)" },
-      { itemNo: 6, name: "বর্ণনামূলক / কাঠামোবদ্ধ প্রশ্ন (৭টির মধ্যে ৫টি)", marksPerQuestion: 6, totalMarks: 30, toAnswer: 5, totalQuestions: 7, type: "broadQuestions", cognitiveDomain: "জ্ঞান ১টি, অনুধাবন ২টি, প্রয়োগ ২টি, উচ্চতর দক্ষতা ১টি (চিত্রাঙ্কনসহ)", instructions: "যেকোনো ৫টি প্রশ্নের বিস্তারিত উত্তর দাও (চিত্রসহ) (৬×৫=৩০)" }
+      { itemNo: 4, name: "মিলকরণ (৫টি)", marksPerQuestion: 1, totalMarks: 5, type: "matching", cognitiveDomain: "অনুধাবন ৫টি", instructions: "বামপাশের বাক্যাংশের সাথে ডানপাশের বাক্যাংশ মেলাও (১×৫=৫)" },
+      { itemNo: 5, name: "সংক্ষিপ্ত উত্তর প্রশ্ন (৫টি)", marksPerQuestion: 3, totalMarks: 15, toAnswer: 5, totalQuestions: 5, type: "shortQuestions", cognitiveDomain: "জ্ঞান ২টি, অনুধাবন ২টি, প্রয়োগ ১টি", instructions: "প্রশ্নগুলোর সংক্ষিপ্ত উত্তর দাও (৩×৫=১৫)" },
+      { itemNo: 6, name: "বর্ণনামূলক / কাঠামোবদ্ধ প্রশ্ন (৫টি)", marksPerQuestion: 6, totalMarks: 30, toAnswer: 5, totalQuestions: 5, type: "broadQuestions", cognitiveDomain: "জ্ঞান ১টি, অনুধাবন ২টি, প্রয়োগ ১টি, উচ্চতর দক্ষতা ১টি", instructions: "প্রশ্নগুলোর বিস্তারিত উত্তর দাও (চিত্রসহ) (৬×৫=৩০)" }
+    ]
+  },
+
+  "class-4-science": {
+    classId: "class-4",
+    subjectKey: "science",
+    subjectName: "প্রাথমিক বিজ্ঞান",
+    examType: "summative",
+    examName: "১ম প্রান্তিক মূল্যায়ন ২০২৬",
+    totalMarks: 70,
+    duration: "২ ঘণ্টা ৩০ মিনিট",
+    recommendedMode: "exam",
+    notes: "এনসিটিবি ২০২৬ নির্দেশিকা অনুযায়ী ৪র্থ শ্রেণির প্রাথমিক বিজ্ঞানের ৭০ নম্বরের কাঠামো।",
+    sections: [
+      { itemNo: 1, name: "বহুনির্বাচনি প্রশ্ন (১০টি)", marksPerQuestion: 1, totalMarks: 10, type: "mcq", cognitiveDomain: "জ্ঞান ৪টি, অনুধাবন ৩টি, প্রয়োগ ২টি, উচ্চতর দক্ষতা ১টি", instructions: "সঠিক উত্তরটি খাতায় লেখো (১×১০=১০)" },
+      { itemNo: 2, name: "শূন্যস্থান পূরণ (৫টি)", marksPerQuestion: 1, totalMarks: 5, type: "fillInTheBlanks", cognitiveDomain: "জ্ঞান ৫টি", instructions: "উপযুক্ত শব্দ বসিয়ে শূন্যস্থান পূরণ করো (১×৫=৫)" },
+      { itemNo: 3, name: "শুদ্ধ ও অশুদ্ধ নির্বাচন (৫টি)", marksPerQuestion: 1, totalMarks: 5, type: "trueFalse", cognitiveDomain: "জ্ঞান ৫টি", instructions: "বাক্যটি সত্য হলে 'শুদ্ধ' এবং মিথ্যা হলে 'অশুদ্ধ' লেখো (১×৫=৫)" },
+      { itemNo: 4, name: "মিলকরণ (৫টি)", marksPerQuestion: 1, totalMarks: 5, type: "matching", cognitiveDomain: "অনুধাবন ৫টি", instructions: "বামপাশের বাক্যাংশের সাথে ডানপাশের বাক্যাংশ মেলাও (১×৫=৫)" },
+      { itemNo: 5, name: "সংক্ষিপ্ত উত্তর প্রশ্ন (৫টি)", marksPerQuestion: 3, totalMarks: 15, toAnswer: 5, totalQuestions: 5, type: "shortQuestions", cognitiveDomain: "জ্ঞান ২টি, অনুধাবন ২টি, প্রয়োগ ১টি", instructions: "প্রশ্নগুলোর সংক্ষিপ্ত উত্তর দাও (৩×৫=১৫)" },
+      { itemNo: 6, name: "বর্ণনামূলক / কাঠামোবদ্ধ প্রশ্ন (৫টি)", marksPerQuestion: 6, totalMarks: 30, toAnswer: 5, totalQuestions: 5, type: "broadQuestions", cognitiveDomain: "জ্ঞান ১টি, অনুধাবন ২টি, প্রয়োগ ১টি, উচ্চতর দক্ষতা ১টি", instructions: "প্রশ্নগুলোর বিস্তারিত উত্তর দাও (চিত্রসহ) (৬×৫=৩০)" }
+    ]
+  },
+
+  "class-5-science": {
+    classId: "class-5",
+    subjectKey: "science",
+    subjectName: "প্রাথমিক বিজ্ঞান",
+    examType: "summative",
+    examName: "১ম প্রান্তিক মূল্যায়ন ২০২৬",
+    totalMarks: 70,
+    duration: "২ ঘণ্টা ৩০ মিনিট",
+    recommendedMode: "exam",
+    notes: "এনসিটিবি ২০২৬ নির্দেশিকা অনুযায়ী ৫ম শ্রেণির প্রাথমিক বিজ্ঞানের ৭০ নম্বরের কাঠামো।",
+    sections: [
+      { itemNo: 1, name: "বহুনির্বাচনি প্রশ্ন (১০টি)", marksPerQuestion: 1, totalMarks: 10, type: "mcq", cognitiveDomain: "জ্ঞান ৪টি, অনুধাবন ৩টি, প্রয়োগ ২টি, উচ্চতর দক্ষতা ১টি", instructions: "সঠিক উত্তরটি খাতায় লেখো (১×১০=১০)" },
+      { itemNo: 2, name: "শূন্যস্থান পূরণ (৫টি)", marksPerQuestion: 1, totalMarks: 5, type: "fillInTheBlanks", cognitiveDomain: "জ্ঞান ৫টি", instructions: "উপযুক্ত শব্দ বসিয়ে শূন্যস্থান পূরণ করো (১×৫=৫)" },
+      { itemNo: 3, name: "শুদ্ধ ও অশুদ্ধ নির্বাচন (৫টি)", marksPerQuestion: 1, totalMarks: 5, type: "trueFalse", cognitiveDomain: "জ্ঞান ৫টি", instructions: "বাক্যটি সত্য হলে 'শুদ্ধ' এবং মিথ্যা হলে 'অশুদ্ধ' লেখো (১×৫=৫)" },
+      { itemNo: 4, name: "মিলকরণ (৫টি)", marksPerQuestion: 1, totalMarks: 5, type: "matching", cognitiveDomain: "অনুধাবন ৫টি", instructions: "বামপাশের বাক্যাংশের সাথে ডানপাশের বাক্যাংশ মেলাও (১×৫=৫)" },
+      { itemNo: 5, name: "সংক্ষিপ্ত উত্তর প্রশ্ন (৫টি)", marksPerQuestion: 3, totalMarks: 15, toAnswer: 5, totalQuestions: 5, type: "shortQuestions", cognitiveDomain: "জ্ঞান ২টি, অনুধাবন ২টি, প্রয়োগ ১টি", instructions: "প্রশ্নগুলোর সংক্ষিপ্ত উত্তর দাও (৩×৫=১৫)" },
+      { itemNo: 6, name: "বর্ণনামূলক / কাঠামোবদ্ধ প্রশ্ন (৫টি)", marksPerQuestion: 6, totalMarks: 30, toAnswer: 5, totalQuestions: 5, type: "broadQuestions", cognitiveDomain: "জ্ঞান ১টি, অনুধাবন ২টি, প্রয়োগ ১টি, উচ্চতর দক্ষতা ১টি", instructions: "প্রশ্নগুলোর বিস্তারিত উত্তর দাও (চিত্রসহ) (৬×৫=৩০)" }
     ]
   },
 

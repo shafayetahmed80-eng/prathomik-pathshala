@@ -852,12 +852,18 @@ export default function ExamWorksheetGenerator() {
     }
 
     if (activeExam.differences && activeExam.differences.length > 0) {
-      questionsText += `\n${fmtNum(secIndex++)}. ${activeExam.differences[0]?.itemA} ও ${activeExam.differences[0]?.itemB}-এর মধ্যে পার্থক্য লেখো:\n` +
-        activeExam.differences.map((df, i) => `(${fmtNum(i + 1)}) ${df.itemA} বনাম ${df.itemB}`).join("\n") + "\n";
+      const diffTitle = activeExam.differences.length === 1
+        ? `${activeExam.differences[0]?.itemA} ও ${activeExam.differences[0]?.itemB}-এর মধ্যে পার্থক্য লেখো:`
+        : "নিচের বিষয়গুলোর মধ্যে পার্থক্য লেখো:";
+      questionsText += `\n${fmtNum(secIndex++)}. ${diffTitle}\n` +
+        activeExam.differences.map((df, i) => `(${fmtNum(i + 1)}) ${df.itemA} ও ${df.itemB}`).join("\n") + "\n";
     }
 
     if (activeExam.causeEffect && activeExam.causeEffect.length > 0) {
-      questionsText += `\n${fmtNum(secIndex++)}. ${activeExam.causeEffect[0]?.topic}-এর কারণ ও ফলাফল (প্রভাব) লেখো:\n` +
+      const ceTitle = activeExam.causeEffect.length === 1
+        ? `${activeExam.causeEffect[0]?.topic}-এর কারণ ও ফলাফল (প্রভাব) লেখো:`
+        : "নিচের বিষয়গুলোর কারণ ও ফলাফল (প্রভাব) লেখো:";
+      questionsText += `\n${fmtNum(secIndex++)}. ${ceTitle}\n` +
         activeExam.causeEffect.map((ce, i) => `(${fmtNum(i + 1)}) ${ce.topic}`).join("\n") + "\n";
     }
 
@@ -1822,7 +1828,15 @@ ${questionsText.trim()}
 
                     {hasAnswerRendered && (
                       <span className={`text-xs text-emerald-700 ${ansPrintInlineBlock} font-bold bg-emerald-50 px-2 py-0.5 rounded-md inline-block`}>
-                        [ {isEnglish ? "Ans: " : "উত্তর: "}{isEnglish ? (tf.isTrue ? "True" : "False") : (tf.answer && /^(শুদ্ধ|অশুদ্ধ)/.test(tf.answer) ? tf.answer : (tf.isTrue ? "শুদ্ধ" : "অশুদ্ধ"))} ]
+                        [ {isEnglish ? "Ans: " : "উত্তর: "}{isEnglish
+                          ? (tf.isTrue ? "True" : "False")
+                          : (tf.answer && /^(শুদ্ধ|অশুদ্ধ)/.test(tf.answer)
+                              ? tf.answer
+                              : tf.answer && /^সত্য(\s*\(|$)/.test(tf.answer)
+                              ? tf.answer.replace(/^সত্য/, "শুদ্ধ")
+                              : tf.answer && /^মিথ্যা(\s*\(|$)/.test(tf.answer)
+                              ? tf.answer.replace(/^মিথ্যা/, "অশুদ্ধ")
+                              : tf.isTrue ? "শুদ্ধ" : "অশুদ্ধ")} ]
                       </span>
                     )}
                   </li>
@@ -2740,13 +2754,22 @@ ${questionsText.trim()}
           {activeExam.differences && activeExam.differences.length > 0 && (
             <section aria-labelledby="sec-diff" className="space-y-3 mb-6">
               <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1 break-after-avoid">
-                <h4 id="sec-diff">{fmtNum(questionSectionCounter++)}. {activeExam.differences[0]?.itemA} ও {activeExam.differences[0]?.itemB}-এর মধ্যে পার্থক্য লেখো:</h4>
+                <h4 id="sec-diff">
+                  {fmtNum(questionSectionCounter++)}. {activeExam.differences.length === 1
+                    ? `${activeExam.differences[0]?.itemA} ও ${activeExam.differences[0]?.itemB}-এর মধ্যে পার্থক্য লেখো:`
+                    : "নিচের বিষয়গুলোর মধ্যে পার্থক্য লেখো:"}
+                </h4>
                 <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
                   {fmtNum(activeExam.differences[0]?.marks || 5)} × {fmtNum(activeExam.differences.length)} = {fmtNum(diffMarks)}
                 </span>
               </div>
               {activeExam.differences.map((df, idx) => (
                 <div key={df.id || idx} className="p-3 rounded-xl border border-slate-200 bg-white space-y-2 break-inside-avoid">
+                  {activeExam.differences && activeExam.differences.length > 1 && (
+                    <p className="font-bold text-slate-800 text-xs sm:text-sm">
+                      ({fmtNum(idx + 1)}) {df.itemA} ও {df.itemB}-এর মধ্যে পার্থক্য:
+                    </p>
+                  )}
                   <div className="grid grid-cols-3 border border-slate-300 rounded-lg overflow-hidden text-xs">
                     <div className="bg-slate-100 font-bold p-1.5 text-center border-b border-r border-slate-300">বৈশিষ্ট্য</div>
                     <div className="bg-slate-100 font-bold p-1.5 text-center border-b border-r border-slate-300 text-sky-900">{df.itemA}</div>
@@ -2756,11 +2779,11 @@ ${questionsText.trim()}
                         <div className="p-2 font-semibold bg-slate-50 border-r border-b border-slate-200 text-slate-700">{pt.aspect}</div>
                         <div className="p-2 border-r border-b border-slate-200">
                           {hasAnswerRendered && <span className={ansPrintInline}>{pt.valA}</span>}
-                          {paperMode === "worksheet" && <span className={showAnswerKey ? (printTeacherCopy ? "hidden" : "hidden print:inline") : (printTeacherCopy ? "print:hidden" : "")}>____________</span>}
+                          <span className={`text-slate-400 ${showAnswerKey ? (printTeacherCopy ? "hidden" : "hidden print:inline") : (printTeacherCopy ? "print:hidden" : "")}`}>____________</span>
                         </div>
                         <div className="p-2 border-b border-slate-200">
                           {hasAnswerRendered && <span className={ansPrintInline}>{pt.valB}</span>}
-                          {paperMode === "worksheet" && <span className={showAnswerKey ? (printTeacherCopy ? "hidden" : "hidden print:inline") : (printTeacherCopy ? "print:hidden" : "")}>____________</span>}
+                          <span className={`text-slate-400 ${showAnswerKey ? (printTeacherCopy ? "hidden" : "hidden print:inline") : (printTeacherCopy ? "print:hidden" : "")}`}>____________</span>
                         </div>
                       </React.Fragment>
                     ))}
@@ -2774,36 +2797,41 @@ ${questionsText.trim()}
           {activeExam.causeEffect && activeExam.causeEffect.length > 0 && (
             <section aria-labelledby="sec-ce" className="space-y-3 mb-6">
               <div className="flex items-center justify-between font-bold border-b border-slate-200 pb-1 break-after-avoid">
-                <h4 id="sec-ce">{fmtNum(questionSectionCounter++)}. {activeExam.causeEffect[0]?.topic}-এর কারণ ও ফলাফল লেখো:</h4>
+                <h4 id="sec-ce">
+                  {fmtNum(questionSectionCounter++)}. {activeExam.causeEffect.length === 1
+                    ? `${activeExam.causeEffect[0]?.topic}-এর কারণ ও ফলাফল লেখো:`
+                    : "নিচের বিষয়গুলোর কারণ ও ফলাফল লেখো:"}
+                </h4>
                 <span className="text-xs bg-slate-100 px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0">
                   {fmtNum(activeExam.causeEffect[0]?.marks || 4)} × {fmtNum(activeExam.causeEffect.length)} = {fmtNum(causeMarks)}
                 </span>
               </div>
               {activeExam.causeEffect.map((ce, idx) => (
                 <div key={ce.id || idx} className="p-3.5 rounded-xl border border-slate-200 bg-white space-y-2 break-inside-avoid">
+                  {activeExam.causeEffect && activeExam.causeEffect.length > 1 && (
+                    <p className="font-bold text-slate-800 text-xs sm:text-sm">
+                      ({fmtNum(idx + 1)}) {ce.topic}
+                    </p>
+                  )}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div className="p-2.5 rounded-lg border border-rose-200 bg-rose-50/30">
                       <h5 className="font-bold text-xs text-rose-800 mb-1 border-b border-rose-200 pb-1">কারণসমূহ:</h5>
                       <div className="space-y-1 text-xs">
                         {hasAnswerRendered && <div className={ansPrintBlock}>{ce.causes.map((c, ci) => <p key={ci}>• {c}</p>)}</div>}
-                        {paperMode === "worksheet" && (
-                          <div className={`space-y-2 pt-1 ${showAnswerKey ? (printTeacherCopy ? "hidden" : "hidden print:block") : (printTeacherCopy ? "print:hidden" : "")}`}>
-                            <div className="border-b border-dashed border-rose-300 h-4"></div>
-                            <div className="border-b border-dashed border-rose-300 h-4"></div>
-                          </div>
-                        )}
+                        <div className={`space-y-2 pt-1 ${showAnswerKey ? (printTeacherCopy ? "hidden" : "hidden print:block") : (printTeacherCopy ? "print:hidden" : "")}`}>
+                          <div className="border-b border-dashed border-rose-300 h-4"></div>
+                          <div className="border-b border-dashed border-rose-300 h-4"></div>
+                        </div>
                       </div>
                     </div>
                     <div className="p-2.5 rounded-lg border border-amber-200 bg-amber-50/30">
                       <h5 className="font-bold text-xs text-amber-800 mb-1 border-b border-amber-200 pb-1">ফলাফল ও প্রভাব:</h5>
                       <div className="space-y-1 text-xs">
                         {hasAnswerRendered && <div className={ansPrintBlock}>{ce.effects.map((e, ei) => <p key={ei}>• {e}</p>)}</div>}
-                        {paperMode === "worksheet" && (
-                          <div className={`space-y-2 pt-1 ${showAnswerKey ? (printTeacherCopy ? "hidden" : "hidden print:block") : (printTeacherCopy ? "print:hidden" : "")}`}>
-                            <div className="border-b border-dashed border-amber-300 h-4"></div>
-                            <div className="border-b border-dashed border-amber-300 h-4"></div>
-                          </div>
-                        )}
+                        <div className={`space-y-2 pt-1 ${showAnswerKey ? (printTeacherCopy ? "hidden" : "hidden print:block") : (printTeacherCopy ? "print:hidden" : "")}`}>
+                          <div className="border-b border-dashed border-amber-300 h-4"></div>
+                          <div className="border-b border-dashed border-amber-300 h-4"></div>
+                        </div>
                       </div>
                     </div>
                   </div>
