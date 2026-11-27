@@ -128,8 +128,16 @@ export function getDefaultBlueprint(
       if (blueprint["shortQuestions"]) { blueprint["shortQuestions"].enabled = true; blueprint["shortQuestions"].count = 5; blueprint["shortQuestions"].marksPerQuestion = 2; } // 10
       if (blueprint["poemCompletion"]) { blueprint["poemCompletion"].enabled = true; blueprint["poemCompletion"].count = 1; blueprint["poemCompletion"].marksPerQuestion = 5; } // 5
       if (blueprint["broadQuestions"]) { blueprint["broadQuestions"].enabled = true; blueprint["broadQuestions"].count = 2; blueprint["broadQuestions"].marksPerQuestion = 5; } // 10
-    } else if (subjectKey === "bgs" || subjectKey === "science") {
-      // প্রাথমিক বিজ্ঞান ও বাংলাদেশ ও বিশ্বপরিচয় (৩য়–৫ম শ্রেণি) বার্ষিক পরীক্ষা: ১০০ নম্বর
+    } else if (
+      subjectKey === "bgs" ||
+      subjectKey === "science" ||
+      subjectKey === "religion" ||
+      subjectKey === "islamic" ||
+      subjectKey === "hindu" ||
+      subjectKey === "buddhist" ||
+      subjectKey === "christian"
+    ) {
+      // প্রাথমিক বিজ্ঞান, বাংলাদেশ ও বিশ্বপরিচয় ও ধর্ম শিক্ষা (৩য়–৫ম শ্রেণি) বার্ষিক পরীক্ষা: ১০০ নম্বর
       if (blueprint["mcq"]) { blueprint["mcq"].enabled = true; blueprint["mcq"].count = 10; blueprint["mcq"].marksPerQuestion = 1; } // 10
       if (blueprint["fillInTheBlanks"]) { blueprint["fillInTheBlanks"].enabled = true; blueprint["fillInTheBlanks"].count = 10; blueprint["fillInTheBlanks"].marksPerQuestion = 1; } // 10
       if (blueprint["trueFalse"]) { blueprint["trueFalse"].enabled = true; blueprint["trueFalse"].count = 10; blueprint["trueFalse"].marksPerQuestion = 1; } // 10
