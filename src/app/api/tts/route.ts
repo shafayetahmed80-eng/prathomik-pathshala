@@ -1,5 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { MsEdgeTTS, OUTPUT_FORMAT } from "msedge-tts";
+import {
+  computeStaticCacheHash,
+  getStaticCacheCount,
+  readStaticCacheEntry,
+  synthesizeAzureRestTts,
+  synthesizeGeminiTts,
+  type TtsProviderId,
+} from "@/utils/ttsProviders";
 
 // Ensure ws library uses pure JavaScript masking to prevent native bufferutil issues
 if (!process.env.WS_NO_BUFFER_UTIL) {
@@ -17,10 +25,10 @@ interface CachedAudioEntry {
   contentType: string;
   words: WordTiming[];
   durationMs: number;
-  provider: "edge";
+  provider: Exclude<TtsProviderId, "google-fallback">;
 }
 
-// In-memory LRU cache strictly for verified Edge Neural synthesis (never caches fallback)
+// In-memory LRU cache strictly for verified Neural/Static/Studio synthesis (never caches Google fallback)
 const audioCache = new Map<string, CachedAudioEntry>();
 const MAX_CACHE_ENTRIES = 600;
 
@@ -289,14 +297,24 @@ function buildSuccessResponse(
     contentType: string;
     words: WordTiming[];
     durationMs: number;
-    provider: "edge" | "google-fallback";
+    provider: TtsProviderId;
   },
-  format: string
+  format: string,
+  fallbackReason?: string
 ) {
-  const isEdge = entry.provider === "edge";
-  const cacheHeader = isEdge
+  const isCacheable = entry.provider !== "google-fallback";
+  const cacheHeader = isCacheable
     ? "public, max-age=604800, s-maxage=604800, immutable"
     : "no-store, max-age=0";
+
+  const extraHeaders: Record<string, string> = {
+    "Cache-Control": cacheHeader,
+    "X-TTS-Provider": entry.provider,
+    Vary: "x-tts-provider",
+  };
+  if (fallbackReason) {
+    extraHeaders["X-TTS-Fallback-Reason"] = fallbackReason.slice(0, 120);
+  }
 
   if (format === "bundle") {
     const base64 = Buffer.from(entry.buffer).toString("base64");
@@ -310,10 +328,7 @@ function buildSuccessResponse(
       },
       {
         status: 200,
-        headers: {
-          "Cache-Control": cacheHeader,
-          "X-TTS-Provider": entry.provider,
-        },
+        headers: extraHeaders,
       }
     );
   }
@@ -322,15 +337,25 @@ function buildSuccessResponse(
     status: 200,
     headers: {
       "Content-Type": entry.contentType,
-      "Cache-Control": cacheHeader,
       "Accept-Ranges": "bytes",
-      "X-TTS-Provider": entry.provider,
+      ...extraHeaders,
     },
   });
 }
 
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
+
+  // Capabilities probe for UI Studio Engine selector (exposes boolean availability only, zero secrets)
+  if (searchParams.get("capabilities") === "1") {
+    const staticCacheCount = await getStaticCacheCount();
+    return NextResponse.json({
+      hasServerAzure: Boolean(process.env.AZURE_SPEECH_KEY && process.env.AZURE_SPEECH_REGION),
+      hasServerGemini: Boolean(process.env.GEMINI_TTS_API_KEY || process.env.GEMINI_API_KEY),
+      staticCacheCount,
+    });
+  }
+
   const text = searchParams.get("text")?.trim();
   const lang = searchParams.get("lang") || "bn-BD";
   const voice = searchParams.get("voice")?.toLowerCase() || "";
@@ -339,7 +364,20 @@ export async function GET(request: NextRequest) {
   const reqPitchDelta = searchParams.get("pitchDelta");
   const reqRateDelta = searchParams.get("rateDelta");
   const reqVolume = searchParams.get("volume");
+  const mood = searchParams.get("mood") || "melody";
   const format = searchParams.get("format") === "bundle" ? "bundle" : "audio";
+
+  const requestedProvider = (
+    request.headers.get("x-tts-provider") ||
+    searchParams.get("tier") ||
+    "auto"
+  )
+    .trim()
+    .toLowerCase();
+
+  const headerGeminiKey = request.headers.get("x-gemini-api-key")?.trim() || "";
+  const headerAzureKey = request.headers.get("x-azure-speech-key")?.trim() || "";
+  const headerAzureRegion = request.headers.get("x-azure-speech-region")?.trim() || "";
 
   if (!text) {
     return NextResponse.json({ error: "Missing text parameter" }, { status: 400 });
@@ -373,7 +411,6 @@ export async function GET(request: NextRequest) {
   const basePitchHz = persona ? persona.basePitchHz : isBengali ? 2 : 0;
   const baseRatePct = persona ? persona.baseRatePct : isBengali ? -4 : -2;
 
-  // Compose pitch: pitchDelta adds onto the persona's voice character; explicit pitch overrides if provided
   const pitchDelta = parseDeltaNumber(reqPitchDelta, -15, 15);
   let pitch: string;
   if (pitchDelta !== null) {
@@ -387,31 +424,133 @@ export async function GET(request: NextRequest) {
     pitch = formatSignedHz(basePitchHz);
   }
 
-  // Compose rate: rateDelta shifts speaker tempo while preserving persona's natural baseline speed
   const rateDelta = parseDeltaNumber(reqRateDelta, -30, 35);
-  let rate: string;
+  let rateNum: number;
   if (rateDelta !== null) {
-    rate = formatSignedPercent(baseRatePct + rateDelta);
+    rateNum = Math.max(-45, Math.min(45, Math.round(baseRatePct + rateDelta)));
   } else if (reqRate && reqRate !== "+0%" && /^[+-]?\d{1,2}%$/.test(reqRate.trim())) {
-    rate = formatSignedPercent(parseInt(reqRate.trim(), 10));
+    rateNum = Math.max(-45, Math.min(45, parseInt(reqRate.trim(), 10)));
   } else {
-    rate = formatSignedPercent(baseRatePct);
+    rateNum = Math.max(-45, Math.min(45, Math.round(baseRatePct)));
   }
+  const rate = formatSignedPercent(rateNum);
 
   const volDelta = parseDeltaNumber(reqVolume, -35, 25);
   const volume = volDelta !== null ? formatSignedPercent(volDelta, -35, 25) : "+0%";
 
-  const cacheKey = `${edgeVoice}:${pitch}:${rate}:${volume}:${cleanText}`;
+  // Resolve active Tier-2 credentials securely (explicit client BYOK header or server env)
+  const effectiveAzureKey = headerAzureKey || process.env.AZURE_SPEECH_KEY || "";
+  const effectiveAzureRegion = headerAzureRegion || process.env.AZURE_SPEECH_REGION || "eastus";
+  const effectiveGeminiKey =
+    headerGeminiKey ||
+    process.env.GEMINI_TTS_API_KEY ||
+    (requestedProvider === "gemini" ? process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || "" : "");
 
-  // 1. Check in-memory cache first (0ms latency)
+  const targetTier: "azure" | "gemini" | "edge" =
+    requestedProvider === "azure" && effectiveAzureKey
+      ? "azure"
+      : requestedProvider === "gemini" && effectiveGeminiKey
+      ? "gemini"
+      : requestedProvider === "auto" && process.env.AZURE_SPEECH_KEY && process.env.AZURE_SPEECH_REGION
+      ? "azure"
+      : requestedProvider === "auto" && process.env.GEMINI_TTS_API_KEY
+      ? "gemini"
+      : "edge";
+
+  const cacheKey = `${targetTier}:${edgeVoice}:${pitch}:${rate}:${volume}:${mood}:${cleanText}`;
+
+  // 0. Check in-memory LRU cache (0ms latency)
   const cached = audioCache.get(cacheKey);
   if (cached) {
     return buildSuccessResponse(cached, format);
   }
 
+  // 0b. Check static pre-generated asset bundle on disk (public/audio/tts-cache/<sha256>.json)
+  const staticHash = computeStaticCacheHash({
+    voice: edgeVoice,
+    pitch,
+    rate,
+    volume,
+    cleanText,
+  });
+  const staticHit = await readStaticCacheEntry(staticHash, requestedProvider);
+  if (staticHit) {
+    const staticEntry: CachedAudioEntry = {
+      buffer: new Uint8Array(Buffer.from(staticHit.audioBase64, "base64")),
+      contentType: staticHit.contentType,
+      words: staticHit.words,
+      durationMs: staticHit.durationMs,
+      provider: "static-cache",
+    };
+    storeInCache(cacheKey, staticEntry);
+    return buildSuccessResponse(staticEntry, format);
+  }
+
+  let tierFallbackReason: string | undefined;
+
+  // 1. Tier-2 Pro Studio Provider (Official Azure Speech SSML or Gemini Audio TTS)
+  if (targetTier === "azure" && effectiveAzureKey) {
+    try {
+      const { buffer, contentType } = await synthesizeAzureRestTts({
+        text: cleanText,
+        edgeVoice,
+        locale: isBengali ? (edgeVoice.startsWith("bn-IN") ? "bn-IN" : "bn-BD") : lang,
+        pitch,
+        rate,
+        volume,
+        mood,
+        apiKey: effectiveAzureKey,
+        region: effectiveAzureRegion,
+      });
+
+      if (buffer.length > 500) {
+        const entry: CachedAudioEntry = {
+          buffer: new Uint8Array(buffer),
+          contentType,
+          words: [],
+          durationMs: Math.round(buffer.length / 12), // 96kbps MP3 ~ 12 bytes/ms
+          provider: "azure",
+        };
+        storeInCache(cacheKey, entry);
+        return buildSuccessResponse(entry, format);
+      }
+    } catch (err) {
+      tierFallbackReason = err instanceof Error ? err.message : "azure-failed";
+      console.warn("[TTS API] Tier-2 Azure Speech failed, falling back to Edge Neural:", tierFallbackReason);
+    }
+  } else if (targetTier === "gemini" && effectiveGeminiKey) {
+    try {
+      const { buffer, contentType, durationMs } = await synthesizeGeminiTts({
+        text: cleanText,
+        voiceId: voice || (isBengali ? "didimoni" : "buddy"),
+        lang,
+        mood,
+        ratePct: rateNum,
+        apiKey: effectiveGeminiKey,
+      });
+
+      if (buffer.length > 500) {
+        const entry: CachedAudioEntry = {
+          buffer: new Uint8Array(buffer),
+          contentType,
+          words: [],
+          durationMs,
+          provider: "gemini",
+        };
+        storeInCache(cacheKey, entry);
+        return buildSuccessResponse(entry, format);
+      }
+    } catch (err) {
+      tierFallbackReason = err instanceof Error ? err.message : "gemini-failed";
+      console.warn("[TTS API] Tier-2 Gemini TTS failed, falling back to Edge Neural:", tierFallbackReason);
+    }
+  } else if (requestedProvider === "azure" || requestedProvider === "gemini") {
+    tierFallbackReason = `missing-${requestedProvider}-key`;
+  }
+
   const isCircuitOpen = Date.now() < circuitOpenUntil;
 
-  // 2. Try Microsoft Edge Neural Voice (if circuit is closed)
+  // 2. Primary Zero-Cost Engine: Microsoft Edge Neural Voice (if circuit is closed)
   if (!isCircuitOpen) {
     try {
       const { buffer, words, durationMs } = await synthesizeEdgeTts(cleanText, edgeVoice, {
@@ -430,7 +569,7 @@ export async function GET(request: NextRequest) {
           provider: "edge",
         };
         storeInCache(cacheKey, entry);
-        return buildSuccessResponse(entry, format);
+        return buildSuccessResponse(entry, format, tierFallbackReason);
       }
     } catch (err) {
       console.error("[TTS API] Edge Neural TTS failed for voice", edgeVoice, "reason:", err);

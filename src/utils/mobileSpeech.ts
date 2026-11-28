@@ -47,16 +47,27 @@ export interface ServerWordTiming {
   durationMs: number;
 }
 
+export type TtsTierMode = "auto" | "edge" | "gemini" | "azure";
+
+export interface TtsProviderConfig {
+  tierMode: TtsTierMode;
+  geminiApiKey?: string;
+  azureSpeechKey?: string;
+  azureSpeechRegion?: string;
+}
+
 export interface DecodedExpressiveBundle {
   audioBuffer: AudioBuffer | null;
   blobUrl: string;
   words: ServerWordTiming[];
   durationMs: number;
   provider: string;
+  fallbackReason?: string;
 }
 
 export interface ExpressivePlaybackCallbacks {
   onStart?: (durationMs?: number) => void;
+  onProviderResolved?: (provider: string, fallbackReason?: string) => void;
   onWordHighlight?: (lineIndex: number, wordIndex: number) => void;
   onEnd?: () => void;
   onError?: () => void;
@@ -102,6 +113,69 @@ const inFlightBundleFetches = new Map<string, Promise<DecodedExpressiveBundle>>(
 // Bumped to v4 so any legacy Google-fallback poisoned cache entries are ignored cleanly
 const AUDIO_CACHE_NAME = "pp-rhymes-audio-v4";
 const BUNDLE_CACHE_NAME = "pp-rhymes-bundle-v4";
+
+let runtimeTierConfig: TtsProviderConfig | null = null;
+let lastResolvedProvider = "edge";
+
+export function getLastResolvedProvider(): string {
+  return lastResolvedProvider;
+}
+
+export function getTtsProviderConfig(): TtsProviderConfig {
+  if (runtimeTierConfig) return runtimeTierConfig;
+  if (typeof window === "undefined") return { tierMode: "auto" };
+
+  try {
+    const rawMode = localStorage.getItem("pp_tts_tier_mode");
+    const tierMode: TtsTierMode =
+      rawMode === "edge" || rawMode === "gemini" || rawMode === "azure" ? rawMode : "auto";
+    const geminiApiKey =
+      localStorage.getItem("pp_tts_gemini_key") ||
+      localStorage.getItem("prathomik_gemini_api_key") ||
+      "";
+    const azureSpeechKey = localStorage.getItem("pp_tts_azure_key") || "";
+    const azureSpeechRegion = localStorage.getItem("pp_tts_azure_region") || "eastus";
+    return { tierMode, geminiApiKey, azureSpeechKey, azureSpeechRegion };
+  } catch {
+    return { tierMode: "auto" };
+  }
+}
+
+export function setTtsProviderConfig(config: TtsProviderConfig) {
+  runtimeTierConfig = config;
+  decodedBundleMap.clear();
+  preloadedSrcMap.clear();
+
+  if (typeof window === "undefined") return;
+  try {
+    localStorage.setItem("pp_tts_tier_mode", config.tierMode);
+    if (config.geminiApiKey !== undefined) {
+      localStorage.setItem("pp_tts_gemini_key", config.geminiApiKey.trim());
+    }
+    if (config.azureSpeechKey !== undefined) {
+      localStorage.setItem("pp_tts_azure_key", config.azureSpeechKey.trim());
+    }
+    if (config.azureSpeechRegion !== undefined) {
+      localStorage.setItem("pp_tts_azure_region", config.azureSpeechRegion.trim() || "eastus");
+    }
+  } catch {}
+}
+
+function buildTtsRequestHeaders(): Record<string, string> {
+  const cfg = getTtsProviderConfig();
+  const headers: Record<string, string> = {
+    "x-tts-provider": cfg.tierMode,
+  };
+  // Pass optional BYOK credentials strictly in request headers (never in URLs)
+  if (cfg.tierMode === "gemini" && cfg.geminiApiKey?.trim()) {
+    headers["x-gemini-api-key"] = cfg.geminiApiKey.trim();
+  }
+  if (cfg.tierMode === "azure" && cfg.azureSpeechKey?.trim()) {
+    headers["x-azure-speech-key"] = cfg.azureSpeechKey.trim();
+    headers["x-azure-speech-region"] = cfg.azureSpeechRegion?.trim() || "eastus";
+  }
+  return headers;
+}
 
 export function isMobileBrowser(): boolean {
   if (typeof navigator === "undefined") return false;
@@ -211,10 +285,11 @@ async function resolveAudioSource(audioUrl: string): Promise<string> {
         }
       }
 
-      const res = await fetch(audioUrl);
+      const res = await fetch(audioUrl, { headers: buildTtsRequestHeaders() });
       if (!res.ok) return audioUrl;
 
-      const provider = res.headers.get("X-TTS-Provider");
+      const provider = res.headers.get("X-TTS-Provider") || "edge";
+      lastResolvedProvider = provider;
       if (cache && provider !== "google-fallback") {
         cache.put(audioUrl, res.clone()).catch(() => {});
       }
@@ -270,10 +345,13 @@ export function getTtsAudioUrl(text: string, options?: SafeSpeakOptions): string
     options?.volumePct !== undefined
       ? `&volume=${encodeURIComponent(`${options.volumePct >= 0 ? "+" : ""}${Math.round(options.volumePct)}%`)}`
       : "";
+  const cfg = getTtsProviderConfig();
+  const tierTag =
+    cfg.tierMode !== "auto" ? `&tier=${encodeURIComponent(cfg.tierMode)}` : "";
 
   return `/api/tts?text=${encodeURIComponent(text.trim())}&lang=${encodeURIComponent(
     targetLang
-  )}${voiceQuery}${rateQuery}${pitchQuery}${volumeQuery}`;
+  )}${voiceQuery}${rateQuery}${pitchQuery}${volumeQuery}${tierTag}`;
 }
 
 export function getExpressiveBundleUrl(segment: ExpressiveSegment): string {
@@ -284,7 +362,8 @@ export function getExpressiveBundleUrl(segment: ExpressiveSegment): string {
     rateDeltaPct: segment.rateDeltaPct,
     volumePct: segment.volumePct,
   });
-  return `${base}&format=bundle`;
+  const moodTag = segment.mood ? `&mood=${encodeURIComponent(segment.mood)}` : "";
+  return `${base}${moodTag}&format=bundle`;
 }
 
 function base64ToUint8Array(base64: string): Uint8Array {
@@ -319,7 +398,7 @@ async function fetchExpressiveBundle(segment: ExpressiveSegment): Promise<Decode
       }
 
       if (!res) {
-        res = await fetch(url);
+        res = await fetch(url, { headers: buildTtsRequestHeaders() });
         if (!res.ok) {
           throw new Error(`TTS bundle HTTP ${res.status}`);
         }
@@ -327,6 +406,9 @@ async function fetchExpressiveBundle(segment: ExpressiveSegment): Promise<Decode
           cache.put(url, res.clone()).catch(() => {});
         }
       }
+
+      const headerProvider = res.headers.get("X-TTS-Provider");
+      const fallbackReason = res.headers.get("X-TTS-Fallback-Reason") || undefined;
 
       const data = (await res.json()) as {
         audioBase64: string;
@@ -358,12 +440,16 @@ async function fetchExpressiveBundle(segment: ExpressiveSegment): Promise<Decode
         ? Math.round(audioBuffer.duration * 1000)
         : data.durationMs || 1500;
 
+      const resolvedProvider = headerProvider || data.provider || "edge";
+      lastResolvedProvider = resolvedProvider;
+
       const bundle: DecodedExpressiveBundle = {
         audioBuffer,
         blobUrl,
         words: Array.isArray(data.words) ? data.words : [],
         durationMs: realDurationMs,
-        provider: data.provider || "edge",
+        provider: resolvedProvider,
+        fallbackReason,
       };
 
       if (bundle.provider !== "google-fallback") {
@@ -685,6 +771,7 @@ export function playExpressiveSegment(
   fetchExpressiveBundle(segment)
     .then((bundle) => {
       if (activeRequestId !== currentReqId) return;
+      callbacks.onProviderResolved?.(bundle.provider, bundle.fallbackReason);
 
       const startedWebAudio = startBufferSegmentPlayback(
         segment,

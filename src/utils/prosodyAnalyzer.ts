@@ -19,6 +19,7 @@ export interface ExpressiveSegment {
   text: string;
   voice: string;
   lang: string;
+  mood?: BgmMood;
   pitchDeltaHz: number;
   rateDeltaPct: number;
   volumePct: number;
@@ -503,6 +504,7 @@ function splitLineIntoSubSegments(
       text: cleanSpeechText,
       voice,
       lang,
+      mood,
       pitchDeltaHz: piece.isIntroLabel ? -1 : prosody.pitchDeltaHz,
       rateDeltaPct: prosody.rateDeltaPct,
       volumePct: piece.isIntroLabel ? -4 : prosody.volumePct,
@@ -645,6 +647,7 @@ export function buildExpressiveSequence(
           text: combinedText,
           voice,
           lang: item.language,
+          mood,
           pitchDeltaHz: prosody.pitchDeltaHz,
           rateDeltaPct: prosody.rateDeltaPct,
           volumePct: prosody.volumePct,

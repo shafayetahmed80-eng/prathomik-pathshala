@@ -20,7 +20,8 @@ import {
   Search,
   X,
   ChevronLeft,
-  ChevronRight
+  ChevronRight,
+  Sliders
 } from "lucide-react";
 import confetti from "canvas-confetti";
 import { RHYMES_STORIES_DATA, AudioRhymeStory } from "@/data/rhymesData";
@@ -32,6 +33,9 @@ import {
   pauseSpeech,
   resumeSpeech,
   unlockMobileAudio,
+  getTtsProviderConfig,
+  setTtsProviderConfig,
+  type TtsTierMode,
 } from "@/utils/mobileSpeech";
 import {
   buildExpressiveSequence,
@@ -217,6 +221,19 @@ export default function AudioRhymesCorner() {
   const [selectedMood, setSelectedMood] = useState<BgmMood>("melody");
   const [playbackSpeed, setPlaybackSpeed] = useState<number>(1.0);
   const [isBgmEnabled, setIsBgmEnabled] = useState<boolean>(true);
+
+  // 🌟 Tier-2 Pro Studio Engine & Static Cache Settings
+  const [showVoiceEnginePanel, setShowVoiceEnginePanel] = useState<boolean>(false);
+  const [ttsTierMode, setTtsTierMode] = useState<TtsTierMode>("auto");
+  const [geminiTtsKey, setGeminiTtsKey] = useState<string>("");
+  const [azureSpeechKey, setAzureSpeechKey] = useState<string>("");
+  const [azureSpeechRegion, setAzureSpeechRegion] = useState<string>("eastus");
+  const [activeProviderBadge, setActiveProviderBadge] = useState<string>("edge");
+  const [serverCapabilities, setServerCapabilities] = useState<{
+    hasServerAzure: boolean;
+    hasServerGemini: boolean;
+    staticCacheCount: number;
+  }>({ hasServerAzure: false, hasServerGemini: false, staticCacheCount: 0 });
 
   // 🌟 Feature 3: Listen & Repeat Practice Mode State
   const [isRepeatMode, setIsRepeatMode] = useState<boolean>(false);
@@ -435,6 +452,11 @@ export default function AudioRhymesCorner() {
         if (savedPersona && VOICE_PERSONAS.some((p) => p.id === savedPersona)) {
           setSelectedPersona(initPersona);
         }
+        const cfg = getTtsProviderConfig();
+        setTtsTierMode(cfg.tierMode);
+        setGeminiTtsKey(cfg.geminiApiKey || "");
+        setAzureSpeechKey(cfg.azureSpeechKey || "");
+        setAzureSpeechRegion(cfg.azureSpeechRegion || "eastus");
         if (savedEcho === "studio" || savedEcho === "hall" || savedEcho === "off") {
           setEchoPreset(savedEcho);
           studioAcoustics.setPreset(savedEcho);
@@ -466,6 +488,13 @@ export default function AudioRhymesCorner() {
       });
       if (seq[0]) preloadExpressiveSegment(seq[0]);
     }
+
+    fetch("/api/tts?capabilities=1")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((caps) => {
+        if (caps) setServerCapabilities(caps);
+      })
+      .catch(() => {});
 
     return () => {
       stopAudio();
@@ -720,6 +749,11 @@ export default function AudioRhymesCorner() {
     }
 
     playExpressiveSegment(seg, {
+      onProviderResolved: (provider) => {
+        if (playbackTokenRef.current === token) {
+          setActiveProviderBadge(provider);
+        }
+      },
       onWordHighlight: (lineIdx, wordIdx) => {
         if (playbackTokenRef.current !== token) return;
         setCurrentLineIndex(lineIdx);
@@ -1257,7 +1291,163 @@ export default function AudioRhymesCorner() {
           >
             শোনো ও বলো: {isRepeatMode ? "চালু" : "বন্ধ"}
           </Button>
+
+          {/* 🎛️ Pro Studio / Tier-2 Engine Selector Toggle */}
+          <Button
+            variant={showVoiceEnginePanel || ttsTierMode !== "auto" ? "primary" : "secondary"}
+            size="sm"
+            leftIcon={<Sliders className="w-3.5 h-3.5" />}
+            onClick={() => setShowVoiceEnginePanel(!showVoiceEnginePanel)}
+            aria-expanded={showVoiceEnginePanel}
+            title="ঐচ্ছিক Pro ভয়েস ইঞ্জিন (Gemini / Azure SSML) ও স্ট্যাটিক ক্যাশ সেটিংস"
+          >
+            ইঞ্জিন:{" "}
+            {ttsTierMode === "gemini"
+              ? "Gemini Pro"
+              : ttsTierMode === "azure"
+              ? "Azure SSML"
+              : "ফ্রি স্টুডিও"}
+          </Button>
         </div>
+
+        {/* Collapsible Tier-2 Studio Voice Engine (BYOK + Static Cache Info) */}
+        {showVoiceEnginePanel && (
+          <div className="pt-3 border-t border-slate-200/80 space-y-2.5 text-left">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="text-xs font-bold text-slate-700">
+                🎙️ ভয়েস ইঞ্জিন নির্বাচন (Tier-2 স্টুডিও ও স্ট্যাটিক ক্যাশ)
+              </div>
+              <div className="flex items-center gap-1.5 flex-wrap">
+                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#EEF8F3] text-[#00563F] border border-[#CBE5D8]">
+                  সক্রিয়:{" "}
+                  {activeProviderBadge === "gemini"
+                    ? "Gemini Audio"
+                    : activeProviderBadge === "azure"
+                    ? "Azure SSML"
+                    : activeProviderBadge === "static-cache"
+                    ? "অফলাইন স্ট্যাটিক ক্যাশ"
+                    : activeProviderBadge === "google-fallback"
+                    ? "ব্যাকআপ TTS"
+                    : "Edge Neural"}
+                </span>
+                {serverCapabilities.staticCacheCount > 0 && (
+                  <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
+                    স্ট্যাটিক ক্যাশ: {serverCapabilities.staticCacheCount} ফ্রেজ
+                  </span>
+                )}
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              {(
+                [
+                  { id: "auto", label: "অটো / ফ্রি Edge Neural (ডিফল্ট)" },
+                  { id: "gemini", label: "Gemini Audio TTS (BYOK)" },
+                  { id: "azure", label: "Azure Speech SSML (BYOK)" },
+                ] as const
+              ).map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => {
+                    stopAudio();
+                    setTtsTierMode(opt.id);
+                    setTtsProviderConfig({
+                      tierMode: opt.id,
+                      geminiApiKey: geminiTtsKey,
+                      azureSpeechKey,
+                      azureSpeechRegion,
+                    });
+                  }}
+                  aria-pressed={ttsTierMode === opt.id}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
+                    ttsTierMode === opt.id
+                      ? "bg-[#006A4E] text-white border-[#006A4E]"
+                      : "bg-white text-slate-700 border-slate-200 hover:border-[#006A4E]"
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+
+            {ttsTierMode === "gemini" && (
+              <div className="flex flex-col sm:flex-row sm:items-center gap-2 bg-white p-2.5 rounded-xl border border-slate-200">
+                <label htmlFor="gemini-tts-key" className="text-[11px] font-bold text-slate-700 shrink-0">
+                  Gemini API Key:
+                </label>
+                <input
+                  id="gemini-tts-key"
+                  type="password"
+                  value={geminiTtsKey}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    setGeminiTtsKey(val);
+                    setTtsProviderConfig({
+                      tierMode: "gemini",
+                      geminiApiKey: val,
+                      azureSpeechKey,
+                      azureSpeechRegion,
+                    });
+                  }}
+                  placeholder={
+                    serverCapabilities.hasServerGemini
+                      ? "সার্ভার কী সক্রিয় (ঐচ্ছিক নিজস্ব কী লিখুন)"
+                      : "AIza... (ব্রাউজারে সংরক্ষিত থাকবে)"
+                  }
+                  className="flex-1 text-xs px-2.5 py-1.5 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#006A4E]"
+                />
+              </div>
+            )}
+
+            {ttsTierMode === "azure" && (
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 bg-white p-2.5 rounded-xl border border-slate-200">
+                <input
+                  type="password"
+                  value={azureSpeechKey}
+                  aria-label="Azure Speech Key"
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    setAzureSpeechKey(val);
+                    setTtsProviderConfig({
+                      tierMode: "azure",
+                      geminiApiKey: geminiTtsKey,
+                      azureSpeechKey: val,
+                      azureSpeechRegion,
+                    });
+                  }}
+                  placeholder={
+                    serverCapabilities.hasServerAzure
+                      ? "সার্ভার কী সক্রিয় (ঐচ্ছিক)"
+                      : "Azure Speech Key"
+                  }
+                  className="sm:col-span-2 text-xs px-2.5 py-1.5 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#006A4E]"
+                />
+                <input
+                  type="text"
+                  value={azureSpeechRegion}
+                  aria-label="Azure Speech Region"
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    setAzureSpeechRegion(val);
+                    setTtsProviderConfig({
+                      tierMode: "azure",
+                      geminiApiKey: geminiTtsKey,
+                      azureSpeechKey,
+                      azureSpeechRegion: val,
+                    });
+                  }}
+                  placeholder="Region (যেমন eastus)"
+                  className="text-xs px-2.5 py-1.5 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#006A4E]"
+                />
+              </div>
+            )}
+
+            <p className="text-[11px] text-slate-500">
+              টিপস: Pro কী না থাকলেও অথবা কোটা শেষ হলেও স্বয়ংক্রিয়ভাবে ফ্রি Edge Neural ভয়েস দিয়েই আবৃত্তি চলবে।
+            </p>
+          </div>
+        )}
       </div>
 
       {/* 🎭 Interactive Karaoke Audio Player Arena */}

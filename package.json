@@ -7,7 +7,8 @@
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint",
-    "optimize:pdfs": "node scripts/batch-optimize.mjs"
+    "optimize:pdfs": "node scripts/batch-optimize.mjs",
+    "tts:prewarm": "node scripts/pregenerate-rhymes-audio.mjs"
   },
   "dependencies": {
     "canvas-confetti": "^1.9.4",
