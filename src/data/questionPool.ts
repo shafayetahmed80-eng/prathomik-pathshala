@@ -201,11 +201,67 @@ export function generateDynamicMathProblems(
         });
       }
     } else if (classId === "class-2") {
-      if (isGeometry) {
+      if (singleChapterId === "c2-m-u4" || isGeometry) {
         problems.push({
           id: `math-dyn-c2-geo-${Date.now()}-${i}`,
-          question: `স্কেলের সাহায্যে একটি ৫ সেন্টিমিটার দৈর্ঘ্যের সরলরেখা আঁকো এবং সরলরেখা ও বক্ররেখার ১টি পার্থক্য লেখো।`,
-          answer: `সোজা দাগকে সরলরেখা বলে এবং বাঁকা দাগকে বক্ররেখা বলে। স্কেল দিয়ে সোজা ৫ সেমি রেখা আঁকা হয়েছে।`,
+          ...(singleChapterId ? { chapterId: singleChapterId } : {}),
+          question: `তিনকোনা আকৃতি (ত্রিভুজ) ও চারকোনা আকৃতি (চতুর্ভুজ)-এর প্রতিটি থেকে ২টি করে বাস্তব বস্তুর নাম লেখো এবং এ দুটি আকৃতির ১টি পার্থক্য উল্লেখ করো।`,
+          answer: `তিনকোনা আকৃতি: সমুচা ও প্রিজম। চারকোনা আকৃতি: বই ও ম্যাচের বাক্স। পার্থক্য: তিনকোনা আকৃতির ৩টি কোণা ও ৩টি বাহু থাকে, কিন্তু চারকোনা আকৃতির ৪টি কোণা ও ৪টি বাহু থাকে।`,
+          marks: broadMark
+        });
+      } else if (singleChapterId === "c2-m-u6") {
+        const haveMoney = pickRandom([100, 150, 200]);
+        const costMoney = randInt(45, 90);
+        const changeMoney = haveMoney - costMoney;
+        problems.push({
+          id: `math-dyn-c2-money-${Date.now()}-${i}`,
+          ...(singleChapterId ? { chapterId: singleChapterId } : {}),
+          question: `${bnPossessive(name1)} কাছে ${toBnDigits(haveMoney)} টাকার নোট ছিল। সে দোকান থেকে ${toBnDigits(costMoney)} টাকার একটি ${item} কিনল। দোকানদার তাকে আর কত টাকা ফেরত দেবেন?`,
+          answer: `মোট টাকা = ${toBnDigits(haveMoney)} টাকা। খরচ = ${toBnDigits(costMoney)} টাকা। ফেরত টাকা = ${toBnDigits(haveMoney)} - ${toBnDigits(costMoney)} = ${toBnDigits(changeMoney)} টাকা।`,
+          marks: broadMark
+        });
+      } else if (singleChapterId === "c2-m-u5") {
+        const weeks = randInt(2, 4);
+        const days = weeks * 7;
+        problems.push({
+          id: `math-dyn-c2-meas-${Date.now()}-${i}`,
+          ...(singleChapterId ? { chapterId: singleChapterId } : {}),
+          question: `১ সপ্তাহে ৭ দিন হলে ${toBnDigits(weeks)} সপ্তাহে মোট কত দিন হবে? গাণিতিক বাক্য লিখে সমাধান করো।`,
+          answer: `গাণিতিক বাক্য: ৭ × ${toBnDigits(weeks)} = ${toBnDigits(days)}। অতএব, ${toBnDigits(weeks)} সপ্তাহে মোট ${toBnDigits(days)} দিন হবে।`,
+          marks: broadMark
+        });
+      } else if (singleChapterId === "c2-m-u3") {
+        const groups = randInt(3, 8);
+        const perGroup = randInt(4, 9);
+        const prod = groups * perGroup;
+        problems.push({
+          id: `math-dyn-c2-mul-${Date.now()}-${i}`,
+          ...(singleChapterId ? { chapterId: singleChapterId } : {}),
+          question: `${toBnDigits(groups)}টি ঝুড়ির প্রতিটিতে ${toBnDigits(perGroup)}টি করে ${fruit} রাখা হয়েছে। সবগুলো ঝুড়িতে একত্রে কতটি ${fruit} আছে?`,
+          answer: `গাণিতিক বাক্য: ${toBnDigits(perGroup)} × ${toBnDigits(groups)} = ${toBnDigits(prod)}। অতএব, একত্রে ${toBnDigits(prod)}টি ${fruit} আছে।`,
+          marks: broadMark
+        });
+      } else if (singleChapterId === "c2-m-u7") {
+        const c1 = randInt(4, 9);
+        const c2 = randInt(3, 7);
+        const tot = c1 + c2;
+        problems.push({
+          id: `math-dyn-c2-data-${Date.now()}-${i}`,
+          ...(singleChapterId ? { chapterId: singleChapterId } : {}),
+          question: `ট্যালি চিহ্নের তালিকা অনুযায়ী একটি ঝুড়িতে ${toBnDigits(c1)}টি ${fruit} ও অন্য ঝুড়িতে ${toBnDigits(c2)}টি ${item} আছে। দুটি মিলে মোট কতটি জিনিস হলো এবং ৫-এর ট্যালি কীভাবে দেওয়া হয়?`,
+          answer: `মোট জিনিস = ${toBnDigits(c1)} + ${toBnDigits(c2)} = ${toBnDigits(tot)}টি। ৪টি খাড়া দাগের ওপর ৫ম দাগটি আড়াআড়িভাবে টেনে ৫-এর ট্যালি দেওয়া হয়।`,
+          marks: broadMark
+        });
+      } else if (singleChapterId === "c2-m-u1") {
+        const s = randInt(2, 6);
+        const d = randInt(1, 9);
+        const e = randInt(1, 9);
+        const num = s * 100 + d * 10 + e;
+        problems.push({
+          id: `math-dyn-c2-num-${Date.now()}-${i}`,
+          ...(singleChapterId ? { chapterId: singleChapterId } : {}),
+          question: `${toBnDigits(s)} শতক, ${toBnDigits(d)} দশক ও ${toBnDigits(e)} একক মিলে গঠিত সংখ্যাটি অঙ্কে লেখো এবং এর প্রতিটি অঙ্কের স্থানীয় মান দেখাও।`,
+          answer: `সংখ্যাটি: ${toBnDigits(num)}। স্থানীয় মান: ${toBnDigits(e)} একক = ${toBnDigits(e)}, ${toBnDigits(d)} দশক = ${toBnDigits(d * 10)}, ${toBnDigits(s)} শতক = ${toBnDigits(s * 100)}।`,
           marks: broadMark
         });
       } else {
@@ -214,6 +270,7 @@ export function generateDynamicMathProblems(
         const remaining = startMoney - itemPrice;
         problems.push({
           id: `math-dyn-c2-${Date.now()}-${i}`,
+          ...(singleChapterId ? { chapterId: singleChapterId } : {}),
           question: `${bnPossessive(name1)} কাছে ${toBnDigits(startMoney)} টাকা ছিল। সে দোকান থেকে ${toBnDigits(itemPrice)} টাকার একটি ${item} কিনল। ${bnPossessive(name1)} কাছে আর কত টাকা অবশিষ্ট রইল?`,
           answer: `${bnPossessive(name1)} মোট টাকা = ${toBnDigits(startMoney)} টাকা। ${bnPossessive(item)} দাম = ${toBnDigits(itemPrice)} টাকা। অবশিষ্ট টাকা = ${toBnDigits(startMoney)} - ${toBnDigits(itemPrice)} = ${toBnDigits(remaining)} টাকা।`,
           marks: broadMark
@@ -17569,510 +17626,1670 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
   "class-2-math": {
     "mcq": [
       {
-        "id": "c2m-m1",
-        "chapterId": "c2-m-u1",
-        "lessonId": "c2-m-l1",
-        "question": "৭ দশক ৪ একক সমান কত?",
-        "options": [
-          "৪৭",
-          "৭৪",
-          "৭৭",
-          "৩৪"
-        ],
-        "answer": "৭৪",
-        "marks": 1
-      },
-      {
-        "id": "c2m-m2",
-        "chapterId": "c2-m-u1",
-        "lessonId": "c2-m-l2",
-        "question": "‘পঁচানব্বই’ সংখ্যাটিকে অঙ্কে লিখলে কত হবে?",
-        "options": [
-          "৮৫",
-          "৯৫",
-          "৭৫",
-          "৬৫"
-        ],
-        "answer": "৯৫",
-        "marks": 1
-      },
-      {
-        "id": "c2m-m3",
-        "chapterId": "c2-m-u1",
-        "lessonId": "c2-m-l3",
-        "question": "কোন ক্রমটি ছোট থেকে বড় সাজানো?",
-        "options": [
-          "২৫, ৩৫, ৪৫",
-          "৪৫, ৩৫, ২৫",
-          "৩৫, ২৫, ৪৫",
-          "৪৫, ২৫, ৩৫"
-        ],
-        "answer": "২৫, ৩৫, ৪৫",
-        "marks": 1
-      },
-      {
-        "id": "c2m-m4",
-        "chapterId": "c2-m-u1",
-        "lessonId": "c2-m-l4",
-        "question": "নিচের কোনটি জোড় সংখ্যা?",
-        "options": [
-          "১৫",
-          "১৭",
-          "১৮",
-          "১৯"
-        ],
-        "answer": "১৮",
-        "marks": 1
-      },
-      {
-        "id": "c2m-m5",
-        "chapterId": "c2-m-u1",
-        "lessonId": "c2-m-l4",
-        "question": "নিচের কোনটি বিজোড় সংখ্যা?",
-        "options": [
-          "২৪",
-          "২৬",
-          "২৮",
-          "২৯"
-        ],
-        "answer": "২৯",
-        "marks": 1
-      },
-      {
-        "id": "c2m-m6",
-        "chapterId": "c2-m-u1",
-        "lessonId": "c2-m-l5",
-        "question": "সপ্তম সংখ্যার সংক্ষিপ্ত রূপ কী?",
-        "options": [
-          "৭ম",
-          "৭র্থ",
-          "৭ষ্ঠ",
-          "৭ইন"
-        ],
-        "answer": "৭ম",
-        "marks": 1
-      },
-      {
-        "id": "c2m-m7",
-        "chapterId": "c2-m-u2",
-        "lessonId": "c2-m-l6",
-        "question": "২৫ + ৩৪ = কত?",
-        "options": [
-          "৫৯",
-          "৬৯",
-          "৪৯",
-          "৩৯"
-        ],
-        "answer": "৫৯",
-        "marks": 1
-      },
-      {
-        "id": "c2m-m8",
-        "chapterId": "c2-m-u2",
-        "lessonId": "c2-m-l7",
-        "question": "৩৮ + ২৪ = কত?",
-        "options": [
-          "৫২",
-          "৬২",
-          "৭২",
-          "৪২"
-        ],
-        "answer": "৬২",
-        "marks": 1
-      },
-      {
-        "id": "c2m-m9",
-        "chapterId": "c2-m-u2",
-        "lessonId": "c2-m-l8",
-        "question": "৭৫ - ৩২ = কত?",
-        "options": [
-          "৪৩",
-          "৫৩",
-          "৩৩",
-          "২৩"
-        ],
-        "answer": "৪৩",
-        "marks": 1
-      },
-      {
-        "id": "c2m-m10",
-        "chapterId": "c2-m-u2",
-        "lessonId": "c2-m-l9",
-        "question": "৫০ - ২৭ = কত?",
-        "options": [
-          "২৩",
-          "৩৩",
-          "১৩",
-          "১৭"
-        ],
-        "answer": "২৩",
-        "marks": 1
-      },
-      {
-        "id": "c2m-m11",
-        "chapterId": "c2-m-u3",
-        "lessonId": "c2-m-l10",
-        "question": "৫ × ৬ = কত?",
-        "options": [
-          "২৫",
-          "৩০",
-          "৩৫",
-          "৪০"
-        ],
-        "answer": "৩০",
-        "marks": 1
-      },
-      {
-        "id": "c2m-m12",
-        "chapterId": "c2-m-u3",
-        "lessonId": "c2-m-l11",
-        "question": "৮ × ৪ = কত?",
-        "options": [
-          "২৪",
-          "২৮",
-          "৩২",
-          "৩৬"
-        ],
-        "answer": "৩২",
-        "marks": 1
-      },
-      {
-        "id": "c2m-m14",
-        "chapterId": "c2-m-u6",
-        "lessonId": "c2-m-l13",
-        "question": "১ টাকা সমান কত পয়সা?",
-        "options": [
-          "১০ পয়সা",
-          "৫০ পয়সা",
-          "১০০ পয়সা",
-          "৫০০ পয়সা"
-        ],
-        "answer": "১০০ পয়সা",
-        "marks": 1
-      },
-      {
-        "id": "c2m-m15",
-        "chapterId": "c2-m-u5",
-        "lessonId": "c2-m-l14",
-        "question": "১ মিটার সমান কত সেন্টিমিটার?",
-        "options": [
-          "১০ সেমি",
-          "১০০ সেমি",
-          "১০০০ সেমি",
-          "৫০ সেমি"
-        ],
-        "answer": "১০০ সেমি",
-        "marks": 1
-      },
-      {
-        "id": "c2m-ex-m0",
+        "id": "c2m-u1-m1",
         "chapterId": "c2-m-u1",
         "lessonId": "c2-m-u1-l1",
-        "question": "৩ শতক, ৪ দশক ও ৭ একক মিলে সংখ্যাটি কত হয়?",
+        "question": "‘ছাব্বিশ’ ও ‘উনপঞ্চাশ’-এর অঙ্কে লেখা রূপ কোনটি?",
         "options": [
-          "৩৪৭",
-          "৩৭৪",
-          "৪৩৭",
-          "৭৪৩"
+          "২৬ ও ৪৯",
+          "৩৬ ও ৫৯",
+          "২৪ ও ৩৯",
+          "২৬ ও ৫৯"
         ],
-        "answer": "৩৪৭",
+        "answer": "২৬ ও ৪৯",
         "marks": 1
       },
       {
-        "id": "c2m-ex-m1",
+        "id": "c2m-u1-m2",
+        "chapterId": "c2-m-u1",
+        "lessonId": "c2-m-u1-l1",
+        "question": "৩টি একশত-এর দল, ৪টি দশ-এর দল ও ৫টি এক-এর ব্লক মিলে সংখ্যাটি কত হয়?",
+        "options": [
+          "৩৪৫",
+          "৩৫৪",
+          "৪৩৫",
+          "৫৪৩"
+        ],
+        "answer": "৩৪৫",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u1-m3",
+        "chapterId": "c2-m-u1",
+        "lessonId": "c2-m-u1-l2",
+        "question": "৪৩৪ ও ২৫৩ সংখ্যাদুটির মধ্যে কোনটি ছোটো?",
+        "options": [
+          "২৫৩",
+          "৪৩৪",
+          "উভয়ই সমান",
+          "বলা যায় না"
+        ],
+        "answer": "২৫৩",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u1-m4",
+        "chapterId": "c2-m-u1",
+        "lessonId": "c2-m-u1-l2",
+        "question": "১০০০ সংখ্যাটিতে ‘১’-এর স্থানীয় মান কত?",
+        "options": [
+          "১ হাজার",
+          "১ শতক",
+          "১ দশক",
+          "১ একক"
+        ],
+        "answer": "১ হাজার",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u1-m5",
+        "chapterId": "c2-m-u1",
+        "lessonId": "c2-m-u1-l3",
+        "question": "কোন অঙ্কগুলো সংখ্যার শেষে থাকলে জোড় সংখ্যা হয়?",
+        "options": [
+          "২, ৪, ৬, ৮ বা ০",
+          "১, ৩, ৫, ৭ বা ৯",
+          "১, ২, ৩ বা ৪",
+          "৫, ৭, ৯ বা ০"
+        ],
+        "answer": "২, ৪, ৬, ৮ বা ০",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u1-m6",
+        "chapterId": "c2-m-u1",
+        "lessonId": "c2-m-u1-l3",
+        "question": "২১, ১৯, ১৭, ১৫, __ — সংখ্যা প্যাটার্নটির পরবর্তী সংখ্যা কত?",
+        "options": [
+          "১৩",
+          "১৬",
+          "১৮",
+          "১২"
+        ],
+        "answer": "১৩",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u1-m7",
+        "chapterId": "c2-m-u1",
+        "lessonId": "c2-m-u1-l4",
+        "question": "অষ্টম-এর সংক্ষিপ্ত ক্রমবাচক রূপ কোনটি?",
+        "options": [
+          "৮ম",
+          "৭ম",
+          "৯ম",
+          "৬ষ্ঠ"
+        ],
+        "answer": "৮ম",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u1-m8",
+        "chapterId": "c2-m-u1",
+        "lessonId": "c2-m-u1-l4",
+        "question": "সবিতা একটি লাইনে সামনে থেকে ২য় এবং তার পেছনে আরও ৫ জন আছে। লাইনে মোট কতজন শিশু?",
+        "options": [
+          "৭ জন",
+          "৫ জন",
+          "৬ জন",
+          "৮ জন"
+        ],
+        "answer": "৭ জন",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u2-m1",
         "chapterId": "c2-m-u2",
         "lessonId": "c2-m-u2-l1",
-        "question": "৪৮ + ২৭ = কত?",
+        "question": "রাফির ৪৩টি কার্ড ও তুলির ৩২টি কার্ড একসাথে করলে মোট কতটি কার্ড হবে?",
         "options": [
-          "৭৪",
-          "৭৫",
-          "৭৬",
-          "৬৫"
+          "৭৫টি",
+          "৬৫টি",
+          "৮৫টি",
+          "১১টি"
         ],
-        "answer": "৭৫",
+        "answer": "৭৫টি",
         "marks": 1
       },
       {
-        "id": "c2m-ex-m2",
+        "id": "c2m-u2-m2",
+        "chapterId": "c2-m-u2",
+        "lessonId": "c2-m-u2-l1",
+        "question": "রাজুর ৪৫টি রং পেন্সিল ছিল, তুলিকে ১৮টি দিলে তার কাছে আর কতটি রইল?",
+        "options": [
+          "২৭টি",
+          "৩৭টি",
+          "২৩টি",
+          "৬৩টি"
+        ],
+        "answer": "২৭টি",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u2-m3",
+        "chapterId": "c2-m-u2",
+        "lessonId": "c2-m-u2-l1",
+        "question": "একটি ব্যাগ থেকে ৫টি আম বিক্রির পর ৬টি আম থাকলে প্রথমে কতটি আম ছিল?",
+        "options": [
+          "১১টি",
+          "১টি",
+          "৩০টি",
+          "১০টি"
+        ],
+        "answer": "১১টি",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u2-m4",
+        "chapterId": "c2-m-u2",
+        "lessonId": "c2-m-u2-l2",
+        "question": "তুলির ৭০টি গল্পের বইয়ের সাথে আরও ৫০টি বই কিনলে মোট বই কতটি হলো?",
+        "options": [
+          "১২০টি",
+          "২০টি",
+          "১০০টি",
+          "১৫০টি"
+        ],
+        "answer": "১২০টি",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u2-m5",
+        "chapterId": "c2-m-u2",
+        "lessonId": "c2-m-u2-l2",
+        "question": "রাজু কাগজের ১৩৪টি ও মীনা ১৪৫টি ফুল বানালে একত্রে মোট কতটি ফুল হয়?",
+        "options": [
+          "২৭৯টি",
+          "২৬৯টি",
+          "২৮৯টি",
+          "২৭১টি"
+        ],
+        "answer": "২৭৯টি",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u2-m6",
+        "chapterId": "c2-m-u2",
+        "lessonId": "c2-m-u2-l2",
+        "question": "রাধার একটি খাতায় ২৬৭ পৃষ্ঠা ও আরেকটি খাতায় ১৪৫ পৃষ্ঠা থাকলে মোট পৃষ্ঠা কত?",
+        "options": [
+          "৪১২ পৃষ্ঠা",
+          "৪০২ পৃষ্ঠা",
+          "৩১২ পৃষ্ঠা",
+          "৪২২ পৃষ্ঠা"
+        ],
+        "answer": "৪১২ পৃষ্ঠা",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u2-m7",
+        "chapterId": "c2-m-u2",
+        "lessonId": "c2-m-u2-l3",
+        "question": "মিনার ২৪১ টাকা ও রাজুর ১১৫ টাকা থাকলে মিনার কত টাকা বেশি আছে?",
+        "options": [
+          "১২৬ টাকা",
+          "১১৬ টাকা",
+          "১৩৬ টাকা",
+          "৩৫৬ টাকা"
+        ],
+        "answer": "১২৬ টাকা",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u2-m8",
+        "chapterId": "c2-m-u2",
+        "lessonId": "c2-m-u2-l3",
+        "question": "একটি গ্রামে ৬৭৩ জন লোক ছিল; নতুন ১১৭ জন এল এবং ১০৫ জন চলে গেলে বর্তমান লোকসংখ্যা কত?",
+        "options": [
+          "৬৮৫ জন",
+          "৭৯০ জন",
+          "৬৬৫ জন",
+          "৫৬৮ জন"
+        ],
+        "answer": "৬৮৫ জন",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u3-m1",
         "chapterId": "c2-m-u3",
         "lessonId": "c2-m-u3-l1",
-        "question": "৭ × ৮ = কত?",
+        "question": "শ্রেণিকক্ষে ৪টি বেঞ্চের প্রতিটিতে ৩ জন করে শিক্ষার্থী বসলে মোট কতজন শিক্ষার্থী?",
         "options": [
-          "৫৪",
-          "৫৬",
-          "৬৪",
-          "৪৮"
+          "১২ জন",
+          "৭ জন",
+          "১৫ জন",
+          "১৬ জন"
         ],
-        "answer": "৫৬",
+        "answer": "১২ জন",
         "marks": 1
       },
       {
-        "id": "c2m-ex-m3",
+        "id": "c2m-u3-m2",
+        "chapterId": "c2-m-u3",
+        "lessonId": "c2-m-u3-l1",
+        "question": "১টি রিকশায় ৩টি চাকা থাকলে ৪টি রিকশায় মোট কতটি চাকা রয়েছে?",
+        "options": [
+          "১২টি",
+          "৭টি",
+          "৯টি",
+          "১৬টি"
+        ],
+        "answer": "১২টি",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u3-m3",
+        "chapterId": "c2-m-u3",
+        "lessonId": "c2-m-u3-l1",
+        "question": "১টি বিড়ালের ৪টি পা থাকলে ৮টি বিড়ালের মোট কয়টি পা আছে?",
+        "options": [
+          "৩২টি",
+          "২৪টি",
+          "৩৬টি",
+          "১২টি"
+        ],
+        "answer": "৩২টি",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u3-m4",
+        "chapterId": "c2-m-u3",
+        "lessonId": "c2-m-u3-l2",
+        "question": "বাদলের বাবা এক সপ্তাহে ৫ দিন কাজ করেন। তিনি ৭ সপ্তাহে কত দিন কাজ করেন?",
+        "options": [
+          "৩৫ দিন",
+          "৩০ দিন",
+          "৪২ দিন",
+          "২৮ দিন"
+        ],
+        "answer": "৩৫ দিন",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u3-m5",
+        "chapterId": "c2-m-u3",
+        "lessonId": "c2-m-u3-l2",
+        "question": "একজন মানুষের দুই হাতে মোট ১০টি আঙুল থাকলে ৭ জন মানুষের হাতে কয়টি আঙুল?",
+        "options": [
+          "৭০টি",
+          "১৭টি",
+          "৬০টি",
+          "৮০টি"
+        ],
+        "answer": "৭০টি",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u3-m6",
+        "chapterId": "c2-m-u3",
+        "lessonId": "c2-m-u3-l2",
+        "question": "৮টি ঝুড়ির প্রতিটিতে ৯টি করে রুটি রাখা হলে মোট রুটি কতটি হবে?",
+        "options": [
+          "৭২টি",
+          "৬৩টি",
+          "৮১টি",
+          "১৭টি"
+        ],
+        "answer": "৭২টি",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u3-m7",
+        "chapterId": "c2-m-u3",
+        "lessonId": "c2-m-u3-l3",
+        "question": "৩ × ৪ = ১২ হলে ৪ × ৩ সমান কত?",
+        "options": [
+          "১২",
+          "৭",
+          "১৬",
+          "৯"
+        ],
+        "answer": "১২",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u3-m8",
+        "chapterId": "c2-m-u3",
+        "lessonId": "c2-m-u3-l3",
+        "question": "মিনা একদিনে ১২ পৃষ্ঠা পড়লে ৪ দিনে মোট কত পৃষ্ঠা পড়তে পারবে?",
+        "options": [
+          "৪৮ পৃষ্ঠা",
+          "১৬ পৃষ্ঠা",
+          "৩৬ পৃষ্ঠা",
+          "৪৪ পৃষ্ঠা"
+        ],
+        "answer": "৪৮ পৃষ্ঠা",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u4-m1",
         "chapterId": "c2-m-u4",
         "lessonId": "c2-m-u4-l1",
-        "question": "একটি চারকোনা (বর্গ) আকৃতির কয়টি সমান বাহু থাকে?",
+        "question": "১ টাকার কয়েন ও আংটির জ্যামিতিক আকৃতি কেমন?",
         "options": [
+          "গোল আকৃতি (গোলাকার)",
+          "তিনকোনা আকৃতি",
+          "চারকোনা আকৃতি",
+          "লম্বাটে"
+        ],
+        "answer": "গোল আকৃতি (গোলাকার)",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u4-m2",
+        "chapterId": "c2-m-u4",
+        "lessonId": "c2-m-u4-l1",
+        "question": "সমুচা ও শিঙাড়ার আকৃতি নিচের কোন জ্যামিতিক আকৃতির মতো?",
+        "options": [
+          "তিনকোনা (ত্রিভুজ) আকৃতি",
+          "চারকোনা (চতুর্ভুজ) আকৃতি",
+          "গোলাকার",
+          "বৃত্তাকার"
+        ],
+        "answer": "তিনকোনা (ত্রিভুজ) আকৃতি",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u4-m3",
+        "chapterId": "c2-m-u4",
+        "lessonId": "c2-m-u4-l1",
+        "question": "বই, ম্যাচ বাক্স ও ইটের পৃষ্ঠদেশের আকৃতি কেমন?",
+        "options": [
+          "চারকোনা (চতুর্ভুজ) আকৃতি",
+          "তিনকোনা আকৃতি",
+          "গোল আকৃতি",
+          "ত্রিকোণ"
+        ],
+        "answer": "চারকোনা (চতুর্ভুজ) আকৃতি",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u4-m4",
+        "chapterId": "c2-m-u4",
+        "lessonId": "c2-m-u4-l1",
+        "question": "রসগোল্লা কোন জ্যামিতিক আকৃতির সাথে মিলে?",
+        "options": [
+          "গোলাকার",
+          "তিনকোনা",
+          "চারকোনা",
+          "ত্রিভুজ"
+        ],
+        "answer": "গোলাকার",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u4-m5",
+        "chapterId": "c2-m-u4",
+        "lessonId": "c2-m-u4-l1",
+        "question": "ছানার সন্দেশ ও বিস্কুটের মধ্যে চারকোনা (চতুর্ভুজ) আকৃতি কোনটি?",
+        "options": [
+          "উভয়ই চারকোনা বা আয়তাকার হতে পারে",
+          "কেবল রসগোল্লা",
+          "কেবল সমুচা",
+          "কোনোটিই নয়"
+        ],
+        "answer": "উভয়ই চারকোনা বা আয়তাকার হতে পারে",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u4-m6",
+        "chapterId": "c2-m-u4",
+        "lessonId": "c2-m-u4-l2",
+        "question": "রাস্তা পারাপারের সাদা-কালো ডোরা কাটা চিহ্নে কী রয়েছে?",
+        "options": [
+          "সুন্দর প্যাটার্ন",
+          "শুধু ত্রিভুজ",
+          "বৃত্ত",
+          "মানচিত্র"
+        ],
+        "answer": "সুন্দর প্যাটার্ন",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u4-m7",
+        "chapterId": "c2-m-u4",
+        "lessonId": "c2-m-u4-l2",
+        "question": "কোন প্রাণীর শরীরের সাদাকালো ডোরায় প্রাকৃতিক প্যাটার্ন দেখা যায়?",
+        "options": [
+          "জেব্রার শরীরে",
+          "গরুর শরীরে",
+          "সিংহের শরীরে",
+          "হাঁসের শরীরে"
+        ],
+        "answer": "জেব্রার শরীরে",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u4-m8",
+        "chapterId": "c2-m-u4",
+        "lessonId": "c2-m-u4-l2",
+        "question": "প্যাটার্ন: বৃত্ত, বৃত্ত, চতুর্ভুজ, বৃত্ত, বৃত্ত, চতুর্ভুজ — এর পরবর্তী আকৃতি কী?",
+        "options": [
+          "বৃত্ত (গোলাকার)",
+          "ত্রিভুজ",
+          "চতুর্ভুজ",
+          "তারকা"
+        ],
+        "answer": "বৃত্ত (গোলাকার)",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u5-m1",
+        "chapterId": "c2-m-u5",
+        "lessonId": "c2-m-u5-l1",
+        "question": "স্কেল দিয়ে কোনো বস্তুর দৈর্ঘ্য মাপার সময় বস্তুর এক প্রান্ত কোথায় রাখতে হয়?",
+        "options": [
+          "স্কেলের শূন্য (০) প্রান্তে",
+          "স্কেলের ৫ সে.মি. দাগে",
+          "মাঝখানে",
+          "১০ সে.মি. দাগে"
+        ],
+        "answer": "স্কেলের শূন্য (০) প্রান্তে",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u5-m2",
+        "chapterId": "c2-m-u5",
+        "lessonId": "c2-m-u5-l1",
+        "question": "ছোটো বস্তুর দৈর্ঘ্য পরিমাপের জন্য আমরা কোন একক ব্যবহার করি?",
+        "options": [
+          "সেন্টিমিটার",
+          "কিলোগ্রাম",
+          "লিটার",
+          "ঘণ্টা"
+        ],
+        "answer": "সেন্টিমিটার",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u5-m3",
+        "chapterId": "c2-m-u5",
+        "lessonId": "c2-m-u5-l2",
+        "question": "১টি ডাস্টার ও ১টি কলমের মধ্যে কোনটি বেশি ভারী?",
+        "options": [
+          "১টি ডাস্টার",
+          "১টি কলম",
+          "উভয়ই সমান",
+          "বেলুন"
+        ],
+        "answer": "১টি ডাস্টার",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u5-m4",
+        "chapterId": "c2-m-u5",
+        "lessonId": "c2-m-u5-l2",
+        "question": "কম ওজনের বস্তু মাপতে কোন একক ব্যবহার করা হয়?",
+        "options": [
+          "গ্রাম",
+          "মিটার",
+          "লিটার",
+          "কিলোগ্রাম"
+        ],
+        "answer": "গ্রাম",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u5-m5",
+        "chapterId": "c2-m-u5",
+        "lessonId": "c2-m-u5-l3",
+        "question": "তরলের আয়তন পরিমাপে আমরা আন্তর্জাতিক কোন একক ব্যবহার করি?",
+        "options": [
+          "লিটার (L)",
+          "মিটার",
+          "গ্রাম",
+          "মিনিট"
+        ],
+        "answer": "লিটার (L)",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u5-m6",
+        "chapterId": "c2-m-u5",
+        "lessonId": "c2-m-u5-l3",
+        "question": "১ লিটারের ২টি বোতল পানি দিয়ে একটি বালতি পূর্ণ করলে বালতিতে কত লিটার পানি ধরে?",
+        "options": [
+          "২ লিটার",
+          "১ লিটার",
+          "৪ লিটার",
+          "৫ লিটার"
+        ],
+        "answer": "২ লিটার",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u5-m7",
+        "chapterId": "c2-m-u5",
+        "lessonId": "c2-m-u5-l4",
+        "question": "ঘড়ির কোন কাঁটাটি ৩-এর ঘরে ও মিনিটের কাঁটাটি ১২-এর ঘরে থাকলে কয়টা বাজে?",
+        "options": [
+          "৩টা বাজে",
+          "১২টা বাজে",
+          "৬টা বাজে",
+          "৯টা বাজে"
+        ],
+        "answer": "৩টা বাজে",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u5-m8",
+        "chapterId": "c2-m-u5",
+        "lessonId": "c2-m-u5-l4",
+        "question": "বাংলা ১২ মাসের তালিকায় ‘ফাল্গুন’ মাসের পরের মাস কোনটি?",
+        "options": [
+          "চৈত্র",
+          "বৈশাখ",
+          "মাঘ",
+          "পৌষ"
+        ],
+        "answer": "চৈত্র",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u6-m1",
+        "chapterId": "c2-m-u6",
+        "lessonId": "c2-m-u6-l1",
+        "question": "বাংলাদেশের মুদ্রার নাম কী ও এর সাংকেতিক চিহ্ন কোনটি?",
+        "options": [
+          "টাকা ও ৳",
+          "রুপি ও ₹",
+          "ডলার ও $",
+          "ইউরো ও €"
+        ],
+        "answer": "টাকা ও ৳",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u6-m2",
+        "chapterId": "c2-m-u6",
+        "lessonId": "c2-m-u6-l1",
+        "question": "বাংলাদেশি মুদ্রা কয় ধরনের?",
+        "options": [
+          "২ ধরনের (ধাতব মুদ্রা ও কাগজের নোট)",
+          "৩ ধরনের",
+          "৪ ধরনের",
+          "১ ধরনের"
+        ],
+        "answer": "২ ধরনের (ধাতব মুদ্রা ও কাগজের নোট)",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u6-m3",
+        "chapterId": "c2-m-u6",
+        "lessonId": "c2-m-u6-l1",
+        "question": "নিচের কোনটি ধাতব মুদ্রা বা কয়েন নয়?",
+        "options": [
+          "২০০ টাকা",
+          "১ টাকা",
+          "২ টাকা",
+          "৫ টাকা"
+        ],
+        "answer": "২০০ টাকা",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u6-m4",
+        "chapterId": "c2-m-u6",
+        "lessonId": "c2-m-u6-l2",
+        "question": "৫০০ টাকার ১টি নোট ভাঙালে কয়টি ১০০ টাকার নোট পাওয়া যায়?",
+        "options": [
+          "৫টি",
           "২টি",
+          "১০টি",
+          "২০টি"
+        ],
+        "answer": "৫টি",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u6-m5",
+        "chapterId": "c2-m-u6",
+        "lessonId": "c2-m-u6-l2",
+        "question": "১টি ১০০ টাকার নোট ও ২টি ৫০ টাকার নোট মিলে মোট কত টাকা হয়?",
+        "options": [
+          "২০০ টাকা",
+          "১৫০ টাকা",
+          "২৫০ টাকা",
+          "৫০০ টাকা"
+        ],
+        "answer": "২০০ টাকা",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u6-m6",
+        "chapterId": "c2-m-u6",
+        "lessonId": "c2-m-u6-l2",
+        "question": "৫টি ২০ টাকার নোট ও ১টি ১০০ টাকার নোট একসাথে করলে মোট কত টাকা?",
+        "options": [
+          "২০০ টাকা",
+          "১২০ টাকা",
+          "১৬০ টাকা",
+          "৩০০ টাকা"
+        ],
+        "answer": "২০০ টাকা",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u6-m7",
+        "chapterId": "c2-m-u6",
+        "lessonId": "c2-m-u6-l2",
+        "question": "১টি খাতা ও ১টি কলমের দাম একত্রে ১০৫ টাকা; কলম ১৫ টাকা হলে খাতার দাম কত?",
+        "options": [
+          "৯০ টাকা",
+          "১২০ টাকা",
+          "৮০ টাকা",
+          "৯৫ টাকা"
+        ],
+        "answer": "৯০ টাকা",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u6-m8",
+        "chapterId": "c2-m-u6",
+        "lessonId": "c2-m-u6-l2",
+        "question": "মেহেদের কাছে ১০০ ও ৫০ টাকা ছিল; ১২০ টাকায় জ্যামিতি বক্স কিনলে কত রইল?",
+        "options": [
+          "৩০ টাকা",
+          "২০ টাকা",
+          "৪০ টাকা",
+          "৫০ টাকা"
+        ],
+        "answer": "৩০ টাকা",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u7-m1",
+        "chapterId": "c2-m-u7",
+        "lessonId": "c2-m-u7-l1",
+        "question": "বস্তুর সংখ্যা সহজে গণনার জন্য যে খাড়া ও আড়াআড়ি দাগ টানা হয় তাকে কী বলে?",
+        "options": [
+          "ট্যালি চিহ্ন",
+          "যোগ চিহ্ন",
+          "সমান চিহ্ন",
+          "ভগ্নাংশ"
+        ],
+        "answer": "ট্যালি চিহ্ন",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u7-m2",
+        "chapterId": "c2-m-u7",
+        "lessonId": "c2-m-u7-l1",
+        "question": "ট্যালি চিহ্নে কয়টির একটি পূর্ণ দল তৈরি করা হয়?",
+        "options": [
+          "৫টির একটি দল",
+          "৪টির একটি দল",
+          "১০টির একটি দল",
+          "৩টির একটি দল"
+        ],
+        "answer": "৫টির একটি দল",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u7-m3",
+        "chapterId": "c2-m-u7",
+        "lessonId": "c2-m-u7-l1",
+        "question": "৪টি খাড়া দাগ ও তার ওপর ১টি আড়াআড়ি দাগ + আরও ২টি খাড়া দাগ মিলে কত সংখ্যা বোঝায়?",
+        "options": [
+          "৭",
+          "৬",
+          "৫",
+          "৮"
+        ],
+        "answer": "৭",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u7-m4",
+        "chapterId": "c2-m-u7",
+        "lessonId": "c2-m-u7-l1",
+        "question": "পৃষ্ঠা ১২৬ অনুযায়ী ৪ প্রকার ফলের মধ্যে লিচু কতটি ছিল?",
+        "options": [
+          "৮টি",
+          "৭টি",
+          "৬টি",
+          "৫টি"
+        ],
+        "answer": "৮টি",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u7-m5",
+        "chapterId": "c2-m-u7",
+        "lessonId": "c2-m-u7-l1",
+        "question": "তালিকায় আম ৭টি, কলা ৬টি, লিচু ৮টি ও আপেল ৫টি থাকলে কোন ফল সবচেয়ে কম?",
+        "options": [
+          "আপেল",
+          "আম",
+          "কলা",
+          "লিচু"
+        ],
+        "answer": "আপেল",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u7-m6",
+        "chapterId": "c2-m-u7",
+        "lessonId": "c2-m-u7-l2",
+        "question": "তালিকা তৈরি করলে ছবির অনেকগুলো বস্তুর কী খুব সহজে বের করা যায়?",
+        "options": [
+          "সঠিক সংখ্যা",
+          "বস্তুর দাম",
+          "ওজন",
+          "দৈর্ঘ্য"
+        ],
+        "answer": "সঠিক সংখ্যা",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u7-m7",
+        "chapterId": "c2-m-u7",
+        "lessonId": "c2-m-u7-l2",
+        "question": "দুটি পূর্ণ ৫-এর ট্যালি দল ও ১টি একক দাগ মিলে কতটি বস্তু বোঝায়?",
+        "options": [
+          "১১টি",
+          "৯টি",
+          "১০টি",
+          "১২টি"
+        ],
+        "answer": "১১টি",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u7-m8",
+        "chapterId": "c2-m-u7",
+        "lessonId": "c2-m-u7-l2",
+        "question": "ট্যালি চিহ্নের সাহায্যে ৩ সংখ্যাটি লিখতে কয়টি খাড়া দাগ টানতে হয়?",
+        "options": [
           "৩টি",
+          "২টি",
           "৪টি",
           "৫টি"
         ],
-        "answer": "৪টি",
-        "marks": 1
-      },
-      {
-        "id": "c2m-ex-m4",
-        "chapterId": "c2-m-u4",
-        "lessonId": "c2-m-u4-l1",
-        "question": "৫, ১০, ১৫, ২০, ____ — পরের সংখ্যাটি কত?",
-        "options": [
-          "২১",
-          "২২",
-          "২৫",
-          "৩০"
-        ],
-        "answer": "২৫",
-        "marks": 1
-      },
-      {
-        "id": "c2m-ex-m6",
-        "chapterId": "c2-m-u5",
-        "lessonId": "c2-m-u5-l1",
-        "question": "এক দিন সমান কত ঘণ্টা?",
-        "options": [
-          "১২ ঘণ্টা",
-          "২৪ ঘণ্টা",
-          "৩৬ ঘণ্টা",
-          "৬০ ঘণ্টা"
-        ],
-        "answer": "২৪ ঘণ্টা",
-        "marks": 1
-      },
-      {
-        "id": "c2m-ex-m7",
-        "chapterId": "c2-m-u6",
-        "lessonId": "c2-m-u6-l1",
-        "question": "একটি ৫০ টাকার নোটে ২টি কয়টি ২০ টাকার নোট ও ১টি ১০ টাকার নোট থাকে?",
-        "options": [
-          "৫০ টাকা",
-          "৪০ টাকা",
-          "৩০ টাকা",
-          "৬০ টাকা"
-        ],
-        "answer": "৫০ টাকা",
-        "marks": 1
-      },
-      {
-        "id": "c2m-ex-m8",
-        "chapterId": "c2-m-u6",
-        "lessonId": "c2-m-u6-l1",
-        "question": "২০ টাকা + ১০ টাকা + ৫ টাকা = মোট কত টাকা?",
-        "options": [
-          "৩০ টাকা",
-          "৩৫ টাকা",
-          "৪০ টাকা",
-          "২৫ টাকা"
-        ],
-        "answer": "৩৫ টাকা",
-        "marks": 1
-      },
-      {
-        "id": "c2m-ex-m9",
-        "chapterId": "c2-m-u7",
-        "lessonId": "c2-m-u7-l1",
-        "question": "উপাত্ত সংগ্রহ করে তা সুন্দরভাবে সারণিতে সাজালে কী সুবিধা হয়?",
-        "options": [
-          "সহজে গণনা ও তুলনা করা যায়",
-          "সংখ্যা হারিয়ে যায়",
-          "অঙ্ক ভুল হয়",
-          "সময় নষ্ট হয়"
-        ],
-        "answer": "সহজে গণনা ও তুলনা করা যায়",
-        "marks": 1
-      },
-      {
-        "id": "c2m-ex-m10",
-        "chapterId": "c2-m-u7",
-        "lessonId": "c2-m-u7-l1",
-        "question": "কোনো সারণিতে আম ৪টি, কলা ৬টি ও কমলা ৫টি থাকলে কোন ফল সবচেয়ে বেশি?",
-        "options": [
-          "আম",
-          "কলা",
-          "কমলা",
-          "সব সমান"
-        ],
-        "answer": "কলা",
+        "answer": "৩টি",
         "marks": 1
       }
     ],
     "fillInTheBlanks": [
       {
-        "id": "c2m-f1",
-        "chapterId": "c2-m-u1",
-        "lessonId": "c2-m-l1",
-        "sentence": "৮৫ সংখ্যাটিতে ৮ এর স্থানীয় মান হলো [       ]।",
-        "answer": "৮০ বা ৮ দশক",
-        "marks": 2
-      },
-      {
-        "id": "c2m-f2",
-        "chapterId": "c2-m-u1",
-        "lessonId": "c2-m-l4",
-        "sentence": "যেসব সংখ্যার শেষে ০, ২, ৪, ৬ বা ৮ থাকে, সেগুলো [       ] সংখ্যা।",
-        "answer": "জোড়",
-        "marks": 2
-      },
-      {
-        "id": "c2m-f3",
-        "chapterId": "c2-m-u2",
-        "lessonId": "c2-m-l6",
-        "sentence": "৪৭ + ২৫ = [       ]।",
-        "answer": "৭২",
-        "marks": 2
-      },
-      {
-        "id": "c2m-f4",
-        "chapterId": "c2-m-u2",
-        "lessonId": "c2-m-l9",
-        "sentence": "৬৩ - ২৮ = [       ]।",
-        "answer": "৩৫",
-        "marks": 2
-      },
-      {
-        "id": "c2m-f5",
-        "chapterId": "c2-m-u3",
-        "lessonId": "c2-m-l10",
-        "sentence": "কোনো সংখ্যাকে শূন্য (০) দিয়ে গুণ করলে গুণফল সর্বদা [       ] হয়।",
-        "answer": "০ (শূন্য)",
-        "marks": 2
-      },
-      {
-        "id": "c2m-f6",
-        "chapterId": "c2-m-u3",
-        "lessonId": "c2-m-l11",
-        "sentence": "৭ × ৮ = [       ]।",
-        "answer": "৫৬",
-        "marks": 2
-      },
-      {
-        "id": "c2m-f8",
-        "chapterId": "c2-m-u5",
-        "lessonId": "c2-m-l14",
-        "sentence": "১ কিলোগ্রাম বা কেজি = [       ] গ্রাম।",
-        "answer": "১০০০",
-        "marks": 2
-      },
-      {
-        "id": "c2m-f9",
-        "chapterId": "c2-m-u5",
-        "lessonId": "c2-m-l15",
-        "sentence": "১ দিনে মোট [       ] ঘণ্টা হয়।",
-        "answer": "২৪",
-        "marks": 2
-      },
-      {
-        "id": "c2m-f10",
-        "chapterId": "c2-m-u4",
-        "lessonId": "c2-m-l17",
-        "sentence": "যে রেখা সোজা চলে তাকে [       ] বলে।",
-        "answer": "সরলরেখা",
-        "marks": 2
-      },
-      {
-        "id": "c2m-ex-f0",
+        "id": "c2m-u1-f1",
         "chapterId": "c2-m-u1",
         "lessonId": "c2-m-u1-l1",
-        "sentence": "৩ শতক, ৪ দশক ও ৭ একক মিলে সংখ্যাটি কত হয়? উত্তর হলো ____।",
-        "answer": "৩৪৭",
+        "sentence": "৩৭ সংখ্যাটি কথায় লিখলে হয় ____।",
+        "answer": "সাঁইত্রিশ",
         "marks": 1
       },
       {
-        "id": "c2m-ex-f1",
+        "id": "c2m-u1-f2",
+        "chapterId": "c2-m-u1",
+        "lessonId": "c2-m-u1-l1",
+        "sentence": "২১ থেকে ৯৯ এরপর সংখ্যাটি হয় ____।",
+        "answer": "একশত",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u1-f3",
+        "chapterId": "c2-m-u1",
+        "lessonId": "c2-m-u1-l2",
+        "sentence": "৮৫ সংখ্যাটিতে ৮-এর স্থানীয় মান হলো ____।",
+        "answer": "৮০ বা ৮ দশক",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u1-f4",
+        "chapterId": "c2-m-u1",
+        "lessonId": "c2-m-u1-l2",
+        "sentence": "৪০৩ ও ৫৪০-এর মধ্যে ____ সংখ্যাটি বড়ো।",
+        "answer": "৫৪০",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u1-f5",
+        "chapterId": "c2-m-u1",
+        "lessonId": "c2-m-u1-l3",
+        "sentence": "যে সংখ্যার শেষে ১, ৩, ৫, ৭ বা ৯ থাকে তাকে ____ সংখ্যা বলে।",
+        "answer": "বিজোড়",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u1-f6",
+        "chapterId": "c2-m-u1",
+        "lessonId": "c2-m-u1-l3",
+        "sentence": "প্যাটার্ন: ১৫, ২০, ২৫, ৩০, ____, ৪০।",
+        "answer": "৩৫",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u1-f7",
+        "chapterId": "c2-m-u1",
+        "lessonId": "c2-m-u1-l4",
+        "sentence": "‘সপ্তম’-এর সংক্ষিপ্ত ক্রমবাচক রূপ হলো ____।",
+        "answer": "৭ম",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u1-f8",
+        "chapterId": "c2-m-u1",
+        "lessonId": "c2-m-u1-l4",
+        "sentence": "‘৬ষ্ঠ’-কে কথায় লিখলে হয় ____।",
+        "answer": "ষষ্ঠ",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u2-f1",
         "chapterId": "c2-m-u2",
         "lessonId": "c2-m-u2-l1",
-        "sentence": "৪৮ + ২৭ = কত? উত্তর হলো ____।",
+        "sentence": "৪৩ + ৩২ = ____।",
         "answer": "৭৫",
         "marks": 1
       },
       {
-        "id": "c2m-ex-f2",
+        "id": "c2m-u2-f2",
+        "chapterId": "c2-m-u2",
+        "lessonId": "c2-m-u2-l1",
+        "sentence": "৩৮ + ২৪ = ____।",
+        "answer": "৬২",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u2-f3",
+        "chapterId": "c2-m-u2",
+        "lessonId": "c2-m-u2-l1",
+        "sentence": "৪৫ - ১৮ = ____।",
+        "answer": "২৭",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u2-f4",
+        "chapterId": "c2-m-u2",
+        "lessonId": "c2-m-u2-l1",
+        "sentence": "৩৯ - ____ = ৩১।",
+        "answer": "৮",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u2-f5",
+        "chapterId": "c2-m-u2",
+        "lessonId": "c2-m-u2-l2",
+        "sentence": "৭০ + ৫০ = ____।",
+        "answer": "১২০",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u2-f6",
+        "chapterId": "c2-m-u2",
+        "lessonId": "c2-m-u2-l2",
+        "sentence": "২১৬ + ১৪২ = ____।",
+        "answer": "৩৫৮",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u2-f7",
+        "chapterId": "c2-m-u2",
+        "lessonId": "c2-m-u2-l3",
+        "sentence": "১২৫ - ৪৩ = ____।",
+        "answer": "৮২",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u2-f8",
+        "chapterId": "c2-m-u2",
+        "lessonId": "c2-m-u2-l3",
+        "sentence": "২৪১ - ১১৫ = ____।",
+        "answer": "১২৬",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u3-f1",
         "chapterId": "c2-m-u3",
         "lessonId": "c2-m-u3-l1",
-        "sentence": "৭ × ৮ = কত? উত্তর হলো ____।",
+        "sentence": "২ × ৫ = ____।",
+        "answer": "১০",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u3-f2",
+        "chapterId": "c2-m-u3",
+        "lessonId": "c2-m-u3-l1",
+        "sentence": "৫ × ৯ = ____।",
+        "answer": "৪৫",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u3-f3",
+        "chapterId": "c2-m-u3",
+        "lessonId": "c2-m-u3-l1",
+        "sentence": "৩ × ৬ = ____।",
+        "answer": "১৮",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u3-f4",
+        "chapterId": "c2-m-u3",
+        "lessonId": "c2-m-u3-l1",
+        "sentence": "৪ × ৭ = ____।",
+        "answer": "২৮",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u3-f5",
+        "chapterId": "c2-m-u3",
+        "lessonId": "c2-m-u3-l2",
+        "sentence": "৬ × ৮ = ____।",
+        "answer": "৪৮",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u3-f6",
+        "chapterId": "c2-m-u3",
+        "lessonId": "c2-m-u3-l2",
+        "sentence": "৮ × ৭ = ____।",
         "answer": "৫৬",
         "marks": 1
       },
       {
-        "id": "c2m-ex-f3",
+        "id": "c2m-u3-f7",
+        "chapterId": "c2-m-u3",
+        "lessonId": "c2-m-u3-l2",
+        "sentence": "৯ × ৯ = ____।",
+        "answer": "৮১",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u3-f8",
+        "chapterId": "c2-m-u3",
+        "lessonId": "c2-m-u3-l3",
+        "sentence": "২৩ × ৩ = ____।",
+        "answer": "৬৯",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u4-f1",
         "chapterId": "c2-m-u4",
         "lessonId": "c2-m-u4-l1",
-        "sentence": "একটি চারকোনা (বর্গ) আকৃতির কয়টি সমান বাহু থাকে? উত্তর হলো ____।",
-        "answer": "৪টি",
+        "sentence": "১ টাকার কয়েনের আকৃতি ____।",
+        "answer": "গোলাকার",
         "marks": 1
       },
       {
-        "id": "c2m-ex-f4",
+        "id": "c2m-u4-f2",
         "chapterId": "c2-m-u4",
         "lessonId": "c2-m-u4-l1",
-        "sentence": "৫, ১০, ১৫, ২০, ____ — পরের সংখ্যাটি কত? উত্তর হলো ____।",
-        "answer": "২৫",
+        "sentence": "সমুচার আকৃতি হলো ____ আকৃতি।",
+        "answer": "তিনকোনা",
         "marks": 1
       },
       {
-        "id": "c2m-ex-f5",
+        "id": "c2m-u4-f3",
+        "chapterId": "c2-m-u4",
+        "lessonId": "c2-m-u4-l1",
+        "sentence": "ম্যাচ বাক্সের পৃষ্ঠদেশ ____।",
+        "answer": "চারকোনা",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u4-f4",
+        "chapterId": "c2-m-u4",
+        "lessonId": "c2-m-u4-l1",
+        "sentence": "চারকোনা আকৃতির অন্য জ্যামিতিক নাম হলো ____।",
+        "answer": "চতুর্ভুজ",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u4-f5",
+        "chapterId": "c2-m-u4",
+        "lessonId": "c2-m-u4-l1",
+        "sentence": "তিনকোনা আকৃতিকে জ্যামিতিতে ____ আকার বলা হয়।",
+        "answer": "ত্রিভুজ",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u4-f6",
+        "chapterId": "c2-m-u4",
+        "lessonId": "c2-m-u4-l2",
+        "sentence": "আমরা রাস্তা পার হওয়ার সময় সাদাকালো ____ ব্যবহার করি।",
+        "answer": "জেব্রা ক্রসিং",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u4-f7",
+        "chapterId": "c2-m-u4",
+        "lessonId": "c2-m-u4-l2",
+        "sentence": "পৃষ্ঠা ১০৫ অনুযায়ী ____ শরীরে সাদাকালো প্যাটার্ন আছে।",
+        "answer": "জেব্রার",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u4-f8",
+        "chapterId": "c2-m-u4",
+        "lessonId": "c2-m-u4-l2",
+        "sentence": "একই নিয়মে বারবার সাজানো আকৃতির ধারাবাহিক নকশাকে জ্যামিতিক ____ বলে।",
+        "answer": "প্যাটার্ন",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u5-f1",
         "chapterId": "c2-m-u5",
         "lessonId": "c2-m-u5-l1",
-        "sentence": "১ মিটার সমান কত সেন্টিমিটার? উত্তর হলো ____।",
-        "answer": "১০০ সেমি",
+        "sentence": "দৈর্ঘ্য পরিমাপের বড়ো একক হলো ____।",
+        "answer": "মিটার",
         "marks": 1
       },
       {
-        "id": "c2m-ex-f6",
+        "id": "c2m-u5-f2",
         "chapterId": "c2-m-u5",
         "lessonId": "c2-m-u5-l1",
-        "sentence": "এক দিন সমান কত ঘণ্টা? উত্তর হলো ____।",
-        "answer": "২৪ ঘণ্টা",
+        "sentence": "বস্তুর দৈর্ঘ্য পরিমাপ করতে স্কেল বা ____ ব্যবহার করা হয়।",
+        "answer": "ফিতা",
         "marks": 1
       },
       {
-        "id": "c2m-ex-f7",
+        "id": "c2m-u5-f3",
+        "chapterId": "c2-m-u5",
+        "lessonId": "c2-m-u5-l2",
+        "sentence": "বস্তুর ওজন পরিমাপ করতে দাঁড়িপাল্লা বা ____ মাপনী ব্যবহার হয়।",
+        "answer": "ডিজিটাল",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u5-f4",
+        "chapterId": "c2-m-u5",
+        "lessonId": "c2-m-u5-l2",
+        "sentence": "২ কেজি সমান ____ গ্রাম।",
+        "answer": "২০০০",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u5-f5",
+        "chapterId": "c2-m-u5",
+        "lessonId": "c2-m-u5-l3",
+        "sentence": "তরলের আয়তন পরিমাপের আন্তর্জাতিক একক হলো ____।",
+        "answer": "লিটার",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u5-f6",
+        "chapterId": "c2-m-u5",
+        "lessonId": "c2-m-u5-l4",
+        "sentence": "ঘড়ির সময় পরিমাপের এককগুলো হলো সেকেন্ড, মিনিট ও ____।",
+        "answer": "ঘণ্টা",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u5-f7",
+        "chapterId": "c2-m-u5",
+        "lessonId": "c2-m-u5-l4",
+        "sentence": "১ বছরে মোট ____ মাস রয়েছে।",
+        "answer": "১২",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u5-f8",
+        "chapterId": "c2-m-u5",
+        "lessonId": "c2-m-u5-l4",
+        "sentence": "নভেম্বর মাসের পূর্বের ইংরেজি মাসের নাম হলো ____।",
+        "answer": "অক্টোবর",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u6-f1",
         "chapterId": "c2-m-u6",
         "lessonId": "c2-m-u6-l1",
-        "sentence": "একটি ৫০ টাকার নোটে ২টি কয়টি ২০ টাকার নোট ও ১টি ১০ টাকার নোট থাকে? উত্তর হলো ____।",
-        "answer": "৫০ টাকা",
+        "sentence": "বাংলাদেশি মুদ্রা দুই ধরনের: কাগজের নোট ও ____ মুদ্রা।",
+        "answer": "ধাতব",
         "marks": 1
       },
       {
-        "id": "c2m-ex-f8",
+        "id": "c2m-u6-f2",
         "chapterId": "c2-m-u6",
         "lessonId": "c2-m-u6-l1",
-        "sentence": "২০ টাকা + ১০ টাকা + ৫ টাকা = মোট কত টাকা? উত্তর হলো ____।",
-        "answer": "৩৫ টাকা",
+        "sentence": "কাগজের ২০০, ৫০০ ও ____ টাকার নোট ছবিতে দেখানো হয়েছে।",
+        "answer": "১০০০",
         "marks": 1
       },
       {
-        "id": "c2m-ex-f9",
-        "chapterId": "c2-m-u7",
-        "lessonId": "c2-m-u7-l1",
-        "sentence": "উপাত্ত সংগ্রহ করে তা সুন্দরভাবে সারণিতে সাজালে কী সুবিধা হয়? উত্তর হলো ____।",
-        "answer": "সহজে গণনা ও তুলনা করা যায়",
+        "id": "c2m-u6-f3",
+        "chapterId": "c2-m-u6",
+        "lessonId": "c2-m-u6-l2",
+        "sentence": "১টি ৫০০ টাকার নোট সমান ____টি ১০০ টাকার নোট।",
+        "answer": "৫",
         "marks": 1
       },
       {
-        "id": "c2m-ex-f10",
+        "id": "c2m-u6-f4",
+        "chapterId": "c2-m-u6",
+        "lessonId": "c2-m-u6-l2",
+        "sentence": "মিরাজ ৩০ টাকা দামের ____ কিনল।",
+        "answer": "কলম",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u6-f5",
+        "chapterId": "c2-m-u6",
+        "lessonId": "c2-m-u6-l2",
+        "sentence": "১টি ১০ টাকার নোট এবং ২টি ১০ টাকার নোট মিলে মোট ____ টাকা।",
+        "answer": "৩০",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u6-f6",
+        "chapterId": "c2-m-u6",
+        "lessonId": "c2-m-u6-l2",
+        "sentence": "১০টি ২০ টাকার নোট মিলে মোট ____ টাকা হয়।",
+        "answer": "২০০",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u6-f7",
+        "chapterId": "c2-m-u6",
+        "lessonId": "c2-m-u6-l2",
+        "sentence": "১টি খাতা ও ১৫ টাকা দামের কলম ১০৫ টাকা হলে খাতার দাম ____ টাকা।",
+        "answer": "৯০",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u6-f8",
+        "chapterId": "c2-m-u6",
+        "lessonId": "c2-m-u6-l2",
+        "sentence": "ইভা ৪৫ টাকার ডিম ও ৬৫ টাকার বিস্কুট কিনলে মোট ____ টাকা খরচ হয়।",
+        "answer": "১১০",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u7-f1",
         "chapterId": "c2-m-u7",
         "lessonId": "c2-m-u7-l1",
-        "sentence": "কোনো সারণিতে আম ৪টি, কলা ৬টি ও কমলা ৫টি থাকলে কোন ফল সবচেয়ে বেশি? উত্তর হলো ____।",
-        "answer": "কলা",
+        "sentence": "তথ্য বা বস্তুর সংখ্যা সাজিয়ে সহজে গণনা করতে ____ তৈরি করা হয়।",
+        "answer": "তালিকা",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u7-f2",
+        "chapterId": "c2-m-u7",
+        "lessonId": "c2-m-u7-l1",
+        "sentence": "প্রথমে প্রতিটি ফলের জন্য একটি করে ____ দাগ টানা হয়।",
+        "answer": "খাড়া",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u7-f3",
+        "chapterId": "c2-m-u7",
+        "lessonId": "c2-m-u7-l1",
+        "sentence": "ফলের সারণি অনুযায়ী আমের সংখ্যা ছিল ____টি।",
+        "answer": "৭",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u7-f4",
+        "chapterId": "c2-m-u7",
+        "lessonId": "c2-m-u7-l1",
+        "sentence": "ট্যালি চিহ্নে কলা ____টি ও লিচু ৮টি ছিল।",
+        "answer": "৬",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u7-f5",
+        "chapterId": "c2-m-u7",
+        "lessonId": "c2-m-u7-l2",
+        "sentence": "ট্যালি চিহ্ন গুনে সারণির শেষে মোট ____ লিখতে হয়।",
+        "answer": "সংখ্যা",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u7-f6",
+        "chapterId": "c2-m-u7",
+        "lessonId": "c2-m-u7-l2",
+        "sentence": "ছবিতে থাকা বিভিন্ন প্রকার ____ সংখ্যা ট্যালি দিয়ে তালিকা করা যায়।",
+        "answer": "যানবাহনের",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u7-f7",
+        "chapterId": "c2-m-u7",
+        "lessonId": "c2-m-u7-l2",
+        "sentence": "শ্রেণি প্রতিনিধি বন্ধুদের প্রিয় ____ ও পাখির নাম জেনে তালিকা করে।",
+        "answer": "বিষয়ের",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u7-f8",
+        "chapterId": "c2-m-u7",
+        "lessonId": "c2-m-u7-l2",
+        "sentence": "৩টি পূর্ণ ৫-এর ট্যালি দলের মান সমান ____।",
+        "answer": "১৫",
+        "marks": 1
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "c2m-u1-tf1",
+        "chapterId": "c2-m-u1",
+        "lessonId": "c2-m-u1-l1",
+        "statement": "৩ শতক, ৪ দশক ও ৭ একক মিলে সংখ্যাটি হয় ৩৪৭।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u1-tf2",
+        "chapterId": "c2-m-u1",
+        "lessonId": "c2-m-u1-l2",
+        "statement": "৪৬০ ও ৬৩০ সংখ্যা দুটির মধ্যে ৬৩০ বড়ো।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u1-tf3",
+        "chapterId": "c2-m-u1",
+        "lessonId": "c2-m-u1-l3",
+        "statement": "২, ৪, ৬, ৮, ১০ একটি বিজোড় সংখ্যার প্যাটার্ন।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: ২, ৪, ৬, ৮, ১০ হলো জোড় সংখ্যার প্যাটার্ন।)",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u1-tf4",
+        "chapterId": "c2-m-u1",
+        "lessonId": "c2-m-u1-l4",
+        "statement": "দশম-এর সংক্ষিপ্ত রূপ হলো ১০ম।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u1-tf5",
+        "chapterId": "c2-m-u1",
+        "lessonId": "c2-m-u1-l1",
+        "statement": "৭৯ কথায় লিখলে হয় ‘উনআশি’।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u2-tf1",
+        "chapterId": "c2-m-u2",
+        "lessonId": "c2-m-u2-l1",
+        "statement": "যোগ করার সময় আমরা সবসময় একক স্থান থেকে শুরু করি।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u2-tf2",
+        "chapterId": "c2-m-u2",
+        "lessonId": "c2-m-u2-l1",
+        "statement": "বিয়োগের সর্বপ্রথম বড়ো সংখ্যাটি হলো অন্য দুটি সংখ্যার যোগফল।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u2-tf3",
+        "chapterId": "c2-m-u2",
+        "lessonId": "c2-m-u2-l2",
+        "statement": "৪৮৮ + ৩৯৪ = ৮৭২।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: ৪৮৮ + ৩৯৪ = ৮৮২।)",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u2-tf4",
+        "chapterId": "c2-m-u2",
+        "lessonId": "c2-m-u2-l3",
+        "statement": "৬৭৫ থেকে ৪২১ বিয়োগ করলে ২৫৪ হয়।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u2-tf5",
+        "chapterId": "c2-m-u2",
+        "lessonId": "c2-m-u2-l3",
+        "statement": "বাংলাদেশ ৩৫৮ রান ও শ্রীলঙ্কা ৩১২ রান করলে বাংলাদেশ ৪৬ রান বেশি করেছে।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u3-tf1",
+        "chapterId": "c2-m-u3",
+        "lessonId": "c2-m-u3-l1",
+        "statement": "৫ × ৮ = ৪০ এবং ২ × ৯ = ১৮।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u3-tf2",
+        "chapterId": "c2-m-u3",
+        "lessonId": "c2-m-u3-l2",
+        "statement": "যে কোনো সংখ্যাকে শূন্য দিয়ে গুণ করলে গুণফল সেই সংখ্যাটিই হয়।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: কোনো সংখ্যাকে ০ দিয়ে গুণ করলে গুণফল সবসময় ০ হয়।)",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u3-tf3",
+        "chapterId": "c2-m-u3",
+        "lessonId": "c2-m-u3-l3",
+        "statement": "সংখ্যা বিনিময় করে গুণ করলে গুণফলের কোনো পরিবর্তন হয় না।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u3-tf4",
+        "chapterId": "c2-m-u3",
+        "lessonId": "c2-m-u3-l2",
+        "statement": "৬ × ৫ = ৩০, যা ২ × ৫ এবং ৪ × ৫-এর যোগফল।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u3-tf5",
+        "chapterId": "c2-m-u3",
+        "lessonId": "c2-m-u3-l3",
+        "statement": "২১ × ৪ সমান ৮৪।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u4-tf1",
+        "chapterId": "c2-m-u4",
+        "lessonId": "c2-m-u4-l1",
+        "statement": "১ টাকার কয়েন দেখতে গোল আকৃতির।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u4-tf2",
+        "chapterId": "c2-m-u4",
+        "lessonId": "c2-m-u4-l1",
+        "statement": "ত্রিভুজ আকৃতির ৪টি কোণা ও ৪টি বাহু থাকে।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: ত্রিভুজ বা তিনকোনা আকৃতির ৩টি কোণা থাকে; চারকোনা (চতুর্ভুজ)-এর ৪টি কোণা থাকে।)",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u4-tf3",
+        "chapterId": "c2-m-u4",
+        "lessonId": "c2-m-u4-l1",
+        "statement": "ইট ও বই চারকোনা আকৃতির বস্তুর উদাহরণ।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u4-tf4",
+        "chapterId": "c2-m-u4",
+        "lessonId": "c2-m-u4-l2",
+        "statement": "জেব্রা ক্রসিং-এর সাদাকালো দাগে প্যাটার্ন রয়েছে।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u4-tf5",
+        "chapterId": "c2-m-u4",
+        "lessonId": "c2-m-u4-l2",
+        "statement": "জেব্রার শরীরে কোনো প্যাটার্ন দেখা যায় না।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: জেব্রার শরীরে সাদাকালো সুন্দর প্যাটার্ন রয়েছে।)",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u5-tf1",
+        "chapterId": "c2-m-u5",
+        "lessonId": "c2-m-u5-l1",
+        "statement": "১ মিটার সমান ১০০ সেন্টিমিটার।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u5-tf2",
+        "chapterId": "c2-m-u5",
+        "lessonId": "c2-m-u5-l2",
+        "statement": "১ কিলোগ্রাম (কেজি) সমান ১০০০ গ্রাম।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u5-tf3",
+        "chapterId": "c2-m-u5",
+        "lessonId": "c2-m-u5-l3",
+        "statement": "তরল পদার্থের আয়তন কিলোগ্রামে মাপা হয়।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: তরলের আয়তন পরিমাপে লিটার (L / l) একক ব্যবহার করা হয়।)",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u5-tf4",
+        "chapterId": "c2-m-u5",
+        "lessonId": "c2-m-u5-l4",
+        "statement": "১ সপ্তাহ = ৭ দিন এবং ১ বছর = ১২ মাস।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u5-tf5",
+        "chapterId": "c2-m-u5",
+        "lessonId": "c2-m-u5-l4",
+        "statement": "অক্টোবর মাসের ৫ মাস পরে আসে মার্চ মাস।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u6-tf1",
+        "chapterId": "c2-m-u6",
+        "lessonId": "c2-m-u6-l1",
+        "statement": "বাংলাদেশি মুদ্রার সাংকেতিক চিহ্ন হলো ‘৳’।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u6-tf2",
+        "chapterId": "c2-m-u6",
+        "lessonId": "c2-m-u6-l1",
+        "statement": "২ টাকার ও ৫ টাকার কাগজের নোটের পাশাপাশি ধাতব মুদ্রা বা কয়েনও রয়েছে।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u6-tf3",
+        "chapterId": "c2-m-u6",
+        "lessonId": "c2-m-u6-l2",
+        "statement": "২টি ৫০০ টাকার নোট মিলে ২০০ টাকা হয়।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: ২টি ৫০০ টাকার নোট মিলে ১০০০ টাকা হয়।)",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u6-tf4",
+        "chapterId": "c2-m-u6",
+        "lessonId": "c2-m-u6-l2",
+        "statement": "১টি ১০০ টাকার নোট ও ২টি ৫০ টাকার নোট সমান ২০০ টাকা।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u6-tf5",
+        "chapterId": "c2-m-u6",
+        "lessonId": "c2-m-u6-l2",
+        "statement": "রানা-মেহেদের ১০০ + ৫০ টাকা থেকে ১২০ টাকা খরচ করলে ৪০ টাকা থাকে।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: ১৫০ - ১২০ = ৩০ টাকা অবশিষ্ট থাকে।)",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u7-tf1",
+        "chapterId": "c2-m-u7",
+        "lessonId": "c2-m-u7-l1",
+        "statement": "ট্যালি চিহ্নে ১ বোঝাতে ১টি খাড়া দাগ এবং ৪ বোঝাতে ৪টি খাড়া দাগ দেওয়া হয়।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u7-tf2",
+        "chapterId": "c2-m-u7",
+        "lessonId": "c2-m-u7-l1",
+        "statement": "পঞ্চম বস্তুটির জন্য ট্যালি চিহ্নে ৪টি খাড়া দাগের ওপর একটি আড়াআড়ি দাগ টানা হয়।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u7-tf3",
+        "chapterId": "c2-m-u7",
+        "lessonId": "c2-m-u7-l1",
+        "statement": "একটি ৫-এর ট্যালি দল ও পাশে আরও ২টি দাগ দিলে তা ৯ বোঝায়।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: একটি ৫-এর দল ও ২টি দাগ দিলে ৫ + ২ = ৭ বোঝায়।)",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u7-tf4",
+        "chapterId": "c2-m-u7",
+        "lessonId": "c2-m-u7-l2",
+        "statement": "উপাত্ত সংগ্রহ করে তালিকা বানালে মোট সংখ্যা খুব সহজে বের করা যায়।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u7-tf5",
+        "chapterId": "c2-m-u7",
+        "lessonId": "c2-m-u7-l2",
+        "statement": "রাস্তার যানবাহন বা প্রিয় রঙের সংখ্যা ট্যালি চিহ্ন ব্যবহার করে তালিকা করা যায়।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
         "marks": 1
       }
     ],
     "matching": [
       {
-        "id": "c2m-mat1",
-        "chapterId": "c2-m-u3",
-        "lessonId": "c2-m-l10",
+        "id": "c2m-u1-mat1",
+        "chapterId": "c2-m-u1",
+        "lessonId": "c2-m-u1-l1",
+        "left": [
+          "(ক) ৪৭",
+          "(খ) ৬৯",
+          "(গ) ৭৯",
+          "(ঘ) ৮৫",
+          "(ঙ) ১০০"
+        ],
+        "right": [
+          "(i) উনআশি",
+          "(ii) একশত",
+          "(iii) সাতচল্লিশ",
+          "(iv) উনসত্তর",
+          "(v) পঁচাশি"
+        ],
         "marks": 5,
+        "answers": [
+          "(ক) ৪৭ — (iii) সাতচল্লিশ",
+          "(খ) ৬৯ — (iv) উনসত্তর",
+          "(গ) ৭৯ — (i) উনআশি",
+          "(ঘ) ৮৫ — (v) পঁচাশি",
+          "(ঙ) ১০০ — (ii) একশত"
+        ]
+      },
+      {
+        "id": "c2m-u1-mat2",
+        "chapterId": "c2-m-u1",
+        "lessonId": "c2-m-u1-l4",
+        "left": [
+          "(ক) প্রথম",
+          "(খ) তৃতীয়",
+          "(গ) পঞ্চম",
+          "(ঘ) ষষ্ঠ",
+          "(ঙ) নবম"
+        ],
+        "right": [
+          "(i) ৫ম",
+          "(ii) ৯ম",
+          "(iii) ১ম",
+          "(iv) ৩য়",
+          "(v) ৬ষ্ঠ"
+        ],
+        "marks": 5,
+        "answers": [
+          "(ক) প্রথম — (iii) ১ম",
+          "(খ) তৃতীয় — (iv) ৩য়",
+          "(গ) পঞ্চম — (i) ৫ম",
+          "(ঘ) ষষ্ঠ — (v) ৬ষ্ঠ",
+          "(ঙ) নবম — (ii) ৯ম"
+        ]
+      },
+      {
+        "id": "c2m-u2-mat1",
+        "chapterId": "c2-m-u2",
+        "lessonId": "c2-m-u2-l1",
+        "left": [
+          "(ক) ৪৩ + ৩২",
+          "(খ) ৩৮ + ২৪",
+          "(গ) ৪৫ - ১৮",
+          "(ঘ) ৭০ + ৫০",
+          "(ঙ) ১২৫ - ৪৩"
+        ],
+        "right": [
+          "(i) ২৭",
+          "(ii) ৮২",
+          "(iii) ৭৫",
+          "(iv) ৬২",
+          "(v) ১২০"
+        ],
+        "marks": 5,
+        "answers": [
+          "(ক) ৪৩ + ৩২ — (iii) ৭৫",
+          "(খ) ৩৮ + ২৪ — (iv) ৬২",
+          "(গ) ৪৫ - ১৮ — (i) ২৭",
+          "(ঘ) ৭০ + ৫০ — (v) ১২০",
+          "(ঙ) ১২৫ - ৪৩ — (ii) ৮২"
+        ]
+      },
+      {
+        "id": "c2m-u2-mat2",
+        "chapterId": "c2-m-u2",
+        "lessonId": "c2-m-u2-l2",
+        "left": [
+          "(ক) ২১৬ + ১৪২",
+          "(খ) ৭৩ + ৫৪",
+          "(গ) ৫২৬ + ২৫৩",
+          "(ঘ) ৬৭৫ - ৪২১",
+          "(ঙ) ১২০ - ৫০"
+        ],
+        "right": [
+          "(i) ৭৭৯",
+          "(ii) ৭০",
+          "(iii) ৩৫৮",
+          "(iv) ১২৭",
+          "(v) ২৫৪"
+        ],
+        "marks": 5,
+        "answers": [
+          "(ক) ২১৬ + ১৪২ — (iii) ৩৫৮",
+          "(খ) ৭৩ + ৫৪ — (iv) ১২৭",
+          "(গ) ৫২৬ + ২৫৩ — (i) ৭৭৯",
+          "(ঘ) ৬৭৫ - ৪২১ — (v) ২৫৪",
+          "(ঙ) ১২০ - ৫০ — (ii) ৭০"
+        ]
+      },
+      {
+        "id": "c2m-u3-mat1",
+        "chapterId": "c2-m-u3",
+        "lessonId": "c2-m-u3-l2",
         "left": [
           "(ক) ৪ × ৭",
           "(খ) ৬ × ৬",
@@ -18087,6 +19304,7 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
           "(iv) ৩৬",
           "(v) ৪০"
         ],
+        "marks": 5,
         "answers": [
           "(ক) ৪ × ৭ — (iii) ২৮",
           "(খ) ৬ × ৬ — (iv) ৩৬",
@@ -18096,463 +19314,1208 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         ]
       },
       {
-        "id": "c2m-mat3",
-        "chapterId": "c2-m-u5",
-        "lessonId": "c2-m-l15",
-        "marks": 5,
+        "id": "c2m-u3-mat2",
+        "chapterId": "c2-m-u3",
+        "lessonId": "c2-m-u3-l3",
         "left": [
-          "(ক) ১ সপ্তাহ",
-          "(খ) ১ বছর",
-          "(গ) ১ ঘণ্টা",
-          "(ঘ) ১ দিন",
-          "(ঙ) ১ মিনিট"
+          "(ক) ১২ × ৪",
+          "(খ) ২৩ × ৩",
+          "(গ) ১১ × ৭",
+          "(ঘ) ২১ × ৪",
+          "(ঙ) ৯ × ০"
         ],
         "right": [
-          "(i) ৩৬৫ দিন",
-          "(ii) ২৪ ঘণ্টা",
-          "(iii) ৬০ সেকেন্ড",
-          "(iv) ৭ দিন",
-          "(v) ৬০ মিনিট"
+          "(i) ৭৭",
+          "(ii) ০",
+          "(iii) ৪৮",
+          "(iv) ৬৯",
+          "(v) ৮৪"
         ],
+        "marks": 5,
         "answers": [
-          "(ক) ১ সপ্তাহ — (iv) ৭ দিন",
-          "(খ) ১ বছর — (i) ৩৬৫ দিন",
-          "(গ) ১ ঘণ্টা — (v) ৬০ মিনিট",
-          "(ঘ) ১ দিন — (ii) ২৪ ঘণ্টা",
-          "(ঙ) ১ মিনিট — (iii) ৬০ সেকেন্ড"
+          "(ক) ১২ × ৪ — (iii) ৪৮",
+          "(খ) ২৩ × ৩ — (iv) ৬৯",
+          "(গ) ১১ × ৭ — (i) ৭৭",
+          "(ঘ) ২১ × ৪ — (v) ৮৪",
+          "(ঙ) ৯ × ০ — (ii) ০"
         ]
       },
       {
-        "id": "c2m-ex-mat",
+        "id": "c2m-u4-mat1",
         "chapterId": "c2-m-u4",
         "lessonId": "c2-m-u4-l1",
         "left": [
-          "(ক) ত্রিভুজ",
-          "(খ) ১ মিটার",
-          "(গ) ১ দিন",
-          "(ঘ) ৫০ টাকা",
-          "(ঙ) উপাত্ত"
+          "(ক) ১ টাকার কয়েন",
+          "(খ) সমুচা",
+          "(গ) বই ও ইট",
+          "(ঘ) রসগোল্লা",
+          "(ঙ) জেব্রা ক্রসিং"
         ],
         "right": [
-          "(i) ২৪ ঘণ্টা",
-          "(ii) সংগ্রহ করে সারণিতে সাজানো তথ্য",
-          "(iii) ৩টি বাহু ও ৩টি কোণ",
-          "(iv) ১০০ সেন্টিমিটার",
-          "(v) দুটি ২০ টাকা + একটি ১০ টাকা"
+          "(i) চারকোনা (চতুর্ভুজ)",
+          "(ii) সাদাকালো প্যাটার্ন",
+          "(iii) গোলাকার",
+          "(iv) তিনকোনা (ত্রিভুজ)",
+          "(v) গোল আকৃতি"
         ],
         "marks": 5,
         "answers": [
-          "(ক) ত্রিভুজ — (iii) ৩টি বাহু ও ৩টি কোণ",
-          "(খ) ১ মিটার — (iv) ১০০ সেন্টিমিটার",
-          "(গ) ১ দিন — (i) ২৪ ঘণ্টা",
-          "(ঘ) ৫০ টাকা — (v) দুটি ২০ টাকা + একটি ১০ টাকা",
-          "(ঙ) উপাত্ত — (ii) সংগ্রহ করে সারণিতে সাজানো তথ্য"
+          "(ক) ১ টাকার কয়েন — (iii) গোলাকার",
+          "(খ) সমুচা — (iv) তিনকোনা (ত্রিভুজ)",
+          "(গ) বই ও ইট — (i) চারকোনা (চতুর্ভুজ)",
+          "(ঘ) রসগোল্লা — (v) গোল আকৃতি",
+          "(ঙ) জেব্রা ক্রসিং — (ii) সাদাকালো প্যাটার্ন"
+        ]
+      },
+      {
+        "id": "c2m-u5-mat1",
+        "chapterId": "c2-m-u5",
+        "lessonId": "c2-m-u5-l4",
+        "left": [
+          "(ক) ১ মিটার",
+          "(খ) ১ কিলোগ্রাম",
+          "(গ) তরলের আয়তন",
+          "(ঘ) ১ সপ্তাহ",
+          "(ঙ) ১ বছর"
+        ],
+        "right": [
+          "(i) লিটার (L)",
+          "(ii) ১২ মাস",
+          "(iii) ১০০ সেন্টিমিটার",
+          "(iv) ১০০০ গ্রাম",
+          "(v) ৭ দিন"
+        ],
+        "marks": 5,
+        "answers": [
+          "(ক) ১ মিটার — (iii) ১০০ সেন্টিমিটার",
+          "(খ) ১ কিলোগ্রাম — (iv) ১০০০ গ্রাম",
+          "(গ) তরলের আয়তন — (i) লিটার (L)",
+          "(ঘ) ১ সপ্তাহ — (v) ৭ দিন",
+          "(ঙ) ১ বছর — (ii) ১২ মাস"
+        ]
+      },
+      {
+        "id": "c2m-u6-mat1",
+        "chapterId": "c2-m-u6",
+        "lessonId": "c2-m-u6-l2",
+        "left": [
+          "(ক) ১টি ১০০০ টাকার নোট",
+          "(খ) ১টি ৫০০ টাকার নোট",
+          "(গ) ১টি ২০০ টাকার নোট",
+          "(ঘ) ১টি ১০০ টাকার নোট",
+          "(ঙ) বাংলাদেশি মুদ্রা চিহ্ন"
+        ],
+        "right": [
+          "(i) ২টি ১০০ টাকার নোট",
+          "(ii) ৳",
+          "(iii) ২টি ৫০০ টাকার নোট",
+          "(iv) ৫টি ১০০ টাকার নোট",
+          "(v) ২টি ৫০ টাকার নোট"
+        ],
+        "marks": 5,
+        "answers": [
+          "(ক) ১টি ১০০০ টাকার নোট — (iii) ২টি ৫০০ টাকার নোট",
+          "(খ) ১টি ৫০০ টাকার নোট — (iv) ৫টি ১০০ টাকার নোট",
+          "(গ) ১টি ২০০ টাকার নোট — (i) ২টি ১০০ টাকার নোট",
+          "(ঘ) ১টি ১০০ টাকার নোট — (v) ২টি ৫০ টাকার নোট",
+          "(ঙ) বাংলাদেশি মুদ্রা চিহ্ন — (ii) ৳"
+        ]
+      },
+      {
+        "id": "c2m-u7-mat1",
+        "chapterId": "c2-m-u7",
+        "lessonId": "c2-m-u7-l1",
+        "left": [
+          "(ক) আম (পৃ. ১২৬)",
+          "(খ) কলা (পৃ. ১২৬)",
+          "(গ) লিচু (পৃ. ১২৬)",
+          "(ঘ) আপেল (পৃ. ১২৬)",
+          "(ঙ) পূর্ণ ট্যালি দল"
+        ],
+        "right": [
+          "(i) ৮টি",
+          "(ii) ৫ দাগ (৪ খাড়া ও ১ আড়াআড়ি)",
+          "(iii) ৭টি",
+          "(iv) ৬টি",
+          "(v) ৫টি"
+        ],
+        "marks": 5,
+        "answers": [
+          "(ক) আম (পৃ. ১২৬) — (iii) ৭টি",
+          "(খ) কলা (পৃ. ১২৬) — (iv) ৬টি",
+          "(গ) লিচু (পৃ. ১২৬) — (i) ৮টি",
+          "(ঘ) আপেল (পৃ. ১২৬) — (v) ৫টি",
+          "(ঙ) পূর্ণ ট্যালি দল — (ii) ৫ দাগ (৪ খাড়া ও ১ আড়াআড়ি)"
         ]
       }
     ],
     "shortQuestions": [
       {
-        "id": "c2m-s1",
+        "id": "c2m-u1-s1",
         "chapterId": "c2-m-u1",
-        "lessonId": "c2-m-l1",
-        "question": "৯৮ সংখ্যাটিতে ৯ এবং ৮ এর স্থানীয় মান লেখো।",
-        "answer": "৯ এর স্থানীয় মান ৯০ (৯ দশক) এবং ৮ এর স্থানীয় মান ৮ (৮ একক)।",
+        "lessonId": "c2-m-u1-l1",
+        "question": "কথায় লেখো: ২৮, ৪৯, ৬৭, ৯৫।",
+        "answer": "আটাশ, উনপঞ্চাশ, সাতষট্টি, পঁচানব্বই।",
         "marks": 2
       },
       {
-        "id": "c2m-s2",
+        "id": "c2m-u1-s2",
         "chapterId": "c2-m-u1",
-        "lessonId": "c2-m-l4",
-        "question": "৩১ থেকে ৪০ পর্যন্ত জোড় সংখ্যাগুলো লেখো।",
-        "answer": "৩২, ৩৪, ৩৬, ৩৮, ৪০।",
+        "lessonId": "c2-m-u1-l1",
+        "question": "অঙ্কে লেখো: (ক) একশত দশ (খ) পাঁচশত পঁচাশি।",
+        "answer": "(ক) ১১০ (খ) ৫৮৫",
         "marks": 2
       },
       {
-        "id": "c2m-s3",
+        "id": "c2m-u1-s3",
         "chapterId": "c2-m-u1",
-        "lessonId": "c2-m-l5",
-        "question": "প্রথম থেকে দশম পর্যন্ত ক্রমবাচক সংখ্যাগুলোর সংক্ষিপ্ত রূপ লেখো।",
-        "answer": "১ম, ২য়, ৩য়, ৪র্থ, ৫ম, ৬ষ্ঠ, ৭ম, ৮ম, ৯ম, ১০ম।",
+        "lessonId": "c2-m-u1-l2",
+        "question": "৯৮ সংখ্যাটিতে ৯ এবং ৮-এর স্থানীয় মান লেখো।",
+        "answer": "৯-এর স্থানীয় মান ৯০ (৯ দশক) এবং ৮-এর স্থানীয় মান ৮ (৮ একক)।",
         "marks": 2
       },
       {
-        "id": "c2m-s4",
+        "id": "c2m-u1-s4",
+        "chapterId": "c2-m-u1",
+        "lessonId": "c2-m-u1-l2",
+        "question": "ছোটো থেকে বড়ো ক্রমানুসারে সাজাও: ২৩২, ২২৩, ২৩৯।",
+        "answer": "২২৩, ২৩২, ২৩৯।",
+        "marks": 2
+      },
+      {
+        "id": "c2m-u1-s5",
+        "chapterId": "c2-m-u1",
+        "lessonId": "c2-m-u1-l3",
+        "question": "৮, ১৩, ২০, ১১, ২৪, ৬, ১৮, ৭ থেকে জোড় ও বিজোড় সংখ্যা আলাদা করো।",
+        "answer": "জোড়: ৮, ২০, ২৪, ৬, ১৮। বিজোড়: ১৩, ১১, ৭।",
+        "marks": 2
+      },
+      {
+        "id": "c2m-u1-s6",
+        "chapterId": "c2-m-u1",
+        "lessonId": "c2-m-u1-l3",
+        "question": "সংখ্যা প্যাটার্নের পরবর্তী তিনটি সংখ্যা লেখো: ১, ৩, ৫, ৭, ___, ___, ___।",
+        "answer": "৯, ১১, ১৩ (প্রতি ক্ষেত্রে ২ করে বাড়ছে)।",
+        "marks": 2
+      },
+      {
+        "id": "c2m-u1-s7",
+        "chapterId": "c2-m-u1",
+        "lessonId": "c2-m-u1-l4",
+        "question": "প্রথম থেকে পঞ্চম পর্যন্ত ক্রমবাচক সংখ্যা ও সংক্ষিপ্ত রূপ লেখো।",
+        "answer": "প্রথম (১ম), দ্বিতীয় (২য়), তৃতীয় (৩য়), চতুর্থ (৪র্থ), পঞ্চম (৫ম)।",
+        "marks": 2
+      },
+      {
+        "id": "c2m-u1-s8",
+        "chapterId": "c2-m-u1",
+        "lessonId": "c2-m-u1-l4",
+        "question": "একটি লাইনে মিতান পিছন থেকে ৮ম এবং সামনে আরও ৫ জন শিক্ষার্থী আছে। লাইনে কতজন?",
+        "answer": "৮ + ৫ = ১৩ জন শিক্ষার্থী।",
+        "marks": 2
+      },
+      {
+        "id": "c2m-u2-s1",
         "chapterId": "c2-m-u2",
-        "lessonId": "c2-m-l7",
-        "question": "উপর-নিচ যোগ করো: ৪৫ + ৩৭ = কত?",
-        "answer": "৮২।",
+        "lessonId": "c2-m-u2-l1",
+        "question": "যোগ করো: ৪৩ + ৩২ এবং ৩৮ + ২৪।",
+        "answer": "৪৩ + ৩২ = ৭৫ এবং ৩৮ + ২৪ = ৬২।",
         "marks": 2
       },
       {
-        "id": "c2m-s5",
+        "id": "c2m-u2-s2",
         "chapterId": "c2-m-u2",
-        "lessonId": "c2-m-l9",
-        "question": "ধার নিয়ে বিয়োগ করো: ৭২ - ৩৮ = কত?",
-        "answer": "৩৪।",
+        "lessonId": "c2-m-u2-l1",
+        "question": "খালি ঘর পূরণ করো: ১৪ + [ ] = ৩৫ এবং ২৯ - [ ] = ১৭।",
+        "answer": "১৪ + ২১ = ৩৫ এবং ২৯ - ১২ = ১৭।",
         "marks": 2
       },
       {
-        "id": "c2m-s6",
+        "id": "c2m-u2-s3",
+        "chapterId": "c2-m-u2",
+        "lessonId": "c2-m-u2-l1",
+        "question": "দিলীপ বাজার থেকে ৪৫ টাকার মাছ ও ৩৮ টাকার সবজি কিনলে মোট কত খরচ হয়?",
+        "answer": "৪৫ + ৩৮ = ৮৩ টাকা।",
+        "marks": 2
+      },
+      {
+        "id": "c2m-u2-s4",
+        "chapterId": "c2-m-u2",
+        "lessonId": "c2-m-u2-l2",
+        "question": "যোগ করো: ৫২৬ + ২৩৩ এবং ৭০ + ৫০।",
+        "answer": "৫২৬ + ২৩৩ = ৭৫৯ এবং ৭০ + ৫০ = ১২০।",
+        "marks": 2
+      },
+      {
+        "id": "c2m-u2-s5",
+        "chapterId": "c2-m-u2",
+        "lessonId": "c2-m-u2-l2",
+        "question": "রাফি ঈদে বাবার কাছ থেকে ২৫০ টাকা ও মায়ের কাছ থেকে ১২০ টাকা পেলে মোট কত হলো?",
+        "answer": "২৫০ + ১২০ = ৩৭০ টাকা।",
+        "marks": 2
+      },
+      {
+        "id": "c2m-u2-s6",
+        "chapterId": "c2-m-u2",
+        "lessonId": "c2-m-u2-l3",
+        "question": "বিয়োগ করো: ৩২৫ - ১৩ এবং ১২৫ - ৪৩।",
+        "answer": "৩২৫ - ১৩ = ৩১২ এবং ১২৫ - ৪৩ = ৮২।",
+        "marks": 2
+      },
+      {
+        "id": "c2m-u2-s7",
+        "chapterId": "c2-m-u2",
+        "lessonId": "c2-m-u2-l3",
+        "question": "৩৫৫ থেকে কোন সংখ্যা বিয়োগ করলে ২৪৫ হবে?",
+        "answer": "৩৫৫ - ২৪৫ = ১১০।",
+        "marks": 2
+      },
+      {
+        "id": "c2m-u2-s8",
+        "chapterId": "c2-m-u2",
+        "lessonId": "c2-m-u2-l3",
+        "question": "দুটি সংখ্যার যোগফল ৮৪০। একটি সংখ্যা ৫২৭ হলে অপর সংখ্যাটি কত?",
+        "answer": "৮৪০ - ৫২৭ = ৩১৩।",
+        "marks": 2
+      },
+      {
+        "id": "c2m-u3-s1",
         "chapterId": "c2-m-u3",
-        "lessonId": "c2-m-l10",
-        "question": "৭ এর ঘরের নামতা ব্যবহার করে লেখো: ৭ × ৬ = কত?",
-        "answer": "৪২।",
+        "lessonId": "c2-m-u3-l1",
+        "question": "৬টি থালায় প্রতিটি ৫টি করে লিচু থাকলে একত্রে কতগুলো লিচু আছে?",
+        "answer": "৫ × ৬ = ৩০টি লিচু।",
         "marks": 2
       },
       {
-        "id": "c2m-s8",
+        "id": "c2m-u3-s2",
+        "chapterId": "c2-m-u3",
+        "lessonId": "c2-m-u3-l1",
+        "question": "মীনা প্রতিদিন বইয়ের ২ পৃষ্ঠা পড়লে ৭ দিনে কত পৃষ্ঠা পড়বে?",
+        "answer": "২ × ৭ = ১৪ পৃষ্ঠা।",
+        "marks": 2
+      },
+      {
+        "id": "c2m-u3-s3",
+        "chapterId": "c2-m-u3",
+        "lessonId": "c2-m-u3-l1",
+        "question": "১টি থালায় ৩টি পেয়ারা সাজানো হলে ৭টি থালায় কতটি পেয়ারা প্রয়োজন?",
+        "answer": "৩ × ৭ = ২১টি পেয়ারা।",
+        "marks": 2
+      },
+      {
+        "id": "c2m-u3-s4",
+        "chapterId": "c2-m-u3",
+        "lessonId": "c2-m-u3-l1",
+        "question": "১টি চেয়ারের ৪টি পায়া থাকলে ৬টি চেয়ারের কতটি পায়া রয়েছে?",
+        "answer": "৪ × ৬ = ২৪টি পায়া।",
+        "marks": 2
+      },
+      {
+        "id": "c2m-u3-s5",
+        "chapterId": "c2-m-u3",
+        "lessonId": "c2-m-u3-l2",
+        "question": "৭ দিনে ১ সপ্তাহ। ৮ সপ্তাহে মোট কত দিন?",
+        "answer": "৭ × ৮ = ৫৬ দিন।",
+        "marks": 2
+      },
+      {
+        "id": "c2m-u3-s6",
+        "chapterId": "c2-m-u3",
+        "lessonId": "c2-m-u3-l2",
+        "question": "৫টি বাক্সের প্রতিটিতে ৮টি করে চকলেট থাকলে মোট কতগুলো চকলেট?",
+        "answer": "৮ × ৫ = ৪০টি চকলেট।",
+        "marks": 2
+      },
+      {
+        "id": "c2m-u3-s7",
+        "chapterId": "c2-m-u3",
+        "lessonId": "c2-m-u3-l2",
+        "question": "৯ ও ০ গুণ করলে কত হয় এবং যে কোনো সংখ্যাকে ১ দিয়ে গুণ করলে কী হয়?",
+        "answer": "৯ × ০ = ০ এবং ১ দিয়ে গুণ করলে সেই সংখ্যাটিই পাওয়া যায়।",
+        "marks": 2
+      },
+      {
+        "id": "c2m-u3-s8",
+        "chapterId": "c2-m-u3",
+        "lessonId": "c2-m-u3-l3",
+        "question": "গুণ করো: ১৪ × ২, ৩৪ × ২ এবং ২১ × ৪।",
+        "answer": "১৪ × ২ = ২৮, ৩৪ × ২ = ৬৮ এবং ২১ × ৪ = ৮৪।",
+        "marks": 2
+      },
+      {
+        "id": "c2m-u4-s1",
+        "chapterId": "c2-m-u4",
+        "lessonId": "c2-m-u4-l1",
+        "question": "গোলাকার (গোল আকৃতি) তিনটি পরিচিত বস্তুর নাম লেখো।",
+        "answer": "১ টাকার কয়েন, ফুটবল ও আংটি (বা রসগোল্লা)।",
+        "marks": 2
+      },
+      {
+        "id": "c2m-u4-s2",
+        "chapterId": "c2-m-u4",
+        "lessonId": "c2-m-u4-l1",
+        "question": "তিনকোনা (ত্রিভুজ আকার) দুটি বস্তুর নাম লেখো।",
+        "answer": "সমুচা ও প্রিজম (পৃ. ১০২-১০৩ অনুযায়ী)।",
+        "marks": 2
+      },
+      {
+        "id": "c2m-u4-s3",
+        "chapterId": "c2-m-u4",
+        "lessonId": "c2-m-u4-l1",
+        "question": "চারকোনা (চতুর্ভুজ আকার) তিনটি বস্তুর নাম লেখো।",
+        "answer": "বই, ম্যাচের বাক্স ও ইট।",
+        "marks": 2
+      },
+      {
+        "id": "c2m-u4-s4",
+        "chapterId": "c2-m-u4",
+        "lessonId": "c2-m-u4-l1",
+        "question": "খাবারগুলো কোন জ্যামিতিক আকৃতির লেখো: (ক) সমুচা (খ) রসগোল্লা।",
+        "answer": "(ক) সমুচা: তিনকোনা/ত্রিভুজ আকৃতি (খ) রসগোল্লা: গোলাকার।",
+        "marks": 2
+      },
+      {
+        "id": "c2m-u4-s5",
+        "chapterId": "c2-m-u4",
+        "lessonId": "c2-m-u4-l1",
+        "question": "তোমার শ্রেণিকক্ষে দেখা চারকোনা আকৃতির দুটি জিনিস কী কী?",
+        "answer": "ব্ল্যাকবোর্ড, বই ও খাতা।",
+        "marks": 2
+      },
+      {
+        "id": "c2m-u4-s6",
+        "chapterId": "c2-m-u4",
+        "lessonId": "c2-m-u4-l2",
+        "question": "পৃষ্ঠা ১০৫ অনুযায়ী রাস্তায় ও প্রাণীর দেহে কী কী প্যাটার্ন দেখা যায়?",
+        "answer": "রাস্তার জেব্রা ক্রসিং-এ সাদাকালো প্যাটার্ন এবং জেব্রার শরীরে ডোরা কাটা প্যাটার্ন দেখা যায়।",
+        "marks": 2
+      },
+      {
+        "id": "c2m-u4-s7",
+        "chapterId": "c2-m-u4",
+        "lessonId": "c2-m-u4-l2",
+        "question": "গোলাকার ও চতুর্ভুজ আকৃতি দিয়ে একটি ৬ ধাপের প্যাটার্ন তৈরি করো।",
+        "answer": "গোলাকার, গোলাকার, চতুর্ভুজ, গোলাকার, গোলাকার, চতুর্ভুজ।",
+        "marks": 2
+      },
+      {
+        "id": "c2m-u4-s8",
+        "chapterId": "c2-m-u4",
+        "lessonId": "c2-m-u4-l2",
+        "question": "ত্রিভুজ ও চতুর্ভুজ আকৃতি ব্যবহার করে ৪ ধাপের একটি প্যাটার্ন লেখো।",
+        "answer": "ত্রিভুজ, ত্রিভুজ, চতুর্ভুজ, ত্রিভুজ (বা ত্রিভুজ, চতুর্ভুজ, ত্রিভুজ, চতুর্ভুজ)।",
+        "marks": 2
+      },
+      {
+        "id": "c2m-u5-s1",
+        "chapterId": "c2-m-u5",
+        "lessonId": "c2-m-u5-l1",
+        "question": "১ মিটার সমান কত সেন্টিমিটার? ২ মিটারে কত সেন্টিমিটার হবে?",
+        "answer": "১ মিটার = ১০০ সেন্টিমিটার; ২ মিটার = ২০০ সেন্টিমিটার।",
+        "marks": 2
+      },
+      {
+        "id": "c2m-u5-s2",
+        "chapterId": "c2-m-u5",
+        "lessonId": "c2-m-u5-l1",
+        "question": "স্কেল ব্যবহার করে পেন্সিল মাপার প্রথম ও দ্বিতীয় ধাপ কী?",
+        "answer": "১. পেন্সিলের এক প্রান্ত স্কেলের ০ দাগে স্থাপন করা; ২. অন্য প্রান্ত কোন সংখ্যার সাথে মেলে তা দেখা।",
+        "marks": 2
+      },
+      {
+        "id": "c2m-u5-s3",
+        "chapterId": "c2-m-u5",
+        "lessonId": "c2-m-u5-l2",
+        "question": "ওজন পরিমাপের মূল দুটি একক কী কী এবং বস্তুর ওজন কী দিয়ে মাপা হয়?",
+        "answer": "কিলোগ্রাম (কেজি) ও গ্রাম; দাঁড়িপাল্লা বা ডিজিটাল মাপনী দিয়ে মাপা হয়।",
+        "marks": 2
+      },
+      {
+        "id": "c2m-u5-s4",
+        "chapterId": "c2-m-u5",
+        "lessonId": "c2-m-u5-l2",
+        "question": "২৫ গ্রাম ওজন তৈরি করতে কয়টি ১০ গ্রাম ও ৫ গ্রামের বাটখারা লাগবে?",
+        "answer": "২টি ১০ গ্রামের এবং ১টি ৫ গ্রামের বাটখারা (১০ + ১০ + ৫ = ২৫ গ্রাম)।",
+        "marks": 2
+      },
+      {
+        "id": "c2m-u5-s5",
+        "chapterId": "c2-m-u5",
+        "lessonId": "c2-m-u5-l3",
+        "question": "তরল পরিমাপের একক কী এবং ইংরেজি কোন অক্ষর দিয়ে নির্দেশ করা হয়?",
+        "answer": "লিটার; ইংরেজি ‘L’ বা ‘l’ দিয়ে নির্দেশ করা হয়।",
+        "marks": 2
+      },
+      {
+        "id": "c2m-u5-s6",
+        "chapterId": "c2-m-u5",
+        "lessonId": "c2-m-u5-l4",
+        "question": "ঘড়ির তিনটি কাঁটা কী কী নির্দেশ করে?",
+        "answer": "ঘণ্টার কাঁটা, মিনিটের কাঁটা ও সেকেন্ডের কাঁটা।",
+        "marks": 2
+      },
+      {
+        "id": "c2m-u5-s7",
+        "chapterId": "c2-m-u5",
+        "lessonId": "c2-m-u5-l4",
+        "question": "১ সপ্তাহে কত দিন, ১ মাসে সাধারণত কত দিন ও ১ বছরে কত মাস?",
+        "answer": "১ সপ্তাহ = ৭ দিন, ১ মাস = ৩০ দিন, ১ বছর = ১২ মাস।",
+        "marks": 2
+      },
+      {
+        "id": "c2m-u5-s8",
+        "chapterId": "c2-m-u5",
+        "lessonId": "c2-m-u5-l4",
+        "question": "জুন মাসের দুই মাস পরের ইংরেজি মাস ও মাঘ মাসের আগের বাংলা মাস কোনটি?",
+        "answer": "জুন মাসের দুই মাস পরের মাস আগস্ট; মাঘ মাসের আগের মাস পৌষ।",
+        "marks": 2
+      },
+      {
+        "id": "c2m-u6-s1",
         "chapterId": "c2-m-u6",
-        "lessonId": "c2-m-l13",
-        "question": "একটি ৫০ টাকার নোট ভাঙালে কয়টি ১০ টাকার নোট পাওয়া যাবে?",
+        "lessonId": "c2-m-u6-l1",
+        "question": "বাংলাদেশি মুদ্রার কয়টি ধাতব মুদ্রা ও কী কী বড়ো কাগজের নোট বইয়ে দেখানো হয়েছে?",
+        "answer": "ধাতব মুদ্রা: ১, ২, ৫ টাকা। নোট: ২০০, ৫০০ ও ১০০০ টাকা (এ ছাড়া ১, ২, ৫, ১০, ২০, ৫০, ১০০ টাকার নোটও রয়েছে)।",
+        "marks": 2
+      },
+      {
+        "id": "c2m-u6-s2",
+        "chapterId": "c2-m-u6",
+        "lessonId": "c2-m-u6-l2",
+        "question": "১০০০ টাকার একটি নোট বিনিময় করে ৫০০ টাকা ও ২০০ টাকার কয়টি করে নোট পাওয়া যায়?",
+        "answer": "২টি ৫০০ টাকার নোট অথবা ৫টি ২০০ টাকার নোট।",
+        "marks": 2
+      },
+      {
+        "id": "c2m-u6-s3",
+        "chapterId": "c2-m-u6",
+        "lessonId": "c2-m-u6-l2",
+        "question": "২০০ টাকাকে ৫০ টাকার নোটে পরিবর্তন করলে কতটি নোট পাওয়া যাবে?",
+        "answer": "৪টি ৫০ টাকার নোট।",
+        "marks": 2
+      },
+      {
+        "id": "c2m-u6-s4",
+        "chapterId": "c2-m-u6",
+        "lessonId": "c2-m-u6-l2",
+        "question": "৩০ টাকা দামের ১টি কলম কিনতে ৫ টাকা ও ১০ টাকার নোট দিয়ে কীভাবে দাম দেবে?",
+        "answer": "২টি ১০ টাকার নোট এবং ২টি ৫ টাকার নোট (২০ + ১০ = ৩০ টাকা)।",
+        "marks": 2
+      },
+      {
+        "id": "c2m-u6-s5",
+        "chapterId": "c2-m-u6",
+        "lessonId": "c2-m-u6-l2",
+        "question": "৫০ টাকা বিনিময় করতে ১০ টাকার কয়টি নোট লাগে?",
         "answer": "৫টি ১০ টাকার নোট।",
         "marks": 2
       },
       {
-        "id": "c2m-s9",
-        "chapterId": "c2-m-u5",
-        "lessonId": "c2-m-l15",
-        "question": "১ ঘণ্টায় কত মিনিট এবং ১ মিনিটে কত সেকেন্ড?",
-        "answer": "১ ঘণ্টায় ৬০ মিনিট এবং ১ মিনিটে ৬০ সেকেন্ড।",
-        "marks": 2
-      },
-      {
-        "id": "c2m-s10",
-        "chapterId": "c2-m-u4",
-        "lessonId": "c2-m-l17",
-        "question": "সরলরেখা ও বক্ররেখার প্রধান পার্থক্য কী?",
-        "answer": "সরলরেখা সবসময় সোজা চলে এবং বক্ররেখা দিক পরিবর্তন করে বাঁকা চলে।",
-        "marks": 2
-      },
-      {
-        "id": "c2m-ex-s0",
-        "chapterId": "c2-m-u1",
-        "lessonId": "c2-m-u1-l1",
-        "question": "৩ শতক, ৪ দশক ও ৭ একক মিলে সংখ্যাটি কত হয়?",
-        "answer": "সঠিক উত্তর: ৩৪৭।",
-        "marks": 2
-      },
-      {
-        "id": "c2m-ex-s1",
-        "chapterId": "c2-m-u2",
-        "lessonId": "c2-m-u2-l1",
-        "question": "৪৮ + ২৭ = কত?",
-        "answer": "সঠিক উত্তর: ৭৫।",
-        "marks": 2
-      },
-      {
-        "id": "c2m-ex-s2",
-        "chapterId": "c2-m-u3",
-        "lessonId": "c2-m-u3-l1",
-        "question": "৭ × ৮ = কত?",
-        "answer": "সঠিক উত্তর: ৫৬।",
-        "marks": 2
-      },
-      {
-        "id": "c2m-ex-s3",
-        "chapterId": "c2-m-u4",
-        "lessonId": "c2-m-u4-l1",
-        "question": "একটি চারকোনা (বর্গ) আকৃতির কয়টি সমান বাহু থাকে?",
-        "answer": "সঠিক উত্তর: ৪টি।",
-        "marks": 2
-      },
-      {
-        "id": "c2m-ex-s4",
-        "chapterId": "c2-m-u4",
-        "lessonId": "c2-m-u4-l1",
-        "question": "৫, ১০, ১৫, ২০, ____ — পরের সংখ্যাটি কত?",
-        "answer": "সঠিক উত্তর: ২৫।",
-        "marks": 2
-      },
-      {
-        "id": "c2m-ex-s5",
-        "chapterId": "c2-m-u5",
-        "lessonId": "c2-m-u5-l1",
-        "question": "১ মিটার সমান কত সেন্টিমিটার?",
-        "answer": "সঠিক উত্তর: ১০০ সেমি।",
-        "marks": 2
-      },
-      {
-        "id": "c2m-ex-s6",
-        "chapterId": "c2-m-u5",
-        "lessonId": "c2-m-u5-l1",
-        "question": "এক দিন সমান কত ঘণ্টা?",
-        "answer": "সঠিক উত্তর: ২৪ ঘণ্টা।",
-        "marks": 2
-      },
-      {
-        "id": "c2m-ex-s7",
+        "id": "c2m-u6-s6",
         "chapterId": "c2-m-u6",
-        "lessonId": "c2-m-u6-l1",
-        "question": "একটি ৫০ টাকার নোটে ২টি কয়টি ২০ টাকার নোট ও ১টি ১০ টাকার নোট থাকে?",
-        "answer": "সঠিক উত্তর: ৫০ টাকা।",
+        "lessonId": "c2-m-u6-l2",
+        "question": "৬০ টাকার কলা কিনতে ৫০ টাকার নোট ছাড়া আর একটি কী নোট লাগবে?",
+        "answer": "১টি ১০ টাকার নোট (৫০ + ১০ = ৬০ টাকা)।",
         "marks": 2
       },
       {
-        "id": "c2m-ex-s8",
+        "id": "c2m-u6-s7",
         "chapterId": "c2-m-u6",
-        "lessonId": "c2-m-u6-l1",
-        "question": "২০ টাকা + ১০ টাকা + ৫ টাকা = মোট কত টাকা?",
-        "answer": "সঠিক উত্তর: ৩৫ টাকা।",
+        "lessonId": "c2-m-u6-l2",
+        "question": "১টি খাতা ও ১টি কলমের দাম একত্রে ১০৫ টাকা; কলম ১৫ টাকা হলে খাতার দাম কত?",
+        "answer": "১০৫ - ১৫ = ৯০ টাকা।",
         "marks": 2
       },
       {
-        "id": "c2m-ex-s9",
+        "id": "c2m-u6-s8",
+        "chapterId": "c2-m-u6",
+        "lessonId": "c2-m-u6-l2",
+        "question": "একজনের কাছে ১০০ টাকা ও বাবা ৫০ টাকা দিলেন; ১২০ টাকায় জ্যামিতি বক্স কিনলে কত রইল?",
+        "answer": "১৫০ - ১২০ = ৩০ টাকা।",
+        "marks": 2
+      },
+      {
+        "id": "c2m-u7-s1",
         "chapterId": "c2-m-u7",
         "lessonId": "c2-m-u7-l1",
-        "question": "উপাত্ত সংগ্রহ করে তা সুন্দরভাবে সারণিতে সাজালে কী সুবিধা হয়?",
-        "answer": "সঠিক উত্তর: সহজে গণনা ও তুলনা করা যায়।",
+        "question": "ট্যালি চিহ্ন বলতে কী বোঝো?",
+        "answer": "তথ্য বা বস্তু গণনার সময় প্রতিটি বস্তুর জন্য ১টি করে দাগ এবং প্রতি ৫ম বস্তুতে ৪ দাগের ওপর আড়াআড়ি দাগ দিয়ে সংখ্যা প্রকাশ করাকে ট্যালি চিহ্ন বলে।",
         "marks": 2
       },
       {
-        "id": "c2m-ex-s10",
+        "id": "c2m-u7-s2",
         "chapterId": "c2-m-u7",
         "lessonId": "c2-m-u7-l1",
-        "question": "কোনো সারণিতে আম ৪টি, কলা ৬টি ও কমলা ৫টি থাকলে কোন ফল সবচেয়ে বেশি?",
-        "answer": "সঠিক উত্তর: কলা।",
+        "question": "ট্যালি চিহ্নে ৪ এবং ৫ কীভাবে লিখতে হয়?",
+        "answer": "৪ লিখতে ৪টি খাড়া দাগ ||||; ৫ লিখতে ৪টি খাড়া দাগের ওপর একটি আড়াআড়ি দাগ।",
+        "marks": 2
+      },
+      {
+        "id": "c2m-u7-s3",
+        "chapterId": "c2-m-u7",
+        "lessonId": "c2-m-u7-l1",
+        "question": "আম ৭, কলা ৬, লিচু ৮ ও আপেল ৫ হলে ৪ প্রকারের মোট কতটি ফল ছিল?",
+        "answer": "৭ + ৬ + ৮ + ৫ = ২৬টি ফল।",
+        "marks": 2
+      },
+      {
+        "id": "c2m-u7-s4",
+        "chapterId": "c2-m-u7",
+        "lessonId": "c2-m-u7-l1",
+        "question": "লিচুর সংখ্যা আপেলের সংখ্যার চেয়ে কতটি বেশি ছিল?",
+        "answer": "৮ - ৫ = ৩টি বেশি।",
+        "marks": 2
+      },
+      {
+        "id": "c2m-u7-s5",
+        "chapterId": "c2-m-u7",
+        "lessonId": "c2-m-u7-l2",
+        "question": "৯ এবং ১২ বোঝাতে কয়টি পূর্ণ ৫-এর ট্যালি দল ও কয়টি একক দাগ লাগে?",
+        "answer": "৯-এ ১টি ৫-এর দল ও ৪টি একক দাগ; ১২-এ ২টি ৫-এর দল ও ২টি একক দাগ।",
+        "marks": 2
+      },
+      {
+        "id": "c2m-u7-s6",
+        "chapterId": "c2-m-u7",
+        "lessonId": "c2-m-u7-l2",
+        "question": "শ্রেণিতে ৮ জন বাংলা, ১০ জন ইংরেজি ও ১২ জন গণিত পছন্দ করলে মোট কত জন?",
+        "answer": "৮ + ১০ + ১২ = ৩০ জন।",
+        "marks": 2
+      },
+      {
+        "id": "c2m-u7-s7",
+        "chapterId": "c2-m-u7",
+        "lessonId": "c2-m-u7-l2",
+        "question": "ট্যালি সারণি তৈরির দুটি সুবিধা লেখো।",
+        "answer": "১. সহজে বস্তু গণনা করা যায় ২. কোনটি বেশি ও কোনটি কম তা দ্রুত বোঝা যায়।",
+        "marks": 2
+      },
+      {
+        "id": "c2m-u7-s8",
+        "chapterId": "c2-m-u7",
+        "lessonId": "c2-m-u7-l2",
+        "question": "গাছ থেকে ৬টি আম, ৫টি পাতা ও ৪টি ফুল তুললে কোনটি সবচেয়ে বেশি ও কোনটি সবচেয়ে কম?",
+        "answer": "সবচেয়ে বেশি আম (৬টি) এবং সবচেয়ে কম ফুল (৪টি)।",
         "marks": 2
       }
     ],
     "broadQuestions": [
       {
-        "id": "c2m-b1",
-        "chapterId": "c2-m-u2",
-        "lessonId": "c2-m-l7",
-        "question": "একটি বিদ্যালয়ে প্রথম শ্রেণিতে ৪৮ জন এবং দ্বিতীয় শ্রেণিতে ৪৫ জন শিক্ষার্থী আছে। ঐ দুটি শ্রেণিতে মোট কতজন শিক্ষার্থী আছে?",
-        "answer": "গাণিতিক বাক্য: ৪৮ + ৪৫ = ৯৩।\nসমাধান:\nপ্রথম শ্রেণিতে = ৪৮ জন\nদ্বিতীয় শ্রেণিতে = ৪৫ জন\n--------------------\nমোট শিক্ষার্থী = ৯৩ জন\nউত্তর: দুটি শ্রেণিতে মোট ৯৩ জন শিক্ষার্থী আছে।",
+        "id": "c2m-u1-b1",
+        "chapterId": "c2-m-u1",
+        "lessonId": "c2-m-u1-l2",
+        "question": "ছোটো থেকে বড়ো ও বড়ো থেকে ছোটো ক্রমানুসারে সাজাও: (ক) ৪৩০, ৪২৮, ৪৩৫ (খ) ৮২৭, ১৪৮, ৬৯০।",
+        "answer": "(ক) ছোটো থেকে বড়ো: ৪২৮, ৪৩০, ৪৩৫; বড়ো থেকে ছোটো: ৪৩৫, ৪৩০, ৪২৮।\n(খ) ছোটো থেকে বড়ো: ১৪৮, ৬৯০, ৮২৭; বড়ো থেকে ছোটো: ৮২৭, ৬৯০, ১৪৮।",
         "marks": 5
       },
       {
-        "id": "c2m-b2",
-        "chapterId": "c2-m-u2",
-        "lessonId": "c2-m-l9",
-        "question": "রহিমের কাছে ৮৫ টাকা ছিল। সে তার ছোট বোনকে ৩৭ টাকা দিল। এখন রহিমের কাছে আর কত টাকা রইল?",
-        "answer": "গাণিতিক বাক্য: ৮৫ - ৩৭ = ৪৮।\nসমাধান:\nরহিমের ছিল = ৮৫ টাকা\nবোনকে দিল = ৩৭ টাকা\n--------------------\nরহিমের রইল = ৪৮ টাকা\nউত্তর: রহিমের কাছে আর ৪৮ টাকা রইল।",
+        "id": "c2m-u1-b2",
+        "chapterId": "c2-m-u1",
+        "lessonId": "c2-m-u1-l2",
+        "question": "২৪৪২ সংখ্যাটির প্রতিটি অঙ্কের স্থানীয় মান বের করে বিস্তারিত লেখো।",
+        "answer": "২৪৪২ সংখ্যাটিতে:\n২ একক = ২\n৪ দশক = ৪০\n৪ শতক = ৪০০\n২ হাজার = ২০০০।\nঅতএব, ২ হাজার ৪ শত ৪ দশ ২ একক = ২৪৪২।",
         "marks": 5
       },
       {
-        "id": "c2m-b3",
-        "chapterId": "c2-m-u3",
-        "lessonId": "c2-m-l11",
-        "question": "১টি ঝুড়িতে ৮টি কমলা রাখা যায়। এরূপ ৬টি ঝুড়িতে মোট কতটি কমলা রাখা যাবে?",
-        "answer": "গাণিতিক বাক্য: ৮ × ৬ = ৪৮।\nসমাধান:\n১টি ঝুড়িতে ধরে = ৮টি কমলা\n৬টি ঝুড়িতে ধরে = ৮ × ৬ = ৪৮টি কমলা\nউত্তর: মোট ৪৮টি কমলা রাখা যাবে।",
+        "id": "c2m-u1-b3",
+        "chapterId": "c2-m-u1",
+        "lessonId": "c2-m-u1-l3",
+        "question": "জোড় সংখ্যার একটি প্যাটার্ন তৈরি করো যা ২৪ দিয়ে শুরু হয়ে প্রতি ক্ষেত্রে ৪ করে বাড়ে (প্রথম ৬টি সংখ্যা লেখো) এবং ২০-৪০ এর মধ্যের জোড় সংখ্যা লেখো।",
+        "answer": "২৪ থেকে ৪ করে বাড়ার প্যাটার্ন: ২৪, ২৮, ৩২, ৩৬, ৪০, ৪৪।\n২০-এর চেয়ে বড়ো ও ৪০-এর চেয়ে ছোটো জোড় সংখ্যা: ২২, ২৪, ২৬, ২৮, ৩০, ৩২, ৩৪, ৩৬, ৩৮।",
         "marks": 5
       },
       {
-        "id": "c2m-b4",
-        "chapterId": "c2-m-u4",
-        "lessonId": "c2-m-l17",
-        "question": "স্কেল ব্যবহার করে একটি ত্রিভুজ ও একটি চতুর্ভুজ সুন্দর করে আঁকো এবং এদের বাহু সংখ্যা উল্লেখ করো।",
-        "answer": "চিত্রদ্বয় সঠিকভাবে অঙ্কন সম্পন্ন।\nত্রিভুজের বাহু সংখ্যা ৩টি এবং চতুর্ভুজের বাহু সংখ্যা ৪টি।",
+        "id": "c2m-u1-b4",
+        "chapterId": "c2-m-u1",
+        "lessonId": "c2-m-u1-l4",
+        "question": "একটি লাইনে মিতান পিছন থেকে ৮ম এবং মিতানের সামনে আরও ৫ জন শিক্ষার্থী আছে। লাইনে মোট কতজন শিক্ষার্থী আছে? (গাণিতিক বাক্য ও উত্তর)",
+        "answer": "মিতানের সামনে আছে = ৫ জন\nমিতান নিজে = ১ জন (সব মিলিয়ে পিছন থেকে ৮ জন)\nগাণিতিক বাক্য: ৫ + ৮ = ১৩\nউত্তর: লাইনে মোট ১৩ জন শিক্ষার্থী আছে।",
         "marks": 5
       },
       {
-        "id": "c2m-ex-b0",
+        "id": "c2m-u1-b5",
         "chapterId": "c2-m-u1",
         "lessonId": "c2-m-u1-l1",
-        "question": "‘সংখ্যা ও স্থানীয় মান’ অধ্যায়ের সমস্যাটি ধাপে ধাপে সমাধান করো: ৩ শতক, ৪ দশক ও ৭ একক মিলে সংখ্যাটি কত হয়?",
-        "answer": "সমাধান: নির্ণেয় উত্তর = ৩৪৭।",
+        "question": "অঙ্কে ও কথায় লেখো: (ক) ১ শতক ১০ (খ) ৩ শতক ৪৯ (গ) ৫ শতক ৮৫ (ঘ) ৬ শতক ৭২ (ঙ) ৯ শতক ৮।",
+        "answer": "(ক) ১১০ (একশত দশ)\n(খ) ৩৪৯ (তিনশত উনপঞ্চাশ)\n(গ) ৫৮৫ (পাঁচশত পঁচাশি)\n(ঘ) ৬৭২ (ছয়শত বাহাত্তর)\n(ঙ) ৯০৮ (নয়শত আট)।",
         "marks": 5
       },
       {
-        "id": "c2m-ex-b1",
+        "id": "c2m-u2-b1",
         "chapterId": "c2-m-u2",
         "lessonId": "c2-m-u2-l1",
-        "question": "‘যোগ ও বিয়োগ’ অধ্যায়ের সমস্যাটি ধাপে ধাপে সমাধান করো: ৪৮ + ২৭ = কত?",
-        "answer": "সমাধান: নির্ণেয় উত্তর = ৭৫।",
+        "question": "বিজয় কিছু সংখ্যক আম বিক্রি করতে বাজারে যাচ্ছিল। তার চাচা তাকে আরও ১৫টি আম দিলেন। ৩৫টি আম বিক্রির পর তার কাছে ১২টি আম অবশিষ্ট থাকলে প্রথমে কতগুলো আম ছিল?",
+        "answer": "বিক্রি ও অবশিষ্ট মিলে চাচার দেওয়ার পর মোট আম = ৩৫ + ১২ = ৪৭টি।\nচাচা দেওয়ার আগে প্রথমে আম ছিল = ৪৭ - ১৫ = ৩২টি।\nউত্তর: প্রথমে ৩২টি আম ছিল।",
         "marks": 5
       },
       {
-        "id": "c2m-ex-b2",
+        "id": "c2m-u2-b2",
+        "chapterId": "c2-m-u2",
+        "lessonId": "c2-m-u2-l2",
+        "question": "একটি নার্সারিতে ১২৩টি গোলাপ ফুলের গাছ ও ১২৭টি গাঁদা ফুলের গাছ আছে। ওই নার্সারিতে মোট কতগুলো ফুল গাছ আছে?",
+        "answer": "গোলাপ ফুলের গাছ = ১২৩টি\nগাঁদা ফুলের গাছ = ১২৭টি\nমোট ফুল গাছ = ১২৩ + ১২৭ = ২৫০টি।\nউত্তর: ২৫০টি।",
+        "marks": 5
+      },
+      {
+        "id": "c2m-u2-b3",
+        "chapterId": "c2-m-u2",
+        "lessonId": "c2-m-u2-l3",
+        "question": "ক্রিকেট খেলায় বাংলাদেশ দল ৩৫৮ রান করেছে এবং শ্রীলঙ্কা দল ৩১২ রান করেছে। কোন দল বেশি রান করেছে এবং কত রান বেশি করেছে?",
+        "answer": "বাংলাদেশের রান = ৩৫৮\nশ্রীলঙ্কার রান = ৩১২\n৩৫৮ > ৩১২, তাই বাংলাদেশ বেশি রান করেছে।\nবেশি করেছে = ৩৫৮ - ৩১২ = ৪৬ রান।\nউত্তর: বাংলাদেশ ৪৬ রান বেশি করেছে।",
+        "marks": 5
+      },
+      {
+        "id": "c2m-u2-b4",
+        "chapterId": "c2-m-u2",
+        "lessonId": "c2-m-u2-l3",
+        "question": "একটি বিদ্যালয়ে ৬৮৫ জন শিক্ষার্থী ছিল। বছরের শুরুতে ২৭২ জন নতুন ভর্তি হলো এবং ৩৫ জন চলে গেল। এখন বিদ্যালয়ে কতজন শিক্ষার্থী রইল?",
+        "answer": "গাণিতিক বাক্য: ৬৮৫ + ২৭২ - ৩৫\nমোট = ৯৫৭ - ৩৫ = ৯২২ জন।\nউত্তর: ৯২২ জন শিক্ষার্থী রইল।",
+        "marks": 5
+      },
+      {
+        "id": "c2m-u2-b5",
+        "chapterId": "c2-m-u2",
+        "lessonId": "c2-m-u2-l3",
+        "question": "নিজাম সাহেব ৯৭০ টাকা নিয়ে বাজারে গেলেন। তিনি ৫৫০ টাকা দিয়ে গরুর মাংস ও ৩৭০ টাকা দিয়ে একটি মুরগি কিনলেন। (ক) তিনি মোট কত খরচ করলেন? (খ) তাঁর নিকট আর কত টাকা রইল?",
+        "answer": "(ক) মোট খরচ = ৫৫০ + ৩৭০ = ৯২০ টাকা।\n(খ) অবশিষ্ট রইল = ৯৭০ - ৯২০ = ৫০ টাকা।\nউত্তর: ৯২০ টাকা খরচ ও ৫০ টাকা অবশিষ্ট।",
+        "marks": 5
+      },
+      {
+        "id": "c2m-u3-b1",
         "chapterId": "c2-m-u3",
         "lessonId": "c2-m-u3-l1",
-        "question": "‘গুণ’ অধ্যায়ের সমস্যাটি ধাপে ধাপে সমাধান করো: ৭ × ৮ = কত?",
-        "answer": "সমাধান: নির্ণেয় উত্তর = ৫৬।",
+        "question": "রাজু ২ টাকা দামের ৬টি চকলেট কিনল। (১) চকলেটগুলোর দাম কত টাকা? (২) যদি সে আরও ৭টি চকলেট কিনে, তবে মোট কত টাকা লাগবে?",
+        "answer": "(১) ৬টি চকলেটের দাম = ২ × ৬ = ১২ টাকা।\n(২) মোট চকলেট = ৬ + ৭ = ১৩টি। মোট দাম = ২ × ১৩ = ২৬ টাকা (বা ১২ + ১৪ = ২৬ টাকা)।",
         "marks": 5
       },
       {
-        "id": "c2m-ex-b3",
+        "id": "c2m-u3-b2",
+        "chapterId": "c2-m-u3",
+        "lessonId": "c2-m-u3-l2",
+        "question": "৪ টাকা দরে ৭টি লিচু, ৬ টাকা দরে ৮টি আমড়া এবং ৯ টাকা দরে ৫টি কলা কিনতে মোট কত টাকা লাগবে?",
+        "answer": "লিচুর দাম = ৪ × ৭ = ২৮ টাকা\nআমড়ার দাম = ৬ × ৮ = ৪৮ টাকা\nকলার দাম = ৯ × ৫ = ৪৫ টাকা\nমোট টাকা = ২৮ + ৪৮ + ৪৫ = ১২১ টাকা।\nউত্তর: ১২১ টাকা।",
+        "marks": 5
+      },
+      {
+        "id": "c2m-u3-b3",
+        "chapterId": "c2-m-u3",
+        "lessonId": "c2-m-u3-l2",
+        "question": "প্রতিটি বেঞ্চে ৪ জন ছাত্র ও মোট ১০টি বেঞ্চ রয়েছে, আবার অন্য একটি দলের ৮টি বেঞ্চের প্রতিটিতে ৫ জন করে। প্রথম শ্রেণিকক্ষে কতজন ছাত্র বসতে পারে?",
+        "answer": "১টি বেঞ্চে বসে = ৪ জন\n১০টি বেঞ্চে বসে = ৪ × ১০ = ৪০ জন।\nউত্তর: ৪০ জন ছাত্র।",
+        "marks": 5
+      },
+      {
+        "id": "c2m-u3-b4",
+        "chapterId": "c2-m-u3",
+        "lessonId": "c2-m-u3-l3",
+        "question": "আব্দুল করিম ৩টি গল্পের বই কিনতে চায়। প্রতিটি বইয়ের মূল্য ৩০ টাকা। বই কিনতে তার কত টাকা লাগবে?",
+        "answer": "১টি বইয়ের মূল্য = ৩০ টাকা\n৩টি বইয়ের মূল্য = ৩০ × ৩ = ৯০ টাকা।\nউত্তর: ৯০ টাকা।",
+        "marks": 5
+      },
+      {
+        "id": "c2m-u3-b5",
+        "chapterId": "c2-m-u3",
+        "lessonId": "c2-m-u3-l3",
+        "question": "উজ্জ্বল ৪টি বই কিনতে চায়। প্রতিটি বইয়ের দাম ২২ টাকা হলে বই কিনতে তার কত টাকা লাগবে?",
+        "answer": "১টি বইয়ের দাম = ২২ টাকা\n৪টি বইয়ের দাম = ২২ × ৪ = ৮৮ টাকা।\nউত্তর: ৮৮ টাকা।",
+        "marks": 5
+      },
+      {
+        "id": "c2m-u4-b1",
         "chapterId": "c2-m-u4",
         "lessonId": "c2-m-u4-l1",
-        "question": "‘জ্যামিতিক আকৃতি ও প্যাটার্ন’ অধ্যায়ের সমস্যাটি ধাপে ধাপে সমাধান করো: একটি চারকোনা (বর্গ) আকৃতির কয়টি সমান বাহু থাকে?",
-        "answer": "সমাধান: নির্ণেয় উত্তর = ৪টি।",
+        "question": "গোল, তিনকোনা ও চারকোনা জ্যামিতিক আকৃতি বলতে কী বোঝো? প্রতিটি আকৃতির ২টি করে বাস্তব বস্তুর উদাহরণ দাও।",
+        "answer": "১. গোল আকৃতি: যে আকৃতি বৃত্ত বা গোলকের মতো গোল (যেমন: ফুটবল, ১ টাকার কয়েন)।\n২. তিনকোনা আকৃতি: যার ৩টি কোণা রয়েছে (যেমন: সমুচা, প্রিজম)।\n৩. চারকোনা আকৃতি: যার ৪টি কোণা রয়েছে (যেমন: বই, ম্যাচের বাক্স)।",
         "marks": 5
       },
       {
-        "id": "c2m-ex-b4",
+        "id": "c2m-u4-b2",
         "chapterId": "c2-m-u4",
         "lessonId": "c2-m-u4-l1",
-        "question": "‘জ্যামিতিক আকৃতি ও প্যাটার্ন’ অধ্যায়ের সমস্যাটি ধাপে ধাপে সমাধান করো: ৫, ১০, ১৫, ২০, ____ — পরের সংখ্যাটি কত?",
-        "answer": "সমাধান: নির্ণেয় উত্তর = ২৫।",
+        "question": "তিনকোনা (ত্রিভুজ), চারকোনা (চতুর্ভুজ) ও গোলাকার আকৃতি এঁকে প্রতিটির নাম ও ১টি করে বৈশিষ্ট্য লেখো।",
+        "answer": "১. ত্রিভুজ: ৩টি বাহু ও ৩টি কোণা থাকে।\n২. চতুর্ভুজ: ৪টি বাহু ও ৪টি কোণা থাকে।\n৩. গোলাকার: কোনো কোণা থাকে না, চারদিকে সমানভাবে গোল।",
         "marks": 5
       },
       {
-        "id": "c2m-ex-b5",
+        "id": "c2m-u4-b3",
+        "chapterId": "c2-m-u4",
+        "lessonId": "c2-m-u4-l1",
+        "question": "খাবারের আকৃতি শনাক্ত করো: (ক) সমুচা (খ) পাউরুটি (গ) রসগোল্লা (ঘ) বিস্কুট (ঙ) ছানার সন্দেশ।",
+        "answer": "(ক) সমুচা — তিনকোনা (ত্রিভুজ) আকৃতি\n(খ) পাউরুটি — চারকোনা (চতুর্ভুজ) আকৃতি\n(গ) রসগোল্লা — গোলাকার\n(ঘ) বিস্কুট — চারকোনা (বা গোল) আকৃতি\n(ঙ) ছানার সন্দেশ — চারকোনা আকৃতি।",
+        "marks": 5
+      },
+      {
+        "id": "c2m-u4-b4",
+        "chapterId": "c2-m-u4",
+        "lessonId": "c2-m-u4-l2",
+        "question": "পরিবেশে দেখা ৩টি প্যাটার্নের উদাহরণ লেখো এবং ত্রিভুজ ও চতুর্ভুজ ব্যবহার করে ১টি প্যাটার্ন তৈরি করে দেখাও।",
+        "answer": "পরিবেশের প্যাটার্ন: ১. রাস্তার জেব্রা ক্রসিং ২. জেব্রার শরীরের সাদাকালো ডোরা ৩. পাতা ও ফুলের সজ্জা।\nআকৃতির প্যাটার্ন: △ △ □ △ △ □ ...",
+        "marks": 5
+      },
+      {
+        "id": "c2m-u4-b5",
+        "chapterId": "c2-m-u4",
+        "lessonId": "c2-m-u4-l2",
+        "question": "গোলাকার (○) ও চতুর্ভুজ (□) আকৃতি ব্যবহার করে ৮ ধাপের একটি প্যাটার্ন তৈরি করো ও নিয়মটি লেখো।",
+        "answer": "প্যাটার্ন: ○ □ ○ □ ○ □ ○ □\nনিয়ম: প্রথমে ১টি গোলাকার ও পরে ১টি চতুর্ভুজ আকৃতি ক্রমানুসারে বারবার আসছে।",
+        "marks": 5
+      },
+      {
+        "id": "c2m-u5-b1",
         "chapterId": "c2-m-u5",
         "lessonId": "c2-m-u5-l1",
-        "question": "‘পরিমাপ’ অধ্যায়ের সমস্যাটি ধাপে ধাপে সমাধান করো: ১ মিটার সমান কত সেন্টিমিটার?",
-        "answer": "সমাধান: নির্ণেয় উত্তর = ১০০ সেমি।",
+        "question": "দৈর্ঘ্য, ওজন ও তরলের আয়তন পরিমাপের মূল এককগুলোর নাম এবং তাদের সম্পর্কগুলো লেখো।",
+        "answer": "১. দৈর্ঘ্য পরিমাপের একক: মিটার ও সেন্টিমিটার (১ মিটার = ১০০ সেন্টিমিটার)।\n২. ওজন পরিমাপের একক: কিলোগ্রাম ও গ্রাম (১ কেজি = ১০০০ গ্রাম)।\n৩. তরলের আয়তন পরিমাপের একক: লিটার (L)।",
         "marks": 5
       },
       {
-        "id": "c2m-ex-b6",
+        "id": "c2m-u5-b2",
         "chapterId": "c2-m-u5",
-        "lessonId": "c2-m-u5-l1",
-        "question": "‘পরিমাপ’ অধ্যায়ের সমস্যাটি ধাপে ধাপে সমাধান করো: এক দিন সমান কত ঘণ্টা?",
-        "answer": "সমাধান: নির্ণেয় উত্তর = ২৪ ঘণ্টা।",
+        "lessonId": "c2-m-u5-l2",
+        "question": "৫০ গ্রাম, ১০০ গ্রাম ও ২৫ গ্রাম ওজনের বাটখারা ভিন্ন ভিন্ন ছোটো বাটখারা দিয়ে কীভাবে সাজানো যায় (পাঠ্যবই পৃ. ১১২–১১৩ অনুসারে)?",
+        "answer": "৫০ গ্রাম = ২০ + ২০ + ১০ গ্রাম।\n১০০ গ্রাম = ৫০ + ৫০ গ্রাম অথবা ৫০ + ২০ + ২০ + ১০ গ্রাম।\n২৫ গ্রাম = ১০ + ১০ + ৫ গ্রাম অথবা ২০ + ৫ গ্রাম।",
         "marks": 5
       },
       {
-        "id": "c2m-ex-b7",
+        "id": "c2m-u5-b3",
+        "chapterId": "c2-m-u5",
+        "lessonId": "c2-m-u5-l3",
+        "question": "একটি জগ ২ লিটারের পাত্র এবং ১টি বালতিতে ১ লিটারের ৫টি বোতল পানি ধরে। বালতিতে মোট কত লিটার পানি ধরে ও বালতিতে কত লিটার বেশি ধরে?",
+        "answer": "বালতিতে ধরে = ১ × ৫ = ৫ লিটার পানি।\nবেশি ধরে = ৫ - ২ = ৩ লিটার পানি।\nউত্তর: বালতিতে ৫ লিটার ধরে এবং ৩ লিটার বেশি ধরে।",
+        "marks": 5
+      },
+      {
+        "id": "c2m-u5-b4",
+        "chapterId": "c2-m-u5",
+        "lessonId": "c2-m-u5-l4",
+        "question": "সপ্তাহের সাত দিনের নাম লেখো এবং ‘বুধবারের পরের দিন’ ও ‘সোমবারের আগের দিন’ কী কী তা লেখো।",
+        "answer": "সাত দিনের নাম: শনিবার, রবিবার, সোমবার, মঙ্গলবার, বুধবার, বৃহস্পতিবার ও শুক্রবার।\nবুধবারের পরের দিন: বৃহস্পতিবার।\nসোমবারের আগের দিন: রবিবার।",
+        "marks": 5
+      },
+      {
+        "id": "c2m-u5-b5",
+        "chapterId": "c2-m-u5",
+        "lessonId": "c2-m-u5-l4",
+        "question": "বাংলা ১২ মাসের নাম ক্রমানুসারে লেখো।",
+        "answer": "১. বৈশাখ ২. জ্যৈষ্ঠ ৩. আষাঢ় ৪. শ্রাবণ ৫. ভাদ্র ৬. আশ্বিন ৭. কার্তিক ৮. অগ্রহায়ণ ৯. পৌষ ১০. মাঘ ১১. ফাল্গুন ১২. চৈত্র।",
+        "marks": 5
+      },
+      {
+        "id": "c2m-u6-b1",
         "chapterId": "c2-m-u6",
-        "lessonId": "c2-m-u6-l1",
-        "question": "‘মুদ্রা’ অধ্যায়ের সমস্যাটি ধাপে ধাপে সমাধান করো: একটি ৫০ টাকার নোটে ২টি কয়টি ২০ টাকার নোট ও ১টি ১০ টাকার নোট থাকে?",
-        "answer": "সমাধান: নির্ণেয় উত্তর = ৫০ টাকা।",
+        "lessonId": "c2-m-u6-l2",
+        "question": "মিরাজ ৩০ টাকা দামের ১টি কলম কিনল। সে ১ টাকা, ২ টাকা, ৫ টাকা ও ১০ টাকার নোট ব্যবহার করে কীভাবে দাম পরিশোধ করতে পারে তার দুটি উপায় লেখো।",
+        "answer": "উপায় ১: ২টি ১০ টাকার নোট ও ২টি ৫ টাকার নোট (২০ + ১০ = ৩০ টাকা)।\nউপায় ২: ১টি ১০ টাকার নোট, ২টি ৫ টাকার নোট, ৪টি ২ টাকার ও ২টি ১ টাকার নোট (১০ + ১০ + ৮ + ২ = ৩০ টাকা)।",
         "marks": 5
       },
       {
-        "id": "c2m-ex-b8",
+        "id": "c2m-u6-b2",
         "chapterId": "c2-m-u6",
-        "lessonId": "c2-m-u6-l1",
-        "question": "‘মুদ্রা’ অধ্যায়ের সমস্যাটি ধাপে ধাপে সমাধান করো: ২০ টাকা + ১০ টাকা + ৫ টাকা = মোট কত টাকা?",
-        "answer": "সমাধান: নির্ণেয় উত্তর = ৩৫ টাকা।",
+        "lessonId": "c2-m-u6-l2",
+        "question": "ইভা ৪৫ টাকায় ১ হালি ডিম এবং ৬৫ টাকায় ১ প্যাকেট বিস্কুট কিনল। সে মোট কত টাকা খরচ করল ও ২০০ টাকা দিলে কত টাকা ফেরত পাবে?",
+        "answer": "মোট খরচ = ৪৫ + ৬৫ = ১১০ টাকা।\nফেরত পাবে = ২০০ - ১১০ = ৯০ টাকা।",
         "marks": 5
       },
       {
-        "id": "c2m-ex-b9",
+        "id": "c2m-u6-b3",
+        "chapterId": "c2-m-u6",
+        "lessonId": "c2-m-u6-l2",
+        "question": "১টি খাতা ও ১টি কলমের দাম একত্রে ১০৫ টাকা। ১টি কলমের দাম ১৫ টাকা হলে ১টি খাতার দাম কত?",
+        "answer": "খাতা ও কলমের দাম = ১০৫ টাকা\nকলমের দাম = ১৫ টাকা\nঅতএব, খাতার দাম = ১০৫ - ১৫ = ৯০ টাকা।\nউত্তর: ৯০ টাকা।",
+        "marks": 5
+      },
+      {
+        "id": "c2m-u6-b4",
+        "chapterId": "c2-m-u6",
+        "lessonId": "c2-m-u6-l2",
+        "question": "মেহেদের কাছে ১০০ টাকা ছিল এবং তার বাবা তাকে আরও ৫০ টাকা দিলেন। মেহেদ দোকান থেকে ১২০ টাকায় ১টি জ্যামিতি বক্স কিনল। তার কাছে এখন কত টাকা রইল?",
+        "answer": "মেহেদের মোট টাকা হলো = ১০০ + ৫০ = ১৫০ টাকা।\nজ্যামিতি বক্স কিনল = ১২০ টাকায়।\nতার কাছে অবশিষ্ট রইল = ১৫০ - ১২০ = ৩০ টাকা।",
+        "marks": 5
+      },
+      {
+        "id": "c2m-u6-b5",
+        "chapterId": "c2-m-u6",
+        "lessonId": "c2-m-u6-l2",
+        "question": "কলার দাম ৬০ টাকা ও লিচুর দাম ১২০ টাকা। ১৮০ টাকা দিতে গেলে ৫০, ২০ ও ১০ টাকার কতটি নোট প্রয়োজন (পাঠ্যবই পৃ. ১২৪ অনুসারে দুটি উপায়)?",
+        "answer": "১. ৬০ টাকা কলার জন্য: ১টি ৫০ টাকার ও ১টি ১০ টাকার নোট।\n২. ১২০ টাকা লিচুর জন্য: ২টি ৫০ টাকার ও ১টি ২০ টাকার নোট। মোট = ১৮০ টাকা।",
+        "marks": 5
+      },
+      {
+        "id": "c2m-u7-b1",
         "chapterId": "c2-m-u7",
         "lessonId": "c2-m-u7-l1",
-        "question": "‘উপাত্ত’ অধ্যায়ের সমস্যাটি ধাপে ধাপে সমাধান করো: উপাত্ত সংগ্রহ করে তা সুন্দরভাবে সারণিতে সাজালে কী সুবিধা হয়?",
-        "answer": "সমাধান: নির্ণেয় উত্তর = সহজে গণনা ও তুলনা করা যায়।",
+        "question": "ট্যালি চিহ্ন দিয়ে ফলের সারণি: আম ৭টি, কলা ৬টি, লিচু ৮টি, আপেল ৫টি। কোন ফল সবচেয়ে বেশি ও কোন ফল সবচেয়ে কম? মোট ফল কতটি?",
+        "answer": "সবচেয়ে বেশি ফল: লিচু (৮টি)।\nসবচেয়ে কম ফল: আপেল (৫টি)।\nমোট ফল = ৭ + ৬ + ৮ + ৫ = ২৬টি।",
         "marks": 5
       },
       {
-        "id": "c2m-ex-b10",
+        "id": "c2m-u7-b2",
         "chapterId": "c2-m-u7",
         "lessonId": "c2-m-u7-l1",
-        "question": "‘উপাত্ত’ অধ্যায়ের সমস্যাটি ধাপে ধাপে সমাধান করো: কোনো সারণিতে আম ৪টি, কলা ৬টি ও কমলা ৫টি থাকলে কোন ফল সবচেয়ে বেশি?",
-        "answer": "সমাধান: নির্ণেয় উত্তর = কলা।",
+        "question": "ট্যালি চিহ্ন লেখার নিয়ম উদাহরণসহ বোঝাও (১ থেকে ৬ পর্যন্ত লিখার পদ্ধতি দেখাও)।",
+        "answer": "১ থেকে ৪ পর্যন্ত বস্তুর জন্য ১, ২, ৩, ৪টি খাড়া দাগ দেওয়া হয়। ৫ম বস্তুটির জন্য আগের ৪টি খাড়া দাগের ওপর আড়াআড়ি একটি দাগ টেনে ৫-এর দল করা হয়। ৬ লিখতে ৫-এর একটি দল ও পাশে ১টি খাড়া দাগ দেওয়া হয়।",
+        "marks": 5
+      },
+      {
+        "id": "c2m-u7-b3",
+        "chapterId": "c2-m-u7",
+        "lessonId": "c2-m-u7-l2",
+        "question": "রাস্তায় একদিনে ৪টি বাস, ৭টি কার, ৬টি সিএনজি এবং ৫টি রিকশা দেখা গেলে ট্যালি চিহ্নের সংখ্যা ও মোট যানবাহন কতটি হবে?",
+        "answer": "মোট যানবাহন = ৪ + ৭ + ৬ + ৫ = ২২টি। এর মধ্যে কার সবচেয়ে বেশি (৭টি) ও বাস সবচেয়ে কম (৪টি)।",
+        "marks": 5
+      },
+      {
+        "id": "c2m-u7-b4",
+        "chapterId": "c2-m-u7",
+        "lessonId": "c2-m-u7-l2",
+        "question": "একটি শ্রেণিতে ৬ জন কাক, ৯ জন কোকিল, ৫ জন কবুতর ও ৮ জন শালিক পাখি ভালোবাসে। কোন পাখি সবচেয়ে বেশি ও কোনটি কম পছন্দনীয়? মোট শিক্ষার্থী কত?",
+        "answer": "সবচেয়ে পছন্দের পাখি: কোকিল (৯ জন) এবং কম পছন্দের: কবুতর (৫ জন)।\nমোট শিক্ষার্থী = ৬ + ৯ + ৫ + ৮ = ২৮ জন।",
+        "marks": 5
+      },
+      {
+        "id": "c2m-u7-b5",
+        "chapterId": "c2-m-u7",
+        "lessonId": "c2-m-u7-l2",
+        "question": "রং জরিপে লাল রং ৯ জন, নীল রং ৬ জন, সবুজ রং ৮ জন, হলুদ রং ৪ জন ও বেগুনি রং ৩ জন পছন্দ করলে মোট কত জন ও কোন দুটি রং মিলে ১৫ জন হয়?",
+        "answer": "মোট শিক্ষার্থী = ৯ + ৬ + ৮ + ৪ + ৩ = ৩০ জন।\nলাল (৯) ও নীল (৬) মিলিয়ে ৯ + ৬ = ১৫ জন হয়।",
         "marks": 5
       }
     ],
     "mentalMath": [
       {
-        "id": "c2m-mm1",
+        "id": "c2m-u1-mm1",
+        "chapterId": "c2-m-u1",
+        "lessonId": "c2-m-u1-l1",
+        "problem": "৫ দশক ৯ একক = কত?",
+        "answer": "৫৯",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u1-mm2",
+        "chapterId": "c2-m-u1",
+        "lessonId": "c2-m-u1-l1",
+        "problem": "১০০ সংখ্যাটিতে কয়টি ১০-এর দল আছে?",
+        "answer": "১০টি",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u1-mm3",
+        "chapterId": "c2-m-u1",
+        "lessonId": "c2-m-u1-l2",
+        "problem": "৬২০ ও ৬০২ এর মধ্যে বড়ো সংখ্যা কোনটি?",
+        "answer": "৬২০",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u1-mm4",
+        "chapterId": "c2-m-u1",
+        "lessonId": "c2-m-u1-l3",
+        "problem": "২, ৪, ৬, ৮, __ = ?",
+        "answer": "১০",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u1-mm5",
+        "chapterId": "c2-m-u1",
+        "lessonId": "c2-m-u1-l3",
+        "problem": "১৫, ২০, ২৫, __ = ?",
+        "answer": "৩০",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u1-mm6",
+        "chapterId": "c2-m-u1",
+        "lessonId": "c2-m-u1-l4",
+        "problem": "‘অষ্টম’-এর সংক্ষিপ্ত রূপ কী?",
+        "answer": "৮ম",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u2-mm1",
         "chapterId": "c2-m-u2",
-        "lessonId": "c2-m-l6",
+        "lessonId": "c2-m-u2-l1",
         "problem": "৫০ + ৫০ = কত?",
         "answer": "১০০",
         "marks": 1
       },
       {
-        "id": "c2m-mm2",
+        "id": "c2m-u2-mm2",
         "chapterId": "c2-m-u2",
-        "lessonId": "c2-m-l8",
+        "lessonId": "c2-m-u2-l1",
         "problem": "১০০ - ২৫ = কত?",
         "answer": "৭৫",
         "marks": 1
       },
       {
-        "id": "c2m-mm3",
+        "id": "c2m-u2-mm3",
+        "chapterId": "c2-m-u2",
+        "lessonId": "c2-m-u2-l2",
+        "problem": "৭০ + ৫০ = কত?",
+        "answer": "১২০",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u2-mm4",
+        "chapterId": "c2-m-u2",
+        "lessonId": "c2-m-u2-l2",
+        "problem": "৫০০ + ২০০ = কত?",
+        "answer": "৭০০",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u2-mm5",
+        "chapterId": "c2-m-u2",
+        "lessonId": "c2-m-u2-l3",
+        "problem": "১২০ - ৫০ = কত?",
+        "answer": "৭০",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u2-mm6",
+        "chapterId": "c2-m-u2",
+        "lessonId": "c2-m-u2-l3",
+        "problem": "৭০০ - ৫০০ = কত?",
+        "answer": "২০০",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u3-mm1",
         "chapterId": "c2-m-u3",
-        "lessonId": "c2-m-l10",
+        "lessonId": "c2-m-u3-l1",
+        "problem": "৫ × ৬ = কত?",
+        "answer": "৩০",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u3-mm2",
+        "chapterId": "c2-m-u3",
+        "lessonId": "c2-m-u3-l1",
         "problem": "৪ × ৯ = কত?",
         "answer": "৩৬",
         "marks": 1
       },
       {
-        "id": "c2m-mm5",
-        "chapterId": "c2-m-u6",
-        "lessonId": "c2-m-l13",
-        "problem": "৪টি ৫ টাকার নোটে মোট কত টাকা হয়?",
-        "answer": "২০ টাকা",
-        "marks": 1
-      },
-      {
-        "id": "c2m-ex-mm0",
-        "chapterId": "c2-m-u1",
-        "lessonId": "c2-m-u1-l1",
-        "problem": "৩ শতক, ৪ দশক ও ৭ একক মিলে সংখ্যাটি কত হয়?",
-        "answer": "৩৪৭",
-        "marks": 1
-      },
-      {
-        "id": "c2m-ex-mm1",
-        "chapterId": "c2-m-u2",
-        "lessonId": "c2-m-u2-l1",
-        "problem": "৪৮ + ২৭ = কত?",
-        "answer": "৭৫",
-        "marks": 1
-      },
-      {
-        "id": "c2m-ex-mm2",
+        "id": "c2m-u3-mm3",
         "chapterId": "c2-m-u3",
-        "lessonId": "c2-m-u3-l1",
+        "lessonId": "c2-m-u3-l2",
         "problem": "৭ × ৮ = কত?",
         "answer": "৫৬",
         "marks": 1
       },
       {
-        "id": "c2m-ex-mm3",
+        "id": "c2m-u3-mm4",
+        "chapterId": "c2-m-u3",
+        "lessonId": "c2-m-u3-l2",
+        "problem": "৯ × ৬ = কত?",
+        "answer": "৫৪",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u3-mm5",
+        "chapterId": "c2-m-u3",
+        "lessonId": "c2-m-u3-l2",
+        "problem": "১০ × ১০ = কত?",
+        "answer": "১০০",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u3-mm6",
+        "chapterId": "c2-m-u3",
+        "lessonId": "c2-m-u3-l3",
+        "problem": "১২ × ৪ = কত?",
+        "answer": "৪৮",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u4-mm1",
         "chapterId": "c2-m-u4",
         "lessonId": "c2-m-u4-l1",
-        "problem": "একটি চারকোনা (বর্গ) আকৃতির কয়টি সমান বাহু থাকে?",
+        "problem": "তিনকোনা আকৃতির কয়টি কোণা থাকে?",
+        "answer": "৩টি",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u4-mm2",
+        "chapterId": "c2-m-u4",
+        "lessonId": "c2-m-u4-l1",
+        "problem": "চারকোনা (চতুর্ভুজ)-এর কয়টি কোণা থাকে?",
         "answer": "৪টি",
         "marks": 1
       },
       {
-        "id": "c2m-ex-mm4",
+        "id": "c2m-u4-mm3",
         "chapterId": "c2-m-u4",
         "lessonId": "c2-m-u4-l1",
-        "problem": "৫, ১০, ১৫, ২০, ____ — পরের সংখ্যাটি কত?",
-        "answer": "২৫",
+        "problem": "১ টাকার কয়েনের আকৃতি কেমন?",
+        "answer": "গোল বা গোলাকার",
         "marks": 1
       },
       {
-        "id": "c2m-ex-mm5",
+        "id": "c2m-u4-mm4",
+        "chapterId": "c2-m-u4",
+        "lessonId": "c2-m-u4-l1",
+        "problem": "সমুচার আকৃতি কেমন?",
+        "answer": "তিনকোনা",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u4-mm5",
+        "chapterId": "c2-m-u4",
+        "lessonId": "c2-m-u4-l2",
+        "problem": "জেব্রা ক্রসিং-এর দাগগুলো কী রঙের হয়?",
+        "answer": "সাদা ও কালো",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u4-mm6",
+        "chapterId": "c2-m-u4",
+        "lessonId": "c2-m-u4-l2",
+        "problem": "○, □, ○, □ এর পরের চিহ্ন কী?",
+        "answer": "○ (গোলাকার)",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u5-mm1",
         "chapterId": "c2-m-u5",
         "lessonId": "c2-m-u5-l1",
-        "problem": "১ মিটার সমান কত সেন্টিমিটার?",
-        "answer": "১০০ সেমি",
+        "problem": "১ মিটার = কত সেন্টিমিটার?",
+        "answer": "১০০ সেন্টিমিটার",
         "marks": 1
       },
       {
-        "id": "c2m-ex-mm6",
+        "id": "c2m-u5-mm2",
         "chapterId": "c2-m-u5",
-        "lessonId": "c2-m-u5-l1",
-        "problem": "এক দিন সমান কত ঘণ্টা?",
-        "answer": "২৪ ঘণ্টা",
+        "lessonId": "c2-m-u5-l2",
+        "problem": "১ কেজি = কত গ্রাম?",
+        "answer": "১০০০ গ্রাম",
         "marks": 1
       },
       {
-        "id": "c2m-ex-mm7",
-        "chapterId": "c2-m-u6",
-        "lessonId": "c2-m-u6-l1",
-        "problem": "একটি ৫০ টাকার নোটে ২টি কয়টি ২০ টাকার নোট ও ১টি ১০ টাকার নোট থাকে?",
-        "answer": "৫০ টাকা",
+        "id": "c2m-u5-mm3",
+        "chapterId": "c2-m-u5",
+        "lessonId": "c2-m-u5-l3",
+        "problem": "তরলের আয়তন মাপার একক কী?",
+        "answer": "লিটার",
         "marks": 1
       },
       {
-        "id": "c2m-ex-mm8",
+        "id": "c2m-u5-mm4",
+        "chapterId": "c2-m-u5",
+        "lessonId": "c2-m-u5-l4",
+        "problem": "৩ সপ্তাহ = কত দিন?",
+        "answer": "২১ দিন",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u5-mm5",
+        "chapterId": "c2-m-u5",
+        "lessonId": "c2-m-u5-l4",
+        "problem": "১ বছরে কত মাস?",
+        "answer": "১২ মাস",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u5-mm6",
+        "chapterId": "c2-m-u5",
+        "lessonId": "c2-m-u5-l4",
+        "problem": "১ মাস = কত দিন ধরা হয়?",
+        "answer": "৩০ দিন",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u6-mm1",
         "chapterId": "c2-m-u6",
         "lessonId": "c2-m-u6-l1",
-        "problem": "২০ টাকা + ১০ টাকা + ৫ টাকা = মোট কত টাকা?",
+        "problem": "বাংলাদেশি মুদ্রার প্রতীক চিহ্ন কী?",
+        "answer": "৳",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u6-mm2",
+        "chapterId": "c2-m-u6",
+        "lessonId": "c2-m-u6-l2",
+        "problem": "২টি ৫০০ টাকার নোট সমান কত টাকা?",
+        "answer": "১০০০ টাকা",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u6-mm3",
+        "chapterId": "c2-m-u6",
+        "lessonId": "c2-m-u6-l2",
+        "problem": "৫টি ১০০ টাকার নোট সমান কত টাকা?",
+        "answer": "৫০০ টাকা",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u6-mm4",
+        "chapterId": "c2-m-u6",
+        "lessonId": "c2-m-u6-l2",
+        "problem": "৫০ টাকা হতে ১০ টাকার কয়টি নোট লাগে?",
+        "answer": "৫টি",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u6-mm5",
+        "chapterId": "c2-m-u6",
+        "lessonId": "c2-m-u6-l2",
+        "problem": "২০০ টাকা হতে কয়টি ৫০ টাকার নোট লাগে?",
+        "answer": "৪টি",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u6-mm6",
+        "chapterId": "c2-m-u6",
+        "lessonId": "c2-m-u6-l2",
+        "problem": "১০০ টাকা দিয়ে ৬৫ টাকার বই কিনলে কত ফেরত পাবে?",
         "answer": "৩৫ টাকা",
         "marks": 1
       },
       {
-        "id": "c2m-ex-mm9",
+        "id": "c2m-u7-mm1",
         "chapterId": "c2-m-u7",
         "lessonId": "c2-m-u7-l1",
-        "problem": "উপাত্ত সংগ্রহ করে তা সুন্দরভাবে সারণিতে সাজালে কী সুবিধা হয়?",
-        "answer": "সহজে গণনা ও তুলনা করা যায়",
+        "problem": "একটি পূর্ণ ট্যালি দলে কয়টি দাগ থাকে?",
+        "answer": "৫টি",
         "marks": 1
       },
       {
-        "id": "c2m-ex-mm10",
+        "id": "c2m-u7-mm2",
         "chapterId": "c2-m-u7",
         "lessonId": "c2-m-u7-l1",
-        "problem": "কোনো সারণিতে আম ৪টি, কলা ৬টি ও কমলা ৫টি থাকলে কোন ফল সবচেয়ে বেশি?",
-        "answer": "কলা",
+        "problem": "১টি ৫-এর দল ও ৩টি খাড়া দাগের মান কত?",
+        "answer": "৮",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u7-mm3",
+        "chapterId": "c2-m-u7",
+        "lessonId": "c2-m-u7-l1",
+        "problem": "২টি পূর্ণ ৫-এর দল ও ৪টি খাড়া দাগ মিলে কত?",
+        "answer": "১৪",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u7-mm4",
+        "chapterId": "c2-m-u7",
+        "lessonId": "c2-m-u7-l2",
+        "problem": "আম ৭ ও কলা ৬ একত্রে কতটি ফল?",
+        "answer": "১৩টি",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u7-mm5",
+        "chapterId": "c2-m-u7",
+        "lessonId": "c2-m-u7-l2",
+        "problem": "৩টি পূর্ণ ৫-এর ট্যালি দলের মান কত?",
+        "answer": "১৫",
+        "marks": 1
+      },
+      {
+        "id": "c2m-u7-mm6",
+        "chapterId": "c2-m-u7",
+        "lessonId": "c2-m-u7-l2",
+        "problem": "৬-এর জন্য কয়টি খাড়া দাগ ও আড়াআড়ি দাগ লাগে?",
+        "answer": "৫টি খাড়া ও ১টি আড়াআড়ি (মোট ৬)",
         "marks": 1
       }
     ],
@@ -18560,7 +20523,7 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
       {
         "id": "c2m-rel1",
         "chapterId": "c2-m-u1",
-        "lessonId": "c2-m-l3",
+        "lessonId": "c2-m-u1-l2",
         "left": "৪৭",
         "right": "৭৪",
         "correctSymbol": "<",
@@ -18569,27 +20532,99 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
       {
         "id": "c2m-rel2",
         "chapterId": "c2-m-u1",
-        "lessonId": "c2-m-l3",
-        "left": "৮৫",
-        "right": "৫৮",
+        "lessonId": "c2-m-u1-l2",
+        "left": "৪৩৪",
+        "right": "২৫৩",
         "correctSymbol": ">",
         "marks": 1
       },
       {
         "id": "c2m-rel3",
         "chapterId": "c2-m-u1",
-        "lessonId": "c2-m-l3",
-        "left": "৬০ + ১০",
-        "right": "৭০",
-        "correctSymbol": "=",
+        "lessonId": "c2-m-u1-l2",
+        "left": "৩৫৪",
+        "right": "৩২৫",
+        "correctSymbol": ">",
         "marks": 1
       },
       {
         "id": "c2m-rel4",
         "chapterId": "c2-m-u1",
-        "lessonId": "c2-m-l3",
-        "left": "৪৫ - ৫",
-        "right": "৩৫",
+        "lessonId": "c2-m-u1-l2",
+        "left": "৪৮০",
+        "right": "৬৩০",
+        "correctSymbol": "<",
+        "marks": 1
+      },
+      {
+        "id": "c2m-rel5",
+        "chapterId": "c2-m-u2",
+        "lessonId": "c2-m-u2-l1",
+        "left": "৪৩ + ৩২",
+        "right": "৭৫",
+        "correctSymbol": "=",
+        "marks": 1
+      },
+      {
+        "id": "c2m-rel6",
+        "chapterId": "c2-m-u2",
+        "lessonId": "c2-m-u2-l3",
+        "left": "১২৫ - ৪৩",
+        "right": "৮০",
+        "correctSymbol": ">",
+        "marks": 1
+      },
+      {
+        "id": "c2m-rel7",
+        "chapterId": "c2-m-u3",
+        "lessonId": "c2-m-u3-l2",
+        "left": "৬ × ৫",
+        "right": "৫ × ৬",
+        "correctSymbol": "=",
+        "marks": 1
+      },
+      {
+        "id": "c2m-rel8",
+        "chapterId": "c2-m-u3",
+        "lessonId": "c2-m-u3-l2",
+        "left": "৪ × ৭",
+        "right": "৩০",
+        "correctSymbol": "<",
+        "marks": 1
+      },
+      {
+        "id": "c2m-rel9",
+        "chapterId": "c2-m-u5",
+        "lessonId": "c2-m-u5-l1",
+        "left": "১ মিটার",
+        "right": "৯০ সেন্টিমিটার",
+        "correctSymbol": ">",
+        "marks": 1
+      },
+      {
+        "id": "c2m-rel10",
+        "chapterId": "c2-m-u5",
+        "lessonId": "c2-m-u5-l2",
+        "left": "১০০০ গ্রাম",
+        "right": "১ কেজি",
+        "correctSymbol": "=",
+        "marks": 1
+      },
+      {
+        "id": "c2m-rel11",
+        "chapterId": "c2-m-u6",
+        "lessonId": "c2-m-u6-l2",
+        "left": "২টি ৫০০ টাকার নোট",
+        "right": "১০০০ টাকা",
+        "correctSymbol": "=",
+        "marks": 1
+      },
+      {
+        "id": "c2m-rel12",
+        "chapterId": "c2-m-u7",
+        "lessonId": "c2-m-u7-l1",
+        "left": "লিচু (৮)",
+        "right": "আপেল (৫)",
         "correctSymbol": ">",
         "marks": 1
       }
@@ -18598,10 +20633,73 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
       {
         "id": "c2m-pv1",
         "chapterId": "c2-m-u1",
-        "lessonId": "c2-m-l1",
-        "number": "৫৭",
+        "lessonId": "c2-m-u1-l2",
+        "number": "৫৮",
         "digit": "৫",
         "placeValue": "৫০ বা ৫ দশক",
+        "marks": 2
+      },
+      {
+        "id": "c2m-pv2",
+        "chapterId": "c2-m-u1",
+        "lessonId": "c2-m-u1-l2",
+        "number": "৩৫২",
+        "digit": "৩",
+        "placeValue": "৩০০ বা ৩ শতক",
+        "marks": 2
+      },
+      {
+        "id": "c2m-pv3",
+        "chapterId": "c2-m-u1",
+        "lessonId": "c2-m-u1-l2",
+        "number": "৪৮৭",
+        "digit": "৮",
+        "placeValue": "৮০ বা ৮ দশক",
+        "marks": 2
+      },
+      {
+        "id": "c2m-pv4",
+        "chapterId": "c2-m-u1",
+        "lessonId": "c2-m-u1-l2",
+        "number": "১৭৮",
+        "digit": "৮",
+        "placeValue": "৮ বা ৮ একক",
+        "marks": 2
+      },
+      {
+        "id": "c2m-pv5",
+        "chapterId": "c2-m-u1",
+        "lessonId": "c2-m-u1-l2",
+        "number": "১০০০",
+        "digit": "১",
+        "placeValue": "১০০০ বা ১ হাজার",
+        "marks": 2
+      },
+      {
+        "id": "c2m-pv6",
+        "chapterId": "c2-m-u1",
+        "lessonId": "c2-m-u1-l2",
+        "number": "২৪৪২",
+        "digit": "২ (প্রথম)",
+        "placeValue": "২০০০ বা ২ হাজার",
+        "marks": 2
+      },
+      {
+        "id": "c2m-pv7",
+        "chapterId": "c2-m-u1",
+        "lessonId": "c2-m-u1-l2",
+        "number": "৬৩৪",
+        "digit": "৬",
+        "placeValue": "৬০০ বা ৬ শতক",
+        "marks": 2
+      },
+      {
+        "id": "c2m-pv8",
+        "chapterId": "c2-m-u1",
+        "lessonId": "c2-m-u1-l2",
+        "number": "৯৩",
+        "digit": "৯",
+        "placeValue": "৯০ বা ৯ দশক",
         "marks": 2
       }
     ],
@@ -18609,33 +20707,81 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
       {
         "id": "c2m-iw1",
         "chapterId": "c2-m-u1",
-        "lessonId": "c2-m-l2",
-        "figure": "৪৫",
-        "inWords": "পঁয়তাল্লিশ",
+        "lessonId": "c2-m-u1-l1",
+        "figure": "৩৯",
+        "inWords": "উনচল্লিশ",
         "marks": 1
       },
       {
         "id": "c2m-iw2",
         "chapterId": "c2-m-u1",
-        "lessonId": "c2-m-l2",
-        "figure": "৬৭",
-        "inWords": "সাতষট্টি",
+        "lessonId": "c2-m-u1-l1",
+        "figure": "৪৫",
+        "inWords": "পঁয়তাল্লিশ",
         "marks": 1
       },
       {
         "id": "c2m-iw3",
         "chapterId": "c2-m-u1",
-        "lessonId": "c2-m-l2",
-        "figure": "৭৯",
-        "inWords": "ঊনআশি",
+        "lessonId": "c2-m-u1-l1",
+        "figure": "৬৭",
+        "inWords": "সাতষট্টি",
         "marks": 1
       },
       {
         "id": "c2m-iw4",
         "chapterId": "c2-m-u1",
-        "lessonId": "c2-m-l2",
+        "lessonId": "c2-m-u1-l1",
+        "figure": "৭৯",
+        "inWords": "উনআশি",
+        "marks": 1
+      },
+      {
+        "id": "c2m-iw5",
+        "chapterId": "c2-m-u1",
+        "lessonId": "c2-m-u1-l1",
         "figure": "৯৮",
         "inWords": "আটানব্বই",
+        "marks": 1
+      },
+      {
+        "id": "c2m-iw6",
+        "chapterId": "c2-m-u1",
+        "lessonId": "c2-m-u1-l1",
+        "figure": "১০০",
+        "inWords": "একশত",
+        "marks": 1
+      },
+      {
+        "id": "c2m-iw7",
+        "chapterId": "c2-m-u1",
+        "lessonId": "c2-m-u1-l1",
+        "figure": "৩৪৯",
+        "inWords": "তিনশত উনপঞ্চাশ",
+        "marks": 1
+      },
+      {
+        "id": "c2m-iw8",
+        "chapterId": "c2-m-u1",
+        "lessonId": "c2-m-u1-l1",
+        "figure": "৫৮৫",
+        "inWords": "পাঁচশত পঁচাশি",
+        "marks": 1
+      },
+      {
+        "id": "c2m-iw9",
+        "chapterId": "c2-m-u1",
+        "lessonId": "c2-m-u1-l1",
+        "figure": "৬৭২",
+        "inWords": "ছয়শত বাহাত্তর",
+        "marks": 1
+      },
+      {
+        "id": "c2m-iw10",
+        "chapterId": "c2-m-u1",
+        "lessonId": "c2-m-u1-l1",
+        "figure": "৯০৮",
+        "inWords": "নয়শত আট",
         "marks": 1
       }
     ],
@@ -18643,19 +20789,37 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
       {
         "id": "c2m-geo1",
         "chapterId": "c2-m-u4",
-        "lessonId": "c2-m-l17",
-        "term": "ত্রিভুজ",
-        "definition": "তিনটি সরলরেখা দ্বারা আবদ্ধ চিত্রকে ত্রিভুজ বলে। ত্রিভুজের ৩টি বাহু ও ৩টি কোণা থাকে।",
-        "drawInstruction": "পেন্সিল দিয়ে ১টি ত্রিভুজ আঁকো।",
+        "lessonId": "c2-m-u4-l1",
+        "term": "গোল আকৃতি (গোলাকার)",
+        "definition": "বৃত্ত বা ১ টাকার কয়েন ও বলের মতো চারপাশে গোল আকৃতিকে গোলাকার বলে। এর কোনো কোণা থাকে না।",
+        "drawInstruction": "কম্পাস বা গোল বস্তুর সাহায্যে একটি গোলাকার চিত্র আঁকো এবং রং করো।",
         "marks": 5
       },
       {
         "id": "c2m-geo2",
         "chapterId": "c2-m-u4",
-        "lessonId": "c2-m-l17",
-        "term": "চতুর্ভুজ",
-        "definition": "চারটি সরলরেখা দ্বারা আবদ্ধ চিত্রকে চতুর্ভুজ বলে। চতুর্ভুজের ৪টি বাহু ও ৪টি কোণা থাকে।",
-        "drawInstruction": "পেন্সিল দিয়ে ১টি চারকোণা চতুর্ভুজ আঁকো।",
+        "lessonId": "c2-m-u4-l1",
+        "term": "তিনকোনা আকৃতি (ত্রিভুজ আকার)",
+        "definition": "তিনটি বাহু ও ৩টি কোণা দিয়ে গঠিত চিত্রকে তিনকোনা বা ত্রিভুজ আকৃতি বলে (যেমন: সমুচা ও প্রিজম)।",
+        "drawInstruction": "স্কেলের সাহায্যে একটি তিনকোনা বা ত্রিভুজ আকৃতি আঁকো।",
+        "marks": 5
+      },
+      {
+        "id": "c2m-geo3",
+        "chapterId": "c2-m-u4",
+        "lessonId": "c2-m-u4-l1",
+        "term": "চারকোনা আকৃতি (চতুর্ভুজ আকার)",
+        "definition": "চারটি বাহু ও চারটি কোণাবিশিষ্ট আকৃতিকে চারকোনা বা চতুর্ভুজ আকৃতি বলে (যেমন: বই, ম্যাচের বাক্স ও ইট)।",
+        "drawInstruction": "স্কেলের সাহায্যে একটি চারকোনা (চতুর্ভুজ) আকৃতি আঁকো।",
+        "marks": 5
+      },
+      {
+        "id": "c2m-geo4",
+        "chapterId": "c2-m-u4",
+        "lessonId": "c2-m-u4-l2",
+        "term": "জ্যামিতিক প্যাটার্ন",
+        "definition": "একই নিয়মে গোলাকার, ত্রিভুজ ও চতুর্ভুজ আকৃতি বারবার সাজিয়ে তৈরি করা নকশাকে জ্যামিতিক প্যাটার্ন বলে।",
+        "drawInstruction": "ত্রিভুজ (△) ও চতুর্ভুজ (□) ব্যবহার করে △ □ △ □ প্যাটার্নটি এঁকে দেখাও।",
         "marks": 5
       }
     ],
@@ -18663,127 +20827,66 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
       {
         "id": "c2m-tm1",
         "chapterId": "c2-m-u5",
-        "lessonId": "c2-m-l15",
-        "problem": "সকাল ৮টা থেকে দুপুর ১২টা পর্যন্ত মোট কত ঘণ্টা?",
-        "answer": "৪ ঘণ্টা",
-        "marks": 2
-      },
-      {
-        "id": "c2m-tm2",
-        "chapterId": "c2-m-u5",
-        "lessonId": "c2-m-l14",
+        "lessonId": "c2-m-u5-l1",
         "problem": "২ মিটার সমান কত সেন্টিমিটার?",
         "answer": "২০০ সেন্টিমিটার",
         "marks": 2
       },
       {
+        "id": "c2m-tm2",
+        "chapterId": "c2-m-u5",
+        "lessonId": "c2-m-u5-l2",
+        "problem": "৩ কেজি সমান কত গ্রাম?",
+        "answer": "৩০০০ গ্রাম",
+        "marks": 2
+      },
+      {
         "id": "c2m-tm3",
         "chapterId": "c2-m-u5",
-        "lessonId": "c2-m-l15",
+        "lessonId": "c2-m-u5-l3",
+        "problem": "একটি বালতি ১ লিটারের ৪ বোতল পানিতে পূর্ণ হলে তার আয়তন কত লিটার?",
+        "answer": "৪ লিটার (4 L)",
+        "marks": 2
+      },
+      {
+        "id": "c2m-tm4",
+        "chapterId": "c2-m-u5",
+        "lessonId": "c2-m-u5-l4",
+        "problem": "সকাল ৮টা থেকে দুপুর ১২টা পর্যন্ত মোট কত ঘণ্টা?",
+        "answer": "৪ ঘণ্টা",
+        "marks": 2
+      },
+      {
+        "id": "c2m-tm5",
+        "chapterId": "c2-m-u5",
+        "lessonId": "c2-m-u5-l4",
         "problem": "২ সপ্তাহে মোট কত দিন?",
         "answer": "১৪ দিন",
         "marks": 2
-      }
-    ],
-    "trueFalse": [
-      {
-        "id": "c2m-ex-tf0",
-        "chapterId": "c2-m-u1",
-        "lessonId": "c2-m-u1-l1",
-        "statement": "‘সংখ্যা ও স্থানীয় মান’ অধ্যায় অনুযায়ী ৩ শতক, ৪ দশক ও ৭ একক মিলে সংখ্যাটি কত হয়? — উত্তর ৩৪৭।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
       },
       {
-        "id": "c2m-ex-tf1",
-        "chapterId": "c2-m-u2",
-        "lessonId": "c2-m-u2-l1",
-        "statement": "‘যোগ ও বিয়োগ’ অধ্যায় অনুযায়ী ৪৮ + ২৭ = কত? — উত্তর ৭৫।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
-      },
-      {
-        "id": "c2m-ex-tf2",
-        "chapterId": "c2-m-u3",
-        "lessonId": "c2-m-u3-l1",
-        "statement": "‘গুণ’ অধ্যায় অনুযায়ী ৭ × ৮ = কত? — উত্তর ৫৬।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
-      },
-      {
-        "id": "c2m-ex-tf3",
-        "chapterId": "c2-m-u4",
-        "lessonId": "c2-m-u4-l1",
-        "statement": "‘জ্যামিতিক আকৃতি ও প্যাটার্ন’ অধ্যায় অনুযায়ী একটি চারকোনা (বর্গ) আকৃতির কয়টি সমান বাহু থাকে? — উত্তর ৪টি।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
-      },
-      {
-        "id": "c2m-ex-tf4",
-        "chapterId": "c2-m-u4",
-        "lessonId": "c2-m-u4-l1",
-        "statement": "‘জ্যামিতিক আকৃতি ও প্যাটার্ন’ অধ্যায় অনুযায়ী ৫, ১০, ১৫, ২০, ____ — পরের সংখ্যাটি কত? — উত্তর ২৫।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
-      },
-      {
-        "id": "c2m-ex-tf5",
+        "id": "c2m-tm6",
         "chapterId": "c2-m-u5",
-        "lessonId": "c2-m-u5-l1",
-        "statement": "‘পরিমাপ’ অধ্যায় অনুযায়ী ১ মিটার সমান কত সেন্টিমিটার? — উত্তর ১০০ সেমি।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
+        "lessonId": "c2-m-u5-l4",
+        "problem": "ডিজিটাল ঘড়িতে ১১:১৫ দেখালে কয়টা বেজে কত মিনিট?",
+        "answer": "১১টা বেজে ১৫ মিনিট",
+        "marks": 2
       },
       {
-        "id": "c2m-ex-tf6",
+        "id": "c2m-tm7",
         "chapterId": "c2-m-u5",
-        "lessonId": "c2-m-u5-l1",
-        "statement": "‘পরিমাপ’ অধ্যায় অনুযায়ী এক দিন সমান কত ঘণ্টা? — উত্তর ২৪ ঘণ্টা।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
+        "lessonId": "c2-m-u5-l4",
+        "problem": "জ্যৈষ্ঠ মাসের পরের বাংলা মাস এবং ফাল্গুন মাসের পরের বাংলা মাস কোনটি?",
+        "answer": "আষাঢ় ও চৈত্র",
+        "marks": 2
       },
       {
-        "id": "c2m-ex-tf7",
-        "chapterId": "c2-m-u6",
-        "lessonId": "c2-m-u6-l1",
-        "statement": "‘মুদ্রা’ অধ্যায় অনুযায়ী একটি ৫০ টাকার নোটে ২টি কয়টি ২০ টাকার নোট ও ১টি ১০ টাকার নোট থাকে? — উত্তর ৫০ টাকা।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
-      },
-      {
-        "id": "c2m-ex-tf8",
-        "chapterId": "c2-m-u6",
-        "lessonId": "c2-m-u6-l1",
-        "statement": "‘মুদ্রা’ অধ্যায় অনুযায়ী ২০ টাকা + ১০ টাকা + ৫ টাকা = মোট কত টাকা? — উত্তর ৩৫ টাকা।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
-      },
-      {
-        "id": "c2m-ex-tf9",
-        "chapterId": "c2-m-u7",
-        "lessonId": "c2-m-u7-l1",
-        "statement": "‘উপাত্ত’ অধ্যায় অনুযায়ী উপাত্ত সংগ্রহ করে তা সুন্দরভাবে সারণিতে সাজালে কী সুবিধা হয়? — উত্তর সহজে গণনা ও তুলনা করা যায়।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
-      },
-      {
-        "id": "c2m-ex-tf10",
-        "chapterId": "c2-m-u7",
-        "lessonId": "c2-m-u7-l1",
-        "statement": "‘উপাত্ত’ অধ্যায় অনুযায়ী কোনো সারণিতে আম ৪টি, কলা ৬টি ও কমলা ৫টি থাকলে কোন ফল সবচেয়ে বেশি? — উত্তর কলা।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
+        "id": "c2m-tm8",
+        "chapterId": "c2-m-u5",
+        "lessonId": "c2-m-u5-l4",
+        "problem": "অক্টোবর মাসের ৫ মাস পরের ইংরেজি মাসের নাম কী?",
+        "answer": "মার্চ মাস",
+        "marks": 2
       }
     ]
   },
