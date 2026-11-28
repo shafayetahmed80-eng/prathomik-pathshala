@@ -105134,597 +105134,1811 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
   "class-3-hindu": {
     "mcq": [
       {
-        "id": "c3-hin-m1",
+        "id": "c3hin-ch1-m1",
         "chapterId": "c3-hin-ch1",
-        "question": "সমগ্র সৃষ্টিজগতের মূল উৎস ও নিয়ন্তা কে?",
+        "lessonId": "c3-hin-ch1-l1",
+        "question": "আকাশে কী দেখা যায়?",
         "options": [
-          "সর্বশক্তিমান ঈশ্বর",
-          "প্রকৃতি",
+          "চন্দ্র",
+          "গাছ",
+          "পর্বত",
+          "ফুল"
+        ],
+        "answer": "চন্দ্র",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch1-m2",
+        "chapterId": "c3-hin-ch1",
+        "lessonId": "c3-hin-ch1-l1",
+        "question": "আমাদের মাথার উপরে কী রয়েছে?",
+        "options": [
+          "শস্যক্ষেত্র",
+          "সাগর",
+          "মরুভূমি",
+          "আকাশ"
+        ],
+        "answer": "আকাশ",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch1-m3",
+        "chapterId": "c3-hin-ch1",
+        "lessonId": "c3-hin-ch1-l1",
+        "question": "সমস্ত সৃষ্টির মূলে কে রয়েছেন?",
+        "options": [
+          "কার্তিক",
+          "গণেশ",
+          "স্রষ্টা",
+          "সরস্বতী"
+        ],
+        "answer": "স্রষ্টা",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch1-m4",
+        "chapterId": "c3-hin-ch1",
+        "lessonId": "c3-hin-ch1-l1",
+        "question": "প্রতিদিন সন্ধ্যায় কী অস্ত যায়?",
+        "options": [
+          "চন্দ্র",
+          "সূর্য",
+          "পৃথিবী",
+          "তারা"
+        ],
+        "answer": "সূর্য",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch1-m5",
+        "chapterId": "c3-hin-ch1",
+        "lessonId": "c3-hin-ch1-l1",
+        "question": "মহাবিশ্বের সবকিছু নির্দিষ্ট কী মেনে চলে?",
+        "options": [
+          "আইন",
+          "নিয়ম",
+          "বিধি",
+          "নির্দেশ"
+        ],
+        "answer": "নিয়ম",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch1-m6",
+        "chapterId": "c3-hin-ch1",
+        "lessonId": "c3-hin-ch1-l1",
+        "question": "কে সবকিছু নিয়ন্ত্রণ করেন?",
+        "options": [
           "মানুষ",
-          "চন্দ্র"
+          "ঈশ্বর",
+          "দেবতা",
+          "দৈত্য"
         ],
-        "answer": "সর্বশক্তিমান ঈশ্বর",
+        "answer": "ঈশ্বর",
         "marks": 1
       },
       {
-        "id": "c3-hin-m2",
+        "id": "c3hin-ch1-m7",
         "chapterId": "c3-hin-ch1",
-        "question": "ঈশ্বরের কোনো রূপ বা দেহ না থাকলে তাঁকে কী বলা হয়?",
+        "lessonId": "c3-hin-ch1-l2",
+        "question": "‘জীবে প্রেম করে যেই জন সেই জন সেবিছে ঈশ্বর।’—কথাটি কে বলেছেন?",
         "options": [
-          "সাকার",
-          "নিরাকার",
-          "অবতার",
-          "সাধু"
-        ],
-        "answer": "নিরাকার",
-        "marks": 1
-      },
-      {
-        "id": "c3-hin-m3",
-        "chapterId": "c3-hin-ch1",
-        "question": "ঈশ্বরের গুণ ও মহিমা কীর্তন করে তাঁর সান্নিধ্য লাভকে কী বলে?",
-        "options": [
-          "উপাসনা ও প্রার্থনা",
-          "খেলাধুলা",
-          "ভ্রমণ",
-          "ঘুমানো"
-        ],
-        "answer": "উপাসনা ও প্রার্থনা",
-        "marks": 1
-      },
-      {
-        "id": "c3-hin-m4",
-        "chapterId": "c3-hin-ch2",
-        "question": "রামায়ণে পিতৃসত্য পালনের মূর্ত প্রতীক কে ছিলেন?",
-        "options": [
-          "শ্রীরামচন্দ্র",
-          "ভরত",
-          "লক্ষণ",
-          "দশরথ"
-        ],
-        "answer": "শ্রীরামচন্দ্র",
-        "marks": 1
-      },
-      {
-        "id": "c3-hin-m5",
-        "chapterId": "c3-hin-ch2",
-        "question": "মাতৃভক্তি ও অন্ধ পিতা-মাতার সেবার জন্য কে অমর হয়ে আছেন?",
-        "options": [
-          "শ্রবণ কুমার",
-          "ধ্রুব",
-          "প্রহ্লাদ",
-          "বিদুর"
-        ],
-        "answer": "শ্রবণ কুমার",
-        "marks": 1
-      },
-      {
-        "id": "c3-hin-m6",
-        "chapterId": "c3-hin-ch3",
-        "question": "নিজের স্বার্থ ভুলে অন্যের উপকার করাকে কী বলে?",
-        "options": [
-          "পরোপকার",
-          "অহংকার",
-          "লোভ",
-          "হিংসা"
-        ],
-        "answer": "পরোপকার",
-        "marks": 1
-      },
-      {
-        "id": "c3-hin-m7",
-        "chapterId": "c3-hin-ch4",
-        "question": "হিন্দুধর্মের প্রাচীনতম ও প্রধান ধর্মগ্রন্থ কোনটি?",
-        "options": [
-          "বেদ",
-          "গীতা",
-          "রামায়ণ",
-          "উপনিষদ"
-        ],
-        "answer": "বেদ",
-        "marks": 1
-      },
-      {
-        "id": "c3-hin-m8",
-        "chapterId": "c3-hin-ch4",
-        "question": "বিদ্যার অধিষ্ঠাত্রী দেবী হিসেবে কার আরাধনা করা হয়?",
-        "options": [
-          "দেবী সরস্বতী",
-          "দেবী লক্ষ্মী",
-          "দেবী দুর্গা",
-          "দেবী কালী"
-        ],
-        "answer": "দেবী সরস্বতী",
-        "marks": 1
-      },
-      {
-        "id": "c3-hin-m9",
-        "chapterId": "c3-hin-ch4",
-        "question": "শারদীয় দুর্গোৎসবের প্রধান বার্তা কোনটি?",
-        "options": [
-          "অধর্মের বিনাশ ও ধর্মসংস্থাপন",
-          "ঝগড়া করা",
-          "বিচ্ছিন্নতা",
-          "ব্যবসায়িক লাভ"
-        ],
-        "answer": "অধর্মের বিনাশ ও ধর্মসংস্থাপন",
-        "marks": 1
-      },
-      {
-        "id": "c3-hin-m10",
-        "chapterId": "c3-hin-ch5",
-        "question": "'জীবে প্রেম করে যেই জন, সেই জন সেবিছে ঈশ্বর'—এই অমর বাণী কার?",
-        "options": [
-          "স্বামী বিবেকানন্দ",
-          "শ্রীরামকৃষ্ণ",
-          "শ্রীচৈতন্যদেব",
-          "লোকনাথ ব্রহ্মচারী"
+          "মা আনন্দময়ী",
+          "প্রভু জগদ্বন্ধু",
+          "স্বামী প্রণবানন্দ",
+          "স্বামী বিবেকানন্দ"
         ],
         "answer": "স্বামী বিবেকানন্দ",
         "marks": 1
       },
       {
-        "id": "c3-hin-m11",
-        "chapterId": "c3-hin-ch5",
-        "question": "প্রকৃতি ও জীবজগতের ভারসাম্য রক্ষা করা প্রতিটি মানুষের কেমন কর্তব্য?",
-        "options": [
-          "পবিত্র ধর্মীয় কর্তব্য",
-          "অনর্থক কাজ",
-          "পাপের কাজ",
-          "ক্ষতিকর কাজ"
-        ],
-        "answer": "পবিত্র ধর্মীয় কর্তব্য",
-        "marks": 1
-      },
-      {
-        "id": "c3hin-ex-m1",
+        "id": "c3hin-ch1-m8",
         "chapterId": "c3-hin-ch1",
-        "lessonId": "c3-hin-ch1-l1",
-        "question": "ভক্তিভরে ঈশ্বরের স্তুতি বা মহিমা কীর্তন করাকে কী বলে?",
+        "lessonId": "c3-hin-ch1-l2",
+        "question": "কে আমাদের লালন-পালন করেন?",
         "options": [
-          "প্রার্থনা ও উপাসনা",
-          "কলহ",
-          "ক্রোধ",
-          "হিংসা"
+          "ঈশ্বর",
+          "কালী",
+          "লক্ষ্মী",
+          "ইন্দ্র"
         ],
-        "answer": "প্রার্থনা ও উপাসনা",
+        "answer": "ঈশ্বর",
         "marks": 1
       },
       {
-        "id": "c3hin-ex-m2",
+        "id": "c3hin-ch1-m9",
+        "chapterId": "c3-hin-ch1",
+        "lessonId": "c3-hin-ch1-l2",
+        "question": "ঈশ্বরের প্রতি আমরা কীরূপ হব?",
+        "options": [
+          "বিরক্ত",
+          "কৃতজ্ঞ",
+          "অকৃতজ্ঞ",
+          "ক্রুদ্ধ"
+        ],
+        "answer": "কৃতজ্ঞ",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch1-m10",
+        "chapterId": "c3-hin-ch1",
+        "lessonId": "c3-hin-ch1-l2",
+        "question": "উপাসনা একটি—",
+        "options": [
+          "নিত্যকর্ম",
+          "অনিত্যকর্ম",
+          "সাপ্তাহিক কর্ম",
+          "বাৎসরিক কর্ম"
+        ],
+        "answer": "নিত্যকর্ম",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch1-m11",
+        "chapterId": "c3-hin-ch1",
+        "lessonId": "c3-hin-ch1-l2",
+        "question": "“বিপদে মোরে রক্ষা করো...” গানটির রচয়িতা কে?",
+        "options": [
+          "রবীন্দ্রনাথ ঠাকুর",
+          "কাজী নজরুল ইসলাম",
+          "রজনীকান্ত সেন",
+          "জীবনানন্দ দাশ"
+        ],
+        "answer": "রবীন্দ্রনাথ ঠাকুর",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch1-m12",
+        "chapterId": "c3-hin-ch1",
+        "lessonId": "c3-hin-ch1-l2",
+        "question": "কোন দিকে মুখ করে উপাসনায় বসতে হয়?",
+        "options": [
+          "উত্তর বা দক্ষিণ",
+          "পূর্ব বা পশ্চিম",
+          "উত্তর বা পূর্ব",
+          "পূর্ব বা দক্ষিণ"
+        ],
+        "answer": "উত্তর বা পূর্ব",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch2-m1",
         "chapterId": "c3-hin-ch2",
         "lessonId": "c3-hin-ch2-l1",
-        "question": "আদর্শ মহাপুরুষদের জীবনচরিত থেকে আমরা কী শিখি?",
+        "question": "স্বামী প্রণবানন্দের পিতার নাম—",
         "options": [
-          "সততা, মানবসেবা ও বিনয়",
-          "স্বার্থপরতা",
-          "অহংকার",
-          "আলস্য"
+          "বিষ্ণুচরণ",
+          "চণ্ডীচরণ",
+          "বিধুশর্মা",
+          "শ্যামাচরণ"
         ],
-        "answer": "সততা, মানবসেবা ও বিনয়",
+        "answer": "বিষ্ণুচরণ",
         "marks": 1
       },
       {
-        "id": "c3hin-ex-m3",
+        "id": "c3hin-ch2-m2",
+        "chapterId": "c3-hin-ch2",
+        "lessonId": "c3-hin-ch2-l1",
+        "question": "স্বামী প্রণবানন্দ গয়ায় প্রতিষ্ঠা করেন—",
+        "options": [
+          "সেবাশ্রম",
+          "বৃদ্ধাশ্রম",
+          "অনাথআশ্রম",
+          "বিদ্যালয়"
+        ],
+        "answer": "সেবাশ্রম",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch2-m3",
+        "chapterId": "c3-hin-ch2",
+        "lessonId": "c3-hin-ch2-l1",
+        "question": "“ভগবানের নাম করবে। এতে মঙ্গল হবে।”—বাণীটি কার?",
+        "options": [
+          "মা আনন্দময়ী",
+          "সারদা দেবী",
+          "স্বামী প্রণবানন্দ",
+          "স্বামী বিবেকানন্দ"
+        ],
+        "answer": "মা আনন্দময়ী",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch2-m4",
+        "chapterId": "c3-hin-ch2",
+        "lessonId": "c3-hin-ch2-l1",
+        "question": "মা আনন্দময়ী কোন গ্রামে জন্মগ্রহণ করেন?",
+        "options": [
+          "খেওড়া",
+          "ওড়াকান্দি",
+          "শেওড়া",
+          "হরিদ্বার"
+        ],
+        "answer": "খেওড়া",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch2-m5",
+        "chapterId": "c3-hin-ch2",
+        "lessonId": "c3-hin-ch2-l2",
+        "question": "“আহারে, বিহারে ও আলাপে সংযমী হওয়া।”—কার শিক্ষা?",
+        "options": [
+          "স্বামী প্রণবানন্দ",
+          "স্বামী বিবেকানন্দ",
+          "স্বামী স্বরূপানন্দ",
+          "স্বামী সদানন্দ"
+        ],
+        "answer": "স্বামী প্রণবানন্দ",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch2-m6",
+        "chapterId": "c3-hin-ch2",
+        "lessonId": "c3-hin-ch2-l2",
+        "question": "স্বাস্থ্য সম্পর্কে সচেতন হতে কে বলেছেন?",
+        "options": [
+          "মা আনন্দময়ী",
+          "স্বামী প্রণবানন্দ",
+          "সারদা দেবী",
+          "লোকনাথ ব্রহ্মচারী"
+        ],
+        "answer": "স্বামী প্রণবানন্দ",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch2-m7",
+        "chapterId": "c3-hin-ch2",
+        "lessonId": "c3-hin-ch2-l2",
+        "question": "“মা-বাবা ও গুরুজনদের ভক্তি করা।”—শিক্ষাটি কার?",
+        "options": [
+          "রাণী রাসমণি",
+          "মা আনন্দময়ী",
+          "ভগিনী নিবেদিতা",
+          "সারদা দেবী"
+        ],
+        "answer": "মা আনন্দময়ী",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch3-m1",
         "chapterId": "c3-hin-ch3",
         "lessonId": "c3-hin-ch3-l1",
-        "question": "‘সকলের তরে সকলে আমরা’—এ কথার অর্থ কী?",
+        "question": "মানুষের প্রধান গুণ কী?",
         "options": [
-          "একতা ও পরোপকার",
-          "একা চলা",
-          "অন্যকে হিংসা করা",
-          "কাজ না করা"
+          "মানবিকতা",
+          "অমানবিকতা",
+          "মিথ্যা বলা",
+          "হিংসা করা"
         ],
-        "answer": "একতা ও পরোপকার",
+        "answer": "মানবিকতা",
         "marks": 1
       },
       {
-        "id": "c3hin-ex-m4",
+        "id": "c3hin-ch3-m2",
+        "chapterId": "c3-hin-ch3",
+        "lessonId": "c3-hin-ch3-l1",
+        "question": "সততা একটি—",
+        "options": [
+          "মানবিক গুণ",
+          "সম্প্রীতির গুণ",
+          "সদাচার",
+          "সুস্থতার গুণ"
+        ],
+        "answer": "মানবিক গুণ",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch3-m3",
+        "chapterId": "c3-hin-ch3",
+        "lessonId": "c3-hin-ch3-l1",
+        "question": "একে অন্যকে শ্রদ্ধা করা হলো—",
+        "options": [
+          "পারস্পরিক শ্রদ্ধাবোধ",
+          "উদারতা",
+          "সহানুভূতি",
+          "পরোপকার"
+        ],
+        "answer": "পারস্পরিক শ্রদ্ধাবোধ",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch3-m4",
+        "chapterId": "c3-hin-ch3",
+        "lessonId": "c3-hin-ch3-l1",
+        "question": "ভীম কততম পাণ্ডব ছিলেন?",
+        "options": [
+          "প্রথম",
+          "দ্বিতীয়",
+          "তৃতীয়",
+          "চতুর্থ"
+        ],
+        "answer": "দ্বিতীয়",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch3-m5",
+        "chapterId": "c3-hin-ch3",
+        "lessonId": "c3-hin-ch3-l1",
+        "question": "ভীমের মায়ের নাম কী?",
+        "options": [
+          "কুন্তী",
+          "মাদ্রী",
+          "গান্ধারী",
+          "সুমিত্রা"
+        ],
+        "answer": "কুন্তী",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch3-m6",
+        "chapterId": "c3-hin-ch3",
+        "lessonId": "c3-hin-ch3-l1",
+        "question": "নগরীর নাম কী ছিল যেখানে বক রাক্ষস থাকত?",
+        "options": [
+          "হস্তিনাপুর",
+          "চিত্রকূট",
+          "একচক্রা",
+          "ইন্দ্রপ্রস্থ"
+        ],
+        "answer": "একচক্রা",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch3-m7",
+        "chapterId": "c3-hin-ch3",
+        "lessonId": "c3-hin-ch3-l1",
+        "question": "কে বক রাক্ষসকে বধ করেন?",
+        "options": [
+          "যুধিষ্ঠির",
+          "ভীম",
+          "নকুল",
+          "সহদেব"
+        ],
+        "answer": "ভীম",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch3-m8",
+        "chapterId": "c3-hin-ch3",
+        "lessonId": "c3-hin-ch3-l2",
+        "question": "নৈতিক মূল্যবোধ কী?",
+        "options": [
+          "অপ্রয়োজন",
+          "প্রয়োজন",
+          "অভাব",
+          "ক্ষতিকর"
+        ],
+        "answer": "প্রয়োজন",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch3-m9",
+        "chapterId": "c3-hin-ch3",
+        "lessonId": "c3-hin-ch3-l2",
+        "question": "রাজা শান্তনুর কতজন পুত্র ছিল?",
+        "options": [
+          "দুই",
+          "তিন",
+          "চার",
+          "পাঁচ"
+        ],
+        "answer": "তিন",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch3-m10",
+        "chapterId": "c3-hin-ch3",
+        "lessonId": "c3-hin-ch3-l2",
+        "question": "কৌরবরা কেমন ছিল?",
+        "options": [
+          "মায়াবী",
+          "লোভী",
+          "পরোপকারী",
+          "মিতব্যয়ী"
+        ],
+        "answer": "লোভী",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch3-m11",
+        "chapterId": "c3-hin-ch3",
+        "lessonId": "c3-hin-ch3-l2",
+        "question": "বিশেষ চাহিদাসম্পন্ন শিক্ষার্থীর নাম কী?",
+        "options": [
+          "শ্যামল",
+          "কোয়েল",
+          "শুভ",
+          "রুদ্র"
+        ],
+        "answer": "শুভ",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch4-m1",
         "chapterId": "c3-hin-ch4",
         "lessonId": "c3-hin-ch4-l1",
-        "question": "বিদ্যার ও সংগীতের দেবী কে?",
+        "question": "রামের সঙ্গে কার বিয়ে হয়?",
         "options": [
-          "দেবী সরস্বতী",
-          "দেবী লক্ষ্মী",
-          "মা কালী",
-          "যমুনা"
+          "মাণ্ডবীর",
+          "সীতার",
+          "উর্মিলার",
+          "শ্রুতকীর্তির"
         ],
-        "answer": "দেবী সরস্বতী",
+        "answer": "সীতার",
         "marks": 1
       },
       {
-        "id": "c3hin-ex-m5",
+        "id": "c3hin-ch4-m2",
+        "chapterId": "c3-hin-ch4",
+        "lessonId": "c3-hin-ch4-l1",
+        "question": "মহাভারতে কয়টি পর্ব আছে?",
+        "options": [
+          "দশটি",
+          "পনেরোটি",
+          "সতেরোটি",
+          "আঠারোটি"
+        ],
+        "answer": "আঠারোটি",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch4-m3",
+        "chapterId": "c3-hin-ch4",
+        "lessonId": "c3-hin-ch4-l1",
+        "question": "রামায়ণ রচনা করেন—",
+        "options": [
+          "মহর্ষি বাল্মীকি",
+          "কৃষ্ণদ্বৈপায়ন",
+          "বশিষ্ঠ",
+          "বিশ্বামিত্র"
+        ],
+        "answer": "মহর্ষি বাল্মীকি",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch4-m4",
+        "chapterId": "c3-hin-ch4",
+        "lessonId": "c3-hin-ch4-l1",
+        "question": "পাণ্ডবরা কোন রাজার রাজ্যে ছদ্মবেশে ছিলেন?",
+        "options": [
+          "বিরাট রাজা",
+          "সগর রাজা",
+          "দ্রুপদ রাজা",
+          "শল্ব রাজা"
+        ],
+        "answer": "বিরাট রাজা",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch4-m5",
+        "chapterId": "c3-hin-ch4",
+        "lessonId": "c3-hin-ch4-l1",
+        "question": "বিদ্যার দেবী হলেন—",
+        "options": [
+          "দুর্গা",
+          "লক্ষ্মী",
+          "সরস্বতী",
+          "কালী"
+        ],
+        "answer": "সরস্বতী",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch4-m6",
+        "chapterId": "c3-hin-ch4",
+        "lessonId": "c3-hin-ch4-l1",
+        "question": "শিবের বাদ্যযন্ত্রের নাম—",
+        "options": [
+          "বাঁশি",
+          "ডমরু",
+          "তবলা",
+          "ঢাক"
+        ],
+        "answer": "ডমরু",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch4-m7",
+        "chapterId": "c3-hin-ch4",
+        "lessonId": "c3-hin-ch4-l1",
+        "question": "দুর্গাপূজায় পাঠ করা হয়—",
+        "options": [
+          "ভাগবত",
+          "মহাভারত",
+          "গীতা",
+          "চণ্ডী"
+        ],
+        "answer": "চণ্ডী",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch4-m8",
+        "chapterId": "c3-hin-ch4",
+        "lessonId": "c3-hin-ch4-l1",
+        "question": "পূজা শব্দের একটি অর্থ—",
+        "options": [
+          "প্রশংসা করা",
+          "আনন্দ-উৎসব করা",
+          "গান-বাজনা করা",
+          "ঘৃণা করা"
+        ],
+        "answer": "প্রশংসা করা",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch4-m9",
+        "chapterId": "c3-hin-ch4",
+        "lessonId": "c3-hin-ch4-l2",
+        "question": "কুরআন প্রথম লেখা হয়—",
+        "options": [
+          "হিব্রু ভাষায়",
+          "আরবি ভাষায়",
+          "ইংরেজি ভাষায়",
+          "পালি ভাষায়"
+        ],
+        "answer": "আরবি ভাষায়",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch4-m10",
+        "chapterId": "c3-hin-ch4",
+        "lessonId": "c3-hin-ch4-l2",
+        "question": "ত্রিপিটক কোন ভাষায় রচিত?",
+        "options": [
+          "বাংলা",
+          "উর্দু",
+          "পালি",
+          "হিন্দি"
+        ],
+        "answer": "পালি",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch4-m11",
+        "chapterId": "c3-hin-ch4",
+        "lessonId": "c3-hin-ch4-l2",
+        "question": "বুদ্ধপূর্ণিমা কী উপলক্ষে পালিত হয়?",
+        "options": [
+          "গৌতম বুদ্ধের জন্মদিন",
+          "চীবরদান",
+          "মাঘীপূর্ণিমা",
+          "প্রদীপদান"
+        ],
+        "answer": "গৌতম বুদ্ধের জন্মদিন",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch4-m12",
+        "chapterId": "c3-hin-ch4",
+        "lessonId": "c3-hin-ch4-l2",
+        "question": "ইসলাম ধর্মাবলম্বীদের প্রধান ধর্মীয় উৎসব—",
+        "options": [
+          "শব-ই-বরাত",
+          "আশুরা",
+          "শব-ই-কদর",
+          "ঈদ"
+        ],
+        "answer": "ঈদ",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch5-m1",
         "chapterId": "c3-hin-ch5",
         "lessonId": "c3-hin-ch5-l1",
-        "question": "দেশের উন্নতি ও কল্যাণে কাজ করা কিসের পরিচায়ক?",
+        "question": "যাদের জীবন আছে তারা—",
         "options": [
-          "দেশপ্রেম",
-          "স্বার্থপরতা",
-          "ভীরুতা",
-          "আলস্য"
+          "প্রস্তর",
+          "ফুল-ফল",
+          "জীব",
+          "গ্রহ-নক্ষত্র"
         ],
-        "answer": "দেশপ্রেম",
+        "answer": "জীব",
         "marks": 1
       },
       {
-        "id": "c3hin-tp-2m1",
-        "chapterId": "c3-hin-ch2",
-        "lessonId": "c3-hin-ch2-l1",
-        "question": "মা-বাবার প্রতি গভীর শ্রদ্ধা ও সেবা প্রদর্শনের জন্য কে অমর হয়ে আছেন?",
-        "options": [
-          "শ্রবণ কুমার",
-          "রাবণ",
-          "কংস",
-          "শকুনি"
-        ],
-        "answer": "শ্রবণ কুমার",
-        "marks": 1
-      },
-      {
-        "id": "c3hin-tp-5m1",
+        "id": "c3hin-ch5-m2",
         "chapterId": "c3-hin-ch5",
         "lessonId": "c3-hin-ch5-l1",
-        "question": "গাছপালা, নদী ও পরিবেশ রক্ষা করলে কিসের প্রতি ভালোবাসা প্রকাশ পায়?",
+        "question": "প্রকৃতির স্রষ্টা কে?",
         "options": [
-          "স্রষ্টার সৃষ্টি ও মাতৃভূমির প্রতি",
-          "অলসতার",
-          "ভয়ের",
-          "অহংকারের"
+          "ঈশ্বর",
+          "মানুষ",
+          "দেবতা",
+          "দুর্গা"
         ],
-        "answer": "স্রষ্টার সৃষ্টি ও মাতৃভূমির প্রতি",
+        "answer": "ঈশ্বর",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch5-m3",
+        "chapterId": "c3-hin-ch5",
+        "lessonId": "c3-hin-ch5-l1",
+        "question": "আমাদের অক্সিজেনের উৎস কী?",
+        "options": [
+          "জল",
+          "পর্বত",
+          "ভূমি",
+          "বৃক্ষ"
+        ],
+        "answer": "বৃক্ষ",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch5-m4",
+        "chapterId": "c3-hin-ch5",
+        "lessonId": "c3-hin-ch5-l1",
+        "question": "ইঁদুর মাটির কী বাড়িয়ে দেয়?",
+        "options": [
+          "উর্বরতা",
+          "ক্ষয়",
+          "মরুকরণ",
+          "লবণাক্ততা"
+        ],
+        "answer": "উর্বরতা",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch5-m5",
+        "chapterId": "c3-hin-ch5",
+        "lessonId": "c3-hin-ch5-l1",
+        "question": "একটি জীবের ওপর আর একটি জীব—",
+        "options": [
+          "ক্ষতিকর",
+          "হিংসাপরায়ণ",
+          "নির্ভরশীল",
+          "ভীতিকর"
+        ],
+        "answer": "নির্ভরশীল",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch5-m6",
+        "chapterId": "c3-hin-ch5",
+        "lessonId": "c3-hin-ch5-l1",
+        "question": "পৃথিবীর তাপমাত্রা কেন বাড়ছে?",
+        "options": [
+          "সূর্যের তাপে",
+          "গাছের অভাবে",
+          "ইটভাটার জন্য",
+          "মরুভূমির জন্য"
+        ],
+        "answer": "গাছের অভাবে",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch5-m7",
+        "chapterId": "c3-hin-ch5",
+        "lessonId": "c3-hin-ch5-l1",
+        "question": "পাখি কীভাবে ফসলের উৎপাদন বাড়ায়?",
+        "options": [
+          "ফসল খেয়ে",
+          "গাছে বসে",
+          "পোকা-মাকড় খেয়ে",
+          "মাঠের উপর দিয়ে উড়ে গিয়ে"
+        ],
+        "answer": "পোকা-মাকড় খেয়ে",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch5-m8",
+        "chapterId": "c3-hin-ch5",
+        "lessonId": "c3-hin-ch5-l1",
+        "question": "কুকুর আমাদের কী দেয়?",
+        "options": [
+          "কাপড়",
+          "নিরাপত্তা",
+          "আশ্রয়",
+          "খাদ্য"
+        ],
+        "answer": "নিরাপত্তা",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch5-m9",
+        "chapterId": "c3-hin-ch5",
+        "lessonId": "c3-hin-ch5-l2",
+        "question": "শ্রীরাম জন্মভূমিকে কীসের চেয়ে শ্রেষ্ঠ বলেছেন?",
+        "options": [
+          "বিদেশের চেয়ে",
+          "স্বর্গের চেয়ে",
+          "আকাশের চেয়ে",
+          "ইন্দ্রপুরীর চেয়ে"
+        ],
+        "answer": "স্বর্গের চেয়ে",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch5-m10",
+        "chapterId": "c3-hin-ch5",
+        "lessonId": "c3-hin-ch5-l2",
+        "question": "রাম-রাবণের যুদ্ধের কথা কোন গ্রন্থে আছে?",
+        "options": [
+          "রামায়ণে",
+          "পুরাণে",
+          "চণ্ডীতে",
+          "গীতায়"
+        ],
+        "answer": "রামায়ণে",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch5-m11",
+        "chapterId": "c3-hin-ch5",
+        "lessonId": "c3-hin-ch5-l2",
+        "question": "দেশকে কেমন করে ভালোবাসতে হবে?",
+        "options": [
+          "মায়ের মতো",
+          "নিজের মতো",
+          "বন্ধুর মতো",
+          "ভাইয়ের মতো"
+        ],
+        "answer": "মায়ের মতো",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch5-m12",
+        "chapterId": "c3-hin-ch5",
+        "lessonId": "c3-hin-ch5-l2",
+        "question": "মুক্তিযুদ্ধে কত মানুষ প্রাণ দিয়েছিল?",
+        "options": [
+          "দশ লক্ষ",
+          "বিশ লক্ষ",
+          "ত্রিশ লক্ষ",
+          "পঞ্চাশ লক্ষ"
+        ],
+        "answer": "ত্রিশ লক্ষ",
         "marks": 1
       }
     ],
     "fillInTheBlanks": [
       {
-        "id": "c3-hin-f1",
-        "chapterId": "c3-hin-ch1",
-        "sentence": "ঈশ্বর এক ও _____।",
-        "answer": "অদ্বিতীয়",
-        "marks": 1
-      },
-      {
-        "id": "c3-hin-f2",
-        "chapterId": "c3-hin-ch1",
-        "sentence": "ঈশ্বরের কোনো বিশেষ গুণ বা শক্তি প্রকাশ পেলে তাঁকে _____ বলে।",
-        "answer": "দেব-দেবী",
-        "marks": 1
-      },
-      {
-        "id": "c3-hin-f3",
-        "chapterId": "c3-hin-ch2",
-        "sentence": "শ্রীরামচন্দ্র পিতৃসত্য পালনে _____ বছর বনবাসে ছিলেন।",
-        "answer": "চৌদ্দ",
-        "marks": 1
-      },
-      {
-        "id": "c3-hin-f4",
-        "chapterId": "c3-hin-ch3",
-        "sentence": "পরের মঙ্গলের জন্য কাজ করাই হলো মানুষের পরম _____।",
-        "answer": "ধর্ম",
-        "marks": 1
-      },
-      {
-        "id": "c3-hin-f5",
-        "chapterId": "c3-hin-ch4",
-        "sentence": "ধন-সম্পদ ও ঐশ্বর্যের দেবী হলেন দেবী _____।",
-        "answer": "লক্ষ্মী",
-        "marks": 1
-      },
-      {
-        "id": "c3-hin-f6",
-        "chapterId": "c3-hin-ch5",
-        "sentence": "সকল জীবের মধ্যে ঈশ্বর _____ রূপে অবস্থান করেন।",
-        "answer": "আত্মা",
-        "marks": 1
-      },
-      {
-        "id": "c3hin-ex-f1",
+        "id": "c3hin-ch1-f1",
         "chapterId": "c3-hin-ch1",
         "lessonId": "c3-hin-ch1-l1",
-        "sentence": "সর্বশক্তিমান ____ সকল জীবের মঙ্গল করেন।",
-        "answer": "ঈশ্বর",
+        "sentence": "প্রাকৃতিক ____ পরিপূর্ণ এই পৃথিবী।",
+        "answer": "সৌন্দর্যে",
         "marks": 1
       },
       {
-        "id": "c3hin-ex-f2",
+        "id": "c3hin-ch1-f2",
+        "chapterId": "c3-hin-ch1",
+        "lessonId": "c3-hin-ch1-l1",
+        "sentence": "আকাশে দেখা যায় ____, গ্রহ-নক্ষত্র।",
+        "answer": "চন্দ্র-সূর্য",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch1-f3",
+        "chapterId": "c3-hin-ch1",
+        "lessonId": "c3-hin-ch1-l1",
+        "sentence": "পৃথিবী সৌরজগতের একটি ____।",
+        "answer": "গ্রহ",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch1-f4",
+        "chapterId": "c3-hin-ch1",
+        "lessonId": "c3-hin-ch1-l2",
+        "sentence": "ঈশ্বর সকল জীবকে ____ করেছেন।",
+        "answer": "সৃষ্টি",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch1-f5",
+        "chapterId": "c3-hin-ch1",
+        "lessonId": "c3-hin-ch1-l2",
+        "sentence": "উপাসনার অর্থ হলো ____ স্মরণ করা।",
+        "answer": "ঈশ্বরকে",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch1-f6",
+        "chapterId": "c3-hin-ch1",
+        "lessonId": "c3-hin-ch1-l2",
+        "sentence": "উপাসনা করলে ____ পবিত্র হয়।",
+        "answer": "দেহ-মন",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch1-f7",
+        "chapterId": "c3-hin-ch1",
+        "lessonId": "c3-hin-ch1-l2",
+        "sentence": "প্রার্থনা হলো ____ কাছে কিছু চাওয়া।",
+        "answer": "ঈশ্বরের",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch2-f1",
         "chapterId": "c3-hin-ch2",
         "lessonId": "c3-hin-ch2-l1",
-        "sentence": "আদর্শ ব্যক্তিদের জীবনাদর্শ আমাদের ____ জীবন গড়তে সাহায্য করে।",
-        "answer": "সুন্দর",
+        "sentence": "আমাদের সমাজে কিছু ____ মানুষ আছেন।",
+        "answer": "অসাধারণ",
         "marks": 1
       },
       {
-        "id": "c3hin-ex-f3",
+        "id": "c3hin-ch2-f2",
+        "chapterId": "c3-hin-ch2",
+        "lessonId": "c3-hin-ch2-l1",
+        "sentence": "স্বামী প্রণবানন্দ ____ খ্রিষ্টাব্দে জন্মগ্রহণ করেন।",
+        "answer": "১৮৯৬",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch2-f3",
+        "chapterId": "c3-hin-ch2",
+        "lessonId": "c3-hin-ch2-l1",
+        "sentence": "মা আনন্দময়ীর প্রকৃত নাম ____।",
+        "answer": "নির্মলা সুন্দরী",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch2-f4",
+        "chapterId": "c3-hin-ch2",
+        "lessonId": "c3-hin-ch2-l2",
+        "sentence": "মানুষে মানুষে ____ না করা।",
+        "answer": "ভেদাভেদ",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch2-f5",
+        "chapterId": "c3-hin-ch2",
+        "lessonId": "c3-hin-ch2-l2",
+        "sentence": "মানুষ ও জগতের ____ করতে পারি।",
+        "answer": "মঙ্গল",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch3-f1",
         "chapterId": "c3-hin-ch3",
         "lessonId": "c3-hin-ch3-l1",
-        "sentence": "সততা ও ____ মানুষের বড়ো মানবিক গুণ।",
-        "answer": "পরোপকার",
+        "sentence": "মানুষ ____ হয়ে বসবাস করে।",
+        "answer": "সমাজবদ্ধ",
         "marks": 1
       },
       {
-        "id": "c3hin-ex-f4",
+        "id": "c3hin-ch3-f2",
+        "chapterId": "c3-hin-ch3",
+        "lessonId": "c3-hin-ch3-l1",
+        "sentence": "কৌরবেরা ____ ভাই ছিল।",
+        "answer": "একশত",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch3-f3",
+        "chapterId": "c3-hin-ch3",
+        "lessonId": "c3-hin-ch3-l1",
+        "sentence": "পরোপকারী ভীমের জন্য একটি ____ রক্ষা পেল।",
+        "answer": "নগর",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch3-f4",
+        "chapterId": "c3-hin-ch3",
+        "lessonId": "c3-hin-ch3-l2",
+        "sentence": "অনেকদিন আগে ____ নামে এক রাজা ছিল।",
+        "answer": "শান্তনু",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch3-f5",
+        "chapterId": "c3-hin-ch3",
+        "lessonId": "c3-hin-ch3-l2",
+        "sentence": "সব ধরনের শিশুর ____ পড়ার অধিকার আছে।",
+        "answer": "বিদ্যালয়ে",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch3-f6",
+        "chapterId": "c3-hin-ch3",
+        "lessonId": "c3-hin-ch3-l2",
+        "sentence": "বিশেষ চাহিদাসম্পন্ন শিশুদের ____ করতে হবে।",
+        "answer": "সহযোগিতা",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch4-f1",
         "chapterId": "c3-hin-ch4",
         "lessonId": "c3-hin-ch4-l1",
-        "sentence": "সকল ধর্মের মানুষ একসাথে ____ সহাবস্থান করবে।",
-        "answer": "শান্তিপূর্ণ",
+        "sentence": "খাণ্ডবপ্রস্থ হয় ____ রাজ্য।",
+        "answer": "পাণ্ডবদের",
         "marks": 1
       },
       {
-        "id": "c3hin-ex-f5",
+        "id": "c3hin-ch4-f2",
+        "chapterId": "c3-hin-ch4",
+        "lessonId": "c3-hin-ch4-l1",
+        "sentence": "মহাভারতের কথা ____।",
+        "answer": "অমৃত সমান",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch4-f3",
+        "chapterId": "c3-hin-ch4",
+        "lessonId": "c3-hin-ch4-l1",
+        "sentence": "শিবের গায়ের রং ____ মতো সাদা।",
+        "answer": "তুষারের",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch4-f4",
+        "chapterId": "c3-hin-ch4",
+        "lessonId": "c3-hin-ch4-l1",
+        "sentence": "নমঃ শিবায় ____ কারণত্রয়হেতুবে।",
+        "answer": "শান্তায়",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch4-f5",
+        "chapterId": "c3-hin-ch4",
+        "lessonId": "c3-hin-ch4-l2",
+        "sentence": "আমাদের দেশে ____ প্রধান ধর্ম রয়েছে।",
+        "answer": "চারটি",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch4-f6",
+        "chapterId": "c3-hin-ch4",
+        "lessonId": "c3-hin-ch4-l2",
+        "sentence": "অনেক শিক্ষা প্রতিষ্ঠানে ____ পূজা হয়।",
+        "answer": "সরস্বতী",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch5-f1",
         "chapterId": "c3-hin-ch5",
         "lessonId": "c3-hin-ch5-l1",
-        "sentence": "প্রকৃতি ও জীবকে ভালোবাসা মানেই ____ ভালোবাসা।",
-        "answer": "ঈশ্বর ও দেশকে",
+        "sentence": "প্রকৃতি পৃথিবীর ____ রূপ।",
+        "answer": "স্বাভাবিক",
         "marks": 1
       },
       {
-        "id": "c3hin-tp-2f1",
-        "chapterId": "c3-hin-ch2",
-        "lessonId": "c3-hin-ch2-l1",
-        "sentence": "ভক্ত প্রহ্লাদ শত বাধা সত্ত্বেও অবিচল ____ পথ অনুসরণ করেছিলেন।",
-        "answer": "সত্য ও ভক্তির",
-        "marks": 1
-      },
-      {
-        "id": "c3hin-tp-5f1",
+        "id": "c3hin-ch5-f2",
         "chapterId": "c3-hin-ch5",
         "lessonId": "c3-hin-ch5-l1",
-        "sentence": "মাতৃভূমিকে মায়ের মতো ভালোবাসা ও সেবা করা ____।",
+        "sentence": "জীবহত্যা ____।",
+        "answer": "মহাপাপ",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch5-f3",
+        "chapterId": "c3-hin-ch5",
+        "lessonId": "c3-hin-ch5-l1",
+        "sentence": "চড়ুই পাখি ____ খায়।",
+        "answer": "কীটপতঙ্গ",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch5-f4",
+        "chapterId": "c3-hin-ch5",
+        "lessonId": "c3-hin-ch5-l1",
+        "sentence": "পোষা কুকুর আমাদের ____ দেয়।",
+        "answer": "নিরাপত্তা",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch5-f5",
+        "chapterId": "c3-hin-ch5",
+        "lessonId": "c3-hin-ch5-l2",
+        "sentence": "শ্রীরামের ____ ছিল অযোধ্যা।",
+        "answer": "জন্মভূমি",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch5-f6",
+        "chapterId": "c3-hin-ch5",
+        "lessonId": "c3-hin-ch5-l2",
+        "sentence": "দেশকে ভালোবাসাই ____।",
         "answer": "দেশপ্রেম",
         "marks": 1
       }
     ],
     "trueFalse": [
       {
-        "id": "c3-hin-tf1",
+        "id": "c3hin-ch1-tf1",
         "chapterId": "c3-hin-ch1",
-        "statement": "ঈশ্বর সর্বভূতে বিরাজমান ও পরম চৈতন্যময়।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
-      },
-      {
-        "id": "c3-hin-tf2",
-        "chapterId": "c3-hin-ch2",
-        "statement": "ভক্ত ধ্রুব একাগ্র ভক্তির মাধ্যমে ঈশ্বরের কৃপা লাভ করেছিলেন।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
-      },
-      {
-        "id": "c3-hin-tf3",
-        "chapterId": "c3-hin-ch3",
-        "statement": "অসহায় মানুষকে কষ্ট দেওয়া পুণ্যের কাজ।",
+        "lessonId": "c3-hin-ch1-l1",
+        "statement": "এই পৃথিবী হঠাৎ করেই একদিনে সৃষ্টি হয়েছে।",
         "isTrue": false,
-        "answer": "মিথ্যা",
+        "answer": "অশুদ্ধ (সঠিক: এই পৃথিবী একদিনে নয়, দীর্ঘ পরিবর্তনের মধ্য দিয়ে সৃষ্টি হয়েছে।)",
         "marks": 1
       },
       {
-        "id": "c3-hin-tf4",
-        "chapterId": "c3-hin-ch4",
-        "statement": "সকল ধর্মের মানুষের সাথে শান্তিপূর্ণ সহাবস্থান সনাতন ধর্মের নির্দেশ।",
+        "id": "c3hin-ch1-tf2",
+        "chapterId": "c3-hin-ch1",
+        "lessonId": "c3-hin-ch1-l1",
+        "statement": "ঈশ্বরকে ইংরেজিতে গড, আরবিতে আল্লাহ ও ফারসিতে খোদা বলা হয়।",
         "isTrue": true,
-        "answer": "সত্য",
+        "answer": "শুদ্ধ",
         "marks": 1
       },
       {
-        "id": "c3-hin-tf5",
-        "chapterId": "c3-hin-ch5",
-        "statement": "মাতৃভূমিকে ভালোবেসে সেবা করা পরম ধর্মের অঙ্গ।",
+        "id": "c3hin-ch1-tf3",
+        "chapterId": "c3-hin-ch1",
+        "lessonId": "c3-hin-ch1-l1",
+        "statement": "প্রতিদিন সূর্য পূর্ব দিকে ওঠে ও পশ্চিম দিকে অস্ত যায় ঈশ্বরের নিয়মে।",
         "isTrue": true,
-        "answer": "সত্য",
+        "answer": "শুদ্ধ",
         "marks": 1
       },
       {
-        "id": "c3hin-tp-2tf1",
+        "id": "c3hin-ch1-tf4",
+        "chapterId": "c3-hin-ch1",
+        "lessonId": "c3-hin-ch1-l2",
+        "statement": "জীবকে অবহেলা করলে ঈশ্বরকে অবহেলা করা হয়।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch1-tf5",
+        "chapterId": "c3-hin-ch1",
+        "lessonId": "c3-hin-ch1-l2",
+        "statement": "কেবল দক্ষিণ দিকে মুখ করে উপাসনায় বসতে হয়।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: উত্তর বা পূর্ব দিকে মুখ করে উপাসনায় বসতে হয়।)",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch2-tf1",
         "chapterId": "c3-hin-ch2",
         "lessonId": "c3-hin-ch2-l1",
-        "statement": "আদর্শ মহাপুরুষদের জীবন থেকে আমরা সত্যবাদিতা ও কর্তব্যনিষ্ঠা শিখি।",
+        "statement": "স্বামী প্রণবানন্দ ১৮৯৬ খ্রিষ্টাব্দে মাদারীপুরের বাজিতপুরে জন্মগ্রহণ করেন।",
         "isTrue": true,
-        "answer": "সত্য",
+        "answer": "শুদ্ধ",
         "marks": 1
       },
       {
-        "id": "c3hin-tp-5tf1",
+        "id": "c3hin-ch2-tf2",
+        "chapterId": "c3-hin-ch2",
+        "lessonId": "c3-hin-ch2-l1",
+        "statement": "স্বামী প্রণবানন্দ মানুষের মধ্যে ভেদাভেদ করতেন।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: স্বামী প্রণবানন্দ মানুষে মানুষে কোনো ভেদাভেদ করতেন না।)",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch2-tf3",
+        "chapterId": "c3-hin-ch2",
+        "lessonId": "c3-hin-ch2-l1",
+        "statement": "মা আনন্দময়ী ব্রাহ্মণবাড়িয়ার খেওড়া গ্রামে জন্মগ্রহণ করেন।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch2-tf4",
+        "chapterId": "c3-hin-ch2",
+        "lessonId": "c3-hin-ch2-l2",
+        "statement": "সব পথই সত্য এবং সব ধর্ম ও মানুষ সমান—এটা মা আনন্দময়ীর শিক্ষা।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch2-tf5",
+        "chapterId": "c3-hin-ch2",
+        "lessonId": "c3-hin-ch2-l2",
+        "statement": "ধর্মীয় মহাপুরুষদের আদর্শ শুধু বইয়ে পড়ার জন্য, জীবনে চর্চার জন্য নয়।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: মহাপুরুষ ও মহীয়সী নারীর জীবনাদর্শ আমাদের জীবনে চর্চা ও অনুসরণ করতে হয়।)",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch3-tf1",
+        "chapterId": "c3-hin-ch3",
+        "lessonId": "c3-hin-ch3-l1",
+        "statement": "যেসব কাজ সবার জন্য মঙ্গলজনক তা ভালো কাজ।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch3-tf2",
+        "chapterId": "c3-hin-ch3",
+        "lessonId": "c3-hin-ch3-l1",
+        "statement": "একচক্রা নগরে বকাসুরকে বধ করেছিলেন যুধিষ্ঠির।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: একচক্রা নগরে বকাসুরকে বধ করেছিলেন দ্বিতীয় পাণ্ডব ভীম।)",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch3-tf3",
+        "chapterId": "c3-hin-ch3",
+        "lessonId": "c3-hin-ch3-l2",
+        "statement": "সমাজে শান্তির জন্য ন্যায় প্রতিষ্ঠা ও অন্যায় প্রতিরোধ প্রয়োজন।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch3-tf4",
+        "chapterId": "c3-hin-ch3",
+        "lessonId": "c3-hin-ch3-l2",
+        "statement": "বিশেষ চাহিদাসম্পন্ন শিশুদের সাধারণ বিদ্যালয়ে পড়ার অধিকার নেই।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: সকল ধরনের শিশুর সাধারণ বিদ্যালয়ে একসাথে পড়ার অধিকার রয়েছে।)",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch3-tf5",
+        "chapterId": "c3-hin-ch3",
+        "lessonId": "c3-hin-ch3-l2",
+        "statement": "‘সকলের তরে সকলে আমরা, প্রত্যেকে আমরা পরের তরে’।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch4-tf1",
+        "chapterId": "c3-hin-ch4",
+        "lessonId": "c3-hin-ch4-l1",
+        "statement": "রামায়ণে মোট সাতটি কাণ্ড এবং মহাভারতে আঠারোটি পর্ব রয়েছে।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch4-tf2",
+        "chapterId": "c3-hin-ch4",
+        "lessonId": "c3-hin-ch4-l1",
+        "statement": "দেবী দুর্গার বাহন ময়ূর এবং শিবের বাহন পেঁচা।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: দেবী দুর্গার বাহন সিংহ এবং শিবের বাহন ষাঁড় বা বৃষ।)",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch4-tf3",
+        "chapterId": "c3-hin-ch4",
+        "lessonId": "c3-hin-ch4-l2",
+        "statement": "ত্রিপিটক পালি ভাষায় রচিত বৌদ্ধ ধর্মাবলম্বীদের প্রধান ধর্মগ্রন্থ।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch4-tf4",
+        "chapterId": "c3-hin-ch4",
+        "lessonId": "c3-hin-ch4-l2",
+        "statement": "বৌদ্ধ ধর্মাবলম্বীদের একমাত্র ধর্মীয় উৎসব বুদ্ধপূর্ণিমা।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: বুদ্ধপূর্ণিমা ছাড়াও মাঘীপূর্ণিমা বৌদ্ধদের আরেকটি গুরুত্বপূর্ণ ধর্মীয় উৎসব।)",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch4-tf5",
+        "chapterId": "c3-hin-ch4",
+        "lessonId": "c3-hin-ch4-l2",
+        "statement": "খ্রিষ্ট ধর্মাবলম্বীরা ২৫ ডিসেম্বর যিশুখ্রিষ্টের জন্মদিনকে বড়োদিন হিসেবে পালন করে।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch5-tf1",
         "chapterId": "c3-hin-ch5",
         "lessonId": "c3-hin-ch5-l1",
-        "statement": "প্রাণী ও পরিবেশকে ভালোবাসলে জগতের কল্যাণ হয়।",
+        "statement": "অকারণে জীবহত্যা করা উচিত নয় কারণ সকল জীবে ঈশ্বর বিরাজ করেন।",
         "isTrue": true,
-        "answer": "সত্য",
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch5-tf2",
+        "chapterId": "c3-hin-ch5",
+        "lessonId": "c3-hin-ch5-l1",
+        "statement": "ইঁদুর ও চড়ুই পাখি কেবল ফসলের ক্ষতি করে।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: ইঁদুর মাটির উর্বরতা বাড়ায় ও চড়ুই পাখি কীটপতঙ্গ খেয়ে ফসল রক্ষা করে।)",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch5-tf3",
+        "chapterId": "c3-hin-ch5",
+        "lessonId": "c3-hin-ch5-l1",
+        "statement": "গাছের অভাবে পৃথিবীর তাপমাত্রা বেড়ে যায়।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch5-tf4",
+        "chapterId": "c3-hin-ch5",
+        "lessonId": "c3-hin-ch5-l2",
+        "statement": "শ্রীরামচন্দ্র লঙ্কার চেয়ে তাঁর জন্মভূমি অযোধ্যাকে বেশি ভালোবাসতেন।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c3hin-ch5-tf5",
+        "chapterId": "c3-hin-ch5",
+        "lessonId": "c3-hin-ch5-l2",
+        "statement": "বিদ্যুৎ, গ্যাস ও পানির অপচয় করা দেশপ্রেমের পরিচয়।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: জাতীয় সম্পদ ও বিদ্যুৎ-জলের অপচয় রোধ করে মিতব্যয়ী হওয়া দেশপ্রেমের পরিচয়।)",
         "marks": 1
       }
     ],
     "matching": [
       {
-        "id": "c3-hin-mat1",
-        "chapterId": "c3-hin-ch4",
-        "marks": 5,
+        "id": "c3hin-ch1-ma1",
+        "chapterId": "c3-hin-ch1",
+        "lessonId": "c3-hin-ch1-l1",
         "left": [
-          "(ক) সরস্বতী",
-          "(খ) লক্ষ্মী",
-          "(গ) বেদ",
-          "(ঘ) শ্রীরামচন্দ্র",
-          "(ঙ) বিবেকানন্দ"
+          "(ক) সুন্দর আমাদের",
+          "(খ) ডালে ডালে",
+          "(গ) স্রষ্টার রয়েছে",
+          "(ঘ) হিন্দুধর্মে স্রষ্টাকে",
+          "(ঙ) প্রাকৃতিক সৌন্দর্যে"
         ],
         "right": [
-          "(i) আদি ধর্মগ্রন্থ",
-          "(ii) জীবসেবার পথপ্রদর্শক",
-          "(iii) বিদ্যার দেবী",
-          "(iv) ঐশ্বর্যের দেবী",
-          "(v) পিতৃভক্তির আদর্শ"
+          "(i) পাখি।",
+          "(ii) অনেক নাম।",
+          "(iii) ঈশ্বর বলা হয়।",
+          "(iv) পরিপূর্ণ এই পৃথিবী।",
+          "(v) এ পৃথিবী।"
         ],
+        "marks": 5,
         "answers": [
-          "(ক) সরস্বতী — (iii) বিদ্যার দেবী",
-          "(খ) লক্ষ্মী — (iv) ঐশ্বর্যের দেবী",
-          "(গ) বেদ — (i) আদি ধর্মগ্রন্থ",
-          "(ঘ) শ্রীরামচন্দ্র — (v) পিতৃভক্তির আদর্শ",
-          "(ঙ) বিবেকানন্দ — (ii) জীবসেবার পথপ্রদর্শক"
+          "(ক) সুন্দর আমাদের — (v) এ পৃথিবী।",
+          "(খ) ডালে ডালে — (i) পাখি।",
+          "(গ) স্রষ্টার রয়েছে — (ii) অনেক নাম।",
+          "(ঘ) হিন্দুধর্মে স্রষ্টাকে — (iii) ঈশ্বর বলা হয়।",
+          "(ঙ) প্রাকৃতিক সৌন্দর্যে — (iv) পরিপূর্ণ এই পৃথিবী।"
+        ]
+      },
+      {
+        "id": "c3hin-ch2-ma1",
+        "chapterId": "c3-hin-ch2",
+        "lessonId": "c3-hin-ch2-l1",
+        "left": [
+          "(ক) স্বামী প্রণবানন্দের জন্মস্থান",
+          "(খ) স্বামী প্রণবানন্দ ছিলেন",
+          "(গ) মা আনন্দময়ীর স্বামী",
+          "(ঘ) ভগবানের",
+          "(ঙ) গুরুজন ও বাবা-মায়ের"
+        ],
+        "right": [
+          "(i) শিবের ভক্ত।",
+          "(ii) রমণীমোহন।",
+          "(iii) নাম করবে।",
+          "(iv) কথা শুনবে।",
+          "(v) বাজিতপুর।"
+        ],
+        "marks": 5,
+        "answers": [
+          "(ক) স্বামী প্রণবানন্দের জন্মস্থান — (v) বাজিতপুর।",
+          "(খ) স্বামী প্রণবানন্দ ছিলেন — (i) শিবের ভক্ত।",
+          "(গ) মা আনন্দময়ীর স্বামী — (ii) রমণীমোহন।",
+          "(ঘ) ভগবানের — (iii) নাম করবে।",
+          "(ঙ) গুরুজন ও বাবা-মায়ের — (iv) কথা শুনবে।"
+        ]
+      },
+      {
+        "id": "c3hin-ch3-ma1",
+        "chapterId": "c3-hin-ch3",
+        "lessonId": "c3-hin-ch3-l1",
+        "left": [
+          "(ক) পরোপকারী মানুষ সবসময়",
+          "(খ) আমাদের সমাজে অনেক",
+          "(গ) ভীম প্রবল শক্তির",
+          "(ঘ) মা কুন্তীসহ পঞ্চপাণ্ডব",
+          "(ঙ) পঞ্চপাণ্ডবের দ্বিতীয় পাণ্ডব ছিল"
+        ],
+        "right": [
+          "(i) পরোপকারী আছেন।",
+          "(ii) অধিকারী ছিলেন।",
+          "(iii) জতুগৃহে ছিলেন।",
+          "(iv) ভীম।",
+          "(v) অন্যের কথা ভাবেন।"
+        ],
+        "marks": 5,
+        "answers": [
+          "(ক) পরোপকারী মানুষ সবসময় — (v) অন্যের কথা ভাবেন।",
+          "(খ) আমাদের সমাজে অনেক — (i) পরোপকারী আছেন।",
+          "(গ) ভীম প্রবল শক্তির — (ii) অধিকারী ছিলেন।",
+          "(ঘ) মা কুন্তীসহ পঞ্চপাণ্ডব — (iii) জতুগৃহে ছিলেন।",
+          "(ঙ) পঞ্চপাণ্ডবের দ্বিতীয় পাণ্ডব ছিল — (iv) ভীম।"
+        ]
+      },
+      {
+        "id": "c3hin-ch4-ma1",
+        "chapterId": "c3-hin-ch4",
+        "lessonId": "c3-hin-ch4-l1",
+        "left": [
+          "(ক) রাজা দশরথের বড়ো ছেলে",
+          "(খ) রামায়ণ নিত্যপাঠ্য",
+          "(গ) মহাভারতের রচয়িতা",
+          "(ঘ) মহাভারতের একটি অংশ",
+          "(ঙ) অর্জুনকে উপদেশ দিয়েছিলেন"
+        ],
+        "right": [
+          "(i) ধর্মগ্রন্থ।",
+          "(ii) ব্যাসদেব।",
+          "(iii) শ্রীমদ্ভগবদ্গীতা।",
+          "(iv) শ্রীকৃষ্ণ।",
+          "(v) রাম।"
+        ],
+        "marks": 5,
+        "answers": [
+          "(ক) রাজা দশরথের বড়ো ছেলে — (v) রাম।",
+          "(খ) রামায়ণ নিত্যপাঠ্য — (i) ধর্মগ্রন্থ।",
+          "(গ) মহাভারতের রচয়িতা — (ii) ব্যাসদেব।",
+          "(ঘ) মহাভারতের একটি অংশ — (iii) শ্রীমদ্ভগবদ্গীতা।",
+          "(ঙ) অর্জুনকে উপদেশ দিয়েছিলেন — (iv) শ্রীকৃষ্ণ।"
+        ]
+      },
+      {
+        "id": "c3hin-ch5-ma1",
+        "chapterId": "c3-hin-ch5",
+        "lessonId": "c3-hin-ch5-l2",
+        "left": [
+          "(ক) কোভিড ১৯",
+          "(খ) দেশের আইন আমাদের",
+          "(গ) দেশকে রাখতে হবে",
+          "(ঘ) দেশকে মায়ের মতো",
+          "(ঙ) মিতব্যয়ী হলে"
+        ],
+        "right": [
+          "(i) মানতে হবে।",
+          "(ii) পরিষ্কার-পরিচ্ছন্ন।",
+          "(iii) ভালোবাসতে হবে।",
+          "(iv) সম্পদ বাঁচবে।",
+          "(v) মহামারি।"
+        ],
+        "marks": 5,
+        "answers": [
+          "(ক) কোভিড ১৯ — (v) মহামারি।",
+          "(খ) দেশের আইন আমাদের — (i) মানতে হবে।",
+          "(গ) দেশকে রাখতে হবে — (ii) পরিষ্কার-পরিচ্ছন্ন।",
+          "(ঘ) দেশকে মায়ের মতো — (iii) ভালোবাসতে হবে।",
+          "(ঙ) মিতব্যয়ী হলে — (iv) সম্পদ বাঁচবে।"
         ]
       }
     ],
     "shortQuestions": [
       {
-        "id": "c3-hin-s1",
-        "chapterId": "c3-hin-ch1",
-        "question": "ঈশ্বরকে আমরা কীভাবে উপলব্ধি করতে পারি?",
-        "answer": "জগতের অপরূপ সৃষ্টি, নদী, পাহাড় ও জীবনের শৃঙ্খলার মাধ্যমে আমরা ঈশ্বরের অস্তিত্ব উপলব্ধি করি।",
-        "marks": 3
-      },
-      {
-        "id": "c3-hin-s2",
-        "chapterId": "c3-hin-ch1",
-        "question": "প্রার্থনা বলতে কী বোঝায়?",
-        "answer": "ঈশ্বরের কাছে নিজের কল্যাণ, শুদ্ধ জ্ঞান এবং বিশ্বজগতের মঙ্গলের জন্য নিবেদন করাকে প্রার্থনা বলে।",
-        "marks": 3
-      },
-      {
-        "id": "c3-hin-s3",
-        "chapterId": "c3-hin-ch2",
-        "question": "শ্রবণ কুমারের জীবন থেকে আমরা কী শিক্ষা পাই?",
-        "answer": "পিতা-মাতার প্রতি গভীর ভক্তি, সেবা এবং আত্মত্যাগের শিক্ষা আমরা শ্রবণ কুমারের জীবন থেকে পাই।",
-        "marks": 3
-      },
-      {
-        "id": "c3-hin-s4",
-        "chapterId": "c3-hin-ch3",
-        "question": "নৈতিক গুণের তিনটি উদাহরণ দাও।",
-        "answer": "১. সত্যবাদিতা ২. পরোপকার ৩. গুরুজনদের প্রতি ভক্তি ও শ্রদ্ধা।",
-        "marks": 3
-      },
-      {
-        "id": "c3-hin-s5",
-        "chapterId": "c3-hin-ch4",
-        "question": "বেদের চারটি ভাগের নাম লেখো।",
-        "answer": "বেদের চারটি ভাগ হলো: ঋগ্বেদ, সামবেদ, যজুর্বেদ ও অথর্ববেদ।",
-        "marks": 3
-      },
-      {
-        "id": "c3-hin-s6",
-        "chapterId": "c3-hin-ch5",
-        "question": "'জীবসেবাই ঈশ্বরসেবা'—কথাটির তাৎপর্য কী?",
-        "answer": "ঈশ্বর সকল জীবের মধ্যেই আত্মা হিসেবে বাস করেন, তাই কোনো প্রাণীকে সেবা করলে প্রকারান্তরে ঈশ্বরেরই সেবা করা হয়।",
-        "marks": 3
-      },
-      {
-        "id": "c3hin-ex-s1",
+        "id": "c3hin-ch1-s1",
         "chapterId": "c3-hin-ch1",
         "lessonId": "c3-hin-ch1-l1",
-        "question": "ঈশ্বরকে ভালোবাসার দুটি উপায় লেখো।",
-        "answer": "প্রার্থনা করা এবং তাঁর সৃষ্ট সকল জীবকে ভালোবাসা ও সেবা করা।",
-        "marks": 2
+        "question": "আমাদের এই পৃথিবী কেমন?",
+        "answer": "আমাদের এই পৃথিবী অপরূপ সুন্দর এবং প্রাকৃতিক সৌন্দর্যে পরিপূর্ণ।",
+        "marks": 3
       },
       {
-        "id": "c3hin-ex-s2",
+        "id": "c3hin-ch1-s2",
+        "chapterId": "c3-hin-ch1",
+        "lessonId": "c3-hin-ch1-l1",
+        "question": "ইংরেজিতে ঈশ্বরকে কী বলা হয়?",
+        "answer": "ইংরেজিতে ঈশ্বরকে ‘গড’ বলা হয়।",
+        "marks": 3
+      },
+      {
+        "id": "c3hin-ch1-s3",
+        "chapterId": "c3-hin-ch1",
+        "lessonId": "c3-hin-ch1-l1",
+        "question": "সমস্ত সৃষ্টি কার অনুশাসন মেনে চলে?",
+        "answer": "সমস্ত সৃষ্টি সর্বশক্তিমান ঈশ্বরের নিয়ম ও অনুশাসন মেনে চলে।",
+        "marks": 3
+      },
+      {
+        "id": "c3hin-ch1-s4",
+        "chapterId": "c3-hin-ch1",
+        "lessonId": "c3-hin-ch1-l2",
+        "question": "ঈশ্বর কোথায় অবস্থান করেন?",
+        "answer": "ঈশ্বর জগতের সকল স্থানে এবং আত্মারূপে প্রতিটি জীবের মধ্যে অবস্থান করেন।",
+        "marks": 3
+      },
+      {
+        "id": "c3hin-ch1-s5",
+        "chapterId": "c3-hin-ch1",
+        "lessonId": "c3-hin-ch1-l2",
+        "question": "ঈশ্বরকে উপলব্ধি করার জন্য কী করতে হয়?",
+        "answer": "ঈশ্বরকে উপলব্ধি করার জন্য একমনে ভক্তিসহকারে তাঁর উপাসনা করতে হয়।",
+        "marks": 3
+      },
+      {
+        "id": "c3hin-ch1-s6",
+        "chapterId": "c3-hin-ch1",
+        "lessonId": "c3-hin-ch1-l2",
+        "question": "দুটি বিশেষ আসনের নাম লেখো।",
+        "answer": "১. পদ্মাসন ও ২. সুখাসন।",
+        "marks": 3
+      },
+      {
+        "id": "c3hin-ch2-s1",
         "chapterId": "c3-hin-ch2",
         "lessonId": "c3-hin-ch2-l1",
-        "question": "তোমার পাঠ্যবইয়ের দুটি আদর্শ চরিত্রের নাম লেখো।",
-        "answer": "স্বামী বিবেকানন্দ এবং শ্রীচৈতন্যদেব (বা মীরাবাঈ/প্রহ্লাদ)।",
-        "marks": 2
+        "question": "স্বামী প্রণবানন্দের একটি বাণী লেখো।",
+        "answer": "“সংঘ, সংঘশক্তি ও সংঘনেতা—এই তিনে মিলে হয় এক।”",
+        "marks": 3
       },
       {
-        "id": "c3hin-ex-s3",
+        "id": "c3hin-ch2-s2",
+        "chapterId": "c3-hin-ch2",
+        "lessonId": "c3-hin-ch2-l1",
+        "question": "মা আনন্দময়ীর পিতার নাম কী?",
+        "answer": "মা আনন্দময়ীর পিতার নাম বিপিনবিহারী ভট্টাচার্য।",
+        "marks": 3
+      },
+      {
+        "id": "c3hin-ch2-s3",
+        "chapterId": "c3-hin-ch2",
+        "lessonId": "c3-hin-ch2-l1",
+        "question": "মা আনন্দময়ী কোথায় নিয়মিত সাধনা করতেন?",
+        "answer": "মা আনন্দময়ী ঢাকার রমনা কালীবাড়িতে গিয়ে নিয়মিত সাধনা করতেন।",
+        "marks": 3
+      },
+      {
+        "id": "c3hin-ch2-s4",
+        "chapterId": "c3-hin-ch2",
+        "lessonId": "c3-hin-ch2-l2",
+        "question": "দুর্বলতা ত্যাগ করার কথা কে বলেছেন?",
+        "answer": "দুর্বলতা ত্যাগ করার কথা স্বামী প্রণবানন্দ বলেছেন।",
+        "marks": 3
+      },
+      {
+        "id": "c3hin-ch2-s5",
+        "chapterId": "c3-hin-ch2",
+        "lessonId": "c3-hin-ch2-l2",
+        "question": "মা আনন্দময়ীর দুটো জীবনাদর্শ লেখো।",
+        "answer": "১. ভগবানকে শ্রদ্ধা ও স্মরণ করা এবং ২. সকল ধর্মের প্রতি শ্রদ্ধাশীল থেকে সকল মানুষকে সমান দৃষ্টিতে দেখা।",
+        "marks": 3
+      },
+      {
+        "id": "c3hin-ch3-s1",
         "chapterId": "c3-hin-ch3",
         "lessonId": "c3-hin-ch3-l1",
-        "question": "‘সকলের তরে সকলে আমরা’ কথার গুরুত্ব বুঝিয়ে লেখো।",
-        "answer": "মানুষ সমাজে একে অপরের সাহায্য ছাড়া বাঁচতে পারে না, তাই পরোপকারেই সবার মঙ্গল।",
-        "marks": 2
+        "question": "মানুষ কীভাবে বসবাস করে?",
+        "answer": "মানুষ একে অপরের সাহায্যে মিলেমিশে সমাজবদ্ধ হয়ে বসবাস করে।",
+        "marks": 3
       },
       {
-        "id": "c3hin-ex-s4",
+        "id": "c3hin-ch3-s2",
+        "chapterId": "c3-hin-ch3",
+        "lessonId": "c3-hin-ch3-l1",
+        "question": "সত্যবাদিতা কী?",
+        "answer": "সর্বদা সত্য কথা বলা ও কাজের মাঝে সততা বজায় রাখা হলো সত্যবাদিতা।",
+        "marks": 3
+      },
+      {
+        "id": "c3hin-ch3-s3",
+        "chapterId": "c3-hin-ch3",
+        "lessonId": "c3-hin-ch3-l1",
+        "question": "ভীম কেমন ছিলেন?",
+        "answer": "ভীম ছিলেন পঞ্চপাণ্ডবের দ্বিতীয় পাণ্ডব, প্রবল শক্তির অধিকারী, মহাবীর ও পরোপকারী যোদ্ধা।",
+        "marks": 3
+      },
+      {
+        "id": "c3hin-ch3-s4",
+        "chapterId": "c3-hin-ch3",
+        "lessonId": "c3-hin-ch3-l2",
+        "question": "ন্যায় প্রতিষ্ঠার জন্য কীসের প্রয়োজন?",
+        "answer": "ন্যায় প্রতিষ্ঠার জন্য ধর্মীয় ও নৈতিক শিক্ষার একান্ত প্রয়োজন।",
+        "marks": 3
+      },
+      {
+        "id": "c3hin-ch3-s5",
+        "chapterId": "c3-hin-ch3",
+        "lessonId": "c3-hin-ch3-l2",
+        "question": "বিশেষ চাহিদাসম্পন্ন শিশু কারা?",
+        "answer": "যাদের দেখতে, শুনতে, কথা বলতে, হাঁটতে বা কোনো কিছু বুঝতে বিশেষ সহযোগিতার প্রয়োজন হয়, তারাই বিশেষ চাহিদাসম্পন্ন শিশু।",
+        "marks": 3
+      },
+      {
+        "id": "c3hin-ch4-s1",
         "chapterId": "c3-hin-ch4",
         "lessonId": "c3-hin-ch4-l1",
-        "question": "অন্য ধর্মাবলম্বীদের ধর্মগ্রন্থ ও উৎসবের প্রতি আমাদের কী মনোভাব থাকা উচিত?",
-        "answer": "শ্রদ্ধা, সম্মান এবং সহানুভূতিশীল মনোভাব থাকা উচিত।",
-        "marks": 2
+        "question": "কৈকেয়ী দশরথের কাছে কী বর চেয়েছিলেন?",
+        "answer": "প্রথম বরে ভরত রাজা হবেন এবং দ্বিতীয় বরে রাম চৌদ্দ বছরের জন্য বনে যাবেন।",
+        "marks": 3
       },
       {
-        "id": "c3hin-ex-s5",
+        "id": "c3hin-ch4-s2",
+        "chapterId": "c3-hin-ch4",
+        "lessonId": "c3-hin-ch4-l1",
+        "question": "কোন যুদ্ধে কোনো পাপ হয় না?",
+        "answer": "ধর্ম ও ন্যায়ের জন্য যে ধর্মযুদ্ধ করা হয় তাতে কোনো পাপ হয় না।",
+        "marks": 3
+      },
+      {
+        "id": "c3hin-ch4-s3",
+        "chapterId": "c3-hin-ch4",
+        "lessonId": "c3-hin-ch4-l1",
+        "question": "দুর্গাকে কেন দুর্গতিনাশিনী বলা হয়?",
+        "answer": "তিনি দুর্গতি নাশ করেন বলে তাঁকে দুর্গতিনাশিনী বলা হয়।",
+        "marks": 3
+      },
+      {
+        "id": "c3hin-ch4-s4",
+        "chapterId": "c3-hin-ch4",
+        "lessonId": "c3-hin-ch4-l1",
+        "question": "শিবচতুর্দশী বলতে কী বোঝো?",
+        "answer": "ফাল্গুন মাসের কৃষ্ণপক্ষের চতুর্দশী তিথিতে বিশেষ শিবপূজা করা হয়—এই তিথিকে শিবচতুর্দশী এবং রাত্রিকে শিবরাত্রি বলা হয়।",
+        "marks": 3
+      },
+      {
+        "id": "c3hin-ch4-s5",
+        "chapterId": "c3-hin-ch4",
+        "lessonId": "c3-hin-ch4-l2",
+        "question": "গৌতম বুদ্ধের ধর্মবাণী কোথায় আছে?",
+        "answer": "বৌদ্ধদের প্রধান ধর্মগ্রন্থ ত্রিপিটকে গৌতম বুদ্ধের ধর্মবাণী সংকলিত আছে।",
+        "marks": 3
+      },
+      {
+        "id": "c3hin-ch4-s6",
+        "chapterId": "c3-hin-ch4",
+        "lessonId": "c3-hin-ch4-l2",
+        "question": "ধর্মের মূল লক্ষ্য কী?",
+        "answer": "সকল ধর্মের মূল লক্ষ্য হচ্ছে মানবকল্যাণ ও শান্তিপূর্ণ সহাবস্থান।",
+        "marks": 3
+      },
+      {
+        "id": "c3hin-ch5-s1",
         "chapterId": "c3-hin-ch5",
         "lessonId": "c3-hin-ch5-l1",
-        "question": "প্রকৃতি ও দেশকে ভালোবাসার ২টি কাজ উল্লেখ করো।",
-        "answer": "বিদ্যালয় ও বাড়িতে গাছ লাগানো এবং দেশের সম্পদ রক্ষা করা।",
-        "marks": 2
+        "question": "কার্তিক এবং গণেশের বাহনের নাম লেখো।",
+        "answer": "কার্তিকের বাহন ময়ূর এবং গণেশের বাহন ইঁদুর।",
+        "marks": 3
+      },
+      {
+        "id": "c3hin-ch5-s2",
+        "chapterId": "c3-hin-ch5",
+        "lessonId": "c3-hin-ch5-l1",
+        "question": "সাপ আমাদের কীভাবে উপকার করে?",
+        "answer": "সাপ ফসল নষ্টকারী ইঁদুর খেয়ে আমাদের ফসল ও পরিবেশ রক্ষা করতে সাহায্য করে।",
+        "marks": 3
+      },
+      {
+        "id": "c3hin-ch5-s3",
+        "chapterId": "c3-hin-ch5",
+        "lessonId": "c3-hin-ch5-l1",
+        "question": "পশু-পাখির যত্ন করলে কী হয়?",
+        "answer": "পশু-পাখির যত্ন নিলে আমাদেরই উপকার হয় এবং এতে ঈশ্বরেরও সেবা করা হয়।",
+        "marks": 3
+      },
+      {
+        "id": "c3hin-ch5-s4",
+        "chapterId": "c3-hin-ch5",
+        "lessonId": "c3-hin-ch5-l2",
+        "question": "রাবণের মৃত্যুর পরে কে লঙ্কার রাজা হন?",
+        "answer": "রাবণের মৃত্যুর পরে তাঁর ভাই বিভীষণ লঙ্কার সিংহাসনে বসেন।",
+        "marks": 3
+      },
+      {
+        "id": "c3hin-ch5-s5",
+        "chapterId": "c3-hin-ch5",
+        "lessonId": "c3-hin-ch5-l2",
+        "question": "আমাদের শাস্ত্রে দেশকে কীভাবে ভালোবাসার কথা বলা হয়েছে?",
+        "answer": "আমাদের শাস্ত্রে ও সমাজে দেশকে মায়ের মতো ভালোবাসার কথা বলা হয়েছে।",
+        "marks": 3
       }
     ],
     "broadQuestions": [
       {
-        "id": "c3-hin-b1",
+        "id": "c3hin-ch1-b1",
         "chapterId": "c3-hin-ch1",
-        "question": "সাকার ও নিরাকার রূপের মধ্যে পার্থক্য ব্যাখ্যা করো এবং উপাসনার গুরুত্ব আলোচনা করো।",
-        "answer": "ঈশ্বর যখন আকার ছাড়া পরম চৈতন্য হিসেবে থাকেন তখন তিনি নিরাকার। আর যখন ভক্তের কল্যাণে নির্দিষ্ট রূপ ধারণ করেন তখন তিনি সাকার। উপাসনার মাধ্যমে চিত্ত শুদ্ধ হয় ও একাগ্রতা বৃদ্ধি পায়।",
+        "lessonId": "c3-hin-ch1-l1",
+        "question": "স্রষ্টাকে যেসব নামে ডাকা হয় তা লেখো।",
+        "answer": "হিন্দুধর্মে স্রষ্টাকে ঈশ্বর, পরমেশ্বর, ব্রহ্ম, পরমব্রহ্ম, পরমাত্মা, হরি ও ভগবান নামে ডাকা হয়। পাশাপাশি খ্রিষ্টানরা গড, মুসলমানরা আল্লাহ এবং ফারসি ভাষায় খোদা নামে ডাকে।",
         "marks": 6
       },
       {
-        "id": "c3-hin-b2",
+        "id": "c3hin-ch1-b2",
+        "chapterId": "c3-hin-ch1",
+        "lessonId": "c3-hin-ch1-l1",
+        "question": "ঈশ্বর সবকিছুর স্রষ্টা—ব্যাখ্যা করো।",
+        "answer": "ঈশ্বর শুধু পৃথিবীই নয়, এর বাইরের বিশাল মহাবিশ্ব—সূর্য, চন্দ্র, গ্রহ, উপগ্রহ, নক্ষত্র, আকাশ, নদী, পাহাড় ও সকল জীবের স্রষ্টা। তাঁরই নিয়মে দিন-রাত ও ঋতু পরিবর্তন হয়। তিনিই সব সৃষ্টি, পালন ও ধ্বংস করেন।",
+        "marks": 6
+      },
+      {
+        "id": "c3hin-ch1-b3",
+        "chapterId": "c3-hin-ch1",
+        "lessonId": "c3-hin-ch1-l2",
+        "question": "“জীবে প্রেম করে যেই জন, সেই জন সেবিছে ঈশ্বর।”—ব্যাখ্যা করো।",
+        "answer": "ঈশ্বর সকল জীবের সৃষ্টি করেছেন এবং আত্মারূপে প্রতিটি জীবের মধ্যে অবস্থান করেন। তাই জীবকে ভালোবাসলে ও জীবের সেবা করলে স্বয়ং ঈশ্বরকে ভালোবাসা ও সেবা করা হয়, আর জীবকে অবহেলা করলে ঈশ্বরকেও অবহেলা করা হয়।",
+        "marks": 6
+      },
+      {
+        "id": "c3hin-ch1-b4",
+        "chapterId": "c3-hin-ch1",
+        "lessonId": "c3-hin-ch1-l2",
+        "question": "কীভাবে উপাসনা করতে হয় এবং উপাসনা ও প্রার্থনার ফল কী?",
+        "answer": "পরিষ্কার-পরিচ্ছন্ন হয়ে উত্তর বা পূর্ব দিকে মুখ করে পদ্মাসন বা সুখাসনে সোজা হয়ে বসে একাগ্রচিত্তে ঈশ্বরের স্তব, পূজা, ধ্যান ও জপের মাধ্যমে উপাসনা করতে হয়। উপাসনা ও প্রার্থনায় দেহ-মন পবিত্র ও ভালো থাকে, শরীর সুস্থ থাকে এবং ঈশ্বরের আশীর্বাদ ও সকলের কল্যাণ লাভ হয়।",
+        "marks": 6
+      },
+      {
+        "id": "c3hin-ch2-b1",
         "chapterId": "c3-hin-ch2",
-        "question": "ভক্ত প্রহ্লাদের অবিচল ঈশ্বরভক্তির ঘটনাটি সংক্ষেপে লেখো।",
-        "answer": "প্রহ্লাদ অসুররাজ হিরণ্যকশিপুর পুত্র হয়েও শ্রীহরির একনিষ্ঠ ভক্ত ছিলেন। পিতার অমানুষিক নির্যাতন ও আগুনের মধ্যেও তিনি হরিনাম ত্যাগ করেননি। শেষ পর্যন্ত ভগবান নৃসিংহ অবতারে আবির্ভূত হয়ে প্রহ্লাদকে রক্ষা করেন।",
+        "lessonId": "c3-hin-ch2-l1",
+        "question": "মহাপুরুষ কাকে বলে? স্বামী প্রণবানন্দের জীবনী ও উপদেশ থেকে আমরা কী শিক্ষা পাই?",
+        "answer": "যাঁরা সমাজ, দেশ ও জগতের সকলের কল্যাণে নিবেদিতপ্রাণ এবং মানুষের মাঝে নৈতিকতা ও ধর্মবোধ জাগিয়ে তোলেন, তাঁদের মহাপুরুষ বলে। স্বামী প্রণবানন্দের জীবন থেকে আমরা মানুষে ভেদাভেদ না করা, শিক্ষা বিস্তার করা, ঐক্যবদ্ধ থাকা, আহারে-আলাপে সংযমী হওয়া ও গরিব-দুঃখীর সেবা করার শিক্ষা পাই।",
         "marks": 6
       },
       {
-        "id": "c3-hin-b3",
+        "id": "c3hin-ch2-b2",
+        "chapterId": "c3-hin-ch2",
+        "lessonId": "c3-hin-ch2-l1",
+        "question": "মা আনন্দময়ীর সাধন-জীবন বর্ণনা করো।",
+        "answer": "মা আনন্দময়ী ১৮৯৬ খ্রিষ্টাব্দে ব্রাহ্মণবাড়িয়ার খেওড়া গ্রামে জন্মগ্রহণ করেন; তাঁর প্রকৃত নাম নির্মলা সুন্দরী। পিতার কাছে হরিনাম শুনে তিনি হরিকীর্তনে মগ্ন থাকতেন। ঢাকার রমনা কালীবাড়িতে সাধনারত অবস্থায় তাঁর শরীর থেকে দিব্যজ্যোতি বের হতো এবং তাঁর সংস্পর্শে এসে বহু মানুষ শান্তি পেত—তাই তাঁর নাম হয় মা আনন্দময়ী।",
+        "marks": 6
+      },
+      {
+        "id": "c3hin-ch2-b3",
+        "chapterId": "c3-hin-ch2",
+        "lessonId": "c3-hin-ch2-l2",
+        "question": "মা আনন্দময়ীর যে পাঁচটি জীবনাদর্শ তুমি অনুসরণ করবে তা লেখো।",
+        "answer": "১. ভগবানকে শ্রদ্ধা ও স্মরণ করা। ২. মা-বাবা ও গুরুজনদের ভক্তি করা এবং তাঁদের কথা মেনে চলা। ৩. সকল ধর্মের প্রতি শ্রদ্ধাশীল থাকা এবং সকল মানুষকে সমান দৃষ্টিতে দেখা। ৪. মানুষে মানুষে ভেদাভেদ না করে উদার হওয়া। ৫. নিষ্ঠার সাথে নিজ দায়িত্ব পালন করা ও নিয়মিত লেখাপড়া করা।",
+        "marks": 6
+      },
+      {
+        "id": "c3hin-ch3-b1",
         "chapterId": "c3-hin-ch3",
-        "question": "পরোপকার ও অহিংসার ধর্মীয় গুরুত্ব বর্ণনা করো।",
-        "answer": "পরের উপকারে নিঃস্বার্থ কাজ করাই প্রকৃত সাধনা। কোনো প্রাণীকে বিনা কারণে কষ্ট না দেওয়া হলো অহিংসা। এই গুণগুলো মানুষের মনকে নির্মল করে এবং সমাজে শান্তি স্থাপন করে।",
+        "lessonId": "c3-hin-ch3-l1",
+        "question": "ভালো কাজ ও মন্দ কাজ বলতে কী বোঝো? আলোচনা করো।",
+        "answer": "আমরা প্রতিদিন নানা কাজ করি। যে কাজগুলো মানুষের জন্য কল্যাণকর, মঙ্গলজনক ও আনন্দদায়ক (যেমন— সত্য কথা বলা, বড়োদের শ্রদ্ধা করা, পরোপকার ও সহমর্মিতা), সেগুলো ভালো কাজ। আর যে কাজ সবার জন্য ক্ষতিকর ও কষ্টদায়ক (যেমন— মিথ্যা বলা, হিংসা ও মারামারি করা), সেগুলো মন্দ কাজ।",
         "marks": 6
       },
       {
-        "id": "c3-hin-b4",
+        "id": "c3hin-ch3-b2",
+        "chapterId": "c3-hin-ch3",
+        "lessonId": "c3-hin-ch3-l1",
+        "question": "ভীমের পরোপকার উপাখ্যান থেকে শিক্ষা নিয়ে তোমার বিপদগ্রস্ত বন্ধুর উপকার কীভাবে করবে তা লেখো।",
+        "answer": "ভীম নিজের জীবন বাজি রেখে একচক্রা নগরের ব্রাহ্মণ পরিবার ও নগরবাসীকে অত্যাচারী বকাসুরের হাত থেকে রক্ষা করেছিলেন। এ থেকে শিক্ষা নিয়ে আমি কোনো বন্ধু বিপদে বা অসুখে পড়লে সাহস জোগাব, তার পাশে থাকব, সাধ্যমতো লেখাপড়া ও প্রয়োজনীয় কাজে সাহায্য করব।",
+        "marks": 6
+      },
+      {
+        "id": "c3hin-ch3-b3",
+        "chapterId": "c3-hin-ch3",
+        "lessonId": "c3-hin-ch3-l2",
+        "question": "সুবন্ধু বিশেষ চাহিদাসম্পন্ন শিশুর জন্য তুমি কী করবে? শুভর মতো জাতীয় পুরস্কার পেলে তোমার কেমন লাগবে?",
+        "answer": "বিশেষ চাহিদাসম্পন্ন শিশুরা আমাদের থেকে আলাদা নয়। আমরা তাদের খেলাধুলা, বিদ্যালয়ে আসা-যাওয়া ও পড়ালেখায় সাহায্য করব এবং আনন্দ-অনুষ্ঠানে সাথে নেব। শুভর মতো সহপাঠীকে সহযোগিতা করে জাতীয় পুরস্কার পেলে আমি অত্যন্ত আনন্দিত ও গর্বিত হব এবং ভবিষ্যতে সবার পাশে দাঁড়াতে উৎসাহ পাব।",
+        "marks": 6
+      },
+      {
+        "id": "c3hin-ch4-b1",
         "chapterId": "c3-hin-ch4",
-        "question": "হিন্দুধর্মের প্রধান উৎসবসমূহ কীভাবে সকল সম্প্রদায়ের মধ্যে সম্প্রীতি গড়ে তোলে?",
-        "answer": "দুর্গাপূজা, দীপাবলি ও দোলযাত্রায় ধনী-দরিদ্র নির্বিশেষে সবাই মিলিত হয়। প্রতিবেশীদের মিষ্টি ও শুভেচ্ছা উপহার দেওয়া হয়, যা পারস্পরিক ভালোবাসা ও সম্প্রীতির বন্ধন সুদৃঢ় করে।",
+        "lessonId": "c3-hin-ch4-l1",
+        "question": "দেবী দুর্গার রূপের বর্ণনা দাও।",
+        "answer": "দেবী দুর্গা সকল শক্তির মিলিত রূপ; তাঁর দশটি হাত বলে তিনি দশভুজা এবং দশ হাতে দশটি অস্ত্র। তাঁর তিনটি চোখ (ত্রিনয়না), গায়ের রং অতসী ফুলের মতো, মুখ পূর্ণিমার চাঁদের মতো সুন্দর, মাথার একপাশে বাঁকা চাঁদ এবং বাহন হলো সিংহ।",
         "marks": 6
       },
       {
-        "id": "c3-hin-b5",
+        "id": "c3hin-ch4-b2",
+        "chapterId": "c3-hin-ch4",
+        "lessonId": "c3-hin-ch4-l1",
+        "question": "পূজা-পার্বণের কয়েকটি অঙ্গ ও অনুষ্ঠানের বর্ণনা করো।",
+        "answer": "পূজা-পার্বণের অঙ্গের মধ্যে রয়েছে— দেব-দেবীর প্রতিমা নির্মাণ, মন্দির-ঘর সাজানো, ঢাক-ঢোল-শঙ্খ-কাঁসি ও ঘণ্টা বাজানো, ফুল-দুর্বা-বেলপাতা দিয়ে পূজা, পুষ্পাঞ্জলি, আরতি, ভাববিনিময়, মিষ্টি-লাড্ডু-ফল খাওয়া-দাওয়া, মেলা, শোভাযাত্রা ও ধর্মীয় আলোচনা সভা।",
+        "marks": 6
+      },
+      {
+        "id": "c3hin-ch4-b3",
+        "chapterId": "c3-hin-ch4",
+        "lessonId": "c3-hin-ch4-l2",
+        "question": "সকল ধর্মের মূল লক্ষ্য হচ্ছে মানবকল্যাণ ও শান্তিপূর্ণ সহাবস্থান—বুঝিয়ে বলো।",
+        "answer": "হিন্দু, মুসলিম, বৌদ্ধ ও খ্রিষ্টান—প্রতিটি ধর্মের নিজস্ব ধর্মগ্রন্থ, উপাসনা ও উৎসব রয়েছে, তবে সকল ধর্মই মানুষের কল্যাণ, সত্য, ন্যায় ও শান্তির কথা বলে। তাই সব ধর্মের প্রতি শ্রদ্ধাশীল থেকে ও উৎসবে শুভেচ্ছা বিনিময় করে আমরা শান্তিপূর্ণ সহাবস্থান গড়ে তুলতে পারি।",
+        "marks": 6
+      },
+      {
+        "id": "c3hin-ch5-b1",
         "chapterId": "c3-hin-ch5",
-        "question": "প্রকৃতি সংরক্ষণ ও দেশপ্রেমে শিক্ষার্থীদের করণীয় সম্পর্কে পাঁচটি বাক্য লেখো।",
-        "answer": "১. বৃক্ষরোপণ করে প্রকৃতি রক্ষা করা। ২. নদী ও জলাশয় দূষণমুক্ত রাখা। ৩. অবলা জীবজন্তুর প্রতি মমতা দেখানো। ৪. দেশের নিয়মশৃঙ্খলা মেনে চলা। ৫. দেশের মর্যাদা রক্ষায় সততার সাথে দায়িত্ব পালন করা।",
+        "lessonId": "c3-hin-ch5-l1",
+        "question": "প্রাণী সংরক্ষণে তোমার করণীয় কী তা লেখো এবং পৃথিবীর তাপমাত্রা বেড়ে যাওয়ার জন্য কী পরিবর্তন হচ্ছে?",
+        "answer": "গাছ ও পশুপাখি পরিবেশের ভারসাম্য রক্ষা করে। প্রাণীদের বাঁচাতে অকারণে বন উজাড় ও জলাশয় ভরাট করব না এবং কোনো প্রাণী হত্যা করব না। গাছের অভাবে পৃথিবীর তাপমাত্রা বেড়ে গিয়ে বৃষ্টিপাত কমে খরা, ভূমিক্ষয় ও প্রাকৃতিক দুর্যোগ বাড়ছে।",
+        "marks": 6
+      },
+      {
+        "id": "c3hin-ch5-b2",
+        "chapterId": "c3-hin-ch5",
+        "lessonId": "c3-hin-ch5-l1",
+        "question": "পশু-পাখির উপকারের জন্য তুমি কী কী করতে পারো?",
+        "answer": "পশুপাখিকে ঢিল না ছুড়ে ও বিরক্ত না করে যত্ন নেব; তৃষ্ণার্ত পাখির জন্য জল রাখব; ফেলে দেওয়া হাঁড়ি-কুঁড়িতে পাখির বাসা বানিয়ে দেব; ঘরের উচ্ছিষ্ট খাবার পোষা প্রাণীদের দেব; অসুস্থ পশুপাখির সেবা করব এবং গাছে নিয়মিত জল ও যত্ন দেব।",
+        "marks": 6
+      },
+      {
+        "id": "c3hin-ch5-b3",
+        "chapterId": "c3-hin-ch5",
+        "lessonId": "c3-hin-ch5-l2",
+        "question": "দেশপ্রেম বলতে কী বোঝো? তুমি দেশকে কেন মায়ের মতো ভালোবাসবে?",
+        "answer": "নিজের জন্মভূমিকে গভীরভাবে ভালোবাসা ও দেশের কল্যাণে কাজ করাই দেশপ্রেম। মা যেমন জন্ম দেন ও লালন-পালন করেন, দেশও তেমনি আমাদের খাদ্য, আশ্রয় ও শিক্ষা দিয়ে বড়ো করে। তাই দেশের পরিচ্ছন্নতা রক্ষা, আইন মানা ও সম্পদে মিতব্যয়ী হয়ে মায়ের মতো দেশকে ভালোবাসব।",
         "marks": 6
       }
     ],
     "classification": [
       {
-        "id": "c3hin-cls1",
-        "chapterId": "c3-hin-ch3",
-        "title": "আচরণগুলো ন্যায় ও অন্যায় অনুযায়ী আলাদা করো: পরোপকার, মিথ্যা বলা, মানবিকতা, জীবহিংসা।",
+        "id": "c3hin-cla1",
+        "chapterId": "c3-hin-ch4",
+        "lessonId": "c3-hin-ch4-l2",
+        "title": "ধর্মগ্রন্থগুলোকে নিজ নিজ ধর্ম অনুযায়ী সাজাও: বেদ, পবিত্র কুরআন, ত্রিপিটক, বাইবেল, রামায়ণ, মহাভারত",
         "items": [
-          "পরোপকার",
-          "মানবিকতা",
-          "মিথ্যা বলা",
-          "জীবহিংসা"
+          "বেদ",
+          "রামায়ণ",
+          "মহাভারত",
+          "পবিত্র কুরআন",
+          "ত্রিপিটক",
+          "বাইবেল"
         ],
         "columns": [
           {
-            "name": "ন্যায় ও নৈতিক গুণ",
+            "name": "হিন্দুধর্মগ্রন্থ",
             "items": [
-              "পরোপকার",
-              "মানবিকতা"
+              "বেদ",
+              "রামায়ণ",
+              "মহাভারত"
             ]
           },
           {
-            "name": "অন্যায় আচরণ",
+            "name": "অন্য ধর্মের ধর্মগ্রন্থ",
             "items": [
-              "মিথ্যা বলা",
-              "জীবহিংসা"
+              "পবিত্র কুরআন",
+              "ত্রিপিটক",
+              "বাইবেল"
             ]
           }
         ],
-        "marks": 3
+        "marks": 4
+      },
+      {
+        "id": "c3hin-cla2",
+        "chapterId": "c3-hin-ch5",
+        "lessonId": "c3-hin-ch5-l1",
+        "title": "প্রকৃতির উপাদানগুলোকে জীব ও জড় অনুযায়ী ভাগ করো: মানুষ, গাছপালা, পাখি, পাহাড়-পর্বত, সূর্য, নদী",
+        "items": [
+          "মানুষ",
+          "গাছপালা",
+          "পাখি",
+          "পাহাড়-পর্বত",
+          "সূর্য",
+          "নদী"
+        ],
+        "columns": [
+          {
+            "name": "জীব (যাদের জীবন আছে)",
+            "items": [
+              "মানুষ",
+              "গাছপালা",
+              "পাখি"
+            ]
+          },
+          {
+            "name": "জড় (যাদের জীবন নেই)",
+            "items": [
+              "পাহাড়-পর্বত",
+              "সূর্য",
+              "নদী"
+            ]
+          }
+        ],
+        "marks": 4
       }
     ],
     "differences": [
       {
         "id": "c3hin-dif1",
-        "chapterId": "c3-hin-ch3",
-        "itemA": "মানবিকতা",
-        "itemB": "স্বার্থপরতা",
+        "chapterId": "c3-hin-ch1",
+        "lessonId": "c3-hin-ch1-l2",
+        "itemA": "সাকার উপাসনা",
+        "itemB": "নিরাকার উপাসনা",
         "points": [
           {
-            "aspect": "মূল বৈশিষ্ট্য",
-            "valA": "অন্যের দুঃখ বুঝে সাহায্য করাই মানবিকতা।",
-            "valB": "শুধু নিজের লাভের কথা চিন্তা করাই স্বার্থপরতা।"
+            "aspect": "আরাধনার ধরন",
+            "valA": "দেব-দেবীর প্রতিমা বা ছবির সামনে বসে ফুল-ফল ও উপকরণ দিয়ে পূজা-অর্চনা করে উপাসনা করা।",
+            "valB": "কোনো প্রতিমা বা রূপ ছাড়া কেবল জপ, ধ্যান ও স্তব-স্তুতির মাধ্যমে এক মনে ঈশ্বরের উপাসনা করা।"
+          }
+        ],
+        "marks": 3
+      },
+      {
+        "id": "c3hin-dif2",
+        "chapterId": "c3-hin-ch4",
+        "lessonId": "c3-hin-ch4-l1",
+        "itemA": "রামায়ণ",
+        "itemB": "মহাভারত",
+        "points": [
+          {
+            "aspect": "রচয়িতা ও গঠন",
+            "valA": "মহর্ষি বাল্মীকি রচনা করেন; এতে সাতটি কাণ্ড এবং রামচন্দ্র ও সীতার আদর্শ কাহিনি রয়েছে।",
+            "valB": "কৃষ্ণদ্বৈপায়ন ব্যাসদেব রচনা করেন; এতে আঠারোটি পর্ব এবং কুরু-পাণ্ডবের যুদ্ধের বর্ণনা রয়েছে।"
           }
         ],
         "marks": 3
@@ -107283,303 +108497,869 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
       {
         "id": "c4hin-ch1-m1",
         "chapterId": "c4-hin-ch1",
-        "question": "ঈশ্বর যখন জীবের মধ্যে আত্মারূপে অবস্থান করেন তখন তাঁকে কী বলে?",
+        "lessonId": "c4-hin-ch1-l1",
+        "question": "আজকের এই সুন্দর পৃথিবী কীভাবে সৃষ্টি হয়েছে?",
         "options": [
-          "জীবাত্মা",
-          "পরমাত্মা",
-          "ভগবান",
-          "ব্রহ্ম"
+          "হঠাৎ করে",
+          "দীর্ঘ পরিবর্তনের মধ্য দিয়ে",
+          "স্বল্প পরিবর্তনের মধ্য দিয়ে",
+          "নিজে নিজে"
         ],
-        "answer": "জীবাত্মা",
+        "answer": "দীর্ঘ পরিবর্তনের মধ্য দিয়ে",
         "marks": 1
       },
       {
         "id": "c4hin-ch1-m2",
         "chapterId": "c4-hin-ch1",
-        "question": "ঈশ্বরের কোনো রূপ বা আকার যখন থাকে না তখন তাঁকে কী বলা হয়?",
+        "lessonId": "c4-hin-ch1-l1",
+        "question": "কাঠমিস্ত্রি কী তৈরি করেন?",
         "options": [
-          "নিরাকার",
-          "সাকার",
-          "অবতার",
-          "মূর্তি"
+          "চেয়ার-টেবিল",
+          "দালান-কোঠা",
+          "জামা-কাপড়",
+          "বই-খাতা"
         ],
-        "answer": "নিরাকার",
+        "answer": "চেয়ার-টেবিল",
         "marks": 1
       },
       {
         "id": "c4hin-ch1-m3",
         "chapterId": "c4-hin-ch1",
-        "question": "ঈশ্বর এই মহাবিশ্ব সৃষ্টি করেছেন কার কল্যাণের জন্য?",
+        "lessonId": "c4-hin-ch1-l1",
+        "question": "ঈশ্বর ও জীবের মধ্যে সম্পর্ক—",
         "options": [
-          "সকল জীবের মঙ্গলের জন্য",
-          "কেবল মানুষের জন্য",
-          "কেবল দেবতাদের জন্য",
-          "কারো জন্য নয়"
+          "নিবিড়",
+          "গভীর",
+          "হালকা",
+          "ঘনিষ্ঠ"
         ],
-        "answer": "সকল জীবের মঙ্গলের জন্য",
+        "answer": "নিবিড়",
         "marks": 1
       },
       {
         "id": "c4hin-ch1-m4",
         "chapterId": "c4-hin-ch1",
-        "question": "সর্বভূতে কীসের প্রকাশ দেখে হিন্দুধর্মে জীবপ্রেমকে ঈশ্বর সেবা বলা হয়েছে?",
+        "lessonId": "c4-hin-ch1-l1",
+        "question": "‘বহুরূপে সম্মুখে তোমার ছাড়ি কোথা খুঁজিছ ঈশ্বর’? — উক্তিটি কার?",
         "options": [
-          "ঈশ্বরের প্রকাশ",
-          "প্রকৃতির প্রকাশ",
-          "সূর্যের প্রকাশ",
-          "আকাশের প্রকাশ"
+          "রবীন্দ্রনাথ ঠাকুর",
+          "স্বামী বিবেকানন্দ",
+          "ঋষি অরবিন্দ",
+          "শ্রীচৈতন্য মহাপ্রভু"
         ],
-        "answer": "ঈশ্বরের প্রকাশ",
+        "answer": "স্বামী বিবেকানন্দ",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch1-m5",
+        "chapterId": "c4-hin-ch1",
+        "lessonId": "c4-hin-ch1-l2",
+        "question": "ঈশ্বরকে উপলব্ধি করার জন্য—",
+        "options": [
+          "উপাসনা করতে হয়",
+          "পূজা করতে হয়",
+          "ভালোবাসতে হয়",
+          "শ্রদ্ধা করতে হয়"
+        ],
+        "answer": "উপাসনা করতে হয়",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch1-m6",
+        "chapterId": "c4-hin-ch1",
+        "lessonId": "c4-hin-ch1-l2",
+        "question": "উপাসনা ও প্রার্থনা ধর্মের—",
+        "options": [
+          "অনিবার্য অঙ্গ",
+          "গুরুত্বপূর্ণ অঙ্গ",
+          "প্রয়োজনীয় অঙ্গ",
+          "অবিচ্ছেদ্য অঙ্গ"
+        ],
+        "answer": "গুরুত্বপূর্ণ অঙ্গ",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch1-m7",
+        "chapterId": "c4-hin-ch1",
+        "lessonId": "c4-hin-ch1-l2",
+        "question": "উপ অর্থ—",
+        "options": [
+          "সামনে",
+          "দূরে",
+          "নিকটে",
+          "পাশাপাশি"
+        ],
+        "answer": "নিকটে",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch1-m8",
+        "chapterId": "c4-hin-ch1",
+        "lessonId": "c4-hin-ch1-l2",
+        "question": "উপাসনা একটি—",
+        "options": [
+          "নিত্যকর্ম",
+          "মাসিক কর্ম",
+          "ষাণ্মাসিক কর্ম",
+          "বাৎসরিক কর্ম"
+        ],
+        "answer": "নিত্যকর্ম",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch1-m9",
+        "chapterId": "c4-hin-ch1",
+        "lessonId": "c4-hin-ch1-l2",
+        "question": "উপাসনায় দেহ-মন—",
+        "options": [
+          "পরিচ্ছন্ন হয়",
+          "পবিত্র হয়",
+          "পরিষ্কার হয়",
+          "ভালো হয়"
+        ],
+        "answer": "পবিত্র হয়",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch1-m10",
+        "chapterId": "c4-hin-ch1",
+        "lessonId": "c4-hin-ch1-l2",
+        "question": "ব্যক্তি ও সমাজজীবনে উপাসনা ও প্রার্থনার গুরুত্ব—",
+        "options": [
+          "অনেক",
+          "অনস্বীকার্য",
+          "বর্ণনাতীত",
+          "অপরিসীম"
+        ],
+        "answer": "অপরিসীম",
         "marks": 1
       },
       {
         "id": "c4hin-ch2-m1",
         "chapterId": "c4-hin-ch2",
-        "question": "বিদ্যা ও জ্ঞানের অধিষ্ঠাত্রী দেবী কাকে বলা হয়?",
+        "lessonId": "c4-hin-ch2-l1",
+        "question": "ঋষিদের কয়টি শ্রেণিতে ভাগ করা হয়েছে?",
         "options": [
-          "দেবী সরস্বতী",
-          "দেবী লক্ষ্মী",
-          "দেবী দুর্গা",
-          "দেবী কালী"
+          "৫টি",
+          "৪টি",
+          "৩টি",
+          "৭টি"
         ],
-        "answer": "দেবী সরস্বতী",
+        "answer": "৭টি",
         "marks": 1
       },
       {
         "id": "c4hin-ch2-m2",
         "chapterId": "c4-hin-ch2",
-        "question": "ধন-সম্পদ ও সৌভাগ্যের দেবী কে?",
+        "lessonId": "c4-hin-ch2-l1",
+        "question": "বৈদিক সাহিত্যে নারীদের ভূমিকা ছিল—",
         "options": [
-          "দেবী লক্ষ্মী",
-          "দেবী সরস্বতী",
-          "দেবী দুর্গা",
-          "দেবী গঙ্গা"
+          "মহিমান্বিত ও প্রশংসনীয়",
+          "স্মরণীয় ও বরণীয়",
+          "গৌরবোজ্জ্বল ও তাৎপর্যপূর্ণ",
+          "উল্লেখযোগ্য ও গুরুত্বপূর্ণ"
         ],
-        "answer": "দেবী লক্ষ্মী",
+        "answer": "গৌরবোজ্জ্বল ও তাৎপর্যপূর্ণ",
         "marks": 1
       },
       {
         "id": "c4hin-ch2-m3",
         "chapterId": "c4-hin-ch2",
-        "question": "সকল শুভকাজে বিঘ্ন দূর করার জন্য প্রথমে কোন দেবতার পূজা করা হয়?",
+        "lessonId": "c4-hin-ch2-l1",
+        "question": "মিথিলার রাজা জনক আয়োজন করেছিলেন—",
         "options": [
-          "দেবতা গণেশ",
-          "দেবতা কার্তিক",
-          "দেবতা ব্রহ্মা",
-          "দেবতা বিষ্ণু"
+          "জনসভা",
+          "বিতর্কসভা",
+          "যজ্ঞসভা",
+          "ধর্মসভা"
         ],
-        "answer": "দেবতা গণেশ",
+        "answer": "যজ্ঞসভা",
         "marks": 1
       },
       {
         "id": "c4hin-ch2-m4",
         "chapterId": "c4-hin-ch2",
-        "question": "দেবী দুর্গার কয়টি হাত বা বাহু থাকে?",
+        "lessonId": "c4-hin-ch2-l1",
+        "question": "রাজা যজ্ঞে কী দান করার ঘোষণা দিয়েছিলেন?",
         "options": [
-          "দশটি হাত",
-          "চারটি হাত",
-          "আটটি হাত",
-          "দুটি হাত"
+          "২ হাজার গাভী ১২ হাজার স্বর্ণমুদ্রা",
+          "৩ হাজার গাভী ১১ হাজার স্বর্ণমুদ্রা",
+          "১ হাজার গাভী ১০ হাজার স্বর্ণমুদ্রা",
+          "৪ হাজার গাভী ১৩ হাজার স্বর্ণমুদ্রা"
         ],
-        "answer": "দশটি হাত",
+        "answer": "১ হাজার গাভী ১০ হাজার স্বর্ণমুদ্রা",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch2-m5",
+        "chapterId": "c4-hin-ch2",
+        "lessonId": "c4-hin-ch2-l1",
+        "question": "মুনি-ঋষিদের কাছে আমরা শিখি—",
+        "options": [
+          "সহনশীলতা",
+          "সহমর্মিতা",
+          "নিয়মানুবর্তিতা",
+          "কর্তব্যপরায়ণতা"
+        ],
+        "answer": "সহনশীলতা",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch2-m6",
+        "chapterId": "c4-hin-ch2",
+        "lessonId": "c4-hin-ch2-l2",
+        "question": "রাণী রাসমণি জন্মগ্রহণ করেন—",
+        "options": [
+          "১৭৯৩ খ্রিষ্টাব্দের ২৮ সেপ্টেম্বর",
+          "১৭৯৪ খ্রিষ্টাব্দের ২৭ সেপ্টেম্বর",
+          "১৭৯১ খ্রিষ্টাব্দের ২০ সেপ্টেম্বর",
+          "১৭৯২ খ্রিষ্টাব্দের ২৫ সেপ্টেম্বর"
+        ],
+        "answer": "১৭৯৩ খ্রিষ্টাব্দের ২৮ সেপ্টেম্বর",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch2-m7",
+        "chapterId": "c4-hin-ch2",
+        "lessonId": "c4-hin-ch2-l2",
+        "question": "রাণীমা প্রতিদিন পূজা দিতেন—",
+        "options": [
+          "দক্ষিণেশ্বর কালীমন্দিরে",
+          "কালীঘাট মন্দিরে",
+          "ঢাকেশ্বরী কালীমন্দিরে",
+          "রমনা কালীমন্দিরে"
+        ],
+        "answer": "দক্ষিণেশ্বর কালীমন্দিরে",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch2-m8",
+        "chapterId": "c4-hin-ch2",
+        "lessonId": "c4-hin-ch2-l2",
+        "question": "মাতা শচীদেবী নিমাইকে কোন প্রতিষ্ঠানে ভর্তি করান?",
+        "options": [
+          "গুরুগৃহ",
+          "প্রাথমিক বিদ্যালয়",
+          "চতুষ্পাঠী",
+          "টোল"
+        ],
+        "answer": "চতুষ্পাঠী",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch2-m9",
+        "chapterId": "c4-hin-ch2",
+        "lessonId": "c4-hin-ch2-l2",
+        "question": "নিমাই পরবর্তীকালে কী নামে খ্যাত হন?",
+        "options": [
+          "শ্রীচৈতন্যদেব",
+          "স্বরূপানন্দ",
+          "বিবেকানন্দ",
+          "রামকৃষ্ণ"
+        ],
+        "answer": "শ্রীচৈতন্যদেব",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch2-m10",
+        "chapterId": "c4-hin-ch2",
+        "lessonId": "c4-hin-ch2-l2",
+        "question": "শ্রীচৈতন্যদেবের জীবনাদর্শ থেকে আমরা কী শিক্ষা পাই?",
+        "options": [
+          "ঐক্যবদ্ধ হওয়া",
+          "বিচ্ছিন্ন থাকা",
+          "মানুষে মানুষে ভেদাভেদ না করা",
+          "অন্যকে বিপদে ফেলা"
+        ],
+        "answer": "মানুষে মানুষে ভেদাভেদ না করা",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch2-m11",
+        "chapterId": "c4-hin-ch2",
+        "lessonId": "c4-hin-ch2-l2",
+        "question": "‘বেদে প্রশ্ন করার একটা সীমা নির্দেশ করা হয়েছে’—কথাটি কে বলেছেন?",
+        "options": [
+          "যাজ্ঞবল্ক্য",
+          "গার্গী",
+          "জনক রাজা",
+          "লোপামুদ্রা"
+        ],
+        "answer": "যাজ্ঞবল্ক্য",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch2-m12",
+        "chapterId": "c4-hin-ch2",
+        "lessonId": "c4-hin-ch2-l2",
+        "question": "উদার ও বিনয়ী হওয়া এই শিক্ষা আমরা কার কাছে পাই?",
+        "options": [
+          "রাণী রাসমণি",
+          "শ্রীচৈতন্যদেব",
+          "রাজচন্দ্র দাস",
+          "জনক রাজা"
+        ],
+        "answer": "রাণী রাসমণি",
         "marks": 1
       },
       {
         "id": "c4hin-ch3-m1",
         "chapterId": "c4-hin-ch3",
-        "question": "বাঙালি সনাতন ধর্মাবলম্বীদের প্রধান ধর্মীয় মহোৎসব কোনটি?",
+        "lessonId": "c4-hin-ch3-l1",
+        "question": "ত্যাগ কীসের অঙ্গ?",
         "options": [
-          "শারদীয় দুর্গাপূজা",
-          "জন্মাষ্টমী",
-          "দোলযাত্রা",
-          "শিবরাত্রি"
+          "পূজার",
+          "উপাসনার",
+          "ধর্মের",
+          "আরাধনার"
         ],
-        "answer": "শারদীয় দুর্গাপূজা",
+        "answer": "ধর্মের",
         "marks": 1
       },
       {
         "id": "c4hin-ch3-m2",
         "chapterId": "c4-hin-ch3",
-        "question": "ভগবান শ্রীকৃষ্ণের শুভ আবির্ভাব তিথিকে কী উৎসব বলা হয়?",
+        "lessonId": "c4-hin-ch3-l1",
+        "question": "মহান স্বাধীনতা যুদ্ধ হয়েছিল—",
         "options": [
-          "জন্মাষ্টমী",
-          "রাসপূর্ণিমা",
-          "দোলপূর্ণিমা",
-          "রথযাত্রা"
+          "১৯৯০ সালে",
+          "১৯৮৭ সালে",
+          "১৯৭৫ সালে",
+          "১৯৭১ সালে"
         ],
-        "answer": "জন্মাষ্টমী",
+        "answer": "১৯৭১ সালে",
         "marks": 1
       },
       {
         "id": "c4hin-ch3-m3",
         "chapterId": "c4-hin-ch3",
-        "question": "উপচার নিবেদন করে দেব-দেবীর আরাধনাকে কী বলা হয়?",
+        "lessonId": "c4-hin-ch3-l1",
+        "question": "দধীচি মুনি কার উপাসনা করতেন?",
         "options": [
-          "পূজা",
-          "যজ্ঞ",
-          "ব্রত",
-          "কীর্তন"
+          "ব্রহ্মার",
+          "শিবের",
+          "বিষ্ণুর",
+          "দুর্গার"
         ],
-        "answer": "পূজা",
+        "answer": "শিবের",
         "marks": 1
       },
       {
         "id": "c4hin-ch3-m4",
         "chapterId": "c4-hin-ch3",
-        "question": "পূজা শেষে ভক্তদের মধ্যে ঈশ্বরের পবিত্র আশীর্বাদ হিসেবে কী বিতরণ করা হয়?",
+        "lessonId": "c4-hin-ch3-l1",
+        "question": "বৃত্রাসুর কে ছিল?",
         "options": [
-          "প্রসাদ",
-          "ফল",
-          "বস্ত্র",
-          "মিষ্টি"
+          "মহাপুরুষ",
+          "অসুর",
+          "দেবতা",
+          "মানুষ"
         ],
-        "answer": "প্রসাদ",
+        "answer": "অসুর",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch3-m5",
+        "chapterId": "c4-hin-ch3",
+        "lessonId": "c4-hin-ch3-l1",
+        "question": "দুর্যোধনকে উৎসাহ দিতেন তাঁর ভাই—",
+        "options": [
+          "দুঃশাসন",
+          "শকুনি",
+          "কর্ণ",
+          "ভীম"
+        ],
+        "answer": "দুঃশাসন",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch3-m6",
+        "chapterId": "c4-hin-ch3",
+        "lessonId": "c4-hin-ch3-l1",
+        "question": "গন্ধর্বরা কাদের নিয়ে স্নান উৎসব করেছিলেন?",
+        "options": [
+          "সন্তানদের নিয়ে",
+          "স্ত্রীদের নিয়ে",
+          "ভাইদের নিয়ে",
+          "রাজাদের নিয়ে"
+        ],
+        "answer": "স্ত্রীদের নিয়ে",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch3-m7",
+        "chapterId": "c4-hin-ch3",
+        "lessonId": "c4-hin-ch3-l1",
+        "question": "যুধিষ্ঠিরদের বলা হয়—",
+        "options": [
+          "পাণ্ডব",
+          "কৌরব",
+          "শকুনি",
+          "কর্ণ"
+        ],
+        "answer": "পাণ্ডব",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch3-m8",
+        "chapterId": "c4-hin-ch3",
+        "lessonId": "c4-hin-ch3-l1",
+        "question": "ধৃতরাষ্ট্রের পুত্র হলেন—",
+        "options": [
+          "যুধিষ্ঠির",
+          "অর্জুন",
+          "দুর্যোধন",
+          "ভীম"
+        ],
+        "answer": "দুর্যোধন",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch3-m9",
+        "chapterId": "c4-hin-ch3",
+        "lessonId": "c4-hin-ch3-l2",
+        "question": "শিক্ষার্থীরা অন্যের মতামতের প্রতি গুরুত্ব দিয়ে—",
+        "options": [
+          "বিরোধ প্রকাশ করে",
+          "পরমতসহিষ্ণুতা প্রকাশ করে",
+          "সিদ্ধান্ত গ্রহণ করে",
+          "অমত প্রকাশ করে"
+        ],
+        "answer": "পরমতসহিষ্ণুতা প্রকাশ করে",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch3-m10",
+        "chapterId": "c4-hin-ch3",
+        "lessonId": "c4-hin-ch3-l2",
+        "question": "সহিষ্ণু শব্দের অর্থ—",
+        "options": [
+          "উপদেশ",
+          "সদাচার",
+          "মননশীল",
+          "সহনশীল"
+        ],
+        "answer": "সহনশীল",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch3-m11",
+        "chapterId": "c4-hin-ch3",
+        "lessonId": "c4-hin-ch3-l2",
+        "question": "বিশেষ চাহিদাসম্পন্ন শিশুর শিক্ষার জন্য কেমন ব্যবস্থা গ্রহণ করতে হয়?",
+        "options": [
+          "সাধারণ ব্যবস্থা",
+          "স্বাভাবিক ব্যবস্থা",
+          "অসাধারণ ব্যবস্থা",
+          "বিশেষ ব্যবস্থা"
+        ],
+        "answer": "বিশেষ ব্যবস্থা",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch3-m12",
+        "chapterId": "c4-hin-ch3",
+        "lessonId": "c4-hin-ch3-l2",
+        "question": "যথাসময়ে সবিতার কী করা হয়নি?",
+        "options": [
+          "আদর",
+          "যত্ন",
+          "চিকিৎসা",
+          "পরিচর্যা"
+        ],
+        "answer": "চিকিৎসা",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch3-m13",
+        "chapterId": "c4-hin-ch3",
+        "lessonId": "c4-hin-ch3-l2",
+        "question": "সবিতা কীভাবে স্কুলে যায়?",
+        "options": [
+          "বাসে করে",
+          "ট্রেনে করে",
+          "হুইল চেয়ারে করে",
+          "রিক্সায় করে"
+        ],
+        "answer": "হুইল চেয়ারে করে",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch3-m14",
+        "chapterId": "c4-hin-ch3",
+        "lessonId": "c4-hin-ch3-l2",
+        "question": "যারা বাক্ প্রতিবন্ধী তারা—",
+        "options": [
+          "কথা বলতে পারে না",
+          "লিখতে পারে না",
+          "ছবি আঁকতে পারে না",
+          "খেলতে পারে না"
+        ],
+        "answer": "কথা বলতে পারে না",
         "marks": 1
       },
       {
         "id": "c4hin-ch4-m1",
         "chapterId": "c4-hin-ch4",
-        "question": "অহিংসা পরম ধর্ম—এর মূল তাৎপর্য কী?",
+        "lessonId": "c4-hin-ch4-l1",
+        "question": "হিন্দুধর্মের প্রধান ধর্মগ্রন্থ—",
         "options": [
-          "কোনো জীবকে কষ্ট বা হিংসা না করা",
-          "সবাইকে সমান না দেখা",
-          "শুধু নিজের চিন্তা করা",
-          "প্রতিশোধ নেওয়া"
+          "বেদ",
+          "রামায়ণ",
+          "পুরাণ",
+          "উপনিষদ"
         ],
-        "answer": "কোনো জীবকে কষ্ট বা হিংসা না করা",
+        "answer": "বেদ",
         "marks": 1
       },
       {
         "id": "c4hin-ch4-m2",
         "chapterId": "c4-hin-ch4",
-        "question": "সত্যের জয় সবসময় নিশ্চিত—এই নীতিবাক্যটি কোন ভাষায় প্রকাশিত?",
+        "lessonId": "c4-hin-ch4-l1",
+        "question": "বেদ কার বাণী?",
         "options": [
-          "সত্যমেব জয়তে",
-          "অহিংসা পরম ধর্ম",
-          "বসুধৈব কুটুম্বকম",
-          "জননী জন্মভূমিশ্চ"
+          "দুর্গার",
+          "কালীর",
+          "ঈশ্বরের",
+          "গণেশের"
         ],
-        "answer": "সত্যমেব জয়তে",
+        "answer": "ঈশ্বরের",
         "marks": 1
       },
       {
         "id": "c4hin-ch4-m3",
         "chapterId": "c4-hin-ch4",
-        "question": "স্বামী বিবেকানন্দের মতে ঈশ্বর কোথায় বিরাজ করেন?",
+        "lessonId": "c4-hin-ch4-l1",
+        "question": "ঋগ্বেদে কতটি মন্ত্র আছে?",
         "options": [
-          "সকল জীবের অন্তরে",
-          "কেবল মন্দিরে",
-          "কেবল পাহাড়ে",
-          "কেবল আকাশে"
+          "১০৬৬২ টি",
+          "১০৭৭৩ টি",
+          "১০৫৫২ টি",
+          "১০৮৮২ টি"
         ],
-        "answer": "সকল জীবের অন্তরে",
+        "answer": "১০৫৫২ টি",
         "marks": 1
       },
       {
         "id": "c4hin-ch4-m4",
         "chapterId": "c4-hin-ch4",
-        "question": "মাতৃভক্তি ও গুরুভক্তি মানব চরিত্রের কোন গুণের প্রকাশ?",
+        "lessonId": "c4-hin-ch4-l1",
+        "question": "নিচের কোনটি উপনিষদ?",
         "options": [
-          "নৈতিক ও শ্রেষ্ঠ মানবিক গুণ",
-          "দুর্বলতা",
-          "অহংকার",
-          "সামাজিক প্রথা"
+          "পুরাণ",
+          "বেদ",
+          "মুণ্ডক",
+          "সংহিতা"
         ],
-        "answer": "নৈতিক ও শ্রেষ্ঠ মানবিক গুণ",
+        "answer": "মুণ্ডক",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch4-m5",
+        "chapterId": "c4-hin-ch4",
+        "lessonId": "c4-hin-ch4-l1",
+        "question": "দেব-দেবী ঈশ্বরের কেমন রূপ?",
+        "options": [
+          "নিরাকার",
+          "চৈতন্য",
+          "সাকার",
+          "চিন্ময়"
+        ],
+        "answer": "সাকার",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch4-m6",
+        "chapterId": "c4-hin-ch4",
+        "lessonId": "c4-hin-ch4-l1",
+        "question": "শ্বেতপদ্ম ব্রহ্মার কোন হাতে থাকে?",
+        "options": [
+          "দ্বিতীয় হাতে",
+          "প্রথম হাতে",
+          "তৃতীয় হাতে",
+          "চতুর্থ হাতে"
+        ],
+        "answer": "তৃতীয় হাতে",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch4-m7",
+        "chapterId": "c4-hin-ch4",
+        "lessonId": "c4-hin-ch4-l1",
+        "question": "পূজা অর্থ কী?",
+        "options": [
+          "আরাধনা করা",
+          "নিন্দা করা",
+          "সম্মান করা",
+          "অসম্মান করা"
+        ],
+        "answer": "আরাধনা করা",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch4-m8",
+        "chapterId": "c4-hin-ch4",
+        "lessonId": "c4-hin-ch4-l1",
+        "question": "পার্বণ হলো—",
+        "options": [
+          "অঞ্জলি",
+          "মন্ত্রপাঠ",
+          "পূজা",
+          "উৎসব"
+        ],
+        "answer": "উৎসব",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch4-m9",
+        "chapterId": "c4-hin-ch4",
+        "lessonId": "c4-hin-ch4-l2",
+        "question": "যোগের কতটি অঙ্গ?",
+        "options": [
+          "ছয়টি",
+          "নয়টি",
+          "সাতটি",
+          "আটটি"
+        ],
+        "answer": "আটটি",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch4-m10",
+        "chapterId": "c4-hin-ch4",
+        "lessonId": "c4-hin-ch4-l2",
+        "question": "কোন আসনে অনিদ্রা থেকে মুক্তি পাওয়া যায়?",
+        "options": [
+          "পদ্মাসন",
+          "শবাসন",
+          "সর্বাঙ্গাসন",
+          "সুখাসন"
+        ],
+        "answer": "পদ্মাসন",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch4-m11",
+        "chapterId": "c4-hin-ch4",
+        "lessonId": "c4-hin-ch4-l2",
+        "question": "সর্বাঙ্গাসন কত বার অভ্যাস করতে হয়?",
+        "options": [
+          "দুই হতে তিন বার",
+          "তিন হতে চার বার",
+          "পাঁচ হতে ছয় বার",
+          "চার হতে পাঁচ বার"
+        ],
+        "answer": "তিন হতে চার বার",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch4-m12",
+        "chapterId": "c4-hin-ch4",
+        "lessonId": "c4-hin-ch4-l3",
+        "question": "বাংলাদেশের জাতীয় মন্দিরের নাম কী?",
+        "options": [
+          "কান্তজিউ মন্দির",
+          "ঢাকেশ্বরী মন্দির",
+          "রমনা কালী মন্দির",
+          "শিব মন্দির"
+        ],
+        "answer": "ঢাকেশ্বরী মন্দির",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch4-m13",
+        "chapterId": "c4-hin-ch4",
+        "lessonId": "c4-hin-ch4-l3",
+        "question": "ঢাকেশ্বরী মন্দির কে প্রতিষ্ঠা করেন?",
+        "options": [
+          "রাজা বল্লাল সেন",
+          "সম্রাট অশোক",
+          "রাজা বিক্রমাদিত্য",
+          "রাজা সমুদ্রগুপ্ত"
+        ],
+        "answer": "রাজা বল্লাল সেন",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch4-m14",
+        "chapterId": "c4-hin-ch4",
+        "lessonId": "c4-hin-ch4-l3",
+        "question": "‘যত মত, তত পথ’—কথাটি কে বলেছেন?",
+        "options": [
+          "স্বামী বিবেকানন্দ",
+          "শ্রীরামকৃষ্ণ পরমহংসদেব",
+          "হরিচাঁদ ঠাকুর",
+          "মা সারদা দেবী"
+        ],
+        "answer": "শ্রীরামকৃষ্ণ পরমহংসদেব",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch4-m15",
+        "chapterId": "c4-hin-ch4",
+        "lessonId": "c4-hin-ch4-l3",
+        "question": "খ্রিষ্ট ধর্মাবলম্বীদের প্রধান ধর্মীয় উৎসব কী?",
+        "options": [
+          "বড়দিন",
+          "পাম সানডে",
+          "ইস্টার সানডে",
+          "গুড ফ্রাইডে"
+        ],
+        "answer": "বড়দিন",
         "marks": 1
       },
       {
         "id": "c4hin-ch5-m1",
         "chapterId": "c4-hin-ch5",
-        "question": "শ্রীরামচন্দ্রের পরম ভক্ত ও বিশ্বস্ত সেবক কে ছিলেন?",
+        "lessonId": "c4-hin-ch5-l1",
+        "question": "মানুষসহ সকল জীব নিয়ে গঠিত জগৎ হলো—",
         "options": [
-          "ভক্ত হনুমান",
-          "বিভীষণ",
-          "সুগ্রীব",
-          "ভরত"
+          "জীবজগৎ",
+          "জড়জগৎ",
+          "সৌরজগৎ",
+          "বিশ্বজগৎ"
         ],
-        "answer": "ভক্ত হনুমান",
+        "answer": "জীবজগৎ",
         "marks": 1
       },
       {
         "id": "c4hin-ch5-m2",
         "chapterId": "c4-hin-ch5",
-        "question": "চরম বিপদের মুখেও সত্য ধর্ম ও হরিনাম ত্যাগ করেননি কোন শিশু ভক্ত?",
+        "lessonId": "c4-hin-ch5-l1",
+        "question": "আমরা একে অন্যের সহযোগিতা নিয়ে—",
         "options": [
-          "ভক্ত প্রহ্লাদ",
-          "ধ্রুব",
-          "নচিকেতা",
-          "উপমন্যু"
+          "আনন্দ করি",
+          "হাঁটাহাঁটি করি",
+          "জীবনযাপন করি",
+          "পথ চলি"
         ],
-        "answer": "ভক্ত প্রহ্লাদ",
+        "answer": "জীবনযাপন করি",
         "marks": 1
       },
       {
         "id": "c4hin-ch5-m3",
         "chapterId": "c4-hin-ch5",
-        "question": "শ্রীচৈতন্য মহাপ্রভু কোন পবিত্র প্রেমের বাণী প্রচার করেছিলেন?",
+        "lessonId": "c4-hin-ch5-l1",
+        "question": "বিশেষ চাহিদাসম্পন্ন ব্যক্তির প্রতি—",
         "options": [
-          "সর্বজীবে অহিংসা ও হরিনাম সংকীর্তন",
-          "যুদ্ধ ও প্রতিরোধ",
-          "বৈরাগ্য ও গৃহত্যাগ",
-          "ধন সঞ্চয়"
+          "বৈষম্য দেখাবো",
+          "সহানুভূতিশীল থাকব",
+          "অসহযোগিতা করব",
+          "বিরূপ আচরণ করব"
         ],
-        "answer": "সর্বজীবে অহিংসা ও হরিনাম সংকীর্তন",
+        "answer": "সহানুভূতিশীল থাকব",
         "marks": 1
       },
       {
         "id": "c4hin-ch5-m4",
         "chapterId": "c4-hin-ch5",
-        "question": "স্বামী বিবেকানন্দের পরম শ্রদ্ধেয় গুরুর নাম কী?",
+        "lessonId": "c4-hin-ch5-l1",
+        "question": "ঈশ্বরের সকল সৃষ্টি নিয়েই—",
         "options": [
-          "শ্রী রামকৃষ্ণ পরমহংসদেব",
-          "শ্রী অরবিন্দ",
-          "তৈলঙ্গ স্বামী",
-          "লোকনাথ ব্রহ্মচারী"
+          "প্রকৃতি",
+          "প্রাণিজগৎ",
+          "জড়জগৎ",
+          "উদ্ভিদজগৎ"
         ],
-        "answer": "শ্রী রামকৃষ্ণ পরমহংসদেব",
+        "answer": "প্রকৃতি",
         "marks": 1
       },
       {
-        "id": "c4hin-m21",
-        "chapterId": "c4-hin-ch2",
-        "lessonId": "c4-hin-ch2-l1",
-        "question": "শ্রীচৈতন্যদেব সমাজে কী প্রচার করেছিলেন?",
-        "options": [
-          "ভেদাভেদ",
-          "সবার প্রতি প্রেম ও সাম্য",
-          "ক্রোধ",
-          "স্বার্থপরতা"
-        ],
-        "answer": "সবার প্রতি প্রেম ও সাম্য",
-        "marks": 1
-      },
-      {
-        "id": "c4hin-m22",
-        "chapterId": "c4-hin-ch3",
-        "lessonId": "c4-hin-ch3-l1",
-        "question": "অতিথির প্রতি কেমন ব্যবহার করা ধর্মীয় কর্তব্য?",
-        "options": [
-          "অবহেলা করা",
-          "শ্রদ্ধা ও সেবা করা",
-          "তাড়িয়ে দেওয়া",
-          "রাগ করা"
-        ],
-        "answer": "শ্রদ্ধা ও সেবা করা",
-        "marks": 1
-      },
-      {
-        "id": "c4hin-m23",
+        "id": "c4hin-ch5-m5",
         "chapterId": "c4-hin-ch5",
         "lessonId": "c4-hin-ch5-l1",
-        "question": "দেশকে ভালোবাসার সবচেয়ে সুন্দর উপায় কী?",
+        "question": "হিন্দুধর্মে সেবা শব্দটি অত্যন্ত—",
         "options": [
-          "দেশের ক্ষতি করা",
-          "পরিবেশ রক্ষা ও নিজের দায়িত্ব নিষ্ঠার সাথে পালন করা",
-          "ময়লা ফেলা",
-          "কলহ করা"
+          "আবশ্যক",
+          "প্রয়োজনীয়",
+          "অগ্রগণ্য",
+          "গুরুত্বপূর্ণ"
         ],
-        "answer": "পরিবেশ রক্ষা ও নিজের দায়িত্ব নিষ্ঠার সাথে পালন করা",
+        "answer": "গুরুত্বপূর্ণ",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch5-m6",
+        "chapterId": "c4-hin-ch5",
+        "lessonId": "c4-hin-ch5-l1",
+        "question": "মানুষ হিসেবে একে অপরকে ভালোবাসা—",
+        "options": [
+          "অবশ্য কর্তব্য",
+          "উচিত",
+          "নিত্যকর্ম",
+          "দায়িত্ব"
+        ],
+        "answer": "অবশ্য কর্তব্য",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch5-m7",
+        "chapterId": "c4-hin-ch5",
+        "lessonId": "c4-hin-ch5-l1",
+        "question": "জীবকে সেবা করলে কাকে সেবা করা হয়?",
+        "options": [
+          "শিক্ষককে",
+          "মাতা-পিতাকে",
+          "ঈশ্বরকে",
+          "প্রতিবেশীকে"
+        ],
+        "answer": "ঈশ্বরকে",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch5-m8",
+        "chapterId": "c4-hin-ch5",
+        "lessonId": "c4-hin-ch5-l1",
+        "question": "জীবের মঙ্গলের জন্য যে সেবা তাই—",
+        "options": [
+          "ঈশ্বরসেবা",
+          "প্রাণিসেবা",
+          "জীবসেবা",
+          "প্রকৃতিসেবা"
+        ],
+        "answer": "জীবসেবা",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch5-m9",
+        "chapterId": "c4-hin-ch5",
+        "lessonId": "c4-hin-ch5-l2",
+        "question": "দেশের জন্য কঠোর পরিশ্রম ও আত্মত্যাগে প্রকাশ পায়—",
+        "options": [
+          "দেশপ্রেম",
+          "জীবপ্রেম",
+          "প্রকৃতিপ্রেম",
+          "মানবপ্রেম"
+        ],
+        "answer": "দেশপ্রেম",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch5-m10",
+        "chapterId": "c4-hin-ch5",
+        "lessonId": "c4-hin-ch5-l2",
+        "question": "নিজের দেশকে বিশ্ববাসীর কাছে তুলে ধরতে আমাদের কী করতে হবে?",
+        "options": [
+          "ভালো কাজ",
+          "বক্তৃতা প্রদান",
+          "রাস্তা মেরামত",
+          "গাছ লাগানো"
+        ],
+        "answer": "ভালো কাজ",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch5-m11",
+        "chapterId": "c4-hin-ch5",
+        "lessonId": "c4-hin-ch5-l2",
+        "question": "লঙ্কার রাজা রাবণ ছিলেন অত্যন্ত—",
+        "options": [
+          "সৎ",
+          "কঠোর",
+          "নীতিবান",
+          "অত্যাচারী"
+        ],
+        "answer": "অত্যাচারী",
         "marks": 1
       }
     ],
@@ -107587,106 +109367,225 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
       {
         "id": "c4hin-ch1-f1",
         "chapterId": "c4-hin-ch1",
-        "sentence": "যিনি সকল সৃষ্টির আদি ও পালনকর্তা তিনি ____।",
-        "answer": "ঈশ্বর",
+        "lessonId": "c4-hin-ch1-l1",
+        "sentence": "অপরূপ ____ আমাদের এই পৃথিবী।",
+        "answer": "সুন্দর",
         "marks": 1
       },
       {
         "id": "c4hin-ch1-f2",
         "chapterId": "c4-hin-ch1",
-        "sentence": "ঈশ্বর নিরাকার হলেও ভক্তের ভক্তিতে তিনি ____ রূপ ধারণ করেন।",
-        "answer": "সাকার",
+        "lessonId": "c4-hin-ch1-l1",
+        "sentence": "ঈশ্বর জীবের মধ্যে ____ অবস্থান করেন।",
+        "answer": "আত্মারূপে",
         "marks": 1
       },
       {
         "id": "c4hin-ch1-f3",
         "chapterId": "c4-hin-ch1",
-        "sentence": "জীবে প্রেম করে যেই জন, সেই জন সেবিছে ____।",
-        "answer": "ঈশ্বর",
+        "lessonId": "c4-hin-ch1-l1",
+        "sentence": "ঈশ্বর সর্বত্র ____।",
+        "answer": "বিরাজমান",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch1-f4",
+        "chapterId": "c4-hin-ch1",
+        "lessonId": "c4-hin-ch1-l2",
+        "sentence": "উপাসনা শব্দের অর্থ ____ বসা।",
+        "answer": "নিকটে",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch1-f5",
+        "chapterId": "c4-hin-ch1",
+        "lessonId": "c4-hin-ch1-l2",
+        "sentence": "____ প্রার্থনায় সবাই একত্রিত হয়।",
+        "answer": "সমবেত",
         "marks": 1
       },
       {
         "id": "c4hin-ch2-f1",
         "chapterId": "c4-hin-ch2",
-        "sentence": "দেবী সরস্বতীর পবিত্র বাহন হলো শ্বেত ____।",
-        "answer": "হংস (রাজহাঁস)",
+        "lessonId": "c4-hin-ch2-l1",
+        "sentence": "বেদের কবিতাগুলোকে বলা হয় ____।",
+        "answer": "মন্ত্র",
         "marks": 1
       },
       {
         "id": "c4hin-ch2-f2",
         "chapterId": "c4-hin-ch2",
-        "sentence": "দেবী দুর্গার দশ হাতে দশটি বিভিন্ন ____ শোভা পায়।",
-        "answer": "অস্ত্র",
+        "lessonId": "c4-hin-ch2-l1",
+        "sentence": "সকল প্রকার বলের চেয়ে ____ শ্রেষ্ঠ।",
+        "answer": "জ্ঞানবল",
         "marks": 1
       },
       {
         "id": "c4hin-ch2-f3",
         "chapterId": "c4-hin-ch2",
-        "sentence": "ধন-সম্পদের দেবী লক্ষ্মীর বাহন হলো ____।",
-        "answer": "পেঁচা",
+        "lessonId": "c4-hin-ch2-l1",
+        "sentence": "বশিষ্ঠ একজন ____ মুনি।",
+        "answer": "পৌরাণিক",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch2-f4",
+        "chapterId": "c4-hin-ch2",
+        "lessonId": "c4-hin-ch2-l2",
+        "sentence": "ছোটবেলায় শ্রীচৈতন্যদেবের নাম ছিল ____।",
+        "answer": "নিমাই",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch2-f5",
+        "chapterId": "c4-hin-ch2",
+        "lessonId": "c4-hin-ch2-l2",
+        "sentence": "রাণী রাসমণি ছিলেন ____ জমিদার।",
+        "answer": "মানবদরদী",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch2-f6",
+        "chapterId": "c4-hin-ch2",
+        "lessonId": "c4-hin-ch2-l2",
+        "sentence": "নিত্যানন্দ ছিলেন নবদ্বীপের একজন ____।",
+        "answer": "বৈষ্ণব",
         "marks": 1
       },
       {
         "id": "c4hin-ch3-f1",
         "chapterId": "c4-hin-ch3",
-        "sentence": "শরৎকালে দেবী দুর্গার যে মহোৎসব উদযাপিত হয় তাকে ____ পূজা বলে।",
-        "answer": "শারদীয় দুর্গোৎসব বা দুর্গাপূজা",
+        "lessonId": "c4-hin-ch3-l1",
+        "sentence": "ত্যাগ একটি নৈতিক ও ____ গুণ।",
+        "answer": "মানবিক",
         "marks": 1
       },
       {
         "id": "c4hin-ch3-f2",
         "chapterId": "c4-hin-ch3",
-        "sentence": "ভগবান শ্রীকৃষ্ণের জন্মদিনকে ____ বলা হয়।",
-        "answer": "জন্মাষ্টমী",
+        "lessonId": "c4-hin-ch3-l1",
+        "sentence": "দধীচি মুনি জীবের দুঃখ দূর করার জন্য ____ নিকট প্রার্থনা করতেন।",
+        "answer": "শিবের",
         "marks": 1
       },
       {
         "id": "c4hin-ch3-f3",
         "chapterId": "c4-hin-ch3",
-        "sentence": "পূজার শেষে ভক্তরা অঞ্জলি প্রদান করে ঈশ্বরের কাছে কল্যাণ ____ করে।",
-        "answer": "প্রার্থনা",
+        "lessonId": "c4-hin-ch3-l1",
+        "sentence": "দুর্যোধনদের বলা হয় ____।",
+        "answer": "কৌরব",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch3-f4",
+        "chapterId": "c4-hin-ch3",
+        "lessonId": "c4-hin-ch3-l1",
+        "sentence": "____ দুর্যোধনের পিতা।",
+        "answer": "ধৃতরাষ্ট্র",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch3-f5",
+        "chapterId": "c4-hin-ch3",
+        "lessonId": "c4-hin-ch3-l2",
+        "sentence": "সহিষ্ণু শব্দের অর্থ ____।",
+        "answer": "সহনশীল",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch3-f6",
+        "chapterId": "c4-hin-ch3",
+        "lessonId": "c4-hin-ch3-l2",
+        "sentence": "সবিতার পরিবার ছিল ____।",
+        "answer": "দরিদ্র",
         "marks": 1
       },
       {
         "id": "c4hin-ch4-f1",
         "chapterId": "c4-hin-ch4",
-        "sentence": "অহিংসা হলো হিন্দুধর্মের পরম ____।",
-        "answer": "ধর্ম",
+        "lessonId": "c4-hin-ch4-l1",
+        "sentence": "বেদ শব্দের অর্থ ____।",
+        "answer": "জ্ঞান",
         "marks": 1
       },
       {
         "id": "c4hin-ch4-f2",
         "chapterId": "c4-hin-ch4",
-        "sentence": "সদা সত্য কথা বলা চরিত্রবান মানুষের শ্রেষ্ঠ ____।",
-        "answer": "লক্ষণ বা গুণ",
+        "lessonId": "c4-hin-ch4-l1",
+        "sentence": "বিষ্ণুর বাহন ____।",
+        "answer": "গরুড় পাখি",
         "marks": 1
       },
       {
         "id": "c4hin-ch4-f3",
         "chapterId": "c4-hin-ch4",
-        "sentence": "পিতা-মাতা ও শিক্ষকদের প্রতি বিনম্র থাকাই হলো প্রকৃত ____।",
-        "answer": "গুরুভক্তি",
+        "lessonId": "c4-hin-ch4-l2",
+        "sentence": "যুজ্ ধাতু থেকে ____ শব্দের উৎপত্তি।",
+        "answer": "যোগ",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch4-f4",
+        "chapterId": "c4-hin-ch4",
+        "lessonId": "c4-hin-ch4-l2",
+        "sentence": "পদ্মাসন দেখতে ____ মতো।",
+        "answer": "পদ্মের",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch4-f5",
+        "chapterId": "c4-hin-ch4",
+        "lessonId": "c4-hin-ch4-l3",
+        "sentence": "চন্দ্রনাথধামে অনুষ্ঠিত মেলার নাম ____ মেলা।",
+        "answer": "শিবচতুর্দশী",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch4-f6",
+        "chapterId": "c4-hin-ch4",
+        "lessonId": "c4-hin-ch4-l3",
+        "sentence": "‘যত মত, ____’।",
+        "answer": "তত পথ",
         "marks": 1
       },
       {
         "id": "c4hin-ch5-f1",
         "chapterId": "c4-hin-ch5",
-        "sentence": "শ্রীচৈতন্য মহাপ্রভু জাতিভেদ ভুলে সকল মানুষকে ____ ভালোবাসতে শিখিয়েছেন।",
-        "answer": "নিঃস্বার্থভাবে",
+        "lessonId": "c4-hin-ch5-l1",
+        "sentence": "মানুষ সৃষ্টির ____ জীব।",
+        "answer": "সেরা",
         "marks": 1
       },
       {
         "id": "c4hin-ch5-f2",
         "chapterId": "c4-hin-ch5",
-        "sentence": "ভক্ত প্রহ্লাদের পিতা ছিলেন অত্যাচারী রাজা ____।",
-        "answer": "হিরণ্যকশিপু",
+        "lessonId": "c4-hin-ch5-l1",
+        "sentence": "আমরা বিভিন্নভাবে ____ সেবা করতে পারি।",
+        "answer": "জীবের",
         "marks": 1
       },
       {
         "id": "c4hin-ch5-f3",
         "chapterId": "c4-hin-ch5",
-        "sentence": "শ্রীরামকৃষ্ণ পরমহংসদেবের অমর বাণী হলো 'যত মত, তত ____'।",
-        "answer": "পথ",
+        "lessonId": "c4-hin-ch5-l2",
+        "sentence": "নিজের দেশকে যিনি ভালোবাসেন, তিনি ____।",
+        "answer": "দেশপ্রেমী",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch5-f4",
+        "chapterId": "c4-hin-ch5",
+        "lessonId": "c4-hin-ch5-l2",
+        "sentence": "জননী জন্মভূমিশ্চ ____ গরীয়সী।",
+        "answer": "স্বর্গাদপি",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch5-f5",
+        "chapterId": "c4-hin-ch5",
+        "lessonId": "c4-hin-ch5-l2",
+        "sentence": "দেশ আমাদের কাছে ____ মতো।",
+        "answer": "মায়ের",
         "marks": 1
       }
     ],
@@ -107694,348 +109593,865 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
       {
         "id": "c4hin-ch1-tf1",
         "chapterId": "c4-hin-ch1",
-        "statement": "ঈশ্বর এক এবং তিনি অনন্ত শক্তির আধার।",
-        "isTrue": true,
-        "answer": "True",
+        "lessonId": "c4-hin-ch1-l1",
+        "statement": "অপরূপ সুন্দর আমাদের এই পৃথিবী হঠাৎ করেই একদিনে সৃষ্টি হয়েছে।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: দীর্ঘ পরিবর্তনের মধ্য দিয়ে আজকের এই সুন্দর পৃথিবীর সৃষ্টি হয়েছে।)",
         "marks": 1
       },
       {
         "id": "c4hin-ch1-tf2",
         "chapterId": "c4-hin-ch1",
-        "statement": "অন্য কোনো প্রাণীকে কষ্ট দিলে ঈশ্বর সন্তুষ্ট হন।",
+        "lessonId": "c4-hin-ch1-l1",
+        "statement": "ঈশ্বর জীবের মধ্যে আত্মারূপে অবস্থান করেন।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch1-tf3",
+        "chapterId": "c4-hin-ch1",
+        "lessonId": "c4-hin-ch1-l2",
+        "statement": "ব্রহ্মের কোনো রূপ নেই; সাকার উপাসনার পাশাপাশি নিরাকার উপাসনাও করা যায়।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch1-tf4",
+        "chapterId": "c4-hin-ch1",
+        "lessonId": "c4-hin-ch1-l2",
+        "statement": "উপাসনা ও প্রার্থনায় আমাদের দেহ-মন অশুদ্ধ হয়।",
         "isTrue": false,
-        "answer": "False (জীবে দয়া করাই প্রকৃত ঈশ্বর সেবা)",
+        "answer": "অশুদ্ধ (সঠিক: উপাসনা ও প্রার্থনায় দেহ-মন পবিত্র ও ভালো থাকে।)",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch1-tf5",
+        "chapterId": "c4-hin-ch1",
+        "lessonId": "c4-hin-ch1-l1",
+        "statement": "জীবে প্রেম করাই ঈশ্বরসেবা।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
         "marks": 1
       },
       {
         "id": "c4hin-ch2-tf1",
         "chapterId": "c4-hin-ch2",
-        "statement": "দেবী সরস্বতীর হাতে বীণা ও পুস্তক থাকে।",
+        "lessonId": "c4-hin-ch2-l1",
+        "statement": "গার্গী রাজা জনকের যজ্ঞসভায় যাজ্ঞবল্ক্যকে ব্রহ্মবিদ্যা নিয়ে প্রশ্ন করেছিলেন।",
         "isTrue": true,
-        "answer": "True",
+        "answer": "শুদ্ধ",
         "marks": 1
       },
       {
         "id": "c4hin-ch2-tf2",
         "chapterId": "c4-hin-ch2",
-        "statement": "দেবী দুর্গা হলেন মহাশক্তি ও অশুভ বিনাশকারী দেবী।",
+        "lessonId": "c4-hin-ch2-l1",
+        "statement": "বশিষ্ঠ মুনি প্রতিশোধ পরায়ণ হয়ে বিশ্বামিত্রকে অভিশাপ দিয়েছিলেন।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: বশিষ্ঠ মুনি বিশ্বামিত্রকে ক্ষমা করে দিয়েছিলেন ও ব্রহ্মর্ষি হওয়ার আশীর্বাদ করেন।)",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch2-tf3",
+        "chapterId": "c4-hin-ch2",
+        "lessonId": "c4-hin-ch2-l2",
+        "statement": "ছোটোবেলায় শ্রীচৈতন্যদেবের নাম ছিল নিমাই ও তিনি চতুষ্পাঠীতে পড়তেন।",
         "isTrue": true,
-        "answer": "True",
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch2-tf4",
+        "chapterId": "c4-hin-ch2",
+        "lessonId": "c4-hin-ch2-l2",
+        "statement": "দরিদ্র জেলেদের জলকর মুক্তিতে রাণী রাসমণি কোনো সাহায্য করেননি।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: রাণী রাসমণি নিজ অর্থ দিয়ে গঙ্গার ইজারা নিয়ে জেলেদের জলকর থেকে মুক্ত করেন।)",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch2-tf5",
+        "chapterId": "c4-hin-ch2",
+        "lessonId": "c4-hin-ch2-l2",
+        "statement": "নবদ্বীপের পাঁচজন বৈষ্ণবের মধ্যে নিত্যানন্দ অন্যতম।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
         "marks": 1
       },
       {
         "id": "c4hin-ch3-tf1",
         "chapterId": "c4-hin-ch3",
-        "statement": "শারদীয় দুর্গাপূজায় বিজয়া দশমীতে মৈত্রী ও ভ্রাতৃত্বের শুভেচ্ছা বিনিময় হয়।",
+        "lessonId": "c4-hin-ch3-l1",
+        "statement": "জগতের কল্যাণে ও বৃত্রাসুর দমনে দধীচি মুনি নিজ অস্থি দান করেছিলেন।",
         "isTrue": true,
-        "answer": "True",
+        "answer": "শুদ্ধ",
         "marks": 1
       },
       {
         "id": "c4hin-ch3-tf2",
         "chapterId": "c4-hin-ch3",
-        "statement": "পূজা কেবল ভোগবিলাসের মাধ্যম, এতে ভক্তির প্রয়োজন নেই।",
+        "lessonId": "c4-hin-ch3-l1",
+        "statement": "পার্থ নিজের শীতের কষ্ট মেনে নিয়েও অসহায় শিশুকে সোয়েটার দেয়নি।",
         "isTrue": false,
-        "answer": "False (পূজার মূল ভিত্তি হলো ভক্তি ও পবিত্রতা)",
+        "answer": "অশুদ্ধ (সঠিক: পার্থ শীতে কাঁপতে থাকা দরিদ্র শিশুটিকে নিজের প্রিয় সোয়েটারটি দিয়েছিল।)",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch3-tf3",
+        "chapterId": "c4-hin-ch3",
+        "lessonId": "c4-hin-ch3-l1",
+        "statement": "গন্ধর্ব প্রধান চিত্ররথ কৌরবদের স্ত্রীসহ বন্দী করলে যুধিষ্ঠির তাদের উদ্ধার করেন।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch3-tf4",
+        "chapterId": "c4-hin-ch3",
+        "lessonId": "c4-hin-ch3-l2",
+        "statement": "১৮৯৩ খ্রিষ্টাব্দে স্বামী বিবেকানন্দ শিকাগো বিশ্বধর্ম মহাসভায় পরমতসহিষ্ণুতার বাণী শোনান।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch3-tf5",
+        "chapterId": "c4-hin-ch3",
+        "lessonId": "c4-hin-ch3-l2",
+        "statement": "বিশেষ চাহিদাসম্পন্ন শিশুদের প্রতি অবহেলা প্রদর্শন করা উচিত।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: বিশেষ চাহিদাসম্পন্ন শিশুদের ভালোবাসা ও সহমর্মিতার সাথে সহযোগিতা করা উচিত।)",
         "marks": 1
       },
       {
         "id": "c4hin-ch4-tf1",
         "chapterId": "c4-hin-ch4",
-        "statement": "সত্যবাদিতা ও অহিংসা মানুষকে সমাজে আদর্শ চরিত্রবান করে।",
+        "lessonId": "c4-hin-ch4-l1",
+        "statement": "হিন্দুধর্মের প্রধান ধর্মগ্রন্থ বেদ চার প্রকার এবং উপনিষদের অপর নাম বেদান্ত।",
         "isTrue": true,
-        "answer": "True",
+        "answer": "শুদ্ধ",
         "marks": 1
       },
       {
         "id": "c4hin-ch4-tf2",
         "chapterId": "c4-hin-ch4",
-        "statement": "অসহায় মানুষের সেবা করাই মানুষের পরম পুণ্যকর্ম।",
+        "lessonId": "c4-hin-ch4-l1",
+        "statement": "ব্রহ্মা সৃষ্টির দেবতা এবং তাঁর বাহন গরুড় পাখি।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: ব্রহ্মার বাহন রাজহংস, আর বিষ্ণুর বাহন গরুড় পাখি।)",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch4-tf3",
+        "chapterId": "c4-hin-ch4",
+        "lessonId": "c4-hin-ch4-l2",
+        "statement": "নিয়মিত পদ্মাসন করলে অনিদ্রা থেকে মুক্তি পাওয়া যায় ও জীবনীশক্তি বৃদ্ধি পায়।",
         "isTrue": true,
-        "answer": "True",
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch4-tf4",
+        "chapterId": "c4-hin-ch4",
+        "lessonId": "c4-hin-ch4-l3",
+        "statement": "রাজা বল্লাল সেন প্রতিষ্ঠিত ঢাকেশ্বরী মন্দির বাংলাদেশের জাতীয় মন্দির।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch4-tf5",
+        "chapterId": "c4-hin-ch4",
+        "lessonId": "c4-hin-ch4-l3",
+        "statement": "শ্রীরামকৃষ্ণ পরমহংসদেব বলেছেন ‘যত মত, তত পথ’।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
         "marks": 1
       },
       {
         "id": "c4hin-ch5-tf1",
         "chapterId": "c4-hin-ch5",
-        "statement": "ভক্ত প্রহ্লাদ অগ্নিপরীক্ষাতেও ঈশ্বরের কৃপায় অক্ষত ছিলেন।",
+        "lessonId": "c4-hin-ch5-l1",
+        "statement": "প্রকৃতি ভালো থাকলে আমরাও ভালো থাকব।",
         "isTrue": true,
-        "answer": "True",
+        "answer": "শুদ্ধ",
         "marks": 1
       },
       {
         "id": "c4hin-ch5-tf2",
         "chapterId": "c4-hin-ch5",
-        "statement": "শ্রীরামকৃষ্ণ সকল ধর্মের সমন্বয় ও সম্প্রীতির বার্তা দিয়েছিলেন।",
+        "lessonId": "c4-hin-ch5-l1",
+        "statement": "‘জীবে দয়া নামে রুচি বৈষ্ণব সেবন’ কথাটি চৈতন্যচরিতামৃত গ্রন্থে রয়েছে।",
         "isTrue": true,
-        "answer": "True",
+        "answer": "শুদ্ধ",
         "marks": 1
+      },
+      {
+        "id": "c4hin-ch5-tf3",
+        "chapterId": "c4-hin-ch5",
+        "lessonId": "c4-hin-ch5-l2",
+        "statement": "লঙ্কার রাজা রাবণ ছিলেন অত্যন্ত সৎ ও ন্যায়পরায়ণ।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: রাজা কার্তবীর্যার্জুন ছিলেন অত্যন্ত সৎ ও ধার্মিক, আর লঙ্কার রাজা রাবণ ছিলেন অত্যাচারী।)",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch5-tf4",
+        "chapterId": "c4-hin-ch5",
+        "lessonId": "c4-hin-ch5-l2",
+        "statement": "রামায়ণে বলা হয়েছে—জননী জন্মভূমিশ্চ স্বর্গাদপি গরীয়সী।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c4hin-ch5-tf5",
+        "chapterId": "c4-hin-ch5",
+        "lessonId": "c4-hin-ch5-l1",
+        "statement": "অকারণে বন ধ্বংস করলে পরিবেশের ভারসাম্য বজায় থাকে।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: অকারণে বন ধ্বংস করলে পরিবেশের ভারসাম্য নষ্ট হয়; বনভূমি সংরক্ষণ করা উচিত।)",
+        "marks": 1
+      }
+    ],
+    "matching": [
+      {
+        "id": "c4hin-ch1-ma1",
+        "chapterId": "c4-hin-ch1",
+        "lessonId": "c4-hin-ch1-l1",
+        "left": [
+          "(ক) ঈশ্বর আমাদের",
+          "(খ) ঈশ্বরের সৃষ্টিকে ভালোবাসলে",
+          "(গ) জীবে প্রেম করে যেই জন",
+          "(ঘ) আমরা ঈশ্বরকে",
+          "(ঙ) ঈশ্বর জীবের"
+        ],
+        "right": [
+          "(i) ঈশ্বর সন্তুষ্ট হন।",
+          "(ii) সেই জন সেবিছে ঈশ্বর।",
+          "(iii) শ্রদ্ধা করব, ভক্তি করব ও ভালোবাসব।",
+          "(iv) অন্তরে অবস্থান করেন।",
+          "(v) সৃষ্টি করেছেন।"
+        ],
+        "marks": 5,
+        "answers": [
+          "(ক) ঈশ্বর আমাদের — (v) সৃষ্টি করেছেন।",
+          "(খ) ঈশ্বরের সৃষ্টিকে ভালোবাসলে — (i) ঈশ্বর সন্তুষ্ট হন।",
+          "(গ) জীবে প্রেম করে যেই জন — (ii) সেই জন সেবিছে ঈশ্বর।",
+          "(ঘ) আমরা ঈশ্বরকে — (iii) শ্রদ্ধা করব, ভক্তি করব ও ভালোবাসব।",
+          "(ঙ) ঈশ্বর জীবের — (iv) অন্তরে অবস্থান করেন।"
+        ]
+      },
+      {
+        "id": "c4hin-ch2-ma1",
+        "chapterId": "c4-hin-ch2",
+        "lessonId": "c4-hin-ch2-l1",
+        "left": [
+          "(ক) গার্গীকে বলা হতো",
+          "(খ) ব্রহ্মবিদ্যা",
+          "(গ) জ্ঞানই শক্তি,",
+          "(ঘ) বশিষ্ঠ একজন",
+          "(ঙ) কামধেনু নন্দিনী বশিষ্ঠ মুনিকে"
+        ],
+        "right": [
+          "(i) সর্বশ্রেষ্ঠ বিদ্যা।",
+          "(ii) জ্ঞানেই মেলে মুক্তি।",
+          "(iii) পৌরাণিক মুনি।",
+          "(iv) খাবার ও পানীয় দিল।",
+          "(v) ব্রহ্মবাদিনী বিদূষী।"
+        ],
+        "marks": 5,
+        "answers": [
+          "(ক) গার্গীকে বলা হতো — (v) ব্রহ্মবাদিনী বিদূষী।",
+          "(খ) ব্রহ্মবিদ্যা — (i) সর্বশ্রেষ্ঠ বিদ্যা।",
+          "(গ) জ্ঞানই শক্তি, — (ii) জ্ঞানেই মেলে মুক্তি।",
+          "(ঘ) বশিষ্ঠ একজন — (iii) পৌরাণিক মুনি।",
+          "(ঙ) কামধেনু নন্দিনী বশিষ্ঠ মুনিকে — (iv) খাবার ও পানীয় দিল।"
+        ]
+      },
+      {
+        "id": "c4hin-ch3-ma1",
+        "chapterId": "c4-hin-ch3",
+        "lessonId": "c4-hin-ch3-l1",
+        "left": [
+          "(ক) ঘোষ যাত্রায় গিয়ে তাঁরা",
+          "(খ) দুই পক্ষে",
+          "(গ) দুর্যোধনদের বিপদ থেকে",
+          "(ঘ) পাণ্ডবদের সবসময় বিপদে ফেলতেন",
+          "(ঙ) গন্ধর্বদের প্রধান ছিলেন"
+        ],
+        "right": [
+          "(i) ভীষণ যুদ্ধ হলো।",
+          "(ii) রক্ষা করলেন যুধিষ্ঠির।",
+          "(iii) কৌরবরা।",
+          "(iv) চিত্ররথ।",
+          "(v) খুব আমোদ-প্রমোদ করতে লাগলেন।"
+        ],
+        "marks": 5,
+        "answers": [
+          "(ক) ঘোষ যাত্রায় গিয়ে তাঁরা — (v) খুব আমোদ-প্রমোদ করতে লাগলেন।",
+          "(খ) দুই পক্ষে — (i) ভীষণ যুদ্ধ হলো।",
+          "(গ) দুর্যোধনদের বিপদ থেকে — (ii) রক্ষা করলেন যুধিষ্ঠির।",
+          "(ঘ) পাণ্ডবদের সবসময় বিপদে ফেলতেন — (iii) কৌরবরা।",
+          "(ঙ) গন্ধর্বদের প্রধান ছিলেন — (iv) চিত্ররথ।"
+        ]
+      },
+      {
+        "id": "c4hin-ch4-ma1",
+        "chapterId": "c4-hin-ch4",
+        "lessonId": "c4-hin-ch4-l1",
+        "left": [
+          "(ক) দেব-দেবী ঈশ্বরের",
+          "(খ) লাল ফুল ব্রহ্মার",
+          "(গ) পবিত্র চিত্তে পূজা করলে দেব-দেবী",
+          "(ঘ) শুচিতা মানে নির্মলতা বা",
+          "(ঙ) বিষ্ণুপূজার নির্দিষ্ট কোনো"
+        ],
+        "right": [
+          "(i) প্রিয়।",
+          "(ii) সন্তুষ্ট হন।",
+          "(iii) পবিত্রতা।",
+          "(iv) তিথি নেই।",
+          "(v) সাকার রূপ।"
+        ],
+        "marks": 5,
+        "answers": [
+          "(ক) দেব-দেবী ঈশ্বরের — (v) সাকার রূপ।",
+          "(খ) লাল ফুল ব্রহ্মার — (i) প্রিয়।",
+          "(গ) পবিত্র চিত্তে পূজা করলে দেব-দেবী — (ii) সন্তুষ্ট হন।",
+          "(ঘ) শুচিতা মানে নির্মলতা বা — (iii) পবিত্রতা।",
+          "(ঙ) বিষ্ণুপূজার নির্দিষ্ট কোনো — (iv) তিথি নেই।"
+        ]
+      },
+      {
+        "id": "c4hin-ch5-ma1",
+        "chapterId": "c4-hin-ch5",
+        "lessonId": "c4-hin-ch5-l1",
+        "left": [
+          "(ক) প্রকৃতি ও জীবজগতের রূপ",
+          "(খ) প্রকৃতির সবকিছুর সাথে মিলেমিশে আছে",
+          "(গ) পৃথিবীতে অনেক বস্তু রয়েছে",
+          "(ঘ) প্রকৃতি ভালো থাকলে",
+          "(ঙ) গরিব দুঃখী মানুষের"
+        ],
+        "right": [
+          "(i) মানুষের জীবন।",
+          "(ii) যেগুলোর জীবন নেই।",
+          "(iii) আমরাও ভালো থাকব।",
+          "(iv) পাশে দাঁড়াবো।",
+          "(v) আমাদের মুগ্ধ করে।"
+        ],
+        "marks": 5,
+        "answers": [
+          "(ক) প্রকৃতি ও জীবজগতের রূপ — (v) আমাদের মুগ্ধ করে।",
+          "(খ) প্রকৃতির সবকিছুর সাথে মিলেমিশে আছে — (i) মানুষের জীবন।",
+          "(গ) পৃথিবীতে অনেক বস্তু রয়েছে — (ii) যেগুলোর জীবন নেই।",
+          "(ঘ) প্রকৃতি ভালো থাকলে — (iii) আমরাও ভালো থাকব।",
+          "(ঙ) গরিব দুঃখী মানুষের — (iv) পাশে দাঁড়াবো।"
+        ]
       }
     ],
     "shortQuestions": [
       {
         "id": "c4hin-ch1-s1",
         "chapterId": "c4-hin-ch1",
-        "question": "ঈশ্বরকে কেন নিরাকার ও সাকার উভয়ই বলা হয়?",
-        "answer": "ঈশ্বরের কোনো নির্দিষ্ট রূপ নেই বলে তিনি নিরাকার, আবার ভক্তের কল্যাণে দেব-দেবী বা অবয়ব ধারণ করেন বলে তিনি সাকার।",
+        "lessonId": "c4-hin-ch1-l1",
+        "question": "সৃষ্টিকর্তার কয়েকটি নাম লেখো।",
+        "answer": "পরম পিতা, পরম স্রষ্টা, পরমেশ্বর, ভগবান ও ঈশ্বর।",
         "marks": 3
       },
       {
         "id": "c4hin-ch1-s2",
         "chapterId": "c4-hin-ch1",
-        "question": "জীব ও ঈশ্বরের সম্পর্ক কী?",
-        "answer": "ঈশ্বর পরমাত্মারূপে সমগ্র বিশ্বে এবং জীবাত্মারূপে প্রতিটি প্রাণীর অন্তরে বিরাজ করেন।",
+        "lessonId": "c4-hin-ch1-l1",
+        "question": "আমরা ঈশ্বরের প্রতি কৃতজ্ঞ কেন?",
+        "answer": "ঈশ্বর আমাদের সৃষ্টি করেছেন, লালন-পালন করেন এবং সব সময় আমাদের মঙ্গল করেন বলে আমরা তাঁর প্রতি কৃতজ্ঞ।",
+        "marks": 3
+      },
+      {
+        "id": "c4hin-ch1-s3",
+        "chapterId": "c4-hin-ch1",
+        "lessonId": "c4-hin-ch1-l1",
+        "question": "ঈশ্বর জীবের মধ্যে কীরূপে অবস্থান করেন?",
+        "answer": "ঈশ্বর জীবের মধ্যে আত্মারূপে অবস্থান করেন।",
+        "marks": 3
+      },
+      {
+        "id": "c4hin-ch1-s4",
+        "chapterId": "c4-hin-ch1",
+        "lessonId": "c4-hin-ch1-l2",
+        "question": "উপাসনা কাকে বলে ও কত প্রকার?",
+        "answer": "উপাসনা অর্থ ঈশ্বরের নিকটে বসা বা একাগ্রচিত্তে ভক্তিসহকারে তাঁর আরাধনা, স্মরণ ও ধ্যান করা। উপাসনা ২ প্রকার: সাকার উপাসনা ও নিরাকার উপাসনা।",
+        "marks": 3
+      },
+      {
+        "id": "c4hin-ch1-s5",
+        "chapterId": "c4-hin-ch1",
+        "lessonId": "c4-hin-ch1-l2",
+        "question": "কোন কোন আসনে উপাসনায় বসতে হয়?",
+        "answer": "পদ্মাসন ও সুখাসনে উপাসনায় বসতে হয়।",
+        "marks": 3
+      },
+      {
+        "id": "c4hin-ch1-s6",
+        "chapterId": "c4-hin-ch1",
+        "lessonId": "c4-hin-ch1-l2",
+        "question": "প্রার্থনা কাকে বলে?",
+        "answer": "ঈশ্বরের কাছে ভক্তিসহকারে নিজের ও অন্যের মঙ্গলের জন্য কিছু চাওয়াই হচ্ছে প্রার্থনা।",
         "marks": 3
       },
       {
         "id": "c4hin-ch2-s1",
         "chapterId": "c4-hin-ch2",
-        "question": "দেবী সরস্বতী পূজার দুটি তাৎপর্য লেখো।",
-        "answer": "১. শিক্ষার্থীরা অজ্ঞতার অন্ধকার দূর করে বিদ্যার্জনের শক্তি প্রার্থনা করে। ২. এটি শিল্প ও জ্ঞানচর্চার প্রেরণা জোগায়।",
+        "lessonId": "c4-hin-ch2-l1",
+        "question": "কাদের ঋষি বলা হয়? পাঁচজন মুনি-ঋষির নাম লেখো।",
+        "answer": "তপস্যার ফলে যাঁদের মুখ থেকে বেদমন্ত্র প্রকাশিত হয়েছিল তাঁদের ঋষি বলা হয়। যেমন— অত্রি, কশ্যপ, গৌতম, বশিষ্ঠ ও বিশ্বামিত্র (ও গার্গী, মৈত্রেয়ী)।",
         "marks": 3
       },
       {
         "id": "c4hin-ch2-s2",
         "chapterId": "c4-hin-ch2",
-        "question": "দেবী দুর্গাকে কেন 'দশভুজা' বলা হয়?",
-        "answer": "তাঁর দশটি হাত রয়েছে এবং দশ হাতে দশটি শক্তিশালী অস্ত্র ধারণ করে তিনি অন্যায়ের বিরুদ্ধে যুদ্ধ করেন বলে তাঁকে দশভুজা বলা হয়।",
+        "lessonId": "c4-hin-ch2-l1",
+        "question": "ব্রহ্মবিদ্যা কী?",
+        "answer": "স্রষ্টা, সৃষ্টি, আত্মা, জন্ম-মৃত্যু সম্পর্কিত গভীর জ্ঞানকে ব্রহ্মবিদ্যা বলে; এটি সর্বশ্রেষ্ঠ বিদ্যা।",
+        "marks": 3
+      },
+      {
+        "id": "c4hin-ch2-s3",
+        "chapterId": "c4-hin-ch2",
+        "lessonId": "c4-hin-ch2-l1",
+        "question": "বশিষ্ঠ মুনিকে মৈত্রাবরুণি বলা হয় কেন?",
+        "answer": "বশিষ্ঠ মুনি মিত্রাবরুণের পুত্র ছিলেন বলে তাঁকে মৈত্রাবরুণি বলা হয়।",
+        "marks": 3
+      },
+      {
+        "id": "c4hin-ch2-s4",
+        "chapterId": "c4-hin-ch2",
+        "lessonId": "c4-hin-ch2-l2",
+        "question": "নিমাই কোন কোন বিষয়ে পাণ্ডিত্য অর্জন করেন?",
+        "answer": "নিমাই ব্যাকরণ, অলংকার, স্মৃতি ও ন্যায়শাস্ত্রে অগাধ পাণ্ডিত্য অর্জন করেন।",
+        "marks": 3
+      },
+      {
+        "id": "c4hin-ch2-s5",
+        "chapterId": "c4-hin-ch2",
+        "lessonId": "c4-hin-ch2-l2",
+        "question": "তীর্থযাত্রীদের জন্য রাণী রাসমণি কী তৈরি করেছিলেন?",
+        "answer": "রাণী রাসমণি সুবর্ণরেখা নদী থেকে পুরী পর্যন্ত একটি সড়ক নির্মাণ ও পুরীর জরাজীর্ণ রাস্তা সংস্কার করেছিলেন।",
+        "marks": 3
+      },
+      {
+        "id": "c4hin-ch2-s6",
+        "chapterId": "c4-hin-ch2",
+        "lessonId": "c4-hin-ch2-l2",
+        "question": "নবদ্বীপের পাঁচজন বৈষ্ণবের নাম লেখো।",
+        "answer": "নিত্যানন্দ, শ্রীবাস, গদাধর, মুকুন্দ ও অদ্বৈতাচার্য।",
         "marks": 3
       },
       {
         "id": "c4hin-ch3-s1",
         "chapterId": "c4-hin-ch3",
-        "question": "পূজা ও প্রার্থনার মধ্যে পার্থক্য কী?",
-        "answer": "ফুল ও উপচার দিয়ে দেবতার আরাধনা করাকে পূজা বলে, আর অন্তরের ভক্তিভরে ঈশ্বরের কাছে কল্যাণ চাওয়াকে প্রার্থনা বলে।",
+        "lessonId": "c4-hin-ch3-l1",
+        "question": "পার্থ তার সোয়েটার শিশুটিকে কেন দিয়েছিল?",
+        "answer": "দরিদ্র শিশুটির গায়ে শীতের কাপড় না থাকায় সে তীব্র শীতে কাঁপছিল; তাই তাকে শীত থেকে রক্ষা করতে পার্থ তার সোয়েটার দিয়েছিল।",
         "marks": 3
       },
       {
         "id": "c4hin-ch3-s2",
         "chapterId": "c4-hin-ch3",
-        "question": "বিজয়া দশমীর দুটি সামাজিক গুরুত্ব লেখো।",
-        "answer": "১. গুরুজনদের প্রণাম করে আশীর্বাদ গ্রহণ করা এবং ২. শত্রুভাব ভুলে সকলের সাথে কোলাকুলি ও শুভেচ্ছা বিনিময় করা।",
+        "lessonId": "c4-hin-ch3-l1",
+        "question": "দেবতারা দধীচি মুনির নিকট কী প্রার্থনা করলেন এবং তিনি কেন অমর হয়ে আছেন?",
+        "answer": "বৃত্রাসুরকে বধের অস্ত্র তৈরির জন্য দেবতারা তাঁর অস্থি প্রার্থনা করেন; জগতের কল্যাণে স্বেচ্ছায় দেহ ও অস্থি দান করায় দধীচি মুনি অমর হয়ে আছেন।",
+        "marks": 3
+      },
+      {
+        "id": "c4hin-ch3-s3",
+        "chapterId": "c4-hin-ch3",
+        "lessonId": "c4-hin-ch3-l1",
+        "question": "পাণ্ডব কাদের বলা হয় ও কাদের চক্রান্তে পাণ্ডবদের বনে যেতে হয়?",
+        "answer": "যুধিষ্ঠিরদের (পঞ্চপাণ্ডবদের) পাণ্ডব বলা হয়; দুর্যোধনদের (কৌরবদের) চক্রান্তে পাণ্ডবদের বনে যেতে হয়।",
+        "marks": 3
+      },
+      {
+        "id": "c4hin-ch3-s4",
+        "chapterId": "c4-hin-ch3",
+        "lessonId": "c4-hin-ch3-l2",
+        "question": "পরমতসহিষ্ণুতা কাকে বলে?",
+        "answer": "সকলের মতপ্রকাশের স্বাধীনতা এবং অন্যের মতামতের প্রতি শ্রদ্ধা ও সহনশীলতা প্রদর্শনকে পরমতসহিষ্ণুতা বলে।",
+        "marks": 3
+      },
+      {
+        "id": "c4hin-ch3-s5",
+        "chapterId": "c4-hin-ch3",
+        "lessonId": "c4-hin-ch3-l2",
+        "question": "স্বামী বিবেকানন্দ কত সালে শিকাগোতে বিশ্বধর্ম মহাসভায় বক্তৃতা করেন?",
+        "answer": "১৮৯৩ খ্রিষ্টাব্দে মার্কিন যুক্তরাষ্ট্রের শিকাগোতে অনুষ্ঠিত বিশ্বধর্ম মহাসভায়।",
+        "marks": 3
+      },
+      {
+        "id": "c4hin-ch3-s6",
+        "chapterId": "c4-hin-ch3",
+        "lessonId": "c4-hin-ch3-l2",
+        "question": "বিশেষ চাহিদাসম্পন্ন শিশুর কয়েকটি ধরন ও তাদের শিক্ষায় সরকারের পদক্ষেপ লেখো।",
+        "answer": "শারীরিক, মানসিক, দৃষ্টি, বাক্, শ্রবণ, বুদ্ধি ও অটিজম ইত্যাদি। সরকার প্রাথমিক বিদ্যালয়ে তাদের ভর্তি নিশ্চিত করে সকল সুযোগ-সুবিধা দেওয়ার নির্দেশ দিয়েছে।",
         "marks": 3
       },
       {
         "id": "c4hin-ch4-s1",
         "chapterId": "c4-hin-ch4",
-        "question": "অহিংসার দুটি বাস্তব রূপ উল্লেখ করো।",
-        "answer": "১. কোনো প্রাণীকে অকারণে আঘাত বা হত্যা না করা এবং ২. অন্যের প্রতি মনে কোনো হিংসা বা বিদ্বেষভাব পোষণ না করা।",
+        "lessonId": "c4-hin-ch4-l1",
+        "question": "বেদ কাকে বলে? কত প্রকার ও কী কী?",
+        "answer": "যে জ্ঞানরাশি অবগত হলে মানুষের চতুর্বর্গ (ধর্ম, অর্থ, কাম ও মোক্ষ) লাভ হয় তাই বেদ। বেদ ৪ প্রকার: ঋগ্বেদ, সামবেদ, যজুর্বেদ ও অথর্ববেদ।",
         "marks": 3
       },
       {
         "id": "c4hin-ch4-s2",
         "chapterId": "c4-hin-ch4",
-        "question": "গুরুভক্তি কেন শিক্ষার্থীর চরিত্রের অন্যতম প্রধান গুণ?",
-        "answer": "কারণ গুরু বা শিক্ষক জ্ঞানের আলো দান করে জীবনের সঠিক পথ দেখান; তাঁদের প্রতি শ্রদ্ধা বজায় রাখলে বিদ্যা সার্থক হয়।",
+        "lessonId": "c4-hin-ch4-l1",
+        "question": "উপনিষদকে কেন বেদান্ত বলা হয়?",
+        "answer": "উপনিষদ বেদের শেষে বা অন্তিমে অবস্থিত বলে এর অপর নাম বেদান্ত।",
+        "marks": 3
+      },
+      {
+        "id": "c4hin-ch4-s3",
+        "chapterId": "c4-hin-ch4",
+        "lessonId": "c4-hin-ch4-l1",
+        "question": "দেব-দেবী কাকে বলে এবং শুচিতা কত প্রকার ও কী কী?",
+        "answer": "ঈশ্বর যখন নিজের গুণ বিভিন্ন সাকার রূপে প্রকাশ করেন, তখন তাকে দেব-দেবী বলে। শুচিতা ২ প্রকার: অভ্যন্তরীণ ও বাহ্যিক শুচিতা।",
+        "marks": 3
+      },
+      {
+        "id": "c4hin-ch4-s4",
+        "chapterId": "c4-hin-ch4",
+        "lessonId": "c4-hin-ch4-l2",
+        "question": "পাঁচটি আসনের নাম লেখো ও শবাসনের উপকারিতা বলো।",
+        "answer": "পদ্মাসন, শবাসন, সিদ্ধাসন, সর্বাঙ্গাসন ও শলভাসন। শবাসনে ক্লান্তি দূর হয়, রক্ত সঞ্চালন স্বাভাবিক থাকে ও মন শান্ত হয়।",
+        "marks": 3
+      },
+      {
+        "id": "c4hin-ch4-s5",
+        "chapterId": "c4-hin-ch4",
+        "lessonId": "c4-hin-ch4-l3",
+        "question": "ঢাকেশ্বরী মন্দিরে কোন দেবীর বিগ্রহ রয়েছে এবং চন্দ্রনাথধাম কোথায়?",
+        "answer": "ঢাকেশ্বরী মন্দিরে দশভুজা দেবী দুর্গার (কাত্যায়নী মহিষাসুরমর্দিনী) বিগ্রহ রয়েছে; চন্দ্রনাথধাম চট্টগ্রামের সীতাকুণ্ডে অবস্থিত।",
+        "marks": 3
+      },
+      {
+        "id": "c4hin-ch4-s6",
+        "chapterId": "c4-hin-ch4",
+        "lessonId": "c4-hin-ch4-l3",
+        "question": "কত তারিখ বড়দিন পালন করা হয় এবং সারদাদেবীর বাণী কী?",
+        "answer": "২৫ ডিসেম্বর যিশুখ্রিষ্টের জন্মদিনে বড়দিন পালিত হয়। সারদাদেবীর বাণী: “যদি শান্তি চাও, কারও দোষ দেখো না। দোষ দেখবে নিজের। জগৎকে আপন করে নিতে শেখো।”",
         "marks": 3
       },
       {
         "id": "c4hin-ch5-s1",
         "chapterId": "c4-hin-ch5",
-        "question": "ভক্ত প্রহ্লাদের জীবনের প্রধান শিক্ষা কী ছিল?",
-        "answer": "শত ভয় ও বাধার মুখেও সত্য পথ এবং ঈশ্বরের প্রতি অবিচল বিশ্বাস বজায় রাখাই প্রহ্লাদের জীবনের প্রধান শিক্ষা।",
+        "lessonId": "c4-hin-ch5-l1",
+        "question": "জীবের বেঁচে থাকার প্রয়োজনীয় প্রাকৃতিক উপাদানগুলো কী কী?",
+        "answer": "মাটি, জল, বায়ু ও আলো ইত্যাদি।",
         "marks": 3
       },
       {
         "id": "c4hin-ch5-s2",
         "chapterId": "c4-hin-ch5",
-        "question": "শ্রীচৈতন্যের প্রচারিত প্রধান ধর্মের নাম কী?",
-        "answer": "গৌড়ীয় বৈষ্ণব ধর্ম, যার মূল কথা ছিল জাতপাত ভুলে হরিনাম সংকীর্তন ও সর্বজীবে নিঃস্বার্থ প্রেম।",
+        "lessonId": "c4-hin-ch5-l1",
+        "question": "জীবসেবা কাকে বলে ও জীবকে ভালোবাসলে কাকে ভালোবাসা হয়?",
+        "answer": "জীবের মঙ্গলের জন্য করা কল্যাণকর কাজই জীবসেবা; জীবকে ভালোবাসলে ঈশ্বরকে ভালোবাসা হয়।",
         "marks": 3
       },
       {
-        "id": "c4hin-s11",
-        "chapterId": "c4-hin-ch1",
-        "lessonId": "c4-hin-ch1-l1",
-        "question": "ঈশ্বরের সৃষ্টি ও মানুষের দায়িত্ব সম্পর্কে ২টি বাক্য লেখো।",
-        "answer": "ঈশ্বর মানুষ, প্রাণী ও প্রকৃতি সৃষ্টি করেছেন; তাই আমাদের সকলের সেবা ও যত্ন নেওয়া উচিত।",
-        "marks": 2
-      },
-      {
-        "id": "c4hin-s12",
-        "chapterId": "c4-hin-ch2",
-        "lessonId": "c4-hin-ch2-l1",
-        "question": "শ্রীকৃষ্ণ বা স্বামী বিবেকানন্দের জীবনের একটি শিক্ষণীয় আদর্শ লেখো।",
-        "answer": "জীবে প্রেম করে যেইজন, সেইজন সেবিছে ঈশ্বর—অর্থাৎ মানবসেবাই শ্রেষ্ঠ ধর্ম।",
-        "marks": 2
-      },
-      {
-        "id": "c4hin-s13",
-        "chapterId": "c4-hin-ch4",
-        "lessonId": "c4-hin-ch4-l1",
-        "question": "যোগব্যায়াম অনুশীলনের ২টি উপকারিতা লেখো।",
-        "answer": "যোগব্যায়াম শরীরকে সুস্থ ও নমনীয় রাখে এবং মনের একাগ্রতা বৃদ্ধি করে।",
-        "marks": 2
-      },
-      {
-        "id": "c4hin-s14",
+        "id": "c4hin-ch5-s3",
         "chapterId": "c4-hin-ch5",
-        "lessonId": "c4-hin-ch5-l1",
-        "question": "দেশের পরিবেশ ও জীবজগৎ রক্ষায় তোমার ২টি করণীয় লেখো।",
-        "answer": "গাছ লাগানো ও পরিচর্যা করা এবং কোনো পশুপাখিকে কষ্ট না দেওয়া।",
-        "marks": 2
+        "lessonId": "c4-hin-ch5-l2",
+        "question": "কয়েকজন দেশপ্রেমীর নাম লেখো।",
+        "answer": "স্বামী বিবেকানন্দ, মাস্টারদা সূর্যসেন, প্রীতিলতা ওয়াদ্দেদার, রাণী রাসমণি, ক্ষুদিরাম বসু ও দেশবন্ধু চিত্তরঞ্জন দাশ।",
+        "marks": 3
+      },
+      {
+        "id": "c4hin-ch5-s4",
+        "chapterId": "c4-hin-ch5",
+        "lessonId": "c4-hin-ch5-l2",
+        "question": "দেশ শত্রুর দ্বারা আক্রান্ত হলে প্রকৃত দেশপ্রেমী কী করেন?",
+        "answer": "প্রকৃত দেশপ্রেমী নিজের জীবনের মায়া ত্যাগ করে দেশের স্বাধীনতা রক্ষার জন্য যুদ্ধে ঝাঁপিয়ে পড়েন।",
+        "marks": 3
+      },
+      {
+        "id": "c4hin-ch5-s5",
+        "chapterId": "c4-hin-ch5",
+        "lessonId": "c4-hin-ch5-l2",
+        "question": "রাজ্য আক্রান্ত হলে কার্তবীর্যার্জুন তাঁর সৈন্যদের কী বলেছিলেন?",
+        "answer": "“সৈন্যগণ, পরাজিত হলে দেশ হবে পরাধীন। প্রাণপণ যুদ্ধ করো। দেশের স্বাধীনতা রক্ষা করো।”",
+        "marks": 3
       }
     ],
     "broadQuestions": [
       {
         "id": "c4hin-ch1-b1",
         "chapterId": "c4-hin-ch1",
-        "question": "শ্রীমদ্ভগবদ্গীতা অনুসারে জীবের সেবা এবং ঈশ্বর আরাধনার গভীর সম্পর্ক আলোচনা করো।",
-        "answer": "ভগবদ্গীতায় শ্রীভগবান বলেছেন যে তিনি সকল প্রাণীর হৃদয়ে অবস্থান করেন। তাই মানুষ বা পশুপাখিকে আঘাত করে কখনো ঈশ্বরের ভালোবাসা পাওয়া যায় না। সকল সৃষ্টির মধ্যে ঈশ্বরকে দর্শন করে তাদের সেবা করাই হলো সর্বোচ্চ উপাসনা। আর্তমানবতার সেবা করলে মনের অহংকার ও সংকীর্ণতা দূর হয় এবং পরম করুণাময় ঈশ্বরের সন্তুষ্টি লাভ করা যায়।",
+        "lessonId": "c4-hin-ch1-l1",
+        "question": "ঈশ্বরের গুণাবলি এবং ঈশ্বর ও জীবের সম্পর্ক ব্যাখ্যা করো।",
+        "answer": "ঈশ্বর সর্বশক্তিমান, নিরাকার, সর্বত্র বিরাজমান এবং দয়াময় ও করুণাময়। ঈশ্বর স্রষ্টা আর জীব তাঁর সৃষ্টি—এই সম্পর্ক অত্যন্ত নিবিড়। তিনি জীবের মধ্যে আত্মারূপে অবস্থান করেন; তাই জীবসেবাই প্রকৃত ঈশ্বরসেবা।",
+        "marks": 6
+      },
+      {
+        "id": "c4hin-ch1-b2",
+        "chapterId": "c4-hin-ch1",
+        "lessonId": "c4-hin-ch1-l1",
+        "question": "স্বামী বিবেকানন্দের জীবপ্রেম সম্পর্কিত বাণীটি লেখো ও ব্যাখ্যা করো।",
+        "answer": "“বহুরূপে সম্মুখে তোমার, ছাড়ি কোথা খুঁজিছ ঈশ্বর? / জীবে প্রেম করে যেই জন, সেই জন সেবিছে ঈশ্বর।।” এর অর্থ হলো—সকল জীবের মধ্যেই ঈশ্বর বিরাজ করেন; তাই জীবকে ভালোবাসলে ও সেবা করলে স্বয়ং ঈশ্বরের সেবা করা হয়।",
+        "marks": 6
+      },
+      {
+        "id": "c4hin-ch1-b3",
+        "chapterId": "c4-hin-ch1",
+        "lessonId": "c4-hin-ch1-l2",
+        "question": "কীভাবে উপাসনা ও প্রার্থনা করতে হয়—ব্যাখ্যা করো।",
+        "answer": "পরিষ্কার-পরিচ্ছন্ন হয়ে পূর্ব বা উত্তর দিকে মুখ করে পদ্মাসন বা সুখাসনে সোজা হয়ে বসে বিনয়ী মনে হাত জোড় করে একাকী বা সমবেতভাবে ঈশ্বরের স্তব-স্তুতি, পূজা ও ধ্যান-জপ করতে হয় এবং নিজের ও সকলের মঙ্গল ও সৎপথে চলার শক্তি কামনা করতে হয়।",
+        "marks": 6
+      },
+      {
+        "id": "c4hin-ch1-b4",
+        "chapterId": "c4-hin-ch1",
+        "lessonId": "c4-hin-ch1-l2",
+        "question": "তোমাদের পাঠ্যাংশের প্রার্থনা মন্ত্র ও দুর্গার প্রণাম মন্ত্র সরলার্থসহ লেখো।",
+        "answer": "প্রার্থনা মন্ত্র: ‘অসতো মা সদ্গময়, তমসো মা জ্যোতির্গময়, মৃত্যোর্মা অমৃতং গময়।’ (আমাকে অসৎ থেকে সতে, অন্ধকার থেকে আলোতে ও মৃত্যু থেকে অমৃতে নিয়ে যাও)। দুর্গার প্রণাম মন্ত্র: ‘শরণাগতদীনার্ত পরিত্রাণপরায়ণে। সর্বস্যার্তিহরে দেবি নারায়ণি নমোহস্তু তে।।’",
+        "marks": 6
+      },
+      {
+        "id": "c4hin-ch1-b5",
+        "chapterId": "c4-hin-ch1",
+        "lessonId": "c4-hin-ch1-l2",
+        "question": "উপাসনা ও প্রার্থনার গুরুত্ব বর্ণনা করো।",
+        "answer": "উপাসনা ও প্রার্থনা মানুষকে সৎ ও ধার্মিক করে, দেহ-মন পবিত্র ও সুস্থ রাখে, কাজের মনোযোগ বাড়ায় এবং সমবেতভাবে উপাসনা করলে সমাজে ভ্রাতৃত্ব ও সুসম্পর্ক গড়ে ওঠে।",
         "marks": 6
       },
       {
         "id": "c4hin-ch2-b1",
         "chapterId": "c4-hin-ch2",
-        "question": "দেবী সরস্বতী ও দেবী দুর্গার রূপের বর্ণনা এবং উভয়ের পূজার শিক্ষা আলোচনা করো।",
-        "answer": "দেবী সরস্বতী শ্বেতবস্ত্র পরিহিতা, শ্বেতহংসাসনা এবং তাঁর হাতে জ্ঞানপ্রতীক পুস্তক ও বীণা শোভিত; তাঁর পূজা আমাদের মনের কুসংস্কার দূর করে বিদ্যার আলোয় আলোকিত হতে শেখায়। অপরদিকে দেবী দুর্গা দশভুজা, সিংহবাহিনী এবং অসুরদলনী; তিনি অন্যায়, অন্যায়কারী ও আসুরিক শক্তির বিরুদ্ধে রুখে দাঁড়িয়ে সত্য ও ন্যায় প্রতিষ্ঠার অনুপম প্রেরণা দেন।",
+        "lessonId": "c4-hin-ch2-l1",
+        "question": "গার্গীকে কেন ব্রহ্মবাদিনী বিদূষী বলা হয় ও যাজ্ঞবল্ক্য গার্গীর প্রশ্নের কী উত্তর দিয়েছিলেন?",
+        "answer": "রাজা জনকের যজ্ঞসভায় গার্গী ব্রহ্মবিদ্যা নিয়ে সূক্ষ্ম প্রশ্ন করলে যাজ্ঞবল্ক্য উত্তর দেন—সবকিছুর অন্তরালে রয়েছেন অক্ষর পরমব্রহ্ম, যিনি চক্ষুহীন, কর্মহীন, অন্তহীন ও শাশ্বত। গভীর জ্ঞান ও বিচক্ষণতার জন্য গার্গী ব্রহ্মবাদিনী বিদূষী হিসেবে স্বীকৃত হন।",
+        "marks": 6
+      },
+      {
+        "id": "c4hin-ch2-b2",
+        "chapterId": "c4-hin-ch2",
+        "lessonId": "c4-hin-ch2-l1",
+        "question": "বশিষ্ঠ মুনির জীবনাচরণ থেকে আমরা কী কী শিক্ষা পাই?",
+        "answer": "বশিষ্ঠ মুনি আক্রমণকারী বিশ্বামিত্রকে পরাজিত করেও ক্ষমা করে দিয়েছিলেন ও ব্রহ্মর্ষি হওয়ার আশীর্বাদ করেন। তাঁর জীবন থেকে আমরা ক্ষমাশীলতা, অহিংসা, ত্যাগ, হিংসা বর্জন ও সকল মানুষের কল্যাণ কামনার শিক্ষা পাই।",
+        "marks": 6
+      },
+      {
+        "id": "c4hin-ch2-b3",
+        "chapterId": "c4-hin-ch2",
+        "lessonId": "c4-hin-ch2-l2",
+        "question": "শ্রীচৈতন্যদেবের জীবনাদর্শ থেকে পাঁচটি শিক্ষণীয় বিষয় উল্লেখ করো।",
+        "answer": "১. জ্ঞানের প্রতিটি বিষয়ে পাণ্ডিত্য অর্জন। ২. পড়ালেখায় নিষ্ঠাবান হওয়া। ৩. মানুষে মানুষে ভেদাভেদ না করা। ৪. প্রেমভক্তি দিয়ে সকলকে আপন করে নেওয়া। ৫. ভগবানের প্রতি বিশ্বাস ও ভালোবাসা স্থাপন করা।",
+        "marks": 6
+      },
+      {
+        "id": "c4hin-ch2-b4",
+        "chapterId": "c4-hin-ch2",
+        "lessonId": "c4-hin-ch2-l2",
+        "question": "রাণী রাসমণির দুইটি জনহিতকর কাজ ও জীবনাদর্শের শিক্ষা লেখো।",
+        "answer": "রাণী রাসমণি দক্ষিণেশ্বর কালীমন্দির ও পুরীর রাস্তা নির্মাণ-সংস্কার করেন এবং গঙ্গার ইজারা নিয়ে জেলেদের ইংরেজদের জলকর থেকে মুক্ত করেন। তাঁর জীবনী থেকে গুরুভক্তি, সর্বজীবে সমদর্শিতা, পরধর্মের প্রতি শ্রদ্ধা ও মানবসেবার শিক্ষা পাই।",
         "marks": 6
       },
       {
         "id": "c4hin-ch3-b1",
         "chapterId": "c4-hin-ch3",
-        "question": "শারদীয় দুর্গাপূজার ধর্মীয় অনুষ্ঠান ও সমাজে এর সাম্প্রদায়িক সম্প্রীতির তাৎপর্য লেখো।",
-        "answer": "মহালয়া দিয়ে সূচনা হয়ে ষষ্ঠী থেকে দশমী পর্যন্ত দুর্গাপূজা উদযাপিত হয়। পুষ্পাঞ্জলি, আরতি ও প্রসাদ বিতরণের মধ্য দিয়ে দেবীর আরাধনা চলে। বিজয়া দশমীতে প্রতিমা বিসর্জনের মাধ্যমে উৎসব শেষ হয়। দুর্গাপূজা কেবল ধর্মীয় আচার নয়, এটি এক মহামিলন মেলা। সকল ধর্মের ও বর্ণের মানুষ পূজামণ্ডপে একত্র হয়ে আনন্দ ভাগাভাগি করে, যা জাতীয় ঐক্য ও ভ্রাতৃত্বকে সুদৃঢ় করে।",
+        "lessonId": "c4-hin-ch3-l1",
+        "question": "দধীচি মুনি কীভাবে আত্মত্যাগ করেছিলেন ও বৃত্রাসুর কীভাবে স্বর্গের রাজা হয়েছিল?",
+        "answer": "শিবের বরে অজেয় বৃত্রাসুর স্বর্গরাজ ইন্দ্রকে হারিয়ে স্বর্গ দখল করে। তখন দেবতাদের প্রার্থনায় দধীচি মুনি জগতের মঙ্গলের জন্য স্বেচ্ছায় দেহত্যাগ করে বৃত্রাসুর বধের বজ্র-অস্ত্র তৈরির নিমিত্ত নিজের অস্থি দান করেন।",
+        "marks": 6
+      },
+      {
+        "id": "c4hin-ch3-b2",
+        "chapterId": "c4-hin-ch3",
+        "lessonId": "c4-hin-ch3-l1",
+        "question": "যুধিষ্ঠির দুর্যোধনকে রক্ষা করতে তাঁর চার ভাইকে আদেশ দিলেন কেন এবং এরপর দুর্যোধন কী করলেন?",
+        "answer": "গন্ধর্বরাজ চিত্ররথ কৌরবদের বন্দী করলে ভীম ও অর্জুন খুশি হলেও যুধিষ্ঠির বলেন—কৌরবরা তাঁদের জ্ঞাতিভাই, তাই বিপদে তাঁদের রক্ষা করা পাণ্ডবদের কর্তব্য। উদ্ধার পাওয়ার পর যুধিষ্ঠিরের মহানুভবতায় দুর্যোধন ক্ষমা চান।",
+        "marks": 6
+      },
+      {
+        "id": "c4hin-ch3-b3",
+        "chapterId": "c4-hin-ch3",
+        "lessonId": "c4-hin-ch3-l2",
+        "question": "শিকাগো বিশ্বধর্ম মহাসভায় স্বামী বিবেকানন্দের বক্তব্য এবং বিদ্যালয়ে পরমতসহিষ্ণুতার অনুশীলন বর্ণনা করো।",
+        "answer": "১৮৯৩ খ্রিষ্টাব্দে শিকাগোতে বিবেকানন্দ বলেন, সব ধর্মই সত্য এবং সহ্য করার পাশাপাশি সকল ধর্মকে সত্য বলে বিশ্বাস করা উচিত। আমরা বিদ্যালয়ে বাগান করা, অনুষ্ঠান ও দলগত আলোচনায় সবার মত শুনে পরমতসহিষ্ণুতা অনুশীলন করতে পারি।",
+        "marks": 6
+      },
+      {
+        "id": "c4hin-ch3-b4",
+        "chapterId": "c4-hin-ch3",
+        "lessonId": "c4-hin-ch3-l2",
+        "question": "সবিতা কেন পঙ্গু হয়ে যায় এবং বিশেষ চাহিদাসম্পন্ন শিশুদের সাথে আমরা কেমন আচরণ করব?",
+        "answer": "দরিদ্র পরিবারে চিকিৎসার অভাবে পোলিও আক্রান্ত হয়ে সবিতা পঙ্গু হয়ে যায়। আমরা বিশেষ চাহিদাসম্পন্ন শিশুদের ভালোবাসব, হুইলচেয়ার ও শ্রেণিকক্ষে সাহায্য করব এবং খেলাধুলা ও অনুষ্ঠানে তাদের নিয়ে অংশগ্রহণ করব।",
         "marks": 6
       },
       {
         "id": "c4hin-ch4-b1",
         "chapterId": "c4-hin-ch4",
-        "question": "দৈনন্দিন জীবনে অহিংসা, সত্যবাদিতা ও পরোপকারের গুরুত্ব ৫টি বাক্যে লেখো।",
-        "answer": "১. সত্যবাদিতা মানুষকে নির্ভীক ও সমাজে সম্মানিত করে তোলে। ২. অহিংসা চর্চা পারিবারিক ও সামাজিক জীবনে স্থায়ী শান্তি রক্ষা করে। ৩. বিপদে মানুষের পাশে দাঁড়ালে পারস্পরিক শ্রদ্ধা ও সম্প্রীতি বৃদ্ধি পায়। ৪. জীবে দয়া প্রদর্শন মানুষের হৃদয়কে পবিত্র ও উদার করে। ৫. ভালো কাজের মাধ্যমে আত্মতৃপ্তি পাওয়া যায় এবং ঈশ্বরের আশীর্বাদ লাভ ঘটে।",
+        "lessonId": "c4-hin-ch4-l1",
+        "question": "ধর্মগ্রন্থ কাকে বলে? সামবেদ ও উপনিষদ সম্পর্কে লেখো।",
+        "answer": "ধর্মের বাণীকে ধারণ করে এমন গ্রন্থই ধর্মগ্রন্থ (যেমন—বেদ, উপনিষদ, পুরাণ, রামায়ণ, মহাভারত, গীতা ও চণ্ডী)। সামবেদ ১৮০১টি গানের উপযোগী মন্ত্রে গ্রন্থিত এবং উপনিষদ বেদের জ্ঞানকাণ্ড, যার আলোচ্য বিষয় পরমব্রহ্ম (যেমন—ঈশ, কেন, কঠ, প্রশ্ন, মুণ্ডক)।",
+        "marks": 6
+      },
+      {
+        "id": "c4hin-ch4-b2",
+        "chapterId": "c4-hin-ch4",
+        "lessonId": "c4-hin-ch4-l1",
+        "question": "ব্রহ্মা সম্পর্কে পাঁচটি বাক্য এবং কীভাবে পূজা করা হয় তা লেখো।",
+        "answer": "ব্রহ্মা সৃষ্টির দেবতা; তাঁর চার মুখ, চার হাত (বেদ, জপমালা, শ্বেতপদ্ম, কমণ্ডলু), বাহন রাজহংস ও প্রিয় লাল ফুল। পূজার সময় পবিত্র চিত্তে ফুল, তুলসীপাতা, বেলপাতা ও চন্দন দিয়ে পুষ্পাঞ্জলি, নৈবেদ্য, আরতি ও প্রণাম করতে হয়।",
+        "marks": 6
+      },
+      {
+        "id": "c4hin-ch4-b3",
+        "chapterId": "c4-hin-ch4",
+        "lessonId": "c4-hin-ch4-l2",
+        "question": "যোগের আটটি অঙ্গের নাম লেখো এবং পদ্মাসন ও সর্বাঙ্গাসনের উপকারিতা বর্ণনা করো।",
+        "answer": "যোগের আট অঙ্গ: যম, নিয়ম, আসন, প্রাণায়াম, প্রত্যাহার, ধারণা, ধ্যান ও সমাধি। পদ্মাসন অনিদ্রা দূর ও মনোযোগ বাড়ায় এবং সর্বাঙ্গাসন থাইরয়েড-যকৃৎ-টনসিল সতেজ রাখে ও কোষ্ঠকাঠিন্য দূর করে।",
+        "marks": 6
+      },
+      {
+        "id": "c4hin-ch4-b4",
+        "chapterId": "c4-hin-ch4",
+        "lessonId": "c4-hin-ch4-l3",
+        "question": "ঢাকেশ্বরী মন্দির ও চন্দ্রনাথধাম তীর্থক্ষেত্র সম্পর্কে বর্ণনা দাও।",
+        "answer": "দ্বাদশ শতকে বল্লাল সেন নির্মিত ঢাকেশ্বরী মন্দির বাংলাদেশের জাতীয় মন্দির (দশভুজা দুর্গার বিগ্রহ)। চট্টগ্রাম জেলার সীতাকুণ্ডে চন্দ্রনাথ পাহাড়ের চূড়ায় অবস্থিত শিবমন্দিরই চন্দ্রনাথধাম, যেখানে শিবচতুর্দশী মেলা বসে।",
+        "marks": 6
+      },
+      {
+        "id": "c4hin-ch4-b5",
+        "chapterId": "c4-hin-ch4",
+        "lessonId": "c4-hin-ch4-l3",
+        "question": "সম্প্রীতি সম্পর্কে হিন্দুধর্মের তিনজন মহামানবের বাণী ও ধর্মের প্রভাব লেখো।",
+        "answer": "শ্রীরামকৃষ্ণ: ‘যত মত, তত পথ’; বিবেকানন্দ: ‘বিবাদ নয়, সহায়তা... সমন্বয় ও শান্তি’; হরিচাঁদ ঠাকুর: ‘সকল ধর্মের প্রতি উদার থাকবে’। ধর্ম মানুষকে ন্যায়-কল্যাণের পথে নিয়ে যায় ও শান্তিপূর্ণ সহাবস্থান শেখায়।",
         "marks": 6
       },
       {
         "id": "c4hin-ch5-b1",
         "chapterId": "c4-hin-ch5",
-        "question": "শ্রীরামকৃষ্ণ পরমহংসদেবের 'যত মত, তত পথ' বাণীর গভীর অর্থ ও আধুনিক সমাজে এর প্রয়োজনীয়তা আলোচনা করো।",
-        "answer": "শ্রীরামকৃষ্ণ পরমহংসদেব উপলব্ধি করেছিলেন যে নদী যেমন বিভিন্ন দিক থেকে এসে সাগরে মেশে, তেমনি পৃথিবীর সকল ধর্মমতই এক পরম ঈশ্বরের কাছে পৌঁছানোর ভিন্ন ভিন্ন পথ। কোনো ধর্মকেই ছোট বা হীন মনে করা উচিত নয়। বর্তমান সমাজে তাঁর এই শিক্ষা অত্যন্ত প্রাসঙ্গিক; কারণ পারস্পরিক শ্রদ্ধা ও ধর্মসহিষ্ণুতা বজায় থাকলে ধর্ম নিয়ে সংঘাত বন্ধ হবে এবং বিশ্বে শান্তি প্রতিষ্ঠিত হবে।",
+        "lessonId": "c4-hin-ch5-l1",
+        "question": "“মানুষ প্রকৃতির উপর নির্ভরশীল” এবং একটি প্রাকৃতিক বনভূমি সংরক্ষণের উপায় লেখো।",
+        "answer": "মাটি, জল, বায়ু, আলো এবং গাছপালা ও পশুপাখি থেকে প্রাপ্ত খাদ্যের জন্য মানুষ প্রকৃতির ওপর নির্ভরশীল। অকারণে বন ধ্বংস না করে, গাছ লাগিয়ে ও পশুপাখির যত্ন নিয়ে বনভূমি সংরক্ষণ করা যায়।",
         "marks": 6
-      }
-    ],
-    "matching": [
-      {
-        "id": "c4hin-mat1",
-        "chapterId": "c4-hin-ch2",
-        "left": [
-          "(ক) দেবী দুর্গা",
-          "(খ) দেবী সরস্বতী",
-          "(গ) দেবী লক্ষ্মী",
-          "(ঘ) দেবতা গণেশ",
-          "(ঙ) ভগবান শ্রীকৃষ্ণ"
-        ],
-        "right": [
-          "(i) সম্পদ ও সৌভাগ্যের দেবী",
-          "(ii) গীতার বাণীর প্রবক্তা ও ধর্মরক্ষক",
-          "(iii) দশভুজা মহাশক্তির প্রতীক",
-          "(iv) বিদ্যার ও জ্ঞানের দেবী",
-          "(v) সিদ্ধিদাতা ও বিঘ্ননাশক দেবতা"
-        ],
-        "marks": 5,
-        "answers": [
-          "(ক) দেবী দুর্গা — (iii) দশভুজা মহাশক্তির প্রতীক",
-          "(খ) দেবী সরস্বতী — (iv) বিদ্যার ও জ্ঞানের দেবী",
-          "(গ) দেবী লক্ষ্মী — (i) সম্পদ ও সৌভাগ্যের দেবী",
-          "(ঘ) দেবতা গণেশ — (v) সিদ্ধিদাতা ও বিঘ্ননাশক দেবতা",
-          "(ঙ) ভগবান শ্রীকৃষ্ণ — (ii) গীতার বাণীর প্রবক্তা ও ধর্মরক্ষক"
-        ]
       },
       {
-        "id": "c4hin-mat2",
+        "id": "c4hin-ch5-b2",
         "chapterId": "c4-hin-ch5",
-        "left": [
-          "(ক) শ্রীচৈতন্য মহাপ্রভু",
-          "(খ) শ্রীরামকৃষ্ণ",
-          "(গ) ভক্ত হনুমান",
-          "(ঘ) ভক্ত প্রহ্লাদ",
-          "(ঙ) স্বামী বিবেকানন্দ"
-        ],
-        "right": [
-          "(i) যত মত তত পথ প্রচারক",
-          "(ii) অবিচল সত্যের প্রতীক",
-          "(iii) জীবে প্রেম ও মানবসেবার আদর্শ",
-          "(iv) প্রেম ও সংকীর্তন ধর্ম প্রচারক",
-          "(v) শ্রীরামের পরম সেবক"
-        ],
-        "marks": 5,
-        "answers": [
-          "(ক) শ্রীচৈতন্য মহাপ্রভু — (iv) প্রেম ও সংকীর্তন ধর্ম প্রচারক",
-          "(খ) শ্রীরামকৃষ্ণ — (i) যত মত তত পথ প্রচারক",
-          "(গ) ভক্ত হনুমান — (v) শ্রীরামের পরম সেবক",
-          "(ঘ) ভক্ত প্রহ্লাদ — (ii) অবিচল সত্যের প্রতীক",
-          "(ঙ) স্বামী বিবেকানন্দ — (iii) জীবে প্রেম ও মানবসেবার আদর্শ"
-        ]
+        "lessonId": "c4-hin-ch5-l1",
+        "question": "“জীবসেবা ধর্মের অঙ্গ”—চৈতন্যচরিতামৃত গ্রন্থের কবিতাংশসহ ব্যাখ্যা করো।",
+        "answer": "ঈশ্বর আত্মারূপে সব জীবে আছেন, তাই জীবের সেবা মানেই ঈশ্বরসেবা। চৈতন্যচরিতামৃতে বলা হয়েছে— “জীবে দয়া নামে রুচি বৈষ্ণব সেবন / ইহা হতে ধর্ম আর নাহি সনাতন।”",
+        "marks": 6
+      },
+      {
+        "id": "c4hin-ch5-b3",
+        "chapterId": "c4-hin-ch5",
+        "lessonId": "c4-hin-ch5-l2",
+        "question": "দেশ আমাদের কাছে কেন মায়ের মতো এবং কার্তবীর্যার্জুনের দেশপ্রেমের কাহিনি লেখো।",
+        "answer": "মা যেমন সন্তানকে লালন করেন, দেশও মাটি-জল-আলো-বাতাস দিয়ে বাঁচিয়ে রাখে। রাবণ রাজ্য আক্রমণ করলে কার্তবীর্যার্জুন সৈন্যদের স্বাধীনতা রক্ষায় প্রাণপণ যুদ্ধের প্রেরণা দিয়ে রাবণকে পরাজিত করে দেশপ্রেমের আদর্শ দেখান।",
+        "marks": 6
       }
     ],
     "classification": [
       {
-        "id": "c4hin-cls1",
+        "id": "c4hin-cla1",
         "chapterId": "c4-hin-ch4",
-        "title": "নিচের বিষয়গুলো ধর্মগ্রন্থ ও ধর্মীয় উৎসব অনুযায়ী ভাগ করো: বেদ, দুর্গাপূজা, শ্রীমদ্ভগবদ্গীতা, সরস্বতী পূজা।",
+        "lessonId": "c4-hin-ch4-l1",
+        "title": "বিষয়গুলোকে হিন্দুধর্মগ্রন্থ ও দেব-দেবী-পার্বণ অনুযায়ী আলাদা করো: বেদ, উপনিষদ, দুর্গাপূজা, ব্রহ্মা, সামবেদ, জন্মাষ্টমী",
         "items": [
           "বেদ",
-          "শ্রীমদ্ভগবদ্গীতা",
+          "উপনিষদ",
+          "সামবেদ",
           "দুর্গাপূজা",
-          "সরস্বতী পূজা"
+          "ব্রহ্মা",
+          "জন্মাষ্টমী"
         ],
         "columns": [
           {
-            "name": "ধর্মগ্রন্থ",
+            "name": "হিন্দুধর্মগ্রন্থ",
             "items": [
               "বেদ",
-              "শ্রীমদ্ভগবদ্গীতা"
+              "উপনিষদ",
+              "সামবেদ"
             ]
           },
           {
-            "name": "ধর্মীয় উৎসব/পূজা",
+            "name": "দেব-দেবী ও পূজা-পার্বণ",
             "items": [
               "দুর্গাপূজা",
-              "সরস্বতী পূজা"
+              "ব্রহ্মা",
+              "জন্মাষ্টমী"
             ]
           }
         ],
-        "marks": 3
+        "marks": 4
       },
       {
-        "id": "c4hin-cls2",
+        "id": "c4hin-cla2",
         "chapterId": "c4-hin-ch3",
-        "title": "সৎ গুণ ও অসৎ প্রবণতা আলাদা করো: ক্ষমা, অহিংসা, লোভ, পরনিন্দা।",
+        "lessonId": "c4-hin-ch3-l1",
+        "title": "নিচের গুণ ও প্রবণতাগুলোকে নৈতিক গুণ ও অসৎ প্রবণতায় ভাগ করো: ত্যাগ, উদারতা, পরমতসহিষ্ণুতা, হিংসা, লোভ, স্বার্থপরতা",
         "items": [
-          "ক্ষমা",
-          "অহিংসা",
+          "ত্যাগ",
+          "উদারতা",
+          "পরমতসহিষ্ণুতা",
+          "হিংসা",
           "লোভ",
-          "পরনিন্দা"
+          "স্বার্থপরতা"
         ],
         "columns": [
           {
-            "name": "সৎ ও নৈতিক গুণ",
+            "name": "নৈতিক ও মানবিক গুণ",
             "items": [
-              "ক্ষমা",
-              "অহিংসা"
+              "ত্যাগ",
+              "উদারতা",
+              "পরমতসহিষ্ণুতা"
             ]
           },
           {
-            "name": "বর্জনীয় দোষ",
+            "name": "অসৎ প্রবণতা",
             "items": [
+              "হিংসা",
               "লোভ",
-              "পরনিন্দা"
+              "স্বার্থপরতা"
             ]
           }
         ],
-        "marks": 3
+        "marks": 4
       }
     ],
     "differences": [
       {
         "id": "c4hin-dif1",
-        "chapterId": "c4-hin-ch1",
-        "itemA": "স্রষ্টা (ঈশ্বর)",
-        "itemB": "সৃষ্টি (জীব ও প্রকৃতি)",
+        "chapterId": "c4-hin-ch4",
+        "lessonId": "c4-hin-ch4-l1",
+        "itemA": "অভ্যন্তরীণ শুচিতা",
+        "itemB": "বাহ্যিক শুচিতা",
         "points": [
           {
-            "aspect": "মূল বৈশিষ্ট্য",
-            "valA": "স্রষ্টা অনাদি, অনন্ত ও সর্বশক্তিমান পরমাত্মা।",
-            "valB": "সৃষ্টি হলো ঈশ্বর কর্তৃক সৃষ্ট মানুষ, প্রাণী, গাছপালা ও মহাবিশ্ব।"
+            "aspect": "পবিত্রতার ধরন",
+            "valA": "মনের পবিত্রতা—হিংসা, লোভ, ক্রোধ ত্যাগ করে পবিত্র ও নির্মল চিত্ত রাখা।",
+            "valB": "দেহ, পোশাক-পরিচ্ছদ ও পরিবেশের পরিচ্ছন্নতা বজায় রাখা (যেমন—স্নান ও পরিষ্কার কাপড় পরা)।"
+          }
+        ],
+        "marks": 3
+      },
+      {
+        "id": "c4hin-dif2",
+        "chapterId": "c4-hin-ch1",
+        "lessonId": "c4-hin-ch1-l2",
+        "itemA": "সাকার উপাসনা",
+        "itemB": "নিরাকার উপাসনা",
+        "points": [
+          {
+            "aspect": "উপাসনার মাধ্যম",
+            "valA": "শিব, দুর্গা, লক্ষ্মী, সরস্বতী প্রভৃতি প্রতিমা বা প্রতীকের সামনে বসে পূজা ও যজ্ঞ করা।",
+            "valB": "কোনো প্রতিমা ছাড়া কেবল ধ্যান, জপ ও গুণকীর্তনের মাধ্যমে ব্রহ্মের উপাসনা করা।"
           }
         ],
         "marks": 3
@@ -111159,594 +113575,1957 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
   "class-5-hindu": {
     "mcq": [
       {
-        "id": "c5-hin-m1",
+        "id": "c5hin-ch1-m1",
         "chapterId": "c5-hin-ch1",
-        "question": "সনাতন ধর্মে ঈশ্বর ও জীবাত্মার মধ্যকার সম্পর্ক কী?",
+        "lessonId": "c5-hin-ch1-l1",
+        "question": "ভোরবেলা পৃথিবীতে নয়ন ভোলানো কী দেখা যায়?",
         "options": [
-          "জীবের মধ্যে ঈশ্বর আত্মা রূপে অধিষ্ঠিত",
-          "উভয়ে সম্পূর্ণ ভিন্ন",
-          "জীবের কোনো আত্মা নেই",
-          "ঈশ্বর কেবল স্বর্গে থাকেন"
+          "লোহিত বর্ণ",
+          "শ্বেত বর্ণ",
+          "কৃষ্ণ বর্ণ",
+          "পীত বর্ণ"
         ],
-        "answer": "জীবের মধ্যে ঈশ্বর আত্মা রূপে অধিষ্ঠিত",
+        "answer": "লোহিত বর্ণ",
         "marks": 1
       },
       {
-        "id": "c5-hin-m2",
+        "id": "c5hin-ch1-m2",
         "chapterId": "c5-hin-ch1",
-        "question": "জীবের কৃত কর্ম অনুযায়ী পুনর্জন্ম লাভকে কী বলা হয়?",
+        "lessonId": "c5-hin-ch1-l1",
+        "question": "‘সত্য সুন্দর’ কথাটি দিয়ে কাকে বোঝানো হয়েছে?",
         "options": [
-          "জন্মান্তরবাদ ও কর্মফলবাদ",
-          "মায়া",
-          "মোক্ষ",
-          "লয়"
+          "অবতার",
+          "ঈশ্বর",
+          "প্রকৃতি",
+          "মানুষ"
         ],
-        "answer": "জন্মান্তরবাদ ও কর্মফলবাদ",
+        "answer": "ঈশ্বর",
         "marks": 1
       },
       {
-        "id": "c5-hin-m3",
+        "id": "c5hin-ch1-m3",
+        "chapterId": "c5-hin-ch1",
+        "lessonId": "c5-hin-ch1-l1",
+        "question": "মুনি-ঋষিরা নিরাকার ঈশ্বরের কী নাম দিয়েছেন?",
+        "options": [
+          "আত্মা",
+          "ব্রহ্ম",
+          "মহেশ্বর",
+          "স্রষ্টা"
+        ],
+        "answer": "ব্রহ্ম",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch1-m4",
+        "chapterId": "c5-hin-ch1",
+        "lessonId": "c5-hin-ch1-l1",
+        "question": "‘সনাতন’ শব্দের অর্থ কী?",
+        "options": [
+          "ক্ষণস্থায়ী",
+          "পরিবর্তনীয়",
+          "চিরন্তন",
+          "অপরিবর্তনীয়"
+        ],
+        "answer": "চিরন্তন",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch1-m5",
+        "chapterId": "c5-hin-ch1",
+        "lessonId": "c5-hin-ch1-l1",
+        "question": "পুত্রশোকে কে আকুল হয়েছিলেন?",
+        "options": [
+          "দ্রৌপদী",
+          "গান্ধারী",
+          "কুন্তী",
+          "মাদ্রী"
+        ],
+        "answer": "গান্ধারী",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch1-m6",
+        "chapterId": "c5-hin-ch1",
+        "lessonId": "c5-hin-ch1-l1",
+        "question": "কুরুক্ষেত্রের যুদ্ধে গান্ধারীর কত পুত্রের মৃত্যু হয়?",
+        "options": [
+          "পাঁচ",
+          "দশ",
+          "পঞ্চাশ",
+          "শত"
+        ],
+        "answer": "শত",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch1-m7",
+        "chapterId": "c5-hin-ch1",
+        "lessonId": "c5-hin-ch1-l1",
+        "question": "শাস্ত্রমতে, আমাদের প্রত্যেকের মধ্যে কী আছে?",
+        "options": [
+          "মন",
+          "বুদ্ধি",
+          "পরমাত্মা",
+          "আত্মা"
+        ],
+        "answer": "আত্মা",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch1-m8",
+        "chapterId": "c5-hin-ch1",
+        "lessonId": "c5-hin-ch1-l2",
+        "question": "ধর্মীয় নিয়মনীতি না মানলে ধর্মের মধ্যে, সমাজের মধ্যে কী দেখা দেয়?",
+        "options": [
+          "শৃঙ্খলা",
+          "বিশৃঙ্খলা",
+          "ঝগড়া-ঝাঁটি",
+          "সংঘাত"
+        ],
+        "answer": "বিশৃঙ্খলা",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch1-m9",
+        "chapterId": "c5-hin-ch1",
+        "lessonId": "c5-hin-ch1-l2",
+        "question": "সায়ং বা সায়াহ্ন শব্দের অর্থ কী?",
+        "options": [
+          "সকাল",
+          "দুপুর",
+          "সন্ধ্যা",
+          "রাত্রি"
+        ],
+        "answer": "সন্ধ্যা",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch1-m10",
+        "chapterId": "c5-hin-ch1",
+        "lessonId": "c5-hin-ch1-l2",
+        "question": "শৃঙ্খলা ও নিয়মনীতি রক্ষার জন্য কী পালন করতে হয়?",
+        "options": [
+          "শাসন",
+          "অনুশাসন",
+          "আদেশ",
+          "উপদেশ"
+        ],
+        "answer": "অনুশাসন",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch1-m11",
+        "chapterId": "c5-hin-ch1",
+        "lessonId": "c5-hin-ch1-l2",
+        "question": "ঋগ্বেদের মধ্যে ‘মধু’ শব্দটি কয়টি অর্থে ব্যবহৃত হয়েছে?",
+        "options": [
+          "দুইটি অর্থে",
+          "তিনটি অর্থে",
+          "চারটি অর্থে",
+          "পাঁচটি অর্থে"
+        ],
+        "answer": "দুইটি অর্থে",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch1-m12",
+        "chapterId": "c5-hin-ch1",
+        "lessonId": "c5-hin-ch1-l2",
+        "question": "তিল থেকে কী পাওয়া যায়?",
+        "options": [
+          "ঘৃত",
+          "তৈল",
+          "চাল",
+          "মধু"
+        ],
+        "answer": "তৈল",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch2-m1",
         "chapterId": "c5-hin-ch2",
-        "question": "যখনই সমাজে ধর্মের গ্লানি ও অধর্মের বৃদ্ধি ঘটে, তখনই ভগবান কী করেন?",
+        "lessonId": "c5-hin-ch2-l1",
+        "question": "কলিযুগে কোন কোন অবতার অবতীর্ণ হয়েছিলেন?",
         "options": [
-          "অবতার রূপে আবির্ভূত হন",
-          "জগৎ ধ্বংস করেন",
-          "নীরব থাকেন",
-          "পলায়ন করেন"
+          "মৎস্য ও কূর্ম",
+          "নৃসিংহ ও বামন",
+          "বুদ্ধ ও কল্কি",
+          "রাম ও বলরাম"
         ],
-        "answer": "অবতার রূপে আবির্ভূত হন",
+        "answer": "বুদ্ধ ও কল্কি",
         "marks": 1
       },
       {
-        "id": "c5-hin-m4",
+        "id": "c5hin-ch2-m2",
         "chapterId": "c5-hin-ch2",
-        "question": "ভগবান শ্রীকৃষ্ণের কোন অবতার রূপ কুরুক্ষেত্রের যুদ্ধে অর্জুনকে পথ দেখিয়েছিলেন?",
+        "lessonId": "c5-hin-ch2-l1",
+        "question": "পরশুরাম কোথায় চলে যান?",
         "options": [
-          "পূর্ণাবতার শ্রীকৃষ্ণ",
-          "মৎস্য অবতার",
-          "বরাহ অবতার",
-          "বামন অবতার"
+          "মহেন্দ্র পর্বতে",
+          "মন্থর পর্বতে",
+          "হিমালয় পর্বতে",
+          "মলয় পর্বতে"
         ],
-        "answer": "পূর্ণাবতার শ্রীকৃষ্ণ",
+        "answer": "মহেন্দ্র পর্বতে",
         "marks": 1
       },
       {
-        "id": "c5-hin-m5",
+        "id": "c5hin-ch2-m3",
+        "chapterId": "c5-hin-ch2",
+        "lessonId": "c5-hin-ch2-l1",
+        "question": "পরশুরামের পিতার নাম কী?",
+        "options": [
+          "জমদগ্নি",
+          "ঋচীক",
+          "নৃসিংহ",
+          "দধীচি"
+        ],
+        "answer": "জমদগ্নি",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch2-m4",
+        "chapterId": "c5-hin-ch2",
+        "lessonId": "c5-hin-ch2-l1",
+        "question": "লক্ষ্মণের স্ত্রীর নাম কী?",
+        "options": [
+          "মাণ্ডবী",
+          "ঊর্মিলা",
+          "শ্রুতকীর্তি",
+          "সীতা"
+        ],
+        "answer": "ঊর্মিলা",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch2-m5",
+        "chapterId": "c5-hin-ch2",
+        "lessonId": "c5-hin-ch2-l1",
+        "question": "কে কৈকেয়ীকে কুপরামর্শ দিয়েছিলেন?",
+        "options": [
+          "মন্থরা",
+          "মাণ্ডবী",
+          "মালতী",
+          "মণিকা"
+        ],
+        "answer": "মন্থরা",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch2-m6",
+        "chapterId": "c5-hin-ch2",
+        "lessonId": "c5-hin-ch2-l1",
+        "question": "রাবণ লঙ্কার রাজা হন কোন যুগে?",
+        "options": [
+          "কলিযুগে",
+          "ত্রেতা যুগে",
+          "দ্বাপর যুগে",
+          "সত্য যুগে"
+        ],
+        "answer": "ত্রেতা যুগে",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch2-m7",
+        "chapterId": "c5-hin-ch2",
+        "lessonId": "c5-hin-ch2-l2",
+        "question": "কার কাছে নরেন্দ্রনাথের হাতেখড়ি হয়?",
+        "options": [
+          "বাবা",
+          "মা",
+          "ভাই",
+          "পণ্ডিত"
+        ],
+        "answer": "মা",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch2-m8",
+        "chapterId": "c5-hin-ch2",
+        "lessonId": "c5-hin-ch2-l2",
+        "question": "“ওঠো, জাগো এবং লক্ষ্যে না পৌঁছানো পর্যন্ত থেমো না।”—বাণীটি কার?",
+        "options": [
+          "ভগিনী নিবেদিতা",
+          "ঈশ্বরচন্দ্র বিদ্যাসাগর",
+          "স্বামী বিবেকানন্দ",
+          "রামকৃষ্ণ পরমহংসদেব"
+        ],
+        "answer": "স্বামী বিবেকানন্দ",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch2-m9",
+        "chapterId": "c5-hin-ch2",
+        "lessonId": "c5-hin-ch2-l2",
+        "question": "কত সালে স্বামী বিবেকানন্দ মারা যান?",
+        "options": [
+          "১৯০২",
+          "১৯০৫",
+          "১৯০৩",
+          "১৯০৬"
+        ],
+        "answer": "১৯০২",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch2-m10",
+        "chapterId": "c5-hin-ch2",
+        "lessonId": "c5-hin-ch2-l2",
+        "question": "হরিচাঁদ ঠাকুর কোন সম্প্রদায়ের প্রধান আচার্য ছিলেন?",
+        "options": [
+          "বৈষ্ণব",
+          "শৈব",
+          "জৈন",
+          "মতুয়া"
+        ],
+        "answer": "মতুয়া",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch2-m11",
+        "chapterId": "c5-hin-ch2",
+        "lessonId": "c5-hin-ch2-l2",
+        "question": "হরিচাঁদ ঠাকুর কত সালে পরলোকগমন করেন?",
+        "options": [
+          "১৮৬০",
+          "১৮৭৮",
+          "১৮৮০",
+          "১৯৯২"
+        ],
+        "answer": "১৮৭৮",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch3-m1",
         "chapterId": "c5-hin-ch3",
-        "question": "অন্যের দুঃখ-কষ্টকে নিজের হৃদয়ে উপলব্ধি করে পাশে দাঁড়ানোকে কী বলে?",
+        "lessonId": "c5-hin-ch3-l1",
+        "question": "সহমর্মিতা হলো—",
         "options": [
+          "দক্ষতা",
+          "নৈতিক গুণ",
+          "সততা",
+          "সাধারণ আচরণ"
+        ],
+        "answer": "নৈতিক গুণ",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch3-m2",
+        "chapterId": "c5-hin-ch3",
+        "lessonId": "c5-hin-ch3-l1",
+        "question": "জয় কাকে সেবা যত্ন করত?",
+        "options": [
+          "বোনকে",
+          "ভাইকে",
+          "বন্ধুকে",
+          "ঠাকুরমাকে"
+        ],
+        "answer": "ঠাকুরমাকে",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch3-m3",
+        "chapterId": "c5-hin-ch3",
+        "lessonId": "c5-hin-ch3-l1",
+        "question": "সমাজের মানুষের দুঃখ-কষ্টে সমব্যথী হওয়াই—",
+        "options": [
+          "সততা",
           "সহমর্মিতা",
-          "উদাসীনতা",
-          "হিংসা",
-          "ক্রোধ"
+          "স্বদেশপ্রেম",
+          "উদারতা"
         ],
         "answer": "সহমর্মিতা",
         "marks": 1
       },
       {
-        "id": "c5-hin-m6",
+        "id": "c5hin-ch3-m4",
         "chapterId": "c5-hin-ch3",
-        "question": "উত্তম চরিত্র ও সুন্দর ব্যবহারের অনুশীলনকে সনাতন ধর্মে কী বলে?",
+        "lessonId": "c5-hin-ch3-l1",
+        "question": "জয় পথে কাকে সাহায্য করেছিল?",
         "options": [
+          "বৃদ্ধা",
+          "সহপাঠী",
+          "কৃষক",
+          "জেলে"
+        ],
+        "answer": "বৃদ্ধা",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch3-m5",
+        "chapterId": "c5-hin-ch3",
+        "lessonId": "c5-hin-ch3-l1",
+        "question": "বেঁচে থাকার জন্য আমাদের কী প্রয়োজন?",
+        "options": [
+          "একা থাকা",
+          "অন্যকে এড়িয়ে চলা",
+          "অন্যের সহযোগিতা",
+          "অন্যের কাজে বাধা দেওয়া"
+        ],
+        "answer": "অন্যের সহযোগিতা",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch3-m6",
+        "chapterId": "c5-hin-ch3",
+        "lessonId": "c5-hin-ch3-l1",
+        "question": "আমাদের রোগ-ব্যাধি থেকে সুস্থ হওয়ার জন্য কার সাহায্য নিতে হয়?",
+        "options": [
+          "ডাক্তার",
+          "সমাজসেবক",
+          "ইঞ্জিনিয়ার",
+          "কৃষক"
+        ],
+        "answer": "ডাক্তার",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch3-m7",
+        "chapterId": "c5-hin-ch3",
+        "lessonId": "c5-hin-ch3-l1",
+        "question": "অযোধ্যার রাজা কে ছিলেন?",
+        "options": [
+          "বিশ্বামিত্র",
+          "দশরথ",
+          "লক্ষ্মণ",
+          "রাম"
+        ],
+        "answer": "দশরথ",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch3-m8",
+        "chapterId": "c5-hin-ch3",
+        "lessonId": "c5-hin-ch3-l1",
+        "question": "কাদের সহযোগিতায় বিশ্বামিত্র নির্বিঘ্নে যজ্ঞ সম্পন্ন করলেন?",
+        "options": [
+          "ভরত-শত্রুঘ্ন",
+          "দুর্যোধন-দুঃশাসন",
+          "রাম-লক্ষ্মণ",
+          "অর্জুন-ভীম"
+        ],
+        "answer": "রাম-লক্ষ্মণ",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch3-m9",
+        "chapterId": "c5-hin-ch3",
+        "lessonId": "c5-hin-ch3-l2",
+        "question": "সদাচারী ব্যক্তিকে সবাই—",
+        "options": [
+          "ভয় পায়",
+          "এড়িয়ে চলে",
+          "দূরে রাখে",
+          "ভালোবাসে"
+        ],
+        "answer": "ভালোবাসে",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch3-m10",
+        "chapterId": "c5-hin-ch3",
+        "lessonId": "c5-hin-ch3-l2",
+        "question": "যে কাজে ভালো আচরণ ও স্বভাব-চরিত্রের প্রকাশ পায় তাকে কী বলে?",
+        "options": [
+          "দেশপ্রেম",
+          "শ্রদ্ধাবোধ",
           "সদাচার",
-          "অনাচার",
-          "পাপাচার",
-          "অহংকার"
+          "সহাবস্থান"
         ],
         "answer": "সদাচার",
         "marks": 1
       },
       {
-        "id": "c5-hin-m7",
-        "chapterId": "c5-hin-ch4",
-        "question": "শ্রীমদ্ভগবদ্গীতায় কয়টি অধ্যায় রয়েছে?",
+        "id": "c5hin-ch3-m11",
+        "chapterId": "c5-hin-ch3",
+        "lessonId": "c5-hin-ch3-l2",
+        "question": "কুরুক্ষেত্রের যুদ্ধ কাদের মধ্যে হয়েছিল?",
         "options": [
+          "কৌরব ও পাণ্ডবদের মধ্যে",
+          "রাম ও রাবণের মধ্যে",
+          "দেবতা ও অসুরের মধ্যে",
+          "দশরথ ও বিশ্বামিত্রের মধ্যে"
+        ],
+        "answer": "কৌরব ও পাণ্ডবদের মধ্যে",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch3-m12",
+        "chapterId": "c5-hin-ch3",
+        "lessonId": "c5-hin-ch3-l2",
+        "question": "শিশুকাল থেকে যুধিষ্ঠির ছিলেন—",
+        "options": [
+          "ধার্মিক ও সত্যবাদী",
+          "জেদি ও একগুঁয়ে",
+          "চঞ্চল ও রাগী",
+          "অশান্ত ও কলহপ্রিয়"
+        ],
+        "answer": "ধার্মিক ও সত্যবাদী",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch4-m1",
+        "chapterId": "c5-hin-ch4",
+        "lessonId": "c5-hin-ch4-l1",
+        "question": "হিন্দুধর্মের প্রধান ধর্মগ্রন্থ কোনটি?",
+        "options": [
+          "মহাভারত",
+          "রামায়ণ",
+          "বেদ",
+          "শ্রীশ্রীচণ্ডী"
+        ],
+        "answer": "বেদ",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch4-m2",
+        "chapterId": "c5-hin-ch4",
+        "lessonId": "c5-hin-ch4-l1",
+        "question": "ভাগবত পুরাণে কোন রাজবংশের বিবরণ নেই?",
+        "options": [
+          "সূর্যবংশ",
+          "মৌর্যবংশ",
+          "চন্দ্রবংশ",
+          "যদুবংশ"
+        ],
+        "answer": "মৌর্যবংশ",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch4-m3",
+        "chapterId": "c5-hin-ch4",
+        "lessonId": "c5-hin-ch4-l1",
+        "question": "শ্রীমদ্ভাগবত পুরাণের অনুসারীদের কী বলা হয়?",
+        "options": [
+          "বৈষ্ণববাদী",
+          "শাক্তবাদী",
+          "সৌরবাদী",
+          "শৈববাদী"
+        ],
+        "answer": "বৈষ্ণববাদী",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch4-m4",
+        "chapterId": "c5-hin-ch4",
+        "lessonId": "c5-hin-ch4-l1",
+        "question": "শ্রীমদ্ভগবদ্গীতায় কয়টি অধ্যায় আছে?",
+        "options": [
+          "১৩টি",
+          "১৫টি",
           "১৮টি",
-          "১২টি",
-          "২৪টি",
-          "১৬টি"
+          "২০টি"
         ],
         "answer": "১৮টি",
         "marks": 1
       },
       {
-        "id": "c5-hin-m8",
+        "id": "c5hin-ch4-m5",
         "chapterId": "c5-hin-ch4",
-        "question": "চট্টগ্রামের সীতাকুণ্ডে অবস্থিত বিখ্যাত তীর্থক্ষেত্রের নাম কী?",
+        "lessonId": "c5-hin-ch4-l2",
+        "question": "বৈশ্বানর, হোতা ও পুরোহিত নামে কোন বৈদিক দেবতাকে ডাকা হয়?",
         "options": [
-          "চন্দ্রনাথ ধাম",
-          "ঢাকেশ্বরী",
-          "কন্তজীর মন্দির",
-          "আদিনাথ"
+          "ইন্দ্র",
+          "বরুণ",
+          "অগ্নি",
+          "যম"
         ],
-        "answer": "চন্দ্রনাথ ধাম",
+        "answer": "অগ্নি",
         "marks": 1
       },
       {
-        "id": "c5-hin-m9",
-        "chapterId": "c5-hin-ch5",
-        "question": "নিঃস্বার্থভাবে মানুষের কল্যাণ সাধন করাকে কোন সেবার মর্যাদা দেওয়া হয়েছে?",
-        "options": [
-          "নরনারায়ণ সেবা বা ঈশ্বর সেবা",
-          "লৌকিক কাজ",
-          "অর্থলিপ্সা",
-          "নামযশ"
-        ],
-        "answer": "নরনারায়ণ সেবা বা ঈশ্বর সেবা",
-        "marks": 1
-      },
-      {
-        "id": "c5-hin-m10",
-        "chapterId": "c5-hin-ch5",
-        "question": "দেশপ্রেমের সর্বোত্তম দৃষ্টান্ত কোনটি?",
-        "options": [
-          "দেশের স্বাধীনতা ও সার্বভৌমত্বে আত্মনিয়োগ",
-          "দেশ ছেড়ে যাওয়া",
-          "সম্পদ কুক্ষিগত করা",
-          "আইন অমান্য করা"
-        ],
-        "answer": "দেশের স্বাধীনতা ও সার্বভৌমত্বে আত্মনিয়োগ",
-        "marks": 1
-      },
-      {
-        "id": "c5hin-ex-m1",
-        "chapterId": "c5-hin-ch1",
-        "lessonId": "c5-hin-ch1-l1",
-        "question": "কর্ম অনুযায়ী ভালো ও মন্দ ফল ভোগ করাকে কী বলে?",
-        "options": [
-          "কর্মফল",
-          "অবতার",
-          "তীর্থ",
-          "যোগ"
-        ],
-        "answer": "কর্মফল",
-        "marks": 1
-      },
-      {
-        "id": "c5hin-ex-m2",
-        "chapterId": "c5-hin-ch2",
-        "lessonId": "c5-hin-ch2-l1",
-        "question": "ধর্ম সংস্থাপন ও দুষ্টের দমনের জন্য ভগবান পৃথিবীতে কী রূপে আসেন?",
-        "options": [
-          "অবতার",
-          "শিষ্য",
-          "সম্রাট",
-          "কবি"
-        ],
-        "answer": "অবতার",
-        "marks": 1
-      },
-      {
-        "id": "c5hin-ex-m3",
-        "chapterId": "c5-hin-ch3",
-        "lessonId": "c5-hin-ch3-l1",
-        "question": "পিতামাতা ও গুরুজনদের প্রতি শ্রদ্ধা প্রদর্শন ও ভদ্র ব্যবহার কোন গুণের অন্তর্গত?",
-        "options": [
-          "সদাচার",
-          "অহংকার",
-          "হিংসা",
-          "ক্রোধ"
-        ],
-        "answer": "সদাচার",
-        "marks": 1
-      },
-      {
-        "id": "c5hin-ex-m4",
+        "id": "c5hin-ch4-m6",
         "chapterId": "c5-hin-ch4",
-        "lessonId": "c5-hin-ch4-l1",
-        "question": "সনাতন ধর্মের প্রধান চারটি বেদের নাম কী?",
+        "lessonId": "c5-hin-ch4-l2",
+        "question": "অগ্নিদেবতা কোন লোকের অধিপতি?",
         "options": [
-          "ঋক, সাম, যজু ও অথর্ব",
-          "পুরাণ, গীতা, রামায়ণ, চণ্ডী",
-          "বিনয়, সূত্র, অভিধর্ম",
-          "ইসলাম ও ইতিহাস"
+          "পিতৃলোক",
+          "ভূলোক",
+          "দ্যুলোক",
+          "স্বর্গলোক"
         ],
-        "answer": "ঋক, সাম, যজু ও অথর্ব",
+        "answer": "পিতৃলোক",
         "marks": 1
       },
       {
-        "id": "c5hin-ex-m5",
+        "id": "c5hin-ch4-m7",
+        "chapterId": "c5-hin-ch4",
+        "lessonId": "c5-hin-ch4-l2",
+        "question": "মনসা দেবীর গলায় কী থাকে?",
+        "options": [
+          "রুদ্রাক্ষের মালা",
+          "সোনার হার",
+          "পেঁচানো সাপ",
+          "পদ্মমালা"
+        ],
+        "answer": "পেঁচানো সাপ",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch4-m8",
+        "chapterId": "c5-hin-ch4",
+        "lessonId": "c5-hin-ch4-l2",
+        "question": "আষাঢ় মাসের কৃষ্ণপক্ষের পঞ্চমী তিথিতে কোন পূজা অনুষ্ঠিত হয়?",
+        "options": [
+          "শীতলা",
+          "ভাদু",
+          "মনসা",
+          "বনবিবি"
+        ],
+        "answer": "মনসা",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch4-m9",
+        "chapterId": "c5-hin-ch4",
+        "lessonId": "c5-hin-ch4-l2",
+        "question": "মনসা দেবী কোন ঋষির স্ত্রী ছিলেন?",
+        "options": [
+          "কশ্যপ",
+          "জরৎকারু",
+          "মরীচি",
+          "পুলস্ত্য"
+        ],
+        "answer": "জরৎকারু",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch4-m10",
+        "chapterId": "c5-hin-ch4",
+        "lessonId": "c5-hin-ch4-l3",
+        "question": "‘দেবালয়’ শব্দটি দিয়ে বোঝানো হয়—",
+        "options": [
+          "বিদ্যালয়",
+          "মন্দির",
+          "আবাসস্থল",
+          "রাজপ্রাসাদ"
+        ],
+        "answer": "মন্দির",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch4-m11",
+        "chapterId": "c5-hin-ch4",
+        "lessonId": "c5-hin-ch4-l3",
+        "question": "কান্তজী মন্দির কোথায় অবস্থিত?",
+        "options": [
+          "পুরী",
+          "নারায়ণগঞ্জ",
+          "দিনাজপুর",
+          "যশোর"
+        ],
+        "answer": "দিনাজপুর",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch4-m12",
+        "chapterId": "c5-hin-ch4",
+        "lessonId": "c5-hin-ch4-l3",
+        "question": "কান্তজী মন্দিরের নির্মাণ কাজ কে শুরু করেন?",
+        "options": [
+          "রাজা রামনাথ রায়",
+          "মহারাজ প্রাণনাথ রায়",
+          "মহারাজ গিরিজানাথ",
+          "রাজা কৃষ্ণচন্দ্র"
+        ],
+        "answer": "মহারাজ প্রাণনাথ রায়",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch4-m13",
+        "chapterId": "c5-hin-ch4",
+        "lessonId": "c5-hin-ch4-l3",
+        "question": "লাঙ্গলবন্দ কোন নদীর তীরে অবস্থিত?",
+        "options": [
+          "পদ্মা",
+          "যমুনা",
+          "ব্রহ্মপুত্র",
+          "গঙ্গা"
+        ],
+        "answer": "ব্রহ্মপুত্র",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch4-m14",
+        "chapterId": "c5-hin-ch4",
+        "lessonId": "c5-hin-ch4-l3",
+        "question": "তীর্থ ভ্রমণের মূল উদ্দেশ্য হলো—",
+        "options": [
+          "আনন্দ লাভ",
+          "দেবতা দর্শন",
+          "পুণ্য অর্জন",
+          "অনুষ্ঠান পালন"
+        ],
+        "answer": "পুণ্য অর্জন",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch5-m1",
         "chapterId": "c5-hin-ch5",
         "lessonId": "c5-hin-ch5-l1",
-        "question": "দেশের প্রতি ভালোবাসা ও পরিবেশ সুরক্ষা কী ধরনের দায়িত্ব?",
+        "question": "প্রকৃতি ও পরিবেশের প্রতি সংবেদনশীল আচরণ করা মানুষের কোন গুণের প্রকাশ?",
         "options": [
-          "দেশপ্রেম ও নৈতিক কর্তব্য",
-          "স্বার্থপরতা",
-          "ব্যর্থতা",
-          "বিলাসিতা"
+          "নৈতিক গুণ",
+          "আধ্যাত্মিক গুণ",
+          "সাংস্কৃতিক গুণ",
+          "ঐশ্বরিক গুণ"
         ],
-        "answer": "দেশপ্রেম ও নৈতিক কর্তব্য",
+        "answer": "নৈতিক গুণ",
         "marks": 1
       },
       {
-        "id": "c5hin-tp-5m1",
+        "id": "c5hin-ch5-m2",
         "chapterId": "c5-hin-ch5",
         "lessonId": "c5-hin-ch5-l1",
-        "question": "স্বামী বিবেকানন্দের বাণী ‘জীবে প্রেম করে যেই জন’ থেকে আমরা কী শিক্ষা পাই?",
+        "question": "স্রষ্টার প্রতিটি সৃষ্টিই অপার সৌন্দর্য নিয়ে ধরা দেয় কোথায়?",
         "options": [
-          "সকল জীবকে ঈশ্বরের রূপে সেবা ও ভালোবাসা",
-          "কেবল ধনীদের সেবা",
-          "প্রকৃতি ধ্বংস",
-          "স্বার্থপরতা"
+          "পাতালপুরীতে",
+          "স্বর্গরাজ্যে",
+          "মন্দির ও তীর্থক্ষেত্রে",
+          "ভক্তের হৃদয়ে"
         ],
-        "answer": "সকল জীবকে ঈশ্বরের রূপে সেবা ও ভালোবাসা",
+        "answer": "ভক্তের হৃদয়ে",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch5-m3",
+        "chapterId": "c5-hin-ch5",
+        "lessonId": "c5-hin-ch5-l1",
+        "question": "হিন্দুধর্মীয় সংস্কৃতিতে প্রকৃতির প্রতিটি চেতনাময় সত্তাকে কী জ্ঞানে পূজা করা হয়?",
+        "options": [
+          "স্রষ্টাজ্ঞানে",
+          "সৃষ্টিজ্ঞানে",
+          "দেবতাজ্ঞানে",
+          "জীবজ্ঞানে"
+        ],
+        "answer": "দেবতাজ্ঞানে",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch5-m4",
+        "chapterId": "c5-hin-ch5",
+        "lessonId": "c5-hin-ch5-l1",
+        "question": "শুক পাখির বৃক্ষপ্রেম দেখে কে মুগ্ধ হন?",
+        "options": [
+          "ইন্দ্র",
+          "বরুণ",
+          "অগ্নি",
+          "বিষ্ণু"
+        ],
+        "answer": "ইন্দ্র",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch5-m5",
+        "chapterId": "c5-hin-ch5",
+        "lessonId": "c5-hin-ch5-l1",
+        "question": "বালক শ্রীকৃষ্ণ বানরদের কী খেতে দিয়েছিলেন?",
+        "options": [
+          "ননী",
+          "ঘি",
+          "জল",
+          "দুধ"
+        ],
+        "answer": "ননী",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch5-m6",
+        "chapterId": "c5-hin-ch5",
+        "lessonId": "c5-hin-ch5-l1",
+        "question": "অমল স্কুলে যাবার পথে কী দেখে থেমে গিয়েছিল?",
+        "options": [
+          "ছাগলছানা",
+          "বিড়ালছানা",
+          "কুকুরছানা",
+          "পাখিরছানা"
+        ],
+        "answer": "বিড়ালছানা",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch5-m7",
+        "chapterId": "c5-hin-ch5",
+        "lessonId": "c5-hin-ch5-l1",
+        "question": "সকল জীবের মধ্যে ঈশ্বর কী রূপে বিরাজিত?",
+        "options": [
+          "মন রূপে",
+          "চিন্তা রূপে",
+          "আত্মা রূপে",
+          "দেহ রূপে"
+        ],
+        "answer": "আত্মা রূপে",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch5-m8",
+        "chapterId": "c5-hin-ch5",
+        "lessonId": "c5-hin-ch5-l1",
+        "question": "সকল সৃষ্টি কার ইচ্ছাধীন?",
+        "options": [
+          "ঈশ্বরের",
+          "মানুষের",
+          "দেবতাদের",
+          "অসুরদের"
+        ],
+        "answer": "ঈশ্বরের",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch5-m9",
+        "chapterId": "c5-hin-ch5",
+        "lessonId": "c5-hin-ch5-l2",
+        "question": "জননী-জন্মভূমি স্বর্গের থেকেও শ্রেষ্ঠ—কোন গ্রন্থে বলা হয়েছে?",
+        "options": [
+          "মহাভারতে",
+          "শ্রীমদ্ভগবদ্গীতায়",
+          "রামায়ণে",
+          "বেদে"
+        ],
+        "answer": "রামায়ণে",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch5-m10",
+        "chapterId": "c5-hin-ch5",
+        "lessonId": "c5-hin-ch5-l2",
+        "question": "অশ্বমেধ যজ্ঞের ঘোড়াকে কে বন্দি করেন?",
+        "options": [
+          "প্রবীর",
+          "নীলধ্বজ",
+          "জনা",
+          "অর্জুন"
+        ],
+        "answer": "প্রবীর",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch5-m11",
+        "chapterId": "c5-hin-ch5",
+        "lessonId": "c5-hin-ch5-l2",
+        "question": "কার সঙ্গে প্রবীরের যুদ্ধ হয়?",
+        "options": [
+          "যুধিষ্ঠিরের সঙ্গে",
+          "অর্জুনের সঙ্গে",
+          "নীলধ্বজের সঙ্গে",
+          "জনার সঙ্গে"
+        ],
+        "answer": "অর্জুনের সঙ্গে",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch5-m12",
+        "chapterId": "c5-hin-ch5",
+        "lessonId": "c5-hin-ch5-l2",
+        "question": "কে দেশের জন্য নিজেকে উৎসর্গ করতে কুণ্ঠাবোধ করেন না?",
+        "options": [
+          "স্বার্থপর",
+          "দেশপ্রেমিক",
+          "যোদ্ধা",
+          "রাজা"
+        ],
+        "answer": "দেশপ্রেমিক",
         "marks": 1
       }
     ],
     "fillInTheBlanks": [
       {
-        "id": "c5-hin-f1",
-        "chapterId": "c5-hin-ch1",
-        "sentence": "যেমন কর্ম, তেমন _____—ইহাই কর্মফলের নিয়ম।",
-        "answer": "ফল",
-        "marks": 1
-      },
-      {
-        "id": "c5-hin-f2",
-        "chapterId": "c5-hin-ch2",
-        "sentence": "দুষ্টের দমন ও শিষ্টের পালনের জন্য ভগবান _____ ধারণ করেন।",
-        "answer": "অবতার",
-        "marks": 1
-      },
-      {
-        "id": "c5-hin-f3",
-        "chapterId": "c5-hin-ch3",
-        "sentence": "অন্যের অনুভূতিকে সম্মান জানানোর নাম হলো পারস্পরিক _____।",
-        "answer": "শ্রদ্ধাবোধ",
-        "marks": 1
-      },
-      {
-        "id": "c5-hin-f4",
-        "chapterId": "c5-hin-ch4",
-        "sentence": "উপনিষদ হিন্দুধর্মের গভীর আধ্যাত্মিক ও _____ গ্রন্থ।",
-        "answer": "দার্শনিক",
-        "marks": 1
-      },
-      {
-        "id": "c5-hin-f5",
-        "chapterId": "c5-hin-ch5",
-        "sentence": "মানুষ ও সকল সৃষ্টির মধ্যেই এক _____ বিরাজমান।",
-        "answer": "ঈশ্বর",
-        "marks": 1
-      },
-      {
-        "id": "c5hin-ex-f1",
+        "id": "c5hin-ch1-f1",
         "chapterId": "c5-hin-ch1",
         "lessonId": "c5-hin-ch1-l1",
-        "sentence": "ঈশ্বর আমাদের সকলের একমাত্র ____ ও পালনকর্তা।",
-        "answer": "সৃষ্টিকর্তা",
+        "sentence": "একং সদ্‌ বিপ্ৰা ____ বদন্তি।",
+        "answer": "বহুধা",
         "marks": 1
       },
       {
-        "id": "c5hin-ex-f2",
+        "id": "c5hin-ch1-f2",
+        "chapterId": "c5-hin-ch1",
+        "lessonId": "c5-hin-ch1-l1",
+        "sentence": "হিন্দুধর্ম ____ নামেও পরিচিত।",
+        "answer": "সনাতন ধর্ম",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch1-f3",
+        "chapterId": "c5-hin-ch1",
+        "lessonId": "c5-hin-ch1-l1",
+        "sentence": "ঈশ্বর ____ ও সাকার দুই-ই।",
+        "answer": "নিরাকার",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch1-f4",
+        "chapterId": "c5-hin-ch1",
+        "lessonId": "c5-hin-ch1-l1",
+        "sentence": "যে ব্যক্তি ভালো কাজ করেন তিনি ____ পান।",
+        "answer": "পুরস্কার",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch1-f5",
+        "chapterId": "c5-hin-ch1",
+        "lessonId": "c5-hin-ch1-l1",
+        "sentence": "আত্মার ____ নেই।",
+        "answer": "মৃত্যু",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch1-f6",
+        "chapterId": "c5-hin-ch1",
+        "lessonId": "c5-hin-ch1-l2",
+        "sentence": "সূর্যোদয়ের আগে ____ থেকে উঠতে হয়।",
+        "answer": "ঘুম",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch1-f7",
+        "chapterId": "c5-hin-ch1",
+        "lessonId": "c5-hin-ch1-l2",
+        "sentence": "স্তব ও ____ অর্থ স্তুতি বা প্রশংসা।",
+        "answer": "স্তোত্র",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch2-f1",
         "chapterId": "c5-hin-ch2",
         "lessonId": "c5-hin-ch2-l1",
-        "sentence": "মহাপুরুষদের জীবনাদর্শ আমাদের সৎ ও ____ হতে শেখায়।",
+        "sentence": "পরশুরাম ছিলেন ____ ষষ্ঠ অবতার।",
+        "answer": "বিষ্ণুর",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch2-f2",
+        "chapterId": "c5-hin-ch2",
+        "lessonId": "c5-hin-ch2-l1",
+        "sentence": "মহামহোৎসবে রামের ____ সম্পন্ন হয়।",
+        "answer": "রাজ্যাভিষেক",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch2-f3",
+        "chapterId": "c5-hin-ch2",
+        "lessonId": "c5-hin-ch2-l1",
+        "sentence": "মিথিলার রাজার নাম ছিল ____।",
+        "answer": "জনক",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch2-f4",
+        "chapterId": "c5-hin-ch2",
+        "lessonId": "c5-hin-ch2-l2",
+        "sentence": "ভগিনী নিবেদিতা ____ জন্মগ্রহণ করেন।",
+        "answer": "আয়ারল্যান্ডে",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch2-f5",
+        "chapterId": "c5-hin-ch2",
+        "lessonId": "c5-hin-ch2-l2",
+        "sentence": "____ মাধ্যমেই ঈশ্বরকে লাভ করা সম্ভব।",
+        "answer": "হরিনামের",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch2-f6",
+        "chapterId": "c5-hin-ch2",
+        "lessonId": "c5-hin-ch2-l2",
+        "sentence": "হরিচাঁদ ঠাকুর ভক্তদের ____ উপদেশ দিয়েছেন।",
+        "answer": "বারোটি",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch3-f1",
+        "chapterId": "c5-hin-ch3",
+        "lessonId": "c5-hin-ch3-l1",
+        "sentence": "মানুষের কতকগুলো নৈতিক ও ____ গুণ রয়েছে।",
         "answer": "মানবিক",
         "marks": 1
       },
       {
-        "id": "c5hin-ex-f3",
+        "id": "c5hin-ch3-f2",
         "chapterId": "c5-hin-ch3",
         "lessonId": "c5-hin-ch3-l1",
-        "sentence": "সহমর্মিতা ও ____ সমাজে সুন্দর সম্পর্ক তৈরি করে।",
-        "answer": "সদাচার",
+        "sentence": "মানুষের দুঃখ-কষ্টে ____ হওয়াই সহমর্মিতা।",
+        "answer": "সমব্যথী",
         "marks": 1
       },
       {
-        "id": "c5hin-ex-f4",
+        "id": "c5hin-ch3-f3",
+        "chapterId": "c5-hin-ch3",
+        "lessonId": "c5-hin-ch3-l1",
+        "sentence": "বিশ্বামিত্র নির্বিঘ্নে ____ সম্পন্ন করলেন।",
+        "answer": "যজ্ঞ",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch3-f4",
+        "chapterId": "c5-hin-ch3",
+        "lessonId": "c5-hin-ch3-l1",
+        "sentence": "পারস্পরিক শ্রদ্ধাবোধ মানে অন্যের সাথে ____ আচরণ করা।",
+        "answer": "মর্যাদাপূর্ণ",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch3-f5",
+        "chapterId": "c5-hin-ch3",
+        "lessonId": "c5-hin-ch3-l2",
+        "sentence": "সদাচার হলো ____ আচরণ।",
+        "answer": "ভালো",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch3-f6",
+        "chapterId": "c5-hin-ch3",
+        "lessonId": "c5-hin-ch3-l2",
+        "sentence": "যেখানে ____ সেখানেই জয়।",
+        "answer": "ধর্ম",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch4-f1",
         "chapterId": "c5-hin-ch4",
         "lessonId": "c5-hin-ch4-l1",
-        "sentence": "শ্রীমদ্ভগবদ্গীতায় ভগবান শ্রীকৃষ্ণের পবিত্র ____ সংকলিত রয়েছে।",
-        "answer": "বাণী",
+        "sentence": "সাতশত শ্লোক আছে বলে গীতাকে ____ বলা হয়।",
+        "answer": "সপ্তশতী",
         "marks": 1
       },
       {
-        "id": "c5hin-ex-f5",
-        "chapterId": "c5-hin-ch5",
-        "lessonId": "c5-hin-ch5-l1",
-        "sentence": "প্রাণী ও মানুষের কল্যাণ করাই প্রকৃত ____।",
-        "answer": "জীবসেবা",
+        "id": "c5hin-ch4-f2",
+        "chapterId": "c5-hin-ch4",
+        "lessonId": "c5-hin-ch4-l1",
+        "sentence": "ভাগবত কথা পাঠ করলে ও শুনলে ____ হয়।",
+        "answer": "পুণ্যলাভ",
         "marks": 1
       },
       {
-        "id": "c5hin-tp-5f1",
+        "id": "c5hin-ch4-f3",
+        "chapterId": "c5-hin-ch4",
+        "lessonId": "c5-hin-ch4-l2",
+        "sentence": "ঋগ্বেদে ____ অন্যতম দেবতা হিসেবে স্তুতি করা হয়েছে।",
+        "answer": "অগ্নিকে",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch4-f4",
+        "chapterId": "c5-hin-ch4",
+        "lessonId": "c5-hin-ch4-l2",
+        "sentence": "মা মনসার অপর নাম ____।",
+        "answer": "বিষহরা",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch4-f5",
+        "chapterId": "c5-hin-ch4",
+        "lessonId": "c5-hin-ch4-l3",
+        "sentence": "কান্তজী মন্দির দিনাজপুর জেলার ____ নদীর তীরে অবস্থিত।",
+        "answer": "ঢেপা",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch4-f6",
+        "chapterId": "c5-hin-ch4",
+        "lessonId": "c5-hin-ch4-l3",
+        "sentence": "শ্রীকৃষ্ণের অপর নাম ____।",
+        "answer": "রুক্মিণীকান্ত",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch5-f1",
         "chapterId": "c5-hin-ch5",
         "lessonId": "c5-hin-ch5-l1",
-        "sentence": "দেশের স্বাধীনতা, সম্পদ ও পরিবেশ রক্ষা করা প্রতিটি নাগরিকের পবিত্র ____।",
-        "answer": "কর্তব্য",
+        "sentence": "মানুষ ____ সন্তান।",
+        "answer": "প্রকৃতির",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch5-f2",
+        "chapterId": "c5-hin-ch5",
+        "lessonId": "c5-hin-ch5-l1",
+        "sentence": "শ্রীকৃষ্ণের বাল্যকাল ছিল অনেক মধুর ____ ভরা।",
+        "answer": "চপলতায়",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch5-f3",
+        "chapterId": "c5-hin-ch5",
+        "lessonId": "c5-hin-ch5-l1",
+        "sentence": "সৃষ্টিকে ভালোবাসলে ____ প্রতি ভালোবাসা প্রকাশ পায়।",
+        "answer": "স্রষ্টার",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch5-f4",
+        "chapterId": "c5-hin-ch5",
+        "lessonId": "c5-hin-ch5-l2",
+        "sentence": "মাহিষ্মতীপুরের রাজা ছিলেন ____।",
+        "answer": "নীলধ্বজ",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch5-f5",
+        "chapterId": "c5-hin-ch5",
+        "lessonId": "c5-hin-ch5-l2",
+        "sentence": "হিন্দুশাস্ত্রে দেশপ্রেমকে ____ অঙ্গ বলে উল্লেখ করা হয়েছে।",
+        "answer": "ধর্মের",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch5-f6",
+        "chapterId": "c5-hin-ch5",
+        "lessonId": "c5-hin-ch5-l2",
+        "sentence": "জন্মভূমির প্রতি ভালোবাসাই ____ প্রতি ভালোবাসা।",
+        "answer": "পৃথিবীর",
         "marks": 1
       }
     ],
     "trueFalse": [
       {
-        "id": "c5-hin-tf1",
-        "chapterId": "c5-hin-ch1",
-        "statement": "সৎ কর্ম করলে মানুষ পুণ্য ও আত্মার শান্তি লাভ করে।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
-      },
-      {
-        "id": "c5-hin-tf2",
-        "chapterId": "c5-hin-ch2",
-        "statement": "ভগবান শ্রীকৃষ্ণ কুরুক্ষেত্রের যুদ্ধে অস্ত্রধারণ না করে অর্জুনের রথের সারথি হয়েছিলেন।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
-      },
-      {
-        "id": "c5-hin-tf3",
-        "chapterId": "c5-hin-ch3",
-        "statement": "ছোটদের স্নেহ না করা এবং বড়দের অসম্মান করা সদাচারের অংশ।",
-        "isTrue": false,
-        "answer": "মিথ্যা",
-        "marks": 1
-      },
-      {
-        "id": "c5-hin-tf4",
-        "chapterId": "c5-hin-ch4",
-        "statement": "মন্দির কেবল প্রার্থনার স্থান নয়, সামাজিক মিলন ও সম্প্রীতির কেন্দ্র।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
-      },
-      {
-        "id": "c5-hin-tf5",
-        "chapterId": "c5-hin-ch5",
-        "statement": "দেশসেবা এবং মানবসেবা ঈশ্বর আরাধনার অন্যতম শ্রেষ্ঠ পথ।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
-      },
-      {
-        "id": "c5hin-ex-tf1",
+        "id": "c5hin-ch1-tf1",
         "chapterId": "c5-hin-ch1",
         "lessonId": "c5-hin-ch1-l1",
-        "statement": "ভালো কাজের ফল সর্বদা শুভ ও আনন্দদায়ক হয়।",
+        "statement": "‘একং সদ্‌ বিপ্রা বহুধা বদন্তি’—অর্থাৎ সৎ বা পরমেশ্বর এক, তবে জ্ঞানী ব্যক্তিরা তাঁকে নানা নামে ডাকেন।",
         "isTrue": true,
-        "answer": "সত্য",
+        "answer": "শুদ্ধ",
         "marks": 1
       },
       {
-        "id": "c5hin-ex-tf2",
+        "id": "c5hin-ch1-tf2",
+        "chapterId": "c5-hin-ch1",
+        "lessonId": "c5-hin-ch1-l1",
+        "statement": "দেহের মৃত্যুর সাথে সাথে আত্মারও মৃত্যু ঘটে।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: দেহের মৃত্যু হয়, কিন্তু আত্মা অবিনশ্বর; আত্মার মৃত্যু নেই।)",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch1-tf3",
+        "chapterId": "c5-hin-ch1",
+        "lessonId": "c5-hin-ch1-l1",
+        "statement": "বিনা কারণে প্রাণী হত্যা করা মহাপাপ।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch1-tf4",
+        "chapterId": "c5-hin-ch1",
+        "lessonId": "c5-hin-ch1-l2",
+        "statement": "ধর্মীয় অনুশাসন ও নিত্যকর্ম পালন করলে শরীর ও মন ভালো থাকে।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch1-tf5",
+        "chapterId": "c5-hin-ch1",
+        "lessonId": "c5-hin-ch1-l2",
+        "statement": "হিন্দুশাস্ত্রে মাতা, পিতা ও আচার্যকে অবহেলা করতে বলা হয়েছে।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: শাস্ত্রে ‘মাতৃদেবো ভব, পিতৃদেবো ভব, আচার্যদেবো ভব’ বলে শ্রদ্ধা জানাতে বলা হয়েছে।)",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch2-tf1",
         "chapterId": "c5-hin-ch2",
         "lessonId": "c5-hin-ch2-l1",
-        "statement": "মহামানবদের আদর্শ কেবল পাঠ্যবইয়ে পড়ার জন্য, জীবনে মানার জন্য নয়।",
-        "isTrue": false,
-        "answer": "মিথ্যা (ব্যক্তিগত জীবনে অনুসরণ করা উচিত)",
+        "statement": "দুষ্টের দমন, শিষ্টের পালন ও ধর্মসংস্থাপনের জন্য ভগবান যুগে যুগে অবতার রূপে অবতীর্ণ হন।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
         "marks": 1
       },
       {
-        "id": "c5hin-ex-tf3",
+        "id": "c5hin-ch2-tf2",
+        "chapterId": "c5-hin-ch2",
+        "lessonId": "c5-hin-ch2-l1",
+        "statement": "কার্তবীর্যের সেনাদের আক্রমণ থেকে বাঁচাতে পরশুরাম অযোধ্যায় আশ্রয় নিয়েছিলেন।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: পিতার হত্যার প্রতিশোধ নিয়ে অত্যাচারী ক্ষত্রিয়দের দমনের পর পরশুরাম মহেন্দ্রপর্বতে তপস্যায় মগ্ন হন।)",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch2-tf3",
+        "chapterId": "c5-hin-ch2",
+        "lessonId": "c5-hin-ch2-l2",
+        "statement": "ভগিনী নিবেদিতার প্রকৃত নাম মার্গারেট এলিজাবেথ নোবেল।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch2-tf4",
+        "chapterId": "c5-hin-ch2",
+        "lessonId": "c5-hin-ch2-l2",
+        "statement": "হরিচাঁদ ঠাকুর ১৮১২ খ্রিষ্টাব্দে গোপালগঞ্জের সাফলিডাঙা গ্রামে জন্মগ্রহণ করেন ও ওড়াকান্দিতে প্রধান হরিমন্দির প্রতিষ্ঠিত হয়।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch2-tf5",
+        "chapterId": "c5-hin-ch2",
+        "lessonId": "c5-hin-ch2-l2",
+        "statement": "রবীন্দ্রনাথ ঠাকুর স্বামী বিবেকানন্দকে ‘লোকমাতা’ উপাধি দিয়েছিলেন।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: রবীন্দ্রনাথ ঠাকুর ভগিনী নিবেদিতাকে ‘লোকমাতা’ উপাধি দেন।)",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch3-tf1",
+        "chapterId": "c5-hin-ch3",
+        "lessonId": "c5-hin-ch3-l1",
+        "statement": "অসুস্থ মণিঠাকুরমার সেবা ও বৃদ্ধা মলিনামাসির বাজারের ব্যাগ বয়ে দিয়ে জয় সহমর্মিতার পরিচয় দিয়েছিল।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch3-tf2",
+        "chapterId": "c5-hin-ch3",
+        "lessonId": "c5-hin-ch3-l1",
+        "statement": "মারীচ ও সুবাহু নামক দুই রাক্ষসকে বধ করতে রাজা দশরথ বিশ্বামিত্রের সাথে ভরত ও শত্রুঘ্নকে পাঠিয়েছিলেন।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: রাজা দশরথ মহামুনি বিশ্বামিত্রের সাথে রাম ও লক্ষ্মণকে পাঠিয়েছিলেন।)",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch3-tf3",
+        "chapterId": "c5-hin-ch3",
+        "lessonId": "c5-hin-ch3-l1",
+        "statement": "পারস্পরিক শ্রদ্ধাবোধ ও ভালোবাসা থাকলে সমাজে সম্প্রীতি ও শান্তি বজায় থাকে।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch3-tf4",
+        "chapterId": "c5-hin-ch3",
+        "lessonId": "c5-hin-ch3-l2",
+        "statement": "যুদ্ধ শুরুর আগে যুধিষ্ঠির ভীষ্ম, দ্রোণ ও কৃপাচার্যের প্রতি প্রণাম ও সদাচার প্রদর্শন করেছিলেন।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch3-tf5",
+        "chapterId": "c5-hin-ch3",
+        "lessonId": "c5-hin-ch3-l2",
+        "statement": "যুধিষ্ঠিরের দয়ালু আচরণ দেখেও গুরুজনেরা তাঁর ওপর ক্ষুব্ধ হয়েছিলেন।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: যুধিষ্ঠিরের সদাচার দেখে ভীষ্ম, দ্রোণ ও কৃপাচার্য আনন্দিত হয়ে তাঁকে বিজয়ের আশীর্বাদ করেন।)",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch4-tf1",
         "chapterId": "c5-hin-ch4",
         "lessonId": "c5-hin-ch4-l1",
-        "statement": "পূজা-পার্বণ মানুষে মানুষে মিলন ও ভক্তির ভাব বাড়ায়।",
+        "statement": "পুরাণ মোট আঠারোটি মহাপুরাণ ও আঠারোটি উপপুরাণে বিভক্ত, এবং শ্রীমদ্ভাগবত বৈষ্ণবদের প্রিয় গ্রন্থ।",
         "isTrue": true,
-        "answer": "সত্য",
+        "answer": "শুদ্ধ",
         "marks": 1
       },
       {
-        "id": "c5hin-tp-5tf1",
+        "id": "c5hin-ch4-tf2",
+        "chapterId": "c5-hin-ch4",
+        "lessonId": "c5-hin-ch4-l2",
+        "statement": "অগ্নিদেবতার বাহন সিংহ এবং তাঁর পাঁচটি ঘোড়া বিশিষ্ট রথ রয়েছে।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: অগ্নির বাহন ছাগ এবং তিনি লালবর্ণের সাতটি ঘোড়া ও তিনটি চাকা বিশিষ্ট রথে আরোহণ করেন।)",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch4-tf3",
+        "chapterId": "c5-hin-ch4",
+        "lessonId": "c5-hin-ch4-l2",
+        "statement": "সর্পদংশনের হাত থেকে রক্ষা পেতে আষাঢ় মাসের কৃষ্ণপক্ষের পঞ্চমী তিথিতে মা মনসার পূজা অনুষ্ঠিত হয়।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch4-tf4",
+        "chapterId": "c5-hin-ch4",
+        "lessonId": "c5-hin-ch4-l3",
+        "statement": "মহারাজ প্রাণনাথ রায় কান্তজী মন্দিরের নির্মাণ শুরু করেন এবং তাঁর পুত্র রাজা রামনাথ রায় তা সম্পন্ন করেন।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch4-tf5",
+        "chapterId": "c5-hin-ch4",
+        "lessonId": "c5-hin-ch4-l3",
+        "statement": "পুরীর জগন্নাথ দেবের মহাপ্রসাদ শুধু নির্দিষ্ট বর্ণের মানুষই গ্রহণ করতে পারে।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: জাতি-ধর্ম নির্বিশেষে সকলেই জগন্নাথ দেবের মহাপ্রসাদ গ্রহণ করতে পারে।)",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch5-tf1",
         "chapterId": "c5-hin-ch5",
         "lessonId": "c5-hin-ch5-l1",
-        "statement": "গাছ লাগানো ও অসহায় মানুষের পাশে দাঁড়ানো ঈশ্বরসেবার শামিল।",
+        "statement": "মৃতপ্রায় বৃক্ষকে ত্যাগ না করায় শুক পাখির বৃক্ষপ্রেম দেখে দেবরাজ ইন্দ্র শুকিয়ে যাওয়া বৃক্ষকে পুনরুজ্জীবিত করেন।",
         "isTrue": true,
-        "answer": "সত্য",
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch5-tf2",
+        "chapterId": "c5-hin-ch5",
+        "lessonId": "c5-hin-ch5-l1",
+        "statement": "অমল দেরিতে বিদ্যালয়ে পৌঁছায় শিক্ষক তাকে প্রচণ্ড শাস্তি দিয়েছিলেন।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: জল-কাদা থেকে বিড়ালছানা উদ্ধারের কথা শুনে শিক্ষক ও শ্রেণির সকল শিশু অমলকে বাহবা দিয়েছিল।)",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch5-tf3",
+        "chapterId": "c5-hin-ch5",
+        "lessonId": "c5-hin-ch5-l1",
+        "statement": "বালক শ্রীকৃষ্ণ বানরদের ননী খেতে দিয়ে জীবপ্রেমের দৃষ্টান্ত দেখিয়েছিলেন।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch5-tf4",
+        "chapterId": "c5-hin-ch5",
+        "lessonId": "c5-hin-ch5-l2",
+        "statement": "প্রবীর জন্মভূমির স্বাধীনতা রক্ষায় অর্জুনের অশ্বমেধ যজ্ঞের ঘোড়া বন্দি করে প্রাণপণ যুদ্ধ করেছিলেন।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c5hin-ch5-tf5",
+        "chapterId": "c5-hin-ch5",
+        "lessonId": "c5-hin-ch5-l2",
+        "statement": "‘সর্বে ভবন্তু সুখিনঃ’ প্রার্থনায় কেবল নিজ দেশের মানুষের সুখ কামনা করা হয়।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: ‘সর্বে ভবন্তু সুখিনঃ’ প্রার্থনায় জগতের সকল প্রাণীর সুখ, নিরাময় ও মঙ্গল কামনা করা হয়।)",
         "marks": 1
       }
     ],
     "matching": [
       {
-        "id": "c5-hin-mat1",
-        "chapterId": "c5-hin-ch4",
-        "marks": 5,
+        "id": "c5hin-ch1-ma1",
+        "chapterId": "c5-hin-ch1",
+        "lessonId": "c5-hin-ch1-l1",
         "left": [
-          "(ক) গীতা",
-          "(খ) উপনিষদ",
-          "(গ) শ্রীকৃষ্ণ",
-          "(ঘ) চন্দ্রনাথ",
-          "(ঙ) নরনারায়ণ সেবা"
+          "(ক) যিনি মন্দ কাজ করেন",
+          "(খ) মানুষের জন্ম আছে,",
+          "(গ) মহাভারতের একটি",
+          "(ঘ) আত্মা আছে বলেই",
+          "(ঙ) তখন তার মোক্ষ"
         ],
         "right": [
-          "(i) পূর্ণাবতার ও গীতার বক্তা",
-          "(ii) জীবে ঈশ্বর দর্শন ও সেবা",
-          "(iii) ১৮টি অধ্যায়ে কর্মযোগের শিক্ষা",
-          "(iv) বেদান্ত বা আধ্যাত্মিক দর্শন",
-          "(v) ঐতিহাসিক তীর্থক্ষেত্র"
+          "(i) আমরা বেঁচে আছি।",
+          "(ii) অন্যতম চরিত্র গান্ধারী।",
+          "(iii) প্রাপ্তি ঘটে।",
+          "(iv) মৃত্যু আছে।",
+          "(v) তিনি শাস্তি পান।"
         ],
+        "marks": 5,
         "answers": [
-          "(ক) গীতা — (iii) ১৮টি অধ্যায়ে কর্মযোগের শিক্ষা",
-          "(খ) উপনিষদ — (iv) বেদান্ত বা আধ্যাত্মিক দর্শন",
-          "(গ) শ্রীকৃষ্ণ — (i) পূর্ণাবতার ও গীতার বক্তা",
-          "(ঘ) চন্দ্রনাথ — (v) ঐতিহাসিক তীর্থক্ষেত্র",
-          "(ঙ) নরনারায়ণ সেবা — (ii) জীবে ঈশ্বর দর্শন ও সেবা"
+          "(ক) যিনি মন্দ কাজ করেন — (v) তিনি শাস্তি পান।",
+          "(খ) মানুষের জন্ম আছে, — (iv) মৃত্যু আছে।",
+          "(গ) মহাভারতের একটি — (ii) অন্যতম চরিত্র গান্ধারী।",
+          "(ঘ) আত্মা আছে বলেই — (i) আমরা বেঁচে আছি।",
+          "(ঙ) তখন তার মোক্ষ — (iii) প্রাপ্তি ঘটে।"
+        ]
+      },
+      {
+        "id": "c5hin-ch2-ma1",
+        "chapterId": "c5-hin-ch2",
+        "lessonId": "c5-hin-ch2-l1",
+        "left": [
+          "(ক) ভগবান বিষ্ণু অবতীর্ণ হন",
+          "(খ) রাবণ কঠোর তপস্যা করেন",
+          "(গ) ইক্ষ্বাকুবংশের রাজা ছিলেন",
+          "(ঘ) রাবণ সীতাকে হরণ করে",
+          "(ঙ) অবতারগণ যুগে যুগে অবতীর্ণ হন"
+        ],
+        "right": [
+          "(i) ব্রহ্মার।",
+          "(ii) দশরথ।",
+          "(iii) লঙ্কাপুরীতে নিয়ে যান।",
+          "(iv) দুষ্টের দমন ও শিষ্টের পালন করেন।",
+          "(v) পরশুরামরূপে।"
+        ],
+        "marks": 5,
+        "answers": [
+          "(ক) ভগবান বিষ্ণু অবতীর্ণ হন — (v) পরশুরামরূপে।",
+          "(খ) রাবণ কঠোর তপস্যা করেন — (i) ব্রহ্মার।",
+          "(গ) ইক্ষ্বাকুবংশের রাজা ছিলেন — (ii) দশরথ।",
+          "(ঘ) রাবণ সীতাকে হরণ করে — (iii) লঙ্কাপুরীতে নিয়ে যান।",
+          "(ঙ) অবতারগণ যুগে যুগে অবতীর্ণ হন — (iv) দুষ্টের দমন ও শিষ্টের পালন করেন।"
+        ]
+      },
+      {
+        "id": "c5hin-ch3-ma1",
+        "chapterId": "c5-hin-ch3",
+        "lessonId": "c5-hin-ch3-l2",
+        "left": [
+          "(ক) আচার অর্থ",
+          "(খ) সদাচারী কহে",
+          "(গ) সকল যুদ্ধজয় করেন",
+          "(ঘ) মহাভারতের যুদ্ধ হলো অধর্ম ও অন্যায়ের বিরুদ্ধে",
+          "(ঙ) যুধিষ্ঠিরের সদাচার"
+        ],
+        "right": [
+          "(i) তাকে যত জ্ঞানী জন।",
+          "(ii) অর্জুন।",
+          "(iii) ধর্ম ও ন্যায়ের যুদ্ধ।",
+          "(iv) অনুসরণীয়।",
+          "(v) আচরণ।"
+        ],
+        "marks": 5,
+        "answers": [
+          "(ক) আচার অর্থ — (v) আচরণ।",
+          "(খ) সদাচারী কহে — (i) তাকে যত জ্ঞানী জন।",
+          "(গ) সকল যুদ্ধজয় করেন — (ii) অর্জুন।",
+          "(ঘ) মহাভারতের যুদ্ধ হলো অধর্ম ও অন্যায়ের বিরুদ্ধে — (iii) ধর্ম ও ন্যায়ের যুদ্ধ।",
+          "(ঙ) যুধিষ্ঠিরের সদাচার — (iv) অনুসরণীয়।"
+        ]
+      },
+      {
+        "id": "c5hin-ch4-ma1",
+        "chapterId": "c5-hin-ch4",
+        "lessonId": "c5-hin-ch4-l1",
+        "left": [
+          "(ক) ধর্মগ্রন্থ হলো",
+          "(খ) বেদ আমাদের",
+          "(গ) পুরাণ শব্দের অর্থ হলো",
+          "(ঘ) শ্রীমদ্ভাগবত একটি",
+          "(ঙ) শ্রীমদ্ভগবদ্গীতা"
+        ],
+        "right": [
+          "(i) প্রধান ধর্মগ্রন্থ।",
+          "(ii) প্রাচীন।",
+          "(iii) মহাপুরাণ।",
+          "(iv) মহাভারতের অংশ।",
+          "(v) ধর্মবিষয়ক গ্রন্থ।"
+        ],
+        "marks": 5,
+        "answers": [
+          "(ক) ধর্মগ্রন্থ হলো — (v) ধর্মবিষয়ক গ্রন্থ।",
+          "(খ) বেদ আমাদের — (i) প্রধান ধর্মগ্রন্থ।",
+          "(গ) পুরাণ শব্দের অর্থ হলো — (ii) প্রাচীন।",
+          "(ঘ) শ্রীমদ্ভাগবত একটি — (iii) মহাপুরাণ।",
+          "(ঙ) শ্রীমদ্ভগবদ্গীতা — (iv) মহাভারতের অংশ।"
+        ]
+      },
+      {
+        "id": "c5hin-ch5-ma1",
+        "chapterId": "c5-hin-ch5",
+        "lessonId": "c5-hin-ch5-l2",
+        "left": [
+          "(ক) জন্মভূমিকে জননী",
+          "(খ) দেশপ্রেম মানুষের অন্যতম",
+          "(গ) যুধিষ্ঠির হস্তিনাপুরের",
+          "(ঘ) দেশসেবার মাধ্যমে পৃথিবীকে",
+          "(ঙ) প্রবীর ছিলেন রাজা নীলধ্বজ ও রাণী"
+        ],
+        "right": [
+          "(i) নৈতিক গুণ।",
+          "(ii) রাজা হন।",
+          "(iii) সেবা করা হয়।",
+          "(iv) জনার বীর পুত্র।",
+          "(v) সম্বোধন করা হয়েছে।"
+        ],
+        "marks": 5,
+        "answers": [
+          "(ক) জন্মভূমিকে জননী — (v) সম্বোধন করা হয়েছে।",
+          "(খ) দেশপ্রেম মানুষের অন্যতম — (i) নৈতিক গুণ।",
+          "(গ) যুধিষ্ঠির হস্তিনাপুরের — (ii) রাজা হন।",
+          "(ঘ) দেশসেবার মাধ্যমে পৃথিবীকে — (iii) সেবা করা হয়।",
+          "(ঙ) প্রবীর ছিলেন রাজা নীলধ্বজ ও রাণী — (iv) জনার বীর পুত্র।"
         ]
       }
     ],
     "shortQuestions": [
       {
-        "id": "c5-hin-s1",
-        "chapterId": "c5-hin-ch1",
-        "question": "কর্মফলবাদ বলতে কী বোঝায়?",
-        "answer": "মানুষ যেমন ভালো বা মন্দ কাজ করবে, ইহকালে ও পরকালে সে অনুযায়ী শুভ বা অশুভ ফল ভোগ করবে—এটাই কর্মফলবাদ।",
-        "marks": 3
-      },
-      {
-        "id": "c5-hin-s2",
-        "chapterId": "c5-hin-ch2",
-        "question": "ভগবান কেন অবতার ধারণ করেন?",
-        "answer": "অন্যায় ও পাপের বিনাশ করতে, সত্য ও ন্যায়ের প্রতিষ্ঠা করতে এবং সাধু-সজ্জনদের রক্ষা করতে ভগবান অবতার ধারণ করেন।",
-        "marks": 3
-      },
-      {
-        "id": "c5-hin-s3",
-        "chapterId": "c5-hin-ch3",
-        "question": "সহমর্মিতার দুটি বাস্তব উদাহরণ দাও।",
-        "answer": "১. বন্যায় ক্ষতিগ্রস্ত মানুষকে খাদ্য ও বস্ত্র দিয়ে সহায়তা করা। ২. অসুস্থ সহপাঠীকে দেখতে গিয়ে সহানুভূতি প্রকাশ করা।",
-        "marks": 3
-      },
-      {
-        "id": "c5-hin-s4",
-        "chapterId": "c5-hin-ch4",
-        "question": "উপনিষদের মূল বার্তা কী?",
-        "answer": "সকল কিছুর মূলে এক পরমব্রহ্ম বিদ্যমান এবং আত্মাই সেই ব্রহ্মের অংশ—এই আধ্যাত্মিক একত্ব উপনিষদের মূল বাণী।",
-        "marks": 3
-      },
-      {
-        "id": "c5-hin-s5",
-        "chapterId": "c5-hin-ch5",
-        "question": "দেশপ্রেমের সাথে ধর্মের সম্পর্ক কী?",
-        "answer": "সনাতন ধর্মে দেশকে মাতৃসমা মনে করা হয়। তাই দেশের সেবা ও দেশের মানুষের কল্যাণ সাধন ঈশ্বরের আরাধনারই নামান্তর।",
-        "marks": 3
-      },
-      {
-        "id": "c5hin-ex-s1",
+        "id": "c5hin-ch1-s1",
         "chapterId": "c5-hin-ch1",
         "lessonId": "c5-hin-ch1-l1",
-        "question": "জন্মান্তর ও কর্মফল সম্পর্কে সনাতন ধর্মের শিক্ষা কী?",
-        "answer": "মানুষ কর্ম অনুযায়ী ফল ভোগ করে; সৎ কর্ম মানুষকে শান্তি ও মোক্ষের পথে এগিয়ে নেয়।",
-        "marks": 2
+        "question": "সর্বাঙ্গীণ ধর্মগ্রন্থ ঋগ্বেদে ঈশ্বর সম্পর্কে কী বলা হয়েছে?",
+        "answer": "“একং সদ্‌ বিপ্রা বহুধা বদন্তি” অর্থাৎ সৎ বা পরমেশ্বর এক, তবে জ্ঞানী ব্যক্তিরা তাঁকে নানা নামে ডাকেন।",
+        "marks": 3
       },
       {
-        "id": "c5hin-ex-s2",
+        "id": "c5hin-ch1-s2",
+        "chapterId": "c5-hin-ch1",
+        "lessonId": "c5-hin-ch1-l1",
+        "question": "সগুণ ঈশ্বর ও নির্গুণ ঈশ্বর কাকে বলে?",
+        "answer": "সকল গুণের অতীত নির্বিশেষ রূপ হলো নির্গুণ ঈশ্বর (ব্রহ্ম), আর বিশেষ গুণ বা শক্তি প্রকাশকারী রূপ হলো সগুণ ঈশ্বর (দেব-দেবী)।",
+        "marks": 3
+      },
+      {
+        "id": "c5hin-ch1-s3",
+        "chapterId": "c5-hin-ch1",
+        "lessonId": "c5-hin-ch1-l1",
+        "question": "জন্মান্তর কাকে বলে এবং আত্মার বৈশিষ্ট্য লেখো।",
+        "answer": "মৃত্যুর পর আত্মার পুনরায় জন্ম নেওয়াকে জন্মান্তর বলে। দেহের মৃত্যু হলেও আত্মা অবিনশ্বর; আত্মার মৃত্যু নেই।",
+        "marks": 3
+      },
+      {
+        "id": "c5hin-ch1-s4",
+        "chapterId": "c5-hin-ch1",
+        "lessonId": "c5-hin-ch1-l2",
+        "question": "নিত্যকর্ম কত প্রকার ও কী কী?",
+        "answer": "নিত্যকর্ম ছয় প্রকার: প্রাতঃকৃত্য, পূর্বাহ্ণকৃত্য, মধ্যাহ্নকৃত্য, অপরাহ্ণকৃত্য, সায়ংকৃত্য ও রাত্রিকৃত্য।",
+        "marks": 3
+      },
+      {
+        "id": "c5hin-ch1-s5",
+        "chapterId": "c5-hin-ch1",
+        "lessonId": "c5-hin-ch1-l2",
+        "question": "রাত্রিকৃত্য বলতে কী বোঝায়? ঘুমানোর আগে কার নাম স্মরণ করতে হয়?",
+        "answer": "সন্ধ্যার পর থেকে ঘুমাতে যাওয়ার পূর্ব পর্যন্ত কৃত্যকে রাত্রিকৃত্য বলে। ঘুমানোর আগে শ্রীবিষ্ণুর ‘পদ্মনাভ’ নাম স্মরণ করতে হয়।",
+        "marks": 3
+      },
+      {
+        "id": "c5hin-ch1-s6",
+        "chapterId": "c5-hin-ch1",
+        "lessonId": "c5-hin-ch1-l2",
+        "question": "শ্রীচণ্ডীর স্তোত্রটি সরলার্থসহ লেখো।",
+        "answer": "“সৃষ্টি-স্থিতি-বিনাশানাং শক্তিভূতে সনাতনি। গুণাশ্রয়ে গুণময়ে নারায়ণি নমোহস্তু তে।।”—হে নারায়ণী, তুমি সৃষ্টি, স্থিতি ও বিনাশের শক্তিস্বরূপা ও গুণের আশ্রয়; তোমাকে নমস্কার।",
+        "marks": 3
+      },
+      {
+        "id": "c5hin-ch2-s1",
         "chapterId": "c5-hin-ch2",
         "lessonId": "c5-hin-ch2-l1",
-        "question": "শ্রীচৈতন্যদেব বা ঠাকুর শ্রীরামকৃষ্ণের একটি মহান বাণী লেখো।",
-        "answer": "‘যত মত, তত পথ’—সকল ধর্ম ও মানুষের প্রতি শ্রদ্ধাশীল হওয়ার বাণী।",
-        "marks": 2
+        "question": "ভগবান বিষ্ণু কয়টি যুগে অবতাররূপে অবতীর্ণ হয়েছিলেন?",
+        "answer": "ভগবান বিষ্ণু সত্য, ত্রেতা, দ্বাপর ও কলি—এই চার যুগে মূল দশটি অবতাররূপে অবতীর্ণ হয়েছেন।",
+        "marks": 3
       },
       {
-        "id": "c5hin-ex-s3",
+        "id": "c5hin-ch2-s2",
+        "chapterId": "c5-hin-ch2",
+        "lessonId": "c5-hin-ch2-l1",
+        "question": "কে বিভীষণকে লঙ্কার রাজসিংহাসনে অধিষ্ঠিত করেন?",
+        "answer": "শ্রীরামচন্দ্র যুদ্ধ শেষে রাবণকে পরাজিত করে তাঁর ভাই বিভীষণকে লঙ্কার রাজসিংহাসনে অধিষ্ঠিত করেন।",
+        "marks": 3
+      },
+      {
+        "id": "c5hin-ch2-s3",
+        "chapterId": "c5-hin-ch2",
+        "lessonId": "c5-hin-ch2-l1",
+        "question": "ভরত রামের পাদুকা কোথায় রেখেছিলেন?",
+        "answer": "ভরত রামের পাদুকা অযোধ্যার সিংহাসনে রেখে তাঁর প্রতিনিধি হয়ে রাজ্য পরিচালনা করেন।",
+        "marks": 3
+      },
+      {
+        "id": "c5hin-ch2-s4",
+        "chapterId": "c5-hin-ch2",
+        "lessonId": "c5-hin-ch2-l2",
+        "question": "স্বামী বিবেকানন্দের দুটি বাণী লেখো।",
+        "answer": "১. “জীবে প্রেম করে যেই জন, সেই জন সেবিছে ঈশ্বর।” ২. “ওঠো, জাগো এবং লক্ষ্যে না পৌঁছানো পর্যন্ত থেমো না।”",
+        "marks": 3
+      },
+      {
+        "id": "c5hin-ch2-s5",
+        "chapterId": "c5-hin-ch2",
+        "lessonId": "c5-hin-ch2-l2",
+        "question": "কে নরেন্দ্রনাথের নাম স্বামী বিবেকানন্দ রেখেছিলেন?",
+        "answer": "রাজপুতানার ক্ষেত্রী রাজা অজিত সিং নরেন্দ্রনাথ দত্তের নাম ‘স্বামী বিবেকানন্দ’ দিয়েছিলেন।",
+        "marks": 3
+      },
+      {
+        "id": "c5hin-ch2-s6",
+        "chapterId": "c5-hin-ch2",
+        "lessonId": "c5-hin-ch2-l2",
+        "question": "হরিচাঁদ ঠাকুরের উপদেশগুলো কী নামে পরিচিত?",
+        "answer": "হরিচাঁদ ঠাকুরের দেওয়া ১২টি উপদেশ ‘দ্বাদশ আজ্ঞা’ নামে পরিচিত।",
+        "marks": 3
+      },
+      {
+        "id": "c5hin-ch3-s1",
         "chapterId": "c5-hin-ch3",
         "lessonId": "c5-hin-ch3-l1",
-        "question": "সহমর্মিতা ও সদাচারের দুটি উদাহরণ লেখো।",
-        "answer": "সহপাঠীর দুঃখে পাশে দাঁড়ানো এবং গুরুজনদের প্রতি বিনয়ী আচরণ করা।",
-        "marks": 2
+        "question": "দুটি নৈতিক গুণের নাম লেখো এবং সহমর্মিতা কী?",
+        "answer": "দুটি নৈতিক গুণ হলো— সহমর্মিতা ও পরোপকার (ও সদাচার)। অন্যের কষ্টকে নিজের মনে করে সহযোগিতা করা ও সুখে-দুঃখে সমব্যথী হওয়াই সহমর্মিতা।",
+        "marks": 3
       },
       {
-        "id": "c5hin-ex-s4",
+        "id": "c5hin-ch3-s2",
+        "chapterId": "c5-hin-ch3",
+        "lessonId": "c5-hin-ch3-l1",
+        "question": "মানুষের বিপদে আমাদের কী করা উচিত?",
+        "answer": "মানুষের বিপদে-আপদে আমাদের পাশে দাঁড়ানো এবং সাধ্যমতো সহযোগিতা করা উচিত।",
+        "marks": 3
+      },
+      {
+        "id": "c5hin-ch3-s3",
+        "chapterId": "c5-hin-ch3",
+        "lessonId": "c5-hin-ch3-l1",
+        "question": "বিশ্বামিত্রের যজ্ঞকালে কোন দুই রাক্ষস বাধা সৃষ্টি করেছিল ও তাদের বধ করেন কে?",
+        "answer": "মারীচ ও সুবাহু নামে দুই রাক্ষস যজ্ঞে বাধা সৃষ্টি করেছিল; শ্রীরামচন্দ্র ও লক্ষ্মণ তাদের দমন ও বধ করেন।",
+        "marks": 3
+      },
+      {
+        "id": "c5hin-ch3-s4",
+        "chapterId": "c5-hin-ch3",
+        "lessonId": "c5-hin-ch3-l2",
+        "question": "সদাচার কী ও ভীষ্ম কে ছিলেন?",
+        "answer": "সৎ+আচার অর্থ ভালো আচরণ বা চরিত্রের প্রকাশ। ভীষ্ম ছিলেন কুরু-পাণ্ডবদের পিতামহ ও হস্তিনাপুরের একজন পরাক্রমশালী প্রবীণ বীর।",
+        "marks": 3
+      },
+      {
+        "id": "c5hin-ch3-s5",
+        "chapterId": "c5-hin-ch3",
+        "lessonId": "c5-hin-ch3-l2",
+        "question": "পঞ্চপাণ্ডবদের নাম লেখো।",
+        "answer": "যুধিষ্ঠির, ভীম, অর্জুন, নকুল এবং সহদেব।",
+        "marks": 3
+      },
+      {
+        "id": "c5hin-ch3-s6",
+        "chapterId": "c5-hin-ch3",
+        "lessonId": "c5-hin-ch3-l2",
+        "question": "দ্রোণাচার্য যুধিষ্ঠিরকে আশীর্বাদ করে কী বললেন?",
+        "answer": "“শ্রীকৃষ্ণ তোমাদের সখা। যেখানে ধর্ম সেখানেই কৃষ্ণ। যেখানে কৃষ্ণ সেখানেই জয়।”",
+        "marks": 3
+      },
+      {
+        "id": "c5hin-ch4-s1",
         "chapterId": "c5-hin-ch4",
         "lessonId": "c5-hin-ch4-l1",
-        "question": "হিন্দুদের চারটি প্রধান ধর্মগ্রন্থের নাম লেখো।",
-        "answer": "বেদ, উপনিষদ, শ্রীমদ্ভগবদ্গীতা ও রামায়ণ-মহাভারত।",
-        "marks": 2
+        "question": "পাঁচটি ধর্মগ্রন্থের নাম এবং পুরাণ কতটি তা লেখো।",
+        "answer": "বেদ, উপনিষদ, রামায়ণ, মহাভারত ও শ্রীমদ্ভগবদ্গীতা। পুরাণ ১৮টি মহাপুরাণ ও ১৮টি উপপুরাণে বিভক্ত (যেমন— বিষ্ণুপুরাণ ও ভাগবত পুরাণ)।",
+        "marks": 3
       },
       {
-        "id": "c5hin-ex-s5",
+        "id": "c5hin-ch4-s2",
+        "chapterId": "c5-hin-ch4",
+        "lessonId": "c5-hin-ch4-l1",
+        "question": "ভাগবতকথা কে, কাকে শুনিয়েছিলেন ও যুদ্ধক্ষেত্রে অর্জুন কেন মোহগ্রস্ত হয়ে পড়েন?",
+        "answer": "ব্যাসদেবের পুত্র শুকদেব রাজা পরীক্ষিৎকে ভাগবতকথা শুনিয়েছিলেন। যুদ্ধের প্রাক্কালে উভয় সেনাবাহিনীতে আত্মীয়-স্বজন দেখে অর্জুন মোহগ্রস্ত হয়ে পড়েছিলেন।",
+        "marks": 3
+      },
+      {
+        "id": "c5hin-ch4-s3",
+        "chapterId": "c5-hin-ch4",
+        "lessonId": "c5-hin-ch4-l2",
+        "question": "অগ্নির রূপ কয়টি ও মা মনসাকে কী কী নামে ডাকা হয়?",
+        "answer": "অগ্নির রূপ তিনটি— আকাশে সূর্য, অন্তরীক্ষে বিদ্যুৎ ও পৃথিবীতে অগ্নিশিখা। মা মনসাকে বিষহরা ও পদ্মাবতী নামে ডাকা হয়।",
+        "marks": 3
+      },
+      {
+        "id": "c5hin-ch4-s4",
+        "chapterId": "c5-hin-ch4",
+        "lessonId": "c5-hin-ch4-l2",
+        "question": "কার ক্রোধের ফলে মনসাদেবীর একটি চোখ নষ্ট হয়ে যায়?",
+        "answer": "মা চণ্ডীদেবীর ক্রোধের ফলে মনসাদেবীর একটি চোখ নষ্ট হয়ে গিয়েছিল; তাই তাঁকে একচক্ষুবিশিষ্টা দেবীও বলা হয়।",
+        "marks": 3
+      },
+      {
+        "id": "c5hin-ch4-s5",
+        "chapterId": "c5-hin-ch4",
+        "lessonId": "c5-hin-ch4-l3",
+        "question": "কান্তজী মন্দিরের গায়ে কী রয়েছে এবং লাঙ্গলবন্দ কোন নদীর তীরে অবস্থিত?",
+        "answer": "কান্তজী মন্দিরের গায়ে রামায়ণ-মহাভারতের কাহিনি, কৃষ্ণলীলা ও নৌকাভ্রমণের অপূর্ব পোড়ামাটির টেরাকোটা ফলক রয়েছে। লাঙ্গলবন্দ নারায়ণগঞ্জ জেলার ব্রহ্মপুত্র নদের তীরে অবস্থিত।",
+        "marks": 3
+      },
+      {
+        "id": "c5hin-ch4-s6",
+        "chapterId": "c5-hin-ch4",
+        "lessonId": "c5-hin-ch4-l3",
+        "question": "সম্প্রীতি ও সহাবস্থান কী?",
+        "answer": "সব ধর্ম ও মতের প্রতি শ্রদ্ধাশীল থেকে মিলেমিশে, একে অপরের সাহায্য করে শান্তিতে বসবাস করাই সম্প্রীতি ও সহাবস্থান।",
+        "marks": 3
+      },
+      {
+        "id": "c5hin-ch5-s1",
         "chapterId": "c5-hin-ch5",
         "lessonId": "c5-hin-ch5-l1",
-        "question": "শিক্ষার্থী হিসেবে তুমি কীভাবে দেশপ্রেমের পরিচয় দেবে?",
-        "answer": "নিয়মিত পড়াশোনা করে, পরিবেশ পরিচ্ছন্ন রেখে ও দেশের সম্পদ রক্ষা করে।",
-        "marks": 2
+        "question": "কেন হিন্দুরা প্রকৃতি ও পরিবেশ সংরক্ষণে অধিক যত্নশীল?",
+        "answer": "হিন্দুধর্মে মানুষ ও প্রকৃতি একীভূত এবং প্রকৃতির প্রতিটি উপাদানের মধ্যে ঈশ্বর ও দেবতা বিরাজিত বলে প্রকৃতি সংরক্ষণকে ধর্মের অঙ্গ মনে করা হয়।",
+        "marks": 3
+      },
+      {
+        "id": "c5hin-ch5-s2",
+        "chapterId": "c5-hin-ch5",
+        "lessonId": "c5-hin-ch5-l1",
+        "question": "সকল সৃষ্টির মধ্যে ঈশ্বরের অস্তিত্ব উপলব্ধি করতে পারেন কারা?",
+        "answer": "সংবেদনশীল মানুষ ভক্তিযুক্ত মনে স্রষ্টার প্রতিটি সৃষ্টির দিকে দৃষ্টিপাত করলে ঈশ্বরের অস্তিত্ব উপলব্ধি করতে পারেন।",
+        "marks": 3
+      },
+      {
+        "id": "c5hin-ch5-s3",
+        "chapterId": "c5-hin-ch5",
+        "lessonId": "c5-hin-ch5-l1",
+        "question": "অমল কেন বিড়ালছানাটিকে কোলে তুলে নিয়েছিল?",
+        "answer": "শীতের সকালে পথের পাশে গর্তের জল-কাদায় পড়ে ঠান্ডায় মরতে থাকা বিড়ালছানাটিকে বাঁচানোর জন্য অমল তাকে কোলে তুলে নিয়েছিল।",
+        "marks": 3
+      },
+      {
+        "id": "c5hin-ch5-s4",
+        "chapterId": "c5-hin-ch5",
+        "lessonId": "c5-hin-ch5-l2",
+        "question": "প্রবীর কেন অর্জুনের সাথে যুদ্ধ করেছিলেন?",
+        "answer": "দেশের স্বাধীনতা রক্ষার জন্য মাতা জনার অনুপ্রেরণায় রাজপুত্র প্রবীর অর্জুনের অশ্বমেধ যজ্ঞের ঘোড়া বন্দি করে তাঁর সাথে যুদ্ধ করেছিলেন।",
+        "marks": 3
+      },
+      {
+        "id": "c5hin-ch5-s5",
+        "chapterId": "c5-hin-ch5",
+        "lessonId": "c5-hin-ch5-l2",
+        "question": "তুমি কীভাবে দেশপ্রেম প্রকাশ করবে? একটি উপায় লেখো।",
+        "answer": "নিজের চারপাশের পরিবেশ ও প্রাকৃতিক সম্পদ সংরক্ষণ করে এবং মন দিয়ে পড়াশোনা ও সৎকর্মের মাধ্যমে দেশের মঙ্গল করে আমি দেশপ্রেম প্রকাশ করব।",
+        "marks": 3
       }
     ],
     "broadQuestions": [
       {
-        "id": "c5-hin-b1",
+        "id": "c5hin-ch1-b1",
         "chapterId": "c5-hin-ch1",
-        "question": "হিন্দুধর্মের মূল স্বরূপ, কর্মফল ও জন্মান্তরবাদের তাৎপর্য আলোচনা করো।",
-        "answer": "হিন্দুধর্ম কোনো একজন ব্যক্তির দ্বারা প্রতিষ্ঠিত নয়, এটি শাশ্বত সনাতন জীবনদর্শন। কর্মফলবাদ মানুষকে সৎ ও ন্যায়পরায়ণ হতে অনুপ্রাণিত করে, কারণ প্রতিটি কাজের ভালো-মন্দ ফল মানুষকে ভোগ করতেই হয়।",
+        "lessonId": "c5-hin-ch1-l1",
+        "question": "হিন্দুধর্মকে সনাতন ধর্ম বলার কারণ ও হিন্দুধর্মের মৌলিক বৈশিষ্ট্য ব্যাখ্যা করো।",
+        "answer": "হিন্দুধর্ম কোনো নির্দিষ্ট ব্যক্তি বা প্রবর্তকের দ্বারা সৃষ্ট নয়; এটি চিরন্তন ও চিরকাল ধরে চলে আসছে বলে একে ‘সনাতন ধর্ম’ বলা হয়। এতে এক ঈশ্বরকে ব্রহ্ম, পরমাত্মা, ভগবান প্রভৃতি নামে ও সাকার-নিরাকার উভয় রূপে উপাসনা করা হয়; আত্মার অবিনশ্বরতা, কর্মফল, জন্মান্তর ও জীবসেবা এর মৌলিক বৈশিষ্ট্য।",
         "marks": 6
       },
       {
-        "id": "c5-hin-b2",
+        "id": "c5hin-ch1-b2",
+        "chapterId": "c5-hin-ch1",
+        "lessonId": "c5-hin-ch1-l1",
+        "question": "“কর্মফল অনুসারে জন্মান্তর ঘটে”—গান্ধারী ও শ্রীকৃষ্ণের কথোপকথন থেকে ব্যাখ্যা করো।",
+        "answer": "মানুষ ভালো কর্ম করলে পুণ্য ও মন্দ কর্ম করলে শাস্তি ভোগ করে; মৃত্যুর পর সেই কর্মফল অনুযায়ী পুনর্জন্ম বা জন্মান্তর ঘটে। কুরুক্ষেত্রে শত পুত্রের মৃত্যুতে গান্ধারী কারণ জানতে চাইলে শ্রীকৃষ্ণ জানান, কোনো এক জন্মে শত পতঙ্গকে বিদ্ধ করার কর্মফলেই এ জন্মে তাঁর শত পুত্রের মৃত্যু হয়েছে।",
+        "marks": 6
+      },
+      {
+        "id": "c5hin-ch1-b3",
+        "chapterId": "c5-hin-ch1",
+        "lessonId": "c5-hin-ch1-l2",
+        "question": "হিন্দুধর্মীয় বিধিবিধান ও অনুশাসন পারিবারিক ও সামাজিক জীবনে অনুশীলন করার প্রয়োজনীয়তা লেখো।",
+        "answer": "১. প্রাতঃকৃত্য থেকে রাত্রিকৃত্য পর্যন্ত ছয়টি নিত্যকর্ম মানলে শরীর ও মন সুস্থ থাকে। ২. নিয়মানুবর্তিতার ফলে সমাজ ও পরিবারে শৃঙ্খলা বজায় থাকে। ৩. পিতা-মাতা, শিক্ষক, গুরুজন ও অতিথিকে দেবতাজ্ঞানে শ্রদ্ধা করা শেখায়। ৪. বৃক্ষরোপণ ও পশুপাখি সেবার মাধ্যমে মানুষ আদর্শ ও মানবিক নাগরিক হয়ে ওঠে।",
+        "marks": 6
+      },
+      {
+        "id": "c5hin-ch1-b4",
+        "chapterId": "c5-hin-ch1",
+        "lessonId": "c5-hin-ch1-l2",
+        "question": "স্তব, স্তোত্র ও প্রার্থনা বলতে কী বোঝায় এবং উপনিষদের স্তোত্রটি সরলার্থসহ লেখো।",
+        "answer": "স্তব ও স্তোত্র হলো গদ্যাংশ বা কবিতায় ঈশ্বরের স্তুতি বা প্রশংসা করা, আর প্রার্থনা হলো ভক্তিসহকারে ঈশ্বরের কাছে কল্যাণ কামনা। শ্রীমদ্ভগবদ্গীতা ও শ্রীচণ্ডীর স্তোত্রে ঈশ্বরকে আদিদেব, সৃষ্টি-স্থিতি-বিনাশের শক্তি ও পরম আশ্রয় হিসেবে প্রণাম করা হয়েছে এবং সকল অহংকার চরণতলে ডোবানোর প্রার্থনা করা হয়েছে।",
+        "marks": 6
+      },
+      {
+        "id": "c5hin-ch2-b1",
         "chapterId": "c5-hin-ch2",
-        "question": "ভগবান শ্রীকৃষ্ণের বাল্যলীলা ও কুরুক্ষেত্রে অর্জুনকে দেওয়া নিষ্কাম কর্মযোগের শিক্ষা বর্ণনা করো।",
-        "answer": "শ্রীকৃষ্ণ বাল্যকালে দুষ্ট অসুরদের দমন করে শান্তিশৃঙ্খলা বজায় রেখেছিলেন। কুরুক্ষেত্রের যুদ্ধে তিনি অর্জুনকে ফলের আশা ত্যাগ করে ন্যায়ের পক্ষে যুদ্ধ করার যে অমর উপদেশ দিয়েছিলেন, তাই গীতার নিষ্কাম কর্মযোগ।",
+        "lessonId": "c5-hin-ch2-l1",
+        "question": "পরশুরাম কে ছিলেন? তাঁর সম্পর্কে পাঁচটি বাক্য এবং গীতায় ভগবান শ্রীকৃষ্ণের অবতার সম্পর্কিত বাণীটি লেখো।",
+        "answer": "পরশুরাম ছিলেন ভৃগুবংশীয় জমদগ্নি ও রেণুকার পুত্র এবং বিষ্ণুর ষষ্ঠ অবতার। তিনি শিবের তপস্যায় পরশু বা কুঠার লাভ করেন ও পিতার হত্যাকারী অত্যাচারী ক্ষত্রিয়দের দমন করে মহেন্দ্রপর্বতে তপস্যায় মগ্ন হন। গীতার উক্তি: ‘যদা যদা হি ধর্মস্য গ্লানির্ভবতি ভারত... পরিত্রাণায় সাধূনাং বিনাশায় চ দুষ্কৃতাম্‌’ (সাধুদের পরিত্রাণ ও ধর্মসংস্থাপনের জন্য ভগবান যুগে যুগে অবতীর্ণ হন)।",
         "marks": 6
       },
       {
-        "id": "c5-hin-b3",
+        "id": "c5hin-ch2-b2",
+        "chapterId": "c5-hin-ch2",
+        "lessonId": "c5-hin-ch2-l1",
+        "question": "শ্রীরামচন্দ্রের পারিবারিক জীবন এবং কৈকেয়ী দশরথের কাছে কী কী বর চেয়েছিলেন তা লেখো।",
+        "answer": "অযোধ্যার রাজা দশরথ ও মাতা কৌশল্যার জ্যেষ্ঠ পুত্র ছিলেন শ্রীরামচন্দ্র; তাঁর তিন ভাই ভরত, লক্ষ্মণ ও শত্রুঘ্ন এবং স্ত্রী জনকনন্দিনী সীতা। মন্থরার প্ররোচনায় কৈকেয়ী প্রথম বরে ভরতকে সিংহাসন এবং দ্বিতীয় বরে শ্রীরামকে চৌদ্দ বছরের বনবাস দেওয়ার বর চান। রাম পিতৃসত্য পালনে বনবাস বরণ করেন।",
+        "marks": 6
+      },
+      {
+        "id": "c5hin-ch2-b3",
+        "chapterId": "c5-hin-ch2",
+        "lessonId": "c5-hin-ch2-l2",
+        "question": "স্বামী বিবেকানন্দের জীবনী ও মানবসেবার আদর্শ সংক্ষেপে লেখো।",
+        "answer": "১৮৬৩ খ্রিষ্টাব্দে কলকাতায় নরেন্দ্রনাথ দত্তের জন্ম; রামকৃষ্ণ পরমহংসদেবের শিষ্যত্ব গ্রহণ ও ক্ষেত্রী রাজার দেওয়া ‘স্বামী বিবেকানন্দ’ নাম পান। ১৮৯৩ সালে শিকাগো বিশ্বধর্ম মহাসভায় ‘ভগিনী ও ভ্রাতৃবৃন্দ’ বলে সকল ধর্মের সমন্বয় ও ‘শিবজ্ঞানে জীবসেবা’র আদর্শ প্রচার করেন। ১৮৯৮ সালের প্লেগ মহামারিতে তিনি নিজে আর্তমানবতার সেবা করেন।",
+        "marks": 6
+      },
+      {
+        "id": "c5hin-ch2-b4",
+        "chapterId": "c5-hin-ch2",
+        "lessonId": "c5-hin-ch2-l2",
+        "question": "ভগিনী নিবেদিতা ও হরিচাঁদ ঠাকুরের মানবকল্যাণমূলক অবদান ও উপদেশ বর্ণনা করো।",
+        "answer": "ভগিনী নিবেদিতা (মার্গারেট নোবেল) ভারতে নারীশিক্ষায় বাগবাজারে বালিকা বিদ্যালয় স্থাপন করেন ও প্লেগ সেবায় নিবেদিত ছিলেন বলে রবীন্দ্রনাথ তাঁকে ‘লোকমাতা’ উপাধি দেন। অপরদিকে হরিচাঁদ ঠাকুর ওড়াকান্দি থেকে নিপীড়িত মানুষের শিক্ষাবিস্তার, নীলকরবিরোধী আন্দোলন ও ‘হাতে কাম মুখে নাম’সহ দ্বাদশ আজ্ঞা প্রচার করেন।",
+        "marks": 6
+      },
+      {
+        "id": "c5hin-ch3-b1",
         "chapterId": "c5-hin-ch3",
-        "question": "সদাচার ও সহমর্মিতা কীভাবে ব্যক্তিজীবন ও সমাজে শান্তি আনয়ন করে?",
-        "answer": "সদাচার মানুষের ক্রোধ ও লোভ দূর করে। পারস্পরিক সহমর্মিতা সমাজে সৌহার্দ্য সৃষ্টি করে। এতে একে অপরের দুঃখে পাশে দাঁড়ায় এবং অপরাধমুক্ত সুন্দর সমাজ গঠিত হয়।",
+        "lessonId": "c5-hin-ch3-l1",
+        "question": "সহমর্মিতার একটি উদাহরণ নিজের ভাষায় লেখো এবং ‘সকলে মিলে ভালো থাকলেই ভালো’—কথাটি ব্যাখ্যা করো।",
+        "answer": "বিদ্যালয়ে আসার পথে কোনো অসুস্থ বা ব্যথা পাওয়া সহপাঠীকে ধরে শ্রেণিকক্ষে পৌঁছে দেওয়া এবং অসুস্থ গুরুজন বা অসহায় বৃদ্ধাকে বাজার ও ওষুধের কাজে সাহায্য করাই সহমর্মিতার উদাহরণ। সমাজে আমরা পরস্পরের ওপর নির্ভরশীল বলে সকলের সুখ-দুঃখের অংশীদার হয়ে সবাই মিলে ভালো থাকলে তবেই প্রকৃত শান্তি আসে।",
         "marks": 6
       },
       {
-        "id": "c5-hin-b4",
+        "id": "c5hin-ch3-b2",
+        "chapterId": "c5-hin-ch3",
+        "lessonId": "c5-hin-ch3-l1",
+        "question": "‘রাজা দশরথ ও বিশ্বামিত্র মুনি’—গল্পটি থেকে তুমি কী নৈতিক শিক্ষা পেলে তা লেখো।",
+        "answer": "অযোধ্যার রাজা দশরথ মহামুনি বিশ্বামিত্রকে সাদরে স্বাগত ও শ্রদ্ধা জানিয়েছিলেন এবং বিশ্বামিত্রও যজ্ঞরক্ষায় সাহায্য পেয়ে রাম-লক্ষ্মণ ও দশরথকে আশীর্বাদ করেছিলেন। এ থেকে আমরা বড়ো-ছোটো, অতিথি, গুরুজন ও সমবয়সী সকলের প্রতি পারস্পরিক শ্রদ্ধাবোধ, মর্যাদাপূর্ণ আচরণ এবং মানুষের বিপদে পাশে দাঁড়ানোর শিক্ষা পাই।",
+        "marks": 6
+      },
+      {
+        "id": "c5hin-ch3-b3",
+        "chapterId": "c5-hin-ch3",
+        "lessonId": "c5-hin-ch3-l2",
+        "question": "যুধিষ্ঠিরের চরিত্রের কোন কোন দিক তোমার ভালো লেগেছে তা পাঁচটি বাক্যে লেখো।",
+        "answer": "১. যুধিষ্ঠির শিশুকাল থেকেই ধার্মিক, সত্যবাদী, শান্ত ও চিন্তাশীল ছিলেন। ২. রাজ্য হারানোর পরেও তিনি কারো সাথে অহেতুক বিবাদ বা ষড়যন্ত্র করেননি। ৩. যুদ্ধ শুরুর আগেও তিনি বিপক্ষ দলের গুরুজন ভীষ্ম, দ্রোণ ও কৃপাচার্যকে নতমস্তকে প্রণাম করেন। ৪. তিনি প্রতিশোধের বদলে বিনয়, নম্রতা ও গুরুভক্তির আদর্শ দেখিয়েছেন। ৫. তিনি সর্বদা ধর্ম ও ন্যায়ের পথে অবিচল থেকেছেন।",
+        "marks": 6
+      },
+      {
+        "id": "c5hin-ch3-b4",
+        "chapterId": "c5-hin-ch3",
+        "lessonId": "c5-hin-ch3-l2",
+        "question": "‘যুধিষ্ঠিরের সদাচার’ পাঠটি থেকে তুমি কী শিখলে এবং তা নিজের জীবনে কীভাবে অনুসরণ করবে?",
+        "answer": "পাঠটি থেকে আমরা শিখি যে, প্রিয়জনের প্রতি শ্রদ্ধা ও ভক্তি, বিনয়, সত্যবাদিতা এবং প্রতিপক্ষ গুরুজনদের প্রতিও সম্মান দেখানো সদাচারের মূল কথা। আমিও জীবনে বাবা-মা, শিক্ষক ও গুরুজনদের প্রণাম-শ্রদ্ধা করব, সত্য ও ন্যায়ের পথে চলব এবং সবার সাথে ভালো ও ভদ্র আচরণ করব।",
+        "marks": 6
+      },
+      {
+        "id": "c5hin-ch4-b1",
         "chapterId": "c5-hin-ch4",
-        "question": "শ্রীমদ্ভগবদ্গীতা ও বেদান্ত দর্শনের আলোকে মানবজীবনের লক্ষ্যের পরিচয় দাও।",
-        "answer": "মানবজীবনের চরম লক্ষ্য হলো আত্মজ্ঞান লাভ ও মোক্ষ প্রাপ্তি। অহংকার ও অন্ধ মোহের ঊর্ধ্বে উঠে সত্যের সাধনা করা এবং সকলের মধ্যে ঈশ্বরকে দর্শন করাই গীতার শাশ্বত দর্শন।",
+        "lessonId": "c5-hin-ch4-l1",
+        "question": "ভাগবত পুরাণ ও শ্রীমদ্ভগবদ্গীতা সম্পর্কে আটটি বাক্য লেখো।",
+        "answer": "১. ভাগবত পুরাণ শ্রীমদ্ভাগবত নামে পরিচিত ও বৈষ্ণবদের প্রিয় গ্রন্থ। ২. এতে আঠারো হাজার শ্লোক ও বারোটি স্কন্ধ রয়েছে। ৩. শুকদেব রাজা পরীক্ষিৎকে ভাগবতকথা শুনিয়েছিলেন। ৪. এতে বিষ্ণুর অবতার, শ্রীকৃষ্ণের লীলা ও ভক্তি-বৈরাগ্যের কথা রয়েছে। ৫. শ্রীমদ্ভগবদ্গীতা মহাভারতের ভীষ্মপর্বের অন্তর্ভুক্ত। ৬. এতে আঠারোটি অধ্যায় ও সাতশত শ্লোক আছে বলে একে সপ্তশতী বলে। ৭. কুরুক্ষেত্রের যুদ্ধে অর্জুনকে শ্রীকৃষ্ণের দেওয়া উপদেশই গীতা। ৮. গীতা নিষ্কাম কর্ম, জ্ঞান ও অন্যায়ের বিরুদ্ধে সংগ্রামের শিক্ষা দেয়।",
         "marks": 6
       },
       {
-        "id": "c5-hin-b5",
+        "id": "c5hin-ch4-b2",
+        "chapterId": "c5-hin-ch4",
+        "lessonId": "c5-hin-ch4-l2",
+        "question": "অগ্নির দৈহিক গঠন ও মনসা দেবীর পূজার উদ্দেশ্য ও উপকরণ সম্পর্কে লেখো।",
+        "answer": "বৈদিক দেবতা অগ্নির তিনটি মুখ, চারটি হাত, সাতটি জিহ্বা-শিখা ও তিনটি পা; তাঁর বাহন ছাগ ও সাত ঘোড়ার রথ এবং হোমে ঘৃত, তিল ও সমিধ দিয়ে তাঁর পূজা করা হয়। সর্পদংশন থেকে রক্ষা, সন্তান কামনা ও ঐশ্বর্য লাভে আষাঢ়ের কৃষ্ণপঞ্চমী ও শ্রাবণ-সংক্রান্তিতে সিঁদুর, মধু, হরীতকী, দুধ-কলা ও তুলসী-দুর্বা দিয়ে মনসা পূজা করা হয়।",
+        "marks": 6
+      },
+      {
+        "id": "c5hin-ch4-b3",
+        "chapterId": "c5-hin-ch4",
+        "lessonId": "c5-hin-ch4-l3",
+        "question": "কান্তজী মন্দির, পুরীর জগন্নাথ মন্দির ও ‘লাঙ্গলবন্দ একটি পবিত্র তীর্থক্ষেত্র’—ব্যাখ্যা করো।",
+        "answer": "দিনাজপুরের ঢেপা নদীর তীরে নির্মিত কান্তজী (রুক্মিণীকান্ত) মন্দির নবরত্ন শৈলী ও টেরাকোটা শিল্পের জন্য বিখ্যাত। উড়িষ্যার পুরীতে অষ্টম শতকে অনন্তবর্মন নির্মিত জগন্নাথ মন্দিরে জাতি-ধর্ম নির্বিশেষে মহাপ্রসাদ বিতরণ হয়। নারায়ণগঞ্জের ব্রহ্মপুত্র নদের তীরে লাঙ্গলবন্দে চৈত্র-শুক্লাষ্টমী স্নানে অসংখ্য পুণ্যার্থী পুণ্যলাভ করেন।",
+        "marks": 6
+      },
+      {
+        "id": "c5hin-ch4-b4",
+        "chapterId": "c5-hin-ch4",
+        "lessonId": "c5-hin-ch4-l3",
+        "question": "তীর্থস্থানগুলো ভক্তদের জীবনে কীভাবে প্রভাব ফেলে? উদাহরণসহ ব্যাখ্যা করো।",
+        "answer": "তীর্থক্ষেত্রে গমন করলে ভক্তদের দেহ-মন পবিত্র হয়, হিংসা-বিদ্বেষ দূর হয়ে মনে শান্তি ও পরস্পরের প্রতি শ্রদ্ধাবোধ সৃষ্টি হয়। যেমন— লাঙ্গলবন্দে অষ্টমী স্নান, কান্তজী মন্দিরের রাসমেলা ও পুরীর রথযাত্রায় দেশ-বিদেশের মানুষ সমবেত হয়ে সাম্প্রদায়িক সম্প্রীতি ও মানবকল্যাণের চেতনা লাভ করেন।",
+        "marks": 6
+      },
+      {
+        "id": "c5hin-ch5-b1",
         "chapterId": "c5-hin-ch5",
-        "question": "প্রকৃতি, মানবজাতি ও ঈশ্বরের অভিন্নতার আলোকে জীবসেবা ও দেশপ্রেমের কর্তব্য ব্যাখ্যা করো।",
-        "answer": "ঈশ্বর বাইরে কোথাও নন, প্রকৃতি ও সকল জীবের মধ্যেই তাঁর উপস্থিতি। তাই বৃক্ষলতা রক্ষা করা, অবলা প্রাণীর সেবা করা এবং দেশের মানুষকে ভালোবাসা প্রকারান্তরে পরমেশ্বরের উপাসনা।",
+        "lessonId": "c5-hin-ch5-l1",
+        "question": "মানুষের জীবন কীভাবে প্রকৃতির ওপর নির্ভরশীল এবং পরিবেশ সংরক্ষণের পাঁচটি উপায় লেখো।",
+        "answer": "মানুষ খাদ্য, বস্ত্র, বাসস্থান, অক্সিজেন ও জীবনধারণের সকল উপাদানের জন্য প্রকৃতির ওপর নির্ভরশীল; তাই প্রকৃতিতে গাছপালা ও জীববৈচিত্র্য টিকে থাকা অপরিহার্য। সংরক্ষণের উপায়: ১. বৃক্ষরোপণ ও গাছের যত্ন নেওয়া, ২. বিনা কারণে বন উজাড় না করা, ৩. পশুপাখি ও প্রাণীদের প্রতি দয়ালু হওয়া, ৪. নদী ও জলাশয় দূষণমুক্ত রাখা এবং ৫. প্রাকৃতিক সম্পদের অপচয় রোধ করা।",
+        "marks": 6
+      },
+      {
+        "id": "c5hin-ch5-b2",
+        "chapterId": "c5-hin-ch5",
+        "lessonId": "c5-hin-ch5-l1",
+        "question": "‘জীবসেবাই ঈশ্বরসেবা’—পাঁচটি বাক্যে এবং অমলের জীবসেবার কাহিনি অবলম্বনে ব্যাখ্যা করো।",
+        "answer": "১. স্রষ্টা ঈশ্বর আত্মারূপে প্রতিটি জীবের মধ্যে বিরাজ করেন। ২. তাই মানুষ, পশুপাখি ও উদ্ভিদকে ভালোবাসা মানেই ঈশ্বরকে ভালোবাসা। ৩. জলকাদায় আটকে পড়া বিড়ালছানাকে উদ্ধার ও পরিচর্যা করে অমল অনুপম জীবসেবার উদাহরণ দেখিয়েছে। ৪. মায়ের কাজে অসুবিধা বা স্কুলে দেরির ভয় সত্ত্বেও অমলের দয়া ও সহানুভূতি শিক্ষক-সহপাঠী সবার প্রশংসা পেয়েছে। ৫. অতএব অসহায় জীবের সেবা করাই সর্বশ্রেষ্ঠ ঈশ্বর আরাধনা।",
+        "marks": 6
+      },
+      {
+        "id": "c5hin-ch5-b3",
+        "chapterId": "c5-hin-ch5",
+        "lessonId": "c5-hin-ch5-l2",
+        "question": "‘জননী জন্মভূমিশ্চ স্বর্গাদপি গরীয়সী’ এবং প্রবীরের দেশপ্রেম কীভাবে বিশ্বপ্রেমে উন্নীত হয় বুঝিয়ে লেখো।",
+        "answer": "রামায়ণের বাণী ‘জননী জন্মভূমিশ্চ স্বর্গাদপি গরীয়সী’-এর অর্থ জন্মদাত্রী মা ও জন্মভূমি স্বর্গের চেয়েও শ্রেষ্ঠ। মাহিষ্মতীপুরের রাজপুত্র প্রবীর মায়ের অনুপ্রেরণায় অর্জুনের অশ্বমেধের ঘোড়া বন্দি করে স্বাধীনতা রক্ষায় প্রাণ দিয়ে অমর হয়েছেন। নিজের দেশকে ভালোবেসে সৎকর্ম করলে তা সমগ্র পৃথিবীর কল্যাণে নিবেদিত হয়ে ‘সর্বে ভবন্তু সুখিনঃ’ আদর্শে বিশ্বপ্রেমে উন্নীত হয়।",
         "marks": 6
       }
     ],
     "classification": [
       {
-        "id": "c5hin-cls1",
-        "chapterId": "c5-hin-ch4",
-        "title": "ধর্মগ্রন্থ ও তীর্থক্ষেত্র অনুযায়ী ভাগ করো: বেদ, ঢাকেশ্বরী মন্দির, গীতা, চন্দ্রনাথ ধাম।",
+        "id": "c5hin-cla1",
+        "chapterId": "c5-hin-ch1",
+        "lessonId": "c5-hin-ch1-l2",
+        "title": "নিচের নিত্যকর্মগুলো দিনের প্রথম ও শেষ ভাগের কাজ অনুযায়ী আলাদা করো: প্রাতঃকৃত্য, পূর্বাহ্ণকৃত্য, মধ্যাহ্নকৃত্য, অপরাহ্ণকৃত্য, সায়ংকৃত্য, রাত্রিকৃত্য",
         "items": [
-          "বেদ",
-          "গীতা",
-          "ঢাকেশ্বরী মন্দির",
-          "চন্দ্রনাথ ধাম"
+          "প্রাতঃকৃত্য",
+          "পূর্বাহ্ণকৃত্য",
+          "মধ্যাহ্নকৃত্য",
+          "অপরাহ্ণকৃত্য",
+          "সায়ংকৃত্য",
+          "রাত্রিকৃত্য"
         ],
         "columns": [
           {
-            "name": "ধর্মগ্রন্থ",
+            "name": "দিনের প্রথম ও মধ্যভাগের নিত্যকর্ম",
             "items": [
-              "বেদ",
-              "গীতা"
+              "প্রাতঃকৃত্য",
+              "পূর্বাহ্ণকৃত্য",
+              "মধ্যাহ্নকৃত্য"
             ]
           },
           {
-            "name": "মন্দির/তীর্থক্ষেত্র",
+            "name": "বিকাল ও রাত্রির নিত্যকর্ম",
             "items": [
-              "ঢাকেশ্বরী মন্দির",
-              "চন্দ্রনাথ ধাম"
+              "অপরাহ্ণকৃত্য",
+              "সায়ংকৃত্য",
+              "রাত্রিকৃত্য"
             ]
           }
         ],
-        "marks": 3
+        "marks": 4
       },
       {
-        "id": "c5hin-cls2",
-        "chapterId": "c5-hin-ch3",
-        "title": "সদাচার ও অসদাচার ভাগ করো: বড়দের প্রণাম করা, কর্কশ কথা বলা, সত্য বলা, সহমর্মী হওয়া।",
+        "id": "c5hin-cla2",
+        "chapterId": "c5-hin-ch4",
+        "lessonId": "c5-hin-ch4-l3",
+        "title": "বিষয়গুলোকে ধর্মগ্রন্থ এবং মন্দির ও তীর্থক্ষেত্র অনুযায়ী ভাগ করো: ভাগবত পুরাণ, শ্রীমদ্ভগবদ্গীতা, কান্তজী মন্দির, পুরীর জগন্নাথ মন্দির, লাঙ্গলবন্দ, মথুরা",
         "items": [
-          "বড়দের প্রণাম করা",
-          "সত্য বলা",
-          "সহমর্মী হওয়া",
-          "কর্কশ কথা বলা"
+          "ভাগবত পুরাণ",
+          "শ্রীমদ্ভগবদ্গীতা",
+          "কান্তজী মন্দির",
+          "পুরীর জগন্নাথ মন্দির",
+          "লাঙ্গলবন্দ",
+          "মথুরা"
         ],
         "columns": [
           {
-            "name": "সদাচার",
+            "name": "হিন্দুধর্মগ্রন্থ",
             "items": [
-              "বড়দের প্রণাম করা",
-              "সত্য বলা",
-              "সহমর্মী হওয়া"
+              "ভাগবত পুরাণ",
+              "শ্রীমদ্ভগবদ্গীতা"
             ]
           },
           {
-            "name": "অসদাচার",
+            "name": "মন্দির ও তীর্থক্ষেত্র",
             "items": [
-              "কর্কশ কথা বলা"
+              "কান্তজী মন্দির",
+              "পুরীর জগন্নাথ মন্দির",
+              "লাঙ্গলবন্দ",
+              "মথুরা"
             ]
           }
         ],
-        "marks": 3
+        "marks": 4
       }
     ],
     "differences": [
       {
         "id": "c5hin-dif1",
-        "chapterId": "c5-hin-ch2",
-        "itemA": "অবতার",
-        "itemB": "মহাপুরুষ/সাধু",
+        "chapterId": "c5-hin-ch1",
+        "lessonId": "c5-hin-ch1-l1",
+        "itemA": "সগুণ ঈশ্বর",
+        "itemB": "নির্গুণ ঈশ্বর",
         "points": [
           {
-            "aspect": "মূল বৈশিষ্ট্য",
-            "valA": "ধর্ম ও ন্যায়রক্ষায় স্বয়ং ঈশ্বরের মর্ত্যে অবতরণই অবতার (যেমন শ্রীরাম, শ্রীকৃষ্ণ)।",
-            "valB": "ঈশ্বরপ্রেমে মগ্ন সাধক ও মানবকল্যাণে নিবেদিত ব্যক্তিরা হলেন মহাপুরুষ (যেমন স্বামী বিবেকানন্দ)।"
+            "aspect": "স্বরূপ ও প্রকাশ",
+            "valA": "ঈশ্বর যখন ইচ্ছামতো রূপ ধারণ করেন (যেমন—সৃষ্টিতে ব্রহ্মা, পালনে বিষ্ণু, বিদ্যায় সরস্বতী ও শক্তিতে দুর্গা), তখন তিনি সগুণ বা দেব-দেবী।",
+            "valB": "সমস্ত গুণের অতীত, কোনো নির্দিষ্ট রূপ বা গুণে সীমাবদ্ধ নয় এমন পরম অস্তিত্বই নির্গুণ ঈশ্বর বা পরমব্রহ্ম।"
+          }
+        ],
+        "marks": 3
+      },
+      {
+        "id": "c5hin-dif2",
+        "chapterId": "c5-hin-ch4",
+        "lessonId": "c5-hin-ch4-l2",
+        "itemA": "অগ্নিদেবতা",
+        "itemB": "মনসাদেবী",
+        "points": [
+          {
+            "aspect": "পরিচয়, বাহন ও পূজার নিয়ম",
+            "valA": "প্রাকৃতিক শক্তির প্রতীক বৈদিক দেবতা, ছাগবাহন ও অগ্নিকোণের অধিপতি; যজ্ঞে ঘৃত-তিল দিয়ে তাঁর পূজা হয়।",
+            "valB": "সর্পদেবী বা লৌকিক দেবী, হংসবাহিনী ও সর্পপরিবেষ্টিতা; আষাঢ়ের কৃষ্ণপঞ্চমী ও শ্রাবণ সংক্রান্তিতে তাঁর পূজা হয়।"
           }
         ],
         "marks": 3
