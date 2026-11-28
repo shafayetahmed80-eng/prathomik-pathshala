@@ -660,9 +660,9 @@ export default function ExamWorksheetGenerator() {
       );
     }
     return activeExam.matching.answers.map((ans) => {
-      let parts = ans.split(/\s*(?:—|–|\+|->|→)\s*/);
+      let parts = ans.split(/\s*(?:—|–|->|→)\s*/);
       if (parts.length < 2) {
-        parts = ans.split(/\s*:\s*/);
+        parts = ans.split(/\s*(?:\+|:)\s*/);
       }
       if (parts.length >= 2) {
         const lText = stripMatchingPrefix(parts[0]);

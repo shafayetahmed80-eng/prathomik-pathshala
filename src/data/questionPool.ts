@@ -127,17 +127,65 @@ export function generateDynamicMathProblems(
     const fruit = pickRandom(FRUITS);
     const item = pickRandom(STATIONERY);
 
-    const isGeometry = hasCh("c3-m-u12", "c4-m-ch10", "c5-m-u9");
+    const singleChapterId = chIds.length === 1 ? chIds[0] : undefined;
+    const isGeometry = hasCh("c1-m-u12", "c2-m-u8", "c3-m-u12", "c4-m-ch10", "c5-m-u9");
     const isMeasurement = hasCh("c3-m-u11", "c4-m-ch9", "c5-m-u8");
     const isFraction = hasCh("c3-m-u9", "c4-m-ch7", "c5-m-u4");
     const isPercent = hasCh("c5-m-u6");
 
     if (classId === "class-1") {
+      const isSubtraction = hasCh("c1-m-u5", "c1-m-u8", "c1-m-u16");
+      const isMoney = hasCh("c1-m-u17");
+      const isPattern = hasCh("c1-m-u13");
+      const isComparison = hasCh("c1-m-u1", "c1-m-u2");
       if (isGeometry) {
         problems.push({
           id: `math-dyn-c1-geo-${Date.now()}-${i}`,
-          question: `একটি তিনকোনা (ত্রিভুজ) ও একটি চারকোনা (চতুর্ভুজ) আকৃতি খাতায় সুন্দর করে আঁকো এবং এদের কয়টি করে কোণ আছে তা লেখো।`,
-          answer: `ত্রিভুজের ৩টি কোণ ও ৩টি বাহু থাকে। চতুর্ভুজের ৪টি কোণ ও ৪টি বাহু থাকে।`,
+          ...(singleChapterId ? { chapterId: singleChapterId } : {}),
+          question: `একটি গোল, একটি তিনকোনা ও একটি চারকোনা আকৃতি খাতায় সুন্দর করে আঁকো এবং প্রত্যেকটির কয়টি কোনা আছে তা লেখো।`,
+          answer: `গোল আকৃতির কোনো কোনা নেই, তিনকোনা আকৃতির ৩টি কোনা ও চারকোনা আকৃতির ৪টি কোনা আছে।`,
+          marks: broadMark
+        });
+      } else if (isMoney) {
+        const noteA = pickRandom([10, 20]);
+        const noteB = pickRandom([2, 5, 10]);
+        const totalTk = noteA + noteB;
+        problems.push({
+          id: `math-dyn-c1-tk-${Date.now()}-${i}`,
+          ...(singleChapterId ? { chapterId: singleChapterId } : {}),
+          question: `${name1}-এর কাছে একটি ${toBnDigits(noteA)} টাকার নোট ও একটি ${toBnDigits(noteB)} টাকার নোট আছে। তার কাছে মোট কত টাকা হলো?`,
+          answer: `গাণিতিক বাক্য: ${toBnDigits(noteA)} + ${toBnDigits(noteB)} = ${toBnDigits(totalTk)}। অতএব, মোট ${toBnDigits(totalTk)} টাকা হলো।`,
+          marks: broadMark
+        });
+      } else if (isPattern) {
+        const a = randInt(1, 4);
+        const b = randInt(5, 8);
+        problems.push({
+          id: `math-dyn-c1-pat-${Date.now()}-${i}`,
+          ...(singleChapterId ? { chapterId: singleChapterId } : {}),
+          question: `প্যাটার্নটি পূরণ করো ও নিয়মটি লেখো: ${toBnDigits(a)}, ${toBnDigits(b)}, ${toBnDigits(a)}, ${toBnDigits(b)}, ____, ____।`,
+          answer: `শূন্যস্থানে ${toBnDigits(a)}, ${toBnDigits(b)} বসবে। এখানে ${toBnDigits(a)} এবং ${toBnDigits(b)} পালাক্রমে এসেছে।`,
+          marks: broadMark
+        });
+      } else if (isComparison) {
+        const cA = randInt(2, 5);
+        const cB = cA + randInt(2, 4);
+        problems.push({
+          id: `math-dyn-c1-cmp-${Date.now()}-${i}`,
+          ...(singleChapterId ? { chapterId: singleChapterId } : {}),
+          question: `এক ঝুড়িতে ${toBnDigits(cA)}টি ${fruit} এবং অন্য ঝুড়িতে ${toBnDigits(cB)}টি ${fruit} আছে। কোন ঝুড়িতে বেশি এবং কোনটিতে কম ${fruit} আছে লেখো।`,
+          answer: `${toBnDigits(cB)}টি ${fruit} থাকা ঝুড়িতে বেশি এবং ${toBnDigits(cA)}টি ${fruit} থাকা ঝুড়িতে কম আছে।`,
+          marks: broadMark
+        });
+      } else if (isSubtraction) {
+        const c1 = randInt(12, 18);
+        const c2 = randInt(3, 8);
+        const rem = c1 - c2;
+        problems.push({
+          id: `math-dyn-c1-sub-${Date.now()}-${i}`,
+          ...(singleChapterId ? { chapterId: singleChapterId } : {}),
+          question: `${name1}-এর কাছে ${toBnDigits(c1)}টি ${fruit} ছিল। সে ${toBnDigits(c2)}টি ${fruit} ছোটো ভাইকে দিল। তার কাছে আর কয়টি রইল?`,
+          answer: `গাণিতিক বাক্য: ${toBnDigits(c1)} - ${toBnDigits(c2)} = ${toBnDigits(rem)}। অতএব, তার কাছে ${toBnDigits(rem)}টি রইল।`,
           marks: broadMark
         });
       } else {
@@ -146,6 +194,7 @@ export function generateDynamicMathProblems(
         const total = c1 + c2;
         problems.push({
           id: `math-dyn-c1-${Date.now()}-${i}`,
+          ...(singleChapterId ? { chapterId: singleChapterId } : {}),
           question: `একটি ঝুড়িতে ${toBnDigits(c1)}টি ${fruit} ছিল। ${name1} বাজার থেকে আরও ${toBnDigits(c2)}টি ${fruit} এনে ঝুড়িতে রাখল। এখন ঝুড়িতে মোট কতটি ${fruit} হলো? গাণিতিক বাক্যে লেখো ও হিসাব করো।`,
           answer: `গাণিতিক বাক্য: ${toBnDigits(c1)} + ${toBnDigits(c2)} = ${toBnDigits(total)}। অতএব, ঝুড়িতে মোট ${toBnDigits(total)}টি ${fruit} হলো।`,
           marks: broadMark
@@ -12525,111 +12574,461 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
   "class-1-math": {
     "mcq": [
       {
-        "id": "c1m-m1",
+        "id": "c1m-u1-m1",
         "chapterId": "c1-m-u1",
-        "lessonId": "c1-m-l1",
-        "question": "কোনটি সবচেয়ে ভারী? 🪨 ইট নাকি 🪶 পাখির পালক?",
+        "lessonId": "c1-m-u1-l1",
+        "question": "দুটি কাচের গ্লাসের মধ্যে বেশি পানি থাকা গ্লাসটির বিপরীত কী?",
         "options": [
-          "ইট",
+          "কম পানি",
+          "বড়ো গ্লাস",
+          "ভারী গ্লাস",
+          "কাছের গ্লাস"
+        ],
+        "answer": "কম পানি",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u1-m2",
+        "chapterId": "c1-m-u1",
+        "lessonId": "c1-m-u1-l1",
+        "question": "দুটি ফুটবলের মধ্যে আকারে ছোটো বলটি চেনার উপায় কী?",
+        "options": [
+          "পাশাপাশি রেখে ছোটো-বড়ো তুলনা করা",
+          "ওজন করা",
+          "দূরত্ব মাপা",
+          "রং দেখা"
+        ],
+        "answer": "পাশাপাশি রেখে ছোটো-বড়ো তুলনা করা",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u1-m3",
+        "chapterId": "c1-m-u1",
+        "lessonId": "c1-m-u1-l2",
+        "question": "দুটি মইয়ের মধ্যে উচ্চতায় বড়োটিকে কী বলা হয়?",
+        "options": [
+          "লম্বা",
+          "খাটো",
+          "হালকা",
+          "কম"
+        ],
+        "answer": "লম্বা",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u1-m4",
+        "chapterId": "c1-m-u1",
+        "lessonId": "c1-m-u1-l2",
+        "question": "পাখির পালক ও কাঁঠালের মধ্যে কোনটি হালকা?",
+        "options": [
           "পাখির পালক",
+          "কাঁঠাল",
           "দুটোই সমান",
           "কোনোটিই নয়"
         ],
-        "answer": "ইট",
+        "answer": "পাখির পালক",
         "marks": 1
       },
       {
-        "id": "c1m-m2",
-        "chapterId": "c1-m-u2",
-        "lessonId": "c1-m-l3",
-        "question": "৪ এর পরবর্তী সংখ্যা কোনটি?",
+        "id": "c1m-u1-m5",
+        "chapterId": "c1-m-u1",
+        "lessonId": "c1-m-u1-l2",
+        "question": "একটি লাল গাড়ি ও একটি রিকশার মধ্যে লাইটপোস্টের কাছাকাছি রিকশা থাকলে গাড়িটি কোথায়?",
         "options": [
-          "৩",
-          "৫",
-          "৬",
-          "২"
+          "দূরে",
+          "কাছে",
+          "খাটো",
+          "ভারী"
         ],
-        "answer": "৫",
+        "answer": "দূরে",
         "marks": 1
       },
       {
-        "id": "c1m-m3",
+        "id": "c1m-u2-m1",
         "chapterId": "c1-m-u2",
-        "lessonId": "c1-m-l4",
-        "question": "কোন সংখ্যাটি সবচেয়ে বড়? ৭, ৩, ৯, ৫?",
+        "lessonId": "c1-m-u2-l1",
+        "question": "দাগ টেনে ২টি আমের সাথে নিচের কোন দলটি মিলানো যাবে?",
+        "options": [
+          "২টি ছাতা",
+          "৩টি কলা",
+          "১টি কাঁঠাল",
+          "৪টি আপেল"
+        ],
+        "answer": "২টি ছাতা",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u2-m2",
+        "chapterId": "c1-m-u2",
+        "lessonId": "c1-m-u2-l1",
+        "question": "৫টি আপেল ও ৫টি লাল টমেটো থাকলে উভয় দলের বস্তুর সংখ্যা কেমন?",
+        "options": [
+          "সমান",
+          "কম",
+          "বেশি",
+          "ভিন্ন"
+        ],
+        "answer": "সমান",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u2-m3",
+        "chapterId": "c1-m-u2",
+        "lessonId": "c1-m-u2-l2",
+        "question": "ছবিতে ৫টি বাঘ ও ৮টি বেলুন থাকলে কোনটি বেশি?",
+        "options": [
+          "বেলুন",
+          "বাঘ",
+          "দুটোই সমান",
+          "মাছ"
+        ],
+        "answer": "বেলুন",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u2-m4",
+        "chapterId": "c1-m-u2",
+        "lessonId": "c1-m-u2-l2",
+        "question": "৬টি মাছ এবং ৬টি পেয়ালা ছবিতে থাকলে এদের মিল কেমন?",
+        "options": [
+          "সমান সংখ্যক",
+          "একটি বেশি",
+          "একটি কম",
+          "শূন্য সংখ্যক"
+        ],
+        "answer": "সমান সংখ্যক",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u2-m5",
+        "chapterId": "c1-m-u2",
+        "lessonId": "c1-m-u2-l2",
+        "question": "বস্তু গুনে সংখ্যা ঠিক রাখার সহজ পদ্ধতি কী?",
+        "options": [
+          "একটি একটি করে আঙুল রেখে গণনা করা",
+          "না দেখেই অনুমান করা",
+          "সব বাদ দেওয়া",
+          "উল্টো করে ধরা"
+        ],
+        "answer": "একটি একটি করে আঙুল রেখে গণনা করা",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u3-m1",
+        "chapterId": "c1-m-u3",
+        "lessonId": "c1-m-u3-l1",
+        "question": "প্লেটে ২টি আম ছিল, সবগুলো খেয়ে ফেললে প্লেটে কয়টি আম থাকবে?",
+        "options": [
+          "০",
+          "১",
+          "২",
+          "৩"
+        ],
+        "answer": "০",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u3-m2",
+        "chapterId": "c1-m-u3",
+        "lessonId": "c1-m-u3-l1",
+        "question": "৬ ও ৮-এর ঠিক মাঝের সংখ্যাটি কত?",
         "options": [
           "৭",
-          "৩",
-          "৯",
-          "৫"
-        ],
-        "answer": "৯",
-        "marks": 1
-      },
-      {
-        "id": "c1m-m4",
-        "chapterId": "c1-m-u3",
-        "lessonId": "c1-m-l5",
-        "question": "দৌড় প্রতিযোগিতায় সবার আগে থাকলে অবস্থান কী বলা হয়?",
-        "options": [
-          "প্রথম (১ম)",
-          "দ্বিতীয় (২য়)",
-          "তৃতীয় (৩য়)",
-          "চতুর্থ (৪র্থ)"
-        ],
-        "answer": "প্রথম (১ম)",
-        "marks": 1
-      },
-      {
-        "id": "c1m-m5",
-        "chapterId": "c1-m-u4",
-        "lessonId": "c1-m-l7",
-        "question": "৩ + ২ = কত?",
-        "options": [
-          "৪",
           "৫",
-          "৬",
-          "৭"
+          "৯",
+          "৬"
         ],
-        "answer": "৫",
+        "answer": "৭",
         "marks": 1
       },
       {
-        "id": "c1m-m6",
-        "chapterId": "c1-m-u4",
-        "lessonId": "c1-m-l8",
-        "question": "৬ + ৪ = কত?",
+        "id": "c1m-u3-m3",
+        "chapterId": "c1-m-u3",
+        "lessonId": "c1-m-u3-l2",
+        "question": "১০টি ১-এর কাঠি একসাথে করলে কী তৈরি হয়?",
+        "options": [
+          "১ দশ",
+          "২ দশ",
+          "৫ দশ",
+          "০"
+        ],
+        "answer": "১ দশ",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u3-m4",
+        "chapterId": "c1-m-u3",
+        "lessonId": "c1-m-u3-l2",
+        "question": "কম থেকে বেশি ক্রমে সাজানো সঠিক সারি কোনটি?",
+        "options": [
+          "১, ৩, ৫, ৭, ৯",
+          "৯, ৭, ৫, ৩, ১",
+          "৫, ২, ৮, ১",
+          "৮, ৬, ৪, ৩"
+        ],
+        "answer": "১, ৩, ৫, ৭, ৯",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u3-m5",
+        "chapterId": "c1-m-u3",
+        "lessonId": "c1-m-u3-l2",
+        "question": "বেশি থেকে কম ক্রমে সাজালে ৯-এর ঠিক পরের সংখ্যা কত হবে?",
         "options": [
           "৮",
-          "৯",
           "১০",
-          "১১"
+          "৬",
+          "১"
         ],
-        "answer": "১০",
+        "answer": "৮",
         "marks": 1
       },
       {
-        "id": "c1m-m7",
-        "chapterId": "c1-m-u5",
-        "lessonId": "c1-m-l9",
-        "question": "৭ থেকে ৩ বাদ দিলে কত থাকে?",
+        "id": "c1m-u4-m1",
+        "chapterId": "c1-m-u4",
+        "lessonId": "c1-m-u4-l1",
+        "question": "একটি গাছে ৩টি কলা ও আর ১টি কলা একসাথে রাখলে কয়টি কলা হয়?",
         "options": [
-          "৩",
-          "৪",
-          "৫",
-          "২"
+          "৪টি",
+          "২টি",
+          "৫টি",
+          "৩টি"
         ],
-        "answer": "৪",
+        "answer": "৪টি",
         "marks": 1
       },
       {
-        "id": "c1m-m8",
-        "chapterId": "c1-m-u5",
-        "lessonId": "c1-m-l10",
-        "question": "৮ - ৫ = কত?",
+        "id": "c1m-u4-m2",
+        "chapterId": "c1-m-u4",
+        "lessonId": "c1-m-u4-l1",
+        "question": "২ + ০ = কত?",
         "options": [
           "২",
+          "০",
+          "২০",
+          "৩"
+        ],
+        "answer": "২",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u4-m3",
+        "chapterId": "c1-m-u4",
+        "lessonId": "c1-m-u4-l1",
+        "question": "পার্কে ৫ জন শিশু খেলছিল, পরে আরও ২ জন এলে মোট কতজন শিশু হলো?",
+        "options": [
+          "৭ জন",
+          "৩ জন",
+          "৬ জন",
+          "৮ জন"
+        ],
+        "answer": "৭ জন",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u4-m4",
+        "chapterId": "c1-m-u4",
+        "lessonId": "c1-m-u4-l2",
+        "question": "একই যোগফল (৮) পাওয়া যায় নিচের কোন জোড়া থেকে?",
+        "options": [
+          "৫ + ৩ এবং ৪ + ৪",
+          "২ + ১ এবং ৩ + ৩",
+          "৪ + ৫ এবং ৫ + ২",
+          "১ + ৯ এবং ২ + ২"
+        ],
+        "answer": "৫ + ৩ এবং ৪ + ৪",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u4-m5",
+        "chapterId": "c1-m-u4",
+        "lessonId": "c1-m-u4-l2",
+        "question": "৬টি লাল আপেল ও ৩টি সবুজ আপেল একসাথে মোট কয়টি আপেল?",
+        "options": [
+          "৯টি",
+          "৮টি",
+          "১০টি",
+          "৭টি"
+        ],
+        "answer": "৯টি",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u5-m1",
+        "chapterId": "c1-m-u5",
+        "lessonId": "c1-m-u5-l1",
+        "question": "৫টি পাখি বসে ছিল, ২টি উড়ে গেলে আর কয়টি পাখি থাকে?",
+        "options": [
+          "৩টি",
+          "৭টি",
+          "২টি",
+          "৪টি"
+        ],
+        "answer": "৩টি",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u5-m2",
+        "chapterId": "c1-m-u5",
+        "lessonId": "c1-m-u5-l1",
+        "question": "বিয়োগফল শূন্য হয় কোন ক্ষেত্রে?",
+        "options": [
+          "৪ - ৪",
+          "৪ - ০",
+          "৪ - ১",
+          "৪ - ২"
+        ],
+        "answer": "৪ - ৪",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u5-m3",
+        "chapterId": "c1-m-u5",
+        "lessonId": "c1-m-u5-l1",
+        "question": "রিমির ৬টি ও রাজুর ৪টি বেলুন থাকলে রিমির কয়টি বেলুন বেশি আছে?",
+        "options": [
+          "২টি",
+          "১০টি",
+          "৩টি",
+          "৪টি"
+        ],
+        "answer": "২টি",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u5-m4",
+        "chapterId": "c1-m-u5",
+        "lessonId": "c1-m-u5-l2",
+        "question": "মেহজাবিন ১০টি ফুল তুলে তার ভাইকে ৫টি দিলে তার কাছে কয়টি ফুল রইল?",
+        "options": [
+          "৫টি",
+          "৬টি",
+          "৪টি",
+          "৭টি"
+        ],
+        "answer": "৫টি",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u5-m5",
+        "chapterId": "c1-m-u5",
+        "lessonId": "c1-m-u5-l2",
+        "question": "খালি ঘরে কত বসবে: ৮ - ___ = ৫?",
+        "options": [
           "৩",
+          "২",
+          "৪",
+          "৬"
+        ],
+        "answer": "৩",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u6-m1",
+        "chapterId": "c1-m-u6",
+        "lessonId": "c1-m-u6-l1",
+        "question": "১ দশ ও ৩ একক মিলে কত হয়?",
+        "options": [
+          "১৩",
+          "৩১",
+          "১৪",
+          "১২"
+        ],
+        "answer": "১৩",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u6-m2",
+        "chapterId": "c1-m-u6",
+        "lessonId": "c1-m-u6-l1",
+        "question": "১৫-এর ঠিক আগের সংখ্যা কোনটি?",
+        "options": [
+          "১৪",
+          "১৬",
+          "১২",
+          "১৩"
+        ],
+        "answer": "১৪",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u6-m3",
+        "chapterId": "c1-m-u6",
+        "lessonId": "c1-m-u6-l2",
+        "question": "২ দশ মিলে কোন সংখ্যা হয়?",
+        "options": [
+          "২০",
+          "১৯",
+          "১২",
+          "১০"
+        ],
+        "answer": "২০",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u6-m4",
+        "chapterId": "c1-m-u6",
+        "lessonId": "c1-m-u6-l2",
+        "question": "১৯-এর পরবর্তী সংখ্যা কোনটি?",
+        "options": [
+          "২০",
+          "১৮",
+          "১৭",
+          "১০"
+        ],
+        "answer": "২০",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u6-m5",
+        "chapterId": "c1-m-u6",
+        "lessonId": "c1-m-u6-l2",
+        "question": "১ দশ ৮ সংখ্যাটিকে কী বলে পড়ি?",
+        "options": [
+          "আঠারো",
+          "সতেরো",
+          "উনিশ",
+          "ষোলো"
+        ],
+        "answer": "আঠারো",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u7-m1",
+        "chapterId": "c1-m-u7",
+        "lessonId": "c1-m-u7-l1",
+        "question": "৯ + ৪ হিসাব করতে ৯-কে ১০ বানাতে কত যোগ করতে হয়?",
+        "options": [
+          "১",
+          "২",
+          "৩",
+          "৪"
+        ],
+        "answer": "১",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u7-m2",
+        "chapterId": "c1-m-u7",
+        "lessonId": "c1-m-u7-l1",
+        "question": "১২ + ৫ = কত?",
+        "options": [
+          "১৭",
+          "১৬",
+          "১৮",
+          "১৫"
+        ],
+        "answer": "১৭",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u7-m3",
+        "chapterId": "c1-m-u7",
+        "lessonId": "c1-m-u7-l1",
+        "question": "৮ + ৫ যোগে ৮ ও ২ মিলে ১০ হলে বাকি কত থাকে?",
+        "options": [
+          "৩",
+          "২",
           "৪",
           "৫"
         ],
@@ -12637,1748 +13036,4179 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "marks": 1
       },
       {
-        "id": "c1m-m9",
-        "chapterId": "c1-m-u6",
-        "lessonId": "c1-m-l11",
-        "question": "১ দশক ৩ একক সমান কত?",
-        "options": [
-          "১৩",
-          "৩১",
-          "২৩",
-          "৩৩"
-        ],
-        "answer": "১৩",
-        "marks": 1
-      },
-      {
-        "id": "c1m-m10",
-        "chapterId": "c1-m-u6",
-        "lessonId": "c1-m-l12",
-        "question": "‘পনেরো’ সংখ্যাটিকে অঙ্কে লিখলে কেমন হবে?",
-        "options": [
-          "১২",
-          "১৩",
-          "১৪",
-          "১৫"
-        ],
-        "answer": "১৫",
-        "marks": 1
-      },
-      {
-        "id": "c1m-m11",
+        "id": "c1m-u7-m4",
         "chapterId": "c1-m-u7",
-        "lessonId": "c1-m-l13",
-        "question": "১০ + ৭ = কত?",
+        "lessonId": "c1-m-u7-l2",
+        "question": "কোন দুটি সংখ্যার যোগফল ১৫?",
         "options": [
-          "১৫",
-          "১৬",
-          "১৭",
-          "১৮"
+          "৭ + ৮",
+          "৮ + ৪",
+          "৬ + ৬",
+          "৯ + ৪"
         ],
-        "answer": "১৭",
+        "answer": "৭ + ৮",
         "marks": 1
       },
       {
-        "id": "c1m-m12",
+        "id": "c1m-u7-m5",
         "chapterId": "c1-m-u7",
-        "lessonId": "c1-m-l14",
-        "question": "১৫ - ৫ = কত?",
+        "lessonId": "c1-m-u7-l2",
+        "question": "মাঠের এক পাশে ৭ জন ও অপর পাশে ৬ জন শিশু খেলা করলে মোট কতজন?",
         "options": [
-          "৫",
-          "১০",
-          "১৫",
-          "২০"
+          "১৩ জন",
+          "১২ জন",
+          "১৪ জন",
+          "১৫ জন"
         ],
-        "answer": "১০",
+        "answer": "১৩ জন",
         "marks": 1
       },
       {
-        "id": "c1m-m13",
-        "chapterId": "c1-m-u9",
-        "lessonId": "c1-m-l15",
-        "question": "২৫ ও ৫২ এর মধ্যে কোনটি বড়?",
+        "id": "c1m-u8-m1",
+        "chapterId": "c1-m-u8",
+        "lessonId": "c1-m-u8-l1",
+        "question": "আলমারিতে ১৪টি বল ছিল, ৪টি দিলে কয়টি বল থাকে?",
         "options": [
-          "২৫",
-          "৫২",
-          "দুটোই সমান",
-          "কোনোটিই নয়"
+          "১০টি",
+          "১১টি",
+          "৯টি",
+          "১২টি"
         ],
-        "answer": "৫২",
+        "answer": "১০টি",
         "marks": 1
       },
       {
-        "id": "c1m-m14",
-        "chapterId": "c1-m-u17",
-        "lessonId": "c1-m-l17",
-        "question": "বাংলাদেশের ৫ টাকার নোটে কার ছবি বা কোন স্মৃতিসৌধ থাকে?",
+        "id": "c1m-u8-m2",
+        "chapterId": "c1-m-u8",
+        "lessonId": "c1-m-u8-l1",
+        "question": "১৭টি চকলেটের ১০টি হিরা ও সামিকে দিলে কয়টি থাকে?",
         "options": [
-          "শাপলা ফুল/স্মৃতিসৌধ",
-          "বাঘ",
-          "পাখি",
-          "নৌকা"
-        ],
-        "answer": "শাপলা ফুল/স্মৃতিসৌধ",
-        "marks": 1
-      },
-      {
-        "id": "c1m-m15",
-        "chapterId": "c1-m-u12",
-        "lessonId": "c1-m-l18",
-        "question": "তিনটি কোণা ও তিনটি বাহু থাকে কোন আকৃতিতে?",
-        "options": [
-          "বৃত্তে",
-          "ত্রিভুজে",
-          "বর্গে",
-          "আয়তে"
-        ],
-        "answer": "ত্রিভুজে",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-m1a",
-        "chapterId": "c1-m-u1",
-        "lessonId": "c1-m-u1-l1",
-        "question": "দুটি বস্তুর মধ্যে আকার বা সংখ্যা অনুযায়ী তুলনা করলে যেটি বড়ো তার বিপরীত কী?",
-        "options": [
-          "ছোটো",
-          "ভারী",
-          "সাদা",
-          "গোল"
-        ],
-        "answer": "ছোটো",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-m1b",
-        "chapterId": "c1-m-u1",
-        "lessonId": "c1-m-u1-l1",
-        "question": "একটি হাতি ও একটি বিড়ালের মধ্যে কোন প্রাণীটি আকারে ছোটো?",
-        "options": [
-          "হাতি",
-          "বিড়াল",
-          "গরু",
-          "ঘোড়া"
-        ],
-        "answer": "বিড়াল",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-m2a",
-        "chapterId": "c1-m-u2",
-        "lessonId": "c1-m-u2-l1",
-        "question": "হাতে ৫টি কলম থাকলে গুণে সংখ্যা কত বলব?",
-        "options": [
-          "৪",
-          "৫",
-          "৬",
-          "৩"
-        ],
-        "answer": "৫",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-m2b",
-        "chapterId": "c1-m-u2",
-        "lessonId": "c1-m-u2-l1",
-        "question": "এক হাতে কয়টি আঙুল থাকে?",
-        "options": [
-          "৪টি",
-          "৫টি",
-          "৬টি",
-          "১০টি"
-        ],
-        "answer": "৫টি",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-m3a",
-        "chapterId": "c1-m-u3",
-        "lessonId": "c1-m-u3-l1",
-        "question": "৬ ও ৮-এর মাঝের সংখ্যা কোনটি?",
-        "options": [
-          "৫",
-          "৭",
-          "৯",
-          "১০"
-        ],
-        "answer": "৭",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-m3b",
-        "chapterId": "c1-m-u3",
-        "lessonId": "c1-m-u3-l1",
-        "question": "৪-এর ঠিক পরের সংখ্যাটি কোনটি?",
-        "options": [
-          "৩",
-          "৫",
-          "৬",
-          "৮"
-        ],
-        "answer": "৫",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-m4a",
-        "chapterId": "c1-m-u4",
-        "lessonId": "c1-m-u4-l1",
-        "question": "৪ + ৩ = কত?",
-        "options": [
-          "৫",
-          "৬",
-          "৭",
-          "৮"
-        ],
-        "answer": "৭",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-m4b",
-        "chapterId": "c1-m-u4",
-        "lessonId": "c1-m-u4-l1",
-        "question": "৫টি ফুল ও ২টি ফুল একসাথে করলে মোট কয়টি ফুল হয়?",
-        "options": [
-          "৬টি",
           "৭টি",
           "৮টি",
-          "৩টি"
+          "৬টি",
+          "৯টি"
         ],
         "answer": "৭টি",
         "marks": 1
       },
       {
-        "id": "c1m-ex-m5a",
-        "chapterId": "c1-m-u5",
-        "lessonId": "c1-m-u5-l1",
-        "question": "৯ - ৪ = কত?",
-        "options": [
-          "৩",
-          "৪",
-          "৫",
-          "৬"
-        ],
-        "answer": "৫",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-m5b",
-        "chapterId": "c1-m-u5",
-        "lessonId": "c1-m-u5-l1",
-        "question": "৮টি পেন্সিল থেকে ৩টি পেন্সিল সরিয়ে নিলে আর কয়টি থাকে?",
+        "id": "c1m-u8-m3",
+        "chapterId": "c1-m-u8",
+        "lessonId": "c1-m-u8-l1",
+        "question": "১৩টি খেলনা গাড়ি থেকে ৯টি বিক্রি হলে কয়টি গাড়ি রইল?",
         "options": [
           "৪টি",
           "৫টি",
+          "৩টি",
+          "৬টি"
+        ],
+        "answer": "৪টি",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u8-m4",
+        "chapterId": "c1-m-u8",
+        "lessonId": "c1-m-u8-l2",
+        "question": "কোনটির বিয়োগফল ১২?",
+        "options": [
+          "১৮ - ৬",
+          "১৪ - ৪",
+          "১৫ - ৪",
+          "১৭ - ৬"
+        ],
+        "answer": "১৮ - ৬",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u8-m5",
+        "chapterId": "c1-m-u8",
+        "lessonId": "c1-m-u8-l2",
+        "question": "রিমার ১৩টি পেয়ারা থেকে ৮টি রিয়াকে দিলে কয়টি রইল?",
+        "options": [
+          "৫টি",
           "৬টি",
-          "১১টি"
+          "৪টি",
+          "৭টি"
         ],
         "answer": "৫টি",
         "marks": 1
       },
       {
-        "id": "c1m-ex-m6a",
-        "chapterId": "c1-m-u6",
-        "lessonId": "c1-m-u6-l1",
-        "question": "১৫-এর ঠিক পরের সংখ্যাটি কোনটি?",
+        "id": "c1m-u9-m1",
+        "chapterId": "c1-m-u9",
+        "lessonId": "c1-m-u9-l1",
+        "question": "২ দশ ৫ সংখ্যাটি কত?",
         "options": [
-          "১৪",
-          "১৬",
-          "১৭",
-          "১২"
+          "২৫",
+          "৫২",
+          "২৪",
+          "৩৫"
         ],
-        "answer": "১৬",
+        "answer": "২৫",
         "marks": 1
       },
       {
-        "id": "c1m-ex-m6b",
-        "chapterId": "c1-m-u6",
-        "lessonId": "c1-m-u6-l1",
-        "question": "১৯-এর ঠিক আগের সংখ্যাটি কোনটি?",
+        "id": "c1m-u9-m2",
+        "chapterId": "c1-m-u9",
+        "lessonId": "c1-m-u9-l1",
+        "question": "৩ দশ ১-কে কথায় কী বলে?",
         "options": [
-          "১৭",
-          "১৮",
-          "২০",
-          "১৬"
+          "একত্রিশ",
+          "একুশ",
+          "একচল্লিশ",
+          "বত্রিশ"
         ],
-        "answer": "১৮",
+        "answer": "একত্রিশ",
         "marks": 1
       },
       {
-        "id": "c1m-ex-m7a",
-        "chapterId": "c1-m-u7",
-        "lessonId": "c1-m-u7-l1",
-        "question": "১১ + ৫ = কত?",
+        "id": "c1m-u9-m3",
+        "chapterId": "c1-m-u9",
+        "lessonId": "c1-m-u9-l1",
+        "question": "৩৯-এর পরের সংখ্যা ও ৪ দশ কত?",
         "options": [
-          "১৪",
-          "১৫",
-          "১৬",
-          "১৭"
+          "৪০",
+          "৩৮",
+          "৪১",
+          "৩০"
         ],
-        "answer": "১৬",
+        "answer": "৪০",
         "marks": 1
       },
       {
-        "id": "c1m-ex-m7b",
-        "chapterId": "c1-m-u7",
-        "lessonId": "c1-m-u7-l1",
-        "question": "১২ + ৭ = কত?",
+        "id": "c1m-u9-m4",
+        "chapterId": "c1-m-u9",
+        "lessonId": "c1-m-u9-l2",
+        "question": "‘৭’ সংখ্যাটির সঠিক বানান কোনটি?",
         "options": [
-          "১৭",
-          "১৮",
-          "১৯",
+          "সাত",
+          "ছয়",
+          "আট",
+          "পাঁচ"
+        ],
+        "answer": "সাত",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u9-m5",
+        "chapterId": "c1-m-u9",
+        "lessonId": "c1-m-u9-l2",
+        "question": "‘আট’ অঙ্কে লিখলে কত হয়?",
+        "options": [
+          "৮",
+          "৭",
+          "৯",
+          "৬"
+        ],
+        "answer": "৮",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u10-m1",
+        "chapterId": "c1-m-u10",
+        "lessonId": "c1-m-u10-l1",
+        "question": "২৪ সংখ্যাটিতে দশকের ঘরে অঙ্ক কত?",
+        "options": [
+          "২",
+          "৪",
+          "২৪",
           "২০"
+        ],
+        "answer": "২",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u10-m2",
+        "chapterId": "c1-m-u10",
+        "lessonId": "c1-m-u10-l1",
+        "question": "৩৭ সংখ্যাটিতে ৩-এর স্থানীয় মান কত?",
+        "options": [
+          "৩০",
+          "৩",
+          "৭",
+          "৭০"
+        ],
+        "answer": "৩০",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u10-m3",
+        "chapterId": "c1-m-u10",
+        "lessonId": "c1-m-u10-l1",
+        "question": "৩টি দশ ও ০টি একক মিলে কত হয়?",
+        "options": [
+          "৩০",
+          "০৩",
+          "১৩",
+          "৩১"
+        ],
+        "answer": "৩০",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u10-m4",
+        "chapterId": "c1-m-u10",
+        "lessonId": "c1-m-u10-l2",
+        "question": "১৩ ও ১৭-এর মধ্যে বড়ো সংখ্যা কোনটি?",
+        "options": [
+          "১৭",
+          "১৩",
+          "দুটোই সমান",
+          "১০"
+        ],
+        "answer": "১৭",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u10-m5",
+        "chapterId": "c1-m-u10",
+        "lessonId": "c1-m-u10-l2",
+        "question": "২২ ও ২৬ সংখ্যা দুটির মধ্যে কোনটি কম?",
+        "options": [
+          "২২",
+          "২৬",
+          "দুটোই সমান",
+          "২৪"
+        ],
+        "answer": "২২",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u11-m1",
+        "chapterId": "c1-m-u11",
+        "lessonId": "c1-m-u11-l1",
+        "question": "১৩ ও ১৫-এর মাঝের সংখ্যাটি কত?",
+        "options": [
+          "১৪",
+          "১২",
+          "১৬",
+          "১৫"
+        ],
+        "answer": "১৪",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u11-m2",
+        "chapterId": "c1-m-u11",
+        "lessonId": "c1-m-u11-l1",
+        "question": "১৬-এর ঠিক আগের সংখ্যা কোনটি?",
+        "options": [
+          "১৫",
+          "১৭",
+          "১৪",
+          "১৮"
+        ],
+        "answer": "১৫",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u11-m3",
+        "chapterId": "c1-m-u11",
+        "lessonId": "c1-m-u11-l1",
+        "question": "১ দশ ৯ = কত?",
+        "options": [
+          "১৯",
+          "৯১",
+          "২৯",
+          "৩৯"
         ],
         "answer": "১৯",
         "marks": 1
       },
       {
-        "id": "c1m-ex-m8a",
-        "chapterId": "c1-m-u8",
-        "lessonId": "c1-m-u8-l1",
-        "question": "১৮ - ৫ = কত?",
+        "id": "c1m-u11-m4",
+        "chapterId": "c1-m-u11",
+        "lessonId": "c1-m-u11-l2",
+        "question": "সংখ্যারেখায় ৬ থেকে ১ বেশি সংখ্যাটি কত?",
         "options": [
-          "১২",
-          "১৩",
+          "৭",
+          "৫",
+          "৮",
+          "৪"
+        ],
+        "answer": "৭",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u11-m5",
+        "chapterId": "c1-m-u11",
+        "lessonId": "c1-m-u11-l2",
+        "question": "সংখ্যারেখায় ১৯ থেকে ৪ কম সংখ্যাটি কত?",
+        "options": [
+          "১৫",
+          "১৬",
           "১৪",
-          "১৫"
+          "১৭"
         ],
-        "answer": "১৩",
+        "answer": "১৫",
         "marks": 1
       },
       {
-        "id": "c1m-ex-m8b",
-        "chapterId": "c1-m-u8",
-        "lessonId": "c1-m-u8-l1",
-        "question": "১৬ - ৪ = কত?",
+        "id": "c1m-u12-m1",
+        "chapterId": "c1-m-u12",
+        "lessonId": "c1-m-u12-l1",
+        "question": "গোল প্লেট বা সূর্যের আকৃতি কেমন?",
         "options": [
-          "১১",
-          "১২",
-          "১৩",
-          "২০"
+          "গোল আকৃতি",
+          "তিনকোনা আকৃতি",
+          "চারকোনা আকৃতি",
+          "লম্বা আকৃতি"
         ],
-        "answer": "১২",
+        "answer": "গোল আকৃতি",
         "marks": 1
       },
       {
-        "id": "c1m-ex-m9a",
-        "chapterId": "c1-m-u9",
-        "lessonId": "c1-m-u9-l1",
-        "question": "২৯-এর পরের সংখ্যা কত?",
+        "id": "c1m-u12-m2",
+        "chapterId": "c1-m-u12",
+        "lessonId": "c1-m-u12-l1",
+        "question": "কাপড় ঝুলানোর হ্যাঙ্গার বা নৌকার পাল কোন আকৃতির?",
+        "options": [
+          "তিনকোনা",
+          "গোল",
+          "চারকোনা",
+          "দুটোই না"
+        ],
+        "answer": "তিনকোনা",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u12-m3",
+        "chapterId": "c1-m-u12",
+        "lessonId": "c1-m-u12-l1",
+        "question": "দরজা, জানালা ও বই কোন ধরনের আকৃতির উদাহরণ?",
+        "options": [
+          "চারকোনা",
+          "তিনকোনা",
+          "গোল",
+          "কোনা নেই"
+        ],
+        "answer": "চারকোনা",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u12-m4",
+        "chapterId": "c1-m-u12",
+        "lessonId": "c1-m-u12-l2",
+        "question": "যে আকৃতির কোনো কোনা নেই তাকে কী বলে?",
+        "options": [
+          "গোল",
+          "তিনকোনা",
+          "চারকোনা",
+          "লম্বা"
+        ],
+        "answer": "গোল",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u12-m5",
+        "chapterId": "c1-m-u12",
+        "lessonId": "c1-m-u12-l2",
+        "question": "পৃষ্ঠা ৮৫-এর কাকতাড়ুয়া ছবিটির মুখ কোন আকৃতির?",
+        "options": [
+          "গোল",
+          "তিনকোনা",
+          "চারকোনা",
+          "শঙ্কু"
+        ],
+        "answer": "গোল",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u13-m1",
+        "chapterId": "c1-m-u13",
+        "lessonId": "c1-m-u13-l1",
+        "question": "ব্যাট, বল, ব্যাট, বল, ব্যাট — এরপর কী বসবে?",
+        "options": [
+          "বল",
+          "ব্যাট",
+          "বই",
+          "ফুল"
+        ],
+        "answer": "বল",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u13-m2",
+        "chapterId": "c1-m-u13",
+        "lessonId": "c1-m-u13-l1",
+        "question": "প্যাটার্ন: ৬, ৫, ৬, ৫, ৬, ___ — শূন্যস্থানে কত বসবে?",
+        "options": [
+          "৫",
+          "৬",
+          "৭",
+          "৪"
+        ],
+        "answer": "৫",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u13-m3",
+        "chapterId": "c1-m-u13",
+        "lessonId": "c1-m-u13-l1",
+        "question": "১, ২, ১, ২, ১, ২, ___ — এরপরের সংখ্যা কী?",
+        "options": [
+          "১",
+          "২",
+          "৩",
+          "০"
+        ],
+        "answer": "১",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u13-m4",
+        "chapterId": "c1-m-u13",
+        "lessonId": "c1-m-u13-l2",
+        "question": "রাস্তায় চারকোনা সাদা-কালো প্যাটার্নের কোন পথ দিয়ে মানুষ পার হয়?",
+        "options": [
+          "জেব্রা ক্রসিং",
+          "সেতু",
+          "বাগান",
+          "মাঠ"
+        ],
+        "answer": "জেব্রা ক্রসিং",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u13-m5",
+        "chapterId": "c1-m-u13",
+        "lessonId": "c1-m-u13-l2",
+        "question": "প্যাটার্নে ১, ৩, ৫, ১, ৩, ৫, ১, ৩ — পরের সংখ্যা কী?",
+        "options": [
+          "৫",
+          "১",
+          "৩",
+          "৭"
+        ],
+        "answer": "৫",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u14-m1",
+        "chapterId": "c1-m-u14",
+        "lessonId": "c1-m-u14-l1",
+        "question": "৪৮ সংখ্যাটির সঠিক কথায় রূপ কোনটি?",
+        "options": [
+          "আটচল্লিশ",
+          "আটত্রিশ",
+          "আটান্ন",
+          "আটাশি"
+        ],
+        "answer": "আটচল্লিশ",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u14-m2",
+        "chapterId": "c1-m-u14",
+        "lessonId": "c1-m-u14-l1",
+        "question": "‘উনসত্তর’ অঙ্কে লিখলে কত হয়?",
+        "options": [
+          "৬৯",
+          "৭৯",
+          "৫৯",
+          "৬৮"
+        ],
+        "answer": "৬৯",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u14-m3",
+        "chapterId": "c1-m-u14",
+        "lessonId": "c1-m-u14-l1",
+        "question": "৯৯-এর ঠিক পরের ১০০ পর্যন্ত সংখ্যা কোনটি?",
+        "options": [
+          "১০০ (একশত)",
+          "৯০",
+          "৯৮",
+          "১০১"
+        ],
+        "answer": "১০০ (একশত)",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u14-m4",
+        "chapterId": "c1-m-u14",
+        "lessonId": "c1-m-u14-l2",
+        "question": "‘১৬’ সংখ্যাটির শুদ্ধ বানান কোনটি?",
+        "options": [
+          "ষোলো",
+          "সোলো",
+          "ষল",
+          "শোলো"
+        ],
+        "answer": "ষোলো",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u14-m5",
+        "chapterId": "c1-m-u14",
+        "lessonId": "c1-m-u14-l2",
+        "question": "‘উনিশ’ অঙ্কে লিখলে কত হবে?",
+        "options": [
+          "১৯",
+          "১৮",
+          "১৭",
+          "২৯"
+        ],
+        "answer": "১৯",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u15-m1",
+        "chapterId": "c1-m-u15",
+        "lessonId": "c1-m-u15-l1",
+        "question": "৩০টি খাতা ও ২০টি খাতা একসাথে করলে মোট কয়টি খাতা হবে?",
+        "options": [
+          "৫০টি",
+          "৪০টি",
+          "৬০টি",
+          "১০টি"
+        ],
+        "answer": "৫০টি",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u15-m2",
+        "chapterId": "c1-m-u15",
+        "lessonId": "c1-m-u15-l1",
+        "question": "৪১ + ১৬ = কত?",
+        "options": [
+          "৫৭",
+          "৫৬",
+          "৪৭",
+          "৫৫"
+        ],
+        "answer": "৫৭",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u15-m3",
+        "chapterId": "c1-m-u15",
+        "lessonId": "c1-m-u15-l1",
+        "question": "২৩ + ৫ = কত?",
         "options": [
           "২৮",
-          "৩০",
-          "৩১",
-          "৩৯"
+          "৭৩",
+          "২৭",
+          "২৯"
         ],
-        "answer": "৩০",
+        "answer": "২৮",
         "marks": 1
       },
       {
-        "id": "c1m-ex-m9b",
-        "chapterId": "c1-m-u9",
-        "lessonId": "c1-m-u9-l1",
-        "question": "৩৫-এর ঠিক পরের সংখ্যা কোনটি?",
+        "id": "c1m-u15-m4",
+        "chapterId": "c1-m-u15",
+        "lessonId": "c1-m-u15-l2",
+        "question": "৪ + ৩২ = কত?",
         "options": [
-          "৩৪",
           "৩৬",
-          "৩৭",
-          "২৫"
+          "৭২",
+          "৩৪",
+          "৩৮"
         ],
         "answer": "৩৬",
         "marks": 1
       },
       {
-        "id": "c1m-ex-m10a",
-        "chapterId": "c1-m-u10",
-        "lessonId": "c1-m-u10-l1",
-        "question": "২৫ সংখ্যাটিতে ২-এর স্থানীয় মান কত (কয়টি দশ)?",
-        "options": [
-          "২টি দশ বা ২০",
-          "২টি একক",
-          "৫টি দশ",
-          "১০"
-        ],
-        "answer": "২টি দশ বা ২০",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-m10b",
-        "chapterId": "c1-m-u10",
-        "lessonId": "c1-m-u10-l1",
-        "question": "৩৪ সংখ্যাটিতে কয়টি দশ ও কয়টি একক আছে?",
-        "options": [
-          "৩টি দশ ও ৪টি একক",
-          "৪টি দশ ও ৩টি একক",
-          "৩টি একক",
-          "৭টি দশ"
-        ],
-        "answer": "৩টি দশ ও ৪টি একক",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-m11a",
-        "chapterId": "c1-m-u11",
-        "lessonId": "c1-m-u11-l1",
-        "question": "১০ + ৪ - ২ = কত?",
-        "options": [
-          "১০",
-          "১১",
-          "১২",
-          "১৪"
-        ],
-        "answer": "১২",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-m11b",
-        "chapterId": "c1-m-u11",
-        "lessonId": "c1-m-u11-l1",
-        "question": "৮ + ৭ - ৪ = কত?",
-        "options": [
-          "১০",
-          "১১",
-          "১২",
-          "১৫"
-        ],
-        "answer": "১১",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-m12a",
-        "chapterId": "c1-m-u12",
-        "lessonId": "c1-m-u12-l1",
-        "question": "তিনটি বাহু দিয়ে ঘেরা আকৃতিকে কী বলে?",
-        "options": [
-          "গোল",
-          "তিনকোনা (ত্রিভুজ)",
-          "চারকোনা",
-          "তারা"
-        ],
-        "answer": "তিনকোনা (ত্রিভুজ)",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-m12b",
-        "chapterId": "c1-m-u12",
-        "lessonId": "c1-m-u12-l1",
-        "question": "একটি ত্রিভুজের কয়টি বাহু (পাশ) থাকে?",
-        "options": [
-          "২টি",
-          "৩টি",
-          "৪টি",
-          "৫টি"
-        ],
-        "answer": "৩টি",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-m13a",
-        "chapterId": "c1-m-u13",
-        "lessonId": "c1-m-u13-l1",
-        "question": "২, ৪, ৬, ____ — শূন্যস্থানে কত বসবে?",
-        "options": [
-          "৭",
-          "৮",
-          "৯",
-          "১০"
-        ],
-        "answer": "৮",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-m13b",
-        "chapterId": "c1-m-u13",
-        "lessonId": "c1-m-u13-l1",
-        "question": "৫, ১০, ১৫, ____ — পরবর্তী সংখ্যাটি কত?",
-        "options": [
-          "১৬",
-          "১৮",
-          "২০",
-          "২৫"
-        ],
-        "answer": "২০",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-m14a",
-        "chapterId": "c1-m-u14",
-        "lessonId": "c1-m-u14-l1",
-        "question": "৯৯-এর ঠিক পরের সংখ্যা কত?",
-        "options": [
-          "৯৮",
-          "১০০",
-          "৯০",
-          "৮৯"
-        ],
-        "answer": "১০০",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-m14b",
-        "chapterId": "c1-m-u14",
-        "lessonId": "c1-m-u14-l1",
-        "question": "৫০-এর ঠিক আগের সংখ্যাটি কোনটি?",
-        "options": [
-          "৪৮",
-          "৪৯",
-          "৫১",
-          "৬০"
-        ],
-        "answer": "৪৯",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-m15a",
+        "id": "c1m-u15-m5",
         "chapterId": "c1-m-u15",
-        "lessonId": "c1-m-u15-l1",
-        "question": "২৫ + ১৩ = কত?",
+        "lessonId": "c1-m-u15-l2",
+        "question": "তিথির ২৭টি রঙিন কাগজ ছিল, বাবা আরও ৪০টি দিলে মোট কয়টি হলো?",
         "options": [
-          "৩৬",
-          "৩৭",
-          "৩৮",
-          "৩৯"
+          "৬৭টি",
+          "৫৭টি",
+          "৭৭টি",
+          "৩৭টি"
         ],
-        "answer": "৩৮",
+        "answer": "৬৭টি",
         "marks": 1
       },
       {
-        "id": "c1m-ex-m15b",
-        "chapterId": "c1-m-u15",
-        "lessonId": "c1-m-u15-l1",
-        "question": "২৪ + ৩২ = কত?",
-        "options": [
-          "৫৪",
-          "৫৬",
-          "৫৮",
-          "৪৬"
-        ],
-        "answer": "৫৬",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-m16a",
+        "id": "c1m-u16-m1",
         "chapterId": "c1-m-u16",
         "lessonId": "c1-m-u16-l1",
-        "question": "৪৭ - ২২ = কত?",
+        "question": "রাফির ২৫টি ও তুলির ১২টি বই থাকলে রাফির কয়টি বই বেশি আছে?",
         "options": [
-          "২৪",
-          "২৫",
-          "২৬",
-          "১৫"
+          "১৩টি",
+          "১২টি",
+          "৩৭টি",
+          "১৪টি"
         ],
-        "answer": "২৫",
+        "answer": "১৩টি",
         "marks": 1
       },
       {
-        "id": "c1m-ex-m16b",
+        "id": "c1m-u16-m2",
         "chapterId": "c1-m-u16",
         "lessonId": "c1-m-u16-l1",
-        "question": "৫৮ - ২৪ = কত?",
+        "question": "৪৮ জন শিক্ষার্থীর মধ্যে ২৩ জন ছাত্র হলে ছাত্রী কতজন?",
         "options": [
-          "৩২",
-          "৩৪",
-          "৩৬",
-          "৪৪"
+          "২৫ জন",
+          "২৪ জন",
+          "২৬ জন",
+          "৭১ জন"
         ],
-        "answer": "৩৪",
+        "answer": "২৫ জন",
         "marks": 1
       },
       {
-        "id": "c1m-ex-m17a",
-        "chapterId": "c1-m-u17",
-        "lessonId": "c1-m-u17-l1",
-        "question": "একটি ১০ টাকার নোট ও একটি ৫ টাকার নোট মিলে মোট কত টাকা?",
+        "id": "c1m-u16-m3",
+        "chapterId": "c1-m-u16",
+        "lessonId": "c1-m-u16-l2",
+        "question": "তানিয়ার ৩৭টি সাদা কাগজের মধ্যে ১৫টি ছবি আঁকায় খরচ হলে কয়টি রইল?",
         "options": [
-          "১২ টাকা",
-          "১৫ টাকা",
-          "২০ টাকা",
-          "৫০ টাকা"
+          "২২টি",
+          "৫২টি",
+          "১২টি",
+          "৩২টি"
         ],
-        "answer": "১৫ টাকা",
+        "answer": "২২টি",
         "marks": 1
       },
       {
-        "id": "c1m-ex-m17b",
-        "chapterId": "c1-m-u17",
-        "lessonId": "c1-m-u17-l1",
-        "question": "একটি ২০ টাকার নোট ও একটি ১০ টাকার নোট মিলে মোট কত টাকা?",
+        "id": "c1m-u16-m4",
+        "chapterId": "c1-m-u16",
+        "lessonId": "c1-m-u16-l2",
+        "question": "সামি ৭৫ টাকা থেকে ৫০ টাকা দোকানদারকে দিলে আর কত টাকা বাকি রইল?",
         "options": [
           "২৫ টাকা",
           "৩০ টাকা",
-          "৪০ টাকা",
-          "৫০ টাকা"
+          "১৫ টাকা",
+          "৩৫ টাকা"
         ],
-        "answer": "৩০ টাকা",
+        "answer": "২৫ টাকা",
         "marks": 1
       },
       {
-        "id": "c1m-ex-m18a",
-        "chapterId": "c1-m-u18",
-        "lessonId": "c1-m-u18-l1",
-        "question": "৩৫ + ১৫ - ১০ = কত?",
+        "id": "c1m-u16-m5",
+        "chapterId": "c1-m-u16",
+        "lessonId": "c1-m-u16-l2",
+        "question": "রাফি ৩৬ রান ও অভি ২২ রান করলে রাফি কত রান বেশি করেছে?",
         "options": [
-          "৩০",
-          "৪০",
-          "৫০",
-          "৬০"
+          "১৪ রান",
+          "১৬ রান",
+          "১২ রান",
+          "৫৮ রান"
         ],
-        "answer": "৪০",
+        "answer": "১৪ রান",
         "marks": 1
       },
       {
-        "id": "c1m-ex-m18b",
+        "id": "c1m-u17-m1",
+        "chapterId": "c1-m-u17",
+        "lessonId": "c1-m-u17-l1",
+        "question": "বাংলাদেশের কোন মানগুলো কয়েন ও কাগজের নোট উভয় রূপেই পাওয়া যায়?",
+        "options": [
+          "১, ২ ও ৫ টাকা",
+          "২০ টাকা",
+          "৫০ টাকা",
+          "১০০ টাকা"
+        ],
+        "answer": "১, ২ ও ৫ টাকা",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u17-m2",
+        "chapterId": "c1-m-u17",
+        "lessonId": "c1-m-u17-l1",
+        "question": "পাঠ্যবই অনুযায়ী নিচের কোন নোটটির মূল্যমান সবচেয়ে বেশি?",
+        "options": [
+          "১০০ টাকা",
+          "১০ টাকা",
+          "৫ টাকা",
+          "২ টাকা"
+        ],
+        "answer": "১০০ টাকা",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u17-m3",
+        "chapterId": "c1-m-u17",
+        "lessonId": "c1-m-u17-l1",
+        "question": "১০ টাকার একটি নোটের সমান মূল্য পেতে কয়টি ৫ টাকার কয়েন লাগবে?",
+        "options": [
+          "২টি",
+          "৫টি",
+          "১০টি",
+          "১টি"
+        ],
+        "answer": "২টি",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u17-m4",
+        "chapterId": "c1-m-u17",
+        "lessonId": "c1-m-u17-l2",
+        "question": "রেজার কাছে ১টি ৫ টাকার ও ২টি ১ টাকার নোট থাকলে মোট কত টাকা?",
+        "options": [
+          "৭ টাকা",
+          "৬ টাকা",
+          "৮ টাকা",
+          "১০ টাকা"
+        ],
+        "answer": "৭ টাকা",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u17-m5",
+        "chapterId": "c1-m-u17",
+        "lessonId": "c1-m-u17-l2",
+        "question": "একটি খেলনা ঘোড়ার দাম ৫০ টাকা হলে কয়টি ১০ টাকার নোটে তা দেওয়া যাবে?",
+        "options": [
+          "৫টি",
+          "৪টি",
+          "৩টি",
+          "৬টি"
+        ],
+        "answer": "৫টি",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u18-m1",
         "chapterId": "c1-m-u18",
         "lessonId": "c1-m-u18-l1",
-        "question": "৫০ + ২০ - ১৫ = কত?",
+        "question": "৭৩ সংখ্যাটিতে কত দশ ও কত একক আছে?",
         "options": [
-          "৪৫",
-          "৫৫",
-          "৬৫",
+          "৭ দশ ৩ একক",
+          "৩ দশ ৭ একক",
+          "৭৩ দশ",
+          "৭ দশ ১ একক"
+        ],
+        "answer": "৭ দশ ৩ একক",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u18-m2",
+        "chapterId": "c1-m-u18",
+        "lessonId": "c1-m-u18-l1",
+        "question": "৭৩ ও ৫৭-এর মধ্যে বড়ো সংখ্যা কোনটি?",
+        "options": [
+          "৭৩",
+          "৫৭",
+          "সমান",
           "৭৫"
         ],
-        "answer": "৫৫",
+        "answer": "৭৩",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u18-m3",
+        "chapterId": "c1-m-u18",
+        "lessonId": "c1-m-u18-l2",
+        "question": "ক্রিকেট ম্যাচে রাফিদের দল ৫৪ রান ও সামিদের দল ৩৩ রান করলে মোট রান কত?",
+        "options": [
+          "৮৭ রান",
+          "৭৭ রান",
+          "৮৬ রান",
+          "২১ রান"
+        ],
+        "answer": "৮৭ রান",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u18-m4",
+        "chapterId": "c1-m-u18",
+        "lessonId": "c1-m-u18-l2",
+        "question": "নার্সারিতে ৯৬টি চারা থেকে ৩৫টি বিক্রি করলে কতটি রইল?",
+        "options": [
+          "৬১টি",
+          "৭১টি",
+          "৫১টি",
+          "৬৫টি"
+        ],
+        "answer": "৬১টি",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u18-m5",
+        "chapterId": "c1-m-u18",
+        "lessonId": "c1-m-u18-l2",
+        "question": "প্যাটার্ন: ৩, ৫, ৩, ৫, ৩, ৫, ___ — এরপর কী হবে?",
+        "options": [
+          "৩",
+          "৫",
+          "৭",
+          "১"
+        ],
+        "answer": "৩",
         "marks": 1
       }
     ],
     "fillInTheBlanks": [
       {
-        "id": "c1m-f1",
-        "chapterId": "c1-m-u2",
-        "lessonId": "c1-m-l3",
-        "sentence": "৩, ৪, [       ], ৬, ৭।",
-        "answer": "৫",
-        "marks": 2
-      },
-      {
-        "id": "c1m-f2",
-        "chapterId": "c1-m-u2",
-        "lessonId": "c1-m-l4",
-        "sentence": "৮ এর পূর্ববর্তী সংখ্যা হলো [       ]।",
-        "answer": "৭",
-        "marks": 2
-      },
-      {
-        "id": "c1m-f3",
-        "chapterId": "c1-m-u4",
-        "lessonId": "c1-m-l8",
-        "sentence": "যোগ করার জন্য আমরা [       ] চিহ্ন ব্যবহার করি।",
-        "answer": "+",
-        "marks": 2
-      },
-      {
-        "id": "c1m-f4",
-        "chapterId": "c1-m-u5",
-        "lessonId": "c1-m-l10",
-        "sentence": "বিয়োগ করার জন্য আমরা [       ] চিহ্ন ব্যবহার করি।",
-        "answer": "-",
-        "marks": 2
-      },
-      {
-        "id": "c1m-f5",
-        "chapterId": "c1-m-u6",
-        "lessonId": "c1-m-l11",
-        "sentence": "দশটি এক মিলে হয় এক [       ]।",
-        "answer": "দশক",
-        "marks": 2
-      },
-      {
-        "id": "c1m-f6",
-        "chapterId": "c1-m-u6",
-        "lessonId": "c1-m-l12",
-        "sentence": "১৮ সংখ্যাটিকে কথায় লিখলে হয় [       ]।",
-        "answer": "আঠারো",
-        "marks": 2
-      },
-      {
-        "id": "c1m-f7",
-        "chapterId": "c1-m-u7",
-        "lessonId": "c1-m-l13",
-        "sentence": "১২ + ৪ = [       ]।",
-        "answer": "১৬",
-        "marks": 2
-      },
-      {
-        "id": "c1m-f8",
-        "chapterId": "c1-m-u7",
-        "lessonId": "c1-m-l14",
-        "sentence": "২০ - ৮ = [       ]।",
-        "answer": "১২",
-        "marks": 2
-      },
-      {
-        "id": "c1m-f9",
-        "chapterId": "c1-m-u17",
-        "lessonId": "c1-m-l17",
-        "sentence": "২টি ৫ টাকার নোট মিলে হয় মোট [       ] টাকা।",
-        "answer": "১০",
-        "marks": 2
-      },
-      {
-        "id": "c1m-f10",
-        "chapterId": "c1-m-u12",
-        "lessonId": "c1-m-l18",
-        "sentence": "ফুটবল দেখতে [       ] আকৃতির।",
-        "answer": "গোল / বৃত্তাকার",
-        "marks": 2
-      },
-      {
-        "id": "c1m-ex-f1a",
+        "id": "c1m-u1-f1",
         "chapterId": "c1-m-u1",
         "lessonId": "c1-m-u1-l1",
-        "sentence": "‘তুলনা করি’ অধ্যায় অনুযায়ী দুটি বস্তুর মধ্যে আকার বা সংখ্যা অনুযায়ী তুলনা করলে যেটি বড়ো তার বিপরীত কী? সঠিক উত্তর ____।",
-        "answer": "ছোটো",
+        "sentence": "এক ঝুড়িতে ২টি ও অন্য ঝুড়িতে ৫টি ফল থাকলে ২-এর ঝুড়িতে ____ আছে।",
+        "answer": "কম",
         "marks": 1
       },
       {
-        "id": "c1m-ex-f1b",
+        "id": "c1m-u1-f2",
         "chapterId": "c1-m-u1",
         "lessonId": "c1-m-u1-l1",
-        "sentence": "১ম শ্রেণির গণিত পাঠ ‘তুলনা করি’ আমাদের ____ শেখায়।",
-        "answer": "হিসাব",
+        "sentence": "একই দলের দুটি বস্তুর তুলনায় যেটির সংখ্যা বা পরিমাণ প্রচুর তাকে ____ বলে।",
+        "answer": "বেশি",
         "marks": 1
       },
       {
-        "id": "c1m-ex-f2a",
+        "id": "c1m-u1-f3",
+        "chapterId": "c1-m-u1",
+        "lessonId": "c1-m-u1-l2",
+        "sentence": "দুটি পেন্সিলের মধ্যে দৈর্ঘ্যে যেটি ছোটো তাকে ____ পেন্সিল বলে।",
+        "answer": "খাটো",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u1-f4",
+        "chapterId": "c1-m-u1",
+        "lessonId": "c1-m-u1-l2",
+        "sentence": "পালকের তুলনায় কাঁঠাল অনেক ____।",
+        "answer": "ভারী",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u1-f5",
+        "chapterId": "c1-m-u1",
+        "lessonId": "c1-m-u1-l2",
+        "sentence": "তুলনায় যে বস্তু সহজে ওপরে তোলা যায় তা ____।",
+        "answer": "হালকা",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u2-f1",
         "chapterId": "c1-m-u2",
         "lessonId": "c1-m-u2-l1",
-        "sentence": "‘গণনা’ অধ্যায় অনুযায়ী হাতে ৫টি কলম থাকলে গুণে সংখ্যা কত বলব? সঠিক উত্তর ____।",
+        "sentence": "ছবিতে কয়টি বস্তু আছে তা আঙুল দিয়ে গুনে বের করাকে ____ বলে।",
+        "answer": "গণনা",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u2-f2",
+        "chapterId": "c1-m-u2",
+        "lessonId": "c1-m-u2-l1",
+        "sentence": "বাম ও ডান দলের বস্তুগুলো ____ হলে দাগ টেনে মিল করা যায়।",
+        "answer": "সমান",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u2-f3",
+        "chapterId": "c1-m-u2",
+        "lessonId": "c1-m-u2-l2",
+        "sentence": "পৃষ্ঠা ৭-এ এক দলে মোট ____টি সবুজ ডাব গুনে দেখা যায়।",
+        "answer": "আটটি",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u2-f4",
+        "chapterId": "c1-m-u2",
+        "lessonId": "c1-m-u2-l2",
+        "sentence": "পৃষ্ঠা ৭-এ এক ঝাঁকে মোট ____টি রুপালি মাছ রয়েছে।",
+        "answer": "ছয়টি",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u2-f5",
+        "chapterId": "c1-m-u2",
+        "lessonId": "c1-m-u2-l2",
+        "sentence": "গাছের ডালে বসে থাকা ____টি দোয়েল পাখির সাথে অনুরূপ ছবির দল মেলে।",
+        "answer": "তিনটি",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u3-f1",
+        "chapterId": "c1-m-u3",
+        "lessonId": "c1-m-u3-l1",
+        "sentence": "প্লেটে কোনো চকলেট না থাকলে সংখ্যাটি হয় ____ (০)।",
+        "answer": "শূন্য",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u3-f2",
+        "chapterId": "c1-m-u3",
+        "lessonId": "c1-m-u3-l1",
+        "sentence": "১ থেকে ৫-এর মধ্যে ৪-এর ঠিক পরের সংখ্যাটি হলো ____।",
         "answer": "৫",
         "marks": 1
       },
       {
-        "id": "c1m-ex-f2b",
-        "chapterId": "c1-m-u2",
-        "lessonId": "c1-m-u2-l1",
-        "sentence": "১ম শ্রেণির গণিত পাঠ ‘গণনা’ আমাদের ____ শেখায়।",
-        "answer": "হিসাব",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-f3a",
+        "id": "c1m-u3-f3",
         "chapterId": "c1-m-u3",
         "lessonId": "c1-m-u3-l1",
-        "sentence": "‘সংখ্যা (১ থেকে ১০)’ অধ্যায় অনুযায়ী ৬ ও ৮-এর মাঝের সংখ্যা কোনটি? সঠিক উত্তর ____।",
-        "answer": "৭",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-f3b",
-        "chapterId": "c1-m-u3",
-        "lessonId": "c1-m-u3-l1",
-        "sentence": "১ম শ্রেণির গণিত পাঠ ‘সংখ্যা (১ থেকে ১০)’ আমাদের ____ শেখায়।",
-        "answer": "হিসাব",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-f4a",
-        "chapterId": "c1-m-u4",
-        "lessonId": "c1-m-u4-l1",
-        "sentence": "‘যোগের ধারণা’ অধ্যায় অনুযায়ী ৪ + ৩ = কত? সঠিক উত্তর ____।",
-        "answer": "৭",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-f4b",
-        "chapterId": "c1-m-u4",
-        "lessonId": "c1-m-u4-l1",
-        "sentence": "১ম শ্রেণির গণিত পাঠ ‘যোগের ধারণা’ আমাদের ____ শেখায়।",
-        "answer": "হিসাব",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-f5a",
-        "chapterId": "c1-m-u5",
-        "lessonId": "c1-m-u5-l1",
-        "sentence": "‘বিয়োগের ধারণা’ অধ্যায় অনুযায়ী ৯ - ৪ = কত? সঠিক উত্তর ____।",
-        "answer": "৫",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-f5b",
-        "chapterId": "c1-m-u5",
-        "lessonId": "c1-m-u5-l1",
-        "sentence": "১ম শ্রেণির গণিত পাঠ ‘বিয়োগের ধারণা’ আমাদের ____ শেখায়।",
-        "answer": "হিসাব",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-f6a",
-        "chapterId": "c1-m-u6",
-        "lessonId": "c1-m-u6-l1",
-        "sentence": "‘সংখ্যা : ১১ থেকে ২০’ অধ্যায় অনুযায়ী ১৫-এর ঠিক পরের সংখ্যাটি কোনটি? সঠিক উত্তর ____।",
-        "answer": "১৬",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-f6b",
-        "chapterId": "c1-m-u6",
-        "lessonId": "c1-m-u6-l1",
-        "sentence": "১ম শ্রেণির গণিত পাঠ ‘সংখ্যা : ১১ থেকে ২০’ আমাদের ____ শেখায়।",
-        "answer": "হিসাব",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-f7a",
-        "chapterId": "c1-m-u7",
-        "lessonId": "c1-m-u7-l1",
-        "sentence": "‘যোগ (১১ থেকে ২০)’ অধ্যায় অনুযায়ী ১১ + ৫ = কত? সঠিক উত্তর ____।",
-        "answer": "১৬",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-f7b",
-        "chapterId": "c1-m-u7",
-        "lessonId": "c1-m-u7-l1",
-        "sentence": "১ম শ্রেণির গণিত পাঠ ‘যোগ (১১ থেকে ২০)’ আমাদের ____ শেখায়।",
-        "answer": "হিসাব",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-f8a",
-        "chapterId": "c1-m-u8",
-        "lessonId": "c1-m-u8-l1",
-        "sentence": "‘বিয়োগ (১১ থেকে ২০)’ অধ্যায় অনুযায়ী ১৮ - ৫ = কত? সঠিক উত্তর ____।",
-        "answer": "১৩",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-f8b",
-        "chapterId": "c1-m-u8",
-        "lessonId": "c1-m-u8-l1",
-        "sentence": "১ম শ্রেণির গণিত পাঠ ‘বিয়োগ (১১ থেকে ২০)’ আমাদের ____ শেখায়।",
-        "answer": "হিসাব",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-f9a",
-        "chapterId": "c1-m-u9",
-        "lessonId": "c1-m-u9-l1",
-        "sentence": "‘সংখ্যা (২১ থেকে ৪০)’ অধ্যায় অনুযায়ী ২৯-এর পরের সংখ্যা কত? সঠিক উত্তর ____।",
-        "answer": "৩০",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-f9b",
-        "chapterId": "c1-m-u9",
-        "lessonId": "c1-m-u9-l1",
-        "sentence": "১ম শ্রেণির গণিত পাঠ ‘সংখ্যা (২১ থেকে ৪০)’ আমাদের ____ শেখায়।",
-        "answer": "হিসাব",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-f10a",
-        "chapterId": "c1-m-u10",
-        "lessonId": "c1-m-u10-l1",
-        "sentence": "‘স্থানীয় মান’ অধ্যায় অনুযায়ী ২৫ সংখ্যাটিতে ২-এর স্থানীয় মান কত (কয়টি দশ)? সঠিক উত্তর ____।",
-        "answer": "২টি দশ বা ২০",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-f10b",
-        "chapterId": "c1-m-u10",
-        "lessonId": "c1-m-u10-l1",
-        "sentence": "১ম শ্রেণির গণিত পাঠ ‘স্থানীয় মান’ আমাদের ____ শেখায়।",
-        "answer": "হিসাব",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-f11a",
-        "chapterId": "c1-m-u11",
-        "lessonId": "c1-m-u11-l1",
-        "sentence": "‘নিজে করি (১)’ অধ্যায় অনুযায়ী ১০ + ৪ - ২ = কত? সঠিক উত্তর ____।",
-        "answer": "১২",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-f11b",
-        "chapterId": "c1-m-u11",
-        "lessonId": "c1-m-u11-l1",
-        "sentence": "১ম শ্রেণির গণিত পাঠ ‘নিজে করি (১)’ আমাদের ____ শেখায়।",
-        "answer": "হিসাব",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-f12a",
-        "chapterId": "c1-m-u12",
-        "lessonId": "c1-m-u12-l1",
-        "sentence": "‘জ্যামিতি’ অধ্যায় অনুযায়ী তিনটি বাহু দিয়ে ঘেরা আকৃতিকে কী বলে? সঠিক উত্তর ____।",
-        "answer": "তিনকোনা (ত্রিভুজ)",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-f12b",
-        "chapterId": "c1-m-u12",
-        "lessonId": "c1-m-u12-l1",
-        "sentence": "১ম শ্রেণির গণিত পাঠ ‘জ্যামিতি’ আমাদের ____ শেখায়।",
-        "answer": "হিসাব",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-f13a",
-        "chapterId": "c1-m-u13",
-        "lessonId": "c1-m-u13-l1",
-        "sentence": "‘প্যাটার্ন’ অধ্যায় অনুযায়ী ২, ৪, ৬, ____ — শূন্যস্থানে কত বসবে? সঠিক উত্তর ____।",
+        "sentence": "৭ এবং ৯-এর ঠিক মাঝের সংখ্যাটি হলো ____।",
         "answer": "৮",
         "marks": 1
       },
       {
-        "id": "c1m-ex-f13b",
-        "chapterId": "c1-m-u13",
-        "lessonId": "c1-m-u13-l1",
-        "sentence": "১ম শ্রেণির গণিত পাঠ ‘প্যাটার্ন’ আমাদের ____ শেখায়।",
-        "answer": "হিসাব",
+        "id": "c1m-u3-f4",
+        "chapterId": "c1-m-u3",
+        "lessonId": "c1-m-u3-l2",
+        "sentence": "১০টি ১-এর কাঠি একসাথে আঁটি বাঁধলে হয় এক ____।",
+        "answer": "দশ",
         "marks": 1
       },
       {
-        "id": "c1m-ex-f14a",
-        "chapterId": "c1-m-u14",
-        "lessonId": "c1-m-u14-l1",
-        "sentence": "‘সংখ্যা (৪১ থেকে ১০০)’ অধ্যায় অনুযায়ী ৯৯-এর ঠিক পরের সংখ্যা কত? সঠিক উত্তর ____।",
-        "answer": "১০০",
+        "id": "c1m-u3-f5",
+        "chapterId": "c1-m-u3",
+        "lessonId": "c1-m-u3-l2",
+        "sentence": "ছোটো থেকে বড়ো ক্রম অনুযায়ী ৬, ৭, ৮, ____, ১০।",
+        "answer": "৯",
         "marks": 1
       },
       {
-        "id": "c1m-ex-f14b",
-        "chapterId": "c1-m-u14",
-        "lessonId": "c1-m-u14-l1",
-        "sentence": "১ম শ্রেণির গণিত পাঠ ‘সংখ্যা (৪১ থেকে ১০০)’ আমাদের ____ শেখায়।",
-        "answer": "হিসাব",
+        "id": "c1m-u4-f1",
+        "chapterId": "c1-m-u4",
+        "lessonId": "c1-m-u4-l1",
+        "sentence": "একসাথে করার হিসাবের জন্য আমরা ____ চিহ্ন ব্যবহার করি।",
+        "answer": "+",
         "marks": 1
       },
       {
-        "id": "c1m-ex-f15a",
-        "chapterId": "c1-m-u15",
-        "lessonId": "c1-m-u15-l1",
-        "sentence": "‘যোগ (দুই অঙ্ক)’ অধ্যায় অনুযায়ী ২৫ + ১৩ = কত? সঠিক উত্তর ____।",
-        "answer": "৩৮",
+        "id": "c1m-u4-f2",
+        "chapterId": "c1-m-u4",
+        "lessonId": "c1-m-u4-l1",
+        "sentence": "৩ যোগ ১ সমান ৪ গাণিতিক বাক্যে ৩ + ১ ____ ৪ বসে।",
+        "answer": "=",
         "marks": 1
       },
       {
-        "id": "c1m-ex-f15b",
-        "chapterId": "c1-m-u15",
-        "lessonId": "c1-m-u15-l1",
-        "sentence": "১ম শ্রেণির গণিত পাঠ ‘যোগ (দুই অঙ্ক)’ আমাদের ____ শেখায়।",
-        "answer": "হিসাব",
+        "id": "c1m-u4-f3",
+        "chapterId": "c1-m-u4",
+        "lessonId": "c1-m-u4-l1",
+        "sentence": "৪ + ০ = ____।",
+        "answer": "৪",
         "marks": 1
       },
       {
-        "id": "c1m-ex-f16a",
-        "chapterId": "c1-m-u16",
-        "lessonId": "c1-m-u16-l1",
-        "sentence": "‘বিয়োগ (দুই অঙ্ক)’ অধ্যায় অনুযায়ী ৪৭ - ২২ = কত? সঠিক উত্তর ____।",
+        "id": "c1m-u4-f4",
+        "chapterId": "c1-m-u4",
+        "lessonId": "c1-m-u4-l2",
+        "sentence": "পাঁচটি ফুল ও পাঁচটি ফুল একসাথে ফোটায় বাগানে মোট ____টি ফুল হলো।",
+        "answer": "১০",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u4-f5",
+        "chapterId": "c1-m-u4",
+        "lessonId": "c1-m-u4-l2",
+        "sentence": "৫ + ২ = ____।",
+        "answer": "৭",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u5-f1",
+        "chapterId": "c1-m-u5",
+        "lessonId": "c1-m-u5-l1",
+        "sentence": "বাদ দেওয়ার হিসাব করতে আমরা ____ চিহ্ন ব্যবহার করি।",
+        "answer": "-",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u5-f2",
+        "chapterId": "c1-m-u5",
+        "lessonId": "c1-m-u5-l1",
+        "sentence": "বিয়োগ করে যে সংখ্যা পাওয়া যায় তা হলো ____।",
+        "answer": "বিয়োগফল",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u5-f3",
+        "chapterId": "c1-m-u5",
+        "lessonId": "c1-m-u5-l1",
+        "sentence": "৪ - ৪ = ____।",
+        "answer": "০",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u5-f4",
+        "chapterId": "c1-m-u5",
+        "lessonId": "c1-m-u5-l2",
+        "sentence": "৮ - ____ = ৫।",
+        "answer": "৩",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u5-f5",
+        "chapterId": "c1-m-u5",
+        "lessonId": "c1-m-u5-l2",
+        "sentence": "৪ - ৩ = ____।",
+        "answer": "১",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u6-f1",
+        "chapterId": "c1-m-u6",
+        "lessonId": "c1-m-u6-l1",
+        "sentence": "১ দশ ১ = ____।",
+        "answer": "১১",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u6-f2",
+        "chapterId": "c1-m-u6",
+        "lessonId": "c1-m-u6-l1",
+        "sentence": "১ দশ ২ = ____।",
+        "answer": "১২",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u6-f3",
+        "chapterId": "c1-m-u6",
+        "lessonId": "c1-m-u6-l1",
+        "sentence": "১ দশ ৫ = ____।",
+        "answer": "১৫",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u6-f4",
+        "chapterId": "c1-m-u6",
+        "lessonId": "c1-m-u6-l2",
+        "sentence": "১ দশ ৭ = ____।",
+        "answer": "১৭",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u6-f5",
+        "chapterId": "c1-m-u6",
+        "lessonId": "c1-m-u6-l2",
+        "sentence": "২ দশ মিলে সংখ্যাটি হয় ____।",
+        "answer": "২০",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u7-f1",
+        "chapterId": "c1-m-u7",
+        "lessonId": "c1-m-u7-l1",
+        "sentence": "৯ + ৪ = ____।",
+        "answer": "১৩",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u7-f2",
+        "chapterId": "c1-m-u7",
+        "lessonId": "c1-m-u7-l1",
+        "sentence": "১২ + ৪ = ____।",
+        "answer": "১৬",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u7-f3",
+        "chapterId": "c1-m-u7",
+        "lessonId": "c1-m-u7-l1",
+        "sentence": "১২ + ৭ = ____।",
+        "answer": "১৯",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u7-f4",
+        "chapterId": "c1-m-u7",
+        "lessonId": "c1-m-u7-l2",
+        "sentence": "৮ + ৬ = ____।",
+        "answer": "১৪",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u7-f5",
+        "chapterId": "c1-m-u7",
+        "lessonId": "c1-m-u7-l2",
+        "sentence": "৯ + ৯ = ____।",
+        "answer": "১৮",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u8-f1",
+        "chapterId": "c1-m-u8",
+        "lessonId": "c1-m-u8-l1",
+        "sentence": "১৭ - ১৫ = ____।",
+        "answer": "২",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u8-f2",
+        "chapterId": "c1-m-u8",
+        "lessonId": "c1-m-u8-l1",
+        "sentence": "১৬ - ১০ = ____।",
+        "answer": "৬",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u8-f3",
+        "chapterId": "c1-m-u8",
+        "lessonId": "c1-m-u8-l1",
+        "sentence": "বড়ো সংখ্যা থেকে ছোটো সংখ্যা কমাতে হলে ____ করতে হয়।",
+        "answer": "বিয়োগ",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u8-f4",
+        "chapterId": "c1-m-u8",
+        "lessonId": "c1-m-u8-l2",
+        "sentence": "১৩টি পেয়ারা থেকে ৮টি রিয়াকে দিলে মায়ের কাছে ____ পেয়ারা রইল।",
+        "answer": "পাঁচটি",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u8-f5",
+        "chapterId": "c1-m-u8",
+        "lessonId": "c1-m-u8-l2",
+        "sentence": "১৪টি বল থেকে ৪টি বল সরিয়ে নিলে ____ টি অর্থাৎ ১০টি বল থাকে।",
+        "answer": "১ দশ",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u9-f1",
+        "chapterId": "c1-m-u9",
+        "lessonId": "c1-m-u9-l1",
+        "sentence": "২ দশ ৫ = ____।",
         "answer": "২৫",
         "marks": 1
       },
       {
-        "id": "c1m-ex-f16b",
-        "chapterId": "c1-m-u16",
-        "lessonId": "c1-m-u16-l1",
-        "sentence": "১ম শ্রেণির গণিত পাঠ ‘বিয়োগ (দুই অঙ্ক)’ আমাদের ____ শেখায়।",
-        "answer": "হিসাব",
+        "id": "c1m-u9-f2",
+        "chapterId": "c1-m-u9",
+        "lessonId": "c1-m-u9-l1",
+        "sentence": "৩ দশ ২ = ____।",
+        "answer": "৩২",
         "marks": 1
       },
       {
-        "id": "c1m-ex-f17a",
-        "chapterId": "c1-m-u17",
-        "lessonId": "c1-m-u17-l1",
-        "sentence": "‘বাংলাদেশি মুদ্রা’ অধ্যায় অনুযায়ী একটি ১০ টাকার নোট ও একটি ৫ টাকার নোট মিলে মোট কত টাকা? সঠিক উত্তর ____।",
-        "answer": "১৫ টাকা",
+        "id": "c1m-u9-f3",
+        "chapterId": "c1-m-u9",
+        "lessonId": "c1-m-u9-l1",
+        "sentence": "৩ দশ ৭ = ____।",
+        "answer": "৩৭",
         "marks": 1
       },
       {
-        "id": "c1m-ex-f17b",
-        "chapterId": "c1-m-u17",
-        "lessonId": "c1-m-u17-l1",
-        "sentence": "১ম শ্রেণির গণিত পাঠ ‘বাংলাদেশি মুদ্রা’ আমাদের ____ শেখায়।",
-        "answer": "হিসাব",
+        "id": "c1m-u9-f4",
+        "chapterId": "c1-m-u9",
+        "lessonId": "c1-m-u9-l2",
+        "sentence": "৭ সংখ্যাটিকে কথায় লিখলে হয় ____।",
+        "answer": "সাত",
         "marks": 1
       },
       {
-        "id": "c1m-ex-f18a",
-        "chapterId": "c1-m-u18",
-        "lessonId": "c1-m-u18-l1",
-        "sentence": "‘নিজে করি (২)’ অধ্যায় অনুযায়ী ৩৫ + ১৫ - ১০ = কত? সঠিক উত্তর ____।",
+        "id": "c1m-u9-f5",
+        "chapterId": "c1-m-u9",
+        "lessonId": "c1-m-u9-l2",
+        "sentence": "৯ সংখ্যাটিকে কথায় লিখলে হয় ____।",
+        "answer": "নয়",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u10-f1",
+        "chapterId": "c1-m-u10",
+        "lessonId": "c1-m-u10-l1",
+        "sentence": "১৩-এর মধ্যে ১০-এর ১টি দল আছে; এটি ____-এর ঘরে বসে।",
+        "answer": "দশক",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u10-f2",
+        "chapterId": "c1-m-u10",
+        "lessonId": "c1-m-u10-l1",
+        "sentence": "১৩-এর ৩ অঙ্কটি ____-এর ঘরে বসে।",
+        "answer": "একক",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u10-f3",
+        "chapterId": "c1-m-u10",
+        "lessonId": "c1-m-u10-l1",
+        "sentence": "২টি দশক ও ৪টি একক মিলে হয় ____।",
+        "answer": "২৪",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u10-f4",
+        "chapterId": "c1-m-u10",
+        "lessonId": "c1-m-u10-l1",
+        "sentence": "৩টি দশক ও ০টি একক মিলে হয় ____।",
+        "answer": "৩০",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u10-f5",
+        "chapterId": "c1-m-u10",
+        "lessonId": "c1-m-u10-l2",
+        "sentence": "৩ দশ ৬ = ____।",
+        "answer": "৩৬",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u11-f1",
+        "chapterId": "c1-m-u11",
+        "lessonId": "c1-m-u11-l1",
+        "sentence": "২১, ____, ২৩, ২৪।",
+        "answer": "২২",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u11-f2",
+        "chapterId": "c1-m-u11",
+        "lessonId": "c1-m-u11-l1",
+        "sentence": "২৭, ____, ২৯, ৩০।",
+        "answer": "২৮",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u11-f3",
+        "chapterId": "c1-m-u11",
+        "lessonId": "c1-m-u11-l1",
+        "sentence": "৩৪, ____, ৩৬, ৩৭।",
+        "answer": "৩৫",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u11-f4",
+        "chapterId": "c1-m-u11",
+        "lessonId": "c1-m-u11-l2",
+        "sentence": "৩৮, ____, ৪০।",
+        "answer": "৩৯",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u11-f5",
+        "chapterId": "c1-m-u11",
+        "lessonId": "c1-m-u11-l2",
+        "sentence": "৪ দশ = ____।",
         "answer": "৪০",
         "marks": 1
       },
       {
-        "id": "c1m-ex-f18b",
+        "id": "c1m-u12-f1",
+        "chapterId": "c1-m-u12",
+        "lessonId": "c1-m-u12-l1",
+        "sentence": "গোল প্লেট বা বলের কোনো ____ থাকে না।",
+        "answer": "কোনা",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u12-f2",
+        "chapterId": "c1-m-u12",
+        "lessonId": "c1-m-u12-l1",
+        "sentence": "জামাকাপড়ের হ্যাঙ্গারের মতো আকৃতি হলো ____ আকৃতি।",
+        "answer": "তিনকোনা",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u12-f3",
+        "chapterId": "c1-m-u12",
+        "lessonId": "c1-m-u12-l1",
+        "sentence": "হোয়াইট বোর্ড ও বই হলো ____ আকৃতির।",
+        "answer": "চারকোনা",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u12-f4",
+        "chapterId": "c1-m-u12",
+        "lessonId": "c1-m-u12-l2",
+        "sentence": "গ্লাসের ওপরের মুখ বা প্লেট ____ আকৃতির।",
+        "answer": "গোল",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u12-f5",
+        "chapterId": "c1-m-u12",
+        "lessonId": "c1-m-u12-l2",
+        "sentence": "চারকোনা আকৃতির মোট ____ কোনা থাকে।",
+        "answer": "চারটি",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u13-f1",
+        "chapterId": "c1-m-u13",
+        "lessonId": "c1-m-u13-l1",
+        "sentence": "একই নিয়ম বা মিল রেখে ছবি বা সংখ্যা সাজানোকে ____ বলে।",
+        "answer": "প্যাটার্ন",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u13-f2",
+        "chapterId": "c1-m-u13",
+        "lessonId": "c1-m-u13-l1",
+        "sentence": "ব্যাট, বল, ব্যাট, বল, ____, বল।",
+        "answer": "ব্যাট",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u13-f3",
+        "chapterId": "c1-m-u13",
+        "lessonId": "c1-m-u13-l1",
+        "sentence": "ব্যাট, বল, ব্যাট, বল, ব্যাট, ____।",
+        "answer": "বল",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u13-f4",
+        "chapterId": "c1-m-u13",
+        "lessonId": "c1-m-u13-l1",
+        "sentence": "পাঁচটি পাপড়িযুক্ত লাল ফুল ____ দিয়ে শিউলির সাথে প্যাটার্ন তৈরি হয়েছে।",
+        "answer": "জবা",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u13-f5",
+        "chapterId": "c1-m-u13",
+        "lessonId": "c1-m-u13-l1",
+        "sentence": "জবা, ____, জবা, শিউলি, জবা।",
+        "answer": "শিউলি",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u14-f1",
+        "chapterId": "c1-m-u14",
+        "lessonId": "c1-m-u14-l1",
+        "sentence": "একচল্লিশ সংখ্যাটি অঙ্কে লেখা হয় ____।",
+        "answer": "৪১",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u14-f2",
+        "chapterId": "c1-m-u14",
+        "lessonId": "c1-m-u14-l1",
+        "sentence": "পঞ্চান্ন সংখ্যাটি অঙ্কে লেখা হয় ____।",
+        "answer": "৫৫",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u14-f3",
+        "chapterId": "c1-m-u14",
+        "lessonId": "c1-m-u14-l1",
+        "sentence": "সত্তর সংখ্যাটি অঙ্কে লেখা হয় ____।",
+        "answer": "৭০",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u14-f4",
+        "chapterId": "c1-m-u14",
+        "lessonId": "c1-m-u14-l2",
+        "sentence": "১৯ সংখ্যাটির শুদ্ধ বাংলা বানান হলো ____।",
+        "answer": "উনিশ",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u14-f5",
+        "chapterId": "c1-m-u14",
+        "lessonId": "c1-m-u14-l2",
+        "sentence": "১০০ সংখ্যাটিকে কথায় বলে ____।",
+        "answer": "একশত",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u15-f1",
+        "chapterId": "c1-m-u15",
+        "lessonId": "c1-m-u15-l1",
+        "sentence": "৩০ + ২০ = ____।",
+        "answer": "৫০",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u15-f2",
+        "chapterId": "c1-m-u15",
+        "lessonId": "c1-m-u15-l1",
+        "sentence": "৪১ + ১৬ = ____।",
+        "answer": "৫৭",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u15-f3",
+        "chapterId": "c1-m-u15",
+        "lessonId": "c1-m-u15-l2",
+        "sentence": "২৭ + ৪০ = ____।",
+        "answer": "৬৭",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u15-f4",
+        "chapterId": "c1-m-u15",
+        "lessonId": "c1-m-u15-l2",
+        "sentence": "৩৩ + ৫৫ = ____।",
+        "answer": "৮৮",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u15-f5",
+        "chapterId": "c1-m-u15",
+        "lessonId": "c1-m-u15-l2",
+        "sentence": "৪৮ + ৫১ = ____।",
+        "answer": "৯৯",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u16-f1",
+        "chapterId": "c1-m-u16",
+        "lessonId": "c1-m-u16-l1",
+        "sentence": "৩৭ - ১৬ = ____।",
+        "answer": "২১",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u16-f2",
+        "chapterId": "c1-m-u16",
+        "lessonId": "c1-m-u16-l1",
+        "sentence": "৪৮ - ২৫ = ____।",
+        "answer": "২৩",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u16-f3",
+        "chapterId": "c1-m-u16",
+        "lessonId": "c1-m-u16-l2",
+        "sentence": "৪৮ - ১৭ = ____।",
+        "answer": "৩১",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u16-f4",
+        "chapterId": "c1-m-u16",
+        "lessonId": "c1-m-u16-l2",
+        "sentence": "৫৬ - ২২ = ____।",
+        "answer": "৩৪",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u16-f5",
+        "chapterId": "c1-m-u16",
+        "lessonId": "c1-m-u16-l2",
+        "sentence": "৭৫ - ৩৩ = ____।",
+        "answer": "৪২",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u17-f1",
+        "chapterId": "c1-m-u17",
+        "lessonId": "c1-m-u17-l1",
+        "sentence": "জিনিসপত্র কেনাবেচার জন্য আমরা বাংলাদেশের ____ ব্যবহার করি।",
+        "answer": "টাকা",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u17-f2",
+        "chapterId": "c1-m-u17",
+        "lessonId": "c1-m-u17-l1",
+        "sentence": "ধাতব গোল মুদ্রাকে আমরা ১, ২ বা ৫ টাকার ____ বলি।",
+        "answer": "কয়েন",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u17-f3",
+        "chapterId": "c1-m-u17",
+        "lessonId": "c1-m-u17-l1",
+        "sentence": "কাগজের তৈরি ১০, ২০, ৫০ ও ১০০ মানের মুদ্রাকে ____ বলে।",
+        "answer": "নোট",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u17-f4",
+        "chapterId": "c1-m-u17",
+        "lessonId": "c1-m-u17-l2",
+        "sentence": "পৃষ্ঠা ১০৮-এর খেলনা ঘোড়াটির দাম লেখা আছে ____।",
+        "answer": "৫০ টাকা",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u17-f5",
+        "chapterId": "c1-m-u17",
+        "lessonId": "c1-m-u17-l2",
+        "sentence": "দুইটি ৫০ টাকার নোট একত্রে মিলে হয় ____।",
+        "answer": "১০০ টাকা",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u18-f1",
         "chapterId": "c1-m-u18",
         "lessonId": "c1-m-u18-l1",
-        "sentence": "১ম শ্রেণির গণিত পাঠ ‘নিজে করি (২)’ আমাদের ____ শেখায়।",
-        "answer": "হিসাব",
+        "sentence": "৬ দশ ৫ = ____।",
+        "answer": "৬৫",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u18-f2",
+        "chapterId": "c1-m-u18",
+        "lessonId": "c1-m-u18-l1",
+        "sentence": "৭ দশ ৫ = ____।",
+        "answer": "৭৫",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u18-f3",
+        "chapterId": "c1-m-u18",
+        "lessonId": "c1-m-u18-l1",
+        "sentence": "৮ দশ ২ = ____।",
+        "answer": "৮২",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u18-f4",
+        "chapterId": "c1-m-u18",
+        "lessonId": "c1-m-u18-l2",
+        "sentence": "৩৫ + ৫৪ = ____।",
+        "answer": "৮৯",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u18-f5",
+        "chapterId": "c1-m-u18",
+        "lessonId": "c1-m-u18-l2",
+        "sentence": "৩০টি গোলাপ ও ৬৫টি গাঁদা ফুল মিলে মোট ____টি ফুল লাগবে।",
+        "answer": "৯৫",
+        "marks": 1
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "c1m-u1-tf1",
+        "chapterId": "c1-m-u1",
+        "lessonId": "c1-m-u1-l1",
+        "statement": "পাশাপাশি রেখে কোন দলে কম বা বেশি বস্তু আছে তা তুলনা করা যায়।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u1-tf2",
+        "chapterId": "c1-m-u1",
+        "lessonId": "c1-m-u1-l2",
+        "statement": "পাখির পালক কাঁঠালের চেয়ে বেশি ভারী।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: কাঁঠাল ভারী এবং পাখির পালক হালকা।)",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u2-tf1",
+        "chapterId": "c1-m-u2",
+        "lessonId": "c1-m-u2-l1",
+        "statement": "দাগ টেনে ৩টি লাটিমের সাথে ৩টি জবা ফুলের দল মিল করা যায়।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u2-tf2",
+        "chapterId": "c1-m-u2",
+        "lessonId": "c1-m-u2-l2",
+        "statement": "২টি কলা ও ৫টি আপেলের দল পরস্পর সমান সংখ্যক।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: ২ এবং ৫ সমান নয়; ২ ও ২ সমান।)",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u3-tf1",
+        "chapterId": "c1-m-u3",
+        "lessonId": "c1-m-u3-l1",
+        "statement": "কোনো প্লেটে একটিও চকলেট না থাকলে তা শূন্য (০) নির্দেশ করে।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u3-tf2",
+        "chapterId": "c1-m-u3",
+        "lessonId": "c1-m-u3-l2",
+        "statement": "৪ এবং ৬-এর মধ্যে ৪ বড়ো এবং ৬ ছোটো।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: ৬ বড়ো এবং ৪ ছোটো।)",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u4-tf1",
+        "chapterId": "c1-m-u4",
+        "lessonId": "c1-m-u4-l1",
+        "statement": "কোনো সংখ্যার সাথে শূন্য (০) যোগ করলে সংখ্যাটিই থাকে।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u4-tf2",
+        "chapterId": "c1-m-u4",
+        "lessonId": "c1-m-u4-l2",
+        "statement": "৩ + ১ = ৪ বাক্যে '+' চিহ্নকে বিয়োগ চিহ্ন বলে।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: '+' হলো যোগ চিহ্ন এবং '=' হলো সমান চিহ্ন।)",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u5-tf1",
+        "chapterId": "c1-m-u5",
+        "lessonId": "c1-m-u5-l1",
+        "statement": "৭টি বল থেকে ২টি বল সরিয়ে নিলে ৫টি বল থাকে।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u5-tf2",
+        "chapterId": "c1-m-u5",
+        "lessonId": "c1-m-u5-l2",
+        "statement": "৪টি চকলেট থেকে সব ৪টি খেয়ে নিলে ৪টি বাকি থাকে।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: ৪ - ৪ = ০টি চকলেট বাকি থাকে।)",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u6-tf1",
+        "chapterId": "c1-m-u6",
+        "lessonId": "c1-m-u6-l1",
+        "statement": "১ দশ ১ = ১১ এবং ২ দশ = ২০।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u6-tf2",
+        "chapterId": "c1-m-u6",
+        "lessonId": "c1-m-u6-l2",
+        "statement": "১৭-এর ঠিক আগের সংখ্যা হলো ১৮।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: ১৭-এর ঠিক আগের সংখ্যা ১৬ এবং পরের সংখ্যা ১৮।)",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u7-tf1",
+        "chapterId": "c1-m-u7",
+        "lessonId": "c1-m-u7-l1",
+        "statement": "৯ + ৪ যোগে ৯-কে ১০ বানিয়ে ও ৪ থেকে ১ নিয়ে ১৩ পাওয়া যায়।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u7-tf2",
+        "chapterId": "c1-m-u7",
+        "lessonId": "c1-m-u7-l2",
+        "statement": "১২ + ৫ = ১৮।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: ১২ + ৫ = ১৭।)",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u8-tf1",
+        "chapterId": "c1-m-u8",
+        "lessonId": "c1-m-u8-l1",
+        "statement": "১৪ - ৪ = ১০ এবং ১৭ - ১০ = ৭।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u8-tf2",
+        "chapterId": "c1-m-u8",
+        "lessonId": "c1-m-u8-l2",
+        "statement": "১৮ - ৬ = ১০।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: ১৮ - ৬ = ১২।)",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u9-tf1",
+        "chapterId": "c1-m-u9",
+        "lessonId": "c1-m-u9-l1",
+        "statement": "৩ দশ ৬ = ৩৬ এবং ৪ দশ = ৪০।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u9-tf2",
+        "chapterId": "c1-m-u9",
+        "lessonId": "c1-m-u9-l2",
+        "statement": "৯-এর বানান কথায় 'আট'।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: ৯-এর বানান 'নয়' এবং ৮-এর বানান 'আট'।)",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u10-tf1",
+        "chapterId": "c1-m-u10",
+        "lessonId": "c1-m-u10-l1",
+        "statement": "২৪ সংখ্যাটিতে দশকের ঘরে ২ এবং এককের ঘরে ৪ রয়েছে।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u10-tf2",
+        "chapterId": "c1-m-u10",
+        "lessonId": "c1-m-u10-l2",
+        "statement": "১৭ সংখ্যাটি ১৩ অপেক্ষা কম।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: ১৭ সংখ্যাটি ১৩ অপেক্ষা বেশি।)",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u11-tf1",
+        "chapterId": "c1-m-u11",
+        "lessonId": "c1-m-u11-l1",
+        "statement": "সংখ্যারেখায় ৬ থেকে ১ বেশি সংখ্যা ৭।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u11-tf2",
+        "chapterId": "c1-m-u11",
+        "lessonId": "c1-m-u11-l2",
+        "statement": "৩০ থেকে ৩৭ সংখ্যাটি ছোটো।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: ৩৭ সংখ্যাটি ৩০-এর চেয়ে বড়ো।)",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u12-tf1",
+        "chapterId": "c1-m-u12",
+        "lessonId": "c1-m-u12-l1",
+        "statement": "প্লেট ও বল গোল আকৃতির এবং বই ও বোর্ড চারকোনা আকৃতির।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u12-tf2",
+        "chapterId": "c1-m-u12",
+        "lessonId": "c1-m-u12-l2",
+        "statement": "তিনকোনা আকৃতির ৪টি কোনা থাকে।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: তিনকোনা আকৃতির ৩টি কোনা থাকে; চারকোনা আকৃতির ৪টি কোনা থাকে।)",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u13-tf1",
+        "chapterId": "c1-m-u13",
+        "lessonId": "c1-m-u13-l1",
+        "statement": "১, ২, ১, ২, ১, ২ একটি সংখ্যার প্যাটার্ন।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u13-tf2",
+        "chapterId": "c1-m-u13",
+        "lessonId": "c1-m-u13-l2",
+        "statement": "জবা ফুলের ৬টি পাপড়ি ও শিউলি ফুলের ৫টি পাপড়ি থাকে।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: পৃষ্ঠা ৮৮ অনুযায়ী জবা ফুলের পাপড়ি ৫টি এবং শিউলি ফুলের পাপড়ি ৬টি।)",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u14-tf1",
+        "chapterId": "c1-m-u14",
+        "lessonId": "c1-m-u14-l1",
+        "statement": "৪১ থেকে ১০০ পর্যন্ত সংখ্যাগুলো অঙ্কে ও কথায় পড়া ও লেখা যায়।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u14-tf2",
+        "chapterId": "c1-m-u14",
+        "lessonId": "c1-m-u14-l2",
+        "statement": "৯৯ হলো ১০০ পর্যন্ত বড়ো সংখ্যা, এরপরে আর সংখ্যা নেই।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: ৯৯-এর পরে ১০০ (একশত) রয়েছে।)",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u15-tf1",
+        "chapterId": "c1-m-u15",
+        "lessonId": "c1-m-u15-l1",
+        "statement": "দুই অঙ্কের যোগে এককের সাথে একক এবং দশকের সাথে দশক যোগ করতে হয়।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u15-tf2",
+        "chapterId": "c1-m-u15",
+        "lessonId": "c1-m-u15-l2",
+        "statement": "২৩ + ৫ = ৭৩।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: ২৩ + ৫ = ২৮।)",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u16-tf1",
+        "chapterId": "c1-m-u16",
+        "lessonId": "c1-m-u16-l1",
+        "statement": "রাফির ২৫টি ও তুলির ১২টি বই থাকলে রাফির ১৩টি বই বেশি আছে।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u16-tf2",
+        "chapterId": "c1-m-u16",
+        "lessonId": "c1-m-u16-l2",
+        "statement": "৪৮ - ২৩ = ২৫ না হয়ে ২৬ হয়।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: ৪৮ - ২৩ = ২৫।)",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u17-tf1",
+        "chapterId": "c1-m-u17",
+        "lessonId": "c1-m-u17-l1",
+        "statement": "বাংলাদেশি মুদ্রায় ১, ২ ও ৫ টাকার কয়েন রয়েছে।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u17-tf2",
+        "chapterId": "c1-m-u17",
+        "lessonId": "c1-m-u17-l2",
+        "statement": "পাঁচটি ১০ টাকার নোটে ১০০ টাকা হয়।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: ৫টি ১০ টাকার নোটে ৫০ টাকা হয়।)",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u18-tf1",
+        "chapterId": "c1-m-u18",
+        "lessonId": "c1-m-u18-l1",
+        "statement": "নয় দশ পাঁচ সমান ৯৫ এবং এক শত সমান ১০০।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u18-tf2",
+        "chapterId": "c1-m-u18",
+        "lessonId": "c1-m-u18-l2",
+        "statement": "৭০ - ৩০ = ৩০।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: ৭০ - ৩০ = ৪০।)",
         "marks": 1
       }
     ],
     "matching": [
       {
-        "id": "c1m-mat1",
-        "chapterId": "c1-m-u4",
-        "lessonId": "c1-m-l8",
-        "marks": 5,
+        "id": "c1m-u1-mat1",
+        "chapterId": "c1-m-u1",
+        "lessonId": "c1-m-u1-l2",
         "left": [
-          "(ক) ৩ + ৩",
-          "(খ) ৫ + ২",
-          "(গ) ৮ + ১",
-          "(ঘ) ৬ + ২",
-          "(ঙ) ৫ + ৫"
+          "(ক) বেশি",
+          "(খ) বড়ো",
+          "(গ) লম্বা",
+          "(ঘ) কাছে",
+          "(ঙ) ভারী"
+        ],
+        "right": [
+          "(i) খাটো",
+          "(ii) হালকা",
+          "(iii) কম",
+          "(iv) ছোটো",
+          "(v) দূরে"
+        ],
+        "marks": 5,
+        "answers": [
+          "(ক) বেশি — (iii) কম",
+          "(খ) বড়ো — (iv) ছোটো",
+          "(গ) লম্বা — (i) খাটো",
+          "(ঘ) কাছে — (v) দূরে",
+          "(ঙ) ভারী — (ii) হালকা"
+        ]
+      },
+      {
+        "id": "c1m-u2-mat1",
+        "chapterId": "c1-m-u2",
+        "lessonId": "c1-m-u2-l1",
+        "left": [
+          "(ক) ১টি আম",
+          "(খ) ২টি জাম",
+          "(গ) ৩টি লাটিম",
+          "(ঘ) ৪টি পাতা",
+          "(ঙ) ৫টি আপেল"
+        ],
+        "right": [
+          "(i) ৩টি জবা",
+          "(ii) ৫টি পেন্সিল",
+          "(iii) ১টি কাঁঠাল",
+          "(iv) ২টি কলা",
+          "(v) ৪টি ছাতা"
+        ],
+        "marks": 5,
+        "answers": [
+          "(ক) ১টি আম — (iii) ১টি কাঁঠাল",
+          "(খ) ২টি জাম — (iv) ২টি কলা",
+          "(গ) ৩টি লাটিম — (i) ৩টি জবা",
+          "(ঘ) ৪টি পাতা — (v) ৪টি ছাতা",
+          "(ঙ) ৫টি আপেল — (ii) ৫টি পেন্সিল"
+        ]
+      },
+      {
+        "id": "c1m-u3-mat1",
+        "chapterId": "c1-m-u3",
+        "lessonId": "c1-m-u3-l1",
+        "left": [
+          "(ক) ১",
+          "(খ) ৩",
+          "(গ) ৫",
+          "(ঘ) ৭",
+          "(ঙ) ৯"
+        ],
+        "right": [
+          "(i) পাঁচ",
+          "(ii) নয়",
+          "(iii) এক",
+          "(iv) তিন",
+          "(v) সাত"
+        ],
+        "marks": 5,
+        "answers": [
+          "(ক) ১ — (iii) এক",
+          "(খ) ৩ — (iv) তিন",
+          "(গ) ৫ — (i) পাঁচ",
+          "(ঘ) ৭ — (v) সাত",
+          "(ঙ) ৯ — (ii) নয়"
+        ]
+      },
+      {
+        "id": "c1m-u4-mat1",
+        "chapterId": "c1-m-u4",
+        "lessonId": "c1-m-u4-l2",
+        "left": [
+          "(ক) ৩ + ২",
+          "(খ) ৪ + ৪",
+          "(গ) ৫ + ৪",
+          "(ঘ) ১ + ৬",
+          "(ঙ) ৭ + ৩"
         ],
         "right": [
           "(i) ৯",
           "(ii) ১০",
-          "(iii) ৬",
-          "(iv) ৭",
-          "(v) ৮"
+          "(iii) ৫",
+          "(iv) ৮",
+          "(v) ৭"
         ],
+        "marks": 5,
         "answers": [
-          "(ক) ৩ + ৩ — (iii) ৬",
-          "(খ) ৫ + ২ — (iv) ৭",
-          "(গ) ৮ + ১ — (i) ৯",
-          "(ঘ) ৬ + ২ — (v) ৮",
-          "(ঙ) ৫ + ৫ — (ii) ১০"
+          "(ক) ৩ + ২ — (iii) ৫",
+          "(খ) ৪ + ৪ — (iv) ৮",
+          "(গ) ৫ + ৪ — (i) ৯",
+          "(ঘ) ১ + ৬ — (v) ৭",
+          "(ঙ) ৭ + ৩ — (ii) ১০"
         ]
       },
       {
-        "id": "c1m-mat2",
+        "id": "c1m-u5-mat1",
         "chapterId": "c1-m-u5",
-        "lessonId": "c1-m-l10",
-        "marks": 5,
+        "lessonId": "c1-m-u5-l2",
         "left": [
-          "(ক) ৯ - ৩",
-          "(খ) ৭ - ২",
-          "(গ) ১০ - ২",
-          "(ঘ) ৮ - ৪",
-          "(ঙ) ৯ - ২"
+          "(ক) ৫ - ০",
+          "(খ) ৬ - ২",
+          "(গ) ৮ - ৫",
+          "(ঘ) ৯ - ১",
+          "(ঙ) ১০ - ১০"
         ],
         "right": [
-          "(i) ৫",
-          "(ii) ৪",
-          "(iii) ৭",
-          "(iv) ৬",
+          "(i) ৩",
+          "(ii) ০",
+          "(iii) ৫",
+          "(iv) ৪",
           "(v) ৮"
         ],
+        "marks": 5,
         "answers": [
-          "(ক) ৯ - ৩ — (iv) ৬",
-          "(খ) ৭ - ২ — (i) ৫",
-          "(গ) ১০ - ২ — (v) ৮",
-          "(ঘ) ৮ - ৪ — (ii) ৪",
-          "(ঙ) ৯ - ২ — (iii) ৭"
+          "(ক) ৫ - ০ — (iii) ৫",
+          "(খ) ৬ - ২ — (iv) ৪",
+          "(গ) ৮ - ৫ — (i) ৩",
+          "(ঘ) ৯ - ১ — (v) ৮",
+          "(ঙ) ১০ - ১০ — (ii) ০"
         ]
       },
       {
-        "id": "c1m-mat3",
+        "id": "c1m-u6-mat1",
         "chapterId": "c1-m-u6",
-        "lessonId": "c1-m-l12",
-        "marks": 5,
+        "lessonId": "c1-m-u6-l2",
         "left": [
           "(ক) ১১",
           "(খ) ১৪",
-          "(গ) ১৭",
-          "(ঘ) ১৮",
+          "(গ) ১৬",
+          "(ঘ) ১৯",
           "(ঙ) ২০"
         ],
         "right": [
-          "(i) সতেরো",
-          "(ii) বিশ",
+          "(i) ১ দশ ৬",
+          "(ii) ২ দশ",
+          "(iii) ১ দশ ১",
+          "(iv) ১ দশ ৪",
+          "(v) ১ দশ ৯"
+        ],
+        "marks": 5,
+        "answers": [
+          "(ক) ১১ — (iii) ১ দশ ১",
+          "(খ) ১৪ — (iv) ১ দশ ৪",
+          "(গ) ১৬ — (i) ১ দশ ৬",
+          "(ঘ) ১৯ — (v) ১ দশ ৯",
+          "(ঙ) ২০ — (ii) ২ দশ"
+        ]
+      },
+      {
+        "id": "c1m-u7-mat1",
+        "chapterId": "c1-m-u7",
+        "lessonId": "c1-m-u7-l1",
+        "left": [
+          "(ক) ৯ + ৪",
+          "(খ) ১২ + ২",
+          "(গ) ৮ + ৭",
+          "(ঘ) ১২ + ৫",
+          "(ঙ) ৯ + ১০"
+        ],
+        "right": [
+          "(i) ১৫",
+          "(ii) ১৯",
+          "(iii) ১৩",
+          "(iv) ১৪",
+          "(v) ১৭"
+        ],
+        "marks": 5,
+        "answers": [
+          "(ক) ৯ + ৪ — (iii) ১৩",
+          "(খ) ১২ + ২ — (iv) ১৪",
+          "(গ) ৮ + ৭ — (i) ১৫",
+          "(ঘ) ১২ + ৫ — (v) ১৭",
+          "(ঙ) ৯ + ১০ — (ii) ১৯"
+        ]
+      },
+      {
+        "id": "c1m-u8-mat1",
+        "chapterId": "c1-m-u8",
+        "lessonId": "c1-m-u8-l1",
+        "left": [
+          "(ক) ১৪ - ৪",
+          "(খ) ১৭ - ১০",
+          "(গ) ১৮ - ৬",
+          "(ঘ) ১৯ - ৮",
+          "(ঙ) ১৫ - ৯"
+        ],
+        "right": [
+          "(i) ১২",
+          "(ii) ৬",
+          "(iii) ১০",
+          "(iv) ৭",
+          "(v) ১১"
+        ],
+        "marks": 5,
+        "answers": [
+          "(ক) ১৪ - ৪ — (iii) ১০",
+          "(খ) ১৭ - ১০ — (iv) ৭",
+          "(গ) ১৮ - ৬ — (i) ১২",
+          "(ঘ) ১৯ - ৮ — (v) ১১",
+          "(ঙ) ১৫ - ৯ — (ii) ৬"
+        ]
+      },
+      {
+        "id": "c1m-u9-mat1",
+        "chapterId": "c1-m-u9",
+        "lessonId": "c1-m-u9-l2",
+        "left": [
+          "(ক) ২ দশ ১",
+          "(খ) ২ দশ ৫",
+          "(গ) ৩ দশ ০",
+          "(ঘ) ৩ দশ ৫",
+          "(ঙ) ৪ দশ ০"
+        ],
+        "right": [
+          "(i) ৩০",
+          "(ii) ৪০",
+          "(iii) ২১",
+          "(iv) ২৫",
+          "(v) ৩৫"
+        ],
+        "marks": 5,
+        "answers": [
+          "(ক) ২ দশ ১ — (iii) ২১",
+          "(খ) ২ দশ ৫ — (iv) ২৫",
+          "(গ) ৩ দশ ০ — (i) ৩০",
+          "(ঘ) ৩ দশ ৫ — (v) ৩৫",
+          "(ঙ) ৪ দশ ০ — (ii) ৪০"
+        ]
+      },
+      {
+        "id": "c1m-u10-mat1",
+        "chapterId": "c1-m-u10",
+        "lessonId": "c1-m-u10-l1",
+        "left": [
+          "(ক) ২৪",
+          "(খ) ৩০",
+          "(গ) ২১",
+          "(ঘ) ৩৬",
+          "(ঙ) ৩৭"
+        ],
+        "right": [
+          "(i) ২ দশ ১ একক",
+          "(ii) ৩ দশ ৭ একক",
+          "(iii) ২ দশ ৪ একক",
+          "(iv) ৩ দশ ০ একক",
+          "(v) ৩ দশ ৬ একক"
+        ],
+        "marks": 5,
+        "answers": [
+          "(ক) ২৪ — (iii) ২ দশ ৪ একক",
+          "(খ) ৩০ — (iv) ৩ দশ ০ একক",
+          "(গ) ২১ — (i) ২ দশ ১ একক",
+          "(ঘ) ৩৬ — (v) ৩ দশ ৬ একক",
+          "(ঙ) ৩৭ — (ii) ৩ দশ ৭ একক"
+        ]
+      },
+      {
+        "id": "c1m-u11-mat1",
+        "chapterId": "c1-m-u11",
+        "lessonId": "c1-m-u11-l1",
+        "left": [
+          "(ক) ১ দশ ২",
+          "(খ) ২ দশ ৭",
+          "(গ) ৩ দশ ১",
+          "(ঘ) ১ দশ ৯",
+          "(ঙ) ৩ দশ ৬"
+        ],
+        "right": [
+          "(i) ৩১",
+          "(ii) ৩৬",
+          "(iii) ১২",
+          "(iv) ২৭",
+          "(v) ১৯"
+        ],
+        "marks": 5,
+        "answers": [
+          "(ক) ১ দশ ২ — (iii) ১২",
+          "(খ) ২ দশ ৭ — (iv) ২৭",
+          "(গ) ৩ দশ ১ — (i) ৩১",
+          "(ঘ) ১ দশ ৯ — (v) ১৯",
+          "(ঙ) ৩ দশ ৬ — (ii) ৩৬"
+        ]
+      },
+      {
+        "id": "c1m-u12-mat1",
+        "chapterId": "c1-m-u12",
+        "lessonId": "c1-m-u12-l1",
+        "left": [
+          "(ক) গোল আকৃতি",
+          "(খ) তিনকোনা আকৃতি",
+          "(গ) চারকোনা আকৃতি",
+          "(ঘ) গোল আকৃতির কোনা",
+          "(ঙ) চারকোনা আকৃতির কোনা"
+        ],
+        "right": [
+          "(i) বই ও বোর্ড",
+          "(ii) ৪টি",
+          "(iii) প্লেট ও বল",
+          "(iv) হ্যাঙ্গার",
+          "(v) ০টি"
+        ],
+        "marks": 5,
+        "answers": [
+          "(ক) গোল আকৃতি — (iii) প্লেট ও বল",
+          "(খ) তিনকোনা আকৃতি — (iv) হ্যাঙ্গার",
+          "(গ) চারকোনা আকৃতি — (i) বই ও বোর্ড",
+          "(ঘ) গোল আকৃতির কোনা — (v) ০টি",
+          "(ঙ) চারকোনা আকৃতির কোনা — (ii) ৪টি"
+        ]
+      },
+      {
+        "id": "c1m-u13-mat1",
+        "chapterId": "c1-m-u13",
+        "lessonId": "c1-m-u13-l2",
+        "left": [
+          "(ক) ব্যাট, বল, ব্যাট, ___",
+          "(খ) ১, ২, ১, ২, ___",
+          "(গ) ক, খ, ক, খ, ___",
+          "(ঘ) জবা, শিউলি, জবা, ___",
+          "(ঙ) ৫, ৬, ৫, ৬, ___"
+        ],
+        "right": [
+          "(i) ক",
+          "(ii) ৫",
+          "(iii) বল",
+          "(iv) ১",
+          "(v) শিউলি"
+        ],
+        "marks": 5,
+        "answers": [
+          "(ক) ব্যাট, বল, ব্যাট, ___ — (iii) বল",
+          "(খ) ১, ২, ১, ২, ___ — (iv) ১",
+          "(গ) ক, খ, ক, খ, ___ — (i) ক",
+          "(ঘ) জবা, শিউলি, জবা, ___ — (v) শিউলি",
+          "(ঙ) ৫, ৬, ৫, ৬, ___ — (ii) ৫"
+        ]
+      },
+      {
+        "id": "c1m-u14-mat1",
+        "chapterId": "c1-m-u14",
+        "lessonId": "c1-m-u14-l2",
+        "left": [
+          "(ক) ১১",
+          "(খ) ১৪",
+          "(গ) ১৬",
+          "(ঘ) ১৯",
+          "(ঙ) ১০০"
+        ],
+        "right": [
+          "(i) ষোলো",
+          "(ii) একশত",
           "(iii) এগারো",
           "(iv) চৌদ্দ",
-          "(v) আঠারো"
+          "(v) উনিশ"
         ],
+        "marks": 5,
         "answers": [
           "(ক) ১১ — (iii) এগারো",
           "(খ) ১৪ — (iv) চৌদ্দ",
-          "(গ) ১৭ — (i) সতেরো",
-          "(ঘ) ১৮ — (v) আঠারো",
-          "(ঙ) ২০ — (ii) বিশ"
+          "(গ) ১৬ — (i) ষোলো",
+          "(ঘ) ১৯ — (v) উনিশ",
+          "(ঙ) ১০০ — (ii) একশত"
+        ]
+      },
+      {
+        "id": "c1m-u15-mat1",
+        "chapterId": "c1-m-u15",
+        "lessonId": "c1-m-u15-l1",
+        "left": [
+          "(ক) ৩০ + ২০",
+          "(খ) ৪১ + ১৬",
+          "(গ) ২৩ + ৫",
+          "(ঘ) ৪ + ৩২",
+          "(ঙ) ২৭ + ৪০"
+        ],
+        "right": [
+          "(i) ২৮",
+          "(ii) ৬৭",
+          "(iii) ৫০",
+          "(iv) ৫৭",
+          "(v) ৩৬"
+        ],
+        "marks": 5,
+        "answers": [
+          "(ক) ৩০ + ২০ — (iii) ৫০",
+          "(খ) ৪১ + ১৬ — (iv) ৫৭",
+          "(গ) ২৩ + ৫ — (i) ২৮",
+          "(ঘ) ৪ + ৩২ — (v) ৩৬",
+          "(ঙ) ২৭ + ৪০ — (ii) ৬৭"
+        ]
+      },
+      {
+        "id": "c1m-u16-mat1",
+        "chapterId": "c1-m-u16",
+        "lessonId": "c1-m-u16-l1",
+        "left": [
+          "(ক) ২৫ - ১২",
+          "(খ) ৩৪ - ১৪",
+          "(গ) ৪৮ - ২৩",
+          "(ঘ) ৩৭ - ১৫",
+          "(ঙ) ৯৬ - ৩৫"
+        ],
+        "right": [
+          "(i) ২৫",
+          "(ii) ৬১",
+          "(iii) ১৩",
+          "(iv) ২০",
+          "(v) ২২"
+        ],
+        "marks": 5,
+        "answers": [
+          "(ক) ২৫ - ১২ — (iii) ১৩",
+          "(খ) ৩৪ - ১৪ — (iv) ২০",
+          "(গ) ৪৮ - ২৩ — (i) ২৫",
+          "(ঘ) ৩৭ - ১৫ — (v) ২২",
+          "(ঙ) ৯৬ - ৩৫ — (ii) ৬১"
+        ]
+      },
+      {
+        "id": "c1m-u17-mat1",
+        "chapterId": "c1-m-u17",
+        "lessonId": "c1-m-u17-l1",
+        "left": [
+          "(ক) ১ টাকা",
+          "(খ) ২ টাকা",
+          "(গ) ৫ টাকা",
+          "(ঘ) ১০ টাকা",
+          "(ঙ) ১০০ টাকা"
+        ],
+        "right": [
+          "(i) ৫ টাকার কয়েন/নোট",
+          "(ii) দুইটি ৫০ টাকা",
+          "(iii) সবচেয়ে ছোটো কয়েন",
+          "(iv) ২ টাকার কয়েন/নোট",
+          "(v) দুইটি ৫ টাকা"
+        ],
+        "marks": 5,
+        "answers": [
+          "(ক) ১ টাকা — (iii) সবচেয়ে ছোটো কয়েন",
+          "(খ) ২ টাকা — (iv) ২ টাকার কয়েন/নোট",
+          "(গ) ৫ টাকা — (i) ৫ টাকার কয়েন/নোট",
+          "(ঘ) ১০ টাকা — (v) দুইটি ৫ টাকা",
+          "(ঙ) ১০০ টাকা — (ii) দুইটি ৫০ টাকা"
+        ]
+      },
+      {
+        "id": "c1m-u18-mat1",
+        "chapterId": "c1-m-u18",
+        "lessonId": "c1-m-u18-l1",
+        "left": [
+          "(ক) ৪ দশ ১",
+          "(খ) ৫ দশ ৭",
+          "(গ) ৮ দশ ২",
+          "(ঘ) ৭ দশ ৫",
+          "(ঙ) ৯ দশ ৫"
+        ],
+        "right": [
+          "(i) ৮২",
+          "(ii) ৯৫",
+          "(iii) ৪১",
+          "(iv) ৫৭",
+          "(v) ৭৫"
+        ],
+        "marks": 5,
+        "answers": [
+          "(ক) ৪ দশ ১ — (iii) ৪১",
+          "(খ) ৫ দশ ৭ — (iv) ৫৭",
+          "(গ) ৮ দশ ২ — (i) ৮২",
+          "(ঘ) ৭ দশ ৫ — (v) ৭৫",
+          "(ঙ) ৯ দশ ৫ — (ii) ৯৫"
         ]
       }
     ],
     "shortQuestions": [
       {
-        "id": "c1m-s1",
+        "id": "c1m-u1-s1",
         "chapterId": "c1-m-u1",
-        "lessonId": "c1-m-l2",
-        "question": "ছোট থেকে বড় ক্রমে সাজাও: ৭, ২, ৫, ৯।",
-        "answer": "২, ৫, ৭, ৯।",
+        "lessonId": "c1-m-u1-l1",
+        "question": "দুটি প্লেটে থাকা বস্তুতে কম ও বেশি কীভাবে চেনা যায়?",
+        "answer": "পাশাপাশি রেখে গুনে বা পরিমাণ দেখে কম-বেশি চেনা যায়।",
         "marks": 2
       },
       {
-        "id": "c1m-s2",
+        "id": "c1m-u1-s2",
         "chapterId": "c1-m-u1",
-        "lessonId": "c1-m-l2",
-        "question": "বড় থেকে ছোট ক্রমে সাজাও: ৪, ৮, ১, ৬।",
-        "answer": "৮, ৬, ৪, ১।",
+        "lessonId": "c1-m-u1-l1",
+        "question": "দুটি গাছের মধ্যে একটি লম্বা ও একটি ছোটো হলে আকার বোঝাতে কী বলে?",
+        "answer": "লম্বা ও খাটো (বা বড়ো ও ছোটো)।",
         "marks": 2
       },
       {
-        "id": "c1m-s3",
+        "id": "c1m-u1-s3",
+        "chapterId": "c1-m-u1",
+        "lessonId": "c1-m-u1-l2",
+        "question": "লাইটপোস্ট থেকে একটি সাইকেল ও একটি লাল গাড়ির তুলনা কীভাবে করবে?",
+        "answer": "যেটি লাইটপোস্টের নিকটবর্তী তা কাছে, এবং অন্যটি দূরে।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u1-s4",
+        "chapterId": "c1-m-u1",
+        "lessonId": "c1-m-u1-l2",
+        "question": "কাঁঠাল ও পালকের মধ্যে কোনটি ভারী ও কোনটি হালকা?",
+        "answer": "কাঁঠাল ভারী এবং পাখির পালক হালকা।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u1-s5",
+        "chapterId": "c1-m-u1",
+        "lessonId": "c1-m-u1-l2",
+        "question": "তুলনা করার ৪ জোড়া শব্দ লেখো।",
+        "answer": "কম-বেশি, ছোটো-বড়ো, খাটো-লম্বা ও হালকা-ভারী।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u2-s1",
+        "chapterId": "c1-m-u2",
+        "lessonId": "c1-m-u2-l1",
+        "question": "দাগ টেনে ১টি ফল ও ৩টি ফলের সাথে মিল করার একটি করে উদাহরণ লেখো।",
+        "answer": "১টি কাঁঠাল — ১টি বল, ৩টি লাটিম — ৩টি ফুল।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u2-s2",
+        "chapterId": "c1-m-u2",
+        "lessonId": "c1-m-u2-l1",
+        "question": "তোমার শ্রেণিকক্ষে থাকা দুটি জিনিস গুনে লেখো।",
+        "answer": "যেমন: ২টি জানালার কপাট ও ৪টি বেঞ্চ (শিক্ষার্থীর উত্তর)।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u2-s3",
+        "chapterId": "c1-m-u2",
+        "lessonId": "c1-m-u2-l2",
+        "question": "পৃষ্ঠা ৭ অনুযায়ী আম, মাছ ও আনারসের দল গুনে বলো কোন দলে বেশি?",
+        "answer": "ডাব ৮টি ও আনারস ৯টি, আর মাছ ৬টি ও আম ৫টি—আনারসের দলে বেশি।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u2-s4",
+        "chapterId": "c1-m-u2",
+        "lessonId": "c1-m-u2-l2",
+        "question": "৬টি বেলুন ও ৬টি গ্লাসের মধ্যে কী সম্পর্ক আছে?",
+        "answer": "উভয় দলে সমান সংখ্যক (৬টি) জিনিস আছে।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u2-s5",
+        "chapterId": "c1-m-u2",
+        "lessonId": "c1-m-u2-l2",
+        "question": "৫টি বাঘের দলের সাথে নিচের কয়টি সবুজ পাতা মিলবে?",
+        "answer": "৫টি সবুজ পাতা।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u3-s1",
         "chapterId": "c1-m-u3",
-        "lessonId": "c1-m-l5",
-        "question": "প্রথম থেকে পঞ্চম পর্যন্ত ক্রমবাচক সংখ্যাগুলো লেখো।",
-        "answer": "প্রথম, দ্বিতীয়, তৃতীয়, চতুর্থ, পঞ্চম।",
+        "lessonId": "c1-m-u3-l1",
+        "question": "১ থেকে ১০ পর্যন্ত সংখ্যাগুলো অঙ্কে লেখো।",
+        "answer": "১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০।",
         "marks": 2
       },
       {
-        "id": "c1m-s4",
+        "id": "c1m-u3-s2",
+        "chapterId": "c1-m-u3",
+        "lessonId": "c1-m-u3-l1",
+        "question": "প্লেটে ২টি আম ছিল; সবগুলো খেয়ে ফেললে কয়টি থাকে?",
+        "answer": "০টি (শূন্য) থাকে।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u3-s3",
+        "chapterId": "c1-m-u3",
+        "lessonId": "c1-m-u3-l2",
+        "question": "১০ সংখ্যাটিকে কীভাবে দুটি দলে সাজানো যায় দুটি উপায় লেখো।",
+        "answer": "৫ ও ৫ এবং ৬ ও ৪ (বা ৭ ও ৩)।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u3-s4",
+        "chapterId": "c1-m-u3",
+        "lessonId": "c1-m-u3-l2",
+        "question": "৮, ২, ৩, ৪, ৭ সংখ্যাগুলো কম থেকে বেশি ক্রমে সাজাও।",
+        "answer": "২, ৩, ৪, ৭, ৮।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u3-s5",
+        "chapterId": "c1-m-u3",
+        "lessonId": "c1-m-u3-l2",
+        "question": "১, ৪, ২, ৭, ৯ সংখ্যাগুলো বেশি থেকে কম ক্রমে সাজাও।",
+        "answer": "৯, ৭, ৪, ২, ১।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u4-s1",
         "chapterId": "c1-m-u4",
-        "lessonId": "c1-m-l8",
-        "question": "যোগ করো: ৫ + ৪ = কত?",
-        "answer": "৯।",
+        "lessonId": "c1-m-u4-l1",
+        "question": "রাতুলের ৩টি ফুল ও মিতুর ৫টি ফুল একসাথে রাখলে গাণিতিক বাক্য কী হবে?",
+        "answer": "৩ + ৫ = ৮।",
         "marks": 2
       },
       {
-        "id": "c1m-s5",
+        "id": "c1m-u4-s2",
+        "chapterId": "c1-m-u4",
+        "lessonId": "c1-m-u4-l1",
+        "question": "শূন্য (০)-এর সাথে ৪ ও ৮ যোগ করলে কত হয়?",
+        "answer": "৪ + ০ = ৪ এবং ০ + ৮ = ৮।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u4-s3",
+        "chapterId": "c1-m-u4",
+        "lessonId": "c1-m-u4-l2",
+        "question": "যোগফল ১০ হয় এমন ২টি যোগ কার্ড লেখো।",
+        "answer": "৫ + ৫ = ১০ এবং ৭ + ৩ = ১০।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u4-s4",
+        "chapterId": "c1-m-u4",
+        "lessonId": "c1-m-u4-l2",
+        "question": "একটি গাছে ২টি পাখি ছিল। পরে আরও ৪টি পাখি এলে কয়টি পাখি হলো?",
+        "answer": "২ + ৪ = ৬টি পাখি।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u4-s5",
+        "chapterId": "c1-m-u4",
+        "lessonId": "c1-m-u4-l2",
+        "question": "হিসাব করো: (ক) ৫ + ৪ (খ) ২ + ৬।",
+        "answer": "(ক) ৯ (খ) ৮।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u5-s1",
         "chapterId": "c1-m-u5",
-        "lessonId": "c1-m-l10",
-        "question": "বিয়োগ করো: ৯ - ৫ = কত?",
+        "lessonId": "c1-m-u5-l1",
+        "question": "৬ - ২ = ৪-এ 'বিয়োগফল' কোন সংখ্যাটি?",
         "answer": "৪।",
         "marks": 2
       },
       {
-        "id": "c1m-s6",
-        "chapterId": "c1-m-u6",
-        "lessonId": "c1-m-l11",
-        "question": "১ দশক ৫ একক সমান কত?",
-        "answer": "১৫।",
-        "marks": 2
-      },
-      {
-        "id": "c1m-s7",
-        "chapterId": "c1-m-u7",
-        "lessonId": "c1-m-l13",
-        "question": "পাশাপাশি যোগ করো: ১১ + ৬ = কত?",
-        "answer": "১৭।",
-        "marks": 2
-      },
-      {
-        "id": "c1m-s8",
-        "chapterId": "c1-m-u7",
-        "lessonId": "c1-m-l14",
-        "question": "পাশাপাশি বিয়োগ করো: ১৮ - ৬ = কত?",
-        "answer": "১২।",
-        "marks": 2
-      },
-      {
-        "id": "c1m-s9",
-        "chapterId": "c1-m-u17",
-        "lessonId": "c1-m-l17",
-        "question": "৫ টাকার ২টি কয়েন দিয়ে কত টাকার ১টি নোট পাওয়া যাবে?",
-        "answer": "১০ টাকার ১টি নোট।",
-        "marks": 2
-      },
-      {
-        "id": "c1m-s10",
-        "chapterId": "c1-m-u12",
-        "lessonId": "c1-m-l18",
-        "question": "গোল ও তিনকোনা আকৃতির ১টি করে উদাহরণ দাও।",
-        "answer": "গোল: চুড়ি বা ফুটবল; তিনকোনা: সিঙ্গাড়া বা পরোটা।",
-        "marks": 2
-      },
-      {
-        "id": "c1m-ex-s1a",
-        "chapterId": "c1-m-u1",
-        "lessonId": "c1-m-u1-l1",
-        "question": "দুটি বস্তুর মধ্যে আকার বা সংখ্যা অনুযায়ী তুলনা করলে যেটি বড়ো তার বিপরীত কী?",
-        "answer": "সঠিক উত্তর: ছোটো।",
-        "marks": 2
-      },
-      {
-        "id": "c1m-ex-s1b",
-        "chapterId": "c1-m-u1",
-        "lessonId": "c1-m-u1-l1",
-        "question": "‘তুলনা করি’ অধ্যায় থেকে ১টি উদাহরণ লেখো।",
-        "answer": "দুটি বস্তুর মধ্যে আকার বা সংখ্যা অনুযায়ী তুলনা করলে যেটি বড়ো তার বিপরীত কী? -> ছোটো।",
-        "marks": 2
-      },
-      {
-        "id": "c1m-ex-s2a",
-        "chapterId": "c1-m-u2",
-        "lessonId": "c1-m-u2-l1",
-        "question": "হাতে ৫টি কলম থাকলে গুণে সংখ্যা কত বলব?",
-        "answer": "সঠিক উত্তর: ৫।",
-        "marks": 2
-      },
-      {
-        "id": "c1m-ex-s2b",
-        "chapterId": "c1-m-u2",
-        "lessonId": "c1-m-u2-l1",
-        "question": "‘গণনা’ অধ্যায় থেকে ১টি উদাহরণ লেখো।",
-        "answer": "হাতে ৫টি কলম থাকলে গুণে সংখ্যা কত বলব? -> ৫।",
-        "marks": 2
-      },
-      {
-        "id": "c1m-ex-s3a",
-        "chapterId": "c1-m-u3",
-        "lessonId": "c1-m-u3-l1",
-        "question": "৬ ও ৮-এর মাঝের সংখ্যা কোনটি?",
-        "answer": "সঠিক উত্তর: ৭।",
-        "marks": 2
-      },
-      {
-        "id": "c1m-ex-s3b",
-        "chapterId": "c1-m-u3",
-        "lessonId": "c1-m-u3-l1",
-        "question": "‘সংখ্যা (১ থেকে ১০)’ অধ্যায় থেকে ১টি উদাহরণ লেখো।",
-        "answer": "৬ ও ৮-এর মাঝের সংখ্যা কোনটি? -> ৭।",
-        "marks": 2
-      },
-      {
-        "id": "c1m-ex-s4a",
-        "chapterId": "c1-m-u4",
-        "lessonId": "c1-m-u4-l1",
-        "question": "৪ + ৩ = কত?",
-        "answer": "সঠিক উত্তর: ৭।",
-        "marks": 2
-      },
-      {
-        "id": "c1m-ex-s4b",
-        "chapterId": "c1-m-u4",
-        "lessonId": "c1-m-u4-l1",
-        "question": "‘যোগের ধারণা’ অধ্যায় থেকে ১টি উদাহরণ লেখো।",
-        "answer": "৪ + ৩ = কত? -> ৭।",
-        "marks": 2
-      },
-      {
-        "id": "c1m-ex-s5a",
+        "id": "c1m-u5-s2",
         "chapterId": "c1-m-u5",
         "lessonId": "c1-m-u5-l1",
-        "question": "৯ - ৪ = কত?",
-        "answer": "সঠিক উত্তর: ৫।",
+        "question": "৯টি ঘরের বৃত্ত থেকে ৬টি কেটে দিলে কয়টি বাকি থাকে?",
+        "answer": "৯ - ৬ = ৩টি।",
         "marks": 2
       },
       {
-        "id": "c1m-ex-s5b",
+        "id": "c1m-u5-s3",
         "chapterId": "c1-m-u5",
         "lessonId": "c1-m-u5-l1",
-        "question": "‘বিয়োগের ধারণা’ অধ্যায় থেকে ১টি উদাহরণ লেখো।",
-        "answer": "৯ - ৪ = কত? -> ৫।",
+        "question": "শূন্য (০)-এর বিয়োগ করো: ৫ - ৫ = ? এবং ৫ - ০ = ?",
+        "answer": "৫ - ৫ = ০ এবং ৫ - ০ = ৫।",
         "marks": 2
       },
       {
-        "id": "c1m-ex-s6a",
+        "id": "c1m-u5-s4",
+        "chapterId": "c1-m-u5",
+        "lessonId": "c1-m-u5-l2",
+        "question": "খালি ঘরে সংখ্যা বসাও: (ক) ৭ - ২ = [ ] (খ) ৬ - [ ] = ৪।",
+        "answer": "(ক) ৫ (খ) ২।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u5-s5",
+        "chapterId": "c1-m-u5",
+        "lessonId": "c1-m-u5-l2",
+        "question": "রাখাল ৯টি ও আবির ৫টি মাছ ধরেছে। আবির কয়টি কম ধরেছে?",
+        "answer": "৯ - ৫ = ৪টি কম ধরেছে।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u6-s1",
         "chapterId": "c1-m-u6",
         "lessonId": "c1-m-u6-l1",
-        "question": "১৫-এর ঠিক পরের সংখ্যাটি কোনটি?",
-        "answer": "সঠিক উত্তর: ১৬।",
+        "question": "১১ থেকে ১৫ পর্যন্ত সংখ্যাগুলো অঙ্কে লেখো।",
+        "answer": "১১, ১২, ১৩, ১৪, ১৫।",
         "marks": 2
       },
       {
-        "id": "c1m-ex-s6b",
+        "id": "c1m-u6-s2",
+        "chapterId": "c1-m-u6",
+        "lessonId": "c1-m-u6-l2",
+        "question": "১৬ থেকে ২০ পর্যন্ত সংখ্যাগুলো অঙ্কে লেখো।",
+        "answer": "১৬, ১৭, ১৮, ১৯, ২০।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u6-s3",
         "chapterId": "c1-m-u6",
         "lessonId": "c1-m-u6-l1",
-        "question": "‘সংখ্যা : ১১ থেকে ২০’ অধ্যায় থেকে ১টি উদাহরণ লেখো।",
-        "answer": "১৫-এর ঠিক পরের সংখ্যাটি কোনটি? -> ১৬।",
+        "question": "১ দশ ৪ এবং ১ দশ ৮ অঙ্কে কত?",
+        "answer": "১৪ এবং ১৮।",
         "marks": 2
       },
       {
-        "id": "c1m-ex-s7a",
+        "id": "c1m-u6-s4",
+        "chapterId": "c1-m-u6",
+        "lessonId": "c1-m-u6-l2",
+        "question": "খালি ঘর পূরণ করো: ১২, ____, ১৪, ____, ১৬।",
+        "answer": "১৩, ১৫।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u6-s5",
+        "chapterId": "c1-m-u6",
+        "lessonId": "c1-m-u6-l2",
+        "question": "২০-এর ঠিক আগের ২টি সংখ্যা কী কী?",
+        "answer": "১৯ এবং ১৮।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u7-s1",
         "chapterId": "c1-m-u7",
         "lessonId": "c1-m-u7-l1",
-        "question": "১১ + ৫ = কত?",
-        "answer": "সঠিক উত্তর: ১৬।",
+        "question": "১২ + ৫ এবং ১৫ + ১ যোগ করো।",
+        "answer": "১২ + ৫ = ১৭ এবং ১৫ + ১ = ১৬।",
         "marks": 2
       },
       {
-        "id": "c1m-ex-s7b",
+        "id": "c1m-u7-s2",
         "chapterId": "c1-m-u7",
         "lessonId": "c1-m-u7-l1",
-        "question": "‘যোগ (১১ থেকে ২০)’ অধ্যায় থেকে ১টি উদাহরণ লেখো।",
-        "answer": "১১ + ৫ = কত? -> ১৬।",
+        "question": "১০-এর দল করে ৯ + ৪ কীভাবে হিসাব করবে?",
+        "answer": "৯-এর সাথে ১ নিয়ে ১০, আর ১০ ও ৩ মিলে ১৩।",
         "marks": 2
       },
       {
-        "id": "c1m-ex-s8a",
+        "id": "c1m-u7-s3",
+        "chapterId": "c1-m-u7",
+        "lessonId": "c1-m-u7-l1",
+        "question": "যোগ করো: (ক) ৮ + ৩ (খ) ৭ + ৭।",
+        "answer": "(ক) ১১ (খ) ১৪।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u7-s4",
+        "chapterId": "c1-m-u7",
+        "lessonId": "c1-m-u7-l2",
+        "question": "রিয়ার ৯টি ও বাবার দেওয়া ৮টি রঙ পেন্সিল মিলে মোট কয়টি হলো?",
+        "answer": "৯ + ৮ = ১৭টি।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u7-s5",
+        "chapterId": "c1-m-u7",
+        "lessonId": "c1-m-u7-l2",
+        "question": "দিনার ৬টি চকলেট ও আরও ৬টি চকলেট দিলে মোট কতটি হবে?",
+        "answer": "৬ + ৬ = ১২টি।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u8-s1",
         "chapterId": "c1-m-u8",
         "lessonId": "c1-m-u8-l1",
-        "question": "১৮ - ৫ = কত?",
-        "answer": "সঠিক উত্তর: ১৩।",
+        "question": "বিয়োগ করো: (ক) ১২ - ২ (খ) ১৮ - ৮।",
+        "answer": "(ক) ১০ (খ) ১০।",
         "marks": 2
       },
       {
-        "id": "c1m-ex-s8b",
+        "id": "c1m-u8-s2",
         "chapterId": "c1-m-u8",
         "lessonId": "c1-m-u8-l1",
-        "question": "‘বিয়োগ (১১ থেকে ২০)’ অধ্যায় থেকে ১টি উদাহরণ লেখো।",
-        "answer": "১৮ - ৫ = কত? -> ১৩।",
+        "question": "খেলি দোকানে ১৩টি গাড়ি ছিল, ৯টি বিক্রি হলে কয়টি রইল?",
+        "answer": "১৩ - ৯ = ৪টি।",
         "marks": 2
       },
       {
-        "id": "c1m-ex-s9a",
+        "id": "c1m-u8-s3",
+        "chapterId": "c1-m-u8",
+        "lessonId": "c1-m-u8-l2",
+        "question": "খালি ঘরে সংখ্যা বসাও: (ক) ১৭ - ৩ = [ ] (খ) ১৮ - [ ] = ১২।",
+        "answer": "(ক) ১৪ (খ) ৬।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u8-s4",
+        "chapterId": "c1-m-u8",
+        "lessonId": "c1-m-u8-l2",
+        "question": "শ্রেণিতে ১৮ জনের মধ্যে ১০ জন ছাত্রী হলে ছাত্র কতজন?",
+        "answer": "১৮ - ১০ = ৮ জন।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u8-s5",
+        "chapterId": "c1-m-u8",
+        "lessonId": "c1-m-u8-l2",
+        "question": "বিজয়ের কাছে ১৪টি ও আনিকার কাছে ৬টি পেন্সিল থাকলে বিজয়ের কয়টি বেশি?",
+        "answer": "১৪ - ৬ = ৮টি বেশি।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u9-s1",
         "chapterId": "c1-m-u9",
         "lessonId": "c1-m-u9-l1",
-        "question": "২৯-এর পরের সংখ্যা কত?",
-        "answer": "সঠিক উত্তর: ৩০।",
+        "question": "২১ থেকে ২৫ পর্যন্ত সংখ্যাগুলো অঙ্কে লেখো।",
+        "answer": "২১, ২২, ২৩, ২৪, ২৫।",
         "marks": 2
       },
       {
-        "id": "c1m-ex-s9b",
+        "id": "c1m-u9-s2",
         "chapterId": "c1-m-u9",
         "lessonId": "c1-m-u9-l1",
-        "question": "‘সংখ্যা (২১ থেকে ৪০)’ অধ্যায় থেকে ১টি উদাহরণ লেখো।",
-        "answer": "২৯-এর পরের সংখ্যা কত? -> ৩০।",
+        "question": "৩ দশ ৪ এবং ৪ দশ সংখ্যা দুটি অঙ্কে লেখো।",
+        "answer": "৩৪ এবং ৪০।",
         "marks": 2
       },
       {
-        "id": "c1m-ex-s10a",
+        "id": "c1m-u9-s3",
+        "chapterId": "c1-m-u9",
+        "lessonId": "c1-m-u9-l1",
+        "question": "খালি ঘর পূরণ করো: ৩১, ____, ____, ৩৪, ____।",
+        "answer": "৩২, ৩৩, ৩৫।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u9-s4",
+        "chapterId": "c1-m-u9",
+        "lessonId": "c1-m-u9-l2",
+        "question": "১ থেকে ৫ পর্যন্ত কথায় লেখো।",
+        "answer": "এক, দুই, তিন, চার, পাঁচ।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u9-s5",
+        "chapterId": "c1-m-u9",
+        "lessonId": "c1-m-u9-l2",
+        "question": "৬ থেকে ১০ পর্যন্ত কথায় লেখো।",
+        "answer": "ছয়, সাত, আট, নয়, দশ।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u10-s1",
         "chapterId": "c1-m-u10",
         "lessonId": "c1-m-u10-l1",
-        "question": "২৫ সংখ্যাটিতে ২-এর স্থানীয় মান কত (কয়টি দশ)?",
-        "answer": "সঠিক উত্তর: ২টি দশ বা ২০।",
+        "question": "২৪ ও ৩০ সংখ্যা দুটিতে দশক ও এককের অঙ্ক কত?",
+        "answer": "২৪-এ ২ দশক ৪ একক; ৩০-এ ৩ দশক ০ একক।",
         "marks": 2
       },
       {
-        "id": "c1m-ex-s10b",
+        "id": "c1m-u10-s2",
         "chapterId": "c1-m-u10",
         "lessonId": "c1-m-u10-l1",
-        "question": "‘স্থানীয় মান’ অধ্যায় থেকে ১টি উদাহরণ লেখো।",
-        "answer": "২৫ সংখ্যাটিতে ২-এর স্থানীয় মান কত (কয়টি দশ)? -> ২টি দশ বা ২০।",
+        "question": "২৪ সংখ্যাটি ভেঙে ২টি বৃত্তে কত ও কত লেখা যায় (পৃ. ৭৬)?",
+        "answer": "২০ এবং ৪।",
         "marks": 2
       },
       {
-        "id": "c1m-ex-s11a",
+        "id": "c1m-u10-s3",
+        "chapterId": "c1-m-u10",
+        "lessonId": "c1-m-u10-l1",
+        "question": "৩৭ সংখ্যাটিতে ৩ ও ৭-এর স্থানীয় মান কত?",
+        "answer": "৩-এর স্থানীয় মান ৩০ এবং ৭-এর স্থানীয় মান ৭।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u10-s4",
+        "chapterId": "c1-m-u10",
+        "lessonId": "c1-m-u10-l2",
+        "question": "২৬ ও ২৫ সংখ্যার তুলনা করে বড়ো-ছোটো লেখো।",
+        "answer": "২৬ বেশি, ২৫ কম।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u10-s5",
+        "chapterId": "c1-m-u10",
+        "lessonId": "c1-m-u10-l2",
+        "question": "১২, ২৩, ১৮, ২৭, ২১ সংখ্যাগুলো কম থেকে বেশি ক্রমে সাজাও।",
+        "answer": "১২, ১৮, ২১, ২৩, ২৭।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u11-s1",
         "chapterId": "c1-m-u11",
         "lessonId": "c1-m-u11-l1",
-        "question": "১০ + ৪ - ২ = কত?",
-        "answer": "সঠিক উত্তর: ১২।",
+        "question": "মাঝের সংখ্যা লেখো: (ক) ১৩ [ ] ১৫ (খ) ২৩ [ ] ২৫।",
+        "answer": "(ক) ১৪ (খ) ২৪।",
         "marks": 2
       },
       {
-        "id": "c1m-ex-s11b",
+        "id": "c1m-u11-s2",
         "chapterId": "c1-m-u11",
         "lessonId": "c1-m-u11-l1",
-        "question": "‘নিজে করি (১)’ অধ্যায় থেকে ১টি উদাহরণ লেখো।",
-        "answer": "১০ + ৪ - ২ = কত? -> ১২।",
+        "question": "পরের সংখ্যা লেখো: (ক) ১৩ [ ] (খ) ৩৮ [ ]।",
+        "answer": "(ক) ১৪ (খ) ৩৯।",
         "marks": 2
       },
       {
-        "id": "c1m-ex-s12a",
+        "id": "c1m-u11-s3",
+        "chapterId": "c1-m-u11",
+        "lessonId": "c1-m-u11-l1",
+        "question": "আগের সংখ্যা লেখো: (ক) [ ] ১২ (খ) [ ] ৪০।",
+        "answer": "(ক) ১১ (খ) ৩৯।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u11-s4",
+        "chapterId": "c1-m-u11",
+        "lessonId": "c1-m-u11-l2",
+        "question": "১৫, ১২, ১৮, ১৭, ১৩ সংখ্যাগুলো ছোটো থেকে বড়ো ক্রমে সাজাও।",
+        "answer": "১২, ১৩, ১৫, ১৭, ১৮।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u11-s5",
+        "chapterId": "c1-m-u11",
+        "lessonId": "c1-m-u11-l2",
+        "question": "সংখ্যারেখা দেখে লেখো: (ক) ৭ থেকে ২ কম (খ) ১০ থেকে ৩ বেশি।",
+        "answer": "(ক) ৫ (খ) ১৩।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u12-s1",
         "chapterId": "c1-m-u12",
         "lessonId": "c1-m-u12-l1",
-        "question": "তিনটি বাহু দিয়ে ঘেরা আকৃতিকে কী বলে?",
-        "answer": "সঠিক উত্তর: তিনকোনা (ত্রিভুজ)।",
+        "question": "গোল আকৃতির ২টি পরিচিত বস্তুর নাম লেখো।",
+        "answer": "থালা (প্লেট), সূর্য বা ফুটবল।",
         "marks": 2
       },
       {
-        "id": "c1m-ex-s12b",
+        "id": "c1m-u12-s2",
         "chapterId": "c1-m-u12",
         "lessonId": "c1-m-u12-l1",
-        "question": "‘জ্যামিতি’ অধ্যায় থেকে ১টি উদাহরণ লেখো।",
-        "answer": "তিনটি বাহু দিয়ে ঘেরা আকৃতিকে কী বলে? -> তিনকোনা (ত্রিভুজ)।",
+        "question": "চারকোনা আকৃতির ২টি জিনিসের নাম লেখো।",
+        "answer": "বই, হোয়াইট বোর্ড (বা জানালা, দরজা)।",
         "marks": 2
       },
       {
-        "id": "c1m-ex-s13a",
+        "id": "c1m-u12-s3",
+        "chapterId": "c1-m-u12",
+        "lessonId": "c1-m-u12-l1",
+        "question": "তিনকোনা আকৃতির কয়টি কোনা ও কয়টি ধার আছে?",
+        "answer": "৩টি কোনা ও ৩টি ধার আছে।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u12-s4",
+        "chapterId": "c1-m-u12",
+        "lessonId": "c1-m-u12-l2",
+        "question": "চেয়ার ও হ্যাঙ্গারের আকৃতি কোন কোন ধরনের?",
+        "answer": "চেয়ার চারকোনা (প্রধান অংশ) এবং হ্যাঙ্গার তিনকোনা।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u12-s5",
+        "chapterId": "c1-m-u12",
+        "lessonId": "c1-m-u12-l2",
+        "question": "মাছের ছবি আঁকতে গোল, তিনকোনা ও চারকোনার মধ্যে কোনগুলো ব্যবহার করা যায় (পৃ. ৮৫)?",
+        "answer": "গোল এবং তিনকোনা আকৃতি।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u13-s1",
         "chapterId": "c1-m-u13",
         "lessonId": "c1-m-u13-l1",
-        "question": "২, ৪, ৬, ____ — শূন্যস্থানে কত বসবে?",
-        "answer": "সঠিক উত্তর: ৮।",
+        "question": "প্যাটার্ন কী?",
+        "answer": "একটি নির্দিষ্ট নিয়ম বা মিল অনুযায়ী জিনিস বা সংখ্যা পরপর সাজানোকে প্যাটার্ন বলে।",
         "marks": 2
       },
       {
-        "id": "c1m-ex-s13b",
+        "id": "c1m-u13-s2",
         "chapterId": "c1-m-u13",
         "lessonId": "c1-m-u13-l1",
-        "question": "‘প্যাটার্ন’ অধ্যায় থেকে ১টি উদাহরণ লেখো।",
-        "answer": "২, ৪, ৬, ____ — শূন্যস্থানে কত বসবে? -> ৮।",
+        "question": "প্যাটার্ন সম্পূর্ণ করো: ২টি পাতা, ১টি ফুল, ২টি পাতা, ১টি ফুল, ____।",
+        "answer": "২টি পাতা।",
         "marks": 2
       },
       {
-        "id": "c1m-ex-s14a",
+        "id": "c1m-u13-s3",
+        "chapterId": "c1-m-u13",
+        "lessonId": "c1-m-u13-l2",
+        "question": "প্যাটার্নে খালি ঘরে কী হবে: (ক) ক খ ক খ ক ____ (খ) E F G E F G E ____?",
+        "answer": "(ক) খ (খ) F।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u13-s4",
+        "chapterId": "c1-m-u13",
+        "lessonId": "c1-m-u13-l2",
+        "question": "খালি ঘরে সংখ্যা লেখো: ১, ৩, ৫, ১, ৩, ৫, ____, ____।",
+        "answer": "১, ৩।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u13-s5",
+        "chapterId": "c1-m-u13",
+        "lessonId": "c1-m-u13-l2",
+        "question": "পৃষ্ঠা ৯১-এ প্রদর্শিত গাড়ি-গাছ-বাড়ির ছবিতে কোন কোন প্যাটার্ন দেখা যায়?",
+        "answer": "১ লাল-১ নীল গাড়ি বা ১ বড়ো-১ ছোটো গাছ ও ঢেউয়ের প্যাটার্ন।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u14-s1",
         "chapterId": "c1-m-u14",
         "lessonId": "c1-m-u14-l1",
-        "question": "৯৯-এর ঠিক পরের সংখ্যা কত?",
-        "answer": "সঠিক উত্তর: ১০০।",
+        "question": "৫১, ৬৫, ৭৭, ৮২ সংখ্যাগুলো কথায় লেখো।",
+        "answer": "একান্ন, পঁয়ষট্টি, সাতাত্তর, বিরাশি।",
         "marks": 2
       },
       {
-        "id": "c1m-ex-s14b",
+        "id": "c1m-u14-s2",
         "chapterId": "c1-m-u14",
         "lessonId": "c1-m-u14-l1",
-        "question": "‘সংখ্যা (৪১ থেকে ১০০)’ অধ্যায় থেকে ১টি উদাহরণ লেখো।",
-        "answer": "৯৯-এর ঠিক পরের সংখ্যা কত? -> ১০০।",
+        "question": "নব্বই থেকে একশত পর্যন্ত অঙ্কে লেখো।",
+        "answer": "৯০, ৯১, ৯২, ৯৩, ৯৪, ৯৫, ৯৬, ৯৭, ৯৮, ৯৯, ১০০।",
         "marks": 2
       },
       {
-        "id": "c1m-ex-s15a",
+        "id": "c1m-u14-s3",
+        "chapterId": "c1-m-u14",
+        "lessonId": "c1-m-u14-l1",
+        "question": "ক্রম অনুসারে খালি ঘর পূরণ করো: ৭, ৮, ____, ১০, ১১, ____।",
+        "answer": "৯, ১২।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u14-s4",
+        "chapterId": "c1-m-u14",
+        "lessonId": "c1-m-u14-l2",
+        "question": "১১ থেকে ১৫ পর্যন্ত সংখ্যা কথায় লেখো।",
+        "answer": "এগারো, বারো, তেরো, চৌদ্দ, পনেরো।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u14-s5",
+        "chapterId": "c1-m-u14",
+        "lessonId": "c1-m-u14-l2",
+        "question": "১৬ থেকে ২০ পর্যন্ত সংখ্যা কথায় লেখো।",
+        "answer": "ষোলো, সতেরো, আঠারো, উনিশ, বিশ।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u15-s1",
         "chapterId": "c1-m-u15",
         "lessonId": "c1-m-u15-l1",
-        "question": "২৫ + ১৩ = কত?",
-        "answer": "সঠিক উত্তর: ৩৮।",
+        "question": "৪০ + ১০ এবং ৪০ + ৫০ যোগ করো।",
+        "answer": "৪০ + ১০ = ৫০ এবং ৪০ + ৫০ = ৯০।",
         "marks": 2
       },
       {
-        "id": "c1m-ex-s15b",
+        "id": "c1m-u15-s2",
         "chapterId": "c1-m-u15",
         "lessonId": "c1-m-u15-l1",
-        "question": "‘যোগ (দুই অঙ্ক)’ অধ্যায় থেকে ১টি উদাহরণ লেখো।",
-        "answer": "২৫ + ১৩ = কত? -> ৩৮।",
+        "question": "দুই অঙ্কের যোগ কীভাবে করতে হয়?",
+        "answer": "প্রথমে এককের স্থানের অঙ্কগুলো ও পরে দশকের স্থানের অঙ্কগুলো যোগ করতে হয়।",
         "marks": 2
       },
       {
-        "id": "c1m-ex-s16a",
+        "id": "c1m-u15-s3",
+        "chapterId": "c1-m-u15",
+        "lessonId": "c1-m-u15-l2",
+        "question": "যোগ করো: (ক) ৪১ + ১৬ (খ) ৫১ + ১৪।",
+        "answer": "(ক) ৫৭ (খ) ৬৫।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u15-s4",
+        "chapterId": "c1-m-u15",
+        "lessonId": "c1-m-u15-l2",
+        "question": "যোগ করো: (ক) ৩২ + ৪ (খ) ৬ + ৩২।",
+        "answer": "(ক) ৩৬ (খ) ৩৮।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u15-s5",
+        "chapterId": "c1-m-u15",
+        "lessonId": "c1-m-u15-l2",
+        "question": "যোগ করো: (ক) ৫৫ + ২২ (খ) ৭১ + ১১।",
+        "answer": "(ক) ৭৭ (খ) ৮২।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u16-s1",
         "chapterId": "c1-m-u16",
         "lessonId": "c1-m-u16-l1",
-        "question": "৪৭ - ২২ = কত?",
-        "answer": "সঠিক উত্তর: ২৫।",
+        "question": "দুই অঙ্কের বিয়োগে কোন ঘর থেকে আগে বিয়োগ করতে হয়?",
+        "answer": "প্রথমে এককের ঘর থেকে এবং পরে দশকের ঘর থেকে বিয়োগ করতে হয়।",
         "marks": 2
       },
       {
-        "id": "c1m-ex-s16b",
+        "id": "c1m-u16-s2",
         "chapterId": "c1-m-u16",
         "lessonId": "c1-m-u16-l1",
-        "question": "‘বিয়োগ (দুই অঙ্ক)’ অধ্যায় থেকে ১টি উদাহরণ লেখো।",
-        "answer": "৪৭ - ২২ = কত? -> ২৫।",
+        "question": "বিয়োগ করো: (ক) ৩৭ - ১৩ (খ) ৪৮ - ১৭।",
+        "answer": "(ক) ২৪ (খ) ৩১।",
         "marks": 2
       },
       {
-        "id": "c1m-ex-s17a",
+        "id": "c1m-u16-s3",
+        "chapterId": "c1-m-u16",
+        "lessonId": "c1-m-u16-l2",
+        "question": "বিয়োগ করো: (ক) ৪৮ - ১৫ (খ) ৮৯ - ২১।",
+        "answer": "(ক) ৩৩ (খ) ৬৮।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u16-s4",
+        "chapterId": "c1-m-u16",
+        "lessonId": "c1-m-u16-l2",
+        "question": "একটি গল্পের বইয়ের ৫৬ পৃষ্ঠার মধ্যে মিনা ৩০ পৃষ্ঠা পড়েছে। আর কত পৃষ্ঠা পড়া বাকি?",
+        "answer": "৫৬ - ৩০ = ২৬ পৃষ্ঠা।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u16-s5",
+        "chapterId": "c1-m-u16",
+        "lessonId": "c1-m-u16-l2",
+        "question": "তানজিলের ২৩টি ও ২য় শ্রেণির বিদ্যালয়ে ৪৪ জন শিক্ষার্থী থাকলে পার্থক্য কত?",
+        "answer": "৪৪ - ২৩ = ২১ জন।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u17-s1",
         "chapterId": "c1-m-u17",
         "lessonId": "c1-m-u17-l1",
-        "question": "একটি ১০ টাকার নোট ও একটি ৫ টাকার নোট মিলে মোট কত টাকা?",
-        "answer": "সঠিক উত্তর: ১৫ টাকা।",
+        "question": "বাংলাদেশি কয়েনের মূল্যগুলো কত কত টাকার হয়?",
+        "answer": "১ টাকা, ২ টাকা এবং ৫ টাকা।",
         "marks": 2
       },
       {
-        "id": "c1m-ex-s17b",
+        "id": "c1m-u17-s2",
         "chapterId": "c1-m-u17",
         "lessonId": "c1-m-u17-l1",
-        "question": "‘বাংলাদেশি মুদ্রা’ অধ্যায় থেকে ১টি উদাহরণ লেখো।",
-        "answer": "একটি ১০ টাকার নোট ও একটি ৫ টাকার নোট মিলে মোট কত টাকা? -> ১৫ টাকা।",
+        "question": "১০০ টাকা পর্যন্ত বাংলাদেশি কাগজের নোটগুলো কী কী?",
+        "answer": "১, ২, ৫, ১০, ২০, ৫০ ও ১০০ টাকা।",
         "marks": 2
       },
       {
-        "id": "c1m-ex-s18a",
-        "chapterId": "c1-m-u18",
-        "lessonId": "c1-m-u18-l1",
-        "question": "৩৫ + ১৫ - ১০ = কত?",
-        "answer": "সঠিক উত্তর: ৪০।",
+        "id": "c1m-u17-s3",
+        "chapterId": "c1-m-u17",
+        "lessonId": "c1-m-u17-l1",
+        "question": "একটি ৫০ টাকার নোট ভাঙালে কয়টি ১০ টাকার নোট পাবে?",
+        "answer": "৫টি ১০ টাকার নোট।",
         "marks": 2
       },
       {
-        "id": "c1m-ex-s18b",
+        "id": "c1m-u17-s4",
+        "chapterId": "c1-m-u17",
+        "lessonId": "c1-m-u17-l2",
+        "question": "পৃষ্ঠা ১০৮ অনুযায়ী একটি ৫০ ও একটি ১০ টাকার নোট একত্রে কত টাকা?",
+        "answer": "৫০ + ১০ = ৬০ টাকা।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u17-s5",
+        "chapterId": "c1-m-u17",
+        "lessonId": "c1-m-u17-l2",
+        "question": "পৃষ্ঠা ১০৮ অনুযায়ী দুটি ১০ ও তিনটি ১ টাকার কয়েনে কত টাকা?",
+        "answer": "১০ + ১০ + ১ + ১ + ১ = ২৩ টাকা।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u18-s1",
         "chapterId": "c1-m-u18",
         "lessonId": "c1-m-u18-l1",
-        "question": "‘নিজে করি (২)’ অধ্যায় থেকে ১টি উদাহরণ লেখো।",
-        "answer": "৩৫ + ১৫ - ১০ = কত? -> ৪০।",
+        "question": "বড়ো সংখ্যাটিকে টিক দাও: (ক) ৭৩ নাকি ৫৭ (খ) ৮৭ নাকি ৭৮।",
+        "answer": "(ক) ৭৩ (খ) ৮৭।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u18-s2",
+        "chapterId": "c1-m-u18",
+        "lessonId": "c1-m-u18-l1",
+        "question": "বড়ো থেকে ছোটো ক্রমে সাজাও: ৫০, ৬৯, ৫১, ৩৬, ৪৮।",
+        "answer": "৬৯, ৫১, ৫০, ৪৮, ৩৬।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u18-s3",
+        "chapterId": "c1-m-u18",
+        "lessonId": "c1-m-u18-l1",
+        "question": "অঙ্কে লেখো: তেরো, ষোলো, উনিশ।",
+        "answer": "১৩, ১৬, ১৯।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u18-s4",
+        "chapterId": "c1-m-u18",
+        "lessonId": "c1-m-u18-l2",
+        "question": "হিসাব করো: (ক) ২০ + ৬ (খ) ৭০ - ৩০।",
+        "answer": "(ক) ২৬ (খ) ৪০।",
+        "marks": 2
+      },
+      {
+        "id": "c1m-u18-s5",
+        "chapterId": "c1-m-u18",
+        "lessonId": "c1-m-u18-l2",
+        "question": "রনি ৭৫ টাকা থেকে ৫০ টাকা দিয়ে খাতা কিনলে কত রইল?",
+        "answer": "৭৫ - ৫০ = ২৫ টাকা।",
         "marks": 2
       }
     ],
     "broadQuestions": [
       {
-        "id": "c1m-b1",
-        "chapterId": "c1-m-u4",
-        "lessonId": "c1-m-l7",
-        "question": "বাগানে ৫টি প্রজাপতি উড়ছিল। একটু পর আরও ৩টি প্রজাপতি এলো। এখন বাগানে মোট কয়টি প্রজাপতি হলো?",
-        "answer": "গাণিতিক বাক্য: ৫ + ৩ = ৮।\nউত্তর: বাগানে মোট ৮টি প্রজাপতি হলো।",
-        "marks": 5
-      },
-      {
-        "id": "c1m-b2",
-        "chapterId": "c1-m-u5",
-        "lessonId": "c1-m-l9",
-        "question": "একটি গাছে ৯টি আম ছিল। সেখান থেকে ৪টি আম নিচে পড়ে গেল। গাছে আর কয়টি আম রইল?",
-        "answer": "গাণিতিক বাক্য: ৯ - ৪ = ৫।\nউত্তর: গাছে আর ৫টি আম রইল।",
-        "marks": 5
-      },
-      {
-        "id": "c1m-b3",
-        "chapterId": "c1-m-u7",
-        "lessonId": "c1-m-l13",
-        "question": "মিনার ১২টি গল্পের বই আছে। তার ভাই তাকে আরও ৫টি বই উপহার দিল। মিনার কাছে এখন মোট কয়টি গল্পের বই হলো?",
-        "answer": "গাণিতিক বাক্য: ১২ + ৫ = ১৭।\nউত্তর: মিনার কাছে মোট ১৭টি গল্পের বই হলো।",
-        "marks": 5
-      },
-      {
-        "id": "c1m-b4",
-        "chapterId": "c1-m-u12",
-        "lessonId": "c1-m-l18",
-        "question": "পেন্সিল ও স্কেল ব্যবহার করে ১টি তিনকোনা (ত্রিভুজ) ও ১টি চারকোনা (চতুর্ভুজ) আকৃতি পরিষ্কারভাবে আঁকো।",
-        "answer": "চিত্রদ্বয় সঠিকভাবে অঙ্কিত হয়েছে।",
-        "marks": 5
-      },
-      {
-        "id": "c1m-ex-b1",
+        "id": "c1m-u1-b1",
         "chapterId": "c1-m-u1",
         "lessonId": "c1-m-u1-l1",
-        "question": "‘তুলনা করি’ অনুশীলন করে নিচের সমস্যাটি বুঝিয়ে লেখো: দুটি বস্তুর মধ্যে আকার বা সংখ্যা অনুযায়ী তুলনা করলে যেটি বড়ো তার বিপরীত কী?",
-        "answer": "উত্তর: ছোটো। খাতায় ছবির মাধ্যমে বা গুণে দেখানো হলো।",
+        "question": "বাস্তব উদাহরণ দিয়ে কম-বেশি ও ছোটো-বড়ো কীভাবে তুলনা করতে হয় লেখো।",
+        "answer": "এক ঝুড়িতে ৫টি ও অন্য ঝুড়িতে ২টি ফল থাকলে ৫ বেশি ও ২ কম; দুটি বলের মধ্যে যেটি জায়গা বেশি নেয় তা বড়ো ও অন্যটি ছোটো।",
         "marks": 5
       },
       {
-        "id": "c1m-ex-b2",
+        "id": "c1m-u1-b2",
+        "chapterId": "c1-m-u1",
+        "lessonId": "c1-m-u1-l2",
+        "question": "খাটো-লম্বা ও কাছে-দূরে তুলনার ২টি করে উদাহরণ লেখো।",
+        "answer": "খাটো-লম্বা: দুটি মই বা পেন্সিল। কাছে-দূরে: লাইটপোস্ট থেকে কাছের রিকশা ও দূরের লাল গাড়ি।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u1-b3",
+        "chapterId": "c1-m-u1",
+        "lessonId": "c1-m-u1-l2",
+        "question": "হালকা ও ভারী বলতে কী বোঝায়? বইয়ের ৩টি জিনিসের উদাহরণসহ লেখো।",
+        "answer": "যে জিনিস ওজনে বেশি তা ভারী (কাঁঠাল, মোটা বই, পাকা আম) এবং যেটি হালকা তা সহজে তোলা যায় (পালক, পেন্সিল, জবা ফুল)।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u1-b4",
+        "chapterId": "c1-m-u1",
+        "lessonId": "c1-m-u1-l1",
+        "question": "তোমার নিকট পরিবেশ থেকে ৪ জোড়া তুলনামূলক শব্দ ও উদাহরণ লেখো।",
+        "answer": "১. কম-বেশি (বালতি ও প্লেটে মুড়ি), ২. বড়ো-ছোটো (ফুটবল), ৩. খাটো-লম্বা (মই ও পেন্সিল), ৪. হালকা-ভারী (পালক ও কাঁঠাল)।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u2-b1",
         "chapterId": "c1-m-u2",
         "lessonId": "c1-m-u2-l1",
-        "question": "‘গণনা’ অনুশীলন করে নিচের সমস্যাটি বুঝিয়ে লেখো: হাতে ৫টি কলম থাকলে গুণে সংখ্যা কত বলব?",
-        "answer": "উত্তর: ৫। খাতায় ছবির মাধ্যমে বা গুণে দেখানো হলো।",
+        "question": "পৃষ্ঠা ৫ ও ৭-এর ছবি অনুযায়ী আম, কলা, পাতা ও বাঘের সমান সংখ্যক ৪টি মিল জোড়া লেখো।",
+        "answer": "১টি ফুটবল — ১টি কাঁঠাল; ২টি আম — ২টি ছাতা; ৩টি লাটিম — ৩টি জবা; ৫টি আপেল — ৫টি সবুজ পাতা।",
         "marks": 5
       },
       {
-        "id": "c1m-ex-b3",
+        "id": "c1m-u2-b2",
+        "chapterId": "c1-m-u2",
+        "lessonId": "c1-m-u2-l2",
+        "question": "পৃষ্ঠা ৭-এর ছবি অনুযায়ী মাছ, আম, বেলুন, আনারস ও ডাবের সংখ্যাগুলো গণনা করে লেখো।",
+        "answer": "মাছ ৬টি, আম ৫টি, বেলুন ৮টি, আনারস ৯টি, ডাব ৮টি।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u2-b3",
+        "chapterId": "c1-m-u2",
+        "lessonId": "c1-m-u2-l2",
+        "question": "পৃষ্ঠা ৮-এর ছবির দলগুলো মিলাতে গাজর, বেলুন, প্রজাপতি, ডিম ও পাতার পাশে কী কী আছে লেখো।",
+        "answer": "৬টি গাজর — ৬টি কলা; ৯টি গ্লাস — ৯টি বেলুন; ৭টি প্রজাপতি — ৭টি বেলুন; ১০টি ডিম — ১০টি কাপ; ৮টি পাতা — ৮টি পেন্সিল।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u2-b4",
+        "chapterId": "c1-m-u2",
+        "lessonId": "c1-m-u2-l1",
+        "question": "তোমার শ্রেণিকক্ষে বা পড়ার টেবিলে থাকা ৫টি জিনিস গুনে তাদের সংখ্যা লেখো।",
+        "answer": "যেমন: ২টি বই, ৪টি পেন্সিল, ১টি রাবার, ৩টি খাতা ও ৫টি রঙ পেন্সিল (শিক্ষার্থীর পরিবেশ অনুযায়ী)।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u3-b1",
         "chapterId": "c1-m-u3",
         "lessonId": "c1-m-u3-l1",
-        "question": "‘সংখ্যা (১ থেকে ১০)’ অনুশীলন করে নিচের সমস্যাটি বুঝিয়ে লেখো: ৬ ও ৮-এর মাঝের সংখ্যা কোনটি?",
-        "answer": "উত্তর: ৭। খাতায় ছবির মাধ্যমে বা গুণে দেখানো হলো।",
+        "question": "১ থেকে ১০ পর্যন্ত সংখ্যাগুলো অঙ্কে ও কথায় ধারাবাহিকভাবে লেখো।",
+        "answer": "১ (এক), ২ (দুই), ৩ (তিন), ৪ (চার), ৫ (পাঁচ), ৬ (ছয়), ৭ (সাত), ৮ (আট), ৯ (নয়), ১০ (দশ)।",
         "marks": 5
       },
       {
-        "id": "c1m-ex-b4",
+        "id": "c1m-u3-b2",
+        "chapterId": "c1-m-u3",
+        "lessonId": "c1-m-u3-l1",
+        "question": "প্লেটের চকলেটের উদাহরণ দিয়ে শূন্য (০)-এর ধারণাটি ব্যাখ্যা করো।",
+        "answer": "প্লেটে প্রথমে ৩টি, পরে ২টি, ১টি এবং সব শেষে একটিও না থাকলে প্লেট খালি হয়; খালি ঘরের সংখ্যাটিকে শূন্য (০) বলে।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u3-b3",
+        "chapterId": "c1-m-u3",
+        "lessonId": "c1-m-u3-l2",
+        "question": "ছোটো থেকে বড়ো এবং বড়ো থেকে ছোটো ক্রমে ১ থেকে ১০ পর্যন্ত সংখ্যাগুলো সাজিয়ে লেখো।",
+        "answer": "ছোটো থেকে বড়ো: ০, ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০। বড়ো থেকে ছোটো: ১০, ৯, ৮, ৭, ৬, ৫, ৪, ৩, ২, ১, ০।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u3-b4",
+        "chapterId": "c1-m-u3",
+        "lessonId": "c1-m-u3-l2",
+        "question": "৮ ও ১০-কে কীভাবে দুটি ছোটো দলে সাজানো যায় দেখাও।",
+        "answer": "৮ = ৫ ও ৩ (বা ৬ ও ২); ১০ = ৫ ও ৫ (বা ৬ ও ৪ বা ৭ ও ৩)।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u4-b1",
         "chapterId": "c1-m-u4",
         "lessonId": "c1-m-u4-l1",
-        "question": "‘যোগের ধারণা’ অনুশীলন করে নিচের সমস্যাটি বুঝিয়ে লেখো: ৪ + ৩ = কত?",
-        "answer": "উত্তর: ৭। খাতায় ছবির মাধ্যমে বা গুণে দেখানো হলো।",
+        "question": "রাতুল ৩টি ও মিতু ৫টি ফুল আনল। তারা দুজনে মোট কতটি ফুল এনেছে? গাণিতিক বাক্যে দেখাও।",
+        "answer": "রাতুল এনেছে = ৩টি, মিতু এনেছে = ৫টি। গাণিতিক বাক্য: ৩ + ৫ = ৮। মোট ৮টি ফুল এনেছে।",
         "marks": 5
       },
       {
-        "id": "c1m-ex-b5",
+        "id": "c1m-u4-b2",
+        "chapterId": "c1-m-u4",
+        "lessonId": "c1-m-u4-l2",
+        "question": "লিলিদের বাগানে ৪টি লাল গোলাপ ও ২টি সাদা গোলাপ ফুটেছে। বাগানে মোট কতগুলো ফুল ফুটেছে?",
+        "answer": "গাণিতিক বাক্য: ৪ + ২ = ৬। বাগানে মোট ৬টি গোলাপ ফুল ফুটেছে।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u4-b3",
+        "chapterId": "c1-m-u4",
+        "lessonId": "c1-m-u4-l2",
+        "question": "রিয়ার ৬টি রঙ পেন্সিল আছে, তার ভাই তাকে আরও ২টি দিল। এখন তাদের দুজনের একসাথে কয়টি রঙ পেন্সিল আছে?",
+        "answer": "গাণিতিক বাক্য: ৬ + ২ = ৮। একসাথে ৮টি রঙ পেন্সিল আছে।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u4-b4",
+        "chapterId": "c1-m-u4",
+        "lessonId": "c1-m-u4-l1",
+        "question": "শূন্যের যোগ বুঝিয়ে দাও: ৪টি পেন্সিল + ০টি পেন্সিল ও ০ + ৬ কত হয় ও কেন?",
+        "answer": "৪ + ০ = ৪ এবং ০ + ৬ = ৬। কারণ শূন্যের সাথে কোনো সংখ্যা যোগ করলে মানের পরিবর্তন হয় না।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u5-b1",
         "chapterId": "c1-m-u5",
         "lessonId": "c1-m-u5-l1",
-        "question": "‘বিয়োগের ধারণা’ অনুশীলন করে নিচের সমস্যাটি বুঝিয়ে লেখো: ৯ - ৪ = কত?",
-        "answer": "উত্তর: ৫। খাতায় ছবির মাধ্যমে বা গুণে দেখানো হলো।",
+        "question": "একটি ডালে ৫টি পাখি বসে ছিল। সেখান থেকে ২টি পাখি উড়ে গেল। গাছে আর কতটি পাখি রইল?",
+        "answer": "গাণিতিক বাক্য: ৫ - ২ = ৩। অতএব, গাছে আর ৩টি পাখি রইল।",
         "marks": 5
       },
       {
-        "id": "c1m-ex-b6",
+        "id": "c1m-u5-b2",
+        "chapterId": "c1-m-u5",
+        "lessonId": "c1-m-u5-l2",
+        "question": "সিথির ৬টি খেলনা ছিল। সে তার ভাইকে ২টি খেলনা দিল। এখন সিথির কাছে কয়টি খেলনা রইল?",
+        "answer": "গাণিতিক বাক্য: ৬ - ২ = ৪। অতএব, সিথির কাছে ৪টি খেলনা রইল।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u5-b3",
+        "chapterId": "c1-m-u5",
+        "lessonId": "c1-m-u5-l2",
+        "question": "মেহজাবিন বাগান থেকে ১০টি ফুল তুলল। সে তার ভাইকে ৫টি ফুল দিল। তার কাছে কয়টি ফুল রইল?",
+        "answer": "গাণিতিক বাক্য: ১০ - ৫ = ৫। অতএব, তার কাছে ৫টি ফুল রইল।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u5-b4",
+        "chapterId": "c1-m-u5",
+        "lessonId": "c1-m-u5-l2",
+        "question": "একটি শ্রেণিকক্ষে ৯ জন ছাত্র-ছাত্রী বসে আছে। তাদের মধ্যে ৫ জন ছাত্রী হলে ছাত্র কতজন?",
+        "answer": "গাণিতিক বাক্য: ৯ - ৫ = ৪। অতএব, শ্রেণিকক্ষে ৪ জন ছাত্র আছে।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u6-b1",
         "chapterId": "c1-m-u6",
         "lessonId": "c1-m-u6-l1",
-        "question": "‘সংখ্যা : ১১ থেকে ২০’ অনুশীলন করে নিচের সমস্যাটি বুঝিয়ে লেখো: ১৫-এর ঠিক পরের সংখ্যাটি কোনটি?",
-        "answer": "উত্তর: ১৬। খাতায় ছবির মাধ্যমে বা গুণে দেখানো হলো।",
+        "question": "দশের সাহায্যে ১১ থেকে ১৫ পর্যন্ত প্রতিটি সংখ্যা গঠন ও বাংলা বানানসহ লেখো।",
+        "answer": "১১ (১ দশ ১, এগারো), ১২ (১ দশ ২, বারো), ১৩ (১ দশ ৩, তেরো), ১৪ (১ দশ ৪, চৌদ্দ), ১৫ (১ দশ ৫, পনেরো)।",
         "marks": 5
       },
       {
-        "id": "c1m-ex-b7",
+        "id": "c1m-u6-b2",
+        "chapterId": "c1-m-u6",
+        "lessonId": "c1-m-u6-l2",
+        "question": "দশের সাহায্যে ১৬ থেকে ২০ পর্যন্ত প্রতিটি সংখ্যা গঠন ও বাংলা বানানসহ লেখো।",
+        "answer": "১৬ (১ দশ ৬, ষোলো), ১৭ (১ দশ ৭, সতেরো), ১৮ (১ দশ ৮, আঠারো), ১৯ (১ দশ ৯, উনিশ), ২০ (২ দশ, বিশ)।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u6-b3",
+        "chapterId": "c1-m-u6",
+        "lessonId": "c1-m-u6-l1",
+        "question": "পৃষ্ঠা ৫৬ অনুযায়ী খালি ঘরের অনুশীলন পূরণ করো: ১, [ ], ৩, ..., [ ], ৬, ..., ৮, ..., ১০; ১১, ..., [ ], ..., [ ], ..., ১৭, ..., ১৯, ২০।",
+        "answer": "খালি ঘরে ক্রমান্বয়ে বসবে ২, ৪, ৫, ৭, ৯ এবং ১২, ১৩, ১৪, ১৫, ১৬, ১৮।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u6-b4",
+        "chapterId": "c1-m-u6",
+        "lessonId": "c1-m-u6-l2",
+        "question": "তোমার বাড়ির ১৫টি ও ২০টি উপকরণ গণনা কীভাবে ১০-এর গুচ্ছ করে সহজ করা যায় বুঝিয়ে লেখো।",
+        "answer": "১০টি জিনিস আলাদা করে ১ দশের গুচ্ছ করলে বাকি ৫টি (১৫) বা আরও ১ দশ (২০) গুনে সহজে পড়া যায়।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u7-b1",
         "chapterId": "c1-m-u7",
         "lessonId": "c1-m-u7-l1",
-        "question": "‘যোগ (১১ থেকে ২০)’ অনুশীলন করে নিচের সমস্যাটি বুঝিয়ে লেখো: ১১ + ৫ = কত?",
-        "answer": "উত্তর: ১৬। খাতায় ছবির মাধ্যমে বা গুণে দেখানো হলো।",
+        "question": "মাইশার জন্মদিনে তাদের বাড়িতে ১২ জন বন্ধু এবং ৫ জন আত্মীয় এসেছিল। জন্মদিনে তাদের বাড়িতে মোট কতজন অতিথি এসেছিল?",
+        "answer": "গাণিতিক বাক্য: ১২ + ৫ = ১৭। মোট ১৭ জন অতিথি এসেছিল।",
         "marks": 5
       },
       {
-        "id": "c1m-ex-b8",
+        "id": "c1m-u7-b2",
+        "chapterId": "c1-m-u7",
+        "lessonId": "c1-m-u7-l1",
+        "question": "ঝড়ে অপুরদের বাড়িতে গাছ থেকে আম পড়ল। অপু ৬টি আম এবং তার বোন ১১টি আম কুড়িয়ে পেল। তারা একত্রে কতগুলো আম পেল?",
+        "answer": "গাণিতিক বাক্য: ৬ + ১১ = ১৭। তারা একত্রে ১৭টি আম পেল।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u7-b3",
+        "chapterId": "c1-m-u7",
+        "lessonId": "c1-m-u7-l2",
+        "question": "একটি ঝুড়িতে ৮টি এবং অপর ঝুড়িতে ৭টি কলা আছে। দুইটি ঝুড়িতে মোট কয়টি কলা আছে?",
+        "answer": "গাণিতিক বাক্য: ৮ + ৭ = ১৫। দুইটি ঝুড়িতে মোট ১৫টি কলা আছে।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u7-b4",
+        "chapterId": "c1-m-u7",
+        "lessonId": "c1-m-u7-l2",
+        "question": "দশ তৈরি করে কীভাবে ৮ + ৫ হিসাব করতে হয় ধাপে ধাপে ব্যাখ্যা করো।",
+        "answer": "১. ৮-কে ১০ বানাতে ২ প্রয়োজন। ২. ৫-কে ভেঙে ২ ও ৩ করা যায়। ৩. ৮ + ২ = ১০। ৪. ১০ ও ৩ মিলে ১৩ হয়।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u8-b1",
         "chapterId": "c1-m-u8",
         "lessonId": "c1-m-u8-l1",
-        "question": "‘বিয়োগ (১১ থেকে ২০)’ অনুশীলন করে নিচের সমস্যাটি বুঝিয়ে লেখো: ১৮ - ৫ = কত?",
-        "answer": "উত্তর: ১৩। খাতায় ছবির মাধ্যমে বা গুণে দেখানো হলো।",
+        "question": "একটি প্যাকেটে ১৭টি চকলেট ছিল। হিরা ও সামি সেখান থেকে ১০টি চকলেট খেয়েছে। এখন কতগুলো চকলেট রইল?",
+        "answer": "গাণিতিক বাক্য: ১৭ - ১০ = ৭। অতএব, ৭টি চকলেট রইল।",
         "marks": 5
       },
       {
-        "id": "c1m-ex-b9",
+        "id": "c1m-u8-b2",
+        "chapterId": "c1-m-u8",
+        "lessonId": "c1-m-u8-l2",
+        "question": "মিতুর ১৪টি চকলেট আছে। এর থেকে ৬টি তার ছোটো ভাইকে দিল। তার কাছে কয়টি চকলেট রইল?",
+        "answer": "গাণিতিক বাক্য: ১৪ - ৬ = ৮। মিতুর কাছে ৮টি চকলেট রইল।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u8-b3",
+        "chapterId": "c1-m-u8",
+        "lessonId": "c1-m-u8-l2",
+        "question": "রাজু ১৬টি ডিম ও ৯টি কলা কিনল। কলা থেকে ডিম সে কয়টি বেশি কিনল?",
+        "answer": "গাণিতিক বাক্য: ১৬ - ৯ = ৭। সে ৭টি ডিম বেশি কিনল।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u8-b4",
+        "chapterId": "c1-m-u8",
+        "lessonId": "c1-m-u8-l1",
+        "question": "ফাহিমের ১২টি বেলুন ছিল। সে ৬টি বোন বিথিকে দিল। ফাহিমের কাছে কয়টি বেলুন রইল?",
+        "answer": "গাণিতিক বাক্য: ১২ - ৬ = ৬। ফাহিমের কাছে ৬টি বেলুন রইল।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u9-b1",
         "chapterId": "c1-m-u9",
         "lessonId": "c1-m-u9-l1",
-        "question": "‘সংখ্যা (২১ থেকে ৪০)’ অনুশীলন করে নিচের সমস্যাটি বুঝিয়ে লেখো: ২৯-এর পরের সংখ্যা কত?",
-        "answer": "উত্তর: ৩০। খাতায় ছবির মাধ্যমে বা গুণে দেখানো হলো।",
+        "question": "২১ থেকে ৩০ পর্যন্ত সংখ্যাগুলো দশের সাহায্যে (২ দশ ১ = ২১ এভাবে) লেখো।",
+        "answer": "২ দশ ১ = ২১, ২ দশ ২ = ২২, ২ দশ ৩ = ২৩, ..., ২ দশ ৯ = ২৯, ৩ দশ = ৩০।",
         "marks": 5
       },
       {
-        "id": "c1m-ex-b10",
+        "id": "c1m-u9-b2",
+        "chapterId": "c1-m-u9",
+        "lessonId": "c1-m-u9-l1",
+        "question": "৩১ থেকে ৪০ পর্যন্ত সংখ্যাগুলো অঙ্কে লেখো ও ৩টি বানান (৩১, ৩৫, ৪০) দেখাও।",
+        "answer": "৩১, ৩২, ৩৩, ৩৪, ৩৫, ৩৬, ৩৭, ৩৮, ৩৯, ৪০। ৩১ = একত্রিশ, ৩৫ = পঁয়ত্রিশ, ৪০ = চল্লিশ।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u9-b3",
+        "chapterId": "c1-m-u9",
+        "lessonId": "c1-m-u9-l2",
+        "question": "১ থেকে ১০ পর্যন্ত সংখ্যাগুলোর পাশে কথায় শুদ্ধ বানান লেখো।",
+        "answer": "১ এক, ২ দুই, ৩ তিন, ৪ চার, ৫ পাঁচ, ৬ ছয়, ৭ সাত, ৮ আট, ৯ নয়, ১০ দশ।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u9-b4",
+        "chapterId": "c1-m-u9",
+        "lessonId": "c1-m-u9-l2",
+        "question": "খালি ঘরে মাঝের ও পরের সংখ্যা লেখো: (ক) ২২, [ ], ২৪ (খ) ২৯, [ ], ৩১ (গ) ৩৭, [ ], ৩৯।",
+        "answer": "(ক) ২৩ (খ) ৩০ (গ) ৩৮।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u10-b1",
         "chapterId": "c1-m-u10",
         "lessonId": "c1-m-u10-l1",
-        "question": "‘স্থানীয় মান’ অনুশীলন করে নিচের সমস্যাটি বুঝিয়ে লেখো: ২৫ সংখ্যাটিতে ২-এর স্থানীয় মান কত (কয়টি দশ)?",
-        "answer": "উত্তর: ২টি দশ বা ২০। খাতায় ছবির মাধ্যমে বা গুণে দেখানো হলো।",
+        "question": "স্থানীয় মান ব্যবহার করে ২৪, ৩০, ২১ ও ৩৬ সংখ্যাগুলোতে কত দশক ও কত একক আছে লেখো।",
+        "answer": "২৪ = ২ দশক ৪ একক, ৩০ = ৩ দশক ০ একক, ২১ = ২ দশক ১ একক, ৩৬ = ৩ দশক ৬ একক।",
         "marks": 5
       },
       {
-        "id": "c1m-ex-b11",
+        "id": "c1m-u10-b2",
+        "chapterId": "c1-m-u10",
+        "lessonId": "c1-m-u10-l1",
+        "question": "২৪ ও ৩৭ সংখ্যা দুটির দশকের ঘরের অঙ্কের মান ও এককের ঘরের অঙ্কের মান বিশ্লেষণ করো।",
+        "answer": "২৪-এ ২-এর মান ২০ ও ৪-এর মান ৪; ৩৭-এ ৩-এর মান ৩০ ও ৭-এর মান ৭।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u10-b3",
+        "chapterId": "c1-m-u10",
+        "lessonId": "c1-m-u10-l2",
+        "question": "১৩ ও ১৭-এর মধ্যে কোনটি বেশি, কোনটি কম এবং কীভাবে তুলনা করা যায় লেখো।",
+        "answer": "উভয় সংখ্যায় ১ দশক থাকায় এককের ঘর দেখে বুঝি ৭ > ৩, তাই ১৭ বেশি ও ১৩ কম।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u10-b4",
+        "chapterId": "c1-m-u10",
+        "lessonId": "c1-m-u10-l2",
+        "question": "২৪, ৩৬, ১৯, ২৮, ২০ সংখ্যাগুলো কম থেকে বেশি ও বেশি থেকে কম ক্রমে সাজাও।",
+        "answer": "কম থেকে বেশি: ১৯, ২০, ২৪, ২৮, ৩৬। বেশি থেকে কম: ৩৬, ২৮, ২৪, ২০, ১৯।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u11-b1",
         "chapterId": "c1-m-u11",
         "lessonId": "c1-m-u11-l1",
-        "question": "‘নিজে করি (১)’ অনুশীলন করে নিচের সমস্যাটি বুঝিয়ে লেখো: ১০ + ৪ - ২ = কত?",
-        "answer": "উত্তর: ১২। খাতায় ছবির মাধ্যমে বা গুণে দেখানো হলো।",
+        "question": "১ থেকে ৪০ পর্যন্ত ক্রমানুসারে পরের, আগের ও মাঝের ৩টি ধারার সংখ্যা পূরণ করো: (ক) ১৭,১৮,[ ] (খ) [ ],২৭,২৮ (গ) ৩১,[ ],৩৩।",
+        "answer": "(ক) ১৯ (খ) ২৬ (গ) ৩২।",
         "marks": 5
       },
       {
-        "id": "c1m-ex-b12",
+        "id": "c1m-u11-b2",
+        "chapterId": "c1-m-u11",
+        "lessonId": "c1-m-u11-l1",
+        "question": "দশের সাহায্যে লেখো: ২৯, ৩৮, ৪০, ১৩, ২৩।",
+        "answer": "২৯ = ২ দশ ৯, ৩৮ = ৩ দশ ৮, ৪০ = ৪ দশ, ১৩ = ১ দশ ৩, ২৩ = ২ দশ ৩।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u11-b3",
+        "chapterId": "c1-m-u11",
+        "lessonId": "c1-m-u11-l2",
+        "question": "১৪, ২৬, ৩১, ২০ সংখ্যাগুলো ছোটো থেকে বড়ো এবং বড়ো থেকে ছোটো ক্রমে সাজিয়ে কথায় দুটি সংখ্যা লেখো।",
+        "answer": "ছোটো থেকে বড়ো: ১৪, ২০, ২৬, ৩১; বড়ো থেকে ছোটো: ৩১, ২৬, ২০, ১৪।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u11-b4",
+        "chapterId": "c1-m-u11",
+        "lessonId": "c1-m-u11-l2",
+        "question": "সংখ্যারেখা অনুযায়ী লেখো: (ক) ৮ থেকে ৫ বেশি কত? (খ) ১৬ থেকে ৩ কম কত? (গ) ১৯ থেকে ৪ কম কত?",
+        "answer": "(ক) ৮ + ৫ = ১৩ (খ) ১৬ - ৩ = ১৩ (গ) ১৯ - ৪ = ১৫।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u12-b1",
         "chapterId": "c1-m-u12",
         "lessonId": "c1-m-u12-l1",
-        "question": "‘জ্যামিতি’ অনুশীলন করে নিচের সমস্যাটি বুঝিয়ে লেখো: তিনটি বাহু দিয়ে ঘেরা আকৃতিকে কী বলে?",
-        "answer": "উত্তর: তিনকোনা (ত্রিভুজ)। খাতায় ছবির মাধ্যমে বা গুণে দেখানো হলো।",
+        "question": "গোল, তিনকোনা ও চারকোনা — এই ৩টি আকৃতির চিত্র এঁকে প্রত্যেকটির ১টি করে পরিচিত বস্তু লেখো।",
+        "answer": "গোল আকৃতি (প্লেট/চাকা), তিনকোনা আকৃতি (হ্যাঙ্গার/নৌকার পাল), চারকোনা আকৃতি (বই/বোর্ড)।",
         "marks": 5
       },
       {
-        "id": "c1m-ex-b13",
+        "id": "c1m-u12-b2",
+        "chapterId": "c1-m-u12",
+        "lessonId": "c1-m-u12-l2",
+        "question": "তোমার শ্রেণিকক্ষ বা বাড়িতে থাকা গোল ও চারকোনা আকৃতির ৩টি করে মোট ৬টি বস্তুর নাম লেখো।",
+        "answer": "গোল: থালা, বল, গ্লাসের মুখ। চারকোনা: বই, হোয়াইট বোর্ড, দরজা বা টেবিল।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u12-b3",
+        "chapterId": "c1-m-u12",
+        "lessonId": "c1-m-u12-l2",
+        "question": "গোল, তিনকোনা ও চারকোনা আকৃতি ব্যবহার করে কীভাবে একটি মাছ বা কাকতাড়ুয়া আঁকা যায় লেখো।",
+        "answer": "মাছ: গোল দেহ ও তিনকোনা লেজ/পাখনা। কাকতাড়ুয়া: গোল মুখ, তিনকোনা টুপি ও চারকোনা শরীর।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u12-b4",
+        "chapterId": "c1-m-u12",
+        "lessonId": "c1-m-u12-l1",
+        "question": "পৃষ্ঠা ৮৩-এর দৃশ্যের সূর্য, ঘর, নৌকা ও গাছের কোন অংশ কোন আকৃতির তা তালিকা করো।",
+        "answer": "সূর্য: গোল, ঘরের চাল ও নৌকার পাল: তিনকোনা, ঘরের দেয়াল ও জানালা: চারকোনা।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u13-b1",
         "chapterId": "c1-m-u13",
         "lessonId": "c1-m-u13-l1",
-        "question": "‘প্যাটার্ন’ অনুশীলন করে নিচের সমস্যাটি বুঝিয়ে লেখো: ২, ৪, ৬, ____ — শূন্যস্থানে কত বসবে?",
-        "answer": "উত্তর: ৮। খাতায় ছবির মাধ্যমে বা গুণে দেখানো হলো।",
+        "question": "জবা ও শিউলি ফুলের পাপড়ির সংখ্যার (৫, ৬, ৫, ৬...) মতো আরও ২টি সংখ্যার প্যাটার্ন নিজের মতো তৈরি করো।",
+        "answer": "১. ১, ২, ১, ২, ১, ২... ২. ৩, ৫, ৩, ৫, ৩, ৫...।",
         "marks": 5
       },
       {
-        "id": "c1m-ex-b14",
+        "id": "c1m-u13-b2",
+        "chapterId": "c1-m-u13",
+        "lessonId": "c1-m-u13-l2",
+        "question": "বইয়ের পৃষ্ঠা ৯০ অনুযায়ী প্যাটার্নগুলো সম্পূর্ণ করো: (ক) ক, খ, ক, খ, ক, ___ (খ) গ, ঘ, গ, ঘ, ___, ঘ (গ) ১, ৩, ৫, ১, ৩, ৫, ___, ___।",
+        "answer": "(ক) খ (খ) গ (গ) ১, ৩।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u13-b3",
+        "chapterId": "c1-m-u13",
+        "lessonId": "c1-m-u13-l1",
+        "question": "চারপাশের পরিবেশ থেকে দেখা যায় এমন ২টি প্যাটার্নের উদাহরণ বর্ণনা করো (যেমন জেব্রা ক্রসিং ও ফুল)।",
+        "answer": "১. রাস্তায় সাদা-কালো চারকোনা দাগ দিয়ে তৈরি জেব্রা ক্রসিং। ২. ২টি পাতা ও ১টি ফুল সাজানো মালা।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u13-b4",
+        "chapterId": "c1-m-u13",
+        "lessonId": "c1-m-u13-l2",
+        "question": "তিনকোনা, চারকোনা ও গোল আকৃতি দিয়ে দুটি আলাদা প্যাটার্ন এঁকে দেখাও।",
+        "answer": "প্যাটার্ন ১: তিনকোনা, গোল, তিনকোনা, গোল...। প্যাটার্ন ২: চারকোনা, চারকোনা, তিনকোনা...।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u14-b1",
         "chapterId": "c1-m-u14",
         "lessonId": "c1-m-u14-l1",
-        "question": "‘সংখ্যা (৪১ থেকে ১০০)’ অনুশীলন করে নিচের সমস্যাটি বুঝিয়ে লেখো: ৯৯-এর ঠিক পরের সংখ্যা কত?",
-        "answer": "উত্তর: ১০০। খাতায় ছবির মাধ্যমে বা গুণে দেখানো হলো।",
+        "question": "৪৫, ৫৯, ৬৮, ৭৬, ৮৭ সংখ্যাগুলো কথায় শুদ্ধ বানানে লেখো।",
+        "answer": "৪৫ পঁয়তাল্লিশ, ৫৯ উনষাট, ৬৮ আটষট্টি, ৭৬ ছিয়াত্তর, ৮৭ সাতাশি।",
         "marks": 5
       },
       {
-        "id": "c1m-ex-b15",
+        "id": "c1m-u14-b2",
+        "chapterId": "c1-m-u14",
+        "lessonId": "c1-m-u14-l1",
+        "question": "৮১ থেকে ৯০ পর্যন্ত সংখ্যাগুলো অঙ্কে ও ৯৫, ৯৯, ১০০ কথায় লেখো।",
+        "answer": "৮১, ৮২, ৮৩, ৮৪, ৮৫, ৮৬, ৮৭, ৮৮, ৮৯, ৯০। ৯৫ = পঁচানব্বই, ৯৯ = নিরানব্বই, ১০০ = একশত।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u14-b3",
+        "chapterId": "c1-m-u14",
+        "lessonId": "c1-m-u14-l2",
+        "question": "১১ থেকে ২০ পর্যন্ত সংখ্যাগুলো অঙ্কে ও কথায় ধারাবাহিকভাবে লেখো।",
+        "answer": "১১ এগারো, ১২ বারো, ১৩ তেরো, ১৪ চৌদ্দ, ১৫ পনেরো, ১৬ ষোলো, ১৭ সতেরো, ১৮ আঠারো, ১৯ উনিশ, ২০ বিশ।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u14-b4",
+        "chapterId": "c1-m-u14",
+        "lessonId": "c1-m-u14-l1",
+        "question": "খালি ঘরে সংখ্যা বসাও: (ক) ৪৮, [ ], ৫০, [ ], ৫২ (খ) ৬২, [ ], ৬৪, [ ], ৬৬।",
+        "answer": "(ক) ৪৯, ৫১ (খ) ৬৩, ৬৫।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u15-b1",
         "chapterId": "c1-m-u15",
         "lessonId": "c1-m-u15-l1",
-        "question": "‘যোগ (দুই অঙ্ক)’ অনুশীলন করে নিচের সমস্যাটি বুঝিয়ে লেখো: ২৫ + ১৩ = কত?",
-        "answer": "উত্তর: ৩৮। খাতায় ছবির মাধ্যমে বা গুণে দেখানো হলো।",
+        "question": "৩০টি খাতা ছিল। পরে আরও ২০টি খাতা কেনা হলো। একসাথে মোট কয়টি খাতা হলো? দশকের সাহায্যে লেখো।",
+        "answer": "৩ দশ + ২ দশ = ৫ দশ = ৫০টি খাতা।",
         "marks": 5
       },
       {
-        "id": "c1m-ex-b16",
+        "id": "c1m-u15-b2",
+        "chapterId": "c1-m-u15",
+        "lessonId": "c1-m-u15-l1",
+        "question": "একক ও দশক ঘর সাজিয়ে ৪১ + ১৬ এবং ৩২ + ২০ যোগ দুটি সমাধান করো।",
+        "answer": "৪১ + ১৬: ১+৬=৭ একক, ৪+১=৫ দশক = ৫৭। ৩২ + ২০: ২+০=২ একক, ৩+২=৫ দশক = ৫২।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u15-b3",
+        "chapterId": "c1-m-u15",
+        "lessonId": "c1-m-u15-l2",
+        "question": "তিথির ২৭টি রঙিন কাগজ আছে। বাবা তাকে আরও ৪০টি রঙিন কাগজ দিলেন। তার কাছে এখন কতটি রঙিন কাগজ হলো?",
+        "answer": "গাণিতিক বাক্য: ২৭ + ৪০ = ৬৭। এখন ৬৭টি রঙিন কাগজ হলো।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u15-b4",
+        "chapterId": "c1-m-u15",
+        "lessonId": "c1-m-u15-l2",
+        "question": "বিদ্যালয়ের একটি শ্রেণিতে ২৩ জন ছাত্র এবং ২৫ জন ছাত্রী আছে। ওই শ্রেণিতে মোট কতজন ছাত্র-ছাত্রী আছে?",
+        "answer": "২৩ + ২৫ = ৪৮। ওই শ্রেণিতে মোট ৪৮ জন ছাত্র-ছাত্রী আছে।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u16-b1",
         "chapterId": "c1-m-u16",
         "lessonId": "c1-m-u16-l1",
-        "question": "‘বিয়োগ (দুই অঙ্ক)’ অনুশীলন করে নিচের সমস্যাটি বুঝিয়ে লেখো: ৪৭ - ২২ = কত?",
-        "answer": "উত্তর: ২৫। খাতায় ছবির মাধ্যমে বা গুণে দেখানো হলো।",
+        "question": "একটি শ্রেণিতে ৪৮ জন ছাত্র-ছাত্রী আছে। এদের মধ্যে ২৩ জন ছাত্র। ছাত্রী সংখ্যা কত?",
+        "answer": "মোট ছাত্র-ছাত্রী ৪৮ জন, ছাত্র ২৩ জন। অতএব ছাত্রী = ৪৮ - ২৩ = ২৫ জন।",
         "marks": 5
       },
       {
-        "id": "c1m-ex-b17",
+        "id": "c1m-u16-b2",
+        "chapterId": "c1-m-u16",
+        "lessonId": "c1-m-u16-l2",
+        "question": "রিয়াজদের বাগানে ৫৮টি আম গাছ ও ৩৫টি কাঁঠাল গাছ আছে। তাদের বাগানে কোন গাছ বেশি ও কয়টি বেশি আছে?",
+        "answer": "আম গাছ ৫৮টি, কাঁঠাল গাছ ৩৫টি। আম গাছ বেশি = ৫৮ - ৩৫ = ২৩টি।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u16-b3",
+        "chapterId": "c1-m-u16",
+        "lessonId": "c1-m-u16-l2",
+        "question": "ফারহানের ৩৩ টাকা ছিল। তার বাবা তাকে আরও কিছু টাকা দেওয়ায় এখন ৭৫ টাকা হলো। বাবা তাকে কত টাকা দিলেন?",
+        "answer": "৭৫ - ৩৩ = ৪২। অতএব, তার বাবা তাকে ৪২ টাকা দিলেন।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u16-b4",
+        "chapterId": "c1-m-u16",
+        "lessonId": "c1-m-u16-l2",
+        "question": "বিদ্যালয়ের মাঠে ১ম শ্রেণির ৪৪ জন ও ২য় শ্রেণির কিছু শিক্ষার্থী খেলা করছে। মোট ৬৮ জন হলে ২য় শ্রেণির কতজন শিক্ষার্থী খেলছে?",
+        "answer": "৬৮ - ৪৪ = ২৪ জন। অতএব, ২য় শ্রেণির ২৪ জন শিক্ষার্থী খেলা করছে।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u17-b1",
         "chapterId": "c1-m-u17",
         "lessonId": "c1-m-u17-l1",
-        "question": "‘বাংলাদেশি মুদ্রা’ অনুশীলন করে নিচের সমস্যাটি বুঝিয়ে লেখো: একটি ১০ টাকার নোট ও একটি ৫ টাকার নোট মিলে মোট কত টাকা?",
-        "answer": "উত্তর: ১৫ টাকা। খাতায় ছবির মাধ্যমে বা গুণে দেখানো হলো।",
+        "question": "বাংলাদেশের কয়েন ও ১ থেকে ১০০ টাকা পর্যন্ত নোটগুলোর নাম উল্লেখ করো।",
+        "answer": "কয়েন: ১ টাকা, ২ টাকা, ৫ টাকা। নোট: ১ টাকা, ২ টাকা, ৫ টাকা, ১০ টাকা, ২০ টাকা, ৫০ টাকা ও ১০০ টাকা।",
         "marks": 5
       },
       {
-        "id": "c1m-ex-b18",
+        "id": "c1m-u17-b2",
+        "chapterId": "c1-m-u17",
+        "lessonId": "c1-m-u17-l2",
+        "question": "পৃষ্ঠা ১০৮ অনুযায়ী একটি ৫০ টাকা দামের খেলনা ঘোড়া কিনতে তুমি কোন কোন নোট ব্যবহার করে তা পরিশোধ করতে পারবে দুটি উপায় লেখো।",
+        "answer": "উপায় ১: একটি ৫০ টাকার নোট। উপায় ২: দুটি ২০ টাকার নোট ও একটি ১০ টাকার নোট (অথবা ৫টি ১০ টাকার নোট)।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u17-b3",
+        "chapterId": "c1-m-u17",
+        "lessonId": "c1-m-u17-l2",
+        "question": "তোমার কাছে ১টি ২০ টাকা, ১টি ১০ টাকা, ১টি ৫ টাকা ও ১টি ২ টাকার নোট আছে। মোট কত টাকা হলো?",
+        "answer": "২০ + ১০ + ৫ + ২ = ৩৭ টাকা।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u17-b4",
+        "chapterId": "c1-m-u17",
+        "lessonId": "c1-m-u17-l1",
+        "question": "১টি ১০০ টাকার নোটে কয়টি ৫০ টাকার নোট, কয়টি ২০ টাকার নোট ও কয়টি ১০ টাকার নোট পাওয়া যায়?",
+        "answer": "২টি ৫০ টাকার নোট, ৫টি ২০ টাকার নোট এবং ১০টি ১০ টাকার নোট।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u18-b1",
         "chapterId": "c1-m-u18",
-        "lessonId": "c1-m-u18-l1",
-        "question": "‘নিজে করি (২)’ অনুশীলন করে নিচের সমস্যাটি বুঝিয়ে লেখো: ৩৫ + ১৫ - ১০ = কত?",
-        "answer": "উত্তর: ৪০। খাতায় ছবির মাধ্যমে বা গুণে দেখানো হলো।",
+        "lessonId": "c1-m-u18-l2",
+        "question": "হালিমার ২৫টি গল্পের বই ছিল। সে মেলা থেকে আরও ১২টি বই কিনল। এখন তার কতগুলো বই হলো?",
+        "answer": "২৫ + ১২ = ৩৭টি। হালিমার এখন ৩৭টি বই হলো।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u18-b2",
+        "chapterId": "c1-m-u18",
+        "lessonId": "c1-m-u18-l2",
+        "question": "অহিন সাহেবের নার্সারিতে ৯৬টি কাঁঠালের চারা ছিল। তিনি গত সপ্তাহে ৩৫টি চারা বিক্রি করলেন। এখন নার্সারিতে কয়টি চারা আছে?",
+        "answer": "৯৬ - ৩৫ = ৬১টি। নার্সারিতে ৬১টি কাঁঠালের চারা আছে।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u18-b3",
+        "chapterId": "c1-m-u18",
+        "lessonId": "c1-m-u18-l2",
+        "question": "একটি ক্রিকেট ম্যাচে ফাহিমের দল ৫৪ রান এবং লিটনের দল ৮৯ রান করল। কোন দল বেশি রান করেছে ও কত রান বেশি করেছে?",
+        "answer": "লিটনের দল বেশি রান করেছে। বেশি করেছে = ৮৯ - ৫৪ = ৩৫ রান।",
+        "marks": 5
+      },
+      {
+        "id": "c1m-u18-b4",
+        "chapterId": "c1-m-u18",
+        "lessonId": "c1-m-u18-l2",
+        "question": "রনি ৭৫ টাকা নিয়ে দোকানে গেল। সে ৫০ টাকা দিয়ে একটি খাতা কিনল। তার কাছে কত টাকা রইল?",
+        "answer": "৭৫ - ৫০ = ২৫। তার কাছে ২৫ টাকা রইল।",
         "marks": 5
       }
     ],
     "mentalMath": [
       {
-        "id": "c1m-mm1",
-        "chapterId": "c1-m-u4",
-        "lessonId": "c1-m-l8",
-        "problem": "৪ এর সাথে ১ যোগ করলে কত হয়?",
-        "answer": "৫",
-        "marks": 1
-      },
-      {
-        "id": "c1m-mm2",
-        "chapterId": "c1-m-u5",
-        "lessonId": "c1-m-l10",
-        "problem": "৬ থেকে ১ বিয়োগ করলে কত থাকে?",
-        "answer": "৫",
-        "marks": 1
-      },
-      {
-        "id": "c1m-mm3",
-        "chapterId": "c1-m-u7",
-        "lessonId": "c1-m-l13",
-        "problem": "১০ + ১০ = কত?",
-        "answer": "২০",
-        "marks": 1
-      },
-      {
-        "id": "c1m-mm4",
-        "chapterId": "c1-m-u2",
-        "lessonId": "c1-m-l3",
-        "problem": "৭ এর পরের সংখ্যাটি কত?",
-        "answer": "৮",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-mm1",
+        "id": "c1m-u1-mm1",
         "chapterId": "c1-m-u1",
         "lessonId": "c1-m-u1-l1",
-        "problem": "দুটি বস্তুর মধ্যে আকার বা সংখ্যা অনুযায়ী তুলনা করলে যেটি বড়ো তার বিপরীত কী?",
+        "problem": "বড়ো বল ও ছোটো বলের মধ্যে ছোটোটি কী ধরনের?",
         "answer": "ছোটো",
         "marks": 1
       },
       {
-        "id": "c1m-ex-mm2",
+        "id": "c1m-u1-mm2",
+        "chapterId": "c1-m-u1",
+        "lessonId": "c1-m-u1-l1",
+        "problem": "৫টি আম ও ২টি আমের মধ্যে কোন দলে বেশি আম?",
+        "answer": "৫টি আম",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u1-mm3",
+        "chapterId": "c1-m-u1",
+        "lessonId": "c1-m-u1-l2",
+        "problem": "তালগাছ ও সুপারিগাছের মধ্যে দীর্ঘটিকে কী বলি?",
+        "answer": "লম্বা",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u1-mm4",
+        "chapterId": "c1-m-u1",
+        "lessonId": "c1-m-u1-l2",
+        "problem": "পালক ও ইটের মধ্যে কোনটি ভারী?",
+        "answer": "ইট",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u1-mm5",
+        "chapterId": "c1-m-u1",
+        "lessonId": "c1-m-u1-l2",
+        "problem": "নিকটে থাকলে কী বলে?",
+        "answer": "কাছে",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u2-mm1",
         "chapterId": "c1-m-u2",
         "lessonId": "c1-m-u2-l1",
-        "problem": "হাতে ৫টি কলম থাকলে গুণে সংখ্যা কত বলব?",
-        "answer": "৫",
+        "problem": "এক হাতে কয়টি আঙুল আছে গুনে বলো?",
+        "answer": "৫টি",
         "marks": 1
       },
       {
-        "id": "c1m-ex-mm3",
+        "id": "c1m-u2-mm2",
+        "chapterId": "c1-m-u2",
+        "lessonId": "c1-m-u2-l1",
+        "problem": "২টি আম ও ২টি কাঁঠাল — এরা সমান নাকি কম-বেশি?",
+        "answer": "সমান",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u2-mm3",
+        "chapterId": "c1-m-u2",
+        "lessonId": "c1-m-u2-l2",
+        "problem": "৫টি বাঘ ও ৩টি বেলুন — কোনটি কম?",
+        "answer": "বেলুন",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u2-mm4",
+        "chapterId": "c1-m-u2",
+        "lessonId": "c1-m-u2-l2",
+        "problem": "একটি ছাতা ও একটি ফুটবল — উভয় দলে কয়টি বস্তু?",
+        "answer": "১টি করে",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u2-mm5",
+        "chapterId": "c1-m-u2",
+        "lessonId": "c1-m-u2-l2",
+        "problem": "৬টি মাছ মেলাতে কয়টি পেয়ালা লাগবে?",
+        "answer": "৬টি",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u3-mm1",
         "chapterId": "c1-m-u3",
         "lessonId": "c1-m-u3-l1",
-        "problem": "৬ ও ৮-এর মাঝের সংখ্যা কোনটি?",
-        "answer": "৭",
+        "problem": "৩-এর ঠিক পরের সংখ্যা কত?",
+        "answer": "৪",
         "marks": 1
       },
       {
-        "id": "c1m-ex-mm4",
-        "chapterId": "c1-m-u4",
-        "lessonId": "c1-m-u4-l1",
-        "problem": "৪ + ৩ = কত?",
-        "answer": "৭",
+        "id": "c1m-u3-mm2",
+        "chapterId": "c1-m-u3",
+        "lessonId": "c1-m-u3-l1",
+        "problem": "একটি ঝুড়িতে একটিও ফুল না থাকলে কয়টি ফুল আছে?",
+        "answer": "০টি",
         "marks": 1
       },
       {
-        "id": "c1m-ex-mm5",
-        "chapterId": "c1-m-u5",
-        "lessonId": "c1-m-u5-l1",
-        "problem": "৯ - ৪ = কত?",
-        "answer": "৫",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-mm6",
-        "chapterId": "c1-m-u6",
-        "lessonId": "c1-m-u6-l1",
-        "problem": "১৫-এর ঠিক পরের সংখ্যাটি কোনটি?",
-        "answer": "১৬",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-mm7",
-        "chapterId": "c1-m-u7",
-        "lessonId": "c1-m-u7-l1",
-        "problem": "১১ + ৫ = কত?",
-        "answer": "১৬",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-mm8",
-        "chapterId": "c1-m-u8",
-        "lessonId": "c1-m-u8-l1",
-        "problem": "১৮ - ৫ = কত?",
-        "answer": "১৩",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-mm9",
-        "chapterId": "c1-m-u9",
-        "lessonId": "c1-m-u9-l1",
-        "problem": "২৯-এর পরের সংখ্যা কত?",
-        "answer": "৩০",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-mm10",
-        "chapterId": "c1-m-u10",
-        "lessonId": "c1-m-u10-l1",
-        "problem": "২৫ সংখ্যাটিতে ২-এর স্থানীয় মান কত (কয়টি দশ)?",
-        "answer": "২টি দশ বা ২০",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-mm11",
-        "chapterId": "c1-m-u11",
-        "lessonId": "c1-m-u11-l1",
-        "problem": "১০ + ৪ - ২ = কত?",
-        "answer": "১২",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-mm12",
-        "chapterId": "c1-m-u12",
-        "lessonId": "c1-m-u12-l1",
-        "problem": "তিনটি বাহু দিয়ে ঘেরা আকৃতিকে কী বলে?",
-        "answer": "তিনকোনা (ত্রিভুজ)",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-mm13",
-        "chapterId": "c1-m-u13",
-        "lessonId": "c1-m-u13-l1",
-        "problem": "২, ৪, ৬, ____ — শূন্যস্থানে কত বসবে?",
+        "id": "c1m-u3-mm3",
+        "chapterId": "c1-m-u3",
+        "lessonId": "c1-m-u3-l2",
+        "problem": "৮ ও ৪-এর মধ্যে বড়ো সংখ্যা কোনটি?",
         "answer": "৮",
         "marks": 1
       },
       {
-        "id": "c1m-ex-mm14",
+        "id": "c1m-u3-mm4",
+        "chapterId": "c1-m-u3",
+        "lessonId": "c1-m-u3-l2",
+        "problem": "১, ৩, ৫ — এদের পরের বিজোড় সংখ্যাটি কী?",
+        "answer": "৭",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u3-mm5",
+        "chapterId": "c1-m-u3",
+        "lessonId": "c1-m-u3-l2",
+        "problem": "১০টি কাঠির একটি আঁটি সমান কত দশ?",
+        "answer": "১ দশ",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u4-mm1",
+        "chapterId": "c1-m-u4",
+        "lessonId": "c1-m-u4-l1",
+        "problem": "২ + ১ = ?",
+        "answer": "৩",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u4-mm2",
+        "chapterId": "c1-m-u4",
+        "lessonId": "c1-m-u4-l1",
+        "problem": "৫ + ০ = ?",
+        "answer": "৫",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u4-mm3",
+        "chapterId": "c1-m-u4",
+        "lessonId": "c1-m-u4-l2",
+        "problem": "৪ + ৪ = ?",
+        "answer": "৮",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u4-mm4",
+        "chapterId": "c1-m-u4",
+        "lessonId": "c1-m-u4-l2",
+        "problem": "৭ + ৩ = ?",
+        "answer": "১০",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u4-mm5",
+        "chapterId": "c1-m-u4",
+        "lessonId": "c1-m-u4-l2",
+        "problem": "৬ + ৩ = ?",
+        "answer": "৯",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u5-mm1",
+        "chapterId": "c1-m-u5",
+        "lessonId": "c1-m-u5-l1",
+        "problem": "৭ - ২ = ?",
+        "answer": "৫",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u5-mm2",
+        "chapterId": "c1-m-u5",
+        "lessonId": "c1-m-u5-l1",
+        "problem": "৬ - ০ = ?",
+        "answer": "৬",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u5-mm3",
+        "chapterId": "c1-m-u5",
+        "lessonId": "c1-m-u5-l1",
+        "problem": "৯ - ৬ = ?",
+        "answer": "৩",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u5-mm4",
+        "chapterId": "c1-m-u5",
+        "lessonId": "c1-m-u5-l2",
+        "problem": "১০ - ৫ = ?",
+        "answer": "৫",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u5-mm5",
+        "chapterId": "c1-m-u5",
+        "lessonId": "c1-m-u5-l2",
+        "problem": "৮ - ৮ = ?",
+        "answer": "০",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u6-mm1",
+        "chapterId": "c1-m-u6",
+        "lessonId": "c1-m-u6-l1",
+        "problem": "১ দশ ১ সমান কত?",
+        "answer": "১১",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u6-mm2",
+        "chapterId": "c1-m-u6",
+        "lessonId": "c1-m-u6-l1",
+        "problem": "১৪-এর পরের সংখ্যা কত?",
+        "answer": "১৫",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u6-mm3",
+        "chapterId": "c1-m-u6",
+        "lessonId": "c1-m-u6-l2",
+        "problem": "১৮-এর আগের সংখ্যা কত?",
+        "answer": "১৭",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u6-mm4",
+        "chapterId": "c1-m-u6",
+        "lessonId": "c1-m-u6-l2",
+        "problem": "১ দশ ৯ = ?",
+        "answer": "১৯",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u6-mm5",
+        "chapterId": "c1-m-u6",
+        "lessonId": "c1-m-u6-l2",
+        "problem": "২ দশ = ?",
+        "answer": "২০",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u7-mm1",
+        "chapterId": "c1-m-u7",
+        "lessonId": "c1-m-u7-l1",
+        "problem": "১২ + ২ = ?",
+        "answer": "১৪",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u7-mm2",
+        "chapterId": "c1-m-u7",
+        "lessonId": "c1-m-u7-l1",
+        "problem": "১৫ + ১ = ?",
+        "answer": "১৬",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u7-mm3",
+        "chapterId": "c1-m-u7",
+        "lessonId": "c1-m-u7-l1",
+        "problem": "৯ + ৪ = ?",
+        "answer": "১৩",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u7-mm4",
+        "chapterId": "c1-m-u7",
+        "lessonId": "c1-m-u7-l2",
+        "problem": "৮ + ৮ = ?",
+        "answer": "১৬",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u7-mm5",
+        "chapterId": "c1-m-u7",
+        "lessonId": "c1-m-u7-l2",
+        "problem": "১০ + ৮ = ?",
+        "answer": "১৮",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u8-mm1",
+        "chapterId": "c1-m-u8",
+        "lessonId": "c1-m-u8-l1",
+        "problem": "১২ - ২ = ?",
+        "answer": "১০",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u8-mm2",
+        "chapterId": "c1-m-u8",
+        "lessonId": "c1-m-u8-l1",
+        "problem": "১৭ - ১০ = ?",
+        "answer": "৭",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u8-mm3",
+        "chapterId": "c1-m-u8",
+        "lessonId": "c1-m-u8-l1",
+        "problem": "১৬ - ৬ = ?",
+        "answer": "১০",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u8-mm4",
+        "chapterId": "c1-m-u8",
+        "lessonId": "c1-m-u8-l2",
+        "problem": "১৯ - ৮ = ?",
+        "answer": "১১",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u8-mm5",
+        "chapterId": "c1-m-u8",
+        "lessonId": "c1-m-u8-l2",
+        "problem": "১৮ - ৬ = ?",
+        "answer": "১২",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u9-mm1",
+        "chapterId": "c1-m-u9",
+        "lessonId": "c1-m-u9-l1",
+        "problem": "২ দশ ৭ = ?",
+        "answer": "২৭",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u9-mm2",
+        "chapterId": "c1-m-u9",
+        "lessonId": "c1-m-u9-l1",
+        "problem": "৩ দশ ০ = ?",
+        "answer": "৩০",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u9-mm3",
+        "chapterId": "c1-m-u9",
+        "lessonId": "c1-m-u9-l1",
+        "problem": "৩৯-এর পরের সংখ্যা কী?",
+        "answer": "৪০",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u9-mm4",
+        "chapterId": "c1-m-u9",
+        "lessonId": "c1-m-u9-l2",
+        "problem": "‘চার’ অঙ্কে লেখো।",
+        "answer": "৪",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u9-mm5",
+        "chapterId": "c1-m-u9",
+        "lessonId": "c1-m-u9-l2",
+        "problem": "‘নয়’ অঙ্কে লেখো।",
+        "answer": "৯",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u10-mm1",
+        "chapterId": "c1-m-u10",
+        "lessonId": "c1-m-u10-l1",
+        "problem": "২৪-এ এককের অঙ্ক কোনটি?",
+        "answer": "৪",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u10-mm2",
+        "chapterId": "c1-m-u10",
+        "lessonId": "c1-m-u10-l1",
+        "problem": "৩৭-এ ৩-এর স্থানীয় মান কত?",
+        "answer": "৩০",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u10-mm3",
+        "chapterId": "c1-m-u10",
+        "lessonId": "c1-m-u10-l1",
+        "problem": "৩ দশ ও ০ এককে কত হয়?",
+        "answer": "৩০",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u10-mm4",
+        "chapterId": "c1-m-u10",
+        "lessonId": "c1-m-u10-l2",
+        "problem": "১৩ ও ১৭-এর কোনটি কম?",
+        "answer": "১৩",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u10-mm5",
+        "chapterId": "c1-m-u10",
+        "lessonId": "c1-m-u10-l2",
+        "problem": "৩০ ও ৩৫-এর কোনটি বেশি?",
+        "answer": "৩৫",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u11-mm1",
+        "chapterId": "c1-m-u11",
+        "lessonId": "c1-m-u11-l1",
+        "problem": "১৩ ও ১৫-এর মাঝের সংখ্যা কত?",
+        "answer": "১৪",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u11-mm2",
+        "chapterId": "c1-m-u11",
+        "lessonId": "c1-m-u11-l1",
+        "problem": "১৯ থেকে ৪ কম কত?",
+        "answer": "১৫",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u11-mm3",
+        "chapterId": "c1-m-u11",
+        "lessonId": "c1-m-u11-l1",
+        "problem": "২১-এর ঠিক আগের সংখ্যা কত?",
+        "answer": "২০",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u11-mm4",
+        "chapterId": "c1-m-u11",
+        "lessonId": "c1-m-u11-l2",
+        "problem": "৬ থেকে ১ বেশি কত?",
+        "answer": "৭",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u11-mm5",
+        "chapterId": "c1-m-u11",
+        "lessonId": "c1-m-u11-l2",
+        "problem": "১০ থেকে ৩ বেশি কত?",
+        "answer": "১৩",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u12-mm1",
+        "chapterId": "c1-m-u12",
+        "lessonId": "c1-m-u12-l1",
+        "problem": "ফুটবল কোন আকৃতির?",
+        "answer": "গোল",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u12-mm2",
+        "chapterId": "c1-m-u12",
+        "lessonId": "c1-m-u12-l1",
+        "problem": "বইয়ের আকৃতি কী রকম?",
+        "answer": "চারকোনা",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u12-mm3",
+        "chapterId": "c1-m-u12",
+        "lessonId": "c1-m-u12-l1",
+        "problem": "হ্যাঙ্গারের আকৃতি কেমন?",
+        "answer": "তিনকোনা",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u12-mm4",
+        "chapterId": "c1-m-u12",
+        "lessonId": "c1-m-u12-l2",
+        "problem": "তিনকোনা আকৃতির কয়টি কোনা থাকে?",
+        "answer": "৩টি",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u12-mm5",
+        "chapterId": "c1-m-u12",
+        "lessonId": "c1-m-u12-l2",
+        "problem": "গোল আকৃতির কয়টি কোনা থাকে?",
+        "answer": "কোনো কোনা নেই (০টি)",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u13-mm1",
+        "chapterId": "c1-m-u13",
+        "lessonId": "c1-m-u13-l1",
+        "problem": "১, ২, ১, ২, ১, ২-এর পরের সংখ্যা কী?",
+        "answer": "১",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u13-mm2",
+        "chapterId": "c1-m-u13",
+        "lessonId": "c1-m-u13-l1",
+        "problem": "জবা ফুলের কয়টি পাপড়ি?",
+        "answer": "৫টি",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u13-mm3",
+        "chapterId": "c1-m-u13",
+        "lessonId": "c1-m-u13-l1",
+        "problem": "শিউলি ফুলের কয়টি পাপড়ি?",
+        "answer": "৬টি",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u13-mm4",
+        "chapterId": "c1-m-u13",
+        "lessonId": "c1-m-u13-l2",
+        "problem": "৮, ৯, ৭, ৮, ৯, ৭, ৮, ৯ — এরপর কী?",
+        "answer": "৭",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u13-mm5",
+        "chapterId": "c1-m-u13",
+        "lessonId": "c1-m-u13-l2",
+        "problem": "ক, খ, ক, খ — এরপর কী?",
+        "answer": "ক",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u14-mm1",
+        "chapterId": "c1-m-u14",
+        "lessonId": "c1-m-u14-l1",
+        "problem": "‘পঞ্চাশ’ অঙ্কে কত?",
+        "answer": "৫০",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u14-mm2",
+        "chapterId": "c1-m-u14",
+        "lessonId": "c1-m-u14-l1",
+        "problem": "‘আশি’ অঙ্কে কত?",
+        "answer": "৮০",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u14-mm3",
         "chapterId": "c1-m-u14",
         "lessonId": "c1-m-u14-l1",
         "problem": "৯৯-এর ঠিক পরের সংখ্যা কত?",
@@ -14386,43 +17216,187 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "marks": 1
       },
       {
-        "id": "c1m-ex-mm15",
-        "chapterId": "c1-m-u15",
-        "lessonId": "c1-m-u15-l1",
-        "problem": "২৫ + ১৩ = কত?",
-        "answer": "৩৮",
+        "id": "c1m-u14-mm4",
+        "chapterId": "c1-m-u14",
+        "lessonId": "c1-m-u14-l2",
+        "problem": "১৪-এর শুদ্ধ বানান কী?",
+        "answer": "চৌদ্দ",
         "marks": 1
       },
       {
-        "id": "c1m-ex-mm16",
+        "id": "c1m-u14-mm5",
+        "chapterId": "c1-m-u14",
+        "lessonId": "c1-m-u14-l2",
+        "problem": "১৯-এর শুদ্ধ বানান কী?",
+        "answer": "উনিশ",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u15-mm1",
+        "chapterId": "c1-m-u15",
+        "lessonId": "c1-m-u15-l1",
+        "problem": "৩০ + ২০ = ?",
+        "answer": "৫০",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u15-mm2",
+        "chapterId": "c1-m-u15",
+        "lessonId": "c1-m-u15-l1",
+        "problem": "৪১ + ১৬ = ?",
+        "answer": "৫৭",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u15-mm3",
+        "chapterId": "c1-m-u15",
+        "lessonId": "c1-m-u15-l1",
+        "problem": "২৩ + ৫ = ?",
+        "answer": "২৮",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u15-mm4",
+        "chapterId": "c1-m-u15",
+        "lessonId": "c1-m-u15-l2",
+        "problem": "৩০ + ৬০ = ?",
+        "answer": "৯০",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u15-mm5",
+        "chapterId": "c1-m-u15",
+        "lessonId": "c1-m-u15-l2",
+        "problem": "৭১ + ১১ = ?",
+        "answer": "৮২",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u16-mm1",
         "chapterId": "c1-m-u16",
         "lessonId": "c1-m-u16-l1",
-        "problem": "৪৭ - ২২ = কত?",
+        "problem": "২৫ - ১২ = ?",
+        "answer": "১৩",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u16-mm2",
+        "chapterId": "c1-m-u16",
+        "lessonId": "c1-m-u16-l1",
+        "problem": "৩৪ - ১৪ = ?",
+        "answer": "২০",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u16-mm3",
+        "chapterId": "c1-m-u16",
+        "lessonId": "c1-m-u16-l1",
+        "problem": "৪৮ - ২৩ = ?",
         "answer": "২৫",
         "marks": 1
       },
       {
-        "id": "c1m-ex-mm17",
-        "chapterId": "c1-m-u17",
-        "lessonId": "c1-m-u17-l1",
-        "problem": "একটি ১০ টাকার নোট ও একটি ৫ টাকার নোট মিলে মোট কত টাকা?",
-        "answer": "১৫ টাকা",
+        "id": "c1m-u16-mm4",
+        "chapterId": "c1-m-u16",
+        "lessonId": "c1-m-u16-l2",
+        "problem": "৫৬ - ৩০ = ?",
+        "answer": "২৬",
         "marks": 1
       },
       {
-        "id": "c1m-ex-mm18",
+        "id": "c1m-u16-mm5",
+        "chapterId": "c1-m-u16",
+        "lessonId": "c1-m-u16-l2",
+        "problem": "৯৭ - ৩২ = ?",
+        "answer": "৬৫",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u17-mm1",
+        "chapterId": "c1-m-u17",
+        "lessonId": "c1-m-u17-l1",
+        "problem": "৫ টাকার নোটে কয়টি ১ টাকার কয়েন হয়?",
+        "answer": "৫টি",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u17-mm2",
+        "chapterId": "c1-m-u17",
+        "lessonId": "c1-m-u17-l1",
+        "problem": "১০ টাকার নোটে কয়টি ৫ টাকার কয়েন হয়?",
+        "answer": "২টি",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u17-mm3",
+        "chapterId": "c1-m-u17",
+        "lessonId": "c1-m-u17-l2",
+        "problem": "১০ টাকা ও ২ টাকা মোট কত টাকা?",
+        "answer": "১২ টাকা",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u17-mm4",
+        "chapterId": "c1-m-u17",
+        "lessonId": "c1-m-u17-l2",
+        "problem": "২০ + ১০ + ২০ টাকা মোট কত?",
+        "answer": "৫০ টাকা",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u17-mm5",
+        "chapterId": "c1-m-u17",
+        "lessonId": "c1-m-u17-l2",
+        "problem": "২টি ৫০ টাকার নোট সমান কত টাকা?",
+        "answer": "১০০ টাকা",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u18-mm1",
         "chapterId": "c1-m-u18",
         "lessonId": "c1-m-u18-l1",
-        "problem": "৩৫ + ১৫ - ১০ = কত?",
+        "problem": "৮ দশ ২ সমান কত?",
+        "answer": "৮২",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u18-mm2",
+        "chapterId": "c1-m-u18",
+        "lessonId": "c1-m-u18-l1",
+        "problem": "৮০ ও ৭০-এর মধ্যে কোনটি বড়ো?",
+        "answer": "৮০",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u18-mm3",
+        "chapterId": "c1-m-u18",
+        "lessonId": "c1-m-u18-l2",
+        "problem": "৭০ - ৩০ = ?",
         "answer": "৪০",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u18-mm4",
+        "chapterId": "c1-m-u18",
+        "lessonId": "c1-m-u18-l2",
+        "problem": "১০০ - ২০ = ?",
+        "answer": "৮০",
+        "marks": 1
+      },
+      {
+        "id": "c1m-u18-mm5",
+        "chapterId": "c1-m-u18",
+        "lessonId": "c1-m-u18-l2",
+        "problem": "৫৫ + ৩৩ = ?",
+        "answer": "৮৮",
         "marks": 1
       }
     ],
     "relationSymbols": [
       {
         "id": "c1m-rel1",
-        "chapterId": "c1-m-u1",
-        "lessonId": "c1-m-l1",
+        "chapterId": "c1-m-u3",
+        "lessonId": "c1-m-u3-l2",
         "left": "৫",
         "right": "৮",
         "correctSymbol": "<",
@@ -14430,8 +17404,8 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
       },
       {
         "id": "c1m-rel2",
-        "chapterId": "c1-m-u1",
-        "lessonId": "c1-m-l1",
+        "chapterId": "c1-m-u3",
+        "lessonId": "c1-m-u3-l2",
         "left": "৯",
         "right": "৪",
         "correctSymbol": ">",
@@ -14439,10 +17413,37 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
       },
       {
         "id": "c1m-rel3",
-        "chapterId": "c1-m-u1",
-        "lessonId": "c1-m-l1",
-        "left": "৬",
-        "right": "৬",
+        "chapterId": "c1-m-u10",
+        "lessonId": "c1-m-u10-l2",
+        "left": "১৩",
+        "right": "১৭",
+        "correctSymbol": "<",
+        "marks": 1
+      },
+      {
+        "id": "c1m-rel4",
+        "chapterId": "c1-m-u10",
+        "lessonId": "c1-m-u10-l2",
+        "left": "২৬",
+        "right": "২৫",
+        "correctSymbol": ">",
+        "marks": 1
+      },
+      {
+        "id": "c1m-rel5",
+        "chapterId": "c1-m-u18",
+        "lessonId": "c1-m-u18-l1",
+        "left": "৭৩",
+        "right": "৫৭",
+        "correctSymbol": ">",
+        "marks": 1
+      },
+      {
+        "id": "c1m-rel6",
+        "chapterId": "c1-m-u18",
+        "lessonId": "c1-m-u18-l1",
+        "left": "৯০",
+        "right": "৯০",
         "correctSymbol": "=",
         "marks": 1
       }
@@ -14451,44 +17452,87 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
       {
         "id": "c1m-pv1",
         "chapterId": "c1-m-u6",
-        "lessonId": "c1-m-l11",
+        "lessonId": "c1-m-u6-l1",
         "number": "১৪",
         "digit": "১",
-        "placeValue": "১ দশক বা ১০",
+        "placeValue": "১ দশ বা ১০",
+        "marks": 2
+      },
+      {
+        "id": "c1m-pv2",
+        "chapterId": "c1-m-u10",
+        "lessonId": "c1-m-u10-l1",
+        "number": "২৪",
+        "digit": "২",
+        "placeValue": "২ দশ বা ২০",
+        "marks": 2
+      },
+      {
+        "id": "c1m-pv3",
+        "chapterId": "c1-m-u10",
+        "lessonId": "c1-m-u10-l1",
+        "number": "৩৭",
+        "digit": "৩",
+        "placeValue": "৩ দশ বা ৩০",
+        "marks": 2
+      },
+      {
+        "id": "c1m-pv4",
+        "chapterId": "c1-m-u18",
+        "lessonId": "c1-m-u18-l1",
+        "number": "৮২",
+        "digit": "৮",
+        "placeValue": "৮ দশ বা ৮০",
         "marks": 2
       }
     ],
     "inWords": [
       {
         "id": "c1m-iw1",
-        "chapterId": "c1-m-u2",
-        "lessonId": "c1-m-l3",
+        "chapterId": "c1-m-u9",
+        "lessonId": "c1-m-u9-l2",
         "figure": "৭",
         "inWords": "সাত",
         "marks": 1
       },
       {
         "id": "c1m-iw2",
-        "chapterId": "c1-m-u2",
-        "lessonId": "c1-m-l4",
+        "chapterId": "c1-m-u9",
+        "lessonId": "c1-m-u9-l2",
         "figure": "১০",
         "inWords": "দশ",
         "marks": 1
       },
       {
         "id": "c1m-iw3",
-        "chapterId": "c1-m-u6",
-        "lessonId": "c1-m-l12",
+        "chapterId": "c1-m-u14",
+        "lessonId": "c1-m-u14-l2",
         "figure": "১৩",
         "inWords": "তেরো",
         "marks": 1
       },
       {
         "id": "c1m-iw4",
-        "chapterId": "c1-m-u6",
-        "lessonId": "c1-m-l12",
+        "chapterId": "c1-m-u14",
+        "lessonId": "c1-m-u14-l2",
+        "figure": "১৬",
+        "inWords": "ষোলো",
+        "marks": 1
+      },
+      {
+        "id": "c1m-iw5",
+        "chapterId": "c1-m-u14",
+        "lessonId": "c1-m-u14-l2",
         "figure": "১৯",
-        "inWords": "ঊনিশ",
+        "inWords": "উনিশ",
+        "marks": 1
+      },
+      {
+        "id": "c1m-iw6",
+        "chapterId": "c1-m-u18",
+        "lessonId": "c1-m-u18-l1",
+        "figure": "২০",
+        "inWords": "বিশ",
         "marks": 1
       }
     ],
@@ -14496,364 +17540,29 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
       {
         "id": "c1m-geo1",
         "chapterId": "c1-m-u12",
-        "lessonId": "c1-m-l18",
-        "term": "গোল বা বৃত্ত",
-        "definition": "যে আকৃতির কোনো কোণা নেই এবং চারপাশ সম্পূর্ণ গোল, তাকে বৃত্ত বলে।",
-        "drawInstruction": "একটি সুন্দর গোল বৃত্ত আঁকো।",
+        "lessonId": "c1-m-u12-l1",
+        "term": "গোল আকৃতি",
+        "definition": "যে আকৃতির কোনো কোনা নেই এবং থালা বা বলের মতো গোলাকার, তাকে গোল আকৃতি বলে।",
+        "drawInstruction": "পেন্সিল দিয়ে একটি চুড়ি বা প্লেটের চারপাশ ঘুরিয়ে সুন্দর গোল আকৃতি আঁকো।",
         "marks": 5
       },
       {
         "id": "c1m-geo2",
         "chapterId": "c1-m-u12",
-        "lessonId": "c1-m-l18",
-        "term": "তিনকোনা বা ত্রিভুজ",
-        "definition": "তিনটি বাহু ও তিনটি কোণা বিশিষ্ট আকৃতিকে ত্রিভুজ বলে।",
-        "drawInstruction": "একটি তিনকোনা ত্রিভুজ আঁকো।",
+        "lessonId": "c1-m-u12-l1",
+        "term": "তিনকোনা আকৃতি",
+        "definition": "তিনটি ধার ও তিনটি কোনা রয়েছে এমন আকৃতিকে তিনকোনা আকৃতি বলে (যেমন: হ্যাঙ্গার)।",
+        "drawInstruction": "তিনটি সরল দাগ যোগ করে ১টি তিনকোনা আকৃতি আঁকো ও এর ৩টি কোনা দেখাও।",
         "marks": 5
-      }
-    ],
-    "timeMeasurement": [
-      {
-        "id": "c1m-tm1",
-        "chapterId": "c1-m-u17",
-        "lessonId": "c1-m-l17",
-        "problem": "১টি পাঁচ টাকার নোটে কয়টি ১ টাকার কয়েন পাওয়া যায়?",
-        "answer": "৫টি ১ টাকার কয়েন",
-        "marks": 2
       },
       {
-        "id": "c1m-tm2",
-        "chapterId": "c1-m-u17",
-        "lessonId": "c1-m-l17",
-        "problem": "১০ টাকার একটি নোটে কয়টি ৫ টাকার কয়েন পাওয়া যায়?",
-        "answer": "২টি ৫ টাকার কয়েন",
-        "marks": 2
-      }
-    ],
-    "trueFalse": [
-      {
-        "id": "c1m-ex-tf1a",
-        "chapterId": "c1-m-u1",
-        "lessonId": "c1-m-u1-l1",
-        "statement": "‘তুলনা করি’ অনুশীলন করলে সংখ্যা ও হিসাব সহজ হয়।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-tf1b",
-        "chapterId": "c1-m-u1",
-        "lessonId": "c1-m-u1-l1",
-        "statement": "দুটি বস্তুর মধ্যে আকার বা সংখ্যা অনুযায়ী তুলনা করলে যেটি বড়ো তার বিপরীত কী? — এর সঠিক উত্তর হলো ছোটো।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-tf2a",
-        "chapterId": "c1-m-u2",
-        "lessonId": "c1-m-u2-l1",
-        "statement": "‘গণনা’ অনুশীলন করলে সংখ্যা ও হিসাব সহজ হয়।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-tf2b",
-        "chapterId": "c1-m-u2",
-        "lessonId": "c1-m-u2-l1",
-        "statement": "হাতে ৫টি কলম থাকলে গুণে সংখ্যা কত বলব? — এর সঠিক উত্তর হলো ৫।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-tf3a",
-        "chapterId": "c1-m-u3",
-        "lessonId": "c1-m-u3-l1",
-        "statement": "‘সংখ্যা (১ থেকে ১০)’ অনুশীলন করলে সংখ্যা ও হিসাব সহজ হয়।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-tf3b",
-        "chapterId": "c1-m-u3",
-        "lessonId": "c1-m-u3-l1",
-        "statement": "৬ ও ৮-এর মাঝের সংখ্যা কোনটি? — এর সঠিক উত্তর হলো ৭।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-tf4a",
-        "chapterId": "c1-m-u4",
-        "lessonId": "c1-m-u4-l1",
-        "statement": "‘যোগের ধারণা’ অনুশীলন করলে সংখ্যা ও হিসাব সহজ হয়।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-tf4b",
-        "chapterId": "c1-m-u4",
-        "lessonId": "c1-m-u4-l1",
-        "statement": "৪ + ৩ = কত? — এর সঠিক উত্তর হলো ৭।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-tf5a",
-        "chapterId": "c1-m-u5",
-        "lessonId": "c1-m-u5-l1",
-        "statement": "‘বিয়োগের ধারণা’ অনুশীলন করলে সংখ্যা ও হিসাব সহজ হয়।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-tf5b",
-        "chapterId": "c1-m-u5",
-        "lessonId": "c1-m-u5-l1",
-        "statement": "৯ - ৪ = কত? — এর সঠিক উত্তর হলো ৫।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-tf6a",
-        "chapterId": "c1-m-u6",
-        "lessonId": "c1-m-u6-l1",
-        "statement": "‘সংখ্যা : ১১ থেকে ২০’ অনুশীলন করলে সংখ্যা ও হিসাব সহজ হয়।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-tf6b",
-        "chapterId": "c1-m-u6",
-        "lessonId": "c1-m-u6-l1",
-        "statement": "১৫-এর ঠিক পরের সংখ্যাটি কোনটি? — এর সঠিক উত্তর হলো ১৬।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-tf7a",
-        "chapterId": "c1-m-u7",
-        "lessonId": "c1-m-u7-l1",
-        "statement": "‘যোগ (১১ থেকে ২০)’ অনুশীলন করলে সংখ্যা ও হিসাব সহজ হয়।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-tf7b",
-        "chapterId": "c1-m-u7",
-        "lessonId": "c1-m-u7-l1",
-        "statement": "১১ + ৫ = কত? — এর সঠিক উত্তর হলো ১৬।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-tf8a",
-        "chapterId": "c1-m-u8",
-        "lessonId": "c1-m-u8-l1",
-        "statement": "‘বিয়োগ (১১ থেকে ২০)’ অনুশীলন করলে সংখ্যা ও হিসাব সহজ হয়।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-tf8b",
-        "chapterId": "c1-m-u8",
-        "lessonId": "c1-m-u8-l1",
-        "statement": "১৮ - ৫ = কত? — এর সঠিক উত্তর হলো ১৩।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-tf9a",
-        "chapterId": "c1-m-u9",
-        "lessonId": "c1-m-u9-l1",
-        "statement": "‘সংখ্যা (২১ থেকে ৪০)’ অনুশীলন করলে সংখ্যা ও হিসাব সহজ হয়।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-tf9b",
-        "chapterId": "c1-m-u9",
-        "lessonId": "c1-m-u9-l1",
-        "statement": "২৯-এর পরের সংখ্যা কত? — এর সঠিক উত্তর হলো ৩০।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-tf10a",
-        "chapterId": "c1-m-u10",
-        "lessonId": "c1-m-u10-l1",
-        "statement": "‘স্থানীয় মান’ অনুশীলন করলে সংখ্যা ও হিসাব সহজ হয়।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-tf10b",
-        "chapterId": "c1-m-u10",
-        "lessonId": "c1-m-u10-l1",
-        "statement": "২৫ সংখ্যাটিতে ২-এর স্থানীয় মান কত (কয়টি দশ)? — এর সঠিক উত্তর হলো ২টি দশ বা ২০।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-tf11a",
-        "chapterId": "c1-m-u11",
-        "lessonId": "c1-m-u11-l1",
-        "statement": "‘নিজে করি (১)’ অনুশীলন করলে সংখ্যা ও হিসাব সহজ হয়।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-tf11b",
-        "chapterId": "c1-m-u11",
-        "lessonId": "c1-m-u11-l1",
-        "statement": "১০ + ৪ - ২ = কত? — এর সঠিক উত্তর হলো ১২।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-tf12a",
+        "id": "c1m-geo3",
         "chapterId": "c1-m-u12",
         "lessonId": "c1-m-u12-l1",
-        "statement": "‘জ্যামিতি’ অনুশীলন করলে সংখ্যা ও হিসাব সহজ হয়।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-tf12b",
-        "chapterId": "c1-m-u12",
-        "lessonId": "c1-m-u12-l1",
-        "statement": "তিনটি বাহু দিয়ে ঘেরা আকৃতিকে কী বলে? — এর সঠিক উত্তর হলো তিনকোনা (ত্রিভুজ)।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-tf13a",
-        "chapterId": "c1-m-u13",
-        "lessonId": "c1-m-u13-l1",
-        "statement": "‘প্যাটার্ন’ অনুশীলন করলে সংখ্যা ও হিসাব সহজ হয়।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-tf13b",
-        "chapterId": "c1-m-u13",
-        "lessonId": "c1-m-u13-l1",
-        "statement": "২, ৪, ৬, ____ — শূন্যস্থানে কত বসবে? — এর সঠিক উত্তর হলো ৮।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-tf14a",
-        "chapterId": "c1-m-u14",
-        "lessonId": "c1-m-u14-l1",
-        "statement": "‘সংখ্যা (৪১ থেকে ১০০)’ অনুশীলন করলে সংখ্যা ও হিসাব সহজ হয়।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-tf14b",
-        "chapterId": "c1-m-u14",
-        "lessonId": "c1-m-u14-l1",
-        "statement": "৯৯-এর ঠিক পরের সংখ্যা কত? — এর সঠিক উত্তর হলো ১০০।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-tf15a",
-        "chapterId": "c1-m-u15",
-        "lessonId": "c1-m-u15-l1",
-        "statement": "‘যোগ (দুই অঙ্ক)’ অনুশীলন করলে সংখ্যা ও হিসাব সহজ হয়।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-tf15b",
-        "chapterId": "c1-m-u15",
-        "lessonId": "c1-m-u15-l1",
-        "statement": "২৫ + ১৩ = কত? — এর সঠিক উত্তর হলো ৩৮।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-tf16a",
-        "chapterId": "c1-m-u16",
-        "lessonId": "c1-m-u16-l1",
-        "statement": "‘বিয়োগ (দুই অঙ্ক)’ অনুশীলন করলে সংখ্যা ও হিসাব সহজ হয়।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-tf16b",
-        "chapterId": "c1-m-u16",
-        "lessonId": "c1-m-u16-l1",
-        "statement": "৪৭ - ২২ = কত? — এর সঠিক উত্তর হলো ২৫।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-tf17a",
-        "chapterId": "c1-m-u17",
-        "lessonId": "c1-m-u17-l1",
-        "statement": "‘বাংলাদেশি মুদ্রা’ অনুশীলন করলে সংখ্যা ও হিসাব সহজ হয়।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-tf17b",
-        "chapterId": "c1-m-u17",
-        "lessonId": "c1-m-u17-l1",
-        "statement": "একটি ১০ টাকার নোট ও একটি ৫ টাকার নোট মিলে মোট কত টাকা? — এর সঠিক উত্তর হলো ১৫ টাকা।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-tf18a",
-        "chapterId": "c1-m-u18",
-        "lessonId": "c1-m-u18-l1",
-        "statement": "‘নিজে করি (২)’ অনুশীলন করলে সংখ্যা ও হিসাব সহজ হয়।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
-      },
-      {
-        "id": "c1m-ex-tf18b",
-        "chapterId": "c1-m-u18",
-        "lessonId": "c1-m-u18-l1",
-        "statement": "৩৫ + ১৫ - ১০ = কত? — এর সঠিক উত্তর হলো ৪০।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
+        "term": "চারকোনা আকৃতি",
+        "definition": "চারটি ধার ও চারটি কোনাযুক্ত আকৃতিকে চারকোনা আকৃতি বলে (যেমন: বই, হোয়াইট বোর্ড)।",
+        "drawInstruction": "খাতায় ১টি বই বা জানালা সদৃশ চারকোনা আকৃতি এঁকে কোনাগুলোতে দাগ দাও।",
+        "marks": 5
       }
     ]
   },
