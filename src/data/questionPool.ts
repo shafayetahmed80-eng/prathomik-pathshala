@@ -2582,10 +2582,24 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "ppb-m1",
         "chapterId": "pp-b-u1",
         "lessonId": "pp-b-l1",
-        "question": "🥭 আম ছবির প্রথম বর্ণ কোনটি?",
+        "question": "‘অ’ বর্ণ দিয়ে কোন ফুল ও সাপের ছবি ‘আমার বই’-এ আছে?",
         "options": [
-          "অ",
+          "অপরাজিতা ও অজগর",
+          "আম ও আমলকী",
+          "ইলিশ ও ইট",
+          "ওল ও ঔষধ"
+        ],
+        "answer": "অপরাজিতা ও অজগর",
+        "marks": 1
+      },
+      {
+        "id": "ppb-m2",
+        "chapterId": "pp-b-u1",
+        "lessonId": "pp-b-l1",
+        "question": "‘আম’ শব্দটি কোন স্বরবর্ণ দিয়ে শুরু হয়েছে?",
+        "options": [
           "আ",
+          "অ",
           "ই",
           "ঈ"
         ],
@@ -2593,29 +2607,15 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "marks": 1
       },
       {
-        "id": "ppb-m2",
-        "chapterId": "pp-b-u1",
-        "lessonId": "pp-b-l1",
-        "question": "🐍 অজগর ছবির প্রথম বর্ণ কোনটি?",
-        "options": [
-          "অ",
-          "আ",
-          "উ",
-          "ঋ"
-        ],
-        "answer": "অ",
-        "marks": 1
-      },
-      {
         "id": "ppb-m3",
         "chapterId": "pp-b-u1",
         "lessonId": "pp-b-l2",
-        "question": "🐟 ইলিশ মাছের ছবির প্রথম বর্ণ কোনটি?",
+        "question": "‘ইলিশ’ ও ‘ইট’ শব্দের প্রথম বর্ণ কোনটি?",
         "options": [
           "ই",
           "ঈ",
-          "এ",
-          "ঐ"
+          "উ",
+          "ঋ"
         ],
         "answer": "ই",
         "marks": 1
@@ -2623,64 +2623,36 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
       {
         "id": "ppb-m4",
         "chapterId": "pp-b-u1",
-        "lessonId": "pp-b-l2",
-        "question": "🦅 ঈগল পাখির ছবির প্রথম বর্ণ কোনটি?",
+        "lessonId": "pp-b-l3",
+        "question": "‘ঊ’ বর্ণ দিয়ে নিচের কোন শব্দটি ‘আমার বই’-এ পড়ানো হয়?",
         "options": [
-          "ঈ",
-          "ই",
-          "উ",
-          "ও"
+          "ঊর্মি",
+          "উট",
+          "ঋতু",
+          "একতারা"
         ],
-        "answer": "ঈ",
+        "answer": "ঊর্মি",
         "marks": 1
       },
       {
         "id": "ppb-m5",
         "chapterId": "pp-b-u1",
-        "lessonId": "pp-b-l3",
-        "question": "🐫 উট ছবির প্রথম বর্ণ কোনটি?",
+        "lessonId": "pp-b-l4",
+        "question": "‘ঐরাবত’ ও ‘ঔষধ’ শব্দ দুটি যথাক্রমে কোন দুটি বর্ণের?",
         "options": [
-          "উ",
-          "ঊ",
-          "অ",
-          "আ"
+          "ঐ ও ঔ",
+          "এ ও ও",
+          "ই ও ঈ",
+          "উ ও ঊ"
         ],
-        "answer": "উ",
+        "answer": "ঐ ও ঔ",
         "marks": 1
       },
       {
         "id": "ppb-m6",
-        "chapterId": "pp-b-u1",
-        "lessonId": "pp-b-l4",
-        "question": "🎸 একতারা ছবির প্রথম বর্ণ কোনটি?",
-        "options": [
-          "এ",
-          "ঐ",
-          "ও",
-          "ঔ"
-        ],
-        "answer": "এ",
-        "marks": 1
-      },
-      {
-        "id": "ppb-m7",
-        "chapterId": "pp-b-u1",
-        "lessonId": "pp-b-l4",
-        "question": "💊 ঔষধ ছবির প্রথম বর্ণ কোনটি?",
-        "options": [
-          "ঔ",
-          "ও",
-          "ঐ",
-          "এ"
-        ],
-        "answer": "ঔ",
-        "marks": 1
-      },
-      {
-        "id": "ppb-m8",
         "chapterId": "pp-b-u2",
         "lessonId": "pp-b-l5",
-        "question": "✏️ কলম ছবির প্রথম বর্ণ কোনটি?",
+        "question": "‘কলা’ ও ‘কলম’ কোন ব্যঞ্জনবর্ণ দিয়ে শুরু?",
         "options": [
           "ক",
           "খ",
@@ -2691,94 +2663,24 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "marks": 1
       },
       {
-        "id": "ppb-m9",
-        "chapterId": "pp-b-u2",
-        "lessonId": "pp-b-l5",
-        "question": "🐇 খরগোশ ছবির প্রথম বর্ণ কোনটি?",
-        "options": [
-          "খ",
-          "ক",
-          "গ",
-          "ঙ"
-        ],
-        "answer": "খ",
-        "marks": 1
-      },
-      {
-        "id": "ppb-m10",
-        "chapterId": "pp-b-u2",
-        "lessonId": "pp-b-l5",
-        "question": "🐄 গরু ছবির প্রথম বর্ণ কোনটি?",
-        "options": [
-          "গ",
-          "ঘ",
-          "ক",
-          "খ"
-        ],
-        "answer": "গ",
-        "marks": 1
-      },
-      {
-        "id": "ppb-m11",
-        "chapterId": "pp-b-u2",
-        "lessonId": "pp-b-l5",
-        "question": "⏰ ঘড়ি ছবির প্রথম বর্ণ কোনটি?",
-        "options": [
-          "ঘ",
-          "গ",
-          "ঙ",
-          "চ"
-        ],
-        "answer": "ঘ",
-        "marks": 1
-      },
-      {
-        "id": "ppb-m12",
+        "id": "ppb-m7",
         "chapterId": "pp-b-u2",
         "lessonId": "pp-b-l6",
-        "question": "👓 চশমা ছবির প্রথম বর্ণ কোনটি?",
+        "question": "বৃষ্টির দিনে মাথায় দেওয়া ‘ছাতা’ কোন বর্ণ দিয়ে শুরু হয়?",
         "options": [
-          "চ",
           "ছ",
+          "চ",
           "জ",
           "ঝ"
-        ],
-        "answer": "চ",
-        "marks": 1
-      },
-      {
-        "id": "ppb-m13",
-        "chapterId": "pp-b-u2",
-        "lessonId": "pp-b-l6",
-        "question": "☂️ ছাতা ছবির প্রথম বর্ণ কোনটি?",
-        "options": [
-          "ছ",
-          "চ",
-          "ঝ",
-          "জ"
         ],
         "answer": "ছ",
         "marks": 1
       },
       {
-        "id": "ppb-m14",
+        "id": "ppb-m8",
         "chapterId": "pp-b-u2",
         "lessonId": "pp-b-l7",
-        "question": "🦜 টিয়া পাখির ছবির প্রথম বর্ণ কোনটি?",
-        "options": [
-          "ট",
-          "ঠ",
-          "ড",
-          "ঢ"
-        ],
-        "answer": "ট",
-        "marks": 1
-      },
-      {
-        "id": "ppb-m15",
-        "chapterId": "pp-b-u2",
-        "lessonId": "pp-b-l7",
-        "question": "🥥 ডাব ছবির প্রথম বর্ণ কোনটি?",
+        "question": "‘ডাব’ ও ‘ডিম’ শব্দের প্রথম বর্ণ কী?",
         "options": [
           "ড",
           "ঢ",
@@ -2789,255 +2691,241 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "marks": 1
       },
       {
-        "id": "ppb-m16",
+        "id": "ppb-m9",
         "chapterId": "pp-b-u2",
         "lessonId": "pp-b-l8",
-        "question": "🌾 ধান ছবির প্রথম বর্ণ কোনটি?",
+        "question": "নদীতে পাল তোলা ‘নৌকা’ কোন বর্ণ দিয়ে লেখা হয়?",
         "options": [
-          "ধ",
-          "দ",
           "ন",
-          "ত"
+          "ত",
+          "থ",
+          "ধ"
         ],
-        "answer": "ধ",
+        "answer": "ন",
         "marks": 1
       },
       {
-        "id": "ppb-m17",
+        "id": "ppb-m10",
         "chapterId": "pp-b-u2",
         "lessonId": "pp-b-l9",
-        "question": "🌸 ফুল ছবির প্রথম বর্ণ কোনটি?",
+        "question": "‘মাছ’ ও ‘মই’ কোন বর্ণের উদাহরণ?",
         "options": [
-          "ফ",
-          "প",
-          "ব",
-          "ভ"
-        ],
-        "answer": "ফ",
-        "marks": 1
-      },
-      {
-        "id": "ppb-m18",
-        "chapterId": "pp-b-u2",
-        "lessonId": "pp-b-l9",
-        "question": "⚽ বল ছবির প্রথম বর্ণ কোনটি?",
-        "options": [
+          "ম",
           "ব",
           "ভ",
-          "ম",
           "প"
-        ],
-        "answer": "ব",
-        "marks": 1
-      },
-      {
-        "id": "ppb-m19",
-        "chapterId": "pp-b-u2",
-        "lessonId": "pp-b-l9",
-        "question": "🐟 মাছ ছবির প্রথম বর্ণ কোনটি?",
-        "options": [
-          "ম",
-          "ব",
-          "প",
-          "ফ"
         ],
         "answer": "ম",
         "marks": 1
       },
       {
+        "id": "ppb-m11",
+        "chapterId": "pp-b-u2",
+        "lessonId": "pp-b-l10",
+        "question": "‘চাঁদ’ ও ‘কাঁঠাল’ শব্দে কোন বিশেষ বর্ণচিহ্ন আছে?",
+        "options": [
+          "ঁ (চন্দ্রবিন্দু)",
+          "ঃ (বিসর্গ)",
+          "ৎ (খণ্ড ত)",
+          "ং (অনুস্বার)"
+        ],
+        "answer": "ঁ (চন্দ্রবিন্দু)",
+        "marks": 1
+      },
+      {
+        "id": "ppb-m12",
+        "chapterId": "pp-b-u3",
+        "lessonId": "pp-b-l11",
+        "question": "‘এসো আঁকিবুঁকি করি’ বইটি কোন বয়সী শিশুদের জন্য?",
+        "options": [
+          "৪+ বয়সী শিশুদের জন্য",
+          "৮+ বয়সী শিশুদের জন্য",
+          "১০+ বয়সী শিশুদের জন্য",
+          "১২+ বয়সী শিশুদের জন্য"
+        ],
+        "answer": "৪+ বয়সী শিশুদের জন্য",
+        "marks": 1
+      },
+      {
+        "id": "ppb-m13",
+        "chapterId": "pp-b-u3",
+        "lessonId": "pp-b-l11",
+        "question": "‘এসো লিখতে শিখি’ বইয়ের শুরুতে শিশুকে কী করতে বলা হয়েছে?",
+        "options": [
+          "ইচ্ছেমতো আঁকা ও দাগ টানা",
+          "বড় অনুচ্ছেদ লেখা",
+          "কঠিন অঙ্ক করা",
+          "ইংরেজি রচনা লেখা"
+        ],
+        "answer": "ইচ্ছেমতো আঁকা ও দাগ টানা",
+        "marks": 1
+      },
+      {
+        "id": "ppb-m14",
+        "chapterId": "pp-b-u3",
+        "lessonId": "pp-b-l12",
+        "question": "‘কলম  কলম  কলম  কলস’ — এই সারিতে আলাদা শব্দ কোনটি?",
+        "options": [
+          "কলস",
+          "কলম",
+          "কলা",
+          "কাপ"
+        ],
+        "answer": "কলস",
+        "marks": 1
+      },
+      {
+        "id": "ppb-m15",
+        "chapterId": "pp-b-u3",
+        "lessonId": "pp-b-l12",
+        "question": "‘গ’ বর্ণের আকৃতি কোন ধরনের বাঁকা ও খাড়া দাগ থেকে সহজে লেখা যায়?",
+        "options": [
+          "অর্ধবৃত্তাকার বাঁকা ও খাড়া দাগ",
+          "শুধু সোজা দাগ",
+          "শুধু ত্রিভুজ",
+          "চারকোনা বাক্স"
+        ],
+        "answer": "অর্ধবৃত্তাকার বাঁকা ও খাড়া দাগ",
+        "marks": 1
+      },
+      {
+        "id": "ppb-m16",
+        "chapterId": "pp-b-u4",
+        "lessonId": "pp-b-l13",
+        "question": "‘হাঁস ও মুরগি’ ছবিতে গল্পে কার ছানারা পানিতে সাঁতার কাটে?",
+        "options": [
+          "হাঁসের ছানারা",
+          "মুরগির ছানারা",
+          "বিড়ালের ছানারা",
+          "ছাগলের ছানারা"
+        ],
+        "answer": "হাঁসের ছানারা",
+        "marks": 1
+      },
+      {
+        "id": "ppb-m17",
+        "chapterId": "pp-b-u4",
+        "lessonId": "pp-b-l14",
+        "question": "‘তুলির জন্মদিন’ গল্পে জন্মদিনে বন্ধুরা এসে তুলিকে কী বলেছিল?",
+        "options": [
+          "শুভ জন্মদিন",
+          "শুভ বিদায়",
+          "শুভ রাত্রি",
+          "শুভ যাত্রা"
+        ],
+        "answer": "শুভ জন্মদিন",
+        "marks": 1
+      },
+      {
+        "id": "ppb-m18",
+        "chapterId": "pp-b-u4",
+        "lessonId": "pp-b-l14",
+        "question": "‘বলোতো আমি কে?’ গল্পে হলদে ডোরাকাটা দাগযুক্ত ও সুন্দরবনে থাকা প্রাণীটি কে?",
+        "options": [
+          "বাঘ",
+          "সিংহ",
+          "হরিণ",
+          "খরগোশ"
+        ],
+        "answer": "বাঘ",
+        "marks": 1
+      },
+      {
+        "id": "ppb-m19",
+        "chapterId": "pp-b-u4",
+        "lessonId": "pp-b-l15",
+        "question": "‘সংখ্যার ছড়া’ অনুযায়ী ‘পাঁচ এর পরে ছয়, আর ছয় এর পরে’ কোন সংখ্যা আসে?",
+        "options": [
+          "সাত",
+          "আট",
+          "নয়",
+          "চার"
+        ],
+        "answer": "সাত",
+        "marks": 1
+      },
+      {
         "id": "ppb-m20",
         "chapterId": "pp-b-u4",
-        "lessonId": "pp-b-l12",
-        "question": "☀️ আকাশে সূর্য কয়টি আছে?",
+        "lessonId": "pp-b-l15",
+        "question": "বাংলা গণনায় ৭-এর ঠিক আগের সংখ্যা কোনটি?",
         "options": [
-          "১টি",
-          "২টি",
-          "৩টি",
-          "৪টি"
+          "৬",
+          "৮",
+          "৫",
+          "৯"
         ],
-        "answer": "১টি",
+        "answer": "৬",
         "marks": 1
       },
       {
         "id": "ppb-m21",
-        "chapterId": "pp-b-u4",
-        "lessonId": "pp-b-l12",
-        "question": "👁️👁️ আমাদের চোখ কয়টি?",
+        "chapterId": "pp-b-u5",
+        "lessonId": "pp-b-l16",
+        "question": "‘তাই তাই তাই’ ছড়ায় মামি কী খেতে দিয়েছেন?",
         "options": [
-          "২টি",
-          "১টি",
-          "৩টি",
-          "৪টি"
+          "দুধ ভাত",
+          "পায়েস",
+          "পিঠা",
+          "খিচুড়ি"
         ],
-        "answer": "২টি",
+        "answer": "দুধ ভাত",
         "marks": 1
       },
       {
         "id": "ppb-m22",
-        "chapterId": "pp-b-u4",
-        "lessonId": "pp-b-l12",
-        "question": "⭐️⭐️⭐️ এখানে কয়টি তারা আছে?",
+        "chapterId": "pp-b-u5",
+        "lessonId": "pp-b-l17",
+        "question": "‘চাঁদ উঠেছে, ফুল ফুটেছে’ ছড়ায় হাতি ও ঘোড়া কী করছে?",
         "options": [
-          "৩টি",
-          "২টি",
-          "৪টি",
-          "৫টি"
+          "নাচছে",
+          "ঘুমাচ্ছে",
+          "দৌড়াচ্ছে",
+          "কাঁদছে"
         ],
-        "answer": "৩টি",
+        "answer": "নাচছে",
         "marks": 1
       },
       {
         "id": "ppb-m23",
-        "chapterId": "pp-b-u4",
-        "lessonId": "pp-b-l12",
-        "question": "🚗🚗🚗🚗 এখানে কয়টি গাড়ি আছে?",
+        "chapterId": "pp-b-u5",
+        "lessonId": "pp-b-l18",
+        "question": "‘হাটিমা টিম টিম’ গানে তারা কোথায় ডিম পাড়ে?",
         "options": [
-          "৪টি",
-          "৩টি",
-          "৫টি",
-          "৬টি"
+          "মাঠে",
+          "গাছে",
+          "পুকুরে",
+          "ঘরে"
         ],
-        "answer": "৪টি",
+        "answer": "মাঠে",
         "marks": 1
       },
       {
         "id": "ppb-m24",
-        "chapterId": "pp-b-u4",
-        "lessonId": "pp-b-l12",
-        "question": "🖐️ একটি হাতে কয়টি আঙুল আছে?",
+        "chapterId": "pp-b-u5",
+        "lessonId": "pp-b-l18",
+        "question": "‘আয় আয় চাঁদ মামা’ গানে চাঁদ মামাকে কোথায় টিপ দিয়ে যেতে বলা হয়েছে?",
         "options": [
-          "৫টি",
-          "৪টি",
-          "৬টি",
-          "১০টি"
+          "চাঁদের কপালে",
+          "খোকনের হাতে",
+          "মায়ের গালে",
+          "পাখির ঠোঁটে"
         ],
-        "answer": "৫টি",
+        "answer": "চাঁদের কপালে",
         "marks": 1
       },
       {
         "id": "ppb-m25",
         "chapterId": "pp-b-u5",
-        "lessonId": "pp-b-l14",
-        "question": "আতা গাছে কোন পাখি থাকে?",
+        "lessonId": "pp-b-l19",
+        "question": "‘ম এ মাটি ম এ মা, মাটি আমার মা’— কোন ছড়ার অংশ?",
         "options": [
-          "তোতা পাখি",
-          "দোয়েল",
-          "ময়না",
-          "কাক"
+          "ব্যঞ্জনবর্ণের ছড়া গান",
+          "স্বরবর্ণের ছড়া",
+          "সংখ্যার ছড়া",
+          "ঘুম পাড়ানি মাসি পিসি"
         ],
-        "answer": "তোতা পাখি",
-        "marks": 1
-      },
-      {
-        "id": "ppb-top-m1",
-        "chapterId": "pp-b-u1",
-        "lessonId": "pp-b-u1-l1",
-        "question": "অধ্যায় 1-এ ছবি দেখে কী চেনা শেখা হয়?",
-        "options": [
-          "বাংলা বর্ণ ও শব্দ",
-          "অঙ্ক ও রঙ ছাড়া কিছু না",
-          "গাড়ি চালানো",
-          "ইংরেজি"
-        ],
-        "answer": "বাংলা বর্ণ ও শব্দ",
-        "marks": 1
-      },
-      {
-        "id": "ppb-top-m2",
-        "chapterId": "pp-b-u2",
-        "lessonId": "pp-b-u2-l1",
-        "question": "অধ্যায় 2-এ ছবি দেখে কী চেনা শেখা হয়?",
-        "options": [
-          "বাংলা বর্ণ ও শব্দ",
-          "অঙ্ক ও রঙ ছাড়া কিছু না",
-          "গাড়ি চালানো",
-          "ইংরেজি"
-        ],
-        "answer": "বাংলা বর্ণ ও শব্দ",
-        "marks": 1
-      },
-      {
-        "id": "ppb-top-m3",
-        "chapterId": "pp-b-u3",
-        "lessonId": "pp-b-u3-l1",
-        "question": "অধ্যায় 3-এ ছবি দেখে কী চেনা শেখা হয়?",
-        "options": [
-          "বাংলা বর্ণ ও শব্দ",
-          "অঙ্ক ও রঙ ছাড়া কিছু না",
-          "গাড়ি চালানো",
-          "ইংরেজি"
-        ],
-        "answer": "বাংলা বর্ণ ও শব্দ",
-        "marks": 1
-      },
-      {
-        "id": "ppb-top-m4",
-        "chapterId": "pp-b-u4",
-        "lessonId": "pp-b-u4-l1",
-        "question": "অধ্যায় 4-এ ছবি দেখে কী চেনা শেখা হয়?",
-        "options": [
-          "বাংলা বর্ণ ও শব্দ",
-          "অঙ্ক ও রঙ ছাড়া কিছু না",
-          "গাড়ি চালানো",
-          "ইংরেজি"
-        ],
-        "answer": "বাংলা বর্ণ ও শব্দ",
-        "marks": 1
-      },
-      {
-        "id": "ppb-top-m5",
-        "chapterId": "pp-b-u5",
-        "lessonId": "pp-b-u5-l1",
-        "question": "অধ্যায় 5-এ ছবি দেখে কী চেনা শেখা হয়?",
-        "options": [
-          "বাংলা বর্ণ ও শব্দ",
-          "অঙ্ক ও রঙ ছাড়া কিছু না",
-          "গাড়ি চালানো",
-          "ইংরেজি"
-        ],
-        "answer": "বাংলা বর্ণ ও শব্দ",
-        "marks": 1
-      },
-      {
-        "id": "ppb-u3-m1",
-        "chapterId": "pp-b-u3",
-        "lessonId": "pp-b-u3-l1",
-        "question": "ডট বা বিন্দু যুক্ত করে আমরা কী শিখি?",
-        "options": [
-          "বর্ণ ও রেখা আঁকা",
-          "সাঁতার কাটা",
-          "ঘুমানো",
-          "খেলা নষ্ট করা"
-        ],
-        "answer": "বর্ণ ও রেখা আঁকা",
-        "marks": 1
-      },
-      {
-        "id": "ppb-u3-m2",
-        "chapterId": "pp-b-u3",
-        "lessonId": "pp-b-u3-l1",
-        "question": "‘ক’ দিয়ে শুরু হয় এমন একটি পরিচিত জিনিস কোনটি?",
-        "options": [
-          "কলম",
-          "আম",
-          "ইলিশ",
-          "উট"
-        ],
-        "answer": "কলম",
-        "marks": 1
-      },
-      {
-        "id": "ppb-u3-m3",
-        "chapterId": "pp-b-u3",
-        "lessonId": "pp-b-u3-l1",
-        "question": "ছবি ও বর্ণের মিলকরণ আমাদের কী শেখায়?",
-        "options": [
-          "বর্ণের সঠিক রূপ ও ধ্বনি",
-          "কেবল গান",
-          "ভুল কথা",
-          "কোনোটিই নয়"
-        ],
-        "answer": "বর্ণের সঠিক রূপ ও ধ্বনি",
+        "answer": "ব্যঞ্জনবর্ণের ছড়া গান",
         "marks": 1
       }
     ],
@@ -3046,144 +2934,382 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "ppb-f1",
         "chapterId": "pp-b-u1",
         "lessonId": "pp-b-l1",
-        "sentence": "অ, [       ], ই (মাঝের স্বরবর্ণ বসাও)",
-        "answer": "আ",
+        "sentence": "অ-তে নীল ফুল ____ ও সাপ অজগর হয়।",
+        "answer": "অপরাজিতা",
         "marks": 2
       },
       {
         "id": "ppb-f2",
         "chapterId": "pp-b-u1",
         "lessonId": "pp-b-l2",
-        "sentence": "ই, [       ], উ (মাঝের স্বরবর্ণ বসাও)",
-        "answer": "ঈ",
+        "sentence": "ঈ-তে উৎসব ____ এবং বড় পাখি ঈগল হয়।",
+        "answer": "ঈদ",
         "marks": 2
       },
       {
         "id": "ppb-f3",
         "chapterId": "pp-b-u1",
         "lessonId": "pp-b-l3",
-        "sentence": "উ, [       ], ঋ (মাঝের স্বরবর্ণ বসাও)",
-        "answer": "ঊ",
+        "sentence": "ঋ-তে গ্রীষ্ম, বর্ষা, শীতের মতো নানা ____ আসে।",
+        "answer": "ঋতু",
         "marks": 2
       },
       {
         "id": "ppb-f4",
         "chapterId": "pp-b-u1",
         "lessonId": "pp-b-l4",
-        "sentence": "এ, [       ], ও, [       ] (খালি ঘরে স্বরবর্ণ বসাও)",
-        "answer": "ঐ, ঔ",
+        "sentence": "একতারার ‘এ’ এবং ঔষধের ‘____’ স্বরবর্ণ।",
+        "answer": "ঔ",
         "marks": 2
       },
       {
         "id": "ppb-f5",
-        "chapterId": "pp-b-u2",
-        "lessonId": "pp-b-l5",
-        "sentence": "ক, [       ], গ, [       ], ঙ (ব্যঞ্জনবর্ণ বসাও)",
-        "answer": "খ, ঘ",
+        "chapterId": "pp-b-u1",
+        "lessonId": "pp-b-l4",
+        "sentence": "অ থেকে ঔ পর্যন্ত মোট ____ টি স্বরবর্ণ আছে।",
+        "answer": "১১",
         "marks": 2
       },
       {
         "id": "ppb-f6",
         "chapterId": "pp-b-u2",
-        "lessonId": "pp-b-l6",
-        "sentence": "চ, [       ], জ, [       ], ঞ (ব্যঞ্জনবর্ণ বসাও)",
-        "answer": "ছ, ঝ",
+        "lessonId": "pp-b-l5",
+        "sentence": "খ-তে লেখার ____ ও সাদা প্রাণী খরগোশ।",
+        "answer": "খাতা",
         "marks": 2
       },
       {
         "id": "ppb-f7",
         "chapterId": "pp-b-u2",
-        "lessonId": "pp-b-l7",
-        "sentence": "ট, [       ], ড, [       ], ণ (ব্যঞ্জনবর্ণ বসাও)",
-        "answer": "ঠ, ঢ",
+        "lessonId": "pp-b-l6",
+        "sentence": "চ-তে ____ ও গাড়ির চাকা হয়।",
+        "answer": "চশমা",
         "marks": 2
       },
       {
         "id": "ppb-f8",
         "chapterId": "pp-b-u2",
-        "lessonId": "pp-b-l8",
-        "sentence": "ত, [       ], দ, [       ], ন (ব্যঞ্জনবর্ণ বসাও)",
-        "answer": "থ, ধ",
+        "lessonId": "pp-b-l7",
+        "sentence": "ণ বর্ণ দিয়ে বনের প্রাণী ____ শব্দটি লেখা হয়।",
+        "answer": "হরিণ",
         "marks": 2
       },
       {
         "id": "ppb-f9",
         "chapterId": "pp-b-u2",
         "lessonId": "pp-b-l9",
-        "sentence": "প, [       ], ব, [       ], ম (ব্যঞ্জনবর্ণ বসাও)",
-        "answer": "ফ, ভ",
+        "sentence": "ব-তে আমরা যে ____ পড়ি তা পাওয়া যায়।",
+        "answer": "বই",
         "marks": 2
       },
       {
         "id": "ppb-f10",
-        "chapterId": "pp-b-u4",
-        "lessonId": "pp-b-l12",
-        "sentence": "১, ২, [       ], ৪, [       ] (খালি ঘরে সংখ্যা বসাও)",
-        "answer": "৩, ৫",
+        "chapterId": "pp-b-u2",
+        "lessonId": "pp-b-l10",
+        "sentence": "ঁ (চন্দ্রবিন্দু) দিয়ে পাকা ফল কাঁঠাল ও আকাশের ____ লেখা হয়।",
+        "answer": "চাঁদ",
         "marks": 2
       },
       {
         "id": "ppb-f11",
-        "chapterId": "pp-b-u4",
-        "lessonId": "pp-b-l13",
-        "sentence": "৬, ৭, [       ], ৯, [       ] (খালি ঘরে সংখ্যা বসাও)",
-        "answer": "৮, ১০",
+        "chapterId": "pp-b-u3",
+        "lessonId": "pp-b-l11",
+        "sentence": "‘এসো আঁকিবুঁকি করি’ বইয়ের শুরুতে শিশু ____ এঁকে রঙ করে।",
+        "answer": "ইচ্ছেমতো",
         "marks": 2
       },
       {
         "id": "ppb-f12",
-        "chapterId": "pp-b-u5",
-        "lessonId": "pp-b-l14",
-        "sentence": "আতা গাছে তোতা পাখি, ডালিম গাছে ____।",
-        "answer": "মৌ",
+        "chapterId": "pp-b-u3",
+        "lessonId": "pp-b-l11",
+        "sentence": "উপর থেকে নিচে ও নিচ থেকে ____ দাগ টেনে হাত ঘোরানো হয়।",
+        "answer": "উপরে",
         "marks": 2
       },
       {
         "id": "ppb-f13",
-        "chapterId": "pp-b-u5",
-        "lessonId": "pp-b-l15",
-        "sentence": "ইতল বিতল গাছের পাতা, গাছের তলায় ____ ছাতা।",
-        "answer": "ব্যাঙের",
+        "chapterId": "pp-b-u3",
+        "lessonId": "pp-b-l12",
+        "sentence": "বিন্দু মিলিয়ে বাংলা বর্ণ ও ____ লেখা অনুশীলন করা হয়।",
+        "answer": "সংখ্যা",
         "marks": 2
       },
       {
         "id": "ppb-f14",
-        "chapterId": "pp-b-u5",
-        "lessonId": "pp-b-l16",
-        "sentence": "চাঁদ উঠেছে ফুল ফুটেছে কদম তলায় ____।",
-        "answer": "কে",
+        "chapterId": "pp-b-u3",
+        "lessonId": "pp-b-l12",
+        "sentence": "‘ব  ব  ক  ব’ সারিতে আলাদা বর্ণটি হলো ____।",
+        "answer": "ক",
         "marks": 2
       },
       {
         "id": "ppb-f15",
-        "chapterId": "pp-b-u5",
-        "lessonId": "pp-b-l17",
-        "sentence": "খোকন খোকন ডাক পাড়ি, খোকন মোদের ____।",
-        "answer": "কার",
+        "chapterId": "pp-b-u3",
+        "lessonId": "pp-b-l12",
+        "sentence": "‘বল  কল  বল  বল’ লাইনে ভিন্ন শব্দটি হলো ____।",
+        "answer": "কল",
         "marks": 2
       },
       {
-        "id": "ppb-top-f1",
+        "id": "ppb-f16",
+        "chapterId": "pp-b-u4",
+        "lessonId": "pp-b-l13",
+        "sentence": "হাঁস ও মুরগির ছানারা সবসময় ____ একসাথে খেলে।",
+        "answer": "মিলেমিশে",
+        "marks": 2
+      },
+      {
+        "id": "ppb-f17",
+        "chapterId": "pp-b-u4",
+        "lessonId": "pp-b-l13",
+        "sentence": "ইঁদুর ছানার লেজ গল্পে বিড়ালের কাছ থেকে ছানারা ____ করে বাঁচে।",
+        "answer": "বুদ্ধি",
+        "marks": 2
+      },
+      {
+        "id": "ppb-f18",
+        "chapterId": "pp-b-u4",
+        "lessonId": "pp-b-l14",
+        "sentence": "হলদে ডোরাকাটা দাগযুক্ত বাঘ ____ বনে থাকে।",
+        "answer": "সুন্দর",
+        "marks": 2
+      },
+      {
+        "id": "ppb-f19",
+        "chapterId": "pp-b-u4",
+        "lessonId": "pp-b-l15",
+        "sentence": "বাংলায় ৬-এর পরের সংখ্যাটি হলো ____।",
+        "answer": "৭",
+        "marks": 2
+      },
+      {
+        "id": "ppb-f20",
+        "chapterId": "pp-b-u4",
+        "lessonId": "pp-b-l15",
+        "sentence": "আমাদের দুই হাতে মোট ____ টি আঙুল আছে।",
+        "answer": "১০",
+        "marks": 2
+      },
+      {
+        "id": "ppb-f21",
+        "chapterId": "pp-b-u5",
+        "lessonId": "pp-b-l16",
+        "sentence": "তাই তাই তাই, ____ বাড়ি যাই।",
+        "answer": "মামা",
+        "marks": 2
+      },
+      {
+        "id": "ppb-f22",
+        "chapterId": "pp-b-u5",
+        "lessonId": "pp-b-l17",
+        "sentence": "আয়রে খোকন ঘরে আয়, দুধ মাখা ____ কাকে খায়।",
+        "answer": "ভাত",
+        "marks": 2
+      },
+      {
+        "id": "ppb-f23",
+        "chapterId": "pp-b-u5",
+        "lessonId": "pp-b-l18",
+        "sentence": "হাটিমা টিম টিম, তাদের খাড়া দুটো ____।",
+        "answer": "শিং",
+        "marks": 2
+      },
+      {
+        "id": "ppb-f24",
+        "chapterId": "pp-b-u5",
+        "lessonId": "pp-b-l18",
+        "sentence": "আয় আয় চাঁদ মামা, ____ দিয়ে যা।",
+        "answer": "টিপ",
+        "marks": 2
+      },
+      {
+        "id": "ppb-f25",
+        "chapterId": "pp-b-u5",
+        "lessonId": "pp-b-l19",
+        "sentence": "গ এ গরু ঘ এ ঘাস, কত ঘাস ____ চাস।",
+        "answer": "খেতে",
+        "marks": 2
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "ppb-tf1",
         "chapterId": "pp-b-u1",
-        "lessonId": "pp-b-u1-l1",
-        "sentence": "ছবি দেখে ও দাগ টেনে ____ চেনা খুব মজার।",
-        "answer": "বর্ণমালা",
+        "lessonId": "pp-b-l1",
+        "statement": "বাংলা স্বরবর্ণ মোট ১১টি।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
         "marks": 1
       },
       {
-        "id": "ppb-u3-f1",
-        "chapterId": "pp-b-u3",
-        "lessonId": "pp-b-u3-l1",
-        "sentence": "বিন্দুগুলো একসাথে ____ সুন্দর বর্ণ তৈরি হয়।",
-        "answer": "মিলিয়ে",
+        "id": "ppb-tf2",
+        "chapterId": "pp-b-u1",
+        "lessonId": "pp-b-l2",
+        "statement": "‘ইলিশ’ ও ‘ঈদ’ উভয় শব্দই ‘ই’ বর্ণ দিয়ে শুরু হয়।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: ‘ইলিশ’ ই দিয়ে এবং ‘ঈদ’ ঈ দিয়ে শুরু হয়)",
         "marks": 1
       },
       {
-        "id": "ppb-u3-f2",
+        "id": "ppb-tf3",
+        "chapterId": "pp-b-u1",
+        "lessonId": "pp-b-l3",
+        "statement": "‘ঊ’-তে ‘ঊর্মি’ শব্দটি ‘আমার বই’-এ পড়ানো হয়েছে।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "ppb-tf4",
+        "chapterId": "pp-b-u1",
+        "lessonId": "pp-b-l4",
+        "statement": "‘একতারা’ একটি বাদ্যযন্ত্র যার প্রথম বর্ণ ‘এ’।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "ppb-tf5",
+        "chapterId": "pp-b-u2",
+        "lessonId": "pp-b-l5",
+        "statement": "ক, খ, গ, ঘ, ঙ হলো প্রথম পাঁচটি ব্যঞ্জনবর্ণ।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "ppb-tf6",
+        "chapterId": "pp-b-u2",
+        "lessonId": "pp-b-l6",
+        "statement": "‘ছাতা’ শব্দটির প্রথম বর্ণ ‘চ’।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: ‘ছাতা’ শব্দটির প্রথম বর্ণ ‘ছ’)",
+        "marks": 1
+      },
+      {
+        "id": "ppb-tf7",
+        "chapterId": "pp-b-u2",
+        "lessonId": "pp-b-l8",
+        "statement": "বাংলাদেশের জাতীয় পাখি ‘দোয়েল’-এর প্রথম বর্ণ ‘দ’।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "ppb-tf8",
+        "chapterId": "pp-b-u2",
+        "lessonId": "pp-b-l10",
+        "statement": "‘শাপলা’ আমাদের জাতীয় ফুল এবং এর প্রথম বর্ণ ‘স’।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: ‘শাপলা’ শব্দটির প্রথম বর্ণ ‘শ’)",
+        "marks": 1
+      },
+      {
+        "id": "ppb-tf9",
         "chapterId": "pp-b-u3",
-        "lessonId": "pp-b-u3-l1",
-        "sentence": "আম ছবির নিচে বাংলা বর্ণ ____ লেখা থাকে।",
-        "answer": "আ",
+        "lessonId": "pp-b-l11",
+        "statement": "‘এসো আঁকিবুঁকি করি’ বইয়ে রঙ ও ডট মিলিয়ে ছবি আঁকা শেখানো হয়।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "ppb-tf10",
+        "chapterId": "pp-b-u3",
+        "lessonId": "pp-b-l11",
+        "statement": "‘এসো লিখতে শিখি’ বইয়ে বর্ণ লেখার আগে সোজা ও বাঁকা দাগ টানতে হয়।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "ppb-tf11",
+        "chapterId": "pp-b-u3",
+        "lessonId": "pp-b-l12",
+        "statement": "‘কলম  কলম  কলম  কলস’ লাইনে সবগুলো শব্দ একই।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: ‘কলস’ শব্দটি আলাদা)",
+        "marks": 1
+      },
+      {
+        "id": "ppb-tf12",
+        "chapterId": "pp-b-u3",
+        "lessonId": "pp-b-l12",
+        "statement": "পেন্সিল দিয়ে বিন্দু মিলিয়ে বর্ণের আকৃতি চেনা সহজ হয়।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "ppb-tf13",
+        "chapterId": "pp-b-u4",
+        "lessonId": "pp-b-l13",
+        "statement": "‘হাঁস ও মুরগি’ ছবিতে গল্পে মুরগির ছানারা নদীতে ডুব দেয়।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: হাঁসের ছানারা পানিতে সাঁতার কাটে)",
+        "marks": 1
+      },
+      {
+        "id": "ppb-tf14",
+        "chapterId": "pp-b-u4",
+        "lessonId": "pp-b-l14",
+        "statement": "‘তুলির জন্মদিন’ গল্পটি শিক্ষক সহায়িকার নির্বাচিত গল্প।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "ppb-tf15",
+        "chapterId": "pp-b-u4",
+        "lessonId": "pp-b-l15",
+        "statement": "সংখ্যার ছড়া অনুযায়ী তিনের পরে চার ও চারের পরে পাঁচ আসে।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "ppb-tf16",
+        "chapterId": "pp-b-u4",
+        "lessonId": "pp-b-l15",
+        "statement": "১ থেকে ১০ পর্যন্ত সংখ্যার মধ্যে ৯-এর পরের সংখ্যা ১০।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "ppb-tf17",
+        "chapterId": "pp-b-u5",
+        "lessonId": "pp-b-l16",
+        "statement": "‘বাকবাকুম পায়রা’ ছড়ায় পায়রা চড়বে সোনার পালকি।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "ppb-tf18",
+        "chapterId": "pp-b-u5",
+        "lessonId": "pp-b-l17",
+        "statement": "‘চাঁদ উঠেছে, ফুল ফুটেছে’ ছড়ায় কদম তলায় বিয়ে হচ্ছে সোনামণির।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "ppb-tf19",
+        "chapterId": "pp-b-u5",
+        "lessonId": "pp-b-l18",
+        "statement": "‘হাটিমা টিম টিম’ ছড়া গানে তাদের চারটি শিং থাকে।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: তাদের খাড়া দুটো শিং)",
+        "marks": 1
+      },
+      {
+        "id": "ppb-tf20",
+        "chapterId": "pp-b-u5",
+        "lessonId": "pp-b-l19",
+        "statement": "‘ক এ কলা খ এ খাই’ ছড়াটি লিখেছেন খান আতাউর রহমান।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
         "marks": 1
       }
     ],
@@ -3192,456 +3318,840 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "ppb-mat1",
         "chapterId": "pp-b-u1",
         "lessonId": "pp-b-l1",
-        "marks": 5,
         "left": [
-          "(ক) 🥭 আম",
-          "(খ) 🐍 অজগর",
-          "(গ) 🐟 ইলিশ",
-          "(ঘ) 🦅 ঈগল",
-          "(ঙ) 🐫 উট"
+          "(ক) অ",
+          "(খ) আ",
+          "(গ) ই",
+          "(ঘ) উ",
+          "(ঙ) ঐ"
         ],
         "right": [
-          "(i) ই",
-          "(ii) উ",
-          "(iii) আ",
-          "(iv) অ",
-          "(v) ঈ"
+          "(i) ইলিশ",
+          "(ii) ঐরাবত",
+          "(iii) অপরাজিতা",
+          "(iv) আনারস",
+          "(v) উড়োজাহাজ"
         ],
+        "marks": 5,
         "answers": [
-          "(ক) 🥭 আম — (iii) আ",
-          "(খ) 🐍 অজগর — (iv) অ",
-          "(গ) 🐟 ইলিশ — (i) ই",
-          "(ঘ) 🦅 ঈগল — (v) ঈ",
-          "(ঙ) 🐫 উট — (ii) উ"
+          "(ক) অ — (iii) অপরাজিতা",
+          "(খ) আ — (iv) আনারস",
+          "(গ) ই — (i) ইলিশ",
+          "(ঘ) উ — (v) উড়োজাহাজ",
+          "(ঙ) ঐ — (ii) ঐরাবত"
         ]
       },
       {
         "id": "ppb-mat2",
         "chapterId": "pp-b-u2",
         "lessonId": "pp-b-l5",
-        "marks": 5,
         "left": [
-          "(ক) ✏️ কলম",
-          "(খ) 🐄 গরু",
-          "(গ) ☂️ ছাতা",
-          "(ঘ) 🦜 টিয়া",
-          "(ঙ) ⚽ বল"
+          "(ক) ক",
+          "(খ) খ",
+          "(গ) ঘ",
+          "(ঘ) ছ",
+          "(ঙ) ম"
         ],
         "right": [
-          "(i) গ",
-          "(ii) ট",
-          "(iii) ব",
-          "(iv) ক",
-          "(v) ছ"
+          "(i) ঘড়ি",
+          "(ii) ময়না",
+          "(iii) কলম",
+          "(iv) খরগোশ",
+          "(v) ছাতা"
         ],
+        "marks": 5,
         "answers": [
-          "(ক) ✏️ কলম — (iv) ক",
-          "(খ) 🐄 গরু — (i) গ",
-          "(গ) ☂️ ছাতা — (v) ছ",
-          "(ঘ) 🦜 টিয়া — (ii) ট",
-          "(ঙ) ⚽ বল — (iii) ব"
+          "(ক) ক — (iii) কলম",
+          "(খ) খ — (iv) খরগোশ",
+          "(গ) ঘ — (i) ঘড়ি",
+          "(ঘ) ছ — (v) ছাতা",
+          "(ঙ) ম — (ii) ময়না"
         ]
       },
       {
         "id": "ppb-mat3",
-        "chapterId": "pp-b-u4",
-        "lessonId": "pp-b-l12",
-        "marks": 5,
+        "chapterId": "pp-b-u2",
+        "lessonId": "pp-b-l8",
         "left": [
-          "(ক) ১ (এক)",
-          "(খ) ২ (দুই)",
-          "(গ) ৩ (তিন)",
-          "(ঘ) ৪ (চার)",
-          "(ঙ) ৫ (পাঁচ)"
+          "(ক) ত",
+          "(খ) থ",
+          "(গ) দ",
+          "(ঘ) ধ",
+          "(ঙ) ন"
         ],
         "right": [
-          "(i) ⭐️⭐️⭐️ (তিন)",
-          "(ii) 🖐️ (পাঁচ)",
-          "(iii) ☀️ (এক)",
-          "(iv) 👁️👁️ (দুই)",
-          "(v) 🚗🚗🚗🚗 (চার)"
+          "(i) দোয়েল",
+          "(ii) নৌকা",
+          "(iii) তবলা",
+          "(iv) থালা",
+          "(v) ধান"
         ],
+        "marks": 5,
         "answers": [
-          "(ক) ১ (এক) — (iii) ☀️ (এক)",
-          "(খ) ২ (দুই) — (iv) 👁️👁️ (দুই)",
-          "(গ) ৩ (তিন) — (i) ⭐️⭐️⭐️ (তিন)",
-          "(ঘ) ৪ (চার) — (v) 🚗🚗🚗🚗 (চার)",
-          "(ঙ) ৫ (পাঁচ) — (ii) 🖐️ (পাঁচ)"
+          "(ক) ত — (iii) তবলা",
+          "(খ) থ — (iv) থালা",
+          "(গ) দ — (i) দোয়েল",
+          "(ঘ) ধ — (v) ধান",
+          "(ঙ) ন — (ii) নৌকা"
         ]
       },
       {
         "id": "ppb-mat4",
-        "chapterId": "pp-b-u5",
-        "lessonId": "pp-b-l14",
-        "marks": 5,
+        "chapterId": "pp-b-u3",
+        "lessonId": "pp-b-l12",
         "left": [
-          "(ক) তোতা পাখি",
-          "(খ) ডালিম গাছ",
-          "(গ) ব্যাঙের ছাতা",
-          "(ঘ) চাঁদ উঠেছে",
-          "(ঙ) দোয়েল"
+          "(ক) ডট মিলানো",
+          "(খ) ব ব ক ব",
+          "(গ) পতাকা ও শহিদ মিনার",
+          "(ঘ) মাছের ডট ছবি",
+          "(ঙ) বাঁকা ও সোজা দাগ"
         ],
         "right": [
-          "(i) মৌ",
-          "(ii) ফুল ফুটেছে",
-          "(iii) জাতীয় পাখি",
-          "(iv) আতা গাছ",
-          "(v) গাছের তলায়"
+          "(i) রঙ করি",
+          "(ii) প্রাক-লিখন",
+          "(iii) এসো লিখতে শিখি",
+          "(iv) আলাদা বর্ণ ক",
+          "(v) এসো আঁকিবুঁকি করি"
         ],
+        "marks": 5,
         "answers": [
-          "(ক) তোতা পাখি — (iv) আতা গাছ",
-          "(খ) ডালিম গাছ — (i) মৌ",
-          "(গ) ব্যাঙের ছাতা — (v) গাছের তলায়",
-          "(ঘ) চাঁদ উঠেছে — (ii) ফুল ফুটেছে",
-          "(ঙ) দোয়েল — (iii) জাতীয় পাখি"
+          "(ক) ডট মিলানো — (iii) এসো লিখতে শিখি",
+          "(খ) ব ব ক ব — (iv) আলাদা বর্ণ ক",
+          "(গ) পতাকা ও শহিদ মিনার — (i) রঙ করি",
+          "(ঘ) মাছের ডট ছবি — (v) এসো আঁকিবুঁকি করি",
+          "(ঙ) বাঁকা ও সোজা দাগ — (ii) প্রাক-লিখন"
+        ]
+      },
+      {
+        "id": "ppb-mat5",
+        "chapterId": "pp-b-u4",
+        "lessonId": "pp-b-l14",
+        "left": [
+          "(ক) হাঁস ও মুরগি",
+          "(খ) ইঁদুর ছানার লেজ",
+          "(গ) তুলির জন্মদিন",
+          "(ঘ) এক এর পরে দুই",
+          "(ঙ) ১০"
+        ],
+        "right": [
+          "(i) শুভ জন্মদিন",
+          "(ii) দুই হাতের আঙুল",
+          "(iii) পুকুরে সাঁতার",
+          "(iv) বুদ্ধি দিয়ে বাঁচা",
+          "(v) সংখ্যার ছড়া"
+        ],
+        "marks": 5,
+        "answers": [
+          "(ক) হাঁস ও মুরগি — (iii) পুকুরে সাঁতার",
+          "(খ) ইঁদুর ছানার লেজ — (iv) বুদ্ধি দিয়ে বাঁচা",
+          "(গ) তুলির জন্মদিন — (i) শুভ জন্মদিন",
+          "(ঘ) এক এর পরে দুই — (v) সংখ্যার ছড়া",
+          "(ঙ) ১০ — (ii) দুই হাতের আঙুল"
+        ]
+      },
+      {
+        "id": "ppb-mat6",
+        "chapterId": "pp-b-u5",
+        "lessonId": "pp-b-l16",
+        "left": [
+          "(ক) তাই তাই তাই",
+          "(খ) বাকবাকুম পায়রা",
+          "(গ) চাঁদ উঠেছে",
+          "(ঘ) খোকন খোকন",
+          "(ঙ) হাটিমা টিম টিম"
+        ],
+        "right": [
+          "(i) ফুল ফুটেছে",
+          "(ii) তারা মাঠে পাড়ে ডিম",
+          "(iii) মামা বাড়ি যাই",
+          "(iv) মাথায় দিয়ে টায়রা",
+          "(v) ডাক পাড়ি"
+        ],
+        "marks": 5,
+        "answers": [
+          "(ক) তাই তাই তাই — (iii) মামা বাড়ি যাই",
+          "(খ) বাকবাকুম পায়রা — (iv) মাথায় দিয়ে টায়রা",
+          "(গ) চাঁদ উঠেছে — (i) ফুল ফুটেছে",
+          "(ঘ) খোকন খোকন — (v) ডাক পাড়ি",
+          "(ঙ) হাটিমা টিম টিম — (ii) তারা মাঠে পাড়ে ডিম"
+        ]
+      },
+      {
+        "id": "ppb-mat7",
+        "chapterId": "pp-b-u5",
+        "lessonId": "pp-b-l18",
+        "left": [
+          "(ক) আয় আয় চাঁদ মামা",
+          "(খ) মায়ের মুখে",
+          "(গ) নখ কাটি চুল ছাঁটি",
+          "(ঘ) অশোক ফোটে",
+          "(ঙ) ক এ কলা"
+        ],
+        "right": [
+          "(i) থাকব মোরা পরিপাটি",
+          "(ii) খ এ খাই",
+          "(iii) টিপ দিয়ে যা",
+          "(iv) ফুলের হাসি",
+          "(v) ডালে ডালে"
+        ],
+        "marks": 5,
+        "answers": [
+          "(ক) আয় আয় চাঁদ মামা — (iii) টিপ দিয়ে যা",
+          "(খ) মায়ের মুখে — (iv) ফুলের হাসি",
+          "(গ) নখ কাটি চুল ছাঁটি — (i) থাকব মোরা পরিপাটি",
+          "(ঘ) অশোক ফোটে — (v) ডালে ডালে",
+          "(ঙ) ক এ কলা — (ii) খ এ খাই"
+        ]
+      },
+      {
+        "id": "ppb-mat8",
+        "chapterId": "pp-b-u2",
+        "lessonId": "pp-b-l10",
+        "left": [
+          "(ক) শ",
+          "(খ) স",
+          "(গ) হ",
+          "(ঘ) য়",
+          "(ঙ) ঁ"
+        ],
+        "right": [
+          "(i) হাতি ও হাঁস",
+          "(ii) চাঁদ ও কাঁঠাল",
+          "(iii) শাপলা ও শসা",
+          "(iv) সিংহ ও সাপ",
+          "(v) আয়না ও ময়না"
+        ],
+        "marks": 5,
+        "answers": [
+          "(ক) শ — (iii) শাপলা ও শসা",
+          "(খ) স — (iv) সিংহ ও সাপ",
+          "(গ) হ — (i) হাতি ও হাঁস",
+          "(ঘ) য় — (v) আয়না ও ময়না",
+          "(ঙ) ঁ — (ii) চাঁদ ও কাঁঠাল"
         ]
       }
     ],
     "wordMeaning": [
       {
-        "id": "ppb-w1",
+        "id": "ppb-wm1",
         "chapterId": "pp-b-u1",
         "lessonId": "pp-b-l1",
-        "word": "আম",
-        "meaning": "একটি সুস্বাদু ও মিষ্টি ফল",
+        "word": "অপরাজিতা",
+        "meaning": "একটি নীল রঙের সুন্দর ফুল",
         "marks": 1
       },
       {
-        "id": "ppb-w2",
-        "chapterId": "pp-b-u1",
-        "lessonId": "pp-b-l2",
-        "word": "ইলিশ",
-        "meaning": "আমাদের জাতীয় মাছ",
-        "marks": 1
-      },
-      {
-        "id": "ppb-w3",
-        "chapterId": "pp-b-u2",
-        "lessonId": "pp-b-l5",
-        "word": "কলম",
-        "meaning": "যা দিয়ে খাতায় লেখা হয়",
-        "marks": 1
-      },
-      {
-        "id": "ppb-w4",
-        "chapterId": "pp-b-u2",
-        "lessonId": "pp-b-l9",
-        "word": "বল",
-        "meaning": "খেলার গোল বস্তু",
-        "marks": 1
-      },
-      {
-        "id": "ppb-w5",
+        "id": "ppb-wm2",
         "chapterId": "pp-b-u1",
         "lessonId": "pp-b-l1",
         "word": "অজগর",
-        "meaning": "একটি বড় সাপ",
+        "meaning": "বড় আকারের নির্বিষ সাপ",
         "marks": 1
       },
       {
-        "id": "ppb-w6",
-        "chapterId": "pp-b-u2",
-        "lessonId": "pp-b-l6",
-        "word": "ছাতা",
-        "meaning": "যা রোদ ও বৃষ্টি থেকে বাঁচায়",
+        "id": "ppb-wm3",
+        "chapterId": "pp-b-u1",
+        "lessonId": "pp-b-l3",
+        "word": "ঊর্মি",
+        "meaning": "সাগরের বড় ঢেউ",
         "marks": 1
       },
       {
-        "id": "ppb-w7",
+        "id": "ppb-wm4",
         "chapterId": "pp-b-u1",
         "lessonId": "pp-b-l4",
         "word": "একতারা",
-        "meaning": "এক তারের বাদ্যযন্ত্র",
+        "meaning": "এক তারের সুন্দর বাদ্যযন্ত্র",
         "marks": 1
       },
       {
-        "id": "ppb-w8",
+        "id": "ppb-wm5",
+        "chapterId": "pp-b-u1",
+        "lessonId": "pp-b-l4",
+        "word": "ঐরাবত",
+        "meaning": "হাতি",
+        "marks": 1
+      },
+      {
+        "id": "ppb-wm6",
+        "chapterId": "pp-b-u2",
+        "lessonId": "pp-b-l5",
+        "word": "খরগোশ",
+        "meaning": "লম্বা কানওয়ালা শান্ত ও চতুর প্রাণী",
+        "marks": 1
+      },
+      {
+        "id": "ppb-wm7",
         "chapterId": "pp-b-u2",
         "lessonId": "pp-b-l7",
-        "word": "ডাব",
-        "meaning": "মিষ্টি পানির ফল",
+        "word": "হরিণ",
+        "meaning": "বনের সুন্দর ও চঞ্চল প্রাণী",
         "marks": 1
       },
       {
-        "id": "ppb-w9",
+        "id": "ppb-wm8",
         "chapterId": "pp-b-u2",
         "lessonId": "pp-b-l8",
-        "word": "নদী",
-        "meaning": "প্রাকৃতিক পানির স্রোত",
+        "word": "দোয়েল",
+        "meaning": "বাংলাদেশের জাতীয় পাখি",
         "marks": 1
       },
       {
-        "id": "ppb-w10",
+        "id": "ppb-wm9",
         "chapterId": "pp-b-u2",
         "lessonId": "pp-b-l9",
-        "word": "ফুল",
-        "meaning": "গাছের সুন্দর ও সুবাসিত অংশ",
+        "word": "পতাকা",
+        "meaning": "দেশের স্বাধীনতার প্রতীক নিশান",
         "marks": 1
+      },
+      {
+        "id": "ppb-wm10",
+        "chapterId": "pp-b-u2",
+        "lessonId": "pp-b-l10",
+        "word": "শাপলা",
+        "meaning": "বাংলাদেশের জাতীয় ফুল",
+        "marks": 1
+      },
+      {
+        "id": "ppb-wm11",
+        "chapterId": "pp-b-u3",
+        "lessonId": "pp-b-l11",
+        "word": "আঁকিবুঁকি",
+        "meaning": "মনের আনন্দে ইচ্ছেমতো ছবি আঁকা ও দাগ কাটা",
+        "marks": 1
+      },
+      {
+        "id": "ppb-wm12",
+        "chapterId": "pp-b-u3",
+        "lessonId": "pp-b-l12",
+        "word": "বিন্দু",
+        "meaning": "ছোট্ট ফোঁটা বা ডট",
+        "marks": 1
+      },
+      {
+        "id": "ppb-wm13",
+        "chapterId": "pp-b-u4",
+        "lessonId": "pp-b-l13",
+        "word": "বন্ধুত্ব",
+        "meaning": "মিলেমিশে থাকার মধুর সম্পর্ক",
+        "marks": 1
+      },
+      {
+        "id": "ppb-wm14",
+        "chapterId": "pp-b-u4",
+        "lessonId": "pp-b-l14",
+        "word": "জন্মদিন",
+        "meaning": "যে দিনে মানুষ জন্মগ্রহণ করে",
+        "marks": 1
+      },
+      {
+        "id": "ppb-wm15",
+        "chapterId": "pp-b-u4",
+        "lessonId": "pp-b-l15",
+        "word": "মোরা",
+        "meaning": "আমরা সবাই",
+        "marks": 1
+      },
+      {
+        "id": "ppb-wm16",
+        "chapterId": "pp-b-u5",
+        "lessonId": "pp-b-l16",
+        "word": "টায়রা",
+        "meaning": "মাথার সুন্দর অলংকার",
+        "marks": 1
+      },
+      {
+        "id": "ppb-wm17",
+        "chapterId": "pp-b-u5",
+        "lessonId": "pp-b-l16",
+        "word": "পালকি",
+        "meaning": "মানুষের কাঁধে বহন করা পালকির বাহন",
+        "marks": 1
+      },
+      {
+        "id": "ppb-wm18",
+        "chapterId": "pp-b-u5",
+        "lessonId": "pp-b-l17",
+        "word": "সোনামণি",
+        "meaning": "আদরের ছোট্ট শিশু",
+        "marks": 1
+      },
+      {
+        "id": "ppb-wm19",
+        "chapterId": "pp-b-u5",
+        "lessonId": "pp-b-l18",
+        "word": "কুঁড়ো",
+        "meaning": "ধানের চালের মিহি গুঁড়া",
+        "marks": 1
+      },
+      {
+        "id": "ppb-wm20",
+        "chapterId": "pp-b-u5",
+        "lessonId": "pp-b-l18",
+        "word": "গাই",
+        "meaning": "দুধ দেওয়া গরু",
+        "marks": 1
+      }
+    ],
+    "rearrange": [
+      {
+        "id": "ppb-rr1",
+        "chapterId": "pp-b-u1",
+        "lessonId": "pp-b-l1",
+        "jumbled": "অপরাজিতা / নীল / ফুল / রঙের",
+        "correct": "অপরাজিতা নীল রঙের ফুল।",
+        "marks": 2
+      },
+      {
+        "id": "ppb-rr2",
+        "chapterId": "pp-b-u1",
+        "lessonId": "pp-b-l2",
+        "jumbled": "রাজা / ইলিশ / মাছের / হলো",
+        "correct": "ইলিশ হলো মাছের রাজা।",
+        "marks": 2
+      },
+      {
+        "id": "ppb-rr3",
+        "chapterId": "pp-b-u1",
+        "lessonId": "pp-b-l4",
+        "jumbled": "উঠেছে / সুর / একতারাতে",
+        "correct": "একতারাতে সুর উঠেছে।",
+        "marks": 2
+      },
+      {
+        "id": "ppb-rr4",
+        "chapterId": "pp-b-u2",
+        "lessonId": "pp-b-l8",
+        "jumbled": "জাতীয় / দোয়েল / পাখি / আমাদের",
+        "correct": "দোয়েল আমাদের জাতীয় পাখি।",
+        "marks": 2
+      },
+      {
+        "id": "ppb-rr5",
+        "chapterId": "pp-b-u2",
+        "lessonId": "pp-b-l10",
+        "jumbled": "জাতীয় / শাপলা / আমাদের / ফুল",
+        "correct": "শাপলা আমাদের জাতীয় ফুল।",
+        "marks": 2
+      },
+      {
+        "id": "ppb-rr6",
+        "chapterId": "pp-b-u3",
+        "lessonId": "pp-b-l11",
+        "jumbled": "দাগ / দিয়ে / টানি / পেন্সিল",
+        "correct": "পেন্সিল দিয়ে দাগ টানি।",
+        "marks": 2
+      },
+      {
+        "id": "ppb-rr7",
+        "chapterId": "pp-b-u3",
+        "lessonId": "pp-b-l12",
+        "jumbled": "আঁকি / মিলিয়ে / ছবি / বিন্দু",
+        "correct": "বিন্দু মিলিয়ে ছবি আঁকি।",
+        "marks": 2
+      },
+      {
+        "id": "ppb-rr8",
+        "chapterId": "pp-b-u4",
+        "lessonId": "pp-b-l13",
+        "jumbled": "বন্ধু / হাঁস / মুরগি / ও",
+        "correct": "হাঁস ও মুরগি বন্ধু।",
+        "marks": 2
+      },
+      {
+        "id": "ppb-rr9",
+        "chapterId": "pp-b-u4",
+        "lessonId": "pp-b-l14",
+        "jumbled": "জন্মদিন / আজ / শুভ / তুলির",
+        "correct": "আজ তুলির শুভ জন্মদিন।",
+        "marks": 2
+      },
+      {
+        "id": "ppb-rr10",
+        "chapterId": "pp-b-u4",
+        "lessonId": "pp-b-l15",
+        "jumbled": "গুনব / সুখে / মোরা / মনের",
+        "correct": "মনের সুখে মোরা গুনব।",
+        "marks": 2
+      },
+      {
+        "id": "ppb-rr11",
+        "chapterId": "pp-b-u5",
+        "lessonId": "pp-b-l16",
+        "jumbled": "যাই / মামা / তাই / বাড়ি / তাই",
+        "correct": "তাই তাই মামা বাড়ি যাই।",
+        "marks": 2
+      },
+      {
+        "id": "ppb-rr12",
+        "chapterId": "pp-b-u5",
+        "lessonId": "pp-b-l17",
+        "jumbled": "ফুটেছে / উঠেছে / ফুল / চাঁদ",
+        "correct": "চাঁদ উঠেছে ফুল ফুটেছে।",
+        "marks": 2
       }
     ],
     "shortQuestions": [
       {
-        "id": "ppb-sq1",
-        "chapterId": "pp-b-u4",
-        "lessonId": "pp-b-l12",
-        "question": "⭐️⭐️⭐️ এখানে কয়টি তারা আছে? গুনে সংখ্যায় লেখো: [       ]",
-        "answer": "৩",
-        "marks": 2
-      },
-      {
-        "id": "ppb-sq2",
-        "chapterId": "pp-b-u4",
-        "lessonId": "pp-b-l12",
-        "question": "🍎🍎 এখানে কয়টি আপেল আছে? গুনে সংখ্যায় লেখো: [       ]",
-        "answer": "২",
-        "marks": 2
-      },
-      {
-        "id": "ppb-sq3",
-        "chapterId": "pp-b-u4",
-        "lessonId": "pp-b-l12",
-        "question": "🖐️ একটি হাতে কয়টি আঙুল আছে? গুনে সংখ্যায় লেখো: [       ]",
-        "answer": "৫",
-        "marks": 2
-      },
-      {
-        "id": "ppb-sq4",
+        "id": "ppb-s1",
         "chapterId": "pp-b-u1",
         "lessonId": "pp-b-l1",
-        "question": "🥭 আম ছবির প্রথম বর্ণটি পাশের ঘরে সুন্দর করে লেখো: [       ]",
-        "answer": "আ",
+        "question": "অ এবং আ দিয়ে ২টি করে শব্দ লেখো।",
+        "answer": "অ-অপরাজিতা, অজগর; আ-আম, আনারস।",
         "marks": 2
       },
       {
-        "id": "ppb-sq5",
+        "id": "ppb-s2",
+        "chapterId": "pp-b-u1",
+        "lessonId": "pp-b-l2",
+        "question": "ই এবং ঈ দিয়ে বইয়ের ২টি করে শব্দ বলো ও লেখো।",
+        "answer": "ই-ইট, ইলিশ; ঈ-ঈদ, ঈগল।",
+        "marks": 2
+      },
+      {
+        "id": "ppb-s3",
+        "chapterId": "pp-b-u1",
+        "lessonId": "pp-b-l3",
+        "question": "উ, ঊ এবং ঋ বর্ণ তিনটি দিয়ে ১টি করে শব্দ লেখো।",
+        "answer": "উ-উট, ঊ-ঊর্মি, ঋ-ঋতু।",
+        "marks": 2
+      },
+      {
+        "id": "ppb-s4",
+        "chapterId": "pp-b-u1",
+        "lessonId": "pp-b-l4",
+        "question": "এ, ঐ, ও, ঔ দিয়ে বইয়ে থাকা ৪টি শব্দ লেখো।",
+        "answer": "একতারা, ঐরাবত, ওল, ঔষধ।",
+        "marks": 2
+      },
+      {
+        "id": "ppb-s5",
+        "chapterId": "pp-b-u1",
+        "lessonId": "pp-b-l4",
+        "question": "সবগুলো স্বরবর্ণ ধারাবাহিকভাবে লেখো।",
+        "answer": "অ, আ, ই, ঈ, উ, ঊ, ঋ, এ, ঐ, ও, ঔ।",
+        "marks": 2
+      },
+      {
+        "id": "ppb-s6",
         "chapterId": "pp-b-u2",
         "lessonId": "pp-b-l5",
-        "question": "✏️ কলম ছবির প্রথম বর্ণটি পাশের ঘরে সুন্দর করে লেখো: [       ]",
-        "answer": "ক",
+        "question": "ক, খ, গ, ঘ, ঙ দিয়ে একটি করে শব্দ লেখো।",
+        "answer": "ক-কলা, খ-খাতা, গ-গম, ঘ-ঘর, ঙ-ব্যাঙ।",
         "marks": 2
       },
       {
-        "id": "ppb-sq6",
-        "chapterId": "pp-b-u1",
-        "lessonId": "pp-b-l1",
-        "question": "আমাদের জাতীয় পাখির নাম কী? [               ]",
-        "answer": "দোয়েল",
-        "marks": 2
-      },
-      {
-        "id": "ppb-sq7",
-        "chapterId": "pp-b-u1",
-        "lessonId": "pp-b-l1",
-        "question": "আমাদের জাতীয় ফুলের নাম কী? [               ]",
-        "answer": "শাপলা",
-        "marks": 2
-      },
-      {
-        "id": "ppb-sq8",
-        "chapterId": "pp-b-u3",
-        "lessonId": "pp-b-l11",
-        "question": "পেন্সিল দিয়ে বিন্দুগুলো মিলিয়ে একটি সোজা রেখা টানো: .  .  .  .  .",
-        "answer": "সোজা রেখা অঙ্কন",
-        "marks": 2
-      },
-      {
-        "id": "ppb-sq9",
-        "chapterId": "pp-b-u3",
-        "lessonId": "pp-b-l11",
-        "question": "পেন্সিল দিয়ে বিন্দুগুলো মিলিয়ে একটি গোল বৃত্ত (○) আঁকো: .  .  .  .",
-        "answer": "বৃত্ত অঙ্কন",
-        "marks": 2
-      },
-      {
-        "id": "ppb-sq10",
-        "chapterId": "pp-b-u1",
-        "lessonId": "pp-b-l1",
-        "question": "তোমার নিজের পুরো নাম পরিষ্কার করে বলো বা লেখো: [               ]",
-        "answer": "শিক্ষার্থীর নাম",
-        "marks": 2
-      },
-      {
-        "id": "ppb-top-s1",
-        "chapterId": "pp-b-u1",
-        "lessonId": "pp-b-u1-l1",
-        "question": "অধ্যায় 1 থেকে শেখা ২টি শব্দ বলো।",
-        "answer": "অজগর ও আম (বা কলম ও ইলিশ)।",
-        "marks": 2
-      },
-      {
-        "id": "ppb-top-s2",
+        "id": "ppb-s7",
         "chapterId": "pp-b-u2",
-        "lessonId": "pp-b-u2-l1",
-        "question": "অধ্যায় 2 থেকে শেখা ২টি শব্দ বলো।",
-        "answer": "অজগর ও আম (বা কলম ও ইলিশ)।",
+        "lessonId": "pp-b-l6",
+        "question": "চ, ছ, জ, ঝ, ঞ — এই ৫টি বর্ণ ধারাবাহিকভাবে লেখো।",
+        "answer": "চ, ছ, জ, ঝ, ঞ।",
         "marks": 2
       },
       {
-        "id": "ppb-top-s3",
+        "id": "ppb-s8",
+        "chapterId": "pp-b-u2",
+        "lessonId": "pp-b-l7",
+        "question": "ট, ঠ, ড, ঢ, ণ দিয়ে বইয়ের শব্দগুলো লেখো।",
+        "answer": "ট-টুপি, ঠ-ঠোঁট, ড-ডাব, ঢ-ঢাক, ণ-হরিণ।",
+        "marks": 2
+      },
+      {
+        "id": "ppb-s9",
+        "chapterId": "pp-b-u2",
+        "lessonId": "pp-b-l9",
+        "question": "প, ফ, ব, ভ, ম দিয়ে একটি করে শব্দ লেখো।",
+        "answer": "প-পাতা, ফ-ফুল, ব-বই, ভ-ভাত, ম-মাছ।",
+        "marks": 2
+      },
+      {
+        "id": "ppb-s10",
+        "chapterId": "pp-b-u2",
+        "lessonId": "pp-b-l10",
+        "question": "য থেকে হ পর্যন্ত বর্ণগুলো থেকে ৫টি বর্ণ ও তাদের শব্দ লেখো।",
+        "answer": "য-যব, র-রাজহাঁস, ল-লাটিম, শ-শাপলা, হ-হাতি।",
+        "marks": 2
+      },
+      {
+        "id": "ppb-s11",
         "chapterId": "pp-b-u3",
-        "lessonId": "pp-b-u3-l1",
-        "question": "অধ্যায় 3 থেকে শেখা ২টি শব্দ বলো।",
-        "answer": "অজগর ও আম (বা কলম ও ইলিশ)।",
+        "lessonId": "pp-b-l11",
+        "question": "পেন্সিল দিয়ে প্রথমে আমরা কী ধরনের রেখা টানা শিখি?",
+        "answer": "উপর-নিচ, আড়াআড়ি, ঢেউ ও বাঁকা রেখা টানা শিখি।",
         "marks": 2
       },
       {
-        "id": "ppb-top-s4",
+        "id": "ppb-s12",
+        "chapterId": "pp-b-u3",
+        "lessonId": "pp-b-l11",
+        "question": "‘এসো আঁকিবুঁকি করি’ বইয়ের পৃষ্ঠায় কী কী ছবি বিন্দু মিলিয়ে আঁকতে দেওয়া হয়?",
+        "answer": "পাতা, ফুল, মাছ, বল ও ঘরের মতো পরিচিত ছবি।",
+        "marks": 2
+      },
+      {
+        "id": "ppb-s13",
+        "chapterId": "pp-b-u3",
+        "lessonId": "pp-b-l12",
+        "question": "ছবি দেখে বলো: আম, ইলিশ ও কলস — শব্দগুলোর প্রথম বর্ণ কী?",
+        "answer": "আ, ই এবং ক।",
+        "marks": 2
+      },
+      {
+        "id": "ppb-s14",
+        "chapterId": "pp-b-u3",
+        "lessonId": "pp-b-l12",
+        "question": "বিন্দু মিলিয়ে লিখলে হাতের লেখার কী উপকার হয়?",
+        "answer": "বর্ণের আকার ও লাইনের ভেতর পরিষ্কারভাবে লেখা শেখা যায়।",
+        "marks": 2
+      },
+      {
+        "id": "ppb-s15",
+        "chapterId": "pp-b-u3",
+        "lessonId": "pp-b-l12",
+        "question": "‘ট  ট  ঢ  ট’ এবং ‘য  য  য  ষ’ সারিতে আলাদা বর্ণ কোন দুটি?",
+        "answer": "‘ঢ’ এবং ‘ষ’।",
+        "marks": 2
+      },
+      {
+        "id": "ppb-s16",
         "chapterId": "pp-b-u4",
-        "lessonId": "pp-b-u4-l1",
-        "question": "অধ্যায় 4 থেকে শেখা ২টি শব্দ বলো।",
-        "answer": "অজগর ও আম (বা কলম ও ইলিশ)।",
+        "lessonId": "pp-b-l13",
+        "question": "‘হাঁস ও মুরগি’ ছবিতে গল্প থেকে আমরা কী শিখি?",
+        "answer": "সবাই মিলেমিশে বন্ধুত্ব নিয়ে চলতে হয়।",
         "marks": 2
       },
       {
-        "id": "ppb-top-s5",
-        "chapterId": "pp-b-u5",
-        "lessonId": "pp-b-u5-l1",
-        "question": "অধ্যায় 5 থেকে শেখা ২টি শব্দ বলো।",
-        "answer": "অজগর ও আম (বা কলম ও ইলিশ)।",
+        "id": "ppb-s17",
+        "chapterId": "pp-b-u4",
+        "lessonId": "pp-b-l14",
+        "question": "‘তুলির জন্মদিন’ গল্পে ঘুম ভাঙতেই কে প্রথমে তুলিকে শুভ জন্মদিন জানিয়েছিল?",
+        "answer": "তুলির বাবা-মা আদর করে বলেছিল, শুভ জন্মদিন।",
         "marks": 2
+      },
+      {
+        "id": "ppb-s18",
+        "chapterId": "pp-b-u4",
+        "lessonId": "pp-b-l14",
+        "question": "‘ইঁদুর ছানার লেজ’ ছবিতে গল্পে ইঁদুর ছানারা বিপদ থেকে কীভাবে বাঁচল?",
+        "answer": "বুদ্ধি খাটিয়ে ও দলবদ্ধভাবে কাজ করে ইঁদুর ছানারা বাঁচল।",
+        "marks": 2
+      },
+      {
+        "id": "ppb-s19",
+        "chapterId": "pp-b-u4",
+        "lessonId": "pp-b-l15",
+        "question": "১ থেকে ১০ পর্যন্ত সংখ্যাগুলো বাংলা অঙ্কে লেখো।",
+        "answer": "১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০।",
+        "marks": 2
+      },
+      {
+        "id": "ppb-s20",
+        "chapterId": "pp-b-u4",
+        "lessonId": "pp-b-l15",
+        "question": "‘সংখ্যার ছড়া’য় পাঁচের পর থেকে নয় পর্যন্ত কী বলা হয়েছে?",
+        "answer": "পাঁচ এর পরে ছয়, আর ছয় এর পরে সাত, গুনব আট গুনব নয়, ধরে হাতে হাত।",
+        "marks": 2
+      },
+      {
+        "id": "ppb-s21",
+        "chapterId": "pp-b-u5",
+        "lessonId": "pp-b-l16",
+        "question": "‘তাই তাই তাই’ ছড়াটি সম্পূর্ণ বলো ও লেখো।",
+        "answer": "তাই তাই তাই, / মামা বাড়ি যাই / মামি দিলো দুধ ভাত / পেট ভরে খাই।",
+        "marks": 2
+      },
+      {
+        "id": "ppb-s22",
+        "chapterId": "pp-b-u5",
+        "lessonId": "pp-b-l17",
+        "question": "‘চাঁদ উঠেছে, ফুল ফুটেছে’ ছড়ায় কার বিয়ের কথা বলা হয়েছে?",
+        "answer": "সোনামণির বিয়ের কথা বলা হয়েছে।",
+        "marks": 2
+      },
+      {
+        "id": "ppb-s23",
+        "chapterId": "pp-b-u5",
+        "lessonId": "pp-b-l18",
+        "question": "‘হাটিমা টিম টিম’ ছড়া গানের প্রথম ৪ লাইন লেখো।",
+        "answer": "হাটিমা টিম টিম / তারা মাঠে পাড়ে ডিম / তাদের খাড়া দুটো শিং / তারা হাটিমা টিম টিম।",
+        "marks": 2
+      },
+      {
+        "id": "ppb-s24",
+        "chapterId": "pp-b-u5",
+        "lessonId": "pp-b-l18",
+        "question": "‘নখ কাটি চুল ছাঁটি’ ছড়ায় আমাদের কী করার কথা বলা হয়েছে?",
+        "answer": "নিয়মিত নখ কেটে, চুল ছেঁটে, গোসল করে, দাঁত মেজে পরিষ্কার-পরিপাটি থাকতে বলা হয়েছে।",
+        "marks": 2
+      },
+      {
+        "id": "ppb-s25",
+        "chapterId": "pp-b-u5",
+        "lessonId": "pp-b-l19",
+        "question": "‘লক্ষ তারা ভাই বোনেরা’ ছড়ায় তারারা আকাশে কী করে?",
+        "answer": "মিটিমিটি হাসে এবং ঝগড়াঝাঁটি না করে কেবল ভালোবাসে।",
+        "marks": 2
+      }
+    ],
+    "broadQuestions": [
+      {
+        "id": "ppb-b1",
+        "chapterId": "pp-b-u1",
+        "lessonId": "pp-b-l4",
+        "question": "অ থেকে ঔ পর্যন্ত ১১টি স্বরবর্ণ ধারাবাহিকভাবে লেখো এবং প্রতিটি বর্ণ দিয়ে বইয়ের একটি করে শব্দ লেখো।",
+        "answer": "অ (অপরাজিতা), আ (আম), ই (ইলিশ), ঈ (ঈদ), উ (উট), ঊ (ঊর্মি), ঋ (ঋতু), এ (একতারা), ঐ (ঐরাবত), ও (ওল), ঔ (ঔষধ)।",
+        "marks": 5
+      },
+      {
+        "id": "ppb-b2",
+        "chapterId": "pp-b-u2",
+        "lessonId": "pp-b-l5",
+        "question": "ক থেকে ঞ পর্যন্ত প্রথম ১০টি ব্যঞ্জনবর্ণ ধারাবাহিকভাবে লেখো এবং প্রতিটি দিয়ে একটি করে পরিচিত শব্দ লেখো।",
+        "answer": "ক (কলা), খ (খাতা), গ (গম), ঘ (ঘড়ি), ঙ (ব্যাঙ), চ (চশমা), ছ (ছাতা), জ (জগ), ঝ (ঝুড়ি), ঞ (মিঞা)।",
+        "marks": 5
+      },
+      {
+        "id": "ppb-b3",
+        "chapterId": "pp-b-u2",
+        "lessonId": "pp-b-l9",
+        "question": "ট থেকে ম পর্যন্ত ব্যঞ্জনবর্ণগুলোর মধ্য থেকে ১০টি বর্ণ ও একটি করে শব্দ লেখো।",
+        "answer": "ট (টুপি), ঠ (ঠোঁট), ড (ডাব), ঢ (ঢাক), ণ (হরিণ), ত (তবলা), থ (থালা), দ (দোয়েল), প (পাতা), ম (মাছ)।",
+        "marks": 5
+      },
+      {
+        "id": "ppb-b4",
+        "chapterId": "pp-b-u3",
+        "lessonId": "pp-b-l11",
+        "question": "ডট মিলিয়ে ছবি আঁকার নিয়ম লেখো এবং আম ও জাতীয় পতাকা আঁকার পর কোন কোন রঙ করতে হয় তা লেখো।",
+        "answer": "প্রথমে পেন্সিল দিয়ে বিন্দুগুলো ধীরে ধীরে মিলিয়ে সম্পূর্ণ আকৃতি তৈরি করতে হয়। এরপর আমের ছবিতে হলুদ ও সবুজ রঙ এবং জাতীয় পতাকায় গাঢ় সবুজ জমিনের মাঝখানে লাল বৃত্ত রঙ করতে হয়।",
+        "marks": 5
+      },
+      {
+        "id": "ppb-b5",
+        "chapterId": "pp-b-u3",
+        "lessonId": "pp-b-l12",
+        "question": "ছবির প্রথম বর্ণ বের করে লেখো: (ক) অজগর  (খ) ঈগল  (গ) খরগোশ  (ঘ) ডাব  (ঙ) ময়না।",
+        "answer": "(ক) অ  (খ) ঈ  (গ) খ  (ঘ) ড  (ঙ) ম।",
+        "marks": 5
+      },
+      {
+        "id": "ppb-b6",
+        "chapterId": "pp-b-u4",
+        "lessonId": "pp-b-l13",
+        "question": "‘হাঁস ও মুরগি’ ছবিতে গল্পের ঘটনাটি নিজের ভাষায় ৫টি বাক্যে সাজিয়ে বলো ও লেখো।",
+        "answer": "১. মা হাঁস ও মা মুরগি ছানাদের নিয়ে একসাথে চলাফেরা করত। ২. তারা ছিল খুব ভালো বন্ধু। ৩. হাঁস তার ছানাদের নিয়ে পুকুরের পানিতে সাঁতার কাটত। ৪. মা মুরগি তার ছানাদের নিয়ে পাড়ে বসে তা দেখত। ৫. তারা সবসময় মিলেমিশে খেলা করত।",
+        "marks": 5
+      },
+      {
+        "id": "ppb-b7",
+        "chapterId": "pp-b-u4",
+        "lessonId": "pp-b-l15",
+        "question": "‘সংখ্যার ছড়া’টি মুখস্থ লেখো (প্রথম ৬ লাইন) এবং ১ থেকে ১০ পর্যন্ত সংখ্যাগুলো অঙ্কে লেখো।",
+        "answer": "এক এর পরে দুই / আর দুই এর পরে তিন, / মনের সুখে গুনব মোরা / নাচব তা ধিন ধিন। / তিন এর পরে চার / আর চার এর পরে পাঁচ। সংখ্যা: ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০।",
+        "marks": 5
+      },
+      {
+        "id": "ppb-b8",
+        "chapterId": "pp-b-u5",
+        "lessonId": "pp-b-l16",
+        "question": "‘তাই তাই তাই’ অথবা ‘বাকবাকুম পায়রা’ ছড়াটি সম্পূর্ণ লেখো।",
+        "answer": "বাকবাকুম পায়রা / মাথায় দিয়ে টায়রা / বউ সাজবে কাল কি? / চড়বে সোনার পালকি।",
+        "marks": 5
+      },
+      {
+        "id": "ppb-b9",
+        "chapterId": "pp-b-u5",
+        "lessonId": "pp-b-l17",
+        "question": "‘খোকন খোকন ডাক পাড়ি’ ছড়ায় মা খোকনকে কী বলে ডাকেন এবং খোকন ঘরে না এলে কে দুধ মাখা ভাত খাবে?",
+        "answer": "মা খোকনকে ‘খোকন খোকন ডাক পাড়ি, খোকন মোদের কার বাড়ি? আয়রে খোকন ঘরে আয়’ বলে ডাকেন। খোকন ঘরে না এলে দুধ মাখা ভাত কাকে খাবে।",
+        "marks": 5
+      },
+      {
+        "id": "ppb-b10",
+        "chapterId": "pp-b-u5",
+        "lessonId": "pp-b-l18",
+        "question": "‘আয় আয় চাঁদ মামা’ গানের প্রথম ৬ লাইন লেখো।",
+        "answer": "আয় আয় চাঁদ মামা / টিপ দিয়ে যা। / চাঁদের কপালে চাঁদ / টিপ দিয়ে যা। / ধান ভানলে কুঁড়ো দেবো, / মাছ কাটলে মুড়ো দেবো,",
+        "marks": 5
       }
     ],
     "poemCompletion": [
       {
-        "id": "ppb-p1",
-        "chapterId": "pp-b-u5",
-        "lessonId": "pp-b-l14",
-        "title": "আতা গাছে তোতা পাখি",
-        "prompt": "আতা গাছে তোতা পাখি ছড়াটি মুখস্থ আবৃত্তি করো",
-        "lines": [
-          "আতা গাছে তোতা পাখি,",
-          "ডালিম গাছে মৌ,",
-          "এত ডাকি তবু কথা",
-          "কও না কেন বউ?"
-        ],
-        "marks": 5
-      },
-      {
-        "id": "ppb-p2",
-        "chapterId": "pp-b-u5",
-        "lessonId": "pp-b-l15",
-        "title": "ইতল বিতল",
-        "prompt": "ইতল বিতল ছড়াটি মুখস্থ আবৃত্তি করো",
-        "lines": [
-          "ইতল বিতল গাছের পাতা,",
-          "গাছের তলায় ব্যাঙের ছাতা।",
-          "বৃষ্টি পড়ে ভাঙে ছাতা,",
-          "ডুবে গেল ব্যাঙের মাথা।"
-        ],
-        "marks": 5
-      },
-      {
-        "id": "ppb-p3",
+        "id": "ppb-pc1",
         "chapterId": "pp-b-u5",
         "lessonId": "pp-b-l16",
-        "title": "চাঁদ উঠেছে ফুল ফুটেছে",
-        "prompt": "চাঁদ উঠেছে ফুল ফুটেছে ছড়াটি বলো",
+        "title": "বাকবাকুম পায়রা",
+        "poet": "প্রচলিত শিশুতোষ ছড়া (প্রাক-প্রাথমিক সহায়িকা)",
+        "prompt": "‘বাকবাকুম পায়রা’ ছড়াটির সম্পূর্ণ ৪ লাইন লেখো:",
         "lines": [
-          "চাঁদ উঠেছে ফুল ফুটেছে,",
+          "বাকবাকুম পায়রা",
+          "মাথায় দিয়ে টায়রা",
+          "বউ সাজবে কাল কি?",
+          "চড়বে সোনার পালকি।"
+        ],
+        "marks": 5
+      },
+      {
+        "id": "ppb-pc2",
+        "chapterId": "pp-b-u5",
+        "lessonId": "pp-b-l17",
+        "title": "চাঁদ উঠেছে ফুল ফুটেছে",
+        "poet": "প্রচলিত শিশুতোষ ছড়া (প্রাক-প্রাথমিক সহায়িকা)",
+        "prompt": "‘চাঁদ উঠেছে ফুল ফুটেছে’ ছড়াটির সম্পূর্ণ ৪ লাইন লেখো:",
+        "lines": [
+          "চাঁদ উঠেছে, ফুল ফুটেছে",
           "কদম তলায় কে?",
-          "হাতি নাচছে ঘোড়া নাচছে,",
+          "হাতি নাচছে ঘোড়া নাচছে",
           "সোনামণির বে।"
         ],
         "marks": 5
       },
       {
-        "id": "ppb-p4",
+        "id": "ppb-pc3",
         "chapterId": "pp-b-u5",
         "lessonId": "pp-b-l17",
         "title": "খোকন খোকন ডাক পাড়ি",
-        "prompt": "খোকন খোকন ডাক পাড়ি ছড়াটি বলো",
+        "poet": "প্রচলিত শিশুতোষ ছড়া (প্রাক-প্রাথমিক সহায়িকা)",
+        "prompt": "‘খোকন খোকন ডাক পাড়ি’ ছড়াটির সম্পূর্ণ ৪ লাইন লেখো:",
         "lines": [
-          "খোকন খোকন ডাক পাড়ি,",
-          "খোকন মোদের কার?",
-          "আয় রে খোকন ঘরে আয়,",
-          "দুধ-মাখা ভাত কাকে খায়।"
+          "খোকন খোকন ডাক পাড়ি",
+          "খোকন মোদের কার বাড়ি?",
+          "আয়রে খোকন ঘরে আয়,",
+          "দুধ মাখা ভাত কাকে খায়।"
         ],
         "marks": 5
-      }
-    ],
-    "broadQuestions": [
-      {
-        "id": "ppb-bq1",
-        "chapterId": "pp-b-u3",
-        "lessonId": "pp-b-l11",
-        "question": "পেন্সিল দিয়ে বিন্দুগুলো (Dots) মিলিয়ে একটি সুন্দর পাকা আমের ছবি আঁকো এবং তাতে হলুদ রঙ করো।",
-        "answer": "আমের ছবি অঙ্কন ও রঙ সম্পন্ন।",
-        "marks": 5
       },
       {
-        "id": "ppb-bq2",
-        "chapterId": "pp-b-u3",
-        "lessonId": "pp-b-l11",
-        "question": "পেন্সিল দিয়ে ১টি গোল বৃত্ত (○), ১টি তিনকোনা (△) এবং ১টি চারকোনা (▢) আকৃতি আঁকো।",
-        "answer": "আকৃতিসমূহ অঙ্কন সম্পন্ন।",
-        "marks": 5
-      },
-      {
-        "id": "ppb-bq3",
-        "chapterId": "pp-b-u4",
-        "lessonId": "pp-b-l12",
-        "question": "পেন্সিল দিয়ে ১ থেকে ৫ পর্যন্ত সংখ্যাগুলো ডট মিলিয়ে সুন্দর করে ট্রেস (Trace) করো: ১, ২, ৩, ৪, ৫।",
-        "answer": "১-৫ সংখ্যা ট্রেসিং সম্পন্ন।",
-        "marks": 5
-      },
-      {
-        "id": "ppb-bq4",
-        "chapterId": "pp-b-u1",
-        "lessonId": "pp-b-l1",
-        "question": "আমাদের জাতীয় ফুল শাপলার ছবি এঁকে সুন্দর করে রঙ করো।",
-        "answer": "শাপলা ফুল অঙ্কন সম্পন্ন।",
-        "marks": 5
-      },
-      {
-        "id": "ppb-top-b1",
-        "chapterId": "pp-b-u1",
-        "lessonId": "pp-b-u1-l1",
-        "question": "অধ্যায় 1-এর বর্ণগুলো ছবি মিলিয়ে পড়ে খাতায় ৩বার লেখো।",
-        "answer": "শিশুরা ডট ট্রেসিং অনুসরণ করে সুন্দরভাবে বর্ণগুলো লিখবে।",
-        "marks": 5
-      },
-      {
-        "id": "ppb-top-b2",
-        "chapterId": "pp-b-u2",
-        "lessonId": "pp-b-u2-l1",
-        "question": "অধ্যায় 2-এর বর্ণগুলো ছবি মিলিয়ে পড়ে খাতায় ৩বার লেখো।",
-        "answer": "শিশুরা ডট ট্রেসিং অনুসরণ করে সুন্দরভাবে বর্ণগুলো লিখবে।",
-        "marks": 5
-      },
-      {
-        "id": "ppb-top-b3",
-        "chapterId": "pp-b-u3",
-        "lessonId": "pp-b-u3-l1",
-        "question": "অধ্যায় 3-এর বর্ণগুলো ছবি মিলিয়ে পড়ে খাতায় ৩বার লেখো।",
-        "answer": "শিশুরা ডট ট্রেসিং অনুসরণ করে সুন্দরভাবে বর্ণগুলো লিখবে।",
-        "marks": 5
-      },
-      {
-        "id": "ppb-top-b4",
-        "chapterId": "pp-b-u4",
-        "lessonId": "pp-b-u4-l1",
-        "question": "অধ্যায় 4-এর বর্ণগুলো ছবি মিলিয়ে পড়ে খাতায় ৩বার লেখো।",
-        "answer": "শিশুরা ডট ট্রেসিং অনুসরণ করে সুন্দরভাবে বর্ণগুলো লিখবে।",
-        "marks": 5
-      },
-      {
-        "id": "ppb-top-b5",
+        "id": "ppb-pc4",
         "chapterId": "pp-b-u5",
-        "lessonId": "pp-b-u5-l1",
-        "question": "অধ্যায় 5-এর বর্ণগুলো ছবি মিলিয়ে পড়ে খাতায় ৩বার লেখো।",
-        "answer": "শিশুরা ডট ট্রেসিং অনুসরণ করে সুন্দরভাবে বর্ণগুলো লিখবে।",
+        "lessonId": "pp-b-l18",
+        "title": "হাটিমা টিম টিম",
+        "poet": "প্রচলিত শিশুতোষ গান (প্রাক-প্রাথমিক সহায়িকা)",
+        "prompt": "‘হাটিমা টিম টিম’ ছড়া গানটির সম্পূর্ণ ৪ লাইন লেখো:",
+        "lines": [
+          "হাটিমা টিম টিম",
+          "তারা মাঠে পাড়ে ডিম",
+          "তাদের খাড়া দুটো শিং",
+          "তারা হাটিমা টিম টিম।"
+        ],
         "marks": 5
-      }
-    ],
-    "trueFalse": [
+      },
       {
-        "id": "ppb-top-tf1",
-        "chapterId": "pp-b-u1",
-        "lessonId": "pp-b-u1-l1",
-        "statement": "ডট যুক্ত করে বর্ণ লেখা হাতের লেখা সুন্দর করে।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
+        "id": "ppb-pc5",
+        "chapterId": "pp-b-u5",
+        "lessonId": "pp-b-l19",
+        "title": "স্বরবর্ণের ছড়া",
+        "poet": "আমার বই (প্রাক-প্রাথমিক)",
+        "prompt": "‘স্বরবর্ণের ছড়া’র প্রথম ৬ লাইন লেখো:",
+        "lines": [
+          "অশোক ফোটে ডালে ডালে",
+          "আম গাছে পাতা দোলে।",
+          "ইলিশ হলো মাছের রাজা",
+          "ঈদ এসেছে হবে মজা।",
+          "উট চলেছে হেলেদুলে",
+          "ঊর্মি দেখো সাগর কূলে।"
+        ],
+        "marks": 5
       }
     ]
   },
@@ -143878,10 +144388,14 @@ export function buildRichExamFromPool(
 
     // 1. If specific lessons are selected, give priority to questions from those lessons
     if (validLessonIds.length > 0) {
-      const filteredByLesson = items.filter(item =>
-        (item.lessonId && validLessonIds.includes(item.lessonId)) ||
-        (item.chapterId && matchesId(item.chapterId, validLessonIds))
-      );
+      const filteredByLesson = items.filter(item => {
+        if (item.lessonId) {
+          return validLessonIds.includes(item.lessonId);
+        }
+        // Without an item-level lessonId, fall back only to explicitly selected chapters
+        // so sequential chapter IDs (e.g. "-u2", "-u4") never collide with lesson IDs ("-l2", "-l4").
+        return validChapterIds.length > 0 ? matchesId(item.chapterId, validChapterIds) : false;
+      });
       if (filteredByLesson.length > 0) return filteredByLesson;
       if (validChapterIds.length > 0) {
         return items.filter(item => matchesId(item.chapterId, validChapterIds));
