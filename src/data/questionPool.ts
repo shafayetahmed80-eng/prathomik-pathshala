@@ -4158,346 +4158,178 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
   "pre-primary-english": {
     "mcq": [
       {
-        "id": "pp-e-m1",
+        "id": "ppe-m1",
         "chapterId": "pp-eng-u1",
         "lessonId": "pp-eng-l1",
-        "question": "সোজা রেখা (Standing Line) কেমন হয়?",
+        "question": "What do we use to draw standing and sleeping lines on dotted pages?",
         "options": [
-          "| (সোজা খাড়া রেখা)",
-          "— (শোয়ানো রেখা)",
-          "○ (গোল বৃত্ত)",
-          "△ (তিনকোনা)"
+          "Pencil",
+          "Spoon",
+          "Leaf",
+          "Shoe"
         ],
-        "answer": "| (সোজা খাড়া রেখা)",
+        "answer": "Pencil",
         "marks": 1
       },
       {
-        "id": "pp-e-m2",
+        "id": "ppe-m2",
         "chapterId": "pp-eng-u1",
-        "lessonId": "pp-eng-l1",
-        "question": "শোয়ানো রেখা (Sleeping Line) কেমন হয়?",
+        "lessonId": "pp-eng-l2",
+        "question": "Which line goes up and down like small hills?",
         "options": [
-          "— (শোয়ানো রেখা)",
-          "| (খাড়া রেখা)",
-          "○ (গোল)",
-          "∿ (ঢেউ)"
+          "Zigzag line",
+          "Flat dot",
+          "Blank page",
+          "None"
         ],
-        "answer": "— (শোয়ানো রেখা)",
+        "answer": "Zigzag line",
         "marks": 1
       },
       {
-        "id": "pp-e-m3",
-        "chapterId": "pp-eng-u1",
-        "lessonId": "pp-eng-l3",
-        "question": "চাঁদের পূর্ণ রূপ বা থালার আকৃতি কেমন?",
-        "options": [
-          "○ Circle (গোল)",
-          "▢ Square (চারকোনা)",
-          "△ Triangle (তিনকোনা)",
-          "Rectangle (লম্বাটে)"
-        ],
-        "answer": "○ Circle (গোল)",
-        "marks": 1
-      },
-      {
-        "id": "pp-e-m4",
+        "id": "ppe-m3",
         "chapterId": "pp-eng-u1",
         "lessonId": "pp-eng-l3",
-        "question": "শিঙাড়া বা সমোচার আকৃতি কেমন?",
+        "question": "Tracing a round curve helps us draw which shape?",
         "options": [
-          "△ Triangle (তিনকোনা)",
-          "○ Circle (গোল)",
-          "▢ Square (চারকোনা)",
-          "Star (তারা)"
+          "Circle",
+          "Square",
+          "Triangle",
+          "Box"
         ],
-        "answer": "△ Triangle (তিনকোনা)",
+        "answer": "Circle",
         "marks": 1
       },
       {
-        "id": "pp-e-m5",
+        "id": "ppe-m4",
         "chapterId": "pp-eng-u2",
         "lessonId": "pp-eng-l4",
-        "question": "🍎 Look at the picture. What is the first letter? (ছবির প্রথম বর্ণ কোনটি?)",
+        "question": "What is the first letter of 'Ball'?",
         "options": [
-          "A",
           "B",
+          "A",
           "C",
           "D"
-        ],
-        "answer": "A",
-        "marks": 1
-      },
-      {
-        "id": "pp-e-m6",
-        "chapterId": "pp-eng-u2",
-        "lessonId": "pp-eng-l4",
-        "question": "⚽ What is the first letter of Ball? (Ball-এর প্রথম বর্ণ কোনটি?)",
-        "options": [
-          "B",
-          "D",
-          "P",
-          "T"
         ],
         "answer": "B",
         "marks": 1
       },
       {
-        "id": "pp-e-m7",
-        "chapterId": "pp-eng-u2",
-        "lessonId": "pp-eng-l4",
-        "question": "🐱 Which letter does 'Cat' start with? ('Cat' শব্দের প্রথম বর্ণ কোনটি?)",
-        "options": [
-          "C",
-          "G",
-          "O",
-          "K"
-        ],
-        "answer": "C",
-        "marks": 1
-      },
-      {
-        "id": "pp-e-m8",
+        "id": "ppe-m5",
         "chapterId": "pp-eng-u2",
         "lessonId": "pp-eng-l5",
-        "question": "🐶 What is the first letter of Dog? (Dog-এর প্রথম বর্ণ কোনটি?)",
+        "question": "Which word starts with the letter 'F'?",
         "options": [
-          "D",
-          "B",
-          "P",
-          "R"
+          "Fish",
+          "Egg",
+          "Dog",
+          "Girl"
         ],
-        "answer": "D",
+        "answer": "Fish",
         "marks": 1
       },
       {
-        "id": "pp-e-m9",
-        "chapterId": "pp-eng-u2",
-        "lessonId": "pp-eng-l5",
-        "question": "🥚 What is the first letter of Egg? (Egg-এর প্রথম বর্ণ কোনটি?)",
-        "options": [
-          "E",
-          "F",
-          "L",
-          "I"
-        ],
-        "answer": "E",
-        "marks": 1
-      },
-      {
-        "id": "pp-e-m10",
-        "chapterId": "pp-eng-u2",
-        "lessonId": "pp-eng-l5",
-        "question": "🐟 What is the first letter of Fish? (Fish-এর প্রথম বর্ণ কোনটি?)",
-        "options": [
-          "F",
-          "E",
-          "T",
-          "P"
-        ],
-        "answer": "F",
-        "marks": 1
-      },
-      {
-        "id": "pp-e-m11",
+        "id": "ppe-m6",
         "chapterId": "pp-eng-u2",
         "lessonId": "pp-eng-l6",
-        "question": "Capital letter 'A' এর Small letter কোনটি?",
+        "question": "What is the matching small letter for capital 'E'?",
         "options": [
+          "e",
           "a",
-          "b",
           "c",
-          "d"
+          "g"
         ],
-        "answer": "a",
+        "answer": "e",
         "marks": 1
       },
       {
-        "id": "pp-e-m12",
-        "chapterId": "pp-eng-u2",
-        "lessonId": "pp-eng-l6",
-        "question": "Capital letter 'B' এর Small letter কোনটি?",
-        "options": [
-          "b",
-          "d",
-          "p",
-          "q"
-        ],
-        "answer": "b",
-        "marks": 1
-      },
-      {
-        "id": "pp-e-m13",
+        "id": "ppe-m7",
         "chapterId": "pp-eng-u3",
         "lessonId": "pp-eng-l7",
-        "question": "🛖 'Hut' (কুঁড়েঘর) শব্দের প্রথম বর্ণ কোনটি?",
+        "question": "Which word begins with the letter 'J'?",
         "options": [
-          "H",
-          "A",
-          "M",
-          "N"
+          "Jug",
+          "Hut",
+          "Ice",
+          "Lion"
         ],
-        "answer": "H",
+        "answer": "Jug",
         "marks": 1
       },
       {
-        "id": "pp-e-m14",
-        "chapterId": "pp-eng-u3",
-        "lessonId": "pp-eng-l7",
-        "question": "🧊 'Ice' (বরফ) শব্দের প্রথম বর্ণ কোনটি?",
-        "options": [
-          "I",
-          "J",
-          "L",
-          "T"
-        ],
-        "answer": "I",
-        "marks": 1
-      },
-      {
-        "id": "pp-e-m15",
-        "chapterId": "pp-eng-u3",
-        "lessonId": "pp-eng-l7",
-        "question": "🫖 'Jug' (জগ) শব্দের প্রথম বর্ণ কোনটি?",
-        "options": [
-          "J",
-          "U",
-          "G",
-          "I"
-        ],
-        "answer": "J",
-        "marks": 1
-      },
-      {
-        "id": "pp-e-m16",
+        "id": "ppe-m8",
         "chapterId": "pp-eng-u3",
         "lessonId": "pp-eng-l8",
-        "question": "🪁 'Kite' (ঘুড়ি) শব্দের প্রথম বর্ণ কোনটি?",
+        "question": "What is the first letter of our national fruit 'Mango'?",
         "options": [
+          "M",
           "K",
-          "H",
           "L",
-          "R"
-        ],
-        "answer": "K",
-        "marks": 1
-      },
-      {
-        "id": "pp-e-m17",
-        "chapterId": "pp-eng-u3",
-        "lessonId": "pp-eng-l8",
-        "question": "🦁 'Lion' (সিংহ) শব্দের প্রথম বর্ণ কোনটি?",
-        "options": [
-          "L",
-          "I",
-          "O",
           "N"
-        ],
-        "answer": "L",
-        "marks": 1
-      },
-      {
-        "id": "pp-e-m18",
-        "chapterId": "pp-eng-u3",
-        "lessonId": "pp-eng-l8",
-        "question": "🥭 'Mango' (আম) শব্দের প্রথম বর্ণ কোনটি?",
-        "options": [
-          "M",
-          "W",
-          "N",
-          "V"
         ],
         "answer": "M",
         "marks": 1
       },
       {
-        "id": "pp-e-m19",
+        "id": "ppe-m9",
         "chapterId": "pp-eng-u3",
-        "lessonId": "pp-eng-l8",
-        "question": "🕸️ 'Net' (জাল) শব্দের প্রথম বর্ণ কোনটি?",
+        "lessonId": "pp-eng-l9",
+        "question": "What is the matching small letter for 'N'?",
         "options": [
-          "N",
-          "M",
-          "Z",
-          "H"
+          "n",
+          "m",
+          "h",
+          "k"
         ],
-        "answer": "N",
+        "answer": "n",
         "marks": 1
       },
       {
-        "id": "pp-e-m20",
+        "id": "ppe-m10",
         "chapterId": "pp-eng-u4",
         "lessonId": "pp-eng-l10",
-        "question": "🍊 'Orange' (কমলা) শব্দের প্রথম বর্ণ কোনটি?",
-        "options": [
-          "O",
-          "Q",
-          "C",
-          "D"
-        ],
-        "answer": "O",
-        "marks": 1
-      },
-      {
-        "id": "pp-e-m21",
-        "chapterId": "pp-eng-u4",
-        "lessonId": "pp-eng-l10",
-        "question": "✏️ 'Pen' (কলম) শব্দের প্রথম বর্ণ কোনটি?",
+        "question": "Which letter starts the word 'Pen'?",
         "options": [
           "P",
-          "B",
-          "R",
-          "D"
+          "O",
+          "Q",
+          "R"
         ],
         "answer": "P",
         "marks": 1
       },
       {
-        "id": "pp-e-m22",
+        "id": "ppe-m11",
         "chapterId": "pp-eng-u4",
         "lessonId": "pp-eng-l11",
-        "question": "🌹 'Rose' (গোলাপ) শব্দের প্রথম বর্ণ কোনটি?",
-        "options": [
-          "R",
-          "P",
-          "B",
-          "K"
-        ],
-        "answer": "R",
-        "marks": 1
-      },
-      {
-        "id": "pp-e-m23",
-        "chapterId": "pp-eng-u4",
-        "lessonId": "pp-eng-l11",
-        "question": "☀️ 'Sun' (সূর্য) শব্দের প্রথম বর্ণ কোনটি?",
-        "options": [
-          "S",
-          "C",
-          "Z",
-          "O"
-        ],
-        "answer": "S",
-        "marks": 1
-      },
-      {
-        "id": "pp-e-m24",
-        "chapterId": "pp-eng-u4",
-        "lessonId": "pp-eng-l11",
-        "question": "🐅 'Tiger' (বাঘ) শব্দের প্রথম বর্ণ কোনটি?",
+        "question": "The word 'Tiger' begins with which letter?",
         "options": [
           "T",
-          "I",
-          "G",
-          "R"
+          "S",
+          "R",
+          "O"
         ],
         "answer": "T",
         "marks": 1
       },
       {
-        "id": "pp-e-m25",
+        "id": "ppe-m12",
+        "chapterId": "pp-eng-u4",
+        "lessonId": "pp-eng-l12",
+        "question": "Which pair shows the correct capital and small letter?",
+        "options": [
+          "R - r",
+          "S - t",
+          "Q - p",
+          "O - a"
+        ],
+        "answer": "R - r",
+        "marks": 1
+      },
+      {
+        "id": "ppe-m13",
         "chapterId": "pp-eng-u5",
         "lessonId": "pp-eng-l13",
-        "question": "☂️ 'Umbrella' (ছাতা) শব্দের প্রথম বর্ণ কোনটি?",
+        "question": "We use an 'Umbrella' in the rain. Its first letter is ____.",
         "options": [
           "U",
           "V",
@@ -4508,969 +4340,937 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "marks": 1
       },
       {
-        "id": "pp-e-m26",
-        "chapterId": "pp-eng-u5",
-        "lessonId": "pp-eng-l13",
-        "question": "🚐 'Van' (ভ্যানগাড়ি) শব্দের প্রথম বর্ণ কোনটি?",
-        "options": [
-          "V",
-          "U",
-          "W",
-          "A"
-        ],
-        "answer": "V",
-        "marks": 1
-      },
-      {
-        "id": "pp-e-m27",
+        "id": "ppe-m14",
         "chapterId": "pp-eng-u5",
         "lessonId": "pp-eng-l14",
-        "question": "🦓 'Zebra' (জেব্রা) শব্দের প্রথম বর্ণ কোনটি?",
+        "question": "Which animal name begins with the last letter 'Z'?",
         "options": [
-          "Z",
-          "S",
-          "N",
-          "X"
+          "Zebra",
+          "Van",
+          "Yo-yo",
+          "Window"
         ],
-        "answer": "Z",
+        "answer": "Zebra",
         "marks": 1
       },
       {
-        "id": "pp-e-m28",
-        "chapterId": "pp-eng-u6",
-        "lessonId": "pp-eng-l16",
-        "question": "☀️ আকাশে সূর্য কয়টি? (How many Suns in the sky?)",
+        "id": "ppe-m15",
+        "chapterId": "pp-eng-u5",
+        "lessonId": "pp-eng-l15",
+        "question": "How many letters are there in the English alphabet from A to Z?",
         "options": [
-          "1",
-          "2",
-          "3",
-          "4"
+          "26",
+          "20",
+          "15",
+          "10"
         ],
-        "answer": "1",
+        "answer": "26",
         "marks": 1
       },
       {
-        "id": "pp-e-m29",
+        "id": "ppe-m16",
         "chapterId": "pp-eng-u6",
         "lessonId": "pp-eng-l16",
-        "question": "👁️👁️ আমাদের চোখ কয়টি? (How many eyes do we have?)",
+        "question": "Which word stands for the number 3?",
         "options": [
-          "2",
-          "1",
-          "3",
-          "4"
+          "Three",
+          "Two",
+          "Four",
+          "Five"
         ],
-        "answer": "2",
+        "answer": "Three",
         "marks": 1
       },
       {
-        "id": "pp-e-m30",
+        "id": "ppe-m17",
         "chapterId": "pp-eng-u6",
-        "lessonId": "pp-eng-l16",
-        "question": "⭐️⭐️⭐️ এখানে কয়টি তারা আছে? (Count the stars):",
+        "lessonId": "pp-eng-l17",
+        "question": "Which number comes right after 8?",
         "options": [
-          "3",
-          "2",
-          "4",
-          "5"
-        ],
-        "answer": "3",
-        "marks": 1
-      },
-      {
-        "id": "pp-e-m31",
-        "chapterId": "pp-eng-u6",
-        "lessonId": "pp-eng-l16",
-        "question": "🚗🚗🚗🚗 এখানে কয়টি গাড়ি আছে? (Count the cars):",
-        "options": [
-          "4",
-          "3",
-          "5",
-          "6"
-        ],
-        "answer": "4",
-        "marks": 1
-      },
-      {
-        "id": "pp-e-m32",
-        "chapterId": "pp-eng-u6",
-        "lessonId": "pp-eng-l16",
-        "question": "🖐️ একটি হাতে কয়টি আঙুল আছে? (Fingers on one hand):",
-        "options": [
-          "5",
-          "4",
+          "9",
+          "7",
           "6",
           "10"
         ],
-        "answer": "5",
+        "answer": "9",
         "marks": 1
       },
       {
-        "id": "pp-e-m33",
+        "id": "ppe-m18",
         "chapterId": "pp-eng-u6",
-        "lessonId": "pp-eng-l17",
-        "question": "Number 5 এর পরের সংখ্যা কোনটি? (What comes after 5?)",
-        "options": [
-          "6",
-          "4",
-          "7",
-          "8"
-        ],
-        "answer": "6",
-        "marks": 1
-      },
-      {
-        "id": "pp-e-m34",
-        "chapterId": "pp-eng-u6",
-        "lessonId": "pp-eng-l17",
-        "question": "Number 9 এর পরের সংখ্যা কোনটি? (What comes after 9?)",
+        "lessonId": "pp-eng-l18",
+        "question": "How many fingers do we have on both hands together?",
         "options": [
           "10",
+          "5",
           "8",
-          "7",
-          "11"
+          "6"
         ],
         "answer": "10",
         "marks": 1
       },
       {
-        "id": "pp-e-m35",
+        "id": "ppe-m19",
         "chapterId": "pp-eng-u7",
         "lessonId": "pp-eng-l19",
-        "question": "🔴 এই রঙটির ইংরেজি নাম কী?",
+        "question": "What color is the circle in the middle of our national flag?",
         "options": [
-          "Red (লাল)",
-          "Blue (নীল)",
-          "Green (সবুজ)",
-          "Yellow (হলুদ)"
+          "Red",
+          "Blue",
+          "Yellow",
+          "Black"
         ],
-        "answer": "Red (লাল)",
+        "answer": "Red",
         "marks": 1
       },
       {
-        "id": "pp-e-m36",
+        "id": "ppe-m20",
         "chapterId": "pp-eng-u7",
         "lessonId": "pp-eng-l19",
-        "question": "🟢 গাছের পাতার রঙ সাধারণত কেমন হয়?",
+        "question": "What is the usual color of fresh leaves on trees?",
         "options": [
-          "Green (সবুজ)",
-          "Red (লাল)",
-          "Blue (নীল)",
-          "Black (কালো)"
+          "Green",
+          "White",
+          "Blue",
+          "Pink"
         ],
-        "answer": "Green (সবুজ)",
+        "answer": "Green",
         "marks": 1
       },
       {
-        "id": "pp-e-m37",
+        "id": "ppe-m21",
         "chapterId": "pp-eng-u7",
-        "lessonId": "pp-eng-l19",
-        "question": "🔵 পরিষ্কার আকাশের রঙ কেমন?",
+        "lessonId": "pp-eng-l20",
+        "question": "How many sides does a Triangle have?",
         "options": [
-          "Blue (নীল)",
-          "Yellow (হলুদ)",
-          "Red (লাল)",
-          "White (সাদা)"
+          "3",
+          "4",
+          "2",
+          "1"
         ],
-        "answer": "Blue (নীল)",
+        "answer": "3",
         "marks": 1
       },
       {
-        "id": "pp-e-m38",
-        "chapterId": "pp-eng-u7",
-        "lessonId": "pp-eng-l19",
-        "question": "🍌 পাকা কলার রঙ কেমন?",
-        "options": [
-          "Yellow (হলুদ)",
-          "Blue (নীল)",
-          "Red (লাল)",
-          "Green (সবুজ)"
-        ],
-        "answer": "Yellow (হলুদ)",
-        "marks": 1
-      },
-      {
-        "id": "pp-e-m39",
+        "id": "ppe-m22",
         "chapterId": "pp-eng-u8",
         "lessonId": "pp-eng-l21",
-        "question": "কোন প্রাণী ‘মিউ মিউ’ (Meow) করে ডাকে?",
+        "question": "Which animal gives us milk?",
         "options": [
-          "Cat (বিড়াল)",
-          "Dog (কুকুর)",
-          "Cow (গরু)",
-          "Duck (হাঁস)"
+          "Cow",
+          "Fish",
+          "Bird",
+          "Ant"
         ],
-        "answer": "Cat (বিড়াল)",
+        "answer": "Cow",
         "marks": 1
       },
       {
-        "id": "pp-e-m40",
-        "chapterId": "pp-eng-u8",
-        "lessonId": "pp-eng-l21",
-        "question": "কোন প্রাণী পাহারা দেয় ও ‘ঘেউ ঘেউ’ (Bark) করে?",
-        "options": [
-          "Dog (কুকুর)",
-          "Cat (বিড়াল)",
-          "Bird (পাখি)",
-          "Fish (মাছ)"
-        ],
-        "answer": "Dog (কুকুর)",
-        "marks": 1
-      },
-      {
-        "id": "pp-e-m41",
+        "id": "ppe-m23",
         "chapterId": "pp-eng-u8",
         "lessonId": "pp-eng-l22",
-        "question": "আমরা কোন অঙ্গ দিয়ে দেখি? (We see with our...)",
+        "question": "Which part of our body helps us see things?",
         "options": [
-          "Eyes (চোখ)",
-          "Ears (কান)",
-          "Nose (নাক)",
-          "Hands (হাত)"
+          "Eye",
+          "Ear",
+          "Nose",
+          "Hand"
         ],
-        "answer": "Eyes (চোখ)",
+        "answer": "Eye",
         "marks": 1
       },
       {
-        "id": "pp-e-m42",
+        "id": "ppe-m24",
         "chapterId": "pp-eng-u8",
         "lessonId": "pp-eng-l22",
-        "question": "আমরা কোন অঙ্গ দিয়ে শুনি? (We hear with our...)",
+        "question": "What do we use to listen to rhymes and songs?",
         "options": [
-          "Ears (কান)",
-          "Eyes (চোখ)",
-          "Nose (নাক)",
-          "Head (মাথা)"
+          "Ear",
+          "Leg",
+          "Hair",
+          "Tooth"
         ],
-        "answer": "Ears (কান)",
+        "answer": "Ear",
         "marks": 1
       },
       {
-        "id": "pp-e-m43",
+        "id": "ppe-m25",
         "chapterId": "pp-eng-u9",
         "lessonId": "pp-eng-l23",
-        "question": "সকালে ক্লাসে শিক্ষক এলে আমরা কী বলি?",
+        "question": "What do we answer when a friend asks, 'How are you?'",
         "options": [
-          "Good morning",
-          "Good night",
-          "Goodbye",
-          "Sleep"
+          "I am fine, thank you.",
+          "Good night.",
+          "Open your book.",
+          "See you yesterday."
         ],
-        "answer": "Good morning",
+        "answer": "I am fine, thank you.",
         "marks": 1
       },
       {
-        "id": "pp-e-m44",
-        "chapterId": "pp-eng-u9",
-        "lessonId": "pp-eng-l23",
-        "question": "বিদায় নেওয়ার সময় আমরা কী বলি?",
-        "options": [
-          "Goodbye",
-          "Good morning",
-          "Hello",
-          "Come in"
-        ],
-        "answer": "Goodbye",
-        "marks": 1
-      },
-      {
-        "id": "pp-e-m45",
+        "id": "ppe-m26",
         "chapterId": "pp-eng-u9",
         "lessonId": "pp-eng-l24",
-        "question": "'Clap your hands' নির্দেশটির অর্থ কী?",
+        "question": "Which line is from the rhyme 'Jump Jump'?",
         "options": [
-          "হাত তালি দাও",
-          "নাক স্পর্শ করো",
-          "চোখ বন্ধ করো",
-          "বই খোলো"
+          "Kick your legs",
+          "Pick a flower",
+          "Sing a lullaby",
+          "Read a story"
         ],
-        "answer": "হাত তালি দাও",
+        "answer": "Kick your legs",
         "marks": 1
       },
       {
-        "id": "ppe-top-m1",
-        "chapterId": "pp-eng-u1",
-        "lessonId": "pp-eng-u1-l1",
-        "question": "What do we learn in Unit 1 (Lines and Curves)?",
-        "options": [
-          "Lines and Curves",
-          "Cooking food",
-          "Driving buses",
-          "None"
-        ],
-        "answer": "Lines and Curves",
-        "marks": 1
-      },
-      {
-        "id": "ppe-top-m2",
-        "chapterId": "pp-eng-u2",
-        "lessonId": "pp-eng-u2-l1",
-        "question": "What do we learn in Unit 2 (Letters A-G)?",
-        "options": [
-          "Letters A-G",
-          "Cooking food",
-          "Driving buses",
-          "None"
-        ],
-        "answer": "Letters A-G",
-        "marks": 1
-      },
-      {
-        "id": "ppe-top-m3",
-        "chapterId": "pp-eng-u3",
-        "lessonId": "pp-eng-u3-l1",
-        "question": "What do we learn in Unit 3 (Letters H-N)?",
-        "options": [
-          "Letters H-N",
-          "Cooking food",
-          "Driving buses",
-          "None"
-        ],
-        "answer": "Letters H-N",
-        "marks": 1
-      },
-      {
-        "id": "ppe-top-m4",
-        "chapterId": "pp-eng-u4",
-        "lessonId": "pp-eng-u4-l1",
-        "question": "What do we learn in Unit 4 (Letters O-T)?",
-        "options": [
-          "Letters O-T",
-          "Cooking food",
-          "Driving buses",
-          "None"
-        ],
-        "answer": "Letters O-T",
-        "marks": 1
-      },
-      {
-        "id": "ppe-top-m5",
-        "chapterId": "pp-eng-u5",
-        "lessonId": "pp-eng-u5-l1",
-        "question": "What do we learn in Unit 5 (Letters U-Z)?",
-        "options": [
-          "Letters U-Z",
-          "Cooking food",
-          "Driving buses",
-          "None"
-        ],
-        "answer": "Letters U-Z",
-        "marks": 1
-      },
-      {
-        "id": "ppe-top-m6",
-        "chapterId": "pp-eng-u6",
-        "lessonId": "pp-eng-u6-l1",
-        "question": "What do we learn in Unit 6 (Numbers 1-10)?",
-        "options": [
-          "Numbers 1-10",
-          "Cooking food",
-          "Driving buses",
-          "None"
-        ],
-        "answer": "Numbers 1-10",
-        "marks": 1
-      },
-      {
-        "id": "ppe-top-m7",
-        "chapterId": "pp-eng-u7",
-        "lessonId": "pp-eng-u7-l1",
-        "question": "What do we learn in Unit 7 (Colors and Shapes)?",
-        "options": [
-          "Colors and Shapes",
-          "Cooking food",
-          "Driving buses",
-          "None"
-        ],
-        "answer": "Colors and Shapes",
-        "marks": 1
-      },
-      {
-        "id": "ppe-top-m8",
-        "chapterId": "pp-eng-u8",
-        "lessonId": "pp-eng-u8-l1",
-        "question": "What do we learn in Unit 8 (Animals and Body Parts)?",
-        "options": [
-          "Animals and Body Parts",
-          "Cooking food",
-          "Driving buses",
-          "None"
-        ],
-        "answer": "Animals and Body Parts",
-        "marks": 1
-      },
-      {
-        "id": "ppe-top-m9",
+        "id": "ppe-m27",
         "chapterId": "pp-eng-u9",
-        "lessonId": "pp-eng-u9-l1",
-        "question": "What do we learn in Unit 9 (Rhymes and Greetings)?",
+        "lessonId": "pp-eng-l25",
+        "question": "In 'Twinkle, Twinkle, Little Star', the star shines like a ____ in the sky.",
         "options": [
-          "Rhymes and Greetings",
-          "Cooking food",
-          "Driving buses",
-          "None"
+          "diamond",
+          "coin",
+          "leaf",
+          "ball"
         ],
-        "answer": "Rhymes and Greetings",
+        "answer": "diamond",
         "marks": 1
       }
     ],
     "fillInTheBlanks": [
       {
-        "id": "pp-e-f1",
+        "id": "ppe-f1",
+        "chapterId": "pp-eng-u1",
+        "lessonId": "pp-eng-l1",
+        "sentence": "A ruler helps us draw a ____ line.",
+        "answer": "straight",
+        "marks": 2
+      },
+      {
+        "id": "ppe-f2",
+        "chapterId": "pp-eng-u1",
+        "lessonId": "pp-eng-l2",
+        "sentence": "Mountain-shaped ups and downs make a ____ line.",
+        "answer": "zigzag",
+        "marks": 2
+      },
+      {
+        "id": "ppe-f3",
+        "chapterId": "pp-eng-u1",
+        "lessonId": "pp-eng-l3",
+        "sentence": "A round bangle has the shape of a ____.",
+        "answer": "circle",
+        "marks": 2
+      },
+      {
+        "id": "ppe-f4",
         "chapterId": "pp-eng-u2",
         "lessonId": "pp-eng-l4",
-        "sentence": "A, [       ], C (পরের বর্ণ বসাও)",
-        "answer": "B",
+        "sentence": "A is for ____.",
+        "answer": "Apple",
         "marks": 2
       },
       {
-        "id": "pp-e-f2",
+        "id": "ppe-f5",
+        "chapterId": "pp-eng-u2",
+        "lessonId": "pp-eng-l4",
+        "sentence": "B is for ____.",
+        "answer": "Ball",
+        "marks": 2
+      },
+      {
+        "id": "ppe-f6",
         "chapterId": "pp-eng-u2",
         "lessonId": "pp-eng-l5",
-        "sentence": "C, [       ], E (পরের বর্ণ বসাও)",
-        "answer": "D",
+        "sentence": "E is for ____.",
+        "answer": "Egg",
         "marks": 2
       },
       {
-        "id": "pp-e-f3",
-        "chapterId": "pp-eng-u2",
-        "lessonId": "pp-eng-l5",
-        "sentence": "E, [       ], G (পরের বর্ণ বসাও)",
-        "answer": "F",
-        "marks": 2
-      },
-      {
-        "id": "pp-e-f4",
+        "id": "ppe-f7",
         "chapterId": "pp-eng-u3",
         "lessonId": "pp-eng-l7",
-        "sentence": "G, [       ], I (পরের বর্ণ বসাও)",
-        "answer": "H",
+        "sentence": "H is for ____.",
+        "answer": "Hut",
         "marks": 2
       },
       {
-        "id": "pp-e-f5",
-        "chapterId": "pp-eng-u3",
-        "lessonId": "pp-eng-l7",
-        "sentence": "I, [       ], K (পরের বর্ণ বসাও)",
-        "answer": "J",
-        "marks": 2
-      },
-      {
-        "id": "pp-e-f6",
+        "id": "ppe-f8",
         "chapterId": "pp-eng-u3",
         "lessonId": "pp-eng-l8",
-        "sentence": "K, [       ], M (পরের বর্ণ বসাও)",
-        "answer": "L",
+        "sentence": "K is for ____.",
+        "answer": "Kite",
         "marks": 2
       },
       {
-        "id": "pp-e-f7",
+        "id": "ppe-f9",
         "chapterId": "pp-eng-u3",
         "lessonId": "pp-eng-l8",
-        "sentence": "M, [       ], O (পরের বর্ণ বসাও)",
-        "answer": "N",
+        "sentence": "M is for ____.",
+        "answer": "Mango",
         "marks": 2
       },
       {
-        "id": "pp-e-f8",
+        "id": "ppe-f10",
         "chapterId": "pp-eng-u4",
         "lessonId": "pp-eng-l10",
-        "sentence": "O, [       ], Q (পরের বর্ণ বসাও)",
-        "answer": "P",
+        "sentence": "O is for ____.",
+        "answer": "Orange",
         "marks": 2
       },
       {
-        "id": "pp-e-f9",
+        "id": "ppe-f11",
+        "chapterId": "pp-eng-u4",
+        "lessonId": "pp-eng-l10",
+        "sentence": "P is for ____.",
+        "answer": "Pen",
+        "marks": 2
+      },
+      {
+        "id": "ppe-f12",
         "chapterId": "pp-eng-u4",
         "lessonId": "pp-eng-l11",
-        "sentence": "Q, [       ], S (পরের বর্ণ বসাও)",
-        "answer": "R",
+        "sentence": "T is for ____.",
+        "answer": "Tiger",
         "marks": 2
       },
       {
-        "id": "pp-e-f10",
-        "chapterId": "pp-eng-u4",
-        "lessonId": "pp-eng-l11",
-        "sentence": "S, [       ], U (পরের বর্ণ বসাও)",
-        "answer": "T",
-        "marks": 2
-      },
-      {
-        "id": "pp-e-f11",
+        "id": "ppe-f13",
         "chapterId": "pp-eng-u5",
         "lessonId": "pp-eng-l13",
-        "sentence": "U, [       ], W (পরের বর্ণ বসাও)",
-        "answer": "V",
+        "sentence": "U is for ____.",
+        "answer": "Umbrella",
         "marks": 2
       },
       {
-        "id": "pp-e-f12",
+        "id": "ppe-f14",
+        "chapterId": "pp-eng-u5",
+        "lessonId": "pp-eng-l13",
+        "sentence": "V is for ____.",
+        "answer": "Van",
+        "marks": 2
+      },
+      {
+        "id": "ppe-f15",
         "chapterId": "pp-eng-u5",
         "lessonId": "pp-eng-l14",
-        "sentence": "W, [       ], Y, Z (পরের বর্ণ বসাও)",
-        "answer": "X",
+        "sentence": "Z is for ____.",
+        "answer": "Zebra",
         "marks": 2
       },
       {
-        "id": "pp-e-f13",
-        "chapterId": "pp-eng-u2",
-        "lessonId": "pp-eng-l6",
-        "sentence": "a, [       ], c, [       ], e (ছোট হাতের বর্ণ বসাও)",
-        "answer": "b, d",
-        "marks": 2
-      },
-      {
-        "id": "pp-e-f14",
-        "chapterId": "pp-eng-u3",
-        "lessonId": "pp-eng-l8",
-        "sentence": "f, [       ], h, [       ], j (ছোট হাতের বর্ণ বসাও)",
-        "answer": "g, i",
-        "marks": 2
-      },
-      {
-        "id": "pp-e-f15",
-        "chapterId": "pp-eng-u4",
-        "lessonId": "pp-eng-l12",
-        "sentence": "p, [       ], r, [       ], t (ছোট হাতের বর্ণ বসাও)",
-        "answer": "q, s",
-        "marks": 2
-      },
-      {
-        "id": "pp-e-f16",
+        "id": "ppe-f16",
         "chapterId": "pp-eng-u6",
         "lessonId": "pp-eng-l16",
-        "sentence": "1, 2, [       ], 4, [       ] (খালি ঘরে সংখ্যা বসাও)",
-        "answer": "3, 5",
+        "sentence": "1, 2, ____, 4, 5.",
+        "answer": "3",
         "marks": 2
       },
       {
-        "id": "pp-e-f17",
-        "chapterId": "pp-eng-u6",
-        "lessonId": "pp-eng-l16",
-        "sentence": "1, [       ], 3 (মাঝের সংখ্যা বসাও)",
-        "answer": "2",
-        "marks": 2
-      },
-      {
-        "id": "pp-e-f18",
-        "chapterId": "pp-eng-u6",
-        "lessonId": "pp-eng-l16",
-        "sentence": "3, [       ], 5 (মাঝের সংখ্যা বসাও)",
-        "answer": "4",
-        "marks": 2
-      },
-      {
-        "id": "pp-e-f19",
+        "id": "ppe-f17",
         "chapterId": "pp-eng-u6",
         "lessonId": "pp-eng-l17",
-        "sentence": "6, 7, [       ], 9, [       ] (খালি ঘরে সংখ্যা বসাও)",
-        "answer": "8, 10",
+        "sentence": "6, ____, 8, 9, 10.",
+        "answer": "7",
         "marks": 2
       },
       {
-        "id": "pp-e-f20",
+        "id": "ppe-f18",
         "chapterId": "pp-eng-u6",
         "lessonId": "pp-eng-l17",
-        "sentence": "7, [       ], 9 (মাঝের সংখ্যা বসাও)",
-        "answer": "8",
+        "sentence": "In words, 10 is written as ____.",
+        "answer": "Ten",
         "marks": 2
       },
       {
-        "id": "pp-e-f21",
-        "chapterId": "pp-eng-u2",
-        "lessonId": "pp-eng-l4",
-        "sentence": "A - p - p - l - [       ] (Apple শব্দ পূর্ণ করো)",
-        "answer": "e",
+        "id": "ppe-f19",
+        "chapterId": "pp-eng-u7",
+        "lessonId": "pp-eng-l19",
+        "sentence": "A ripe tomato is ____ in color.",
+        "answer": "Red",
         "marks": 2
       },
       {
-        "id": "pp-e-f22",
-        "chapterId": "pp-eng-u2",
-        "lessonId": "pp-eng-l4",
-        "sentence": "B - a - l - [       ] (Ball শব্দ পূর্ণ করো)",
-        "answer": "l",
+        "id": "ppe-f20",
+        "chapterId": "pp-eng-u7",
+        "lessonId": "pp-eng-l19",
+        "sentence": "A ripe banana is ____ in color.",
+        "answer": "Yellow",
         "marks": 2
       },
       {
-        "id": "pp-e-f23",
-        "chapterId": "pp-eng-u2",
-        "lessonId": "pp-eng-l4",
-        "sentence": "C - [       ] - t (Cat শব্দ পূর্ণ করো)",
-        "answer": "a",
+        "id": "ppe-f21",
+        "chapterId": "pp-eng-u7",
+        "lessonId": "pp-eng-l20",
+        "sentence": "A ____ has four equal sides.",
+        "answer": "Square",
         "marks": 2
       },
       {
-        "id": "pp-e-f24",
-        "chapterId": "pp-eng-u2",
-        "lessonId": "pp-eng-l5",
-        "sentence": "D - [       ] - g (Dog শব্দ পূর্ণ করো)",
-        "answer": "o",
+        "id": "ppe-f22",
+        "chapterId": "pp-eng-u8",
+        "lessonId": "pp-eng-l21",
+        "sentence": "A ____ says 'Moo'.",
+        "answer": "Cow",
         "marks": 2
       },
       {
-        "id": "pp-e-f25",
-        "chapterId": "pp-eng-u2",
-        "lessonId": "pp-eng-l5",
-        "sentence": "E - g - [       ] (Egg শব্দ পূর্ণ করো)",
-        "answer": "g",
-        "marks": 2
-      },
-      {
-        "id": "pp-e-f26",
-        "chapterId": "pp-eng-u2",
-        "lessonId": "pp-eng-l5",
-        "sentence": "F - i - s - [       ] (Fish শব্দ পূর্ণ করো)",
-        "answer": "h",
-        "marks": 2
-      },
-      {
-        "id": "pp-e-f27",
-        "chapterId": "pp-eng-u4",
-        "lessonId": "pp-eng-l11",
-        "sentence": "S - [       ] - n (Sun শব্দ পূর্ণ করো)",
-        "answer": "u",
-        "marks": 2
-      },
-      {
-        "id": "pp-e-f28",
-        "chapterId": "pp-eng-u4",
-        "lessonId": "pp-eng-l10",
-        "sentence": "P - [       ] - n (Pen শব্দ পূর্ণ করো)",
-        "answer": "e",
-        "marks": 2
-      },
-      {
-        "id": "pp-e-f29",
+        "id": "ppe-f23",
         "chapterId": "pp-eng-u8",
         "lessonId": "pp-eng-l22",
-        "sentence": "E - y - [       ] (Eye শব্দ পূর্ণ করো)",
-        "answer": "e",
+        "sentence": "I see with my ____.",
+        "answer": "Eye",
         "marks": 2
       },
       {
-        "id": "ppe-top-f1",
+        "id": "ppe-f24",
+        "chapterId": "pp-eng-u8",
+        "lessonId": "pp-eng-l22",
+        "sentence": "I clap with my ____.",
+        "answer": "Hand",
+        "marks": 2
+      },
+      {
+        "id": "ppe-f25",
+        "chapterId": "pp-eng-u9",
+        "lessonId": "pp-eng-l23",
+        "sentence": "When we meet our teacher in the morning, we say 'Good ____'.",
+        "answer": "morning",
+        "marks": 2
+      },
+      {
+        "id": "ppe-f26",
+        "chapterId": "pp-eng-u9",
+        "lessonId": "pp-eng-l24",
+        "sentence": "____ up, Jump down!",
+        "answer": "Jump",
+        "marks": 2
+      },
+      {
+        "id": "ppe-f27",
+        "chapterId": "pp-eng-u9",
+        "lessonId": "pp-eng-l25",
+        "sentence": "Up above the world so high, like a ____ in the sky.",
+        "answer": "diamond",
+        "marks": 2
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "ppe-tf1",
         "chapterId": "pp-eng-u1",
-        "lessonId": "pp-eng-u1-l1",
-        "sentence": "We practice ____ joyfully with pictures.",
-        "answer": "Lines and Curves",
+        "lessonId": "pp-eng-l1",
+        "statement": "A standing line goes straight up and down.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "ppe-tf2",
+        "chapterId": "pp-eng-u1",
+        "lessonId": "pp-eng-l2",
+        "statement": "Zigzag lines go sharply up and down.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "ppe-tf3",
+        "chapterId": "pp-eng-u1",
+        "lessonId": "pp-eng-l3",
+        "statement": "Joining curved dots can make a circle.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "ppe-tf4",
+        "chapterId": "pp-eng-u2",
+        "lessonId": "pp-eng-l4",
+        "statement": "Cat starts with the letter A.",
+        "isTrue": false,
+        "answer": "False (Correct: Cat starts with C)",
+        "marks": 1
+      },
+      {
+        "id": "ppe-tf5",
+        "chapterId": "pp-eng-u2",
+        "lessonId": "pp-eng-l5",
+        "statement": "Fish starts with the letter F.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "ppe-tf6",
+        "chapterId": "pp-eng-u2",
+        "lessonId": "pp-eng-l6",
+        "statement": "'g' is the small letter for 'G'.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "ppe-tf7",
+        "chapterId": "pp-eng-u3",
+        "lessonId": "pp-eng-l7",
+        "statement": "'Hut' begins with the letter 'H'.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "ppe-tf8",
+        "chapterId": "pp-eng-u3",
+        "lessonId": "pp-eng-l8",
+        "statement": "'Mango' begins with the letter 'N'.",
+        "isTrue": false,
+        "answer": "False (Correct: Mango begins with M)",
+        "marks": 1
+      },
+      {
+        "id": "ppe-tf9",
+        "chapterId": "pp-eng-u3",
+        "lessonId": "pp-eng-l9",
+        "statement": "Kite and Key both begin with 'K'.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "ppe-tf10",
+        "chapterId": "pp-eng-u4",
+        "lessonId": "pp-eng-l10",
+        "statement": "'Orange' starts with the letter 'O'.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "ppe-tf11",
+        "chapterId": "pp-eng-u4",
+        "lessonId": "pp-eng-l11",
+        "statement": "'Sun' starts with the letter 'S'.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "ppe-tf12",
+        "chapterId": "pp-eng-u4",
+        "lessonId": "pp-eng-l12",
+        "statement": "'q' is the small letter for 'T'.",
+        "isTrue": false,
+        "answer": "False (Correct: 't' is the small letter for 'T')",
+        "marks": 1
+      },
+      {
+        "id": "ppe-tf13",
+        "chapterId": "pp-eng-u5",
+        "lessonId": "pp-eng-l13",
+        "statement": "'Umbrella' begins with the letter 'U'.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "ppe-tf14",
+        "chapterId": "pp-eng-u5",
+        "lessonId": "pp-eng-l14",
+        "statement": "'Z' is the last letter of the English alphabet.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "ppe-tf15",
+        "chapterId": "pp-eng-u5",
+        "lessonId": "pp-eng-l15",
+        "statement": "There are 26 letters in the English alphabet.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "ppe-tf16",
+        "chapterId": "pp-eng-u6",
+        "lessonId": "pp-eng-l16",
+        "statement": "The number 4 is written as 'Four' in words.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "ppe-tf17",
+        "chapterId": "pp-eng-u6",
+        "lessonId": "pp-eng-l17",
+        "statement": "The number 9 comes before 8.",
+        "isTrue": false,
+        "answer": "False (Correct: 9 comes after 8)",
+        "marks": 1
+      },
+      {
+        "id": "ppe-tf18",
+        "chapterId": "pp-eng-u6",
+        "lessonId": "pp-eng-l18",
+        "statement": "One hand has 5 fingers.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "ppe-tf19",
+        "chapterId": "pp-eng-u7",
+        "lessonId": "pp-eng-l19",
+        "statement": "The sky on a clear day looks blue.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "ppe-tf20",
+        "chapterId": "pp-eng-u7",
+        "lessonId": "pp-eng-l19",
+        "statement": "Green leaves are yellow in fresh gardens.",
+        "isTrue": false,
+        "answer": "False (Correct: Fresh leaves are green)",
+        "marks": 1
+      },
+      {
+        "id": "ppe-tf21",
+        "chapterId": "pp-eng-u7",
+        "lessonId": "pp-eng-l20",
+        "statement": "A triangle has 3 sides.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "ppe-tf22",
+        "chapterId": "pp-eng-u8",
+        "lessonId": "pp-eng-l21",
+        "statement": "A fish swims in water.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "ppe-tf23",
+        "chapterId": "pp-eng-u8",
+        "lessonId": "pp-eng-l22",
+        "statement": "We smell flowers with our nose.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "ppe-tf24",
+        "chapterId": "pp-eng-u8",
+        "lessonId": "pp-eng-l22",
+        "statement": "We clap with our ears.",
+        "isTrue": false,
+        "answer": "False (Correct: We clap with our hands)",
+        "marks": 1
+      },
+      {
+        "id": "ppe-tf25",
+        "chapterId": "pp-eng-u9",
+        "lessonId": "pp-eng-l23",
+        "statement": "'Hello' is a friendly greeting.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "ppe-tf26",
+        "chapterId": "pp-eng-u9",
+        "lessonId": "pp-eng-l24",
+        "statement": "'Jump Jump' says 'Wave your arms, Kick your legs'.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "ppe-tf27",
+        "chapterId": "pp-eng-u9",
+        "lessonId": "pp-eng-l25",
+        "statement": "'Twinkle, twinkle, little star' is about stars in the night sky.",
+        "isTrue": true,
+        "answer": "True",
         "marks": 1
       }
     ],
     "matching": [
       {
-        "id": "pp-e-mat1",
+        "id": "ppe-mat1",
+        "chapterId": "pp-eng-u1",
+        "lessonId": "pp-eng-l1",
+        "left": [
+          "(a) Standing line",
+          "(b) Sleeping line",
+          "(c) Zigzag line",
+          "(d) Circle",
+          "(e) Pencil"
+        ],
+        "right": [
+          "(i) Hill shape",
+          "(ii) Draw lines",
+          "(iii) Up and down",
+          "(iv) Side to side",
+          "(v) Round bangle"
+        ],
+        "marks": 5,
+        "answers": [
+          "(a) Standing line — (iii) Up and down",
+          "(b) Sleeping line — (iv) Side to side",
+          "(c) Zigzag line — (i) Hill shape",
+          "(d) Circle — (v) Round bangle",
+          "(e) Pencil — (ii) Draw lines"
+        ]
+      },
+      {
+        "id": "ppe-mat2",
         "chapterId": "pp-eng-u2",
         "lessonId": "pp-eng-l6",
-        "marks": 5,
-        "left": [
-          "(a) A (Capital)",
-          "(b) B (Capital)",
-          "(c) C (Capital)",
-          "(d) D (Capital)",
-          "(e) E (Capital)"
-        ],
-        "right": [
-          "(1) c (small)",
-          "(2) e (small)",
-          "(3) a (small)",
-          "(4) b (small)",
-          "(5) d (small)"
-        ],
-        "answers": [
-          "(a) A (Capital) — (3) a (small)",
-          "(b) B (Capital) — (4) b (small)",
-          "(c) C (Capital) — (1) c (small)",
-          "(d) D (Capital) — (5) d (small)",
-          "(e) E (Capital) — (2) e (small)"
-        ]
-      },
-      {
-        "id": "pp-e-mat2",
-        "chapterId": "pp-eng-u3",
-        "lessonId": "pp-eng-l8",
-        "marks": 5,
-        "left": [
-          "(a) F (Capital)",
-          "(b) G (Capital)",
-          "(c) H (Capital)",
-          "(d) I (Capital)",
-          "(e) J (Capital)"
-        ],
-        "right": [
-          "(1) g (small)",
-          "(2) i (small)",
-          "(3) j (small)",
-          "(4) f (small)",
-          "(5) h (small)"
-        ],
-        "answers": [
-          "(a) F (Capital) — (4) f (small)",
-          "(b) G (Capital) — (1) g (small)",
-          "(c) H (Capital) — (5) h (small)",
-          "(d) I (Capital) — (2) i (small)",
-          "(e) J (Capital) — (3) j (small)"
-        ]
-      },
-      {
-        "id": "pp-e-mat3",
-        "chapterId": "pp-eng-u3",
-        "lessonId": "pp-eng-l8",
-        "marks": 5,
-        "left": [
-          "(a) K (Capital)",
-          "(b) L (Capital)",
-          "(c) M (Capital)",
-          "(d) N (Capital)",
-          "(e) O (Capital)"
-        ],
-        "right": [
-          "(1) m (small)",
-          "(2) o (small)",
-          "(3) k (small)",
-          "(4) l (small)",
-          "(5) n (small)"
-        ],
-        "answers": [
-          "(a) K (Capital) — (3) k (small)",
-          "(b) L (Capital) — (4) l (small)",
-          "(c) M (Capital) — (1) m (small)",
-          "(d) N (Capital) — (5) n (small)",
-          "(e) O (Capital) — (2) o (small)"
-        ]
-      },
-      {
-        "id": "pp-e-mat4",
-        "chapterId": "pp-eng-u4",
-        "lessonId": "pp-eng-l12",
-        "marks": 5,
-        "left": [
-          "(a) P (Capital)",
-          "(b) Q (Capital)",
-          "(c) R (Capital)",
-          "(d) S (Capital)",
-          "(e) T (Capital)"
-        ],
-        "right": [
-          "(1) q (small)",
-          "(2) s (small)",
-          "(3) t (small)",
-          "(4) p (small)",
-          "(5) r (small)"
-        ],
-        "answers": [
-          "(a) P (Capital) — (4) p (small)",
-          "(b) Q (Capital) — (1) q (small)",
-          "(c) R (Capital) — (5) r (small)",
-          "(d) S (Capital) — (2) s (small)",
-          "(e) T (Capital) — (3) t (small)"
-        ]
-      },
-      {
-        "id": "pp-e-mat5",
-        "chapterId": "pp-eng-u5",
-        "lessonId": "pp-eng-l15",
-        "marks": 5,
-        "left": [
-          "(a) U (Capital)",
-          "(b) V (Capital)",
-          "(c) W (Capital)",
-          "(d) Y (Capital)",
-          "(e) Z (Capital)"
-        ],
-        "right": [
-          "(1) w (small)",
-          "(2) z (small)",
-          "(3) u (small)",
-          "(4) v (small)",
-          "(5) y (small)"
-        ],
-        "answers": [
-          "(a) U (Capital) — (3) u (small)",
-          "(b) V (Capital) — (4) v (small)",
-          "(c) W (Capital) — (1) w (small)",
-          "(d) Y (Capital) — (5) y (small)",
-          "(e) Z (Capital) — (2) z (small)"
-        ]
-      },
-      {
-        "id": "pp-e-mat6",
-        "chapterId": "pp-eng-u2",
-        "lessonId": "pp-eng-l4",
-        "marks": 5,
         "left": [
           "(a) A",
           "(b) B",
           "(c) C",
           "(d) D",
-          "(e) E"
+          "(e) F"
         ],
         "right": [
-          "(1) ⚽ Ball",
-          "(2) 🐶 Dog",
-          "(3) 🥚 Egg",
-          "(4) 🍎 Apple",
-          "(5) 🐱 Cat"
+          "(i) c (Cat)",
+          "(ii) f (Fish)",
+          "(iii) a (Apple)",
+          "(iv) b (Ball)",
+          "(v) d (Dog)"
         ],
+        "marks": 5,
         "answers": [
-          "(a) A — (4) 🍎 Apple",
-          "(b) B — (1) ⚽ Ball",
-          "(c) C — (5) 🐱 Cat",
-          "(d) D — (2) 🐶 Dog",
-          "(e) E — (3) 🥚 Egg"
+          "(a) A — (iii) a (Apple)",
+          "(b) B — (iv) b (Ball)",
+          "(c) C — (i) c (Cat)",
+          "(d) D — (v) d (Dog)",
+          "(e) F — (ii) f (Fish)"
         ]
       },
       {
-        "id": "pp-e-mat7",
+        "id": "ppe-mat3",
+        "chapterId": "pp-eng-u3",
+        "lessonId": "pp-eng-l9",
+        "left": [
+          "(a) H",
+          "(b) I",
+          "(c) J",
+          "(d) K",
+          "(e) M"
+        ],
+        "right": [
+          "(i) j (Jug)",
+          "(ii) m (Mango)",
+          "(iii) h (Hut)",
+          "(iv) i (Ice)",
+          "(v) k (Kite)"
+        ],
+        "marks": 5,
+        "answers": [
+          "(a) H — (iii) h (Hut)",
+          "(b) I — (iv) i (Ice)",
+          "(c) J — (i) j (Jug)",
+          "(d) K — (v) k (Kite)",
+          "(e) M — (ii) m (Mango)"
+        ]
+      },
+      {
+        "id": "ppe-mat4",
+        "chapterId": "pp-eng-u4",
+        "lessonId": "pp-eng-l12",
+        "left": [
+          "(a) O",
+          "(b) P",
+          "(c) Q",
+          "(d) R",
+          "(e) T"
+        ],
+        "right": [
+          "(i) q (Queen)",
+          "(ii) t (Tiger)",
+          "(iii) o (Orange)",
+          "(iv) p (Pen)",
+          "(v) r (Rose)"
+        ],
+        "marks": 5,
+        "answers": [
+          "(a) O — (iii) o (Orange)",
+          "(b) P — (iv) p (Pen)",
+          "(c) Q — (i) q (Queen)",
+          "(d) R — (v) r (Rose)",
+          "(e) T — (ii) t (Tiger)"
+        ]
+      },
+      {
+        "id": "ppe-mat5",
+        "chapterId": "pp-eng-u5",
+        "lessonId": "pp-eng-l15",
+        "left": [
+          "(a) U",
+          "(b) V",
+          "(c) W",
+          "(d) Y",
+          "(e) Z"
+        ],
+        "right": [
+          "(i) w (Window)",
+          "(ii) z (Zebra)",
+          "(iii) u (Umbrella)",
+          "(iv) v (Van)",
+          "(v) y (Yo-yo)"
+        ],
+        "marks": 5,
+        "answers": [
+          "(a) U — (iii) u (Umbrella)",
+          "(b) V — (iv) v (Van)",
+          "(c) W — (i) w (Window)",
+          "(d) Y — (v) y (Yo-yo)",
+          "(e) Z — (ii) z (Zebra)"
+        ]
+      },
+      {
+        "id": "ppe-mat6",
         "chapterId": "pp-eng-u6",
         "lessonId": "pp-eng-l18",
-        "marks": 5,
         "left": [
-          "(a) 1 (One)",
-          "(b) 2 (Two)",
-          "(c) 3 (Three)",
-          "(d) 4 (Four)",
-          "(e) 5 (Five)"
+          "(a) 1",
+          "(b) 3",
+          "(c) 5",
+          "(d) 7",
+          "(e) 10"
         ],
         "right": [
-          "(1) ⭐️⭐️⭐️ (Three stars)",
-          "(2) 🖐️ (Five fingers)",
-          "(3) ☀️ (One sun)",
-          "(4) 👁️👁️ (Two eyes)",
-          "(5) 🚗🚗🚗🚗 (Four cars)"
+          "(i) Five",
+          "(ii) Ten",
+          "(iii) One",
+          "(iv) Three",
+          "(v) Seven"
         ],
+        "marks": 5,
         "answers": [
-          "(a) 1 (One) — (3) ☀️ (One sun)",
-          "(b) 2 (Two) — (4) 👁️👁️ (Two eyes)",
-          "(c) 3 (Three) — (1) ⭐️⭐️⭐️ (Three stars)",
-          "(d) 4 (Four) — (5) 🚗🚗🚗🚗 (Four cars)",
-          "(e) 5 (Five) — (2) 🖐️ (Five fingers)"
+          "(a) 1 — (iii) One",
+          "(b) 3 — (iv) Three",
+          "(c) 5 — (i) Five",
+          "(d) 7 — (v) Seven",
+          "(e) 10 — (ii) Ten"
         ]
       },
       {
-        "id": "pp-e-mat8",
+        "id": "ppe-mat7",
         "chapterId": "pp-eng-u7",
-        "lessonId": "pp-eng-l19",
-        "marks": 5,
+        "lessonId": "pp-eng-l20",
         "left": [
-          "(ক) Red (লাল)",
-          "(খ) Green (সবুজ)",
-          "(গ) Yellow (হলুদ)",
-          "(ঘ) Blue (নীল)",
-          "(ঙ) Black (কালো)"
+          "(a) Red",
+          "(b) Blue",
+          "(c) Green",
+          "(d) Circle",
+          "(e) Triangle"
         ],
         "right": [
-          "(i) 🍃 Leaf (পাতা)",
-          "(ii) 🌊 Sky (আকাশ)",
-          "(iii) ⚫ Hair (চুল)",
-          "(iv) 🍎 Apple (আপেল)",
-          "(v) 🍌 Banana (কলা)"
+          "(i) সবুজ",
+          "(ii) তিনকোনা",
+          "(iii) লাল",
+          "(iv) নীল",
+          "(v) গোল"
         ],
+        "marks": 5,
         "answers": [
-          "(ক) Red (লাল) — (iv) 🍎 Apple (আপেল)",
-          "(খ) Green (সবুজ) — (i) 🍃 Leaf (পাতা)",
-          "(গ) Yellow (হলুদ) — (v) 🍌 Banana (কলা)",
-          "(ঘ) Blue (নীল) — (ii) 🌊 Sky (আকাশ)",
-          "(ঙ) Black (কালো) — (iii) ⚫ Hair (চুল)"
+          "(a) Red — (iii) লাল",
+          "(b) Blue — (iv) নীল",
+          "(c) Green — (i) সবুজ",
+          "(d) Circle — (v) গোল",
+          "(e) Triangle — (ii) তিনকোনা"
         ]
       },
       {
-        "id": "pp-e-mat9",
+        "id": "ppe-mat8",
         "chapterId": "pp-eng-u8",
-        "lessonId": "pp-eng-l21",
-        "marks": 5,
+        "lessonId": "pp-eng-l22",
         "left": [
-          "(ক) Cat",
-          "(খ) Dog",
-          "(গ) Cow",
-          "(ঘ) Fish",
-          "(ঙ) Bird"
+          "(a) Cat",
+          "(b) Cow",
+          "(c) Bird",
+          "(d) Eye",
+          "(e) Hand"
         ],
         "right": [
-          "(i) গরু",
-          "(ii) পাখি",
+          "(i) পাখি",
+          "(ii) হাত",
           "(iii) বিড়াল",
-          "(iv) কুকুর",
-          "(v) মাছ"
+          "(iv) গরু",
+          "(v) চোখ"
         ],
+        "marks": 5,
         "answers": [
-          "(ক) Cat — (iii) বিড়াল",
-          "(খ) Dog — (iv) কুকুর",
-          "(গ) Cow — (i) গরু",
-          "(ঘ) Fish — (v) মাছ",
-          "(ঙ) Bird — (ii) পাখি"
+          "(a) Cat — (iii) বিড়াল",
+          "(b) Cow — (iv) গরু",
+          "(c) Bird — (i) পাখি",
+          "(d) Eye — (v) চোখ",
+          "(e) Hand — (ii) হাত"
         ]
       },
       {
-        "id": "pp-e-mat10",
+        "id": "ppe-mat9",
         "chapterId": "pp-eng-u9",
         "lessonId": "pp-eng-l24",
-        "marks": 5,
         "left": [
-          "(a) Clap",
-          "(b) Touch",
-          "(c) Close",
-          "(d) Open",
-          "(e) Listen to"
+          "(a) Hello",
+          "(b) Good morning",
+          "(c) Stand up",
+          "(d) Jump up",
+          "(e) Little star"
         ],
         "right": [
-          "(1) Your nose",
-          "(2) Your book",
-          "(3) The music",
-          "(4) Your hands",
-          "(5) Your eyes"
+          "(i) দাঁড়াও",
+          "(ii) ছোট্ট তারা",
+          "(iii) হ্যালো / এই যে",
+          "(iv) সুপ্রভাত",
+          "(v) ওপরে লাফাও"
         ],
+        "marks": 5,
         "answers": [
-          "(a) Clap — (4) Your hands",
-          "(b) Touch — (1) Your nose",
-          "(c) Close — (5) Your eyes",
-          "(d) Open — (2) Your book",
-          "(e) Listen to — (3) The music"
+          "(a) Hello — (iii) হ্যালো / এই যে",
+          "(b) Good morning — (iv) সুপ্রভাত",
+          "(c) Stand up — (i) দাঁড়াও",
+          "(d) Jump up — (v) ওপরে লাফাও",
+          "(e) Little star — (ii) ছোট্ট তারা"
         ]
       }
     ],
     "wordMeaning": [
       {
-        "id": "pp-e-w1",
-        "chapterId": "pp-eng-u2",
-        "lessonId": "pp-eng-l4",
-        "word": "Apple",
-        "meaning": "আপেল",
+        "id": "ppe-wm1",
+        "chapterId": "pp-eng-u1",
+        "lessonId": "pp-eng-l1",
+        "word": "Line",
+        "meaning": "রেখা বা দাগ",
         "marks": 1
       },
       {
-        "id": "pp-e-w2",
+        "id": "ppe-wm2",
+        "chapterId": "pp-eng-u1",
+        "lessonId": "pp-eng-l3",
+        "word": "Circle",
+        "meaning": "গোল বা বৃত্ত",
+        "marks": 1
+      },
+      {
+        "id": "ppe-wm3",
         "chapterId": "pp-eng-u2",
         "lessonId": "pp-eng-l4",
         "word": "Ball",
-        "meaning": "বল",
+        "meaning": "খেলার বল",
         "marks": 1
       },
       {
-        "id": "pp-e-w3",
-        "chapterId": "pp-eng-u2",
-        "lessonId": "pp-eng-l4",
-        "word": "Cat",
-        "meaning": "বিড়াল",
-        "marks": 1
-      },
-      {
-        "id": "pp-e-w4",
-        "chapterId": "pp-eng-u2",
-        "lessonId": "pp-eng-l5",
-        "word": "Dog",
-        "meaning": "কুকুর",
-        "marks": 1
-      },
-      {
-        "id": "pp-e-w5",
-        "chapterId": "pp-eng-u2",
-        "lessonId": "pp-eng-l5",
-        "word": "Egg",
-        "meaning": "ডিম",
-        "marks": 1
-      },
-      {
-        "id": "pp-e-w6",
+        "id": "ppe-wm4",
         "chapterId": "pp-eng-u2",
         "lessonId": "pp-eng-l5",
         "word": "Fish",
@@ -5478,47 +5278,15 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "marks": 1
       },
       {
-        "id": "pp-e-w7",
-        "chapterId": "pp-eng-u3",
-        "lessonId": "pp-eng-l7",
-        "word": "Hut",
-        "meaning": "কুঁড়েঘর",
-        "marks": 1
-      },
-      {
-        "id": "pp-e-w8",
-        "chapterId": "pp-eng-u3",
-        "lessonId": "pp-eng-l7",
-        "word": "Ice",
-        "meaning": "বরফ",
-        "marks": 1
-      },
-      {
-        "id": "pp-e-w9",
+        "id": "ppe-wm5",
         "chapterId": "pp-eng-u3",
         "lessonId": "pp-eng-l7",
         "word": "Jug",
-        "meaning": "জগ",
+        "meaning": "পানির জগ",
         "marks": 1
       },
       {
-        "id": "pp-e-w10",
-        "chapterId": "pp-eng-u3",
-        "lessonId": "pp-eng-l8",
-        "word": "Kite",
-        "meaning": "ঘুড়ি",
-        "marks": 1
-      },
-      {
-        "id": "pp-e-w11",
-        "chapterId": "pp-eng-u3",
-        "lessonId": "pp-eng-l8",
-        "word": "Lion",
-        "meaning": "সিংহ",
-        "marks": 1
-      },
-      {
-        "id": "pp-e-w12",
+        "id": "ppe-wm6",
         "chapterId": "pp-eng-u3",
         "lessonId": "pp-eng-l8",
         "word": "Mango",
@@ -5526,15 +5294,7 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "marks": 1
       },
       {
-        "id": "pp-e-w13",
-        "chapterId": "pp-eng-u4",
-        "lessonId": "pp-eng-l10",
-        "word": "Orange",
-        "meaning": "কমলালেবু",
-        "marks": 1
-      },
-      {
-        "id": "pp-e-w14",
+        "id": "ppe-wm7",
         "chapterId": "pp-eng-u4",
         "lessonId": "pp-eng-l10",
         "word": "Pen",
@@ -5542,7 +5302,7 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "marks": 1
       },
       {
-        "id": "pp-e-w15",
+        "id": "ppe-wm8",
         "chapterId": "pp-eng-u4",
         "lessonId": "pp-eng-l11",
         "word": "Rose",
@@ -5550,23 +5310,7 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "marks": 1
       },
       {
-        "id": "pp-e-w16",
-        "chapterId": "pp-eng-u4",
-        "lessonId": "pp-eng-l11",
-        "word": "Sun",
-        "meaning": "সূর্য",
-        "marks": 1
-      },
-      {
-        "id": "pp-e-w17",
-        "chapterId": "pp-eng-u5",
-        "lessonId": "pp-eng-l13",
-        "word": "Tree",
-        "meaning": "গাছ",
-        "marks": 1
-      },
-      {
-        "id": "pp-e-w18",
+        "id": "ppe-wm9",
         "chapterId": "pp-eng-u5",
         "lessonId": "pp-eng-l13",
         "word": "Umbrella",
@@ -5574,477 +5318,548 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "marks": 1
       },
       {
-        "id": "pp-e-w19",
-        "chapterId": "pp-eng-u8",
-        "lessonId": "pp-eng-l22",
-        "word": "Eye",
-        "meaning": "চোখ",
+        "id": "ppe-wm10",
+        "chapterId": "pp-eng-u5",
+        "lessonId": "pp-eng-l14",
+        "word": "Zebra",
+        "meaning": "জেব্রা",
         "marks": 1
       },
       {
-        "id": "pp-e-w20",
-        "chapterId": "pp-eng-u8",
-        "lessonId": "pp-eng-l22",
-        "word": "Nose",
-        "meaning": "নাক",
+        "id": "ppe-wm11",
+        "chapterId": "pp-eng-u6",
+        "lessonId": "pp-eng-l16",
+        "word": "Five",
+        "meaning": "পাঁচ (৫)",
         "marks": 1
       },
       {
-        "id": "pp-e-w21",
+        "id": "ppe-wm12",
+        "chapterId": "pp-eng-u6",
+        "lessonId": "pp-eng-l17",
+        "word": "Ten",
+        "meaning": "দশ (১০)",
+        "marks": 1
+      },
+      {
+        "id": "ppe-wm13",
+        "chapterId": "pp-eng-u7",
+        "lessonId": "pp-eng-l19",
+        "word": "Yellow",
+        "meaning": "হলুদ",
+        "marks": 1
+      },
+      {
+        "id": "ppe-wm14",
+        "chapterId": "pp-eng-u7",
+        "lessonId": "pp-eng-l20",
+        "word": "Triangle",
+        "meaning": "তিনকোনা (ত্রিভুজ)",
+        "marks": 1
+      },
+      {
+        "id": "ppe-wm15",
+        "chapterId": "pp-eng-u8",
+        "lessonId": "pp-eng-l21",
+        "word": "Cow",
+        "meaning": "গরু",
+        "marks": 1
+      },
+      {
+        "id": "ppe-wm16",
         "chapterId": "pp-eng-u8",
         "lessonId": "pp-eng-l22",
         "word": "Hand",
         "meaning": "হাত",
         "marks": 1
+      },
+      {
+        "id": "ppe-wm17",
+        "chapterId": "pp-eng-u9",
+        "lessonId": "pp-eng-l24",
+        "word": "Jump",
+        "meaning": "লাফানো",
+        "marks": 1
+      },
+      {
+        "id": "ppe-wm18",
+        "chapterId": "pp-eng-u9",
+        "lessonId": "pp-eng-l25",
+        "word": "Sky",
+        "meaning": "আকাশ",
+        "marks": 1
+      }
+    ],
+    "rearrange": [
+      {
+        "id": "ppe-rr1",
+        "chapterId": "pp-eng-u1",
+        "lessonId": "pp-eng-l1",
+        "jumbled": "Draw / a / straight / line",
+        "correct": "Draw a straight line.",
+        "marks": 2
+      },
+      {
+        "id": "ppe-rr2",
+        "chapterId": "pp-eng-u1",
+        "lessonId": "pp-eng-l3",
+        "jumbled": "circle / Trace / the / round",
+        "correct": "Trace the round circle.",
+        "marks": 2
+      },
+      {
+        "id": "ppe-rr3",
+        "chapterId": "pp-eng-u2",
+        "lessonId": "pp-eng-l4",
+        "jumbled": "is / Apple / for / A",
+        "correct": "A is for Apple.",
+        "marks": 2
+      },
+      {
+        "id": "ppe-rr4",
+        "chapterId": "pp-eng-u2",
+        "lessonId": "pp-eng-l5",
+        "jumbled": "for / Egg / is / E",
+        "correct": "E is for Egg.",
+        "marks": 2
+      },
+      {
+        "id": "ppe-rr5",
+        "chapterId": "pp-eng-u3",
+        "lessonId": "pp-eng-l7",
+        "jumbled": "is / Jug / J / for",
+        "correct": "J is for Jug.",
+        "marks": 2
+      },
+      {
+        "id": "ppe-rr6",
+        "chapterId": "pp-eng-u3",
+        "lessonId": "pp-eng-l8",
+        "jumbled": "sweet / Mango / is / a / fruit",
+        "correct": "Mango is a sweet fruit.",
+        "marks": 2
+      },
+      {
+        "id": "ppe-rr7",
+        "chapterId": "pp-eng-u4",
+        "lessonId": "pp-eng-l10",
+        "jumbled": "have / I / pen / a",
+        "correct": "I have a pen.",
+        "marks": 2
+      },
+      {
+        "id": "ppe-rr8",
+        "chapterId": "pp-eng-u4",
+        "lessonId": "pp-eng-l11",
+        "jumbled": "shines / sky / the / in / Sun",
+        "correct": "Sun shines in the sky.",
+        "marks": 2
+      },
+      {
+        "id": "ppe-rr9",
+        "chapterId": "pp-eng-u5",
+        "lessonId": "pp-eng-l13",
+        "jumbled": "window / open / the / We",
+        "correct": "We open the window.",
+        "marks": 2
+      },
+      {
+        "id": "ppe-rr10",
+        "chapterId": "pp-eng-u5",
+        "lessonId": "pp-eng-l14",
+        "jumbled": "runs / Zebra / fast / very",
+        "correct": "Zebra runs very fast.",
+        "marks": 2
+      },
+      {
+        "id": "ppe-rr11",
+        "chapterId": "pp-eng-u6",
+        "lessonId": "pp-eng-l16",
+        "jumbled": "daily / numbers / count / I",
+        "correct": "I count numbers daily.",
+        "marks": 2
+      },
+      {
+        "id": "ppe-rr12",
+        "chapterId": "pp-eng-u6",
+        "lessonId": "pp-eng-l17",
+        "jumbled": "fingers / have / ten / I",
+        "correct": "I have ten fingers.",
+        "marks": 2
+      },
+      {
+        "id": "ppe-rr13",
+        "chapterId": "pp-eng-u7",
+        "lessonId": "pp-eng-l19",
+        "jumbled": "is / red / flower / The",
+        "correct": "The flower is red.",
+        "marks": 2
+      },
+      {
+        "id": "ppe-rr14",
+        "chapterId": "pp-eng-u7",
+        "lessonId": "pp-eng-l20",
+        "jumbled": "sides / three / triangle / A / has",
+        "correct": "A triangle has three sides.",
+        "marks": 2
+      },
+      {
+        "id": "ppe-rr15",
+        "chapterId": "pp-eng-u8",
+        "lessonId": "pp-eng-l21",
+        "jumbled": "milk / The / cow / gives",
+        "correct": "The cow gives milk.",
+        "marks": 2
+      },
+      {
+        "id": "ppe-rr16",
+        "chapterId": "pp-eng-u8",
+        "lessonId": "pp-eng-l22",
+        "jumbled": "my / see / eyes / I / with",
+        "correct": "I see with my eyes.",
+        "marks": 2
+      },
+      {
+        "id": "ppe-rr17",
+        "chapterId": "pp-eng-u9",
+        "lessonId": "pp-eng-l23",
+        "jumbled": "today / happy / very / am / I",
+        "correct": "I am very happy today.",
+        "marks": 2
+      },
+      {
+        "id": "ppe-rr18",
+        "chapterId": "pp-eng-u9",
+        "lessonId": "pp-eng-l26",
+        "jumbled": "hands / Clap / your / happily",
+        "correct": "Clap your hands happily.",
+        "marks": 2
       }
     ],
     "shortQuestions": [
       {
-        "id": "pp-e-sq1",
+        "id": "ppe-s1",
         "chapterId": "pp-eng-u1",
         "lessonId": "pp-eng-l1",
-        "question": "পেন্সিল দিয়ে বিন্দুগুলো মিলিয়ে একটি সোজা দাগ (Standing Line) টানো: .  .  .  .  .  [               ]",
-        "answer": "সোজা রেখা অঙ্কন",
+        "question": "Draw two standing lines and two sleeping lines.",
+        "answer": "|  |  and  —  —",
         "marks": 2
       },
       {
-        "id": "pp-e-sq2",
+        "id": "ppe-s2",
         "chapterId": "pp-eng-u1",
-        "lessonId": "pp-eng-l1",
-        "question": "পেন্সিল দিয়ে বিন্দুগুলো মিলিয়ে একটি শোয়ানো দাগ (Sleeping Line) টানো: .  .  .  .  .  [               ]",
-        "answer": "শোয়ানো রেখা অঙ্কন",
+        "lessonId": "pp-eng-l2",
+        "question": "What kind of lines look like waves or hills?",
+        "answer": "Zigzag and wavy lines.",
         "marks": 2
       },
       {
-        "id": "pp-e-sq3",
-        "chapterId": "pp-eng-u1",
-        "lessonId": "pp-eng-l3",
-        "question": "পেন্সিল দিয়ে বিন্দুগুলো মিলিয়ে একটি বৃত্ত (Circle ○) আঁকো: .  .  .  .  [               ]",
-        "answer": "বৃত্ত অঙ্কন",
-        "marks": 2
-      },
-      {
-        "id": "pp-e-sq4",
+        "id": "ppe-s3",
         "chapterId": "pp-eng-u1",
         "lessonId": "pp-eng-l3",
-        "question": "পেন্সিল দিয়ে একটি তিনকোনা আকৃতি (Triangle △) আঁকো: [               ]",
-        "answer": "ত্রিভুজ অঙ্কন",
+        "question": "Name one round object shaped like a circle.",
+        "answer": "Ball (or sun, moon, coin).",
         "marks": 2
       },
       {
-        "id": "pp-e-sq5",
-        "chapterId": "pp-eng-u6",
-        "lessonId": "pp-eng-l16",
-        "question": "⭐️⭐️⭐️ এখানে কয়টি তারা আছে? গুনে সংখ্যায় লেখো: [       ]",
-        "answer": "3",
-        "marks": 2
-      },
-      {
-        "id": "pp-e-sq6",
-        "chapterId": "pp-eng-u6",
-        "lessonId": "pp-eng-l16",
-        "question": "🍎🍎 এখানে কয়টি আপেল আছে? গুনে সংখ্যায় লেখো: [       ]",
-        "answer": "2",
-        "marks": 2
-      },
-      {
-        "id": "pp-e-sq7",
-        "chapterId": "pp-eng-u6",
-        "lessonId": "pp-eng-l16",
-        "question": "🖐️ একটি হাতে কয়টি আঙুল আছে? গুনে সংখ্যা লেখো: [       ]",
-        "answer": "5",
-        "marks": 2
-      },
-      {
-        "id": "pp-e-sq8",
-        "chapterId": "pp-eng-u6",
-        "lessonId": "pp-eng-l17",
-        "question": "🚗🚗🚗🚗🚗🚗 এখানে কয়টি গাড়ি আছে? গুনে সংখ্যা লেখো: [       ]",
-        "answer": "6",
-        "marks": 2
-      },
-      {
-        "id": "pp-e-sq9",
-        "chapterId": "pp-eng-u6",
-        "lessonId": "pp-eng-l17",
-        "question": "আমাদের দুই হাতে মোট কয়টি আঙুল আছে? সংখ্যায় লেখো: [       ]",
-        "answer": "10",
-        "marks": 2
-      },
-      {
-        "id": "pp-e-sq10",
+        "id": "ppe-s4",
         "chapterId": "pp-eng-u2",
         "lessonId": "pp-eng-l4",
-        "question": "🍎 ছবির নামের প্রথম বর্ণটি বড় হাতের অক্ষরে লেখো: [       ]",
-        "answer": "A",
+        "question": "Write one word each for A, B, and C.",
+        "answer": "A - Apple, B - Ball, C - Cat.",
         "marks": 2
       },
       {
-        "id": "pp-e-sq15",
+        "id": "ppe-s5",
+        "chapterId": "pp-eng-u2",
+        "lessonId": "pp-eng-l5",
+        "question": "Write one word each for D, E, F, and G.",
+        "answer": "D - Dog, E - Egg, F - Fish, G - Girl.",
+        "marks": 2
+      },
+      {
+        "id": "ppe-s6",
+        "chapterId": "pp-eng-u2",
+        "lessonId": "pp-eng-l6",
+        "question": "Write the small letters for B, D, F, G.",
+        "answer": "b, d, f, g.",
+        "marks": 2
+      },
+      {
+        "id": "ppe-s7",
+        "chapterId": "pp-eng-u3",
+        "lessonId": "pp-eng-l7",
+        "question": "Write one word each for H, I, and J.",
+        "answer": "H - Hut, I - Ice, J - Jug.",
+        "marks": 2
+      },
+      {
+        "id": "ppe-s8",
+        "chapterId": "pp-eng-u3",
+        "lessonId": "pp-eng-l8",
+        "question": "Write one word each for K, L, M, and N.",
+        "answer": "K - Kite, L - Lion, M - Mango, N - Net.",
+        "marks": 2
+      },
+      {
+        "id": "ppe-s9",
+        "chapterId": "pp-eng-u3",
+        "lessonId": "pp-eng-l9",
+        "question": "Write the capital letters from H to N in order.",
+        "answer": "H, I, J, K, L, M, N.",
+        "marks": 2
+      },
+      {
+        "id": "ppe-s10",
+        "chapterId": "pp-eng-u4",
+        "lessonId": "pp-eng-l10",
+        "question": "Write one word each for O, P, and Q.",
+        "answer": "O - Orange, P - Pen, Q - Queen.",
+        "marks": 2
+      },
+      {
+        "id": "ppe-s11",
         "chapterId": "pp-eng-u4",
         "lessonId": "pp-eng-l11",
-        "question": "☀️ ছবির নামের প্রথম বর্ণটি বড় হাতের অক্ষরে লেখো: [       ]",
-        "answer": "S",
+        "question": "Write one word each for R, S, and T.",
+        "answer": "R - Rose, S - Sun, T - Tiger.",
         "marks": 2
       },
       {
-        "id": "pp-e-sq16",
-        "chapterId": "pp-eng-u9",
-        "lessonId": "pp-eng-l23",
-        "question": "What is your name? (তোমার নাম ইংরেজিতে বলো বা লেখো): My name is ____________",
-        "answer": "Student's Name",
+        "id": "ppe-s12",
+        "chapterId": "pp-eng-u4",
+        "lessonId": "pp-eng-l12",
+        "question": "Write the small letters from o to t.",
+        "answer": "o, p, q, r, s, t.",
         "marks": 2
       },
       {
-        "id": "pp-e-sq17",
-        "chapterId": "pp-eng-u9",
-        "lessonId": "pp-eng-l23",
-        "question": "How are you? (কেমন আছো?): I am ____________ (Fine / Good)",
-        "answer": "Fine",
+        "id": "ppe-s13",
+        "chapterId": "pp-eng-u5",
+        "lessonId": "pp-eng-l13",
+        "question": "Write one word each for U, V, and W.",
+        "answer": "U - Umbrella, V - Van, W - Window.",
         "marks": 2
       },
       {
-        "id": "pp-e-sq18",
-        "chapterId": "pp-eng-u9",
-        "lessonId": "pp-eng-l23",
-        "question": "সকালে ক্লাসে শিক্ষককে শুভেচ্ছা জানাতে কী বলবে? [ Good morning ]",
-        "answer": "Good morning",
+        "id": "ppe-s14",
+        "chapterId": "pp-eng-u5",
+        "lessonId": "pp-eng-l14",
+        "question": "Write one word each for X, Y, and Z.",
+        "answer": "X - X-ray, Y - Yo-yo, Z - Zebra.",
         "marks": 2
       },
       {
-        "id": "pp-e-sq19",
+        "id": "ppe-s15",
+        "chapterId": "pp-eng-u5",
+        "lessonId": "pp-eng-l15",
+        "question": "Write the capital letters from U to Z in order.",
+        "answer": "U, V, W, X, Y, Z.",
+        "marks": 2
+      },
+      {
+        "id": "ppe-s16",
+        "chapterId": "pp-eng-u6",
+        "lessonId": "pp-eng-l16",
+        "question": "Write the numbers 1 to 5 in words.",
+        "answer": "One, Two, Three, Four, Five.",
+        "marks": 2
+      },
+      {
+        "id": "ppe-s17",
+        "chapterId": "pp-eng-u6",
+        "lessonId": "pp-eng-l17",
+        "question": "Write the numbers 6 to 10 in words.",
+        "answer": "Six, Seven, Eight, Nine, Ten.",
+        "marks": 2
+      },
+      {
+        "id": "ppe-s18",
+        "chapterId": "pp-eng-u6",
+        "lessonId": "pp-eng-l18",
+        "question": "Count from 10 backward to 6: 10, 9, ____, ____, 6.",
+        "answer": "8, 7.",
+        "marks": 2
+      },
+      {
+        "id": "ppe-s19",
         "chapterId": "pp-eng-u7",
         "lessonId": "pp-eng-l19",
-        "question": "একটি লাল (Red) রঙের ফলের নাম ইংরেজিতে লেখো: [       ]",
-        "answer": "Apple",
+        "question": "Write the English names of four primary colors.",
+        "answer": "Red, Blue, Green, Yellow.",
         "marks": 2
       },
       {
-        "id": "pp-e-sq20",
+        "id": "ppe-s20",
+        "chapterId": "pp-eng-u7",
+        "lessonId": "pp-eng-l20",
+        "question": "Name three basic geometric shapes in English.",
+        "answer": "Circle, Square, Triangle.",
+        "marks": 2
+      },
+      {
+        "id": "ppe-s21",
+        "chapterId": "pp-eng-u7",
+        "lessonId": "pp-eng-l20",
+        "question": "How many sides does a square have?",
+        "answer": "4 equal sides.",
+        "marks": 2
+      },
+      {
+        "id": "ppe-s22",
+        "chapterId": "pp-eng-u8",
+        "lessonId": "pp-eng-l21",
+        "question": "Write the English names of 3 common animals.",
+        "answer": "Cat, Dog, Cow (or Bird, Fish).",
+        "marks": 2
+      },
+      {
+        "id": "ppe-s23",
         "chapterId": "pp-eng-u8",
         "lessonId": "pp-eng-l22",
-        "question": "আমরা কোন অঙ্গ দিয়ে দেখি? (Eyes): We see with our [       ]",
-        "answer": "Eyes",
+        "question": "Write the English names of 3 parts of your body.",
+        "answer": "Eye, Nose, Ear (or Hand, Head).",
         "marks": 2
       },
       {
-        "id": "ppe-top-s1",
-        "chapterId": "pp-eng-u1",
-        "lessonId": "pp-eng-u1-l1",
-        "question": "Say two things you learned in Lines and Curves.",
-        "answer": "Simple words and pictures from Lines and Curves.",
-        "marks": 2
-      },
-      {
-        "id": "ppe-top-s2",
-        "chapterId": "pp-eng-u2",
-        "lessonId": "pp-eng-u2-l1",
-        "question": "Say two things you learned in Letters A-G.",
-        "answer": "Simple words and pictures from Letters A-G.",
-        "marks": 2
-      },
-      {
-        "id": "ppe-top-s3",
-        "chapterId": "pp-eng-u3",
-        "lessonId": "pp-eng-u3-l1",
-        "question": "Say two things you learned in Letters H-N.",
-        "answer": "Simple words and pictures from Letters H-N.",
-        "marks": 2
-      },
-      {
-        "id": "ppe-top-s4",
-        "chapterId": "pp-eng-u4",
-        "lessonId": "pp-eng-u4-l1",
-        "question": "Say two things you learned in Letters O-T.",
-        "answer": "Simple words and pictures from Letters O-T.",
-        "marks": 2
-      },
-      {
-        "id": "ppe-top-s5",
-        "chapterId": "pp-eng-u5",
-        "lessonId": "pp-eng-u5-l1",
-        "question": "Say two things you learned in Letters U-Z.",
-        "answer": "Simple words and pictures from Letters U-Z.",
-        "marks": 2
-      },
-      {
-        "id": "ppe-top-s6",
-        "chapterId": "pp-eng-u6",
-        "lessonId": "pp-eng-u6-l1",
-        "question": "Say two things you learned in Numbers 1-10.",
-        "answer": "Simple words and pictures from Numbers 1-10.",
-        "marks": 2
-      },
-      {
-        "id": "ppe-top-s7",
-        "chapterId": "pp-eng-u7",
-        "lessonId": "pp-eng-u7-l1",
-        "question": "Say two things you learned in Colors and Shapes.",
-        "answer": "Simple words and pictures from Colors and Shapes.",
-        "marks": 2
-      },
-      {
-        "id": "ppe-top-s8",
+        "id": "ppe-s24",
         "chapterId": "pp-eng-u8",
-        "lessonId": "pp-eng-u8-l1",
-        "question": "Say two things you learned in Animals and Body Parts.",
-        "answer": "Simple words and pictures from Animals and Body Parts.",
+        "lessonId": "pp-eng-l22",
+        "question": "Which body parts do we use to walk and run?",
+        "answer": "Legs and feet.",
         "marks": 2
       },
       {
-        "id": "ppe-top-s9",
+        "id": "ppe-s25",
         "chapterId": "pp-eng-u9",
-        "lessonId": "pp-eng-u9-l1",
-        "question": "Say two things you learned in Rhymes and Greetings.",
-        "answer": "Simple words and pictures from Rhymes and Greetings.",
+        "lessonId": "pp-eng-l23",
+        "question": "How do you ask a friend how they are doing?",
+        "answer": "How are you?",
         "marks": 2
-      }
-    ],
-    "poemCompletion": [
-      {
-        "id": "pp-e-p1",
-        "chapterId": "pp-eng-u9",
-        "lessonId": "pp-eng-l25",
-        "title": "Twinkle, Twinkle, Little Star",
-        "prompt": "Recite and complete the nursery rhyme 'Twinkle, Twinkle, Little Star'",
-        "lines": [
-          "Twinkle, twinkle, little star,",
-          "How I wonder what you are!",
-          "Up above the world so high,",
-          "Like a diamond in the sky."
-        ],
-        "marks": 5
       },
       {
-        "id": "pp-e-p2",
+        "id": "ppe-s26",
         "chapterId": "pp-eng-u9",
         "lessonId": "pp-eng-l24",
-        "title": "Clap Your Hands",
-        "prompt": "Recite and complete the nursery rhyme 'Clap Your Hands'",
-        "lines": [
-          "Clap your hands, clap your hands,",
-          "Listen to the music and clap your hands.",
-          "Turn around, turn around,",
-          "Listen to the music and turn around."
-        ],
-        "marks": 5
+        "question": "Write the first 2 lines of 'Jump Jump'.",
+        "answer": "Jump here, Jump there / Jump up, Jump down.",
+        "marks": 2
       },
       {
-        "id": "pp-e-p3",
+        "id": "ppe-s27",
         "chapterId": "pp-eng-u9",
         "lessonId": "pp-eng-l26",
-        "title": "Rain, Rain, Go Away",
-        "prompt": "Recite and complete the nursery rhyme 'Rain, Rain, Go Away'",
-        "lines": [
-          "Rain, rain, go away,",
-          "Come again another day.",
-          "Little children want to play,",
-          "Rain, rain, go away."
-        ],
-        "marks": 5
-      },
-      {
-        "id": "pp-e-p4",
-        "chapterId": "pp-eng-u9",
-        "lessonId": "pp-eng-l24",
-        "title": "Teddy Bear, Teddy Bear",
-        "prompt": "Recite and complete the nursery rhyme 'Teddy Bear, Teddy Bear'",
-        "lines": [
-          "Teddy bear, teddy bear, turn around,",
-          "Teddy bear, teddy bear, touch the ground.",
-          "Teddy bear, teddy bear, reach up high,",
-          "Teddy bear, teddy bear, touch the sky."
-        ],
-        "marks": 5
+        "question": "Write two classroom action commands in English.",
+        "answer": "Stand up. / Sit down. (or Open your book.)",
+        "marks": 2
       }
     ],
     "broadQuestions": [
       {
-        "id": "pp-e-bq1",
-        "chapterId": "pp-eng-u2",
-        "lessonId": "pp-eng-l4",
-        "question": "পেন্সিল দিয়ে বিন্দুগুলো (Dots) মিলিয়ে একটি সুন্দর আপেল (Apple) আঁকো এবং তাতে লাল (Red) রঙ করো।",
-        "answer": "ছবি বা চিত্রাঙ্কন সম্পন্ন করা হয়েছে।",
-        "marks": 5
-      },
-      {
-        "id": "pp-e-bq2",
+        "id": "ppe-b1",
         "chapterId": "pp-eng-u1",
         "lessonId": "pp-eng-l3",
-        "question": "পেন্সিল দিয়ে ১টি বৃত্ত (Circle ○), ১টি চারকোনা (Square ▢) এবং ১টি ত্রিকোণ (Triangle △) আঁকো।",
-        "answer": "ছবি বা চিত্রাঙ্কন সম্পন্ন করা হয়েছে।",
+        "question": "Trace dots to draw a Circle, a Square, and a Triangle neatly and color them.",
+        "answer": "Draw and color: 1. Circle (round), 2. Square (4 equal sides), 3. Triangle (3 sides).",
         "marks": 5
       },
       {
-        "id": "pp-e-bq3",
-        "chapterId": "pp-eng-u6",
-        "lessonId": "pp-eng-l16",
-        "question": "বিন্দুগুলো পেন্সিল দিয়ে যুক্ত করে ১ থেকে ৫ পর্যন্ত সংখ্যাগুলো সুন্দর করে ট্রেস (Trace) করো: ১, ২, ৩, ৪, ৫ / 1, 2, 3, 4, 5।",
-        "answer": "ছবি বা চিত্রাঙ্কন সম্পন্ন করা হয়েছে।",
-        "marks": 5
-      },
-      {
-        "id": "pp-e-bq4",
-        "chapterId": "pp-eng-u7",
-        "lessonId": "pp-eng-l19",
-        "question": "একটি সুন্দর গাছ (Tree) ও সূর্যের (Sun) ছবি এঁকে যথাক্রমে সবুজ (Green) ও হলুদ (Yellow) রঙ দিয়ে সাজাও।",
-        "answer": "ছবি বা চিত্রাঙ্কন সম্পন্ন করা হয়েছে।",
-        "marks": 5
-      },
-      {
-        "id": "ppe-top-b1",
-        "chapterId": "pp-eng-u1",
-        "lessonId": "pp-eng-u1-l1",
-        "question": "Trace and write two items from Lines and Curves.",
-        "answer": "Students neatly trace lines, letters, or numbers from Lines and Curves.",
-        "marks": 5
-      },
-      {
-        "id": "ppe-top-b2",
+        "id": "ppe-b2",
         "chapterId": "pp-eng-u2",
-        "lessonId": "pp-eng-u2-l1",
-        "question": "Trace and write two items from Letters A-G.",
-        "answer": "Students neatly trace lines, letters, or numbers from Letters A-G.",
+        "lessonId": "pp-eng-l6",
+        "question": "Write Capital and Small letters from A to G (Aa to Gg) and give 3 words.",
+        "answer": "Aa, Bb, Cc, Dd, Ee, Ff, Gg. Words: Apple, Ball, Cat.",
         "marks": 5
       },
       {
-        "id": "ppe-top-b3",
+        "id": "ppe-b3",
         "chapterId": "pp-eng-u3",
-        "lessonId": "pp-eng-u3-l1",
-        "question": "Trace and write two items from Letters H-N.",
-        "answer": "Students neatly trace lines, letters, or numbers from Letters H-N.",
+        "lessonId": "pp-eng-l9",
+        "question": "Write Capital and Small letters from H to N (Hh to Nn) and give 3 words.",
+        "answer": "Hh, Ii, Jj, Kk, Ll, Mm, Nn. Words: Hut, Kite, Mango.",
         "marks": 5
       },
       {
-        "id": "ppe-top-b4",
+        "id": "ppe-b4",
         "chapterId": "pp-eng-u4",
-        "lessonId": "pp-eng-u4-l1",
-        "question": "Trace and write two items from Letters O-T.",
-        "answer": "Students neatly trace lines, letters, or numbers from Letters O-T.",
+        "lessonId": "pp-eng-l12",
+        "question": "Write Capital and Small letters from O to T (Oo to Tt) and give 3 words.",
+        "answer": "Oo, Pp, Qq, Rr, Ss, Tt. Words: Orange, Rose, Sun.",
         "marks": 5
       },
       {
-        "id": "ppe-top-b5",
+        "id": "ppe-b5",
         "chapterId": "pp-eng-u5",
-        "lessonId": "pp-eng-u5-l1",
-        "question": "Trace and write two items from Letters U-Z.",
-        "answer": "Students neatly trace lines, letters, or numbers from Letters U-Z.",
+        "lessonId": "pp-eng-l15",
+        "question": "Write all 26 capital letters from A to Z in neat alphabetical order.",
+        "answer": "A B C D E F G H I J K L M N O P Q R S T U V W X Y Z.",
         "marks": 5
       },
       {
-        "id": "ppe-top-b6",
+        "id": "ppe-b6",
         "chapterId": "pp-eng-u6",
-        "lessonId": "pp-eng-u6-l1",
-        "question": "Trace and write two items from Numbers 1-10.",
-        "answer": "Students neatly trace lines, letters, or numbers from Numbers 1-10.",
+        "lessonId": "pp-eng-l18",
+        "question": "Write numbers 1 to 10 in figures and in words (One to Ten).",
+        "answer": "1 One, 2 Two, 3 Three, 4 Four, 5 Five, 6 Six, 7 Seven, 8 Eight, 9 Nine, 10 Ten.",
         "marks": 5
       },
       {
-        "id": "ppe-top-b7",
+        "id": "ppe-b7",
         "chapterId": "pp-eng-u7",
-        "lessonId": "pp-eng-u7-l1",
-        "question": "Trace and write two items from Colors and Shapes.",
-        "answer": "Students neatly trace lines, letters, or numbers from Colors and Shapes.",
+        "lessonId": "pp-eng-l20",
+        "question": "Name the 4 primary colors with one matching natural object for each.",
+        "answer": "1. Red (rose/apple), 2. Blue (sky), 3. Green (leaf), 4. Yellow (sunflower/banana).",
         "marks": 5
       },
       {
-        "id": "ppe-top-b8",
+        "id": "ppe-b8",
         "chapterId": "pp-eng-u8",
-        "lessonId": "pp-eng-u8-l1",
-        "question": "Trace and write two items from Animals and Body Parts.",
-        "answer": "Students neatly trace lines, letters, or numbers from Animals and Body Parts.",
+        "lessonId": "pp-eng-l22",
+        "question": "Write 5 parts of your body in English and what we do with them.",
+        "answer": "1. Eye (see), 2. Ear (hear), 3. Nose (smell), 4. Hand (hold/clap), 5. Leg (walk).",
         "marks": 5
       },
       {
-        "id": "ppe-top-b9",
+        "id": "ppe-b9",
         "chapterId": "pp-eng-u9",
-        "lessonId": "pp-eng-u9-l1",
-        "question": "Trace and write two items from Rhymes and Greetings.",
-        "answer": "Students neatly trace lines, letters, or numbers from Rhymes and Greetings.",
+        "lessonId": "pp-eng-l25",
+        "question": "Write the first 4 lines of 'Twinkle, Twinkle, Little Star' neatly.",
+        "answer": "Twinkle twinkle, little star / How I wonder what you are! / Up above the world so high, / Like a diamond in the sky.",
         "marks": 5
       }
     ],
-    "trueFalse": [
+    "poemCompletion": [
       {
-        "id": "ppe-top-tf1",
-        "chapterId": "pp-eng-u1",
-        "lessonId": "pp-eng-u1-l1",
-        "statement": "Unit 1 helps children learn Lines and Curves in a fun way.",
-        "isTrue": true,
-        "answer": "True",
-        "marks": 1
-      },
-      {
-        "id": "ppe-top-tf2",
-        "chapterId": "pp-eng-u2",
-        "lessonId": "pp-eng-u2-l1",
-        "statement": "Unit 2 helps children learn Letters A-G in a fun way.",
-        "isTrue": true,
-        "answer": "True",
-        "marks": 1
-      },
-      {
-        "id": "ppe-top-tf3",
-        "chapterId": "pp-eng-u3",
-        "lessonId": "pp-eng-u3-l1",
-        "statement": "Unit 3 helps children learn Letters H-N in a fun way.",
-        "isTrue": true,
-        "answer": "True",
-        "marks": 1
-      },
-      {
-        "id": "ppe-top-tf4",
-        "chapterId": "pp-eng-u4",
-        "lessonId": "pp-eng-u4-l1",
-        "statement": "Unit 4 helps children learn Letters O-T in a fun way.",
-        "isTrue": true,
-        "answer": "True",
-        "marks": 1
-      },
-      {
-        "id": "ppe-top-tf5",
-        "chapterId": "pp-eng-u5",
-        "lessonId": "pp-eng-u5-l1",
-        "statement": "Unit 5 helps children learn Letters U-Z in a fun way.",
-        "isTrue": true,
-        "answer": "True",
-        "marks": 1
-      },
-      {
-        "id": "ppe-top-tf6",
-        "chapterId": "pp-eng-u6",
-        "lessonId": "pp-eng-u6-l1",
-        "statement": "Unit 6 helps children learn Numbers 1-10 in a fun way.",
-        "isTrue": true,
-        "answer": "True",
-        "marks": 1
-      },
-      {
-        "id": "ppe-top-tf7",
-        "chapterId": "pp-eng-u7",
-        "lessonId": "pp-eng-u7-l1",
-        "statement": "Unit 7 helps children learn Colors and Shapes in a fun way.",
-        "isTrue": true,
-        "answer": "True",
-        "marks": 1
-      },
-      {
-        "id": "ppe-top-tf8",
-        "chapterId": "pp-eng-u8",
-        "lessonId": "pp-eng-u8-l1",
-        "statement": "Unit 8 helps children learn Animals and Body Parts in a fun way.",
-        "isTrue": true,
-        "answer": "True",
-        "marks": 1
-      },
-      {
-        "id": "ppe-top-tf9",
+        "id": "ppe-pc1",
         "chapterId": "pp-eng-u9",
-        "lessonId": "pp-eng-u9-l1",
-        "statement": "Unit 9 helps children learn Rhymes and Greetings in a fun way.",
-        "isTrue": true,
-        "answer": "True",
-        "marks": 1
+        "lessonId": "pp-eng-l24",
+        "title": "Jump Jump",
+        "poet": "NCTB Pre-Primary Teacher's Guide (পৃ. ১০৪)",
+        "prompt": "Recite and write the 4 lines of 'Jump Jump':",
+        "lines": [
+          "Jump here, Jump there",
+          "Jump up, Jump down",
+          "Wave your arms, Kick your legs",
+          "And turn around."
+        ],
+        "marks": 5
+      },
+      {
+        "id": "ppe-pc2",
+        "chapterId": "pp-eng-u9",
+        "lessonId": "pp-eng-l25",
+        "title": "Twinkle, Twinkle, Little Star",
+        "poet": "Jane Taylor (NCTB Pre-Primary Guide পৃ. ১০৬)",
+        "prompt": "Recite and write 'Twinkle, Twinkle, Little Star' (6 lines):",
+        "lines": [
+          "Twinkle twinkle, little star",
+          "How I wonder what you are!",
+          "Up above the world so high,",
+          "Like a diamond in the sky.",
+          "Twinkle twinkle, little star,",
+          "How I wonder what you are!"
+        ],
+        "marks": 5
       }
     ]
   },

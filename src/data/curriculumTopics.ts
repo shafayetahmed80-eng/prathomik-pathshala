@@ -194,83 +194,87 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
       "chapters": [
         {
           "id": "pp-eng-u1",
-          "name": "Unit 1: Lines, Curves & Shapes (৪+ স্তর - আঁকিবুঁকি ও রেখা)",
-          "description": "বিন্দু মিলিয়ে সোজা, তেরছা ও গোল রেখা আঁকা (Eye-hand coordination)",
           "unitNumber": 1,
+          "name": "Unit 1: Lines, Curves & Shapes (আঁকিবুঁকি ও রেখা)",
+          "description": "বিন্দু মিলিয়ে সোজা, তির্যক ও বক্ররেখা আঁকা (Pre-writing & Eye-hand coordination)",
+          "pageRange": "এসো লিখতে শিখি পৃ. ২৪–৩৩",
           "lessons": [
             {
               "id": "pp-eng-l1",
-              "name": "Lesson 1.1: Straight & Sleeping Lines (সোজা ও শোয়ানো রেখা)",
-              "description": "বিন্দু মিলিয়ে সোজা ও শোয়ানো রেখা টানা"
+              "name": "Lesson 1.1: Standing & Sleeping Lines (খাড়া ও শোয়ানো রেখা)",
+              "page": "পৃ. ২৫–২৬",
+              "description": "উপর-নিচ ও পাশাপাশি বিন্দু মিলিয়ে রেখা টানা"
             },
             {
               "id": "pp-eng-l2",
               "name": "Lesson 1.2: Slanting & Zigzag Lines (তির্যক ও আঁকাবাঁকা রেখা)",
-              "description": "ডট মিলিয়ে পাহাড় ও ঢেউয়ের মতো রেখা আঁকা"
+              "page": "পৃ. ২৭–৩০",
+              "description": "ডট মিলিয়ে ঢেউ ও তির্যক রেখা আঁকা"
             },
             {
               "id": "pp-eng-l3",
-              "name": "Lesson 1.3: Curves & Basic Shapes (বক্ররেখা ও বৃত্ত)",
-              "description": "বৃত্ত ও তিনকোনা আকৃতি ট্রেস করা"
+              "name": "Lesson 1.3: Curves & Circles (বক্ররেখা ও বৃত্ত)",
+              "page": "পৃ. ৩২–৩৩",
+              "description": "অর্ধবৃত্ত ও গোলাকার রেখা ট্রেস করা"
             }
           ]
         },
         {
           "id": "pp-eng-u2",
-          "name": "Unit 2: Alphabet Fun: Letters A to G (৪+ ও ৫+ স্তর)",
-          "description": "A থেকে G পর্যন্ত বর্ণ চেনা, ছবির প্রথম বর্ণ ও ডট ট্রেসিং",
           "unitNumber": 2,
+          "name": "Unit 2: Alphabet Fun: Letters A to G",
+          "description": "A থেকে G পর্যন্ত Capital ও Small letter চেনা, শব্দ ও ডট ট্রেসিং",
           "lessons": [
             {
               "id": "pp-eng-l4",
               "name": "Lesson 2.1: Letters A, B, C (Apple, Ball, Cat)",
-              "description": "A, B, C বর্ণ চেনা ও ছবি মিল"
+              "description": "A, B, C বর্ণ ও ছবিসহ শব্দ"
             },
             {
               "id": "pp-eng-l5",
               "name": "Lesson 2.2: Letters D, E, F, G (Dog, Egg, Fish, Girl)",
-              "description": "D, E, F, G বর্ণ চেনা ও শব্দ"
+              "description": "D, E, F, G বর্ণ ও শব্দ"
             },
             {
               "id": "pp-eng-l6",
-              "name": "Lesson 2.3: Capital & Small Match (A-a to G-g)",
-              "description": "বড় হাতের সাথে ছোট হাতের বর্ণ দাগ টেনে মেলানো"
+              "name": "Lesson 2.3: Capital & Small Match (Aa to Gg)",
+              "description": "বড় ও ছোট হাতের বর্ণ দাগ টেনে মেলানো"
             }
           ]
         },
         {
           "id": "pp-eng-u3",
-          "name": "Unit 3: Alphabet Fun: Letters H to N (৪+ ও ৫+ স্তর)",
-          "description": "H থেকে N পর্যন্ত বর্ণ চেনা ও উচ্চারণ",
           "unitNumber": 3,
+          "name": "Unit 3: Alphabet Fun: Letters H to N",
+          "description": "H থেকে N পর্যন্ত বর্ণ চেনা, উচ্চারণ ও ছবির প্রথম বর্ণ",
           "lessons": [
             {
               "id": "pp-eng-l7",
               "name": "Lesson 3.1: Letters H, I, J (Hut, Ice, Jug)",
-              "description": "H, I, J বর্ণ ও ছবির পরিচয়"
+              "description": "H, I, J বর্ণ ও পরিচিত শব্দ"
             },
             {
               "id": "pp-eng-l8",
               "name": "Lesson 3.2: Letters K, L, M, N (Kite, Lion, Mango, Net)",
-              "description": "K, L, M, N বর্ণ ও পরিচিত শব্দ"
+              "description": "K, L, M, N বর্ণ ও শব্দ"
             },
             {
               "id": "pp-eng-l9",
-              "name": "Lesson 3.3: First Letter of Pictures",
-              "description": "ছবির প্রথম বর্ণ গোল করা বা লেখা"
+              "name": "Lesson 3.3: First Letter of Pictures (H to N)",
+              "description": "ছবির প্রথম বর্ণ শনাক্ত করা"
             }
           ]
         },
         {
           "id": "pp-eng-u4",
-          "name": "Unit 4: Alphabet Fun: Letters O to T (৪+ ও ৫+ স্তর)",
-          "description": "O থেকে T পর্যন্ত বর্ণ ও শব্দ গঠন",
           "unitNumber": 4,
+          "name": "Unit 4: Alphabet Fun: Letters O to T",
+          "description": "O থেকে T পর্যন্ত বর্ণ চেনা, Capital-Small মিল ও শব্দ",
           "lessons": [
             {
               "id": "pp-eng-l10",
               "name": "Lesson 4.1: Letters O, P, Q (Orange, Pen, Queen)",
-              "description": "O, P, Q বর্ণ চেনা ও শব্দ"
+              "description": "O, P, Q বর্ণ ও শব্দ"
             },
             {
               "id": "pp-eng-l11",
@@ -279,118 +283,121 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
             },
             {
               "id": "pp-eng-l12",
-              "name": "Lesson 4.3: Match Capital to Small (O-o to T-t)",
-              "description": "বড় ও ছোট হাতের বর্ণ মেলানো"
+              "name": "Lesson 4.3: Match Capital to Small (Oo to Tt)",
+              "description": "O থেকে T বড় ও ছোট হাতের বর্ণ মেলানো"
             }
           ]
         },
         {
           "id": "pp-eng-u5",
-          "name": "Unit 5: Alphabet Fun: Letters U to Z (৪+ ও ৫+ স্তর)",
-          "description": "U থেকে Z পর্যন্ত বর্ণ ও বর্ণমালার ক্রম",
           "unitNumber": 5,
+          "name": "Unit 5: Alphabet Fun: Letters U to Z",
+          "description": "U থেকে Z পর্যন্ত বর্ণ, ছবিসহ শব্দ ও সম্পূর্ণ A থেকে Z ক্রম",
           "lessons": [
             {
               "id": "pp-eng-l13",
               "name": "Lesson 5.1: Letters U, V, W (Umbrella, Van, Window)",
-              "description": "U, V, W বর্ণ ও ছবি"
+              "description": "U, V, W বর্ণ ও শব্দ"
             },
             {
               "id": "pp-eng-l14",
               "name": "Lesson 5.2: Letters X, Y, Z (X-ray, Yo-yo, Zebra)",
-              "description": "X, Y, Z বর্ণ চেনা"
+              "description": "X, Y, Z বর্ণ ও শব্দ"
             },
             {
               "id": "pp-eng-l15",
               "name": "Lesson 5.3: Alphabet Sequence A to Z",
-              "description": "A থেকে Z পর্যন্ত ফাঁকা ঘর পূরণ"
+              "description": "A থেকে Z পর্যন্ত ধারাবাহিক ক্রম"
             }
           ]
         },
         {
           "id": "pp-eng-u6",
-          "name": "Unit 6: Numbers & Counting 1 to 10 (৪+ ও ৫+ স্তর)",
-          "description": "১ থেকে ১০ গণনা, বস্তু গুনে সংখ্যা গোল করা ও মিলকরণ",
           "unitNumber": 6,
+          "name": "Unit 6: Numbers & Counting 1 to 10",
+          "description": "ইংরেজিতে 1 থেকে 10 গণনা, সংখ্যা শব্দ (One to Ten) ও মিলকরণ",
           "lessons": [
             {
               "id": "pp-eng-l16",
-              "name": "Lesson 6.1: Numbers 1 to 5 (One to Five - ৪+ স্তর)",
-              "description": "১ থেকে ৫ গণনা ও সংখ্যা চেনা"
+              "name": "Lesson 6.1: Numbers 1 to 5 (One to Five)",
+              "description": "1 থেকে 5 গণনা ও সংখ্যা চেনা"
             },
             {
               "id": "pp-eng-l17",
-              "name": "Lesson 6.2: Numbers 6 to 10 (Six to Ten - ৫+ স্তর)",
-              "description": "৬ থেকে ১০ গণনা ও সংখ্যা লেখা"
+              "name": "Lesson 6.2: Numbers 6 to 10 (Six to Ten)",
+              "description": "6 থেকে 10 গণনা ও সংখ্যা লেখা"
             },
             {
               "id": "pp-eng-l18",
               "name": "Lesson 6.3: Count Objects and Match Numbers",
-              "description": "ছবি গুনে দাগ টেনে সংখ্যা মেলানো"
+              "description": "বস্তু গুনে সংখ্যা মেলানো"
             }
           ]
         },
         {
           "id": "pp-eng-u7",
-          "name": "Unit 7: Colors & Basic Shapes (৪+ ও ৫+ স্তর)",
-          "description": "প্রাথমিক রঙ (Red, Green, Blue, Yellow) ও আকৃতি (Circle, Square, Triangle)",
           "unitNumber": 7,
+          "name": "Unit 7: Colors & Basic Shapes",
+          "description": "মৌলিক রঙ (Red, Blue, Green, Yellow) ও আকৃতি (Circle, Square, Triangle)",
           "lessons": [
             {
               "id": "pp-eng-l19",
               "name": "Lesson 7.1: Primary Colors (Red, Blue, Green, Yellow)",
-              "description": "রঙ চেনা ও ছবিতে রঙ করা"
+              "description": "রঙ চেনা ও ইংরেজি নাম বলা"
             },
             {
               "id": "pp-eng-l20",
               "name": "Lesson 7.2: Circle, Square & Triangle",
-              "description": "আকৃতি চেনা ও মেপে ডট মেলানো"
+              "description": "মৌলিক আকৃতি চেনা ও আঁকা"
             }
           ]
         },
         {
           "id": "pp-eng-u8",
-          "name": "Unit 8: Animals & Body Parts (৪+ ও ৫+ স্তর)",
-          "description": "পরিচিত পশুপাখি ও নিজের শরীরের বিভিন্ন অঙ্গের নাম",
           "unitNumber": 8,
+          "name": "Unit 8: Animals & Body Parts",
+          "description": "পরিচিত পশুপাখি ও শরীরের প্রধান অঙ্গগুলোর ইংরেজি নাম",
           "lessons": [
             {
               "id": "pp-eng-l21",
               "name": "Lesson 8.1: Animals (Cat, Dog, Cow, Bird, Fish)",
-              "description": "পশুপাখির ইংরেজি নাম ও ছবি"
+              "description": "পরিচিত প্রাণীর ইংরেজি নাম"
             },
             {
               "id": "pp-eng-l22",
               "name": "Lesson 8.2: My Body (Eye, Nose, Ear, Hand, Head)",
-              "description": "শরীরের অঙ্গ নির্দেশ করা ও নাম বলা"
+              "description": "নিজের শরীরের অঙ্গের নাম বলা"
             }
           ]
         },
         {
           "id": "pp-eng-u9",
-          "name": "Unit 9: Rhymes, Greetings & Actions (৪+ ও ৫+ স্তর)",
-          "description": "মজার ছড়া, অভিবাদন ও সাধারণ নির্দেশাবলি",
           "unitNumber": 9,
+          "name": "Unit 9: Rhymes, Greetings & Actions",
+          "description": "সহজ শুভেচ্ছা বিনিময়, অ্যাকশন নির্দেশনা ও NCTB প্রাক-প্রাথমিক ইংরেজি ছড়া",
+          "pageRange": "সহায়িকা পৃ. ১০৪–১০৬",
           "lessons": [
             {
               "id": "pp-eng-l23",
               "name": "Lesson 9.1: Greetings (Hello, Good morning, How are you?)",
-              "description": "সহজ ইংরেজি অভিবাদন ও উত্তর"
+              "description": "সৌজন্যমূলক অভিবাদন বলা ও উত্তর দেওয়া"
             },
             {
               "id": "pp-eng-l24",
-              "name": "Lesson 9.2: Action Song: Clap Your Hands",
-              "description": "হাত তালি ও গানের ছলে শেখা"
+              "name": "Lesson 9.2: Rhyme: Jump Jump (সহায়িকা পৃ. ১০৪)",
+              "page": "পৃ. ১০৪",
+              "description": "Jump here, Jump there ছড়া আবৃত্তি ও অভিনয়"
             },
             {
               "id": "pp-eng-l25",
-              "name": "Lesson 9.3: Rhyme: Twinkle, Twinkle, Little Star",
-              "description": "তারার মিষ্টি ছড়া আবৃত্তি"
+              "name": "Lesson 9.3: Rhyme: Twinkle, Twinkle, Little Star (সহায়িকা পৃ. ১০৬)",
+              "page": "পৃ. ১০৬",
+              "description": "Twinkle, twinkle, little star ছড়া আবৃত্তি"
             },
             {
               "id": "pp-eng-l26",
-              "name": "Lesson 9.4: Rhyme: Rain, Rain, Go Away",
-              "description": "বৃষ্টির ছড়া ও আনন্দময় পাঠ"
+              "name": "Lesson 9.4: Action Words (Stand up, Sit down, Clap, Wave)",
+              "description": "কাজের শব্দ শুনে অভিনয় করা"
             }
           ]
         }

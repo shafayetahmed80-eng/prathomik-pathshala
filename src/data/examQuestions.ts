@@ -818,8 +818,9 @@ export const EXAM_DATABASE: Record<string, ExamQuestionItem> = {
     "subject": "English",
     "mcq": [
       {
-        "id": "ppe-m1",
-        "question": "🍎 Look at the picture. Which is the first letter? (ছবির প্রথম বর্ণ কোনটি?)",
+        "id": "ppe-st-m1",
+        "chapterId": "pp-eng-u2",
+        "question": "What is the first letter of 'Apple'?",
         "options": [
           "A",
           "B",
@@ -827,197 +828,221 @@ export const EXAM_DATABASE: Record<string, ExamQuestionItem> = {
           "D"
         ],
         "answer": "A",
-        "marks": 2
+        "marks": 1
       },
       {
-        "id": "ppe-m2",
-        "question": "⚽ What is the first letter of Ball? (Ball-এর প্রথম বর্ণ কোনটি?)",
+        "id": "ppe-st-m2",
+        "chapterId": "pp-eng-u3",
+        "question": "Which word starts with the letter 'K'?",
         "options": [
-          "B",
-          "D",
-          "P",
-          "T"
+          "Kite",
+          "Jug",
+          "Hut",
+          "Net"
         ],
-        "answer": "B",
-        "marks": 2
+        "answer": "Kite",
+        "marks": 1
       },
       {
-        "id": "ppe-m3",
-        "question": "⭐️⭐️⭐️ Count the stars (কয়টি তারা আছে?):",
+        "id": "ppe-st-m3",
+        "chapterId": "pp-eng-u6",
+        "question": "Which number comes just after 4?",
         "options": [
-          "1",
-          "2",
+          "5",
           "3",
-          "4"
+          "6",
+          "2"
         ],
-        "answer": "3",
-        "marks": 2
+        "answer": "5",
+        "marks": 1
       },
       {
-        "id": "ppe-m4",
-        "question": "🔴 What color is this circle? (এই বৃত্তটির রঙ কী?)",
+        "id": "ppe-st-m4",
+        "chapterId": "pp-eng-u7",
+        "question": "What is the shape of a round ball?",
         "options": [
-          "Red (লাল)",
-          "Blue (নীল)",
-          "Green (সবুজ)",
-          "Yellow (হলুদ)"
+          "Circle",
+          "Square",
+          "Triangle",
+          "Line"
         ],
-        "answer": "Red (লাল)",
-        "marks": 2
+        "answer": "Circle",
+        "marks": 1
       },
       {
-        "id": "ppe-m5",
-        "question": "Capital 'A' এর Small letter কোনটি?",
+        "id": "ppe-st-m5",
+        "chapterId": "pp-eng-u9",
+        "question": "In 'Jump Jump', what do we do with our arms?",
         "options": [
-          "a",
-          "b",
-          "c",
-          "d"
+          "Wave our arms",
+          "Close our books",
+          "Drink water",
+          "Go to sleep"
         ],
-        "answer": "a",
-        "marks": 2
+        "answer": "Wave our arms",
+        "marks": 1
       }
     ],
     "fillInTheBlanks": [
       {
-        "id": "ppe-f1",
-        "sentence": "A, [   ], C, [   ], E (Write missing letters: B, D)",
-        "answer": "B, D",
+        "id": "ppe-st-f1",
+        "chapterId": "pp-eng-u2",
+        "sentence": "A, ____, C, D, E (Write the missing letter).",
+        "answer": "B",
         "marks": 2
       },
       {
-        "id": "ppe-f2",
-        "sentence": "F, [   ], H, [   ], J (Write missing letters: G, I)",
-        "answer": "G, I",
+        "id": "ppe-st-f2",
+        "chapterId": "pp-eng-u3",
+        "sentence": "F, ____, H, I, J (Write the missing letter).",
+        "answer": "G",
         "marks": 2
       },
       {
-        "id": "ppe-f3",
-        "sentence": "1, 2, [   ], 4, [   ] (Write missing numbers: 3, 5)",
-        "answer": "3, 5",
+        "id": "ppe-st-f3",
+        "chapterId": "pp-eng-u6",
+        "sentence": "1, 2, 3, 4, ____ (Write the next number).",
+        "answer": "5",
         "marks": 2
       },
       {
-        "id": "ppe-f4",
-        "sentence": "C - [   ] - T (Complete word Cat with: a / o)",
-        "answer": "a",
+        "id": "ppe-st-f4",
+        "chapterId": "pp-eng-u8",
+        "sentence": "A ____ says 'Meow'.",
+        "answer": "Cat",
         "marks": 2
       },
       {
-        "id": "ppe-f5",
-        "sentence": "D - [   ] - G (Complete word Dog with: o / u)",
-        "answer": "o",
+        "id": "ppe-st-f5",
+        "chapterId": "pp-eng-u9",
+        "sentence": "Twinkle, twinkle, little ____!",
+        "answer": "star",
         "marks": 2
       }
     ],
     "matching": {
-      "id": "ppe-mat1",
-      "marks": 5,
+      "id": "ppe-st-mat1",
+      "chapterId": "pp-eng-u2",
+      "lessonId": "pp-eng-l6",
       "left": [
-        "(a) A (Capital)",
-        "(b) B (Capital)",
-        "(c) C (Capital)",
-        "(d) D (Capital)",
-        "(e) E (Capital)"
+        "(a) A",
+        "(b) D",
+        "(c) K",
+        "(d) S",
+        "(e) One"
       ],
       "right": [
-        "(1) c (small)",
-        "(2) e (small)",
-        "(3) a (small)",
-        "(4) b (small)",
-        "(5) d (small)"
+        "(i) Kite",
+        "(ii) 1",
+        "(iii) Apple",
+        "(iv) Dog",
+        "(v) Sun"
       ],
+      "marks": 10,
       "answers": [
-        "(a) A (Capital) — (3) a (small)",
-        "(b) B (Capital) — (4) b (small)",
-        "(c) C (Capital) — (1) c (small)",
-        "(d) D (Capital) — (5) d (small)",
-        "(e) E (Capital) — (2) e (small)"
+        "(a) A — (iii) Apple",
+        "(b) D — (iv) Dog",
+        "(c) K — (i) Kite",
+        "(d) S — (v) Sun",
+        "(e) One — (ii) 1"
       ]
     },
     "wordMeaning": [
       {
-        "id": "ppe-wm1",
+        "id": "ppe-st-wm1",
+        "chapterId": "pp-eng-u2",
         "word": "Apple",
         "meaning": "আপেল",
-        "marks": 2
+        "marks": 1
       },
       {
-        "id": "ppe-wm2",
-        "word": "Ball",
-        "meaning": "বল",
-        "marks": 2
-      },
-      {
-        "id": "ppe-wm3",
-        "word": "Cat",
-        "meaning": "বিড়াল",
-        "marks": 2
-      },
-      {
-        "id": "ppe-wm4",
+        "id": "ppe-st-wm2",
+        "chapterId": "pp-eng-u4",
         "word": "Sun",
         "meaning": "সূর্য",
-        "marks": 2
+        "marks": 1
       },
       {
-        "id": "ppe-wm5",
-        "word": "Book",
-        "meaning": "বই",
-        "marks": 2
+        "id": "ppe-st-wm3",
+        "chapterId": "pp-eng-u7",
+        "word": "Green",
+        "meaning": "সবুজ",
+        "marks": 1
+      },
+      {
+        "id": "ppe-st-wm4",
+        "chapterId": "pp-eng-u8",
+        "word": "Bird",
+        "meaning": "পাখি",
+        "marks": 1
+      },
+      {
+        "id": "ppe-st-wm5",
+        "chapterId": "pp-eng-u9",
+        "word": "Star",
+        "meaning": "তারা",
+        "marks": 1
       }
     ],
     "shortQuestions": [
       {
-        "id": "ppe-sq1",
-        "question": "⭐️⭐️⭐️ এখানে কয়টি তারা আছে? গুনে পাশের ঘরে লেখো: [       ]",
-        "answer": "3",
+        "id": "ppe-st-s1",
+        "chapterId": "pp-eng-u2",
+        "question": "Write the small letters for: A, B, C, D, E.",
+        "answer": "a, b, c, d, e.",
         "marks": 2
       },
       {
-        "id": "ppe-sq2",
-        "question": "🐱 ছবির প্রথম বর্ণটি ইংরেজি বড় হাতের অক্ষরে লেখো: [       ]",
-        "answer": "C",
+        "id": "ppe-st-s2",
+        "chapterId": "pp-eng-u5",
+        "question": "Write the last 3 letters of the English alphabet.",
+        "answer": "X, Y, Z.",
         "marks": 2
       },
       {
-        "id": "ppe-sq3",
-        "question": "What is your name? (তোমার নাম ইংরেজিতে বলো বা লেখো): My name is ____________",
-        "answer": "Student's Name",
+        "id": "ppe-st-s3",
+        "chapterId": "pp-eng-u6",
+        "question": "Write the numbers from 1 to 5 in figures.",
+        "answer": "1, 2, 3, 4, 5.",
         "marks": 2
       },
       {
-        "id": "ppe-sq4",
-        "question": "How are you? (কেমন আছো?): I am ____________ (Fine)",
-        "answer": "Fine",
+        "id": "ppe-st-s4",
+        "chapterId": "pp-eng-u7",
+        "question": "Name two primary colors in English.",
+        "answer": "Red and Blue (or Green, Yellow).",
         "marks": 2
       },
       {
-        "id": "ppe-sq5",
-        "question": "পেন্সিল দিয়ে বিন্দুগুলো মিলিয়ে একটি সোজা দাগ (Standing Line) টানো: . . . . .",
-        "answer": "Straight line drawn",
+        "id": "ppe-st-s5",
+        "chapterId": "pp-eng-u9",
+        "question": "What should we say to greet our teacher in the morning?",
+        "answer": "Good morning, Teacher.",
         "marks": 2
-      }
-    ],
-    "poemCompletion": [
-      {
-        "id": "ppe-p1",
-        "title": "Twinkle, Twinkle, Little Star",
-        "prompt": "Recite and complete the nursery rhyme 'Twinkle, Twinkle, Little Star'",
-        "lines": [
-          "Twinkle, twinkle, little star,",
-          "How I wonder what you are!",
-          "Up above the world so high,",
-          "Like a diamond in the sky."
-        ],
-        "marks": 5
       }
     ],
     "broadQuestions": [
       {
-        "id": "ppe-bq1",
-        "question": "পেন্সিল দিয়ে বিন্দুগুলো (Dots) মিলিয়ে একটি সুন্দর আপেল (Apple) আঁকো এবং তাতে লাল (Red) রঙ করো।",
-        "answer": "আপেল অঙ্কন ও রঙ সম্পন্ন করা।",
+        "id": "ppe-st-b1",
+        "chapterId": "pp-eng-u2",
+        "question": "Write the first 5 capital letters (A to E) and one word starting with each letter.",
+        "answer": "A - Apple, B - Ball, C - Cat, D - Dog, E - Egg.",
+        "marks": 5
+      }
+    ],
+    "poemCompletion": [
+      {
+        "id": "ppe-st-pc1",
+        "chapterId": "pp-eng-u9",
+        "title": "Jump Jump",
+        "poet": "NCTB Pre-Primary Rhyme (পৃ. ১০৪)",
+        "prompt": "Write the 4 lines of the rhyme 'Jump Jump':",
+        "lines": [
+          "Jump here, Jump there",
+          "Jump up, Jump down",
+          "Wave your arms, Kick your legs",
+          "And turn around."
+        ],
         "marks": 5
       }
     ]
