@@ -341,6 +341,67 @@ export function generateDynamicMathProblems(
           marks: broadMark
         });
       }
+    } else if (classId === "pre-primary") {
+      const chTag = singleChapterId ? { chapterId: singleChapterId } : {};
+      const friendName = pickRandom(NAMES.filter((n) => n !== name1)) || "মিনা";
+      if (isGeometry || singleChapterId === "pp-m-u2") {
+        problems.push({
+          id: `math-dyn-pp-geo-${Date.now()}-${i}`,
+          ...chTag,
+          question: `পেন্সিল দিয়ে একটি গোল (○), একটি তিনকোনা (△) ও একটি চারকোনা (▢) আকৃতি এঁকে লাল, সবুজ ও হলুদ রঙ করো এবং সহজ প্যাটার্ন দেখাও।`,
+          answer: `গোল, তিনকোনা ও চারকোনা আকৃতি অঙ্কন, রঙ করা এবং প্যাটার্ন সম্পন্ন।`,
+          marks: broadMark
+        });
+      } else if (singleChapterId === "pp-m-u1") {
+        const big = randInt(5, 9);
+        const small = randInt(1, 4);
+        problems.push({
+          id: `math-dyn-pp-cmp-${Date.now()}-${i}`,
+          ...chTag,
+          question: `${bnPossessive(name1)} কাছে ${toBnDigits(big)}টি এবং ${bnPossessive(friendName)} কাছে ${toBnDigits(small)}টি ${fruit} আছে। (ক) কার কাছে বেশি ${fruit} আছে? (খ) কার কাছে কম ${fruit} আছে?`,
+          answer: `(ক) ${name1}-এর কাছে বেশি (${toBnDigits(big)}টি) ${fruit} আছে। (খ) ${friendName}-এর কাছে কম (${toBnDigits(small)}টি) ${fruit} আছে।`,
+          marks: broadMark
+        });
+      } else if (singleChapterId === "pp-m-u3") {
+        problems.push({
+          id: `math-dyn-pp-cnt15-${Date.now()}-${i}`,
+          ...chTag,
+          question: `১ থেকে ৫ পর্যন্ত সংখ্যাগুলো ধারাবাহিকভাবে লেখো এবং প্রতিটি সংখ্যার পাশে সমান সংখ্যক ট্যালি দাগ (/) টেনে দেখাও।`,
+          answer: `১ (/), ২ (//), ৩ (///), ৪ (////), ৫ (/////)।`,
+          marks: broadMark
+        });
+      } else if (singleChapterId === "pp-m-u4") {
+        const start = randInt(11, 15);
+        problems.push({
+          id: `math-dyn-pp-cnt20-${Date.now()}-${i}`,
+          ...chTag,
+          question: `${toBnDigits(start)} থেকে ${toBnDigits(start + 4)} পর্যন্ত ৫টি সংখ্যা ধারাবাহিকভাবে লেখো এবং শূন্য (০) বলতে কী বোঝায় তা এক কথায় লেখো।`,
+          answer: `${toBnDigits(start)}, ${toBnDigits(start + 1)}, ${toBnDigits(start + 2)}, ${toBnDigits(start + 3)}, ${toBnDigits(start + 4)}। শূন্য (০) মানে কোনো কিছু না থাকা।`,
+          marks: broadMark
+        });
+      } else if (i % 2 === 0) {
+        const a = randInt(2, 5);
+        const b = randInt(1, 4);
+        const sum = a + b;
+        problems.push({
+          id: `math-dyn-pp-add-${Date.now()}-${i}`,
+          ...chTag,
+          question: `${bnPossessive(name1)} কাছে ${toBnDigits(a)}টি ${fruit} ছিল। ${friendName} তাকে আরও ${toBnDigits(b)}টি ${fruit} দিল। দাগ টেনে হিসাব করো এখন ${name1}-এর কাছে মোট কয়টি ${fruit} হলো?`,
+          answer: `আগে ছিল ${toBnDigits(a)}টি, পাওয়া গেল ${toBnDigits(b)}টি। মোট = ${toBnDigits(a)} + ${toBnDigits(b)} = ${toBnDigits(sum)}টি ${fruit}।`,
+          marks: broadMark
+        });
+      } else {
+        const total = randInt(5, 9);
+        const given = randInt(1, 4);
+        const rem = total - given;
+        problems.push({
+          id: `math-dyn-pp-sub-${Date.now()}-${i}`,
+          ...chTag,
+          question: `একটি ঝুড়িতে ${toBnDigits(total)}টি ${fruit} ছিল। তা থেকে ${toBnDigits(given)}টি ${fruit} খেয়ে ফেলা হলো। ঝুড়িতে আর কয়টি ${fruit} রইল?`,
+          answer: `ঝুড়িতে ছিল ${toBnDigits(total)}টি, খেয়ে ফেলা হলো ${toBnDigits(given)}টি। অবশিষ্ট = ${toBnDigits(total)} - ${toBnDigits(given)} = ${toBnDigits(rem)}টি ${fruit}।`,
+          marks: broadMark
+        });
+      }
     } else {
       if (isGeometry) {
         const base = randInt(5, 9);
@@ -5869,12 +5930,12 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "ppm-m1",
         "chapterId": "pp-m-u1",
         "lessonId": "pp-m-l1",
-        "question": "কোন পাত্রে বেশি পানি আছে? 🪣 বালতি নাকি 🥛 গ্লাস?",
+        "question": "কোন পাত্রে বেশি পানি ধরে? বালতি নাকি গ্লাস?",
         "options": [
           "বালতি",
           "গ্লাস",
-          "দুটোতেই সমান",
-          "কোনোটিতেই নেই"
+          "দুটোতে সমান",
+          "কোনোটিতেই নয়"
         ],
         "answer": "বালতি",
         "marks": 1
@@ -5882,110 +5943,110 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
       {
         "id": "ppm-m2",
         "chapterId": "pp-m-u1",
-        "lessonId": "pp-m-l2",
-        "question": "কোন প্রাণীটি আকারে বড়? 🐘 হাতি নাকি 🐱 বিড়াল?",
+        "lessonId": "pp-m-l1",
+        "question": "৫ ও ৩-এর মধ্যে কোন সংখ্যাটি বড়?",
         "options": [
-          "হাতি",
-          "বিড়াল",
-          "দুটোই সমান",
-          "কোনোটিই নয়"
+          "৫",
+          "৩",
+          "দুটো সমান",
+          "০"
         ],
-        "answer": "হাতি",
+        "answer": "৫",
         "marks": 1
       },
       {
         "id": "ppm-m3",
         "chapterId": "pp-m-u1",
-        "lessonId": "pp-m-l3",
-        "question": "কোন বস্তুটি ভারী? 🪨 বড় পাথর নাকি 🍃 গাছের পাতা?",
+        "lessonId": "pp-m-l2",
+        "question": "দুটি মোমবাতির মধ্যে যেটি বেশি প্রশস্ত ও চওড়া তাকে কী বলে?",
         "options": [
-          "বড় পাথর",
-          "গাছের পাতা",
-          "দুটোই হালকা",
-          "কোনোটিই নয়"
+          "মোটা মোমবাতি",
+          "চিকন মোমবাতি",
+          "খাটো মোমবাতি",
+          "নিচু মোমবাতি"
         ],
-        "answer": "বড় পাথর",
+        "answer": "মোটা মোমবাতি",
         "marks": 1
       },
       {
         "id": "ppm-m4",
-        "chapterId": "pp-m-u2",
-        "lessonId": "pp-m-l4",
-        "question": "গোল বা বৃত্তাকার (○) আকৃতির জিনিস কোনটি? ⚽ ফুটবল নাকি 📐 স্কেল?",
+        "chapterId": "pp-m-u1",
+        "lessonId": "pp-m-l2",
+        "question": "একটি লম্বা ও একটি খাটো পেন্সিলের মধ্যে কোনটি দৈর্ঘ্যে বেশি?",
         "options": [
-          "ফুটবল",
-          "স্কেল",
-          "বই",
-          "টেবিল"
+          "লম্বা পেন্সিল",
+          "খাটো পেন্সিল",
+          "ভাঙা পেন্সিল",
+          "ছোট পেন্সিল"
         ],
-        "answer": "ফুটবল",
+        "answer": "লম্বা পেন্সিল",
         "marks": 1
       },
       {
         "id": "ppm-m5",
-        "chapterId": "pp-m-u2",
-        "lessonId": "pp-m-l5",
-        "question": "সিঙ্গাড়ার আকৃতি দেখতে কেমন? 🥟",
+        "chapterId": "pp-m-u1",
+        "lessonId": "pp-m-l3",
+        "question": "দুটি পাহাড়ের ছবিতে বইয়ে উঁচু পাহাড়ে কোন রঙ করতে বলা হয়েছে?",
         "options": [
-          "তিনকোনা (ত্রিভুজ)",
-          "গোল (বৃত্ত)",
-          "চারকোনা (বর্গ)",
-          "লম্বা"
+          "বেগুনি",
+          "সাদা",
+          "কালো",
+          "আকাশি"
         ],
-        "answer": "তিনকোনা (ত্রিভুজ)",
+        "answer": "বেগুনি",
         "marks": 1
       },
       {
         "id": "ppm-m6",
-        "chapterId": "pp-m-u2",
-        "lessonId": "pp-m-l6",
-        "question": "বই বা খাতার আকৃতি দেখতে কেমন? 📖",
+        "chapterId": "pp-m-u1",
+        "lessonId": "pp-m-l3",
+        "question": "একটি লোহার তালা ও একটি গাছের পাতার মধ্যে কোনটি হালকা?",
         "options": [
-          "চারকোনা (চতুর্ভুজ)",
-          "গোল (বৃত্ত)",
-          "তিনকোনা (ত্রিভুজ)",
-          "তারা"
+          "গাছের পাতা",
+          "লোহার তালা",
+          "দুটোই সমান",
+          "কোনোটিই নয়"
         ],
-        "answer": "চারকোনা (চতুর্ভুজ)",
+        "answer": "গাছের পাতা",
         "marks": 1
       },
       {
         "id": "ppm-m7",
-        "chapterId": "pp-m-u3",
-        "lessonId": "pp-m-l7",
-        "question": "🍎 একটি আপেল ছবির সঠিক সংখ্যা কোনটি?",
+        "chapterId": "pp-m-u2",
+        "lessonId": "pp-m-l4",
+        "question": "গোল (বৃত্তাকার) আকৃতির মতো দেখতে জিনিস কোনটি?",
         "options": [
-          "১",
-          "২",
-          "৩",
-          "৪"
+          "বল",
+          "দেশলাই বাক্স",
+          "বই",
+          "জন্মদিনের টুপি"
         ],
-        "answer": "১",
+        "answer": "বল",
         "marks": 1
       },
       {
         "id": "ppm-m8",
-        "chapterId": "pp-m-u3",
-        "lessonId": "pp-m-l7",
-        "question": "🐥🐥 এখানে কয়টি হাঁসের ছানা আছে?",
+        "chapterId": "pp-m-u2",
+        "lessonId": "pp-m-l4",
+        "question": "রেলগাড়ির চাকা বা সাইকেলের চাকা দেখতে কেমন?",
         "options": [
-          "১টি",
-          "২টি",
-          "৩টি",
-          "৪টি"
+          "গোল",
+          "তিনকোনা",
+          "চারকোনা",
+          "লম্বাটে"
         ],
-        "answer": "২টি",
+        "answer": "গোল",
         "marks": 1
       },
       {
         "id": "ppm-m9",
-        "chapterId": "pp-m-u3",
-        "lessonId": "pp-m-l8",
-        "question": "🌸🌸🌸 এখানে কয়টি ফুল আছে?",
+        "chapterId": "pp-m-u2",
+        "lessonId": "pp-m-l5",
+        "question": "একটি তিনকোনা (△) আকৃতির কয়টি কোণা থাকে?",
         "options": [
-          "২টি",
           "৩টি",
           "৪টি",
+          "২টি",
           "৫টি"
         ],
         "answer": "৩টি",
@@ -5993,351 +6054,797 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
       },
       {
         "id": "ppm-m10",
+        "chapterId": "pp-m-u2",
+        "lessonId": "pp-m-l5",
+        "question": "দেশলাই বাক্স বা বইয়ের ওপরের তল দেখতে কোন আকৃতির মতো?",
+        "options": [
+          "চারকোনা",
+          "গোল",
+          "তিনকোনা",
+          "বাঁকা"
+        ],
+        "answer": "চারকোনা",
+        "marks": 1
+      },
+      {
+        "id": "ppm-m11",
+        "chapterId": "pp-m-u2",
+        "lessonId": "pp-m-l6",
+        "question": "প্যাটার্ন: লাল ফুল, সবুজ ফুল, লাল ফুল, সবুজ ফুল — এরপর কী আসবে?",
+        "options": [
+          "লাল ফুল",
+          "নীল ফুল",
+          "হলুদ ফুল",
+          "সাদা ফুল"
+        ],
+        "answer": "লাল ফুল",
+        "marks": 1
+      },
+      {
+        "id": "ppm-m12",
+        "chapterId": "pp-m-u2",
+        "lessonId": "pp-m-l6",
+        "question": "প্যাটার্ন: চারকোনা, তিনকোনা, চারকোনা, তিনকোনা — পরের ঘরে কী বসবে?",
+        "options": [
+          "চারকোনা",
+          "গোল",
+          "তিনকোনা",
+          "চোঙ"
+        ],
+        "answer": "চারকোনা",
+        "marks": 1
+      },
+      {
+        "id": "ppm-m13",
+        "chapterId": "pp-m-u3",
+        "lessonId": "pp-m-l7",
+        "question": "‘সংখ্যার ছড়া’ অনুসারে ‘এক এর পরে’ কোন সংখ্যা আসে?",
+        "options": [
+          "দুই",
+          "তিন",
+          "চার",
+          "পাঁচ"
+        ],
+        "answer": "দুই",
+        "marks": 1
+      },
+      {
+        "id": "ppm-m14",
+        "chapterId": "pp-m-u3",
+        "lessonId": "pp-m-l7",
+        "question": "সাইকেলের সামনে ও পেছনে মোট কয়টি চাকা থাকে?",
+        "options": [
+          "২টি",
+          "১টি",
+          "৩টি",
+          "৪টি"
+        ],
+        "answer": "২টি",
+        "marks": 1
+      },
+      {
+        "id": "ppm-m15",
         "chapterId": "pp-m-u3",
         "lessonId": "pp-m-l8",
-        "question": "🚗🚗🚗🚗 এখানে কয়টি গাড়ি আছে?",
+        "question": "একটি রিকশায় মোট কয়টি চাকা থাকে?",
         "options": [
           "৩টি",
+          "২টি",
           "৪টি",
-          "৫টি",
-          "৬টি"
+          "৫টি"
+        ],
+        "answer": "৩টি",
+        "marks": 1
+      },
+      {
+        "id": "ppm-m16",
+        "chapterId": "pp-m-u3",
+        "lessonId": "pp-m-l8",
+        "question": "একটি টেবিল বা চেয়ারের সাধারণত কয়টি পায়া থাকে?",
+        "options": [
+          "৪টি",
+          "২টি",
+          "৩টি",
+          "৫টি"
         ],
         "answer": "৪টি",
         "marks": 1
       },
       {
-        "id": "ppm-m11",
+        "id": "ppm-m17",
         "chapterId": "pp-m-u3",
         "lessonId": "pp-m-l9",
-        "question": "⭐️⭐️⭐️⭐️⭐️ এখানে কয়টি তারা আছে?",
+        "question": "আমাদের এক হাতে মোট কয়টি আঙুল আছে?",
         "options": [
-          "৪টি",
           "৫টি",
-          "৬টি",
-          "৭টি"
+          "৩টি",
+          "৪টি",
+          "৬টি"
         ],
         "answer": "৫টি",
         "marks": 1
       },
       {
-        "id": "ppm-m12",
-        "chapterId": "pp-m-u4",
-        "lessonId": "pp-m-l10",
-        "question": "৫ এর পরের সংখ্যা কোনটি?",
+        "id": "ppm-m18",
+        "chapterId": "pp-m-u3",
+        "lessonId": "pp-m-l9",
+        "question": "৪টি ফুলের ছবি বোঝাতে কয়টি সমান সংখ্যক দাগ টানতে হবে?",
         "options": [
-          "৪",
-          "৬",
-          "৭",
-          "৮"
+          "৪টি (////)",
+          "২টি (//)",
+          "৩টি (///)",
+          "৫টি (/////)"
         ],
-        "answer": "৬",
+        "answer": "৪টি (////)",
         "marks": 1
       },
       {
-        "id": "ppm-m13",
+        "id": "ppm-m19",
         "chapterId": "pp-m-u4",
         "lessonId": "pp-m-l10",
-        "question": "সপ্তাহে মোট কয় দিন?",
+        "question": "৬-এর ঠিক পরের সংখ্যা কোনটি?",
         "options": [
+          "৭",
+          "৫",
+          "৮",
+          "৯"
+        ],
+        "answer": "৭",
+        "marks": 1
+      },
+      {
+        "id": "ppm-m20",
+        "chapterId": "pp-m-u4",
+        "lessonId": "pp-m-l10",
+        "question": "এক সপ্তাহে মোট কয়দিন হয়?",
+        "options": [
+          "৭ দিন",
           "৫ দিন",
           "৬ দিন",
-          "৭ দিন",
           "৮ দিন"
         ],
         "answer": "৭ দিন",
         "marks": 1
       },
       {
-        "id": "ppm-m14",
+        "id": "ppm-m21",
         "chapterId": "pp-m-u4",
-        "lessonId": "pp-m-l12",
-        "question": "গাছে কোনো পাখি বসে নেই, এর অর্থ পাখির সংখ্যা কত?",
+        "lessonId": "pp-m-l11",
+        "question": "ঝুড়িতে ৩টি আম ছিল এবং সবগুলো খেয়ে ফেলা হলো; এখন ঝুড়িতে কয়টি আম আছে?",
         "options": [
-          "১",
-          "২",
-          "০ (শূন্য)",
-          "৫"
+          "০টি",
+          "১টি",
+          "২টি",
+          "৩টি"
         ],
-        "answer": "০ (শূন্য)",
+        "answer": "০টি",
         "marks": 1
       },
       {
-        "id": "ppm-m15",
+        "id": "ppm-m22",
         "chapterId": "pp-m-u4",
-        "lessonId": "pp-m-l12",
-        "question": "এক দশ সমান কত সংখ্যা?",
+        "lessonId": "pp-m-l11",
+        "question": "৯ ও ১ যোগ করলে কত হয়?",
         "options": [
           "১০",
-          "৯",
           "৮",
-          "৭"
+          "৯",
+          "১১"
         ],
         "answer": "১০",
         "marks": 1
       },
       {
-        "id": "ppm-top-m1a",
-        "chapterId": "pp-m-u1",
-        "lessonId": "pp-m-u1-l1",
-        "question": "‘তুলনামূলক ধারণা’ অধ্যায়ে কোন বিষয়টি শেখা হয়?",
-        "options": [
-          "তুলনামূলক ধারণা",
-          "ইংরেজি কবিতা",
-          "ভ্রমণ",
-          "কোনোটিই নয়"
-        ],
-        "answer": "তুলনামূলক ধারণা",
-        "marks": 1
-      },
-      {
-        "id": "ppm-top-m1b",
-        "chapterId": "pp-m-u1",
-        "lessonId": "pp-m-u1-l1",
-        "question": "২টি বল ও ১টি বল একসাথে করলে মোট কয়টি বল হয়?",
-        "options": [
-          "১টি",
-          "২টি",
-          "৩টি",
-          "৪টি"
-        ],
-        "answer": "৩টি",
-        "marks": 1
-      },
-      {
-        "id": "ppm-top-m2a",
-        "chapterId": "pp-m-u2",
-        "lessonId": "pp-m-u2-l1",
-        "question": "‘জ্যামিতিক আকৃতি ও রঙ’ অধ্যায়ে কোন বিষয়টি শেখা হয়?",
-        "options": [
-          "জ্যামিতিক আকৃতি ও রঙ",
-          "ইংরেজি কবিতা",
-          "ভ্রমণ",
-          "কোনোটিই নয়"
-        ],
-        "answer": "জ্যামিতিক আকৃতি ও রঙ",
-        "marks": 1
-      },
-      {
-        "id": "ppm-top-m3a",
-        "chapterId": "pp-m-u3",
-        "lessonId": "pp-m-u3-l1",
-        "question": "‘সংখ্যা ১-৫’ অধ্যায়ে কোন বিষয়টি শেখা হয়?",
-        "options": [
-          "সংখ্যা ১-৫",
-          "ইংরেজি কবিতা",
-          "ভ্রমণ",
-          "কোনোটিই নয়"
-        ],
-        "answer": "সংখ্যা ১-৫",
-        "marks": 1
-      },
-      {
-        "id": "ppm-top-m4a",
+        "id": "ppm-m23",
         "chapterId": "pp-m-u4",
-        "lessonId": "pp-m-u4-l1",
-        "question": "‘সংখ্যা ৬-১০ ও শূন্য’ অধ্যায়ে কোন বিষয়টি শেখা হয়?",
+        "lessonId": "pp-m-l12",
+        "question": "১ থেকে ২০ পর্যন্ত গণনায় ১৩-এর ঠিক পরের সংখ্যা কোনটি?",
         "options": [
-          "সংখ্যা ৬-১০ ও শূন্য",
-          "ইংরেজি কবিতা",
-          "ভ্রমণ",
-          "কোনোটিই নয়"
+          "১৪",
+          "১২",
+          "১৫",
+          "১৬"
         ],
-        "answer": "সংখ্যা ৬-১০ ও শূন্য",
+        "answer": "১৪",
         "marks": 1
       },
       {
-        "id": "ppm-top-m5a",
-        "chapterId": "pp-m-u5",
-        "lessonId": "pp-m-u5-l1",
-        "question": "‘সহজ একত্রীকরণ ও বিন্যাস’ অধ্যায়ে কোন বিষয়টি শেখা হয়?",
+        "id": "ppm-m24",
+        "chapterId": "pp-m-u4",
+        "lessonId": "pp-m-l12",
+        "question": "১৯-এর ঠিক পরের সংখ্যাটি কী?",
         "options": [
-          "সহজ একত্রীকরণ ও বিন্যাস",
-          "ইংরেজি কবিতা",
-          "ভ্রমণ",
-          "কোনোটিই নয়"
+          "২০",
+          "১৮",
+          "১৭",
+          "১০"
         ],
-        "answer": "সহজ একত্রীকরণ ও বিন্যাস",
+        "answer": "২০",
         "marks": 1
       },
       {
-        "id": "ppm-tp-m1",
+        "id": "ppm-m25",
         "chapterId": "pp-m-u5",
-        "lessonId": "pp-m-u5-l1",
-        "question": "৩টি আপেলের সাথে আরও ২টি আপেল রাখলে মোট কয়টি আপেল হয়?",
+        "lessonId": "pp-m-l13",
+        "question": "৬ ও ৯-এর মধ্যে বড় সংখ্যা কোনটি?",
         "options": [
-          "৪টি",
-          "৫টি",
-          "৬টি",
-          "২টি"
+          "৯",
+          "৬",
+          "০",
+          "৫"
         ],
-        "answer": "৫টি",
+        "answer": "৯",
         "marks": 1
       },
       {
-        "id": "ppm-tp-m2",
+        "id": "ppm-m26",
         "chapterId": "pp-m-u5",
-        "lessonId": "pp-m-u5-l1",
-        "question": "৫টি আম থেকে ২টি খেয়ে ফেললে কয়টি আম বাকি থাকে?",
+        "lessonId": "pp-m-l13",
+        "question": "২, ৭, ৪ সংখ্যাগুলোকে ছোট থেকে বড় সাজালে কোনটি ঠিক?",
         "options": [
-          "২টি",
-          "৩টি",
-          "৪টি",
-          "৫টি"
+          "২, ৪, ৭",
+          "৭, ৪, ২",
+          "৪, ২, ৭",
+          "৭, ২, ৪"
         ],
-        "answer": "৩টি",
+        "answer": "২, ৪, ৭",
+        "marks": 1
+      },
+      {
+        "id": "ppm-m27",
+        "chapterId": "pp-m-u5",
+        "lessonId": "pp-m-l14",
+        "question": "দাগ টেনে যোগ করো: ৫ + ২ = কত?",
+        "options": [
+          "৭",
+          "৬",
+          "৮",
+          "৩"
+        ],
+        "answer": "৭",
+        "marks": 1
+      },
+      {
+        "id": "ppm-m28",
+        "chapterId": "pp-m-u5",
+        "lessonId": "pp-m-l14",
+        "question": "দাগ টেনে যোগ করো: ২ + ৬ = কত?",
+        "options": [
+          "৮",
+          "৭",
+          "৯",
+          "৪"
+        ],
+        "answer": "৮",
+        "marks": 1
+      },
+      {
+        "id": "ppm-m29",
+        "chapterId": "pp-m-u5",
+        "lessonId": "pp-m-l15",
+        "question": "দাগ টেনে বিয়োগ করো: ৭ − ৪ = কত?",
+        "options": [
+          "৩",
+          "২",
+          "৪",
+          "৫"
+        ],
+        "answer": "৩",
+        "marks": 1
+      },
+      {
+        "id": "ppm-m30",
+        "chapterId": "pp-m-u5",
+        "lessonId": "pp-m-l15",
+        "question": "দাগ টেনে বিয়োগ করো: ৯ − ৩ = কত?",
+        "options": [
+          "৬",
+          "৫",
+          "৭",
+          "৪"
+        ],
+        "answer": "৬",
         "marks": 1
       }
     ],
     "fillInTheBlanks": [
       {
         "id": "ppm-f1",
-        "chapterId": "pp-m-u3",
-        "lessonId": "pp-m-l7",
-        "sentence": "১, [       ], ৩, ৪, ৫ (খালি ঘরে সংখ্যা বসাও)",
-        "answer": "২",
+        "chapterId": "pp-m-u1",
+        "lessonId": "pp-m-l1",
+        "sentence": "ছোট ঘরের চেয়ে বড় ঘরে ____ সংখ্যক জিনিস থাকে।",
+        "answer": "বেশি",
         "marks": 2
       },
       {
         "id": "ppm-f2",
-        "chapterId": "pp-m-u3",
-        "lessonId": "pp-m-l8",
-        "sentence": "১, ২, ৩, [       ], ৫ (খালি ঘরে সংখ্যা বসাও)",
-        "answer": "৪",
+        "chapterId": "pp-m-u1",
+        "lessonId": "pp-m-l1",
+        "sentence": "বিড়ালের চেয়ে বাঘ আকারে ____।",
+        "answer": "বড়",
         "marks": 2
       },
       {
         "id": "ppm-f3",
-        "chapterId": "pp-m-u4",
-        "lessonId": "pp-m-l10",
-        "sentence": "৫, ৬, [       ], ৮, ৯, ১০ (খালি ঘর পূরণ করো)",
-        "answer": "৭",
+        "chapterId": "pp-m-u1",
+        "lessonId": "pp-m-l3",
+        "sentence": "শুকনো পালকের চেয়ে পাথর অনেক ____।",
+        "answer": "ভারী",
         "marks": 2
       },
       {
         "id": "ppm-f4",
-        "chapterId": "pp-m-u4",
-        "lessonId": "pp-m-l11",
-        "sentence": "৭, ৮, [       ], ১০ (খালি ঘর পূরণ করো)",
-        "answer": "৯",
+        "chapterId": "pp-m-u1",
+        "lessonId": "pp-m-l1",
+        "sentence": "পাঁচের চেয়ে তিন সংখ্যাটি ____।",
+        "answer": "কম",
         "marks": 2
       },
       {
         "id": "ppm-f5",
         "chapterId": "pp-m-u1",
         "lessonId": "pp-m-l2",
-        "sentence": "হাতি আকারে বড় এবং ইঁদুর আকারে ____।",
+        "sentence": "বাস গাড়ির চেয়ে প্রাইভেট কার আকারে ____।",
         "answer": "ছোট",
         "marks": 2
       },
       {
         "id": "ppm-f6",
-        "chapterId": "pp-m-u2",
-        "lessonId": "pp-m-l4",
-        "sentence": "সূর্য ও পূর্ণিমার চাঁদ দেখতে ____ আকৃতির।",
-        "answer": "গোল",
+        "chapterId": "pp-m-u1",
+        "lessonId": "pp-m-l2",
+        "sentence": "তালগাছ অনেক ____ ও সুপারি গাছের পাশে দাঁড়িয়ে থাকে।",
+        "answer": "লম্বা",
         "marks": 2
       },
       {
         "id": "ppm-f7",
-        "chapterId": "pp-m-u4",
-        "lessonId": "pp-m-l12",
-        "sentence": "কিছু না থাকার অর্থ হলো ____।",
-        "answer": "শূন্য (০)",
+        "chapterId": "pp-m-u2",
+        "lessonId": "pp-m-l4",
+        "sentence": "বল ও মার্বেলের আকৃতি হলো ____।",
+        "answer": "গোল",
         "marks": 2
       },
       {
         "id": "ppm-f8",
-        "chapterId": "pp-m-u5",
-        "lessonId": "pp-m-l13",
-        "sentence": "১টি মার্বেল ও আরেকটি মার্বেল একত্র করলে মোট ____টি মার্বেল হয়।",
-        "answer": "২টি",
+        "chapterId": "pp-m-u2",
+        "lessonId": "pp-m-l5",
+        "sentence": "তিনটি কোণা বা ধার থাকলে তাকে ____ বলে।",
+        "answer": "তিনকোনা",
         "marks": 2
       },
       {
         "id": "ppm-f9",
-        "chapterId": "pp-m-u5",
-        "lessonId": "pp-m-l14",
-        "sentence": "২টি বেলুন থেকে ১টি ফুটে গেলে আর ____টি থাকে।",
-        "answer": "১টি",
+        "chapterId": "pp-m-u2",
+        "lessonId": "pp-m-l5",
+        "sentence": "চারটি কোণা থাকলে তাকে ____ আকৃতি বলে।",
+        "answer": "চারকোনা",
         "marks": 2
       },
       {
         "id": "ppm-f10",
-        "chapterId": "pp-m-u3",
-        "lessonId": "pp-m-l9",
-        "sentence": "আমাদের এক হাতে মোট ____টি আঙুল আছে।",
-        "answer": "৫টি",
+        "chapterId": "pp-m-u2",
+        "lessonId": "pp-m-l6",
+        "sentence": "প্যাটার্ন পৃষ্ঠায় জগটিকে ____ রঙ ও গ্লাসটি সবুজ রঙ করতে বলা হয়েছে।",
+        "answer": "লাল",
         "marks": 2
       },
       {
-        "id": "ppm-top-f1a",
-        "chapterId": "pp-m-u1",
-        "lessonId": "pp-m-u1-l1",
-        "sentence": "‘তুলনামূলক ধারণা’ আমাদের গণিতের ____ মজবুত করে।",
-        "answer": "ধারণা",
-        "marks": 1
-      },
-      {
-        "id": "ppm-top-f1b",
-        "chapterId": "pp-m-u1",
-        "lessonId": "pp-m-u1-l1",
-        "sentence": "একটি গোল চাকার আকৃতি ____-এর মতো।",
-        "answer": "বৃত্ত",
-        "marks": 1
-      },
-      {
-        "id": "ppm-top-f2a",
+        "id": "ppm-f11",
         "chapterId": "pp-m-u2",
-        "lessonId": "pp-m-u2-l1",
-        "sentence": "‘জ্যামিতিক আকৃতি ও রঙ’ আমাদের গণিতের ____ মজবুত করে।",
-        "answer": "ধারণা",
-        "marks": 1
+        "lessonId": "pp-m-l6",
+        "sentence": "গ্লাসটিতে ____ রঙ করতে বলা হয়েছে।",
+        "answer": "সবুজ",
+        "marks": 2
       },
       {
-        "id": "ppm-top-f3a",
+        "id": "ppm-f12",
+        "chapterId": "pp-m-u2",
+        "lessonId": "pp-m-l6",
+        "sentence": "নিয়ম মেনে ছবি বা রঙ সাজানোকে ____ বলে।",
+        "answer": "প্যাটার্ন",
+        "marks": 2
+      },
+      {
+        "id": "ppm-f13",
         "chapterId": "pp-m-u3",
-        "lessonId": "pp-m-u3-l1",
-        "sentence": "‘সংখ্যা ১-৫’ আমাদের গণিতের ____ মজবুত করে।",
-        "answer": "ধারণা",
-        "marks": 1
+        "lessonId": "pp-m-l7",
+        "sentence": "একটি মাছ বোঝাতে বাংলায় কথায় ____ লেখা হয়।",
+        "answer": "এক",
+        "marks": 2
       },
       {
-        "id": "ppm-top-f4a",
-        "chapterId": "pp-m-u4",
-        "lessonId": "pp-m-u4-l1",
-        "sentence": "‘সংখ্যা ৬-১০ ও শূন্য’ আমাদের গণিতের ____ মজবুত করে।",
-        "answer": "ধারণা",
-        "marks": 1
+        "id": "ppm-f14",
+        "chapterId": "pp-m-u3",
+        "lessonId": "pp-m-l8",
+        "sentence": "১, ২, ____, ৪, ৫।",
+        "answer": "৩",
+        "marks": 2
       },
       {
-        "id": "ppm-top-f5a",
-        "chapterId": "pp-m-u5",
-        "lessonId": "pp-m-u5-l1",
-        "sentence": "‘সহজ একত্রীকরণ ও বিন্যাস’ আমাদের গণিতের ____ মজবুত করে।",
-        "answer": "ধারণা",
-        "marks": 1
-      },
-      {
-        "id": "ppm-tp-f1",
-        "chapterId": "pp-m-u5",
-        "lessonId": "pp-m-u5-l1",
-        "sentence": "২টি কলম আর ২টি কলম একসাথে করলে ____টি কলম হয়।",
+        "id": "ppm-f15",
+        "chapterId": "pp-m-u3",
+        "lessonId": "pp-m-l8",
+        "sentence": "তিনের ঠিক পরের সংখ্যাটি হলো ____।",
         "answer": "৪",
+        "marks": 2
+      },
+      {
+        "id": "ppm-f16",
+        "chapterId": "pp-m-u3",
+        "lessonId": "pp-m-l9",
+        "sentence": "ছবি গুনে সমান সংখ্যক দাগ টানাকে ____ দাগ বলে।",
+        "answer": "ট্যালি",
+        "marks": 2
+      },
+      {
+        "id": "ppm-f17",
+        "chapterId": "pp-m-u3",
+        "lessonId": "pp-m-l9",
+        "sentence": "৪-এর ঠিক পরের সংখ্যা হলো ____।",
+        "answer": "৫",
+        "marks": 2
+      },
+      {
+        "id": "ppm-f18",
+        "chapterId": "pp-m-u3",
+        "lessonId": "pp-m-l7",
+        "sentence": "গণনা শুরু হয় প্রথম সংখ্যা ____ থেকে।",
+        "answer": "১",
+        "marks": 2
+      },
+      {
+        "id": "ppm-f19",
+        "chapterId": "pp-m-u4",
+        "lessonId": "pp-m-l10",
+        "sentence": "৫-এর ঠিক পরের সংখ্যা হলো ____।",
+        "answer": "৬",
+        "marks": 2
+      },
+      {
+        "id": "ppm-f20",
+        "chapterId": "pp-m-u4",
+        "lessonId": "pp-m-l10",
+        "sentence": "ছয়ের পরের সংখ্যা হলো ____।",
+        "answer": "৭",
+        "marks": 2
+      },
+      {
+        "id": "ppm-f21",
+        "chapterId": "pp-m-u4",
+        "lessonId": "pp-m-l10",
+        "sentence": "৮ ও ১০-এর মাঝখানের সংখ্যা হলো ____।",
+        "answer": "৯",
+        "marks": 2
+      },
+      {
+        "id": "ppm-f22",
+        "chapterId": "pp-m-u4",
+        "lessonId": "pp-m-l11",
+        "sentence": "ডালে কোনো পাখি না থাকলে সেখানে ____ টি পাখি থাকে।",
+        "answer": "০",
+        "marks": 2
+      },
+      {
+        "id": "ppm-f23",
+        "chapterId": "pp-m-u4",
+        "lessonId": "pp-m-l12",
+        "sentence": "১১-এর ঠিক পরের সংখ্যাটি হলো ____।",
+        "answer": "১২",
+        "marks": 2
+      },
+      {
+        "id": "ppm-f24",
+        "chapterId": "pp-m-u4",
+        "lessonId": "pp-m-l12",
+        "sentence": "১৮, ১৯, ____।",
+        "answer": "২০",
+        "marks": 2
+      },
+      {
+        "id": "ppm-f25",
+        "chapterId": "pp-m-u5",
+        "lessonId": "pp-m-l14",
+        "sentence": "দুই আর দুই যোগ করলে কথায় ____ হয়।",
+        "answer": "চার",
+        "marks": 2
+      },
+      {
+        "id": "ppm-f26",
+        "chapterId": "pp-m-u5",
+        "lessonId": "pp-m-l14",
+        "sentence": "পাঁচ আর দুই যোগ করলে কথায় ____ হয়।",
+        "answer": "সাত",
+        "marks": 2
+      },
+      {
+        "id": "ppm-f27",
+        "chapterId": "pp-m-u5",
+        "lessonId": "pp-m-l15",
+        "sentence": "আট থেকে দুই বাদ দিলে কথায় ____ থাকে।",
+        "answer": "ছয়",
+        "marks": 2
+      },
+      {
+        "id": "ppm-f28",
+        "chapterId": "pp-m-u5",
+        "lessonId": "pp-m-l14",
+        "sentence": "সাত আর এক যোগ করলে কথায় ____ হয়।",
+        "answer": "আট",
+        "marks": 2
+      },
+      {
+        "id": "ppm-f29",
+        "chapterId": "pp-m-u5",
+        "lessonId": "pp-m-l14",
+        "sentence": "আট আর এক যোগ করলে কথায় ____ হয়।",
+        "answer": "নয়",
+        "marks": 2
+      },
+      {
+        "id": "ppm-f30",
+        "chapterId": "pp-m-u5",
+        "lessonId": "pp-m-l13",
+        "sentence": "৩, ১, ২ সংখ্যাগুলোকে ছোট থেকে বড় সাজালে মাঝের সংখ্যাটি কথায় ____ হয়।",
+        "answer": "দুই",
+        "marks": 2
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "ppm-tf1",
+        "chapterId": "pp-m-u1",
+        "lessonId": "pp-m-l1",
+        "statement": "বিড়াল বাঘের চেয়ে বড়।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: বাঘ বিড়ালের চেয়ে বড়)",
+        "marks": 1
+      },
+      {
+        "id": "ppm-tf2",
+        "chapterId": "pp-m-u1",
+        "lessonId": "pp-m-l2",
+        "statement": "তালগাছ ঘাসের চেয়ে লম্বা।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "ppm-tf3",
+        "chapterId": "pp-m-u1",
+        "lessonId": "pp-m-l3",
+        "statement": "উঁচু ও নিচু পাহাড় তুলনা করা যায়।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "ppm-tf4",
+        "chapterId": "pp-m-u2",
+        "lessonId": "pp-m-l4",
+        "statement": "বল ও মার্বেল চারকোনা আকৃতির হয়।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: বল ও মার্বেল গোল আকৃতির হয়)",
+        "marks": 1
+      },
+      {
+        "id": "ppm-tf5",
+        "chapterId": "pp-m-u2",
+        "lessonId": "pp-m-l5",
+        "statement": "তিনকোনা আকৃতির ৩টি কোণা থাকে।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "ppm-tf6",
+        "chapterId": "pp-m-u2",
+        "lessonId": "pp-m-l6",
+        "statement": "জগ, গ্লাস, জগ, গ্লাস প্যাটার্নের পরের পাত্রটি গ্লাস।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: পরের পাত্রটি জগ)",
+        "marks": 1
+      },
+      {
+        "id": "ppm-tf7",
+        "chapterId": "pp-m-u3",
+        "lessonId": "pp-m-l7",
+        "statement": "সংখ্যার ছড়ায় একের পরে দুই ও দুইয়ের পরে তিন আসে।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "ppm-tf8",
+        "chapterId": "pp-m-u3",
+        "lessonId": "pp-m-l8",
+        "statement": "তিনটি পাখির জন্য ৩টি দাগ টানা হয়।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "ppm-tf9",
+        "chapterId": "pp-m-u3",
+        "lessonId": "pp-m-l9",
+        "statement": "আমাদের এক হাতে ৫টি আঙুল আছে।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "ppm-tf10",
+        "chapterId": "pp-m-u4",
+        "lessonId": "pp-m-l10",
+        "statement": "৬-এর ঠিক পরের সংখ্যা ৮।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: ৬-এর ঠিক পরের সংখ্যা ৭)",
+        "marks": 1
+      },
+      {
+        "id": "ppm-tf11",
+        "chapterId": "pp-m-u4",
+        "lessonId": "pp-m-l11",
+        "statement": "ডালে কোনো পাখি না থাকলে ০টি পাখি আছে।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "ppm-tf12",
+        "chapterId": "pp-m-u4",
+        "lessonId": "pp-m-l12",
+        "statement": "১ থেকে ২০ পর্যন্ত গণনায় শেষ সংখ্যা ২০।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "ppm-tf13",
+        "chapterId": "pp-m-u5",
+        "lessonId": "pp-m-l13",
+        "statement": "১, ৭, ৪ সংখ্যাগুলোকে বড় থেকে ছোট সাজালে ৭, ৪, ১ হয়।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "ppm-tf14",
+        "chapterId": "pp-m-u5",
+        "lessonId": "pp-m-l14",
+        "statement": "৪ ও ৩ যোগ করলে ৭ হয়।",
+        "isTrue": true,
+        "answer": "শুদ্ধ",
+        "marks": 1
+      },
+      {
+        "id": "ppm-tf15",
+        "chapterId": "pp-m-u5",
+        "lessonId": "pp-m-l15",
+        "statement": "৮ থেকে ৫ বাদ দিলে ৪ থাকে।",
+        "isTrue": false,
+        "answer": "অশুদ্ধ (সঠিক: ৮ থেকে ৫ বাদ দিলে ৩ থাকে)",
         "marks": 1
       }
     ],
     "matching": [
       {
         "id": "ppm-mat1",
+        "chapterId": "pp-m-u1",
+        "lessonId": "pp-m-l1",
+        "left": [
+          "(ক) ছোট ও বড়",
+          "(খ) মোটা ও চিকন",
+          "(গ) লম্বা ও খাটো",
+          "(ঘ) উঁচু ও নিচু",
+          "(ঙ) বেশি ও কম"
+        ],
+        "right": [
+          "(i) তালগাছ ও ঘাস",
+          "(ii) ৫টি ও ২টি",
+          "(iii) বিড়াল ও বাঘ",
+          "(iv) মোমবাতি দুটি",
+          "(v) দুটি পাহাড়"
+        ],
+        "marks": 5,
+        "answers": [
+          "(ক) ছোট ও বড় — (iii) বিড়াল ও বাঘ",
+          "(খ) মোটা ও চিকন — (iv) মোমবাতি দুটি",
+          "(গ) লম্বা ও খাটো — (i) তালগাছ ও ঘাস",
+          "(ঘ) উঁচু ও নিচু — (v) দুটি পাহাড়",
+          "(ঙ) বেশি ও কম — (ii) ৫টি ও ২টি"
+        ]
+      },
+      {
+        "id": "ppm-mat2",
+        "chapterId": "pp-m-u1",
+        "lessonId": "pp-m-l3",
+        "left": [
+          "(ক) উঁচু পাহাড়",
+          "(খ) নিচু পাহাড়",
+          "(গ) গোল বল",
+          "(ঘ) গাছের পাতা",
+          "(ঙ) পাথরের টুকরা"
+        ],
+        "right": [
+          "(i) ছোট বল ও বড় বল",
+          "(ii) ভারী",
+          "(iii) বেগুনি রঙ",
+          "(iv) বাদামি রঙ",
+          "(v) হালকা"
+        ],
+        "marks": 5,
+        "answers": [
+          "(ক) উঁচু পাহাড় — (iii) বেগুনি রঙ",
+          "(খ) নিচু পাহাড় — (iv) বাদামি রঙ",
+          "(গ) গোল বল — (i) ছোট বল ও বড় বল",
+          "(ঘ) গাছের পাতা — (v) হালকা",
+          "(ঙ) পাথরের টুকরা — (ii) ভারী"
+        ]
+      },
+      {
+        "id": "ppm-mat3",
+        "chapterId": "pp-m-u2",
+        "lessonId": "pp-m-l4",
+        "left": [
+          "(ক) বল",
+          "(খ) জন্মদিনের টুপি",
+          "(গ) দেশলাই বাক্স",
+          "(ঘ) মগ",
+          "(ঙ) মার্বেল"
+        ],
+        "right": [
+          "(i) চারকোনা",
+          "(ii) বৃত্তাকার",
+          "(iii) গোল আকৃতি",
+          "(iv) তিনকোনা",
+          "(v) চোঙ আকৃতি"
+        ],
+        "marks": 5,
+        "answers": [
+          "(ক) বল — (iii) গোল আকৃতি",
+          "(খ) জন্মদিনের টুপি — (iv) তিনকোনা",
+          "(গ) দেশলাই বাক্স — (i) চারকোনা",
+          "(ঘ) মগ — (v) চোঙ আকৃতি",
+          "(ঙ) মার্বেল — (ii) বৃত্তাকার"
+        ]
+      },
+      {
+        "id": "ppm-mat4",
+        "chapterId": "pp-m-u2",
+        "lessonId": "pp-m-l6",
+        "left": [
+          "(ক) লাল ফুল, সবুজ ফুল",
+          "(খ) জগ, গ্লাস, জগ, গ্লাস",
+          "(গ) চারকোনা, তিনকোনা, চারকোনা",
+          "(ঘ) সাদা, কালো, সাদা",
+          "(ঙ) প্যাটার্ন"
+        ],
+        "right": [
+          "(i) তিনকোনা",
+          "(ii) নিয়মিত ক্রম",
+          "(iii) লাল ফুল",
+          "(iv) জগ",
+          "(v) কালো"
+        ],
+        "marks": 5,
+        "answers": [
+          "(ক) লাল ফুল, সবুজ ফুল — (iii) লাল ফুল",
+          "(খ) জগ, গ্লাস, জগ, গ্লাস — (iv) জগ",
+          "(গ) চারকোনা, তিনকোনা, চারকোনা — (i) তিনকোনা",
+          "(ঘ) সাদা, কালো, সাদা — (v) কালো",
+          "(ঙ) প্যাটার্ন — (ii) নিয়মিত ক্রম"
+        ]
+      },
+      {
+        "id": "ppm-mat5",
         "chapterId": "pp-m-u3",
         "lessonId": "pp-m-l7",
-        "marks": 5,
         "left": [
-          "(ক) 🍎 (১টি ফল)",
-          "(খ) 🐟🐟 (২টি মাছ)",
-          "(গ) ⭐️⭐️⭐️ (৩টি তারা)",
-          "(ঘ) 🌸🌸🌸🌸 (৪টি ফুল)",
-          "(ঙ) 🖐️ (৫টি আঙুল)"
+          "(ক) এক",
+          "(খ) দুই",
+          "(গ) তিন",
+          "(ঘ) চার",
+          "(ঙ) পাঁচ"
         ],
         "right": [
           "(i) ৩",
@@ -6346,291 +6853,802 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
           "(iv) ২",
           "(v) ৪"
         ],
+        "marks": 5,
         "answers": [
-          "(ক) 🍎 (১টি ফল) — (iii) ১",
-          "(খ) 🐟🐟 (২টি মাছ) — (iv) ২",
-          "(গ) ⭐️⭐️⭐️ (৩টি তারা) — (i) ৩",
-          "(ঘ) 🌸🌸🌸🌸 (৪টি ফুল) — (v) ৪",
-          "(ঙ) 🖐️ (৫টি আঙুল) — (ii) ৫"
+          "(ক) এক — (iii) ১",
+          "(খ) দুই — (iv) ২",
+          "(গ) তিন — (i) ৩",
+          "(ঘ) চার — (v) ৪",
+          "(ঙ) পাঁচ — (ii) ৫"
         ]
       },
       {
-        "id": "ppm-mat2",
+        "id": "ppm-mat6",
+        "chapterId": "pp-m-u3",
+        "lessonId": "pp-m-l9",
+        "left": [
+          "(ক) /",
+          "(খ) //",
+          "(গ) ///",
+          "(ঘ) ////",
+          "(ঙ) /////"
+        ],
+        "right": [
+          "(i) ৩টি দাগ",
+          "(ii) ৫টি দাগ",
+          "(iii) ১টি দাগ",
+          "(iv) ২টি দাগ",
+          "(v) ৪টি দাগ"
+        ],
+        "marks": 5,
+        "answers": [
+          "(ক) / — (iii) ১টি দাগ",
+          "(খ) // — (iv) ২টি দাগ",
+          "(গ) /// — (i) ৩টি দাগ",
+          "(ঘ) //// — (v) ৪টি দাগ",
+          "(ঙ) ///// — (ii) ৫টি দাগ"
+        ]
+      },
+      {
+        "id": "ppm-mat7",
         "chapterId": "pp-m-u4",
         "lessonId": "pp-m-l10",
-        "marks": 5,
         "left": [
-          "(ক) ৫টি পেনসিল",
-          "(খ) ৬টি পাতা",
-          "(গ) ৭টি মার্বেল",
-          "(ঘ) ৮টি বেলুন",
-          "(ঙ) ১০টি ডট"
+          "(ক) ছয়",
+          "(খ) সাত",
+          "(গ) আট",
+          "(ঘ) নয়",
+          "(ঙ) শূন্য"
         ],
         "right": [
-          "(i) ৬",
-          "(ii) ৮",
-          "(iii) ১০",
-          "(iv) ৫",
-          "(v) ৭"
+          "(i) ৮",
+          "(ii) ০",
+          "(iii) ৬",
+          "(iv) ৭",
+          "(v) ৯"
         ],
+        "marks": 5,
         "answers": [
-          "(ক) ৫টি পেনসিল — (iv) ৫",
-          "(খ) ৬টি পাতা — (i) ৬",
-          "(গ) ৭টি মার্বেল — (v) ৭",
-          "(ঘ) ৮টি বেলুন — (ii) ৮",
-          "(ঙ) ১০টি ডট — (iii) ১০"
+          "(ক) ছয় — (iii) ৬",
+          "(খ) সাত — (iv) ৭",
+          "(গ) আট — (i) ৮",
+          "(ঘ) নয় — (v) ৯",
+          "(ঙ) শূন্য — (ii) ০"
         ]
       },
       {
-        "id": "ppm-mat3",
-        "chapterId": "pp-m-u2",
-        "lessonId": "pp-m-l4",
-        "marks": 5,
+        "id": "ppm-mat8",
+        "chapterId": "pp-m-u4",
+        "lessonId": "pp-m-l12",
         "left": [
-          "(ক) ফুটবল (⚽)",
-          "(খ) সিঙ্গাড়া (🥟)",
-          "(গ) বই (📖)",
-          "(ঘ) ডিমের আকার",
-          "(ঙ) রুমালের ভাঁজ"
+          "(ক) এগারো",
+          "(খ) তেরো",
+          "(গ) পনেরো",
+          "(ঘ) আঠারো",
+          "(ঙ) বিশ"
         ],
         "right": [
-          "(i) চারকোনা",
-          "(ii) বর্গাকার",
-          "(iii) গোল",
-          "(iv) তিনকোনা",
-          "(v) ডিম্বাকৃতি"
+          "(i) ১৫",
+          "(ii) ২০",
+          "(iii) ১১",
+          "(iv) ১৩",
+          "(v) ১৮"
         ],
+        "marks": 5,
         "answers": [
-          "(ক) ফুটবল (⚽) — (iii) গোল",
-          "(খ) সিঙ্গাড়া (🥟) — (iv) তিনকোনা",
-          "(গ) বই (📖) — (i) চারকোনা",
-          "(ঘ) ডিমের আকার — (v) ডিম্বাকৃতি",
-          "(ঙ) রুমালের ভাঁজ — (ii) বর্গাকার"
+          "(ক) এগারো — (iii) ১১",
+          "(খ) তেরো — (iv) ১৩",
+          "(গ) পনেরো — (i) ১৫",
+          "(ঘ) আঠারো — (v) ১৮",
+          "(ঙ) বিশ — (ii) ২০"
         ]
+      },
+      {
+        "id": "ppm-mat9",
+        "chapterId": "pp-m-u5",
+        "lessonId": "pp-m-l14",
+        "left": [
+          "(ক) ৩ + ১",
+          "(খ) ২ + ৪",
+          "(গ) ৪ + ৩",
+          "(ঘ) ২ + ৬",
+          "(ঙ) ৮ + ১"
+        ],
+        "right": [
+          "(i) ৭",
+          "(ii) ৯",
+          "(iii) ৪",
+          "(iv) ৬",
+          "(v) ৮"
+        ],
+        "marks": 5,
+        "answers": [
+          "(ক) ৩ + ১ — (iii) ৪",
+          "(খ) ২ + ৪ — (iv) ৬",
+          "(গ) ৪ + ৩ — (i) ৭",
+          "(ঘ) ২ + ৬ — (v) ৮",
+          "(ঙ) ৮ + ১ — (ii) ৯"
+        ]
+      },
+      {
+        "id": "ppm-mat10",
+        "chapterId": "pp-m-u5",
+        "lessonId": "pp-m-l15",
+        "left": [
+          "(ক) ৪ − ৩",
+          "(খ) ৩ − ১",
+          "(গ) ৭ − ৪",
+          "(ঘ) ৫ − ১",
+          "(ঙ) ৯ − ৩"
+        ],
+        "right": [
+          "(i) ৩",
+          "(ii) ৬",
+          "(iii) ১",
+          "(iv) ২",
+          "(v) ৪"
+        ],
+        "marks": 5,
+        "answers": [
+          "(ক) ৪ − ৩ — (iii) ১",
+          "(খ) ৩ − ১ — (iv) ২",
+          "(গ) ৭ − ৪ — (i) ৩",
+          "(ঘ) ৫ − ১ — (v) ৪",
+          "(ঙ) ৯ − ৩ — (ii) ৬"
+        ]
+      }
+    ],
+    "mentalMath": [
+      {
+        "id": "ppm-mm1",
+        "chapterId": "pp-m-u1",
+        "lessonId": "pp-m-l1",
+        "problem": "৫টি কলস ও ৩টি কলসের মধ্যে কোন ঘরে বেশি আছে?",
+        "answer": "৫টি কলস",
+        "marks": 1
+      },
+      {
+        "id": "ppm-mm2",
+        "chapterId": "pp-m-u1",
+        "lessonId": "pp-m-l2",
+        "problem": "একটি গাছ ও একটি চারাগাছের মধ্যে কোনটি বড়?",
+        "answer": "গাছটি বড়",
+        "marks": 1
+      },
+      {
+        "id": "ppm-mm3",
+        "chapterId": "pp-m-u1",
+        "lessonId": "pp-m-l3",
+        "problem": "৬ ও ৯-এর মধ্যে বড় সংখ্যা কোনটি?",
+        "answer": "৯",
+        "marks": 1
+      },
+      {
+        "id": "ppm-mm4",
+        "chapterId": "pp-m-u2",
+        "lessonId": "pp-m-l4",
+        "problem": "টাকার কয়েন দেখতে কোন আকৃতির মতো?",
+        "answer": "গোল (বৃত্ত)",
+        "marks": 1
+      },
+      {
+        "id": "ppm-mm5",
+        "chapterId": "pp-m-u2",
+        "lessonId": "pp-m-l5",
+        "problem": "চারকোনা আকৃতির কয়টি কোণা থাকে?",
+        "answer": "৪টি",
+        "marks": 1
+      },
+      {
+        "id": "ppm-mm6",
+        "chapterId": "pp-m-u2",
+        "lessonId": "pp-m-l6",
+        "problem": "লাল, সবুজ, লাল, সবুজ — পরের রঙ কী হবে?",
+        "answer": "লাল",
+        "marks": 1
+      },
+      {
+        "id": "ppm-mm7",
+        "chapterId": "pp-m-u3",
+        "lessonId": "pp-m-l7",
+        "problem": "১ ও ৩-এর মাঝখানের সংখ্যাটি কত?",
+        "answer": "২",
+        "marks": 1
+      },
+      {
+        "id": "ppm-mm8",
+        "chapterId": "pp-m-u3",
+        "lessonId": "pp-m-l8",
+        "problem": "৩ এবং ১ যোগ করলে কত হয়?",
+        "answer": "৪",
+        "marks": 1
+      },
+      {
+        "id": "ppm-mm9",
+        "chapterId": "pp-m-u3",
+        "lessonId": "pp-m-l9",
+        "problem": "এক হাতে কয়টি আঙুল আছে?",
+        "answer": "৫টি",
+        "marks": 1
+      },
+      {
+        "id": "ppm-mm10",
+        "chapterId": "pp-m-u4",
+        "lessonId": "pp-m-l10",
+        "problem": "৭-এর ঠিক পরের সংখ্যাটি কত?",
+        "answer": "৮",
+        "marks": 1
+      },
+      {
+        "id": "ppm-mm11",
+        "chapterId": "pp-m-u4",
+        "lessonId": "pp-m-l11",
+        "problem": "শূন্যের সংখ্যা প্রতীক কী?",
+        "answer": "০",
+        "marks": 1
+      },
+      {
+        "id": "ppm-mm12",
+        "chapterId": "pp-m-u4",
+        "lessonId": "pp-m-l12",
+        "problem": "১৯-এর ঠিক পরের সংখ্যা কত?",
+        "answer": "২০",
+        "marks": 1
+      },
+      {
+        "id": "ppm-mm13",
+        "chapterId": "pp-m-u5",
+        "lessonId": "pp-m-l13",
+        "problem": "৪, ৯, ১-এর মধ্যে সবচেয়ে ছোট সংখ্যা কোনটি?",
+        "answer": "১",
+        "marks": 1
+      },
+      {
+        "id": "ppm-mm14",
+        "chapterId": "pp-m-u5",
+        "lessonId": "pp-m-l14",
+        "problem": "৫ + ২ = কত?",
+        "answer": "৭",
+        "marks": 1
+      },
+      {
+        "id": "ppm-mm15",
+        "chapterId": "pp-m-u5",
+        "lessonId": "pp-m-l15",
+        "problem": "৬ − ২ = কত?",
+        "answer": "৪",
+        "marks": 1
+      }
+    ],
+    "relationSymbols": [
+      {
+        "id": "ppm-rs1",
+        "chapterId": "pp-m-u1",
+        "lessonId": "pp-m-l1",
+        "left": "৫",
+        "right": "৩",
+        "correctSymbol": ">",
+        "marks": 1
+      },
+      {
+        "id": "ppm-rs2",
+        "chapterId": "pp-m-u3",
+        "lessonId": "pp-m-l8",
+        "left": "২",
+        "right": "৪",
+        "correctSymbol": "<",
+        "marks": 1
+      },
+      {
+        "id": "ppm-rs3",
+        "chapterId": "pp-m-u4",
+        "lessonId": "pp-m-l10",
+        "left": "৭",
+        "right": "৭",
+        "correctSymbol": "=",
+        "marks": 1
+      },
+      {
+        "id": "ppm-rs4",
+        "chapterId": "pp-m-u4",
+        "lessonId": "pp-m-l12",
+        "left": "১৮",
+        "right": "১৪",
+        "correctSymbol": ">",
+        "marks": 1
+      },
+      {
+        "id": "ppm-rs5",
+        "chapterId": "pp-m-u5",
+        "lessonId": "pp-m-l13",
+        "left": "১৩",
+        "right": "১৯",
+        "correctSymbol": "<",
+        "marks": 1
+      },
+      {
+        "id": "ppm-rs6",
+        "chapterId": "pp-m-u5",
+        "lessonId": "pp-m-l14",
+        "left": "২ + ৪",
+        "right": "৬",
+        "correctSymbol": "=",
+        "marks": 1
+      }
+    ],
+    "inWords": [
+      {
+        "id": "ppm-iw1",
+        "chapterId": "pp-m-u3",
+        "lessonId": "pp-m-l7",
+        "figure": "১",
+        "inWords": "এক",
+        "marks": 1
+      },
+      {
+        "id": "ppm-iw2",
+        "chapterId": "pp-m-u3",
+        "lessonId": "pp-m-l7",
+        "figure": "২",
+        "inWords": "দুই",
+        "marks": 1
+      },
+      {
+        "id": "ppm-iw3",
+        "chapterId": "pp-m-u3",
+        "lessonId": "pp-m-l8",
+        "figure": "৩",
+        "inWords": "তিন",
+        "marks": 1
+      },
+      {
+        "id": "ppm-iw4",
+        "chapterId": "pp-m-u3",
+        "lessonId": "pp-m-l8",
+        "figure": "৪",
+        "inWords": "চার",
+        "marks": 1
+      },
+      {
+        "id": "ppm-iw5",
+        "chapterId": "pp-m-u3",
+        "lessonId": "pp-m-l9",
+        "figure": "৫",
+        "inWords": "পাঁচ",
+        "marks": 1
+      },
+      {
+        "id": "ppm-iw6",
+        "chapterId": "pp-m-u4",
+        "lessonId": "pp-m-l10",
+        "figure": "৬",
+        "inWords": "ছয়",
+        "marks": 1
+      },
+      {
+        "id": "ppm-iw7",
+        "chapterId": "pp-m-u4",
+        "lessonId": "pp-m-l10",
+        "figure": "৭",
+        "inWords": "সাত",
+        "marks": 1
+      },
+      {
+        "id": "ppm-iw8",
+        "chapterId": "pp-m-u4",
+        "lessonId": "pp-m-l10",
+        "figure": "৮",
+        "inWords": "আট",
+        "marks": 1
+      },
+      {
+        "id": "ppm-iw9",
+        "chapterId": "pp-m-u4",
+        "lessonId": "pp-m-l11",
+        "figure": "৯",
+        "inWords": "নয়",
+        "marks": 1
+      },
+      {
+        "id": "ppm-iw10",
+        "chapterId": "pp-m-u4",
+        "lessonId": "pp-m-l11",
+        "figure": "১০",
+        "inWords": "দশ",
+        "marks": 1
+      }
+    ],
+    "geometry": [
+      {
+        "id": "ppm-geo1",
+        "chapterId": "pp-m-u2",
+        "lessonId": "pp-m-l4",
+        "term": "গোল (বৃত্ত)",
+        "definition": "সম্পূর্ণ গোলাকার আকৃতি যেমন বল, চাকা ও কয়েন।",
+        "drawInstruction": "পেন্সিল দিয়ে একটি গোল আকৃতি আঁকো এবং লাল রঙ করো।",
+        "marks": 5
+      },
+      {
+        "id": "ppm-geo2",
+        "chapterId": "pp-m-u2",
+        "lessonId": "pp-m-l5",
+        "term": "তিনকোনা (ত্রিভুজ)",
+        "definition": "যে আকৃতির ৩টি বাহু এবং ৩টি কোণা আছে।",
+        "drawInstruction": "পেন্সিল দিয়ে একটি তিনকোনা আকৃতি আঁকো ও নীল রঙ করো।",
+        "marks": 5
+      },
+      {
+        "id": "ppm-geo3",
+        "chapterId": "pp-m-u2",
+        "lessonId": "pp-m-l5",
+        "term": "চারকোনা",
+        "definition": "যে আকৃতির ৪টি বাহু এবং ৪টি কোণা আছে যেমন বই বা জানালার পাল্লা।",
+        "drawInstruction": "পেন্সিল দিয়ে একটি চারকোনা আকৃতি আঁকো ও সবুজ রঙ করো।",
+        "marks": 5
       }
     ],
     "shortQuestions": [
       {
         "id": "ppm-s1",
-        "chapterId": "pp-m-u3",
-        "lessonId": "pp-m-l7",
-        "question": "তোমার কয়টি চোখ ও কয়টি কান আছে?",
-        "answer": "২টি চোখ ও ২টি কান আছে।",
+        "chapterId": "pp-m-u1",
+        "lessonId": "pp-m-l1",
+        "question": "৫ ও ৩ এবং ৬ ও ৯-এর মধ্যে বড় সংখ্যা দুটি লেখো।",
+        "answer": "৫ এবং ৯।",
         "marks": 2
       },
       {
         "id": "ppm-s2",
-        "chapterId": "pp-m-u3",
-        "lessonId": "pp-m-l9",
-        "question": "তোমার এক হাতে কয়টি আঙুল আছে?",
-        "answer": "৫টি আঙুল আছে।",
+        "chapterId": "pp-m-u1",
+        "lessonId": "pp-m-l1",
+        "question": "একটি ছোট বল ও একটি বড় বলের মধ্যে কোনটির জায়গা বেশি লাগে?",
+        "answer": "বড় বলটির জায়গা বেশি লাগে।",
         "marks": 2
       },
       {
         "id": "ppm-s3",
-        "chapterId": "pp-m-u4",
-        "lessonId": "pp-m-l10",
-        "question": "১ থেকে ৫ পর্যন্ত সংখ্যাগুলো সুন্দর করে বলো।",
-        "answer": "১, ২, ৩, ৪, ৫।",
+        "chapterId": "pp-m-u1",
+        "lessonId": "pp-m-l2",
+        "question": "‘আমার বই’ অনুসারে মোটা ও চিকন বস্তুর ২টি উদাহরণ দাও।",
+        "answer": "মোটা ও চিকন মোমবাতি এবং মোটা ও চিকন বাঁশ।",
         "marks": 2
       },
       {
         "id": "ppm-s4",
-        "chapterId": "pp-m-u4",
-        "lessonId": "pp-m-l11",
-        "question": "৬ থেকে ১০ পর্যন্ত সংখ্যাগুলো মুখে মুখে বলো।",
-        "answer": "৬, ৭, ৮, ৯, ১০।",
+        "chapterId": "pp-m-u1",
+        "lessonId": "pp-m-l2",
+        "question": "তালগাছ ও সুপারি/পেন্সিলের তুলনা করে লম্বা ও খাটো বোঝাও।",
+        "answer": "দৈর্ঘ্য বা উচ্চতা বেশি হলে লম্বা এবং কম হলে খাটো হয়।",
         "marks": 2
       },
       {
         "id": "ppm-s5",
         "chapterId": "pp-m-u1",
-        "lessonId": "pp-m-l1",
-        "question": "গাছ ও ঘাসের মধ্যে কোনটি লম্বা এবং কোনটি খাটো?",
-        "answer": "গাছ লম্বা এবং ঘাস খাটো।",
+        "lessonId": "pp-m-l3",
+        "question": "তুমি ডান হাত দিয়ে কী কী কাজ করো?",
+        "answer": "খাবার খাই ও কলম/পেন্সিল দিয়ে লিখি।",
         "marks": 2
       },
       {
         "id": "ppm-s6",
-        "chapterId": "pp-m-u2",
-        "lessonId": "pp-m-l5",
-        "question": "তিনকোনা বা ত্রিভুজ আকৃতির কয়টি কোণা থাকে?",
-        "answer": "৩টি কোণা থাকে।",
+        "chapterId": "pp-m-u1",
+        "lessonId": "pp-m-l3",
+        "question": "হালকা জিনিস ও ভারী জিনিসের একটি করে নাম লেখো।",
+        "answer": "হালকা: কাগজ/পাতা, ভারী: পাথর/লোহার তালা।",
         "marks": 2
       },
       {
         "id": "ppm-s7",
         "chapterId": "pp-m-u2",
-        "lessonId": "pp-m-l6",
-        "question": "চারকোনা আকৃতির কয়টি কোণা থাকে?",
-        "answer": "৪টি কোণা থাকে।",
+        "lessonId": "pp-m-l4",
+        "question": "তোমার দেখা ২টি গোল (বৃত্তাকার) জিনিসের নাম লেখো।",
+        "answer": "বল ও কয়েন (অথবা চাকা, চাঁদ)।",
         "marks": 2
       },
       {
         "id": "ppm-s8",
-        "chapterId": "pp-m-u5",
-        "lessonId": "pp-m-l13",
-        "question": "তোমার কাছে ২টি চকলেট ছিল, মা তোমাকে আরও ১টি দিলেন। এখন মোট কয়টি হলো?",
-        "answer": "মোট ৩টি চকলেট হলো।",
+        "chapterId": "pp-m-u2",
+        "lessonId": "pp-m-l4",
+        "question": "গোল ও তিনকোনা আকৃতির মধ্যে পার্থক্য কী?",
+        "answer": "গোল আকৃতির কোনো কোণা নেই; তিনকোনা আকৃতির ৩টি কোণা আছে।",
         "marks": 2
       },
       {
         "id": "ppm-s9",
-        "chapterId": "pp-m-u5",
-        "lessonId": "pp-m-l14",
-        "question": "তোমার ৪টি বেলুন থেকে ২টি উড়ে গেল। কয়টি বেলুন রইল?",
-        "answer": "২টি বেলুন রইল।",
+        "chapterId": "pp-m-u2",
+        "lessonId": "pp-m-l5",
+        "question": "চারকোনা আকৃতির ২টি জিনিসের নাম লেখো।",
+        "answer": "বই ও দেশলাই বাক্স (অথবা জানালা ও টেবিলের ওপরতল)।",
         "marks": 2
       },
       {
         "id": "ppm-s10",
+        "chapterId": "pp-m-u2",
+        "lessonId": "pp-m-l5",
+        "question": "দেশলাই বাক্স ও জন্মদিনের টুপির আকৃতি কী কী?",
+        "answer": "দেশলাই বাক্স চারকোনা এবং জন্মদিনের টুপি তিনকোনা।",
+        "marks": 2
+      },
+      {
+        "id": "ppm-s11",
+        "chapterId": "pp-m-u2",
+        "lessonId": "pp-m-l6",
+        "question": "প্যাটার্ন পূরণ করো: চারকোনা, তিনকোনা, চারকোনা, তিনকোনা, ____?",
+        "answer": "চারকোনা।",
+        "marks": 2
+      },
+      {
+        "id": "ppm-s12",
+        "chapterId": "pp-m-u2",
+        "lessonId": "pp-m-l6",
+        "question": "প্যাটার্নে সাদা-কালো রঙ কীভাবে সাজানো হয়?",
+        "answer": "এক ঘর সাদা, পরের ঘর কালো, তারপর আবার সাদা এভাবে পর্যায়ক্রমে।",
+        "marks": 2
+      },
+      {
+        "id": "ppm-s13",
+        "chapterId": "pp-m-u3",
+        "lessonId": "pp-m-l7",
+        "question": "‘সংখ্যার ছড়া’র প্রথম ২ লাইন লেখো।",
+        "answer": "এক এর পরে দুই / আর দুই এর পরে তিন।",
+        "marks": 2
+      },
+      {
+        "id": "ppm-s14",
+        "chapterId": "pp-m-u3",
+        "lessonId": "pp-m-l7",
+        "question": "তোমার কয়টি চোখ ও কয়টি হাত আছে?",
+        "answer": "২টি চোখ এবং ২টি হাত আছে।",
+        "marks": 2
+      },
+      {
+        "id": "ppm-s15",
+        "chapterId": "pp-m-u3",
+        "lessonId": "pp-m-l8",
+        "question": "খালি ঘরে ঠিক সংখ্যা বসাও: ১, ২, ____, ৪, ৫।",
+        "answer": "৩।",
+        "marks": 2
+      },
+      {
+        "id": "ppm-s16",
+        "chapterId": "pp-m-u3",
+        "lessonId": "pp-m-l8",
+        "question": "গরু বা ছাগলের কয়টি পা থাকে?",
+        "answer": "৪টি পা থাকে।",
+        "marks": 2
+      },
+      {
+        "id": "ppm-s17",
+        "chapterId": "pp-m-u3",
+        "lessonId": "pp-m-l9",
+        "question": "৫টি ঘুড়ি বোঝাতে সমান সংখ্যক দাগ টেনে দেখাও।",
+        "answer": "///// (৫টি দাগ)।",
+        "marks": 2
+      },
+      {
+        "id": "ppm-s18",
+        "chapterId": "pp-m-u3",
+        "lessonId": "pp-m-l9",
+        "question": "৫ থেকে ১ পর্যন্ত উল্টো করে বলো ও লেখো।",
+        "answer": "৫, ৪, ৩, ২, ১।",
+        "marks": 2
+      },
+      {
+        "id": "ppm-s19",
+        "chapterId": "pp-m-u4",
+        "lessonId": "pp-m-l10",
+        "question": "৬ থেকে ১০ পর্যন্ত সংখ্যাগুলো অঙ্কে লেখো।",
+        "answer": "৬, ৭, ৮, ৯, ১০।",
+        "marks": 2
+      },
+      {
+        "id": "ppm-s20",
+        "chapterId": "pp-m-u4",
+        "lessonId": "pp-m-l10",
+        "question": "৮-এর আগের ও পরের সংখ্যা দুটি লেখো।",
+        "answer": "আগের সংখ্যা ৭ এবং পরের সংখ্যা ৯।",
+        "marks": 2
+      },
+      {
+        "id": "ppm-s21",
+        "chapterId": "pp-m-u4",
+        "lessonId": "pp-m-l11",
+        "question": "শূন্য (০) বলতে কী বোঝায়?",
+        "answer": "কোনো কিছু না থাকা বোঝাতে শূন্য (০) ব্যবহার করা হয়।",
+        "marks": 2
+      },
+      {
+        "id": "ppm-s22",
+        "chapterId": "pp-m-u4",
+        "lessonId": "pp-m-l11",
+        "question": "৩, ২, ১-এর পর আর কোনো পাখি না থাকলে কয়টি পাখি থাকবে?",
+        "answer": "০টি পাখি।",
+        "marks": 2
+      },
+      {
+        "id": "ppm-s23",
         "chapterId": "pp-m-u4",
         "lessonId": "pp-m-l12",
-        "question": "শূন্য (০) দেখতে কেমন?",
-        "answer": "শূন্য দেখতে গোল ডিমের মতো (০)।",
+        "question": "১১ থেকে ১৫ পর্যন্ত সংখ্যাগুলো লেখো।",
+        "answer": "১১, ১২, ১৩, ১৪, ১৫।",
         "marks": 2
       },
       {
-        "id": "ppm-top-s1a",
-        "chapterId": "pp-m-u1",
-        "lessonId": "pp-m-u1-l1",
-        "question": "‘তুলনামূলক ধারণা’ অধ্যায় থেকে একটি উদাহরণ দাও।",
-        "answer": "তুলনামূলক ধারণা-এর সহজ ছবি ও সংখ্যা গণনার উদাহরণ।",
-        "marks": 2
-      },
-      {
-        "id": "ppm-top-s2a",
-        "chapterId": "pp-m-u2",
-        "lessonId": "pp-m-u2-l1",
-        "question": "‘জ্যামিতিক আকৃতি ও রঙ’ অধ্যায় থেকে একটি উদাহরণ দাও।",
-        "answer": "জ্যামিতিক আকৃতি ও রঙ-এর সহজ ছবি ও সংখ্যা গণনার উদাহরণ।",
-        "marks": 2
-      },
-      {
-        "id": "ppm-top-s3a",
-        "chapterId": "pp-m-u3",
-        "lessonId": "pp-m-u3-l1",
-        "question": "‘সংখ্যা ১-৫’ অধ্যায় থেকে একটি উদাহরণ দাও।",
-        "answer": "সংখ্যা ১-৫-এর সহজ ছবি ও সংখ্যা গণনার উদাহরণ।",
-        "marks": 2
-      },
-      {
-        "id": "ppm-top-s4a",
+        "id": "ppm-s24",
         "chapterId": "pp-m-u4",
-        "lessonId": "pp-m-u4-l1",
-        "question": "‘সংখ্যা ৬-১০ ও শূন্য’ অধ্যায় থেকে একটি উদাহরণ দাও।",
-        "answer": "সংখ্যা ৬-১০ ও শূন্য-এর সহজ ছবি ও সংখ্যা গণনার উদাহরণ।",
+        "lessonId": "pp-m-l12",
+        "question": "১৬ থেকে ২০ পর্যন্ত সংখ্যাগুলো লেখো।",
+        "answer": "১৬, ১৭, ১৮, ১৯, ২০।",
         "marks": 2
       },
       {
-        "id": "ppm-top-s5a",
+        "id": "ppm-s25",
         "chapterId": "pp-m-u5",
-        "lessonId": "pp-m-u5-l1",
-        "question": "‘সহজ একত্রীকরণ ও বিন্যাস’ অধ্যায় থেকে একটি উদাহরণ দাও।",
-        "answer": "সহজ একত্রীকরণ ও বিন্যাস-এর সহজ ছবি ও সংখ্যা গণনার উদাহরণ।",
+        "lessonId": "pp-m-l13",
+        "question": "বড় সংখ্যায় গোল দাও: (ক) ৯ ও ৫  (খ) ১৮ ও ১৪।",
+        "answer": "(ক) ৯  (খ) ১৮।",
         "marks": 2
       },
       {
-        "id": "ppm-tp-s1",
+        "id": "ppm-s26",
         "chapterId": "pp-m-u5",
-        "lessonId": "pp-m-u5-l1",
-        "question": "১ থেকে ৫ পর্যন্ত সংখ্যাগুলো ছোট থেকে বড় সাজিয়ে লেখো।",
-        "answer": "১, ২, ৩, ৪, ৫।",
+        "lessonId": "pp-m-l13",
+        "question": "ছোট থেকে বড় সাজাও: ৩, ১, ৫।",
+        "answer": "১, ৩, ৫।",
+        "marks": 2
+      },
+      {
+        "id": "ppm-s27",
+        "chapterId": "pp-m-u5",
+        "lessonId": "pp-m-l14",
+        "question": "দাগ টেনে যোগ করো: ৪ + ৩ = কত এবং ২ + ৬ = কত?",
+        "answer": "৪ + ৩ = ৭ এবং ২ + ৬ = ৮।",
+        "marks": 2
+      },
+      {
+        "id": "ppm-s28",
+        "chapterId": "pp-m-u5",
+        "lessonId": "pp-m-l14",
+        "question": "দাগ টেনে যোগ করো: ৫ + ২ = কত এবং ৮ + ১ = কত?",
+        "answer": "৫ + ২ = ৭ এবং ৮ + ১ = ৯।",
+        "marks": 2
+      },
+      {
+        "id": "ppm-s29",
+        "chapterId": "pp-m-u5",
+        "lessonId": "pp-m-l15",
+        "question": "দাগ টেনে বিয়োগ করো: ৭ − ৪ = কত এবং ৬ − ২ = কত?",
+        "answer": "৭ − ৪ = ৩ এবং ৬ − ২ = ৪।",
+        "marks": 2
+      },
+      {
+        "id": "ppm-s30",
+        "chapterId": "pp-m-u5",
+        "lessonId": "pp-m-l15",
+        "question": "দাগ টেনে বিয়োগ করো: ৮ − ৫ = কত এবং ৯ − ৩ = কত?",
+        "answer": "৮ − ৫ = ৩ এবং ৯ − ৩ = ৬।",
         "marks": 2
       }
     ],
     "broadQuestions": [
       {
         "id": "ppm-b1",
-        "chapterId": "pp-m-u2",
-        "lessonId": "pp-m-l4",
-        "question": "পেন্সিল দিয়ে ১টি সুন্দর গোল বৃত্ত (○) এবং ১টি চারকোনা (▢) আকৃতি আঁকো ও পছন্দমতো রঙ করো।",
-        "answer": "আকৃতি অঙ্কন ও রঙ সম্পন্ন।",
+        "chapterId": "pp-m-u1",
+        "lessonId": "pp-m-l1",
+        "question": "‘আমার বই’ থেকে ছোট-বড়, মোটা-চিকন, লম্বা-খাটো ও উঁচু-নিচু — প্রতিটির একটি করে উদাহরণ লেখো।",
+        "answer": "১. ছোট-বড়: ছোট বল ও বড় বল। ২. মোটা-চিকন: মোটা মোমবাতি ও চিকন মোমবাতি। ৩. লম্বা-খাটো: লম্বা তালগাছ ও খাটো ঘাস/তালগাছ। ৪. উঁচু-নিচু: উঁচু পাহাড় ও নিচু পাহাড়।",
         "marks": 5
       },
       {
         "id": "ppm-b2",
-        "chapterId": "pp-m-u2",
-        "lessonId": "pp-m-l5",
-        "question": "পেন্সিল দিয়ে ১টি তিনকোনা বা ত্রিভুজ (△) আকৃতি এঁকে তাতে লাল রঙ করো।",
-        "answer": "ত্রিভুজ অঙ্কন ও রঙ সম্পন্ন।",
+        "chapterId": "pp-m-u1",
+        "lessonId": "pp-m-l2",
+        "question": "বড় সংখ্যাটিতে টিক (✓) চিহ্ন দাও: (ক) ৫ ও ৩  (খ) ৬ ও ৯  (গ) ৭ ও ৫  (ঘ) ১৮ ও ১৪  (ঙ) ৯ ও ২০।",
+        "answer": "(ক) ৫  (খ) ৯  (গ) ৭  (ঘ) ১৮  (ঙ) ২০।",
         "marks": 5
       },
       {
         "id": "ppm-b3",
-        "chapterId": "pp-m-u3",
-        "lessonId": "pp-m-l9",
-        "question": "ডট মিলিয়ে ১ থেকে ৫ পর্যন্ত সংখ্যাগুলো সুন্দর করে ট্রেস (Trace) করো: ১ . . ২ . . ৩ . . ৪ . . ৫",
-        "answer": "১-৫ সংখ্যা ট্রেসিং সম্পন্ন।",
+        "chapterId": "pp-m-u1",
+        "lessonId": "pp-m-l3",
+        "question": "দৈনন্দিন জীবনে ডান-বাম, ভিতর-বাহির এবং কাছে-দূরে অবস্থানের ৩টি উদাহরণ লেখো।",
+        "answer": "১. বই পড়ার টেবিলের ওপরে আর জুতা টেবিলের নিচে। ২. পাখি খাঁচার ভিতর আর প্রজাপতি বাহিরে। ৩. কাছের গাছ বড় দেখায় আর দূরের গাছ ছোট দেখায়।",
         "marks": 5
       },
       {
         "id": "ppm-b4",
+        "chapterId": "pp-m-u2",
+        "lessonId": "pp-m-l4",
+        "question": "পেন্সিল দিয়ে একটি গোল (○), একটি তিনকোনা (△) ও একটি চারকোনা (▢) আকৃতি আঁকো ও রঙ করো।",
+        "answer": "গোল (লাল), তিনকোনা (নীল) ও চারকোনা (সবুজ) আকৃতি অঙ্কন ও রঙ সম্পন্ন।",
+        "marks": 5
+      },
+      {
+        "id": "ppm-b5",
+        "chapterId": "pp-m-u2",
+        "lessonId": "pp-m-l5",
+        "question": "আকৃতি মেলাও: (ক) মার্বেল  (খ) জন্মদিনের টুপি  (গ) দেশলাই বাক্স  (ঘ) মগ  (ঙ) চাকা — এগুলো কী ধরনের আকৃতির মতো?",
+        "answer": "(ক) গোল, (খ) তিনকোনা (কোণক), (গ) চারকোনা, (ঘ) চোঙ, (ঙ) গোল।",
+        "marks": 5
+      },
+      {
+        "id": "ppm-b6",
+        "chapterId": "pp-m-u2",
+        "lessonId": "pp-m-l6",
+        "question": "‘আমার বই’ (পৃ. ১৬৬) অনুযায়ী নিচের ৩টি প্যাটার্নের পরবর্তী অংশ আঁকো ও লেখো: (ক) লাল ফুল, সবুজ ফুল, লাল ফুল, সবুজ ফুল, ____  (খ) জগ, গ্লাস, জগ, গ্লাস, ____  (গ) চারকোনা, তিনকোনা, চারকোনা, তিনকোনা, ____।",
+        "answer": "(ক) লাল ফুল, (খ) জগ, (গ) চারকোনা।",
+        "marks": 5
+      },
+      {
+        "id": "ppm-b7",
+        "chapterId": "pp-m-u3",
+        "lessonId": "pp-m-l7",
+        "question": "‘সংখ্যার ছড়া’টি মুখস্থ লেখো (এক থেকে পাঁচ পর্যন্ত ৬ লাইন)।",
+        "answer": "এক এর পরে দুই / আর দুই এর পরে তিন, / মনের সুখে গুনব মোরা / নাচব তা ধিন ধিন। / তিন এর পরে চার / আর চার এর পরে পাঁচ।",
+        "marks": 5
+      },
+      {
+        "id": "ppm-b8",
+        "chapterId": "pp-m-u3",
+        "lessonId": "pp-m-l8",
+        "question": "১ থেকে ৫ পর্যন্ত সংখ্যাগুলো অঙ্কে ও কথায় পাশাপাশি লেখো এবং প্রতিটির পাশে সমান সংখ্যক দাগ (/) টানো।",
+        "answer": "১ (এক) /, ২ (দুই) //, ৩ (তিন) ///, ৪ (চার) ////, ৫ (পাঁচ) /////।",
+        "marks": 5
+      },
+      {
+        "id": "ppm-b9",
+        "chapterId": "pp-m-u3",
+        "lessonId": "pp-m-l9",
+        "question": "বাম পাশের সংখ্যার সমান দাগ টানো: (ক) ২  (খ) ৩  (গ) ৪  (ঘ) ৫  (ঙ) ১।",
+        "answer": "(ক) //  (খ) ///  (গ) ////  (ঘ) /////  (ঙ) /।",
+        "marks": 5
+      },
+      {
+        "id": "ppm-b10",
+        "chapterId": "pp-m-u4",
+        "lessonId": "pp-m-l10",
+        "question": "১ থেকে ১০ পর্যন্ত সংখ্যাগুলো উপর থেকে নিচে (ছোট থেকে বড়) এবং নিচ থেকে ওপরে (বড় থেকে ছোট) মইয়ের ধাপের মতো লেখো।",
+        "answer": "ছোট থেকে বড়: ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০। বড় থেকে ছোট: ১০, ৯, ৮, ৭, ৬, ৫, ৪, ৩, ২, ১।",
+        "marks": 5
+      },
+      {
+        "id": "ppm-b11",
         "chapterId": "pp-m-u4",
         "lessonId": "pp-m-l11",
-        "question": "ডট মিলিয়ে ৬ থেকে ১০ পর্যন্ত সংখ্যাগুলো সুন্দর করে ট্রেস (Trace) করো: ৬ . . ৭ . . ৮ . . ৯ . . ১০",
-        "answer": "৬-১০ সংখ্যা ট্রেসিং সম্পন্ন।",
+        "question": "খালি ঘরে ঠিক সংখ্যা বসাও: (ক) ০, ১, ২, ____, ৪  (খ) ৫, ৬, ____, ৮, ৯  (গ) ____, ১২, ১৩, ____, ১৫।",
+        "answer": "(ক) ৩  (খ) ৭  (গ) ১১, ১৪।",
         "marks": 5
       },
       {
-        "id": "ppm-top-b1a",
-        "chapterId": "pp-m-u1",
-        "lessonId": "pp-m-u1-l1",
-        "question": "‘তুলনামূলক ধারণা’ অনুশীলন করে ৩টি ছবির গণনা বা তুলনা খাতায় দেখাও।",
-        "answer": "তুলনামূলক ধারণা অনুযায়ী বস্তুগুলো গুণে ও তুলনা করে সুন্দরভাবে লেখা হয়েছে।",
-        "marks": 5
-      },
-      {
-        "id": "ppm-top-b2a",
-        "chapterId": "pp-m-u2",
-        "lessonId": "pp-m-u2-l1",
-        "question": "‘জ্যামিতিক আকৃতি ও রঙ’ অনুশীলন করে ৩টি ছবির গণনা বা তুলনা খাতায় দেখাও।",
-        "answer": "জ্যামিতিক আকৃতি ও রঙ অনুযায়ী বস্তুগুলো গুণে ও তুলনা করে সুন্দরভাবে লেখা হয়েছে।",
-        "marks": 5
-      },
-      {
-        "id": "ppm-top-b3a",
-        "chapterId": "pp-m-u3",
-        "lessonId": "pp-m-u3-l1",
-        "question": "‘সংখ্যা ১-৫’ অনুশীলন করে ৩টি ছবির গণনা বা তুলনা খাতায় দেখাও।",
-        "answer": "সংখ্যা ১-৫ অনুযায়ী বস্তুগুলো গুণে ও তুলনা করে সুন্দরভাবে লেখা হয়েছে।",
-        "marks": 5
-      },
-      {
-        "id": "ppm-top-b4a",
+        "id": "ppm-b12",
         "chapterId": "pp-m-u4",
-        "lessonId": "pp-m-u4-l1",
-        "question": "‘সংখ্যা ৬-১০ ও শূন্য’ অনুশীলন করে ৩টি ছবির গণনা বা তুলনা খাতায় দেখাও।",
-        "answer": "সংখ্যা ৬-১০ ও শূন্য অনুযায়ী বস্তুগুলো গুণে ও তুলনা করে সুন্দরভাবে লেখা হয়েছে।",
+        "lessonId": "pp-m-l12",
+        "question": "১১ থেকে ২০ পর্যন্ত সবগুলো সংখ্যা ধারাবাহিকভাবে অঙ্কে লেখো।",
+        "answer": "১১, ১২, ১৩, ১৪, ১৫, ১৬, ১৭, ১৮, ১৯, ২০।",
         "marks": 5
       },
       {
-        "id": "ppm-top-b5a",
+        "id": "ppm-b13",
         "chapterId": "pp-m-u5",
-        "lessonId": "pp-m-u5-l1",
-        "question": "‘সহজ একত্রীকরণ ও বিন্যাস’ অনুশীলন করে ৩টি ছবির গণনা বা তুলনা খাতায় দেখাও।",
-        "answer": "সহজ একত্রীকরণ ও বিন্যাস অনুযায়ী বস্তুগুলো গুণে ও তুলনা করে সুন্দরভাবে লেখা হয়েছে।",
+        "lessonId": "pp-m-l13",
+        "question": "ছোট থেকে বড় ও বড় থেকে ছোট ক্রমে সাজাও (পৃ. ১৫৫): (ক) ২, ৪, ৩ (ছোট থেকে বড়)  (খ) ৯, ১, ৬ (ছোট থেকে বড়)  (গ) ৪, ৯, ১ (বড় থেকে ছোট)  (ঘ) ৭, ৮, ৫ (বড় থেকে ছোট)।",
+        "answer": "(ক) ২, ৩, ৪  (খ) ১, ৬, ৯  (গ) ৯, ৪, ১  (ঘ) ৮, ৭, ৫।",
         "marks": 5
-      }
-    ],
-    "trueFalse": [
-      {
-        "id": "ppm-top-tf1a",
-        "chapterId": "pp-m-u1",
-        "lessonId": "pp-m-u1-l1",
-        "statement": "ছবি গুণে সংখ্যা বলা গণিত শেখার একটি সহজ উপায়।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
       },
       {
-        "id": "ppm-top-tf1b",
-        "chapterId": "pp-m-u1",
-        "lessonId": "pp-m-u1-l1",
-        "statement": "ত্রিভুজের ৩টি কোণা ও ৩টি বাহু থাকে।",
-        "isTrue": true,
-        "answer": "সত্য",
-        "marks": 1
+        "id": "ppm-b14",
+        "chapterId": "pp-m-u5",
+        "lessonId": "pp-m-l14",
+        "question": "দাগ টেনে যোগ করো (পৃ. ১৬০): (ক) ৩ + ১ = ?  (খ) ২ + ৪ = ?  (গ) ৩ + ২ = ?  (ঘ) ৫ + ২ = ?  (ঙ) ৭ + ১ = ?",
+        "answer": "(ক) ৪  (খ) ৬  (গ) ৫  (ঘ) ৭  (ঙ) ৮।",
+        "marks": 5
+      },
+      {
+        "id": "ppm-b15",
+        "chapterId": "pp-m-u5",
+        "lessonId": "pp-m-l15",
+        "question": "দাগ টেনে বিয়োগ করো (পৃ. ১৬৪): (ক) ৩ − ১ = ?  (খ) ২ − ১ = ?  (গ) ৭ − ৪ = ?  (ঘ) ৫ − ১ = ?  (ঙ) ৯ − ৩ = ?",
+        "answer": "(ক) ২  (খ) ১  (গ) ৩  (ঘ) ৪  (ঙ) ৬।",
+        "marks": 5
       }
     ]
   },
