@@ -1780,71 +1780,235 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "id": "c2-e-u1",
           "unitNumber": 1,
           "name": "Unit 1: Greetings, Introductions, and Farewells",
-          "description": "Polite greetings, self-introduction, and saying goodbye",
-          "pageRange": "pp. 1-4"
+          "description": "Greetings, Introductions (Fatiha & Ashim), Farewells (Ahona & Hridi) and Rhyme 'Bye Bye'",
+          "pageRange": "pp. 1-5",
+          "lessons": [
+            {
+              "id": "c2-e-u1-l1",
+              "name": "Lesson 1: Greetings",
+              "page": "pp. 1-2",
+              "description": "Playing the 'Hello' circle game and asking where you live (Fatiha & Ashim)"
+            },
+            {
+              "id": "c2-e-u1-l2",
+              "name": "Lesson 2: Introductions",
+              "page": "p. 3",
+              "description": "Asking 'How are you today?' and talking about age (Ashim is 8, Fatiha is 7)"
+            },
+            {
+              "id": "c2-e-u1-l3",
+              "name": "Lesson 3: Farewells & Bye Bye",
+              "page": "pp. 4-5",
+              "description": "Saying 'Goodbye / See you again' (Ahona & Hridi) and reciting the rhyme 'Bye Bye'"
+            }
+          ]
         },
         {
           "id": "c2-e-u2",
           "unitNumber": 2,
           "name": "Unit 2: The Alphabet, Words and Numbers",
-          "description": "Phonics, vowel sounds, word making, and numbers 1–30",
-          "pageRange": "pp. 6-30"
+          "description": "Words with aA-zZ, Numbers 1-30, Little Seed & Eating Vegetables rhymes",
+          "pageRange": "pp. 6-30",
+          "lessons": [
+            {
+              "id": "c2-e-u2-l1",
+              "name": "Lessons 1-4: Words (aA-jJ) & Numbers 1-10",
+              "page": "pp. 6-15",
+              "description": "ant, boat, crow, deer, ear, frog, garlic, honey, island, jute and numbers 1-10"
+            },
+            {
+              "id": "c2-e-u2-l2",
+              "name": "Lessons 5-7: Little Seed, Words (kK-oO) & Numbers 11-15",
+              "page": "pp. 16-20",
+              "description": "Rhyme 'Little Seed', kitten, ladder, monkey, nest, orange and numbers 11-15"
+            },
+            {
+              "id": "c2-e-u2-l3",
+              "name": "Lessons 8-10: Words (pP-zZ) & Numbers 16-20",
+              "page": "pp. 21-27",
+              "description": "pen, quilt, robot, star, telescope, uniform, vase, whale, x-ray, yoke, zebra and numbers 16-20"
+            },
+            {
+              "id": "c2-e-u2-l4",
+              "name": "Lessons 11-13: Numbers 21-30 & Eating Vegetables",
+              "page": "pp. 28-30",
+              "description": "Numbers 21-30 and the rhyme 'Vegetables' (Tomatoes, carrots, cabbage, peas)"
+            }
+          ]
         },
         {
           "id": "c2-e-u3",
           "unitNumber": 3,
           "name": "Unit 3: Commands, Instructions, and Requests",
-          "description": "Classroom commands, polite requests with 'please', and responses",
-          "pageRange": "pp. 31-35"
+          "description": "Classroom Commands, Instructions, Five Golden Rules and Making Requests (Library & Signs)",
+          "pageRange": "pp. 31-35",
+          "lessons": [
+            {
+              "id": "c2-e-u3-l1",
+              "name": "Lesson 1: Classroom Commands",
+              "page": "pp. 31-32",
+              "description": "Raise your hand, sit down, stand up, clean the board, be quiet (Noboni, Abeer, Monali)"
+            },
+            {
+              "id": "c2-e-u3-l2",
+              "name": "Lessons 2-3: Instructions & Making Requests",
+              "page": "pp. 33-35",
+              "description": "Five golden rules (try hard, listen, share, care, be safe), borrowing an eraser (Hillol & Rita) and public signs"
+            }
+          ]
         },
         {
           "id": "c2-e-u4",
           "unitNumber": 4,
           "name": "Unit 4: Asking and Answering Questions",
-          "description": "Simple 'What', 'Who', 'Where', and 'How many' questions",
-          "pageRange": "pp. 36-41"
+          "description": "Good and bad habits, What do you like? (fruits/sports), and Living place",
+          "pageRange": "pp. 36-41",
+          "lessons": [
+            {
+              "id": "c2-e-u4-l1",
+              "name": "Lessons 1 & 4: Good and Bad Habits",
+              "page": "pp. 36-37, 40",
+              "description": "Getting up early, brushing teeth, having breakfast, studying in the evening, using foot over-bridge and nail cutter (Tasin, Mahin)"
+            },
+            {
+              "id": "c2-e-u4-l2",
+              "name": "Lessons 2-3 & 5: What Do You Like? & Living Place",
+              "page": "pp. 38-39, 41",
+              "description": "Asking 'Do you like guavas/cricket/kabadi?' and 'Where do you live?' (a village, city, Kushtia town)"
+            }
+          ]
         },
         {
           "id": "c2-e-u5",
           "unitNumber": 5,
-          "name": "Unit 5: Days of The Week",
-          "description": "Seven days of the week, school timetable, and ordinal sequence",
-          "pageRange": "pp. 42-52"
+          "name": "Unit 5: Days of the Week",
+          "description": "Seven Days (Sunday-Saturday), Rima and the Seed, How Does a Plant Grow? & Two Little Birds",
+          "pageRange": "pp. 42-54",
+          "lessons": [
+            {
+              "id": "c2-e-u5-l1",
+              "name": "Lessons 1-3: Days & Seven Days in a Week",
+              "page": "pp. 42-47",
+              "description": "Learning Sunday through Saturday, 'Seven Days in a Week' rhyme, and 'What day is today?'"
+            },
+            {
+              "id": "c2-e-u5-l2",
+              "name": "Lessons 4-6: Rima and the Seed & Two Little Birds",
+              "page": "pp. 48-54",
+              "description": "Rima planting and watering a seed from Sunday to Saturday, and rhyme 'Two little birds'"
+            }
+          ]
         },
         {
           "id": "c2-e-u6",
           "unitNumber": 6,
           "name": "Unit 6: Let's Play with Sounds",
-          "description": "Rhyming words, short/long vowel sounds, and phonics games",
-          "pageRange": "pp. 55-61"
+          "description": "Identifying Initial (Beginning) Sounds and Final (End) Sounds (Same or Different)",
+          "pageRange": "pp. 55-62",
+          "lessons": [
+            {
+              "id": "c2-e-u6-l1",
+              "name": "Lessons 1-2: Initial (Beginning) Sounds",
+              "page": "pp. 55-58",
+              "description": "Beginning sounds of ant-apple, mat-man, bag-fan-top-cake and matching Same (S) / Different (D)"
+            },
+            {
+              "id": "c2-e-u6-l2",
+              "name": "Lessons 3-4: Final (End) Sounds",
+              "page": "pp. 59-62",
+              "description": "Ending sounds of cat-bat, fan-van, red-ball-dog-bus, road-frog-goat-coat and Same (S) / Different (D)"
+            }
+          ]
         },
         {
           "id": "c2-e-u7",
           "unitNumber": 7,
           "name": "Unit 7: Colours, Shapes, and Signs",
-          "description": "Primary colours, circle/triangle/square/rectangle, and road signs",
-          "pageRange": "pp. 63-72"
+          "description": "Seven Colours of the Rainbow, Shapes (Mr. Shape), Sizes and Road Traffic Signs",
+          "pageRange": "pp. 63-74",
+          "lessons": [
+            {
+              "id": "c2-e-u7-l1",
+              "name": "Lessons 1-2: Colours & Rainbow",
+              "page": "pp. 63-66",
+              "description": "Red, green, blue, violet, orange, yellow, indigo and rhyme 'Seven Colours Make a Rainbow'"
+            },
+            {
+              "id": "c2-e-u7-l2",
+              "name": "Lessons 3-5: Shapes, Mr. Shape & Sizes",
+              "page": "pp. 67-71",
+              "description": "Circle, square, triangle, rectangle, rhyme 'Mr. Shape' and tall/short, big/small, fat/thin"
+            },
+            {
+              "id": "c2-e-u7-l3",
+              "name": "Lesson 6: Road Signs & Traffic Lights",
+              "page": "pp. 72-74",
+              "description": "Traffic lights rhyme ('Red light, yellow light, green light') and road signs (Zebra crossing, No horn, U-Turn)"
+            }
+          ]
         },
         {
           "id": "c2-e-u8",
           "unitNumber": 8,
           "name": "Unit 8: My Family, Friends and I",
-          "description": "Family members, friends, body parts, and daily hobbies",
-          "pageRange": "pp. 75-83"
+          "description": "Mita, her mother Rahela Khatun, father Akbar Ali, brother Kamal & Family rhyme",
+          "pageRange": "pp. 75-83",
+          "lessons": [
+            {
+              "id": "c2-e-u8-l1",
+              "name": "Lessons 1-2: Myself (Mita) & My Mother",
+              "page": "pp. 75-78",
+              "description": "Mita (age 7, class 2) and her mother Rahela Khatun (health worker riding a motorbike)"
+            },
+            {
+              "id": "c2-e-u8-l2",
+              "name": "Lessons 3-5: My Father, My Brother & Family Rhyme",
+              "page": "pp. 79-83",
+              "description": "Father Akbar Ali (farmer), brother Kamal (age 10, class 5), punctuation practice and 'Family' rhyme"
+            }
+          ]
         },
         {
           "id": "c2-e-u9",
           "unitNumber": 9,
           "name": "Unit 9: Animals and Birds",
-          "description": "Domestic animals, wild animals, and common birds of Bangladesh",
-          "pageRange": "pp. 84-91"
+          "description": "Living places & food of animals and birds, domestic animals & Hey Diddle Diddle rhyme",
+          "pageRange": "pp. 84-92",
+          "lessons": [
+            {
+              "id": "c2-e-u9-l1",
+              "name": "Lessons 1-2: Living Places & Food",
+              "page": "pp. 84-88",
+              "description": "Homes (kennel, shed, tree, hole, lair, nest, forest) and food (meat, grass, fruits, grains, insects)"
+            },
+            {
+              "id": "c2-e-u9-l2",
+              "name": "Lessons 3-4: Domestic Animals & Hey Diddle Diddle",
+              "page": "pp. 89-92",
+              "description": "Domestic cow and hen, Orpa's pet cat Nini and reciting 'Hey Diddle, Diddle'"
+            }
+          ]
         },
         {
           "id": "c2-e-u10",
           "unitNumber": 10,
           "name": "Unit 10: Story Time",
-          "description": "Moral stories: The Crow and the Jar, and The Boys and the Frog",
-          "pageRange": "pp. 93-96"
+          "description": "Moral stories: 'The crow and the jar' and 'The boys and the frogs'",
+          "pageRange": "pp. 93-98",
+          "lessons": [
+            {
+              "id": "c2-e-u10-l1",
+              "name": "Lesson 1: The Crow and the Jar",
+              "page": "pp. 93-95",
+              "description": "Thirsty crow dropping pebbles into a jar to drink water ('If there is a will, there is a way')"
+            },
+            {
+              "id": "c2-e-u10-l2",
+              "name": "Lesson 2: The Boys and the Frogs",
+              "page": "pp. 96-98",
+              "description": "Boys throwing stones at frogs in a pond ('What is play to one can be death to other')"
+            }
+          ]
         }
       ]
     },

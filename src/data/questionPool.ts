@@ -22817,1271 +22817,2293 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
   "class-2-english": {
     "mcq": [
       {
-        "id": "c2e-m1",
+        "id": "c2e-u1-m1",
         "chapterId": "c2-e-u1",
         "lessonId": "c2-e-u1-l1",
-        "question": "What greeting do we say in the morning?",
+        "question": "In Unit 1, Lesson 1, where does Ashim live?",
         "options": [
-          "Good morning",
-          "Good night",
-          "Good evening",
-          "Goodbye"
+          "Near the Town Hall",
+          "In Ukilpara",
+          "Near the River",
+          "In Kushtia"
         ],
-        "answer": "Good morning",
-        "marks": 2
+        "answer": "Near the Town Hall",
+        "marks": 1
       },
       {
-        "id": "c2e-m2",
+        "id": "c2e-u1-m2",
+        "chapterId": "c2-e-u1",
+        "lessonId": "c2-e-u1-l1",
+        "question": "In Lesson 1, where does Fatiha live?",
+        "options": [
+          "In Ukilpara",
+          "Near the Town Hall",
+          "In a small town",
+          "Near the zoo"
+        ],
+        "answer": "In Ukilpara",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u1-m3",
         "chapterId": "c2-e-u1",
         "lessonId": "c2-e-u1-l2",
-        "question": "Who are talking in Unit 1 introductions?",
-        "options": [
-          "Shuva and Rafi",
-          "Farhan and Joy",
-          "Kamal and Ratan",
-          "Jerin and Rani"
-        ],
-        "answer": "Shuva and Rafi",
-        "marks": 2
-      },
-      {
-        "id": "c2e-m3",
-        "chapterId": "c2-e-u1",
-        "lessonId": "c2-e-u1-l3",
-        "question": "When someone says 'How are you?', you reply:",
-        "options": [
-          "I'm fine, thank you",
-          "I'm going to school",
-          "Goodbye friend",
-          "No, I am not"
-        ],
-        "answer": "I'm fine, thank you",
-        "marks": 2
-      },
-      {
-        "id": "c2e-m4",
-        "chapterId": "c2-e-u1",
-        "lessonId": "c2-e-u1-l4",
-        "question": "What do we say when leaving friends at school?",
-        "options": [
-          "Goodbye! See you tomorrow",
-          "Good morning teacher",
-          "Stand up please",
-          "Come here"
-        ],
-        "answer": "Goodbye! See you tomorrow",
-        "marks": 2
-      },
-      {
-        "id": "c2e-m5",
-        "chapterId": "c2-e-u2",
-        "lessonId": "c2-e-u2-l1",
-        "question": "Which word begins with the letter 'F'?",
-        "options": [
-          "Farmer",
-          "Ant",
-          "Doll",
-          "Cup"
-        ],
-        "answer": "Farmer",
-        "marks": 2
-      },
-      {
-        "id": "c2e-m6",
-        "chapterId": "c2-e-u2",
-        "lessonId": "c2-e-u2-l2",
-        "question": "Which word begins with the letter 'I'?",
-        "options": [
-          "Igloo",
-          "Jeep",
-          "Hut",
-          "Net"
-        ],
-        "answer": "Igloo",
-        "marks": 2
-      },
-      {
-        "id": "c2e-m7",
-        "chapterId": "c2-e-u2",
-        "lessonId": "c2-e-u2-l5",
-        "question": "How many vowels are there in the English alphabet?",
-        "options": [
-          "5",
-          "21",
-          "26",
-          "7"
-        ],
-        "answer": "5",
-        "marks": 2
-      },
-      {
-        "id": "c2e-m8",
-        "chapterId": "c2-e-u2",
-        "lessonId": "c2-e-u2-l5",
-        "question": "Which letter is a vowel?",
-        "options": [
-          "e",
-          "b",
-          "d",
-          "k"
-        ],
-        "answer": "e",
-        "marks": 2
-      },
-      {
-        "id": "c2e-m9",
-        "chapterId": "c2-e-u2",
-        "lessonId": "c2-e-u2-l6",
-        "question": "Rearrange 'o - o - k - b' to form a correct word:",
-        "options": [
-          "book",
-          "boko",
-          "koob",
-          "obok"
-        ],
-        "answer": "book",
-        "marks": 2
-      },
-      {
-        "id": "c2e-m10",
-        "chapterId": "c2-e-u3",
-        "lessonId": "c2-e-u3-l1",
-        "question": "What is the word for the number '7'?",
+        "question": "How old is Fatiha in Lesson 2?",
         "options": [
           "Seven",
-          "Six",
           "Eight",
+          "Six",
           "Nine"
         ],
         "answer": "Seven",
-        "marks": 2
+        "marks": 1
       },
       {
-        "id": "c2e-m11",
-        "chapterId": "c2-e-u3",
-        "lessonId": "c2-e-u3-l2",
-        "question": "What is the spelling of the number '12'?",
+        "id": "c2e-u1-m4",
+        "chapterId": "c2-e-u1",
+        "lessonId": "c2-e-u1-l3",
+        "question": "Why must Ahona leave her conversation with Hridi?",
         "options": [
-          "Twelve",
-          "Twelf",
-          "Twenteen",
-          "Twenty"
+          "She has a class now",
+          "She is going home",
+          "She needs water",
+          "She wants to play"
         ],
-        "answer": "Twelve",
-        "marks": 2
+        "answer": "She has a class now",
+        "marks": 1
       },
       {
-        "id": "c2e-m12",
-        "chapterId": "c2-e-u3",
-        "lessonId": "c2-e-u3-l2",
-        "question": "What is the word for the number '20'?",
+        "id": "c2e-u1-m5",
+        "chapterId": "c2-e-u1",
+        "lessonId": "c2-e-u1-l3",
+        "question": "In 'Bye Bye', which animal comes with 'See you later'?",
         "options": [
-          "Twenty",
-          "Twelve",
-          "Two",
-          "Twenteen"
+          "alligator",
+          "butterfly",
+          "polar bear",
+          "penguin"
         ],
-        "answer": "Twenty",
-        "marks": 2
+        "answer": "alligator",
+        "marks": 1
       },
       {
-        "id": "c2e-m13",
-        "chapterId": "c2-e-u4",
-        "lessonId": "c2-e-u4-l1",
-        "question": "What should you do before eating food?",
+        "id": "c2e-u2-m1",
+        "chapterId": "c2-e-u2",
+        "lessonId": "c2-e-u2-l1",
+        "question": "Which bird starts with letter 'c' in Unit 2 Lesson 1?",
         "options": [
-          "Wash your hands",
-          "Clean the shoes",
-          "Draw a circle",
-          "Close eyes"
+          "crow",
+          "owl",
+          "parrot",
+          "hen"
         ],
-        "answer": "Wash your hands",
-        "marks": 2
+        "answer": "crow",
+        "marks": 1
       },
       {
-        "id": "c2e-m14",
-        "chapterId": "c2-e-u4",
-        "lessonId": "c2-e-u4-l2",
-        "question": "Which word makes a request polite?",
+        "id": "c2e-u2-m2",
+        "chapterId": "c2-e-u2",
+        "lessonId": "c2-e-u2-l1",
+        "question": "Which sweet food starts with 'h' in Lesson 3?",
         "options": [
-          "Please",
-          "Now",
-          "Run",
-          "Stop"
+          "honey",
+          "garlic",
+          "orange",
+          "cake"
         ],
-        "answer": "Please",
-        "marks": 2
+        "answer": "honey",
+        "marks": 1
       },
       {
-        "id": "c2e-m15",
-        "chapterId": "c2-e-u5",
-        "lessonId": "c2-e-u5-l1",
-        "question": "How many days are there in a week?",
+        "id": "c2e-u2-m3",
+        "chapterId": "c2-e-u2",
+        "lessonId": "c2-e-u2-l2",
+        "question": "In the rhyme 'Little Seed', what comes down soft and slow?",
         "options": [
-          "7",
-          "5",
-          "6",
-          "8"
+          "Rain drops",
+          "Sunshine",
+          "Yellow leaves",
+          "Pebbles"
         ],
-        "answer": "7",
-        "marks": 2
+        "answer": "Rain drops",
+        "marks": 1
       },
       {
-        "id": "c2e-m16",
-        "chapterId": "c2-e-u5",
-        "lessonId": "c2-e-u5-l1",
-        "question": "Which day comes after Friday?",
+        "id": "c2e-u2-m4",
+        "chapterId": "c2-e-u2",
+        "lessonId": "c2-e-u2-l3",
+        "question": "Which word begins with 't' in Unit 2 Lesson 8?",
         "options": [
-          "Saturday",
-          "Sunday",
-          "Monday",
-          "Thursday"
+          "telescope",
+          "tomato",
+          "tiger",
+          "top"
         ],
-        "answer": "Saturday",
-        "marks": 2
+        "answer": "telescope",
+        "marks": 1
       },
       {
-        "id": "c2e-m17",
-        "chapterId": "c2-e-u5",
-        "lessonId": "c2-e-u5-l1",
-        "question": "Which day comes after Sunday?",
+        "id": "c2e-u2-m5",
+        "chapterId": "c2-e-u2",
+        "lessonId": "c2-e-u2-l4",
+        "question": "Why should children eat vegetables everyday according to Lesson 12?",
         "options": [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Saturday"
+          "To grow strong and smart",
+          "To fly in the sky",
+          "To become sleepy",
+          "To waste time"
         ],
-        "answer": "Monday",
-        "marks": 2
-      },
-      {
-        "id": "c2e-m18",
-        "chapterId": "c2-e-u5",
-        "lessonId": "c2-e-u5-l2",
-        "question": "If today is Tuesday, tomorrow will be:",
-        "options": [
-          "Wednesday",
-          "Monday",
-          "Sunday",
-          "Thursday"
-        ],
-        "answer": "Wednesday",
-        "marks": 2
-      },
-      {
-        "id": "c2e-m19",
-        "chapterId": "c2-e-u7",
-        "lessonId": "c2-e-u7-l1",
-        "question": "What is the colour of milk?",
-        "options": [
-          "White",
-          "Black",
-          "Red",
-          "Blue"
-        ],
-        "answer": "White",
-        "marks": 2
-      },
-      {
-        "id": "c2e-m20",
-        "chapterId": "c2-e-u7",
-        "lessonId": "c2-e-u7-l1",
-        "question": "What is the colour of a crow?",
-        "options": [
-          "Black",
-          "White",
-          "Green",
-          "Yellow"
-        ],
-        "answer": "Black",
-        "marks": 2
-      },
-      {
-        "id": "c2e-m21",
-        "chapterId": "c2-e-u7",
-        "lessonId": "c2-e-u7-l2",
-        "question": "What geometric shape has 3 sides?",
-        "options": [
-          "Triangle",
-          "Circle",
-          "Square",
-          "Rectangle"
-        ],
-        "answer": "Triangle",
-        "marks": 2
-      },
-      {
-        "id": "c2e-m22",
-        "chapterId": "c2-e-u8",
-        "lessonId": "c2-e-u8-l2",
-        "question": "We see with our:",
-        "options": [
-          "Eyes",
-          "Ears",
-          "Nose",
-          "Hands"
-        ],
-        "answer": "Eyes",
-        "marks": 2
-      },
-      {
-        "id": "c2e-m23",
-        "chapterId": "c2-e-u8",
-        "lessonId": "c2-e-u8-l3",
-        "question": "Where do birds live?",
-        "options": [
-          "In nests",
-          "In water",
-          "Underground",
-          "In kennels"
-        ],
-        "answer": "In nests",
-        "marks": 2
-      },
-      {
-        "id": "c2e-m24",
-        "chapterId": "c2-e-u9",
-        "lessonId": "c2-e-u9-l1",
-        "question": "Which article comes before 'apple'?",
-        "options": [
-          "an",
-          "a",
-          "the",
-          "two"
-        ],
-        "answer": "an",
-        "marks": 2
-      },
-      {
-        "id": "c2e-m25",
-        "chapterId": "c2-e-u9",
-        "lessonId": "c2-e-u9-l2",
-        "question": "What is the plural of 'cat'?",
-        "options": [
-          "Cats",
-          "Cates",
-          "Caties",
-          "Caten"
-        ],
-        "answer": "Cats",
-        "marks": 2
+        "answer": "To grow strong and smart",
+        "marks": 1
       },
       {
         "id": "c2e-u3-m1",
         "chapterId": "c2-e-u3",
         "lessonId": "c2-e-u3-l1",
-        "question": "Which polite word do we use when making a request?",
+        "question": "Who does the teacher ask to clean the board in Lesson 1?",
         "options": [
-          "Please",
-          "Stop",
-          "Run",
-          "Jump"
+          "Abeer",
+          "Noboni",
+          "Monali",
+          "Hillol"
         ],
-        "answer": "Please",
+        "answer": "Abeer",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u3-m2",
+        "chapterId": "c2-e-u3",
+        "lessonId": "c2-e-u3-l1",
+        "question": "What does the teacher ask Monali to draw on the board?",
+        "options": [
+          "A circle",
+          "A flower",
+          "A triangle",
+          "A star"
+        ],
+        "answer": "A circle",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u3-m3",
+        "chapterId": "c2-e-u3",
+        "lessonId": "c2-e-u3-l2",
+        "question": "Which colours are used to colour the flower in Lesson 2?",
+        "options": [
+          "Green and red",
+          "Blue and yellow",
+          "Violet and orange",
+          "Black and white"
+        ],
+        "answer": "Green and red",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u3-m4",
+        "chapterId": "c2-e-u3",
+        "lessonId": "c2-e-u3-l2",
+        "question": "Which one is Rule 3 of the Five Golden Rules in Lesson 2?",
+        "options": [
+          "share",
+          "try hard",
+          "listen",
+          "be safe"
+        ],
+        "answer": "share",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u3-m5",
+        "chapterId": "c2-e-u3",
+        "lessonId": "c2-e-u3-l2",
+        "question": "Where does Hillol politely ask Rita to borrow her eraser?",
+        "options": [
+          "In the library",
+          "On the playground",
+          "In the market",
+          "On a boat"
+        ],
+        "answer": "In the library",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u4-m1",
+        "chapterId": "c2-e-u4",
+        "lessonId": "c2-e-u4-l1",
+        "question": "When does the teacher tell Tasin she gets up?",
+        "options": [
+          "Early in the morning",
+          "Late at night",
+          "In the afternoon",
+          "At noon"
+        ],
+        "answer": "Early in the morning",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u4-m2",
+        "chapterId": "c2-e-u4",
+        "lessonId": "c2-e-u4-l1",
+        "question": "When does Mahin brush his teeth?",
+        "options": [
+          "After breakfast and dinner",
+          "Only on Sunday",
+          "Before sleeping at noon",
+          "After playing football"
+        ],
+        "answer": "After breakfast and dinner",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u4-m3",
+        "chapterId": "c2-e-u4",
+        "lessonId": "c2-e-u4-l1",
+        "question": "How do the students cross a road safely in Lesson 4?",
+        "options": [
+          "Using the foot over-bridge",
+          "Running fast",
+          "Jumping over fences",
+          "With closed eyes"
+        ],
+        "answer": "Using the foot over-bridge",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u4-m4",
+        "chapterId": "c2-e-u4",
+        "lessonId": "c2-e-u4-l2",
+        "question": "Which article comes before the word 'orange' in Lesson 2?",
+        "options": [
+          "an",
+          "a",
+          "at",
+          "on"
+        ],
+        "answer": "an",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u4-m5",
+        "chapterId": "c2-e-u4",
+        "lessonId": "c2-e-u4-l2",
+        "question": "Which town is mentioned in Lesson 5 'Living place'?",
+        "options": [
+          "Kushtia town",
+          "Bogura town",
+          "Sylhet town",
+          "Barishal town"
+        ],
+        "answer": "Kushtia town",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u5-m1",
+        "chapterId": "c2-e-u5",
+        "lessonId": "c2-e-u5-l1",
+        "question": "Which day comes after Monday?",
+        "options": [
+          "Tuesday",
+          "Sunday",
+          "Friday",
+          "Wednesday"
+        ],
+        "answer": "Tuesday",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u5-m2",
+        "chapterId": "c2-e-u5",
+        "lessonId": "c2-e-u5-l1",
+        "question": "Which two days are weekend days in the April 2026 calendar lesson?",
+        "options": [
+          "Friday and Saturday",
+          "Sunday and Monday",
+          "Tuesday and Wednesday",
+          "Monday and Thursday"
+        ],
+        "answer": "Friday and Saturday",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u5-m3",
+        "chapterId": "c2-e-u5",
+        "lessonId": "c2-e-u5-l2",
+        "question": "Who gives Rima a seed on Sunday?",
+        "options": [
+          "Her father",
+          "Her mother",
+          "Her brother",
+          "Her teacher"
+        ],
+        "answer": "Her father",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u5-m4",
+        "chapterId": "c2-e-u5",
+        "lessonId": "c2-e-u5-l2",
+        "question": "On which day does Rima see a small plant with two leaves?",
+        "options": [
+          "Saturday",
+          "Sunday",
+          "Wednesday",
+          "Thursday"
+        ],
+        "answer": "Saturday",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u5-m5",
+        "chapterId": "c2-e-u5",
+        "lessonId": "c2-e-u5-l2",
+        "question": "In 'Two little birds', what did the birds do on Friday?",
+        "options": [
+          "Began to play",
+          "Sat on a branch",
+          "Flew away",
+          "Stayed in eggs"
+        ],
+        "answer": "Began to play",
         "marks": 1
       },
       {
         "id": "c2e-u6-m1",
         "chapterId": "c2-e-u6",
         "lessonId": "c2-e-u6-l1",
-        "question": "Which word rhymes with 'cat'?",
+        "question": "Which pair of words has the SAME initial (beginning) sound?",
         "options": [
-          "Bat / Hat",
-          "Dog",
-          "Sun",
-          "Pen"
+          "cot - cat",
+          "apple - mat",
+          "fan - apple",
+          "bag - door"
         ],
-        "answer": "Bat / Hat",
+        "answer": "cot - cat",
         "marks": 1
       },
       {
         "id": "c2e-u6-m2",
         "chapterId": "c2-e-u6",
         "lessonId": "c2-e-u6-l1",
-        "question": "Which word rhymes with 'tree'?",
+        "question": "Which letter completes '_ap' in Lesson 2 (picture of a red headgear)?",
         "options": [
-          "Bee",
-          "Cup",
-          "Box",
-          "Fan"
+          "c (cap)",
+          "m (map)",
+          "t (tap)",
+          "n (nap)"
         ],
-        "answer": "Bee",
+        "answer": "c (cap)",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u6-m3",
+        "chapterId": "c2-e-u6",
+        "lessonId": "c2-e-u6-l1",
+        "question": "Which pair has DIFFERENT initial sounds in Lesson 1?",
+        "options": [
+          "apple - mat",
+          "man - mat",
+          "ant - ash",
+          "bag - bed"
+        ],
+        "answer": "apple - mat",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u6-m4",
+        "chapterId": "c2-e-u6",
+        "lessonId": "c2-e-u6-l2",
+        "question": "What is the final (end) sound of 'cat' and 'bat'?",
+        "options": [
+          "t",
+          "c",
+          "b",
+          "a"
+        ],
+        "answer": "t",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u6-m5",
+        "chapterId": "c2-e-u6",
+        "lessonId": "c2-e-u6-l2",
+        "question": "Which pair has the SAME final sound in Lesson 4?",
+        "options": [
+          "tall - bell",
+          "jug - flag",
+          "lotus - bus",
+          "mug - map"
+        ],
+        "answer": "tall - bell",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u7-m1",
+        "chapterId": "c2-e-u7",
+        "lessonId": "c2-e-u7-l1",
+        "question": "According to Lesson 1, what colour is the carrot?",
+        "options": [
+          "Orange",
+          "Violet",
+          "Blue",
+          "Indigo"
+        ],
+        "answer": "Orange",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u7-m2",
+        "chapterId": "c2-e-u7",
+        "lessonId": "c2-e-u7-l1",
+        "question": "In 'Rainbow', what makes the rainbow colours look so bright?",
+        "options": [
+          "Raindrops and sunlight",
+          "Wind and dust",
+          "Clouds and stars",
+          "Moon and snow"
+        ],
+        "answer": "Raindrops and sunlight",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u7-m3",
+        "chapterId": "c2-e-u7",
+        "lessonId": "c2-e-u7-l2",
+        "question": "In 'Mr. Shape', what shape are his hands?",
+        "options": [
+          "Circles",
+          "Squares",
+          "Triangles",
+          "Rectangles"
+        ],
+        "answer": "Circles",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u7-m4",
+        "chapterId": "c2-e-u7",
+        "lessonId": "c2-e-u7-l2",
+        "question": "In 'Mr. Shape', what shape is his body?",
+        "options": [
+          "Square",
+          "Circle",
+          "Triangle",
+          "Oval"
+        ],
+        "answer": "Square",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u7-m5",
+        "chapterId": "c2-e-u7",
+        "lessonId": "c2-e-u7-l3",
+        "question": "Which light says 'stop, and stop right away'?",
+        "options": [
+          "Red light",
+          "Yellow light",
+          "Green light",
+          "Blue light"
+        ],
+        "answer": "Red light",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u8-m1",
+        "chapterId": "c2-e-u8",
+        "lessonId": "c2-e-u8-l1",
+        "question": "Which class is Mita in according to Unit 8, Lesson 1?",
+        "options": [
+          "Class 2",
+          "Class 1",
+          "Class 4",
+          "Class 5"
+        ],
+        "answer": "Class 2",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u8-m2",
+        "chapterId": "c2-e-u8",
+        "lessonId": "c2-e-u8-l1",
+        "question": "Whose health does Rahela Khatun monitor in the village?",
+        "options": [
+          "Women in the village",
+          "Animals in the zoo",
+          "Birds in trees",
+          "Fish in ponds"
+        ],
+        "answer": "Women in the village",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u8-m3",
+        "chapterId": "c2-e-u8",
+        "lessonId": "c2-e-u8-l2",
+        "question": "Where does Mita's father Akbar Ali work?",
+        "options": [
+          "On others' land",
+          "In a library",
+          "At a hospital",
+          "In a shop"
+        ],
+        "answer": "On others' land",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u8-m4",
+        "chapterId": "c2-e-u8",
+        "lessonId": "c2-e-u8-l2",
+        "question": "What does Kamal help Mita with?",
+        "options": [
+          "Her homework",
+          "Cooking food",
+          "Driving a bus",
+          "Catching fish"
+        ],
+        "answer": "Her homework",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u8-m5",
+        "chapterId": "c2-e-u8",
+        "lessonId": "c2-e-u8-l2",
+        "question": "In Lesson 4 dialogue, how many domestic animals do the girls have?",
+        "options": [
+          "Twenty six",
+          "Fifteen",
+          "Ten",
+          "Thirty"
+        ],
+        "answer": "Twenty six",
         "marks": 1
       },
       {
         "id": "c2e-u9-m1",
         "chapterId": "c2-e-u9",
         "lessonId": "c2-e-u9-l1",
-        "question": "Which domestic animal gives us milk?",
+        "question": "Where does a cow live?",
         "options": [
-          "Cow",
-          "Tiger",
-          "Lion",
-          "Fox"
+          "In a shed (cowshed)",
+          "In a kennel",
+          "In a lair",
+          "In a burrow"
         ],
-        "answer": "Cow",
+        "answer": "In a shed (cowshed)",
         "marks": 1
       },
       {
         "id": "c2e-u9-m2",
         "chapterId": "c2-e-u9",
         "lessonId": "c2-e-u9-l1",
-        "question": "What is the national bird of Bangladesh?",
+        "question": "What does a monkey eat in Unit 9, Lesson 2?",
         "options": [
-          "Magpie Robin (Doel)",
-          "Crow",
-          "Duck",
-          "Eagle"
+          "Fruits, nuts, etc.",
+          "Meat and bones",
+          "Only dry leaves",
+          "Insects and soil"
         ],
-        "answer": "Magpie Robin (Doel)",
+        "answer": "Fruits, nuts, etc.",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u9-m3",
+        "chapterId": "c2-e-u9",
+        "lessonId": "c2-e-u9-l2",
+        "question": "What is the name of Orpa's pet cat?",
+        "options": [
+          "Nini",
+          "Mitu",
+          "Kiki",
+          "Pussy"
+        ],
+        "answer": "Nini",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u9-m4",
+        "chapterId": "c2-e-u9",
+        "lessonId": "c2-e-u9-l2",
+        "question": "In 'Hey Diddle, Diddle', what jumped over the moon?",
+        "options": [
+          "The cow",
+          "The cat",
+          "The little dog",
+          "The spoon"
+        ],
+        "answer": "The cow",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u9-m5",
+        "chapterId": "c2-e-u9",
+        "lessonId": "c2-e-u9-l2",
+        "question": "In 'Hey Diddle, Diddle', who laughed to see such sport?",
+        "options": [
+          "The little dog",
+          "The dish",
+          "The crow",
+          "The cow"
+        ],
+        "answer": "The little dog",
         "marks": 1
       },
       {
         "id": "c2e-u10-m1",
         "chapterId": "c2-e-u10",
         "lessonId": "c2-e-u10-l1",
-        "question": "Why did the crow drop pebbles into the jar?",
+        "question": "Where was the water inside the jar that the crow found?",
         "options": [
-          "To raise the water level",
-          "To break the jar",
-          "To hide stones",
-          "To feed frogs"
+          "At the bottom of it",
+          "Overflowing the brim",
+          "Frozen into ice",
+          "Poured on the grass"
         ],
-        "answer": "To raise the water level",
+        "answer": "At the bottom of it",
         "marks": 1
       },
       {
         "id": "c2e-u10-m2",
         "chapterId": "c2-e-u10",
         "lessonId": "c2-e-u10-l1",
-        "question": "What did the frog tell the boys in 'The Boys and the Frog'?",
+        "question": "What did the crow pick up with its beak near the jar?",
         "options": [
-          "Stop throwing stones!",
-          "Throw more stones!",
-          "Jump in water!",
-          "Sing a song!"
+          "Some pebbles",
+          "Green leaves",
+          "Dry twigs",
+          "Sweet fruits"
         ],
-        "answer": "Stop throwing stones!",
+        "answer": "Some pebbles",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u10-m3",
+        "chapterId": "c2-e-u10",
+        "lessonId": "c2-e-u10-l2",
+        "question": "What do the boys see in the pond in 'The boys and the frogs'?",
+        "options": [
+          "Some frogs",
+          "Some fish",
+          "Some ducks",
+          "Some boats"
+        ],
+        "answer": "Some frogs",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u10-m4",
+        "chapterId": "c2-e-u10",
+        "lessonId": "c2-e-u10-l2",
+        "question": "Who raises its head and cries out 'Stop! Stop!' to the boys?",
+        "options": [
+          "A brave frog",
+          "A crow",
+          "A fisherman",
+          "A farmer"
+        ],
+        "answer": "A brave frog",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u10-m5",
+        "chapterId": "c2-e-u10",
+        "lessonId": "c2-e-u10-l2",
+        "question": "What is the moral of 'The boys and the frogs'?",
+        "options": [
+          "A thing can be good to you but bad to others",
+          "Birds of a feather flock together",
+          "Slow and steady wins the race",
+          "Look before you leap"
+        ],
+        "answer": "A thing can be good to you but bad to others",
         "marks": 1
       }
     ],
     "fillInTheBlanks": [
       {
-        "id": "c2e-f1",
-        "chapterId": "c2-e-u5",
-        "lessonId": "c2-e-u5-l1",
-        "sentence": "There are [ ________ ] days in a week. (seven / six)",
-        "answer": "seven",
-        "marks": 2
+        "id": "c2e-u1-f1",
+        "chapterId": "c2-e-u1",
+        "lessonId": "c2-e-u1-l1",
+        "sentence": "Good morning. What's your ____, please?",
+        "answer": "name",
+        "marks": 1
       },
       {
-        "id": "c2e-f2",
-        "chapterId": "c2-e-u5",
-        "lessonId": "c2-e-u5-l1",
-        "sentence": "Saturday, Sunday, [ ________ ], Tuesday. (Monday / Friday)",
-        "answer": "Monday",
-        "marks": 2
+        "id": "c2e-u1-f2",
+        "chapterId": "c2-e-u1",
+        "lessonId": "c2-e-u1-l1",
+        "sentence": "I ____ in Ukilpara, quite far from the Town Hall.",
+        "answer": "live",
+        "marks": 1
       },
       {
-        "id": "c2e-f3",
-        "chapterId": "c2-e-u5",
-        "lessonId": "c2-e-u5-l2",
-        "sentence": "Today is Saturday, tomorrow is [ ________ ]. (Sunday / Friday)",
-        "answer": "Sunday",
-        "marks": 2
-      },
-      {
-        "id": "c2e-f4",
-        "chapterId": "c2-e-u9",
-        "lessonId": "c2-e-u9-l1",
-        "sentence": "This is [ ____ ] apple. (a / an)",
-        "answer": "an",
-        "marks": 2
-      },
-      {
-        "id": "c2e-f5",
-        "chapterId": "c2-e-u9",
-        "lessonId": "c2-e-u9-l1",
-        "sentence": "It is [ ____ ] book. (a / an)",
-        "answer": "a",
-        "marks": 2
-      },
-      {
-        "id": "c2e-f6",
-        "chapterId": "c2-e-u9",
-        "lessonId": "c2-e-u9-l1",
-        "sentence": "She has [ ____ ] orange. (a / an)",
-        "answer": "an",
-        "marks": 2
-      },
-      {
-        "id": "c2e-f7",
-        "chapterId": "c2-e-u9",
-        "lessonId": "c2-e-u9-l1",
-        "sentence": "That is [ ____ ] umbrella. (a / an)",
-        "answer": "an",
-        "marks": 2
-      },
-      {
-        "id": "c2e-f8",
-        "chapterId": "c2-e-u9",
-        "lessonId": "c2-e-u9-l1",
-        "sentence": "He is [ ____ ] farmer. (a / an)",
-        "answer": "a",
-        "marks": 2
-      },
-      {
-        "id": "c2e-f9",
-        "chapterId": "c2-e-u8",
-        "lessonId": "c2-e-u8-l3",
-        "sentence": "A cow gives us [ ________ ]. (milk / tea)",
-        "answer": "milk",
-        "marks": 2
-      },
-      {
-        "id": "c2e-f10",
-        "chapterId": "c2-e-u7",
-        "lessonId": "c2-e-u7-l1",
-        "sentence": "The color of the sky is [ ________ ]. (blue / black)",
-        "answer": "blue",
-        "marks": 2
-      },
-      {
-        "id": "c2e-f11",
-        "chapterId": "c2-e-u8",
-        "lessonId": "c2-e-u8-l3",
-        "sentence": "Birds can [ ________ ] in the sky. (fly / swim)",
-        "answer": "fly",
-        "marks": 2
-      },
-      {
-        "id": "c2e-f12",
-        "chapterId": "c2-e-u4",
-        "lessonId": "c2-e-u4-l3",
-        "sentence": "[ ________ ] your hands before eating. (Wash / Cut)",
-        "answer": "Wash",
-        "marks": 2
-      },
-      {
-        "id": "c2e-f13",
-        "chapterId": "c2-e-u4",
-        "lessonId": "c2-e-u4-l3",
-        "sentence": "Brush your [ ________ ] every morning and night. (teeth / hair)",
-        "answer": "teeth",
-        "marks": 2
-      },
-      {
-        "id": "c2e-f14",
-        "chapterId": "c2-e-u8",
-        "lessonId": "c2-e-u8-l2",
-        "sentence": "We smell with our [ ________ ]. (nose / ears)",
-        "answer": "nose",
-        "marks": 2
-      },
-      {
-        "id": "c2e-f15",
-        "chapterId": "c2-e-u8",
-        "lessonId": "c2-e-u8-l2",
-        "sentence": "We hear with our [ ________ ]. (ears / eyes)",
-        "answer": "ears",
-        "marks": 2
-      },
-      {
-        "id": "c2e-f16",
-        "chapterId": "c2-e-u3",
-        "lessonId": "c2-e-u3-l2",
-        "sentence": "10, 11, [ ________ ], 13. (Twelve / Twenty)",
-        "answer": "Twelve",
-        "marks": 2
-      },
-      {
-        "id": "c2e-f17",
-        "chapterId": "c2-e-u3",
-        "lessonId": "c2-e-u3-l2",
-        "sentence": "14, [ ________ ], 16. (Fifteen / Fifty)",
-        "answer": "Fifteen",
-        "marks": 2
-      },
-      {
-        "id": "c2e-f18",
+        "id": "c2e-u1-f3",
         "chapterId": "c2-e-u1",
         "lessonId": "c2-e-u1-l2",
-        "sentence": "What is your [ ________ ]? (name / pen)",
-        "answer": "name",
-        "marks": 2
+        "sentence": "Hello, Ashim. I am ____. Thank you.",
+        "answer": "fine",
+        "marks": 1
       },
       {
-        "id": "c2e-f19",
+        "id": "c2e-u1-f4",
         "chapterId": "c2-e-u1",
         "lessonId": "c2-e-u1-l3",
-        "sentence": "I am [ ________ ], thank you. (fine / hot)",
-        "answer": "fine",
-        "marks": 2
+        "sentence": "Take care, ____ bear!",
+        "answer": "polar",
+        "marks": 1
       },
       {
-        "id": "c2e-f20",
-        "chapterId": "c2-e-u9",
-        "lessonId": "c2-e-u9-l2",
-        "sentence": "One book, two [ ________ ]. (books / bookes)",
-        "answer": "books",
-        "marks": 2
+        "id": "c2e-u1-f5",
+        "chapterId": "c2-e-u1",
+        "lessonId": "c2-e-u1-l3",
+        "sentence": "Got to go, ____!",
+        "answer": "buffalo",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u2-f1",
+        "chapterId": "c2-e-u2",
+        "lessonId": "c2-e-u2-l1",
+        "sentence": "Four and ____ come after three.",
+        "answer": "five",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u2-f2",
+        "chapterId": "c2-e-u2",
+        "lessonId": "c2-e-u2-l2",
+        "sentence": "I plant a little ____ in the ground.",
+        "answer": "seed",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u2-f3",
+        "chapterId": "c2-e-u2",
+        "lessonId": "c2-e-u2-l2",
+        "sentence": "Up comes a ____! Grow, grow, grow!",
+        "answer": "flower",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u2-f4",
+        "chapterId": "c2-e-u2",
+        "lessonId": "c2-e-u2-l3",
+        "sentence": "Raza wears his school ____ every day.",
+        "answer": "uniform",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u2-f5",
+        "chapterId": "c2-e-u2",
+        "lessonId": "c2-e-u2-l4",
+        "sentence": "Tomatoes and carrots, ____ and peas look so yummy.",
+        "answer": "cabbage",
+        "marks": 1
       },
       {
         "id": "c2e-u3-f1",
         "chapterId": "c2-e-u3",
         "lessonId": "c2-e-u3-l1",
-        "sentence": "Stand up and ____ your hands.",
-        "answer": "clap",
+        "sentence": "Raise your ____ before speaking in class.",
+        "answer": "hand",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u3-f2",
+        "chapterId": "c2-e-u3",
+        "lessonId": "c2-e-u3-l1",
+        "sentence": "Abeer, come here and clean the ____.",
+        "answer": "board",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u3-f3",
+        "chapterId": "c2-e-u3",
+        "lessonId": "c2-e-u3-l2",
+        "sentence": "Golden rule two says: Listen to ____.",
+        "answer": "others",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u3-f4",
+        "chapterId": "c2-e-u3",
+        "lessonId": "c2-e-u3-l2",
+        "sentence": "No ____, please. Keep your community clean.",
+        "answer": "littering",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u3-f5",
+        "chapterId": "c2-e-u3",
+        "lessonId": "c2-e-u3-l2",
+        "sentence": "Excuse me, Rita. Can I ____ your eraser, please?",
+        "answer": "borrow",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u4-f1",
+        "chapterId": "c2-e-u4",
+        "lessonId": "c2-e-u4-l1",
+        "sentence": "Hello, U Mong. I play cricket in the ____.",
+        "answer": "afternoon",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u4-f2",
+        "chapterId": "c2-e-u4",
+        "lessonId": "c2-e-u4-l1",
+        "sentence": "I cut my nails regularly using a ____ cutter.",
+        "answer": "nail",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u4-f3",
+        "chapterId": "c2-e-u4",
+        "lessonId": "c2-e-u4-l1",
+        "sentence": "I study my lessons carefully in the ____.",
+        "answer": "evening",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u4-f4",
+        "chapterId": "c2-e-u4",
+        "lessonId": "c2-e-u4-l2",
+        "sentence": "Do you like sweet ____?",
+        "answer": "mangoes",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u4-f5",
+        "chapterId": "c2-e-u4",
+        "lessonId": "c2-e-u4-l2",
+        "sentence": "My grandparents live in a quiet green ____.",
+        "answer": "village",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u5-f1",
+        "chapterId": "c2-e-u5",
+        "lessonId": "c2-e-u5-l1",
+        "sentence": "There are ____ days in a row on my calendar.",
+        "answer": "seven",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u5-f2",
+        "chapterId": "c2-e-u5",
+        "lessonId": "c2-e-u5-l1",
+        "sentence": "____ comes right after Monday.",
+        "answer": "Tuesday",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u5-f3",
+        "chapterId": "c2-e-u5",
+        "lessonId": "c2-e-u5-l2",
+        "sentence": "On Monday, Rima puts ____ in a pot.",
+        "answer": "soil",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u5-f4",
+        "chapterId": "c2-e-u5",
+        "lessonId": "c2-e-u5-l2",
+        "sentence": "On Saturday, there is a small plant with two ____.",
+        "answer": "leaves",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u5-f5",
+        "chapterId": "c2-e-u5",
+        "lessonId": "c2-e-u5-l2",
+        "sentence": "On Wednesday, the two little birds hopped and ____.",
+        "answer": "danced",
         "marks": 1
       },
       {
         "id": "c2e-u6-f1",
         "chapterId": "c2-e-u6",
         "lessonId": "c2-e-u6-l1",
-        "sentence": "'Pen' rhymes with '____'.",
-        "answer": "Hen",
+        "sentence": "Both 'ant' and 'apple' begin with the ____ sound.",
+        "answer": "same",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u6-f2",
+        "chapterId": "c2-e-u6",
+        "lessonId": "c2-e-u6-l1",
+        "sentence": "The words 'bag' and 'cake' have ____ beginning sounds.",
+        "answer": "different",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u6-f3",
+        "chapterId": "c2-e-u6",
+        "lessonId": "c2-e-u6-l1",
+        "sentence": "The word ____ begins with 'f' just like fan.",
+        "answer": "fish",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u6-f4",
+        "chapterId": "c2-e-u6",
+        "lessonId": "c2-e-u6-l2",
+        "sentence": "The final sound of 'red' is the letter ____.",
+        "answer": "d",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u6-f5",
+        "chapterId": "c2-e-u6",
+        "lessonId": "c2-e-u6-l2",
+        "sentence": "The ending sound of 'bus' and 'lotus' is ____.",
+        "answer": "s",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u7-f1",
+        "chapterId": "c2-e-u7",
+        "lessonId": "c2-e-u7-l1",
+        "sentence": "The rose is ____ and the parrot is green.",
+        "answer": "red",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u7-f2",
+        "chapterId": "c2-e-u7",
+        "lessonId": "c2-e-u7-l1",
+        "sentence": "The balloon is ____ and the banana is yellow.",
+        "answer": "violet",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u7-f3",
+        "chapterId": "c2-e-u7",
+        "lessonId": "c2-e-u7-l2",
+        "sentence": "Mr. Shape's eyes are round like ____.",
+        "answer": "circles",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u7-f4",
+        "chapterId": "c2-e-u7",
+        "lessonId": "c2-e-u7-l2",
+        "sentence": "His arms and legs look like ____.",
+        "answer": "rectangles",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u7-f5",
+        "chapterId": "c2-e-u7",
+        "lessonId": "c2-e-u7-l3",
+        "sentence": "Green light says go, go right ____.",
+        "answer": "away",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u8-f1",
+        "chapterId": "c2-e-u8",
+        "lessonId": "c2-e-u8-l1",
+        "sentence": "Rahela Khatun monitors the ____ of women in the village.",
+        "answer": "health",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u8-f2",
+        "chapterId": "c2-e-u8",
+        "lessonId": "c2-e-u8-l1",
+        "sentence": "Mita likes to draw pictures and ____ them.",
+        "answer": "colour",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u8-f3",
+        "chapterId": "c2-e-u8",
+        "lessonId": "c2-e-u8-l2",
+        "sentence": "Mita's father helps her mother with household ____.",
+        "answer": "chores",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u8-f4",
+        "chapterId": "c2-e-u8",
+        "lessonId": "c2-e-u8-l2",
+        "sentence": "Kamal helps Mita do her ____.",
+        "answer": "homework",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u8-f5",
+        "chapterId": "c2-e-u8",
+        "lessonId": "c2-e-u8-l2",
+        "sentence": "Grandpa, grandma, uncle, aunt and ____ belong to my family.",
+        "answer": "cousins",
         "marks": 1
       },
       {
         "id": "c2e-u9-f1",
         "chapterId": "c2-e-u9",
         "lessonId": "c2-e-u9-l1",
-        "sentence": "A tiger lives in the ____.",
-        "answer": "forest",
+        "sentence": "A parrot lives in a nest or a tree ____.",
+        "answer": "hole",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u9-f2",
+        "chapterId": "c2-e-u9",
+        "lessonId": "c2-e-u9-l1",
+        "sentence": "A tiger lives in a ____.",
+        "answer": "lair",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u9-f3",
+        "chapterId": "c2-e-u9",
+        "lessonId": "c2-e-u9-l2",
+        "sentence": "A hen feeds on grains and ____.",
+        "answer": "insects",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u9-f4",
+        "chapterId": "c2-e-u9",
+        "lessonId": "c2-e-u9-l2",
+        "sentence": "The cow jumped over the ____ in 'Hey Diddle, Diddle'.",
+        "answer": "moon",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u9-f5",
+        "chapterId": "c2-e-u9",
+        "lessonId": "c2-e-u9-l2",
+        "sentence": "And the dish ran away with the ____.",
+        "answer": "spoon",
         "marks": 1
       },
       {
         "id": "c2e-u10-f1",
         "chapterId": "c2-e-u10",
         "lessonId": "c2-e-u10-l1",
-        "sentence": "The thirsty crow drank ____ from the jar.",
-        "answer": "water",
+        "sentence": "The thirsty crow suddenly sees a ____ under a tree.",
+        "answer": "jar",
         "marks": 1
       },
       {
         "id": "c2e-u10-f2",
         "chapterId": "c2-e-u10",
         "lessonId": "c2-e-u10-l1",
-        "sentence": "We should never hurt little animals like ____.",
+        "sentence": "After dropping pebbles, the water rises to the ____ of the jar.",
+        "answer": "brim",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u10-f3",
+        "chapterId": "c2-e-u10",
+        "lessonId": "c2-e-u10-l2",
+        "sentence": "The boys find some ____ near the road.",
+        "answer": "stones",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u10-f4",
+        "chapterId": "c2-e-u10",
+        "lessonId": "c2-e-u10-l2",
+        "sentence": "The cruel play kills one of the ____.",
         "answer": "frogs",
         "marks": 1
-      }
-    ],
-    "wordMeaning": [
-      {
-        "id": "c2e-w1",
-        "chapterId": "c2-e-u2",
-        "lessonId": "c2-e-u2-l1",
-        "word": "Farmer",
-        "meaning": "কৃষক",
-        "marks": 2
       },
       {
-        "id": "c2e-w2",
+        "id": "c2e-u10-f5",
+        "chapterId": "c2-e-u10",
+        "lessonId": "c2-e-u10-l2",
+        "sentence": "The boys feel very ____ and say, 'Sorry, dear Frog.'",
+        "answer": "sad",
+        "marks": 1
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "c2e-u1-tf1",
+        "chapterId": "c2-e-u1",
+        "lessonId": "c2-e-u1-l2",
+        "statement": "Fatiha is seven years old and Ashim is eight.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u1-tf2",
+        "chapterId": "c2-e-u1",
+        "lessonId": "c2-e-u1-l3",
+        "statement": "Ahona says 'Goodbye, Hridi' because she has a class.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u1-tf3",
+        "chapterId": "c2-e-u1",
+        "lessonId": "c2-e-u1-l1",
+        "statement": "Ashim lives in Ukilpara and Fatiha lives near Town Hall.",
+        "isTrue": false,
+        "answer": "False (Ashim lives near the Town Hall and Fatiha lives in Ukilpara.)",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u2-tf1",
+        "chapterId": "c2-e-u2",
+        "lessonId": "c2-e-u2-l1",
+        "statement": "The words ant, boat, crow, deer, ear go with letters a to e.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u2-tf2",
         "chapterId": "c2-e-u2",
         "lessonId": "c2-e-u2-l2",
-        "word": "Hut",
-        "meaning": "কুঁড়েঘর",
-        "marks": 2
+        "statement": "In 'Little Seed', the seed grows up into a flower.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
       },
       {
-        "id": "c2e-w3",
+        "id": "c2e-u2-tf3",
         "chapterId": "c2-e-u2",
         "lessonId": "c2-e-u2-l4",
-        "word": "Window",
-        "meaning": "জানালা",
-        "marks": 2
+        "statement": "Vegetables make little children weak and tired.",
+        "isTrue": false,
+        "answer": "False (Vegetables make you grow strong and smart.)",
+        "marks": 1
       },
       {
-        "id": "c2e-w4",
-        "chapterId": "c2-e-u2",
-        "lessonId": "c2-e-u2-l4",
-        "word": "Water",
-        "meaning": "পানি",
-        "marks": 2
+        "id": "c2e-u3-tf1",
+        "chapterId": "c2-e-u3",
+        "lessonId": "c2-e-u3-l1",
+        "statement": "The teacher asks Abeer to write his name on the board.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
       },
       {
-        "id": "c2e-w5",
+        "id": "c2e-u3-tf2",
+        "chapterId": "c2-e-u3",
+        "lessonId": "c2-e-u3-l2",
+        "statement": "Rule 5 of the Five Golden Rules is 'be safe'.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u3-tf3",
+        "chapterId": "c2-e-u3",
+        "lessonId": "c2-e-u3-l2",
+        "statement": "We should throw litter on the classroom floor.",
+        "isTrue": false,
+        "answer": "False (No littering, please! Keep your community clean.)",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u4-tf1",
         "chapterId": "c2-e-u4",
         "lessonId": "c2-e-u4-l1",
-        "word": "Draw",
-        "meaning": "আঁকা",
-        "marks": 2
+        "statement": "Getting up early in the morning is a good habit.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
       },
       {
-        "id": "c2e-w6",
+        "id": "c2e-u4-tf2",
         "chapterId": "c2-e-u4",
-        "lessonId": "c2-e-u4-l3",
-        "word": "Clean",
-        "meaning": "পরিষ্কার",
-        "marks": 2
+        "lessonId": "c2-e-u4-l1",
+        "statement": "We should cross busy roads using a foot over-bridge.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
       },
       {
-        "id": "c2e-w7",
+        "id": "c2e-u4-tf3",
         "chapterId": "c2-e-u4",
-        "lessonId": "c2-e-u4-l3",
-        "word": "Wash",
-        "meaning": "ধোয়া",
-        "marks": 2
+        "lessonId": "c2-e-u4-l2",
+        "statement": "We say 'a orange' instead of 'an orange'.",
+        "isTrue": false,
+        "answer": "False (We say 'an orange'.)",
+        "marks": 1
       },
       {
-        "id": "c2e-w8",
+        "id": "c2e-u5-tf1",
         "chapterId": "c2-e-u5",
         "lessonId": "c2-e-u5-l1",
-        "word": "Week",
-        "meaning": "সপ্তাহ",
-        "marks": 2
+        "statement": "There are seven days in a week starting with Sunday.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
       },
       {
-        "id": "c2e-w9",
+        "id": "c2e-u5-tf2",
         "chapterId": "c2-e-u5",
         "lessonId": "c2-e-u5-l2",
-        "word": "Today",
-        "meaning": "আজ",
-        "marks": 2
+        "statement": "Rima puts the pot in the sun on Wednesday.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
       },
       {
-        "id": "c2e-w10",
+        "id": "c2e-u5-tf3",
         "chapterId": "c2-e-u5",
         "lessonId": "c2-e-u5-l2",
-        "word": "Tomorrow",
-        "meaning": "আগামীকাল",
-        "marks": 2
+        "statement": "In 'Two little birds', the birds flew away on Monday.",
+        "isTrue": false,
+        "answer": "False (The two little birds flew away happily on Saturday.)",
+        "marks": 1
       },
       {
-        "id": "c2e-w11",
+        "id": "c2e-u6-tf1",
         "chapterId": "c2-e-u6",
         "lessonId": "c2-e-u6-l1",
-        "word": "Rain",
-        "meaning": "বৃষ্টি",
-        "marks": 2
+        "statement": "'man' and 'mat' share the same beginning sound 'm'.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
       },
       {
-        "id": "c2e-w12",
+        "id": "c2e-u6-tf2",
         "chapterId": "c2-e-u6",
-        "lessonId": "c2-e-u6-l1",
-        "word": "Children",
-        "meaning": "শিশুরা / ছেলেমেয়েরা",
-        "marks": 2
-      },
-      {
-        "id": "c2e-w13",
-        "chapterId": "c2-e-u7",
-        "lessonId": "c2-e-u7-l2",
-        "word": "Circle",
-        "meaning": "বৃত্ত",
-        "marks": 2
-      },
-      {
-        "id": "c2e-w14",
-        "chapterId": "c2-e-u7",
-        "lessonId": "c2-e-u7-l2",
-        "word": "Triangle",
-        "meaning": "ত্রিভুজ",
-        "marks": 2
-      },
-      {
-        "id": "c2e-w15",
-        "chapterId": "c2-e-u7",
-        "lessonId": "c2-e-u7-l3",
-        "word": "Tall",
-        "meaning": "লম্বা",
-        "marks": 2
-      },
-      {
-        "id": "c2e-w16",
-        "chapterId": "c2-e-u8",
-        "lessonId": "c2-e-u8-l1",
-        "word": "Family",
-        "meaning": "পরিবার",
-        "marks": 2
-      },
-      {
-        "id": "c2e-w17",
-        "chapterId": "c2-e-u8",
-        "lessonId": "c2-e-u8-l1",
-        "word": "Father",
-        "meaning": "বাবা / পিতা",
-        "marks": 2
-      },
-      {
-        "id": "c2e-w18",
-        "chapterId": "c2-e-u8",
-        "lessonId": "c2-e-u8-l1",
-        "word": "Mother",
-        "meaning": "মা / মাতা",
-        "marks": 2
-      },
-      {
-        "id": "c2e-w19",
-        "chapterId": "c2-e-u8",
-        "lessonId": "c2-e-u8-l2",
-        "word": "Hand",
-        "meaning": "হাত",
-        "marks": 2
-      },
-      {
-        "id": "c2e-w20",
-        "chapterId": "c2-e-u8",
-        "lessonId": "c2-e-u8-l3",
-        "word": "Animal",
-        "meaning": "প্রাণী / পশু",
-        "marks": 2
-      },
-      {
-        "id": "c2e-u3-wm1",
-        "chapterId": "c2-e-u3",
-        "lessonId": "c2-e-u3-l1",
-        "word": "Request",
-        "meaning": "অনুরোধ",
+        "lessonId": "c2-e-u6-l2",
+        "statement": "'vat' and 'rat' have the same ending sound 't'.",
+        "isTrue": true,
+        "answer": "True",
         "marks": 1
       },
       {
-        "id": "c2e-u6-wm1",
+        "id": "c2e-u6-tf3",
         "chapterId": "c2-e-u6",
-        "lessonId": "c2-e-u6-l1",
-        "word": "Rhyme",
-        "meaning": "ছন্দ বা মিল",
+        "lessonId": "c2-e-u6-l2",
+        "statement": "'bat' and 'van' share the same ending sound.",
+        "isTrue": false,
+        "answer": "False ('bat' ends in 't' while 'van' ends in 'n', so they are Different (D).)",
         "marks": 1
       },
       {
-        "id": "c2e-u9-wm1",
-        "chapterId": "c2-e-u9",
-        "lessonId": "c2-e-u9-l1",
-        "word": "Domestic",
-        "meaning": "গৃহপালিত",
-        "marks": 1
-      },
-      {
-        "id": "c2e-u10-wm1",
-        "chapterId": "c2-e-u10",
-        "lessonId": "c2-e-u10-l1",
-        "word": "Thirsty",
-        "meaning": "তৃষ্ণার্ত",
-        "marks": 1
-      }
-    ],
-    "rearrange": [
-      {
-        "id": "c2e-r1",
-        "chapterId": "c2-e-u1",
-        "lessonId": "c2-e-u1-l1",
-        "jumbled": "name / My / Shuva / is",
-        "correct": "My name is Shuva.",
-        "marks": 1
-      },
-      {
-        "id": "c2e-r2",
-        "chapterId": "c2-e-u1",
-        "lessonId": "c2-e-u1-l1",
-        "jumbled": "in / read / I / 2 / class",
-        "correct": "I read in class 2.",
-        "marks": 1
-      },
-      {
-        "id": "c2e-r3",
-        "chapterId": "c2-e-u2",
-        "lessonId": "c2-e-u2-l1",
-        "jumbled": "read / I / good / a / book",
-        "correct": "I read a good book.",
-        "marks": 1
-      },
-      {
-        "id": "c2e-r4",
-        "chapterId": "c2-e-u2",
-        "lessonId": "c2-e-u2-l1",
-        "jumbled": "water / Fish / in / swims",
-        "correct": "Fish swims in water.",
-        "marks": 1
-      },
-      {
-        "id": "c2e-r5",
-        "chapterId": "c2-e-u3",
-        "lessonId": "c2-e-u3-l1",
-        "jumbled": "window / the / Open / please",
-        "correct": "Open the window, please.",
-        "marks": 1
-      },
-      {
-        "id": "c2e-r6",
-        "chapterId": "c2-e-u5",
-        "lessonId": "c2-e-u5-l1",
-        "jumbled": "Saturday / is / day / The / first",
-        "correct": "Saturday is the first day.",
-        "marks": 1
-      },
-      {
-        "id": "c2e-r7",
+        "id": "c2e-u7-tf1",
         "chapterId": "c2-e-u7",
         "lessonId": "c2-e-u7-l1",
-        "jumbled": "rose / red / The / is",
-        "correct": "The rose is red.",
+        "statement": "The rainbow has red, orange, yellow, green, blue, indigo and violet.",
+        "isTrue": true,
+        "answer": "True",
         "marks": 1
       },
       {
-        "id": "c2e-r8",
+        "id": "c2e-u7-tf2",
+        "chapterId": "c2-e-u7",
+        "lessonId": "c2-e-u7-l3",
+        "statement": "Red traffic light tells a car to stop right away.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u7-tf3",
+        "chapterId": "c2-e-u7",
+        "lessonId": "c2-e-u7-l2",
+        "statement": "Mr. Shape's feet are circles and his body is a triangle.",
+        "isTrue": false,
+        "answer": "False (Mr. Shape's body is square and his feet are triangles.)",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u8-tf1",
         "chapterId": "c2-e-u8",
         "lessonId": "c2-e-u8-l1",
-        "jumbled": "gives / milk / Cow / us",
-        "correct": "Cow gives us milk.",
+        "statement": "Mita does her homework in the evening and plays with her brother.",
+        "isTrue": true,
+        "answer": "True",
         "marks": 1
       },
       {
-        "id": "c2e-r9",
+        "id": "c2e-u8-tf2",
+        "chapterId": "c2-e-u8",
+        "lessonId": "c2-e-u8-l2",
+        "statement": "Mita's father Akbar Ali takes care of all family members and their animals.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u8-tf3",
+        "chapterId": "c2-e-u8",
+        "lessonId": "c2-e-u8-l1",
+        "statement": "Rahela Khatun works in a bank in the city.",
+        "isTrue": false,
+        "answer": "False (Rahela Khatun is a health worker who visits houses in the village.)",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u9-tf1",
         "chapterId": "c2-e-u9",
         "lessonId": "c2-e-u9-l1",
-        "jumbled": "fly / Birds / sky / the / in",
-        "correct": "Birds fly in the sky.",
+        "statement": "A dog lives in a kennel and a cow lives in a cowshed.",
+        "isTrue": true,
+        "answer": "True",
         "marks": 1
       },
       {
-        "id": "c2e-r10",
+        "id": "c2e-u9-tf2",
+        "chapterId": "c2-e-u9",
+        "lessonId": "c2-e-u9-l2",
+        "statement": "A cow is a domestic animal that gives us milk.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u9-tf3",
+        "chapterId": "c2-e-u9",
+        "lessonId": "c2-e-u9-l1",
+        "statement": "A parrot eats ants and a tiger eats grass.",
+        "isTrue": false,
+        "answer": "False (A parrot eats fruits and a tiger eats meat.)",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u10-tf1",
         "chapterId": "c2-e-u10",
         "lessonId": "c2-e-u10-l1",
-        "jumbled": "saw / The / jar / crow / a",
-        "correct": "The crow saw a jar.",
+        "statement": "The thirsty crow drank water from the jar after dropping pebbles into it.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u10-tf2",
+        "chapterId": "c2-e-u10",
+        "lessonId": "c2-e-u10-l2",
+        "statement": "At last the boys understood their mistake and felt sorry for the frogs.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u10-tf3",
+        "chapterId": "c2-e-u10",
+        "lessonId": "c2-e-u10-l2",
+        "statement": "All the frogs laughed and clapped when the boys threw stones.",
+        "isTrue": false,
+        "answer": "False (The boys' play killed one frog, and the other frogs shouted against the killing.)",
         "marks": 1
       }
     ],
     "matching": [
       {
-        "id": "c2e-mt1",
-        "chapterId": "c2-e-u5",
-        "lessonId": "c2-e-u5-l1",
+        "id": "c2e-u1-mat1",
+        "chapterId": "c2-e-u1",
+        "lessonId": "c2-e-u1-l3",
         "left": [
-          "(ক) Saturday",
-          "(খ) Sunday",
-          "(গ) Monday",
-          "(ঘ) Tuesday",
-          "(ঙ) Wednesday"
+          "(a) Bye bye",
+          "(b) Take care",
+          "(c) After a while",
+          "(d) See you later",
+          "(e) So long"
         ],
         "right": [
-          "(i) ৩য় দিন",
-          "(ii) ৫ম দিন",
-          "(iii) ১ম দিন",
-          "(iv) ২য় দিন",
-          "(v) ৪র্থ দিন"
+          "(i) crocodile",
+          "(ii) King Kong",
+          "(iii) butterfly",
+          "(iv) polar bear",
+          "(v) alligator"
         ],
         "marks": 5,
         "answers": [
-          "(ক) Saturday — (iii) ১ম দিন",
-          "(খ) Sunday — (iv) ২য় দিন",
-          "(গ) Monday — (i) ৩য় দিন",
-          "(ঘ) Tuesday — (v) ৪র্থ দিন",
-          "(ঙ) Wednesday — (ii) ৫ম দিন"
+          "(a) Bye bye — (iii) butterfly",
+          "(b) Take care — (iv) polar bear",
+          "(c) After a while — (i) crocodile",
+          "(d) See you later — (v) alligator",
+          "(e) So long — (ii) King Kong"
         ]
       },
       {
-        "id": "c2e-mt2",
+        "id": "c2e-u2-mat1",
         "chapterId": "c2-e-u2",
         "lessonId": "c2-e-u2-l1",
         "left": [
-          "(ক) Farmer",
-          "(খ) River",
-          "(গ) School",
-          "(ঘ) Flower",
-          "(ঙ) Water"
+          "(a) Ant",
+          "(b) Garlic",
+          "(c) Honey",
+          "(d) Island",
+          "(e) Telescope"
         ],
         "right": [
-          "(i) নদী",
-          "(ii) ফুল",
-          "(iii) পানি",
-          "(iv) কৃষক",
-          "(v) বিদ্যালয়"
+          "(i) মধু",
+          "(ii) দূরবীক্ষণ যন্ত্র",
+          "(iii) পিঁপড়া",
+          "(iv) রসুন",
+          "(v) দ্বীপ"
         ],
         "marks": 5,
         "answers": [
-          "(ক) Farmer — (iv) কৃষক",
-          "(খ) River — (i) নদী",
-          "(গ) School — (v) বিদ্যালয়",
-          "(ঘ) Flower — (ii) ফুল",
-          "(ঙ) Water — (iii) পানি"
+          "(a) Ant — (iii) পিঁপড়া",
+          "(b) Garlic — (iv) রসুন",
+          "(c) Honey — (i) মধু",
+          "(d) Island — (v) দ্বীপ",
+          "(e) Telescope — (ii) দূরবীক্ষণ যন্ত্র"
         ]
       },
       {
-        "id": "c2e-mt3",
-        "chapterId": "c2-e-u8",
-        "lessonId": "c2-e-u8-l3",
+        "id": "c2e-u3-mat1",
+        "chapterId": "c2-e-u3",
+        "lessonId": "c2-e-u3-l2",
         "left": [
-          "(a) Bird",
-          "(b) Cow",
-          "(c) Dog",
-          "(d) Cat",
-          "(e) Fish"
+          "(a) Please show your ticket",
+          "(b) No littering, please",
+          "(c) Turn off your phone",
+          "(d) Wash your hands clean",
+          "(e) Be quiet"
         ],
         "right": [
-          "(1) Kennel",
-          "(2) Water / Pond",
-          "(3) Nest",
-          "(4) Shed",
-          "(5) House"
+          "(i) Phone sign",
+          "(ii) Classroom command",
+          "(iii) Ticket sign",
+          "(iv) Trash bin sign",
+          "(v) Hand-washing sign"
         ],
         "marks": 5,
         "answers": [
-          "(a) Bird — (3) Nest",
-          "(b) Cow — (4) Shed",
-          "(c) Dog — (1) Kennel",
-          "(d) Cat — (5) House",
-          "(e) Fish — (2) Water / Pond"
+          "(a) Please show your ticket — (iii) Ticket sign",
+          "(b) No littering, please — (iv) Trash bin sign",
+          "(c) Turn off your phone — (i) Phone sign",
+          "(d) Wash your hands clean — (v) Hand-washing sign",
+          "(e) Be quiet — (ii) Classroom command"
         ]
       },
       {
-        "id": "c2e-mt4",
-        "chapterId": "c2-e-u9",
-        "lessonId": "c2-e-u9-l2",
+        "id": "c2e-u4-mat1",
+        "chapterId": "c2-e-u4",
+        "lessonId": "c2-e-u4-l1",
         "left": [
-          "(a) Book",
-          "(b) Cat",
-          "(c) Boy",
-          "(d) Mango",
-          "(e) Tree"
+          "(a) Morning",
+          "(b) Afternoon",
+          "(c) Evening",
+          "(d) After meals",
+          "(e) Busy road"
         ],
         "right": [
-          "(1) Cats",
-          "(2) Mangoes",
-          "(3) Trees",
-          "(4) Books",
-          "(5) Boys"
+          "(i) Study lessons",
+          "(ii) Use foot over-bridge",
+          "(iii) Have breakfast",
+          "(iv) Play cricket",
+          "(v) Brush teeth"
         ],
         "marks": 5,
         "answers": [
-          "(a) Book — (4) Books",
-          "(b) Cat — (1) Cats",
-          "(c) Boy — (5) Boys",
-          "(d) Mango — (2) Mangoes",
-          "(e) Tree — (3) Trees"
+          "(a) Morning — (iii) Have breakfast",
+          "(b) Afternoon — (iv) Play cricket",
+          "(c) Evening — (i) Study lessons",
+          "(d) After meals — (v) Brush teeth",
+          "(e) Busy road — (ii) Use foot over-bridge"
         ]
       },
       {
-        "id": "c2e-mt5",
+        "id": "c2e-u5-mat1",
+        "chapterId": "c2-e-u5",
+        "lessonId": "c2-e-u5-l1",
+        "left": [
+          "(a) Sunday",
+          "(b) Monday",
+          "(c) Tuesday",
+          "(d) Wednesday",
+          "(e) Thursday"
+        ],
+        "right": [
+          "(i) ৩য় দিন (তৃতীয় দিন)",
+          "(ii) ৫ম দিন (পঞ্চম দিন)",
+          "(iii) ১ম দিন (প্রথম দিন)",
+          "(iv) ২য় দিন (দ্বিতীয় দিন)",
+          "(v) ৪র্থ দিন (চতুর্থ দিন)"
+        ],
+        "marks": 5,
+        "answers": [
+          "(a) Sunday — (iii) ১ম দিন (প্রথম দিন)",
+          "(b) Monday — (iv) ২য় দিন (দ্বিতীয় দিন)",
+          "(c) Tuesday — (i) ৩য় দিন (তৃতীয় দিন)",
+          "(d) Wednesday — (v) ৪র্থ দিন (চতুর্থ দিন)",
+          "(e) Thursday — (ii) ৫ম দিন (পঞ্চম দিন)"
+        ]
+      },
+      {
+        "id": "c2e-u6-mat1",
+        "chapterId": "c2-e-u6",
+        "lessonId": "c2-e-u6-l2",
+        "left": [
+          "(a) ant & apple",
+          "(b) cat & bat",
+          "(c) bag & cake",
+          "(d) red & road",
+          "(e) bus & lotus"
+        ],
+        "right": [
+          "(i) Different initial sounds",
+          "(ii) Same final sound (s)",
+          "(iii) Same initial sound (a)",
+          "(iv) Same final sound (t)",
+          "(v) Same final sound (d)"
+        ],
+        "marks": 5,
+        "answers": [
+          "(a) ant & apple — (iii) Same initial sound (a)",
+          "(b) cat & bat — (iv) Same final sound (t)",
+          "(c) bag & cake — (i) Different initial sounds",
+          "(d) red & road — (v) Same final sound (d)",
+          "(e) bus & lotus — (ii) Same final sound (s)"
+        ]
+      },
+      {
+        "id": "c2e-u7-mat1",
         "chapterId": "c2-e-u7",
-        "lessonId": "c2-e-u7-l1",
+        "lessonId": "c2-e-u7-l3",
         "left": [
-          "(a) Milk",
-          "(b) Crow",
-          "(c) Sky",
-          "(d) Leaf",
-          "(e) Sun"
+          "(a) Red light",
+          "(b) Yellow light",
+          "(c) Green light",
+          "(d) Mr. Shape's eyes",
+          "(e) Mr. Shape's body"
         ],
         "right": [
-          "(1) Blue",
-          "(2) Yellow",
-          "(3) White",
-          "(4) Black",
-          "(5) Green"
+          "(i) Go right away",
+          "(ii) Square",
+          "(iii) Stop right away",
+          "(iv) Wait till green",
+          "(v) Circles"
         ],
         "marks": 5,
         "answers": [
-          "(a) Milk — (3) White",
-          "(b) Crow — (4) Black",
-          "(c) Sky — (1) Blue",
-          "(d) Leaf — (5) Green",
-          "(e) Sun — (2) Yellow"
+          "(a) Red light — (iii) Stop right away",
+          "(b) Yellow light — (iv) Wait till green",
+          "(c) Green light — (i) Go right away",
+          "(d) Mr. Shape's eyes — (v) Circles",
+          "(e) Mr. Shape's body — (ii) Square"
         ]
       },
       {
-        "id": "c2e-ex-mat",
+        "id": "c2e-u8-mat1",
+        "chapterId": "c2-e-u8",
+        "lessonId": "c2-e-u8-l1",
+        "left": [
+          "(a) Mita",
+          "(b) Rahela Khatun",
+          "(c) Akbar Ali",
+          "(d) Kamal",
+          "(e) Nini"
+        ],
+        "right": [
+          "(i) Farmer",
+          "(ii) Orpa's pet cat",
+          "(iii) Student in Class 2",
+          "(iv) Health worker",
+          "(v) Student in Class 5"
+        ],
+        "marks": 5,
+        "answers": [
+          "(a) Mita — (iii) Student in Class 2",
+          "(b) Rahela Khatun — (iv) Health worker",
+          "(c) Akbar Ali — (i) Farmer",
+          "(d) Kamal — (v) Student in Class 5",
+          "(e) Nini — (ii) Orpa's pet cat"
+        ]
+      },
+      {
+        "id": "c2e-u9-mat1",
+        "chapterId": "c2-e-u9",
+        "lessonId": "c2-e-u9-l1",
+        "left": [
+          "(a) Tiger",
+          "(b) Cow",
+          "(c) Monkey",
+          "(d) Dog",
+          "(e) Deer"
+        ],
+        "right": [
+          "(i) Eats fruits & nuts, lives in tree",
+          "(ii) Eats leaves, lives in forest",
+          "(iii) Eats meat, lives in lair",
+          "(iv) Eats grass, lives in shed",
+          "(v) Lives in kennel"
+        ],
+        "marks": 5,
+        "answers": [
+          "(a) Tiger — (iii) Eats meat, lives in lair",
+          "(b) Cow — (iv) Eats grass, lives in shed",
+          "(c) Monkey — (i) Eats fruits & nuts, lives in tree",
+          "(d) Dog — (v) Lives in kennel",
+          "(e) Deer — (ii) Eats leaves, lives in forest"
+        ]
+      },
+      {
+        "id": "c2e-u10-mat1",
         "chapterId": "c2-e-u10",
         "lessonId": "c2-e-u10-l1",
         "left": [
-          "(a) Please",
-          "(b) Cat - Bat",
-          "(c) Cow",
-          "(d) Doel",
-          "(e) Crow"
+          "(a) Thirsty crow",
+          "(b) Pebbles",
+          "(c) Water level",
+          "(d) Brave frog",
+          "(e) Cruel boys"
         ],
         "right": [
-          "(1) Domestic animal giving milk",
-          "(2) Drank water using pebbles",
-          "(3) Polite request word",
-          "(4) Rhyming words",
-          "(5) National bird of Bangladesh"
+          "(i) Rose to the brim",
+          "(ii) Felt sorry at last",
+          "(iii) Looked for water",
+          "(iv) Dropped into the jar",
+          "(v) Cried 'Stop! Stop!'"
         ],
         "marks": 5,
         "answers": [
-          "(a) Please — (3) Polite request word",
-          "(b) Cat - Bat — (4) Rhyming words",
-          "(c) Cow — (1) Domestic animal giving milk",
-          "(d) Doel — (5) National bird of Bangladesh",
-          "(e) Crow — (2) Drank water using pebbles"
+          "(a) Thirsty crow — (iii) Looked for water",
+          "(b) Pebbles — (iv) Dropped into the jar",
+          "(c) Water level — (i) Rose to the brim",
+          "(d) Brave frog — (v) Cried 'Stop! Stop!'",
+          "(e) Cruel boys — (ii) Felt sorry at last"
         ]
+      }
+    ],
+    "wordMeaning": [
+      {
+        "id": "c2e-u1-w1",
+        "chapterId": "c2-e-u1",
+        "lessonId": "c2-e-u1-l1",
+        "word": "Greeting",
+        "meaning": "অভিবাদন",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u1-w2",
+        "chapterId": "c2-e-u1",
+        "lessonId": "c2-e-u1-l2",
+        "word": "Introduction",
+        "meaning": "পরিচিতি",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u1-w3",
+        "chapterId": "c2-e-u1",
+        "lessonId": "c2-e-u1-l3",
+        "word": "Farewell",
+        "meaning": "বিদায় সম্ভাষণ",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u1-w4",
+        "chapterId": "c2-e-u1",
+        "lessonId": "c2-e-u1-l3",
+        "word": "Butterfly",
+        "meaning": "প্রজাপতি",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u2-w1",
+        "chapterId": "c2-e-u2",
+        "lessonId": "c2-e-u2-l1",
+        "word": "Garlic",
+        "meaning": "রসুন",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u2-w2",
+        "chapterId": "c2-e-u2",
+        "lessonId": "c2-e-u2-l1",
+        "word": "Island",
+        "meaning": "দ্বীপ",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u2-w3",
+        "chapterId": "c2-e-u2",
+        "lessonId": "c2-e-u2-l2",
+        "word": "Seed",
+        "meaning": "বীজ",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u2-w4",
+        "chapterId": "c2-e-u2",
+        "lessonId": "c2-e-u2-l4",
+        "word": "Cabbage",
+        "meaning": "বাঁধাকপি",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u3-w1",
+        "chapterId": "c2-e-u3",
+        "lessonId": "c2-e-u3-l1",
+        "word": "Command",
+        "meaning": "আদেশ বা নির্দেশ",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u3-w2",
+        "chapterId": "c2-e-u3",
+        "lessonId": "c2-e-u3-l1",
+        "word": "Quiet",
+        "meaning": "শান্ত বা চুপ থাকা",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u3-w3",
+        "chapterId": "c2-e-u3",
+        "lessonId": "c2-e-u3-l2",
+        "word": "Borrow",
+        "meaning": "ধার নেওয়া",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u3-w4",
+        "chapterId": "c2-e-u3",
+        "lessonId": "c2-e-u3-l2",
+        "word": "Littering",
+        "meaning": "যত্রতত্র ময়লা ফেলা",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u4-w1",
+        "chapterId": "c2-e-u4",
+        "lessonId": "c2-e-u4-l1",
+        "word": "Habit",
+        "meaning": "অভ্যাস",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u4-w2",
+        "chapterId": "c2-e-u4",
+        "lessonId": "c2-e-u4-l1",
+        "word": "Breakfast",
+        "meaning": "সকালের নাশতা",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u4-w3",
+        "chapterId": "c2-e-u4",
+        "lessonId": "c2-e-u4-l2",
+        "word": "Papaya",
+        "meaning": "পেঁপে",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u4-w4",
+        "chapterId": "c2-e-u4",
+        "lessonId": "c2-e-u4-l2",
+        "word": "Village",
+        "meaning": "গ্রাম",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u5-w1",
+        "chapterId": "c2-e-u5",
+        "lessonId": "c2-e-u5-l1",
+        "word": "Calendar",
+        "meaning": "পঞ্জিকা বা দিনপঞ্জি",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u5-w2",
+        "chapterId": "c2-e-u5",
+        "lessonId": "c2-e-u5-l2",
+        "word": "Soil",
+        "meaning": "মাটি",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u5-w3",
+        "chapterId": "c2-e-u5",
+        "lessonId": "c2-e-u5-l2",
+        "word": "Branch",
+        "meaning": "গাছের ডাল",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u5-w4",
+        "chapterId": "c2-e-u5",
+        "lessonId": "c2-e-u5-l2",
+        "word": "Twitter",
+        "meaning": "পাখির কিচিরমিচির ডাক",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u6-w1",
+        "chapterId": "c2-e-u6",
+        "lessonId": "c2-e-u6-l1",
+        "word": "Initial",
+        "meaning": "শুরুর বা প্রথম",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u6-w2",
+        "chapterId": "c2-e-u6",
+        "lessonId": "c2-e-u6-l1",
+        "word": "Same",
+        "meaning": "একই রকম",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u6-w3",
+        "chapterId": "c2-e-u6",
+        "lessonId": "c2-e-u6-l2",
+        "word": "Final",
+        "meaning": "শেষের",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u6-w4",
+        "chapterId": "c2-e-u6",
+        "lessonId": "c2-e-u6-l2",
+        "word": "Different",
+        "meaning": "আলাদা বা ভিন্ন",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u7-w1",
+        "chapterId": "c2-e-u7",
+        "lessonId": "c2-e-u7-l1",
+        "word": "Rainbow",
+        "meaning": "রংধনু",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u7-w2",
+        "chapterId": "c2-e-u7",
+        "lessonId": "c2-e-u7-l2",
+        "word": "Triangle",
+        "meaning": "ত্রিভুজ",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u7-w3",
+        "chapterId": "c2-e-u7",
+        "lessonId": "c2-e-u7-l2",
+        "word": "Rectangle",
+        "meaning": "আয়তক্ষেত্র",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u7-w4",
+        "chapterId": "c2-e-u7",
+        "lessonId": "c2-e-u7-l3",
+        "word": "Traffic sign",
+        "meaning": "রাস্তার সংকেত চিহ্ন",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u8-w1",
+        "chapterId": "c2-e-u8",
+        "lessonId": "c2-e-u8-l1",
+        "word": "Health worker",
+        "meaning": "স্বাস্থ্যকর্মী",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u8-w2",
+        "chapterId": "c2-e-u8",
+        "lessonId": "c2-e-u8-l1",
+        "word": "Monitor",
+        "meaning": "খোঁজখবর ও তদারকি করা",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u8-w3",
+        "chapterId": "c2-e-u8",
+        "lessonId": "c2-e-u8-l2",
+        "word": "Chores",
+        "meaning": "দৈনন্দিন গৃহস্থালি কাজ",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u8-w4",
+        "chapterId": "c2-e-u8",
+        "lessonId": "c2-e-u8-l2",
+        "word": "Cultivate",
+        "meaning": "চাষাবাদ করা",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u9-w1",
+        "chapterId": "c2-e-u9",
+        "lessonId": "c2-e-u9-l1",
+        "word": "Kennel",
+        "meaning": "কুকুর থাকার ঘর",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u9-w2",
+        "chapterId": "c2-e-u9",
+        "lessonId": "c2-e-u9-l1",
+        "word": "Lair",
+        "meaning": "বাঘ বা বন্য পশুর ডেরা",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u9-w3",
+        "chapterId": "c2-e-u9",
+        "lessonId": "c2-e-u9-l2",
+        "word": "Domestic",
+        "meaning": "গৃহপালিত",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u9-w4",
+        "chapterId": "c2-e-u9",
+        "lessonId": "c2-e-u9-l2",
+        "word": "Grains",
+        "meaning": "শস্যদানা",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u10-w1",
+        "chapterId": "c2-e-u10",
+        "lessonId": "c2-e-u10-l1",
+        "word": "Thirsty",
+        "meaning": "তৃষ্ণার্ত",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u10-w2",
+        "chapterId": "c2-e-u10",
+        "lessonId": "c2-e-u10-l1",
+        "word": "Pebbles",
+        "meaning": "নুড়ি পাথর",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u10-w3",
+        "chapterId": "c2-e-u10",
+        "lessonId": "c2-e-u10-l2",
+        "word": "Pond",
+        "meaning": "পুকুর",
+        "marks": 1
+      },
+      {
+        "id": "c2e-u10-w4",
+        "chapterId": "c2-e-u10",
+        "lessonId": "c2-e-u10-l2",
+        "word": "Cruel",
+        "meaning": "নিষ্ঠুর",
+        "marks": 1
       }
     ],
     "shortQuestions": [
       {
-        "id": "c2e-s1",
-        "chapterId": "c2-e-u5",
-        "lessonId": "c2-e-u5-l1",
-        "question": "How many days are there in a week? [Ans: There are .................... days in a week.]",
-        "answer": "There are 7 days in a week.",
+        "id": "c2e-u1-s1",
+        "chapterId": "c2-e-u1",
+        "lessonId": "c2-e-u1-l1",
+        "question": "Where do Fatiha and Ashim live?",
+        "answer": "Ashim lives near the Town Hall and Fatiha lives in Ukilpara.",
         "marks": 2
       },
       {
-        "id": "c2e-s2",
-        "chapterId": "c2-e-u5",
-        "lessonId": "c2-e-u5-l1",
-        "question": "Write the names of any three days of the week. [Ans: ...................., ...................., ....................]",
-        "answer": "Saturday, Sunday, Monday.",
-        "marks": 2
-      },
-      {
-        "id": "c2e-s3",
-        "chapterId": "c2-e-u7",
-        "lessonId": "c2-e-u7-l1",
-        "question": "What is the colour of a crow? [Ans: A crow is ....................]",
-        "answer": "A crow is black.",
-        "marks": 2
-      },
-      {
-        "id": "c2e-s4",
-        "chapterId": "c2-e-u7",
-        "lessonId": "c2-e-u7-l1",
-        "question": "What is the colour of the sky? [Ans: The sky is ....................]",
-        "answer": "The sky is blue.",
-        "marks": 2
-      },
-      {
-        "id": "c2e-s5",
-        "chapterId": "c2-e-u8",
-        "lessonId": "c2-e-u8-l3",
-        "question": "Where do birds live? [Ans: Birds live in ....................]",
-        "answer": "Birds live in nests.",
-        "marks": 2
-      },
-      {
-        "id": "c2e-s6",
-        "chapterId": "c2-e-u8",
-        "lessonId": "c2-e-u8-l3",
-        "question": "Which animal gives us milk? [Ans: A .................... gives us milk.]",
-        "answer": "A cow gives us milk.",
-        "marks": 2
-      },
-      {
-        "id": "c2e-s7",
-        "chapterId": "c2-e-u8",
-        "lessonId": "c2-e-u8-l2",
-        "question": "Name two parts of your body. [Ans: .................... and ....................]",
-        "answer": "Eyes and Hands (or Head, Ears).",
-        "marks": 2
-      },
-      {
-        "id": "c2e-s8",
-        "chapterId": "c2-e-u4",
-        "lessonId": "c2-e-u4-l3",
-        "question": "What do you do before eating food? [Ans: I wash my ....................]",
-        "answer": "I wash my hands.",
-        "marks": 2
-      },
-      {
-        "id": "c2e-s9",
+        "id": "c2e-u1-s2",
         "chapterId": "c2-e-u1",
         "lessonId": "c2-e-u1-l2",
-        "question": "What class do you read in? [Ans: I read in class ....................]",
-        "answer": "I read in class 2.",
+        "question": "How old are Ashim and Fatiha?",
+        "answer": "Ashim is eight years old and Fatiha is seven years old.",
         "marks": 2
       },
       {
-        "id": "c2e-s10",
+        "id": "c2e-u1-s3",
+        "chapterId": "c2-e-u1",
+        "lessonId": "c2-e-u1-l3",
+        "question": "Write two farewell expressions from Unit 1, Lesson 3.",
+        "answer": "Goodbye. / See you again. Bye.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-u1-s4",
+        "chapterId": "c2-e-u1",
+        "lessonId": "c2-e-u1-l3",
+        "question": "Name two animals mentioned in the rhyme 'Bye Bye'.",
+        "answer": "Butterfly and polar bear (also crocodile, buffalo, penguin, alligator).",
+        "marks": 2
+      },
+      {
+        "id": "c2e-u2-s1",
         "chapterId": "c2-e-u2",
-        "lessonId": "c2-e-u2-l5",
-        "question": "Write the 5 English vowels. [Ans: ....................]",
-        "answer": "a, e, i, o, u.",
+        "lessonId": "c2-e-u2-l1",
+        "question": "Write three words from Unit 2 beginning with f, g, h.",
+        "answer": "frog, garlic, honey.",
         "marks": 2
       },
       {
-        "id": "c2e-s11",
+        "id": "c2e-u2-s2",
         "chapterId": "c2-e-u2",
-        "lessonId": "c2-e-u2-l6",
-        "question": "Make a sentence with the word: 'Book' [Ans: ....................................................]",
-        "answer": "Book: I read an English book.",
+        "lessonId": "c2-e-u2-l2",
+        "question": "What helps the little seed grow into a flower?",
+        "answer": "The warm sun and soft raindrops help the little seed grow.",
         "marks": 2
       },
       {
-        "id": "c2e-s12",
+        "id": "c2e-u2-s3",
+        "chapterId": "c2-e-u2",
+        "lessonId": "c2-e-u2-l3",
+        "question": "Write two words starting with u and z in Lesson 10.",
+        "answer": "uniform, zebra.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-u2-s4",
         "chapterId": "c2-e-u2",
         "lessonId": "c2-e-u2-l4",
-        "question": "Make a sentence with the word: 'Water' [Ans: ....................................................]",
-        "answer": "Water: Drink clean water every day.",
-        "marks": 2
-      },
-      {
-        "id": "c2e-s13",
-        "chapterId": "c2-e-u8",
-        "lessonId": "c2-e-u8-l3",
-        "question": "Make a sentence with the word: 'Cat' [Ans: ....................................................]",
-        "answer": "Cat: The cat drinks milk.",
-        "marks": 2
-      },
-      {
-        "id": "c2e-s14",
-        "chapterId": "c2-e-u1",
-        "lessonId": "c2-e-u1-l2",
-        "question": "Make a sentence with the word: 'School' [Ans: ....................................................]",
-        "answer": "School: I go to school with my friends.",
-        "marks": 2
-      },
-      {
-        "id": "c2e-s15",
-        "chapterId": "c2-e-u7",
-        "lessonId": "c2-e-u7-l1",
-        "question": "Make a sentence with the word: 'Flower' [Ans: ....................................................]",
-        "answer": "Flower: The flower is very beautiful.",
-        "marks": 2
-      },
-      {
-        "id": "c2e-s16",
-        "chapterId": "c2-e-u8",
-        "lessonId": "c2-e-u8-l3",
-        "question": "Make a sentence with the word: 'Milk' [Ans: ....................................................]",
-        "answer": "Milk: Milk is good for our health.",
-        "marks": 2
-      },
-      {
-        "id": "c2e-s17",
-        "chapterId": "c2-e-u2",
-        "lessonId": "c2-e-u2-l6",
-        "question": "Make a sentence with the word: 'Tree' [Ans: ....................................................]",
-        "answer": "Tree: The tree gives us green shade.",
+        "question": "Name four vegetables mentioned in the 'Vegetables' rhyme.",
+        "answer": "Tomatoes, carrots, cabbage and peas.",
         "marks": 2
       },
       {
         "id": "c2e-u3-s1",
         "chapterId": "c2-e-u3",
         "lessonId": "c2-e-u3-l1",
-        "question": "Write two classroom commands.",
-        "answer": "Stand up. Open your book.",
+        "question": "Write any two classroom commands from Unit 3, Lesson 1.",
+        "answer": "Raise your hand. / Clean the board.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-u3-s2",
+        "chapterId": "c2-e-u3",
+        "lessonId": "c2-e-u3-l2",
+        "question": "What are the five golden rules in Lesson 2?",
+        "answer": "Try hard, listen, share, care and be safe.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-u3-s3",
+        "chapterId": "c2-e-u3",
+        "lessonId": "c2-e-u3-l2",
+        "question": "How does Hillol ask Rita for her eraser in Lesson 3?",
+        "answer": "Excuse me Rita. Can I borrow your eraser, please?",
+        "marks": 2
+      },
+      {
+        "id": "c2e-u3-s4",
+        "chapterId": "c2-e-u3",
+        "lessonId": "c2-e-u3-l2",
+        "question": "Write two public requests shown with signs in Lesson 3.",
+        "answer": "No littering, please. / Wash your hands clean.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-u4-s1",
+        "chapterId": "c2-e-u4",
+        "lessonId": "c2-e-u4-l1",
+        "question": "When does Mahin brush his teeth?",
+        "answer": "Mahin brushes his teeth after breakfast and dinner.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-u4-s2",
+        "chapterId": "c2-e-u4",
+        "lessonId": "c2-e-u4-l1",
+        "question": "How do the students cross a road safely and cut their nails?",
+        "answer": "They cross the road using the foot over-bridge and cut nails with a nail cutter.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-u4-s3",
+        "chapterId": "c2-e-u4",
+        "lessonId": "c2-e-u4-l2",
+        "question": "Name four fruits shown in Unit 4, Lesson 2.",
+        "answer": "A guava, a banana, an orange and a papaya.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-u4-s4",
+        "chapterId": "c2-e-u4",
+        "lessonId": "c2-e-u4-l2",
+        "question": "What are the three living places shown in Lesson 5?",
+        "answer": "A village, a city and a small town.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-u5-s1",
+        "chapterId": "c2-e-u5",
+        "lessonId": "c2-e-u5-l1",
+        "question": "Write the names of the seven days of a week in order.",
+        "answer": "Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-u5-s2",
+        "chapterId": "c2-e-u5",
+        "lessonId": "c2-e-u5-l2",
+        "question": "What does Rima do on Monday and Tuesday in 'How does a plant grow?'",
+        "answer": "On Monday she puts soil and the seed in a pot; on Tuesday she waters the seed.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-u5-s3",
+        "chapterId": "c2-e-u5",
+        "lessonId": "c2-e-u5-l2",
+        "question": "When did the two birds come out of the eggs in 'Two little birds'?",
+        "answer": "The two little birds came out of the eggs on Monday.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-u5-s4",
+        "chapterId": "c2-e-u5",
+        "lessonId": "c2-e-u5-l2",
+        "question": "What did the two little birds do on Thursday and Saturday?",
+        "answer": "On Thursday they sat on a branch, and on Saturday they happily flew away.",
         "marks": 2
       },
       {
         "id": "c2e-u6-s1",
         "chapterId": "c2-e-u6",
         "lessonId": "c2-e-u6-l1",
-        "question": "Write two pairs of rhyming words.",
-        "answer": "Cat - Hat, Pen - Hen.",
+        "question": "What is the initial (beginning) sound of 'ant' and 'apple'?",
+        "answer": "Their initial sound is 'a'.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-u6-s2",
+        "chapterId": "c2-e-u6",
+        "lessonId": "c2-e-u6-l1",
+        "question": "Do 'man' and 'men' have the same or different initial sounds?",
+        "answer": "Same (S), both begin with the 'm' sound.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-u6-s3",
+        "chapterId": "c2-e-u6",
+        "lessonId": "c2-e-u6-l2",
+        "question": "Write the final (end) sound of 'dog', 'ball', and 'bus'.",
+        "answer": "dog -> g, ball -> l, bus -> s.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-u6-s4",
+        "chapterId": "c2-e-u6",
+        "lessonId": "c2-e-u6-l2",
+        "question": "Do 'goat' and 'road' have the same final sound?",
+        "answer": "No, Different (D): 'goat' ends in 't' and 'road' ends in 'd'.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-u7-s1",
+        "chapterId": "c2-e-u7",
+        "lessonId": "c2-e-u7-l1",
+        "question": "Name the seven colours of a rainbow.",
+        "answer": "Red, orange, yellow, green, blue, indigo and violet.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-u7-s2",
+        "chapterId": "c2-e-u7",
+        "lessonId": "c2-e-u7-l2",
+        "question": "Which four shapes make up Mr. Shape?",
+        "answer": "Circle, square, triangle and rectangle.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-u7-s3",
+        "chapterId": "c2-e-u7",
+        "lessonId": "c2-e-u7-l3",
+        "question": "Which traffic light tells a car to stop, and which tells it to wait?",
+        "answer": "Red light tells a car to stop, and yellow light tells it to wait.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-u7-s4",
+        "chapterId": "c2-e-u7",
+        "lessonId": "c2-e-u7-l3",
+        "question": "Name three road signs shown in Unit 7, Lesson 6.",
+        "answer": "Zebra crossing, School ahead and No horn.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-u8-s1",
+        "chapterId": "c2-e-u8",
+        "lessonId": "c2-e-u8-l1",
+        "question": "How old is Mita and what does she like to do?",
+        "answer": "Mita is seven years old and she likes to draw pictures and colour them.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-u8-s2",
+        "chapterId": "c2-e-u8",
+        "lessonId": "c2-e-u8-l1",
+        "question": "What does Mita's mother Rahela Khatun ride to visit village houses?",
+        "answer": "She rides a motorbike.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-u8-s3",
+        "chapterId": "c2-e-u8",
+        "lessonId": "c2-e-u8-l2",
+        "question": "How does Akbar Ali help Mita's mother?",
+        "answer": "He helps her at household chores and looks after their animals.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-u8-s4",
+        "chapterId": "c2-e-u8",
+        "lessonId": "c2-e-u8-l2",
+        "question": "How many people are in Kamal and Mita's happy family?",
+        "answer": "Parents, Kamal and Mita live happily together (and the Family rhyme also mentions grandpa, grandma, uncle, aunt and cousins).",
         "marks": 2
       },
       {
         "id": "c2e-u9-s1",
         "chapterId": "c2-e-u9",
         "lessonId": "c2-e-u9-l1",
-        "question": "Name two domestic animals and two birds.",
-        "answer": "Animals: cow, goat. Birds: doel, crow.",
+        "question": "Where do a cow and a tiger live?",
+        "answer": "A cow lives in a shed (cowshed) and a tiger lives in a lair.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-u9-s2",
+        "chapterId": "c2-e-u9",
+        "lessonId": "c2-e-u9-l1",
+        "question": "What do a deer and a crow eat?",
+        "answer": "A deer eats grass and leaves, while a crow eats grains and insects.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-u9-s3",
+        "chapterId": "c2-e-u9",
+        "lessonId": "c2-e-u9-l2",
+        "question": "What kind of bird is the hen and what does it give us?",
+        "answer": "The hen is a domestic bird and it lays eggs for us.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-u9-s4",
+        "chapterId": "c2-e-u9",
+        "lessonId": "c2-e-u9-l2",
+        "question": "What happened to the cat and the dish in 'Hey Diddle, Diddle'?",
+        "answer": "The cat played the fiddle and the dish ran away with the spoon.",
         "marks": 2
       },
       {
         "id": "c2e-u10-s1",
         "chapterId": "c2-e-u10",
         "lessonId": "c2-e-u10-l1",
-        "question": "What is the moral of 'The Crow and the Jar'?",
-        "answer": "Where there is a will, there is a way / Cleverness solves problems.",
+        "question": "Why did the thirsty crow look around the jar?",
+        "answer": "The water was at the bottom of the jar, so the crow could not reach it.",
         "marks": 2
       },
       {
         "id": "c2e-u10-s2",
         "chapterId": "c2-e-u10",
         "lessonId": "c2-e-u10-l1",
-        "question": "Why should boys not throw stones at frogs?",
-        "answer": "Because throwing stones hurts the poor frogs and causes pain.",
+        "question": "What is the moral of 'The crow and the jar'?",
+        "answer": "If there is a will, there is a way.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-u10-s3",
+        "chapterId": "c2-e-u10",
+        "lessonId": "c2-e-u10-l2",
+        "question": "Where was the pond and what did the boys throw at the frogs?",
+        "answer": "The pond was in a village, and the boys threw stones at the frogs.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-u10-s4",
+        "chapterId": "c2-e-u10",
+        "lessonId": "c2-e-u10-l2",
+        "question": "What did the brave frog say to the boys, and what did the boys reply?",
+        "answer": "The frog said, 'What is play to you is death to us.' The boys replied, 'Sorry, dear Frog. We will never do it again.'",
         "marks": 2
       }
     ],
@@ -24090,337 +25112,575 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "id": "c2e-b1",
         "chapterId": "c2-e-u1",
         "lessonId": "c2-e-u1-l2",
-        "question": "Write 3 to 4 simple sentences about 'My Self' in the provided worksheet lines:\n1. My name is ....................\n2. I read in class ....................\n3. I am .................... years old.\n4. I love my school.",
-        "answer": "1. My name is [Name]. 2. I read in class 2. 3. I am 7 years old. 4. I love my school.",
-        "marks": 10
+        "question": "Write a short 4-line dialogue introducing yourself to a new friend (name, age and where you live).",
+        "answer": "A: Hello! My name is Fatiha. What's your name?\nB: Hi! I am Ashim.\nA: How old are you?\nB: I am eight years old and I live near the Town Hall.",
+        "marks": 5
       },
       {
         "id": "c2e-b2",
-        "chapterId": "c2-e-u8",
-        "lessonId": "c2-e-u8-l3",
-        "question": "Write 4 simple sentences about 'A Cow':\n1. The cow is a domestic animal.\n2. It has four legs and two horns.\n3. It eats grass.\n4. A cow gives us sweet milk.",
-        "answer": "1. The cow is a domestic animal. 2. It has four legs and two horns. 3. It eats grass. 4. A cow gives us sweet milk.",
-        "marks": 10
+        "chapterId": "c2-e-u2",
+        "lessonId": "c2-e-u2-l1",
+        "question": "Write the number words from 1 to 10 in correct spelling.",
+        "answer": "1 one, 2 two, 3 three, 4 four, 5 five, 6 six, 7 seven, 8 eight, 9 nine, 10 ten.",
+        "marks": 5
       },
       {
         "id": "c2e-b3",
-        "chapterId": "c2-e-u5",
-        "lessonId": "c2-e-u5-l1",
-        "question": "Write the names of the 7 days of the week in correct order on the lines:\n1. Saturday  2. Sunday  3. Monday  4. Tuesday  5. Wednesday  6. Thursday  7. Friday",
-        "answer": "1. Saturday, 2. Sunday, 3. Monday, 4. Tuesday, 5. Wednesday, 6. Thursday, 7. Friday.",
-        "marks": 10
+        "chapterId": "c2-e-u3",
+        "lessonId": "c2-e-u3-l2",
+        "question": "Write the Five Golden Rules for the classroom poster (Unit 3, Lesson 2).",
+        "answer": "Rule 1: Try hard. Rule 2: Listen. Rule 3: Share. Rule 4: Care. Rule 5: Be safe.",
+        "marks": 5
       },
       {
         "id": "c2e-b4",
         "chapterId": "c2-e-u4",
-        "lessonId": "c2-e-u4-l3",
-        "question": "Good Handwriting: Copy the following sentences neatly on the four-line worksheet:\n\"Speak the truth always. Obey your teachers and parents.\"",
-        "answer": "Speak the truth always. Obey your teachers and parents. (Neat handwriting in guidelines)",
-        "marks": 10
-      },
-      {
-        "id": "c2e-u9-b1",
-        "chapterId": "c2-e-u9",
-        "lessonId": "c2-e-u9-l1",
-        "question": "Write 4 sentences about 'A Cow' or your favourite animal.",
-        "answer": "1. The cow is a useful domestic animal. 2. It has four legs, two horns, and a long tail. 3. It eats green grass and straw. 4. The cow gives us fresh milk.",
+        "lessonId": "c2-e-u4-l1",
+        "question": "Write 4 sentences about your good daily habits following Unit 4, Lessons 1 & 4.",
+        "answer": "1. I get up early in the morning.\n2. I brush my teeth after breakfast and dinner.\n3. I study in the evening.\n4. I cross a busy road using the foot over-bridge.",
         "marks": 5
       },
       {
-        "id": "c2e-u10-b1",
+        "id": "c2e-b5",
+        "chapterId": "c2-e-u5",
+        "lessonId": "c2-e-u5-l2",
+        "question": "Describe in 4 sentences how Rima's seed grew into a plant from Sunday to Saturday.",
+        "answer": "1. On Sunday, Rima's father gives her a seed.\n2. On Monday, she puts soil and the seed into a pot.\n3. On Tuesday and Thursday, she waters it and puts it in the sun on Wednesday.\n4. On Saturday, Rima sees a small plant with two leaves.",
+        "marks": 5
+      },
+      {
+        "id": "c2e-b6",
+        "chapterId": "c2-e-u7",
+        "lessonId": "c2-e-u7-l1",
+        "question": "Write the names of the seven colours of a rainbow and mention one object for any three colours.",
+        "answer": "Seven colours: red, orange, yellow, green, blue, indigo and violet. The rose is red, the carrot is orange, and the banana is yellow.",
+        "marks": 5
+      },
+      {
+        "id": "c2e-b7",
+        "chapterId": "c2-e-u7",
+        "lessonId": "c2-e-u7-l3",
+        "question": "Explain what the three traffic lights (red, yellow, green) tell a car to do.",
+        "answer": "1. Red light tells a car to stop right away.\n2. Yellow light tells a car to wait till the light is green.\n3. Green light tells a car to go right away.",
+        "marks": 5
+      },
+      {
+        "id": "c2e-b8",
+        "chapterId": "c2-e-u8",
+        "lessonId": "c2-e-u8-l1",
+        "question": "Write 4 simple sentences about 'Myself' (follow Unit 8, Lesson 1).",
+        "answer": "1. My name is Mita.\n2. I am seven years old.\n3. I read in class 2 and do my homework in the evening.\n4. I like to draw pictures and play with my brother.",
+        "marks": 5
+      },
+      {
+        "id": "c2e-b9",
+        "chapterId": "c2-e-u8",
+        "lessonId": "c2-e-u8-l1",
+        "question": "Write 4 sentences about 'My Mother' based on Rahela Khatun's lesson (Unit 8, Lesson 2).",
+        "answer": "1. My mother's name is Rahela Khatun.\n2. She is a health worker and rides a motorbike.\n3. She monitors the health of village women.\n4. She takes good care of our family.",
+        "marks": 5
+      },
+      {
+        "id": "c2e-b10",
+        "chapterId": "c2-e-u8",
+        "lessonId": "c2-e-u8-l2",
+        "question": "Write 4 sentences about 'My Father' based on Akbar Ali's lesson (Unit 8, Lesson 3).",
+        "answer": "1. My father's name is Akbar Ali.\n2. He is a farmer and works on others' land.\n3. He helps my mother with household chores.\n4. He takes care of all family members and looks after our animals.",
+        "marks": 5
+      },
+      {
+        "id": "c2e-b11",
+        "chapterId": "c2-e-u9",
+        "lessonId": "c2-e-u9-l2",
+        "question": "Write 4 sentences about two domestic animals or birds (cow and hen) from Unit 9, Lesson 3.",
+        "answer": "1. A cow is a domestic animal.\n2. The cow gives us milk and we drink it.\n3. A hen is a domestic bird that lives in our house.\n4. The hen feeds on grains and insects and lays eggs for us.",
+        "marks": 5
+      },
+      {
+        "id": "c2e-b12",
         "chapterId": "c2-e-u10",
         "lessonId": "c2-e-u10-l1",
-        "question": "Write 4 sentences telling the story 'The Crow and the Jar'.",
-        "answer": "1. Once a crow was very thirsty and saw a water jar. 2. The water was very low at the bottom of the jar. 3. The crow dropped small pebbles into the jar one by one. 4. The water rose up, and the crow drank happily.",
+        "question": "Summarize the story 'The crow and the jar' in 4 simple sentences with its moral.",
+        "answer": "1. A thirsty crow found a jar with water at the bottom.\n2. It picked up nearby pebbles with its beak and dropped them into the jar.\n3. The water rose to the brim and the crow drank it happily.\n4. Moral: If there is a will, there is a way.",
         "marks": 5
+      },
+      {
+        "id": "c2e-b13",
+        "chapterId": "c2-e-u10",
+        "lessonId": "c2-e-u10-l2",
+        "question": "Write 4 sentences about what happened in 'The boys and the frogs' and what we learn from it.",
+        "answer": "1. Some boys threw stones at frogs playing in a village pond.\n2. One frog was killed, and a brave frog cried 'What is play to you is death to us.'\n3. The boys understood their cruelty and felt very sorry.\n4. Moral: A thing can be good to you but bad to others.",
+        "marks": 5
+      }
+    ],
+    "rearrange": [
+      {
+        "id": "c2e-r1",
+        "chapterId": "c2-e-u1",
+        "lessonId": "c2-e-u1-l1",
+        "jumbled": "Ukilpara / in / I / live",
+        "correct": "I live in Ukilpara.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-r2",
+        "chapterId": "c2-e-u1",
+        "lessonId": "c2-e-u1-l2",
+        "jumbled": "eight / old / years / I / am",
+        "correct": "I am eight years old.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-r3",
+        "chapterId": "c2-e-u1",
+        "lessonId": "c2-e-u1-l3",
+        "jumbled": "again / you / See",
+        "correct": "See you again.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-r4",
+        "chapterId": "c2-e-u2",
+        "lessonId": "c2-e-u2-l2",
+        "jumbled": "little / plant / a / I / seed",
+        "correct": "I plant a little seed.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-r5",
+        "chapterId": "c2-e-u2",
+        "lessonId": "c2-e-u2-l4",
+        "jumbled": "and / strong / Vegetables / smart / make / us",
+        "correct": "Vegetables make us strong and smart.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-r6",
+        "chapterId": "c2-e-u3",
+        "lessonId": "c2-e-u3-l1",
+        "jumbled": "your / Raise / hand",
+        "correct": "Raise your hand.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-r7",
+        "chapterId": "c2-e-u3",
+        "lessonId": "c2-e-u3-l2",
+        "jumbled": "clean / hands / your / Wash",
+        "correct": "Wash your hands clean.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-r8",
+        "chapterId": "c2-e-u4",
+        "lessonId": "c2-e-u4-l1",
+        "jumbled": "early / get / the / up / in / I / morning",
+        "correct": "I get up early in the morning.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-r9",
+        "chapterId": "c2-e-u4",
+        "lessonId": "c2-e-u4-l2",
+        "jumbled": "village / live / in / I / a",
+        "correct": "I live in a village.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-r10",
+        "chapterId": "c2-e-u5",
+        "lessonId": "c2-e-u5-l1",
+        "jumbled": "seven / are / in / days / There / week / a",
+        "correct": "There are seven days in a week.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-r11",
+        "chapterId": "c2-e-u5",
+        "lessonId": "c2-e-u5-l2",
+        "jumbled": "waters / Tuesday / Rima / seed / on / the",
+        "correct": "Rima waters the seed on Tuesday.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-r12",
+        "chapterId": "c2-e-u5",
+        "lessonId": "c2-e-u5-l2",
+        "jumbled": "nest / eggs / the / On / saw / two / I / in / Sunday",
+        "correct": "On Sunday I saw two eggs in the nest.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-r13",
+        "chapterId": "c2-e-u6",
+        "lessonId": "c2-e-u6-l2",
+        "jumbled": "same / sound / have / and / cat / final / bat",
+        "correct": "cat and bat have same final sound.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-r14",
+        "chapterId": "c2-e-u7",
+        "lessonId": "c2-e-u7-l1",
+        "jumbled": "a / Seven / rainbow / make / colours",
+        "correct": "Seven colours make a rainbow.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-r15",
+        "chapterId": "c2-e-u7",
+        "lessonId": "c2-e-u7-l2",
+        "jumbled": "round / My / are / eyes",
+        "correct": "My eyes are round.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-r16",
+        "chapterId": "c2-e-u7",
+        "lessonId": "c2-e-u7-l3",
+        "jumbled": "says / right / Red / away / light / stop",
+        "correct": "Red light says stop right away.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-r17",
+        "chapterId": "c2-e-u8",
+        "lessonId": "c2-e-u8-l1",
+        "jumbled": "is / name / My / Mita",
+        "correct": "My name is Mita.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-r18",
+        "chapterId": "c2-e-u8",
+        "lessonId": "c2-e-u8-l1",
+        "jumbled": "a / motorbike / She / rides",
+        "correct": "She rides a motorbike.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-r19",
+        "chapterId": "c2-e-u8",
+        "lessonId": "c2-e-u8-l2",
+        "jumbled": "is / farmer / Akbar / a / Ali",
+        "correct": "Akbar Ali is a farmer.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-r20",
+        "chapterId": "c2-e-u8",
+        "lessonId": "c2-e-u8-l2",
+        "jumbled": "class / is / in / He / five",
+        "correct": "He is in class five.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-r21",
+        "chapterId": "c2-e-u9",
+        "lessonId": "c2-e-u9-l1",
+        "jumbled": "shed / lives / in / cow / A / a",
+        "correct": "A cow lives in a shed.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-r22",
+        "chapterId": "c2-e-u9",
+        "lessonId": "c2-e-u9-l2",
+        "jumbled": "gives / cow / milk / The / us",
+        "correct": "The cow gives us milk.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-r23",
+        "chapterId": "c2-e-u9",
+        "lessonId": "c2-e-u9-l2",
+        "jumbled": "moon / cow / jumped / the / The / over",
+        "correct": "The cow jumped over the moon.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-r24",
+        "chapterId": "c2-e-u10",
+        "lessonId": "c2-e-u10-l1",
+        "jumbled": "crow / looking / for / water / is / The",
+        "correct": "The crow is looking for water.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-r25",
+        "chapterId": "c2-e-u10",
+        "lessonId": "c2-e-u10-l2",
+        "jumbled": "became / sorry / very / boys / The / and / sad",
+        "correct": "The boys became very sad and sorry.",
+        "marks": 2
       }
     ],
     "poemCompletion": [
       {
-        "id": "c2e-pm1",
-        "chapterId": "c2-e-u6",
-        "lessonId": "c2-e-u6-l1",
-        "title": "Rain, Rain, Go Away",
-        "prompt": "Write 4 lines of the rhyme 'Rain, Rain, Go Away' from memory:",
+        "id": "c2e-p1",
+        "chapterId": "c2-e-u2",
+        "lessonId": "c2-e-u2-l2",
+        "poet": "Traditional Rhyme",
+        "title": "Little Seed",
+        "prompt": "Write the 8 lines of the rhyme 'Little Seed' (Unit 2, Lesson 5):",
         "lines": [
-          "Rain, rain, go away,",
-          "Come again another day.",
-          "Little children want to play,",
-          "Rain, rain, go away."
+          "I plant a little seed",
+          "In the ground.",
+          "Out comes the sun,",
+          "Big and round.",
+          "Down come the rain drops,",
+          "Soft and slow.",
+          "Up comes a flower,",
+          "Grow, grow, grow!"
         ],
         "marks": 10
       },
       {
-        "id": "c2e-pm2",
-        "chapterId": "c2-e-u6",
-        "lessonId": "c2-e-u6-l2",
-        "title": "Traffic Lights",
-        "prompt": "Write the lines of the rhyme 'Traffic Lights' (Red, Yellow, Green):",
+        "id": "c2e-p2",
+        "chapterId": "c2-e-u2",
+        "lessonId": "c2-e-u2-l4",
+        "poet": "Textbook Rhyme",
+        "title": "Vegetables",
+        "prompt": "Write the 8 lines of the rhyme 'Vegetables' (Unit 2, Lesson 12):",
         "lines": [
-          "Red light, red light, what do you say?",
-          "I say stop and stop right away.",
-          "Yellow light, yellow light, what do you mean?",
-          "I mean wait till the light turns green.",
-          "Green light, green light, what do you say?",
-          "I say go and go right away."
+          "Tomatoes and carrots",
+          "Cabbage and peas",
+          "Look so yummy",
+          "All red and green.",
+          "So little children",
+          "Eat them everyday",
+          "To make you grow",
+          "Strong and smart."
         ],
         "marks": 10
-      }
-    ],
-    "translation": [
-      {
-        "id": "c2e-tr1",
-        "chapterId": "c2-e-u9",
-        "lessonId": "c2-e-u9-l4",
-        "source": "এটি একটি বই।",
-        "target": "This is a book.",
-        "direction": "bn_to_en",
-        "marks": 2
       },
       {
-        "id": "c2e-tr2",
-        "chapterId": "c2-e-u9",
-        "lessonId": "c2-e-u9-l4",
-        "source": "আমি ভাত খাই।",
-        "target": "I eat rice.",
-        "direction": "bn_to_en",
-        "marks": 2
-      },
-      {
-        "id": "c2e-tr3",
-        "chapterId": "c2-e-u9",
-        "lessonId": "c2-e-u9-l4",
-        "source": "গোলাপটি লাল।",
-        "target": "The rose is red.",
-        "direction": "bn_to_en",
-        "marks": 2
-      },
-      {
-        "id": "c2e-tr4",
-        "chapterId": "c2-e-u9",
-        "lessonId": "c2-e-u9-l4",
-        "source": "আমার একটি বিড়াল আছে।",
-        "target": "I have a cat.",
-        "direction": "bn_to_en",
-        "marks": 2
-      },
-      {
-        "id": "c2e-tr5",
-        "chapterId": "c2-e-u9",
-        "lessonId": "c2-e-u9-l4",
-        "source": "তিনি একজন কৃষক।",
-        "target": "He is a farmer.",
-        "direction": "bn_to_en",
-        "marks": 2
-      },
-      {
-        "id": "c2e-tr6",
-        "chapterId": "c2-e-u9",
-        "lessonId": "c2-e-u9-l4",
-        "source": "পাখিরা আকাশে ওড়ে।",
-        "target": "Birds fly in the sky.",
-        "direction": "bn_to_en",
-        "marks": 2
-      }
-    ],
-    "punctuation": [
-      {
-        "id": "c2e-pu1",
-        "chapterId": "c2-e-u9",
-        "lessonId": "c2-e-u9-l3",
-        "unpunctuated": "my name is shuva",
-        "punctuated": "My name is Shuva.",
-        "marks": 2
-      },
-      {
-        "id": "c2e-pu2",
-        "chapterId": "c2-e-u9",
-        "lessonId": "c2-e-u9-l3",
-        "unpunctuated": "i read in class 2",
-        "punctuated": "I read in class 2.",
-        "marks": 2
-      },
-      {
-        "id": "c2e-pu3",
-        "chapterId": "c2-e-u9",
-        "lessonId": "c2-e-u9-l3",
-        "unpunctuated": "what is your name",
-        "punctuated": "What is your name?",
-        "marks": 2
-      },
-      {
-        "id": "c2e-pu4",
-        "chapterId": "c2-e-u9",
-        "lessonId": "c2-e-u9-l3",
-        "unpunctuated": "today is saturday",
-        "punctuated": "Today is Saturday.",
-        "marks": 2
-      }
-    ],
-    "trueFalse": [
-      {
-        "id": "c2e-tf1",
+        "id": "c2e-p3",
         "chapterId": "c2-e-u5",
         "lessonId": "c2-e-u5-l1",
-        "statement": "There are 8 days in a week.",
-        "isTrue": false,
-        "answer": "False",
-        "marks": 1
+        "poet": "Textbook Rhyme",
+        "title": "Seven Days in a Week",
+        "prompt": "Write the 6 lines of the rhyme 'Seven Days in a Week' (Unit 5, Lesson 2):",
+        "lines": [
+          "I look at my calendar and what do I see?",
+          "There are seven days in a row for me.",
+          "Sunday, Monday, Tuesday too",
+          "Wednesday, Thursday is next true.",
+          "Friday, Saturday come and then",
+          "Sunday comes around again."
+        ],
+        "marks": 10
       },
       {
-        "id": "c2e-tf2",
-        "chapterId": "c2-e-u7",
-        "lessonId": "c2-e-u7-l2",
-        "statement": "A triangle has three sides.",
-        "isTrue": true,
-        "answer": "True",
-        "marks": 1
+        "id": "c2e-p4",
+        "chapterId": "c2-e-u5",
+        "lessonId": "c2-e-u5-l2",
+        "poet": "Textbook Rhyme",
+        "title": "Two little birds",
+        "prompt": "Write the first 6 lines of the rhyme 'Two little birds' (Unit 5, Lesson 6):",
+        "lines": [
+          "On Sunday, I saw",
+          "two eggs in the nest.",
+          "On Monday, there were",
+          "two little birds instead.",
+          "On Tuesday, as the day began",
+          "the little birds twittered and sang."
+        ],
+        "marks": 10
       },
       {
-        "id": "c2e-tf3",
+        "id": "c2e-p5",
         "chapterId": "c2-e-u7",
         "lessonId": "c2-e-u7-l1",
-        "statement": "Milk is white.",
-        "isTrue": true,
-        "answer": "True",
-        "marks": 1
+        "poet": "Textbook Rhyme",
+        "title": "Seven Colours Make a Rainbow",
+        "prompt": "Write the rhyme 'Seven Colours Make a Rainbow' (Unit 7, Lesson 2):",
+        "lines": [
+          "Do you know? Do you know?",
+          "Seven colours make a rainbow!",
+          "Red, orange and yellow,",
+          "Green and blue,",
+          "Violet, indigo too!",
+          "Raindrops and sunlight",
+          "Make the colours look so bright!"
+        ],
+        "marks": 10
       },
       {
-        "id": "c2e-tf4",
+        "id": "c2e-p6",
+        "chapterId": "c2-e-u7",
+        "lessonId": "c2-e-u7-l3",
+        "poet": "Traditional Rhyme",
+        "title": "Traffic Lights (Red light, red light)",
+        "prompt": "Write the rhyme 'Red light, red light' (Unit 7, Lesson 6):",
+        "lines": [
+          "Red light, red light,",
+          "What do you say?",
+          "I say stop, and stop right away.",
+          "Yellow light, yellow light,",
+          "What do you mean?",
+          "I mean wait, till the light is green.",
+          "Green light, green light,",
+          "What do you say?",
+          "I say go, go right away."
+        ],
+        "marks": 10
+      },
+      {
+        "id": "c2e-p7",
         "chapterId": "c2-e-u8",
-        "lessonId": "c2-e-u8-l3",
-        "statement": "A dog has wings and can fly.",
-        "isTrue": false,
-        "answer": "False",
-        "marks": 1
+        "lessonId": "c2-e-u8-l2",
+        "poet": "Textbook Rhyme",
+        "title": "Family",
+        "prompt": "Write the 8 lines of the rhyme 'Family' (Unit 8, Lesson 5):",
+        "lines": [
+          "Come with me, and meet my family",
+          "Mother, father, sister, brother and me.",
+          "There are some more members I tell you",
+          "Grandpa, grandma, uncle, aunt and cousins too",
+          "We spend time together",
+          "And help one another.",
+          "I love them, and they love me",
+          "We are all a happy family."
+        ],
+        "marks": 10
       },
       {
-        "id": "c2e-tf5",
+        "id": "c2e-p8",
         "chapterId": "c2-e-u9",
-        "lessonId": "c2-e-u9-l1",
-        "statement": "We use 'an' before 'apple'.",
-        "isTrue": true,
-        "answer": "True",
-        "marks": 1
-      },
-      {
-        "id": "c2e-u3-tf1",
-        "chapterId": "c2-e-u3",
-        "lessonId": "c2-e-u3-l1",
-        "statement": "'Thank you' is a polite response.",
-        "isTrue": true,
-        "answer": "True",
-        "marks": 1
-      },
-      {
-        "id": "c2e-u6-tf1",
-        "chapterId": "c2-e-u6",
-        "lessonId": "c2-e-u6-l1",
-        "statement": "'Sun' and 'Bun' are rhyming words.",
-        "isTrue": true,
-        "answer": "True",
-        "marks": 1
-      },
-      {
-        "id": "c2e-u9-tf1",
-        "chapterId": "c2-e-u9",
-        "lessonId": "c2-e-u9-l1",
-        "statement": "A bird has wings and can fly in the sky.",
-        "isTrue": true,
-        "answer": "True",
-        "marks": 1
-      },
-      {
-        "id": "c2e-u10-tf1",
-        "chapterId": "c2-e-u10",
-        "lessonId": "c2-e-u10-l1",
-        "statement": "The thirsty crow was clever and patient.",
-        "isTrue": true,
-        "answer": "True",
-        "marks": 1
+        "lessonId": "c2-e-u9-l2",
+        "poet": "Traditional Rhyme",
+        "title": "Hey Diddle, Diddle",
+        "prompt": "Write the 5 lines of the rhyme 'Hey Diddle, Diddle' (Unit 9, Lesson 4):",
+        "lines": [
+          "Hey diddle, diddle",
+          "The cat, and the fiddle,",
+          "The cow jumped over the moon.",
+          "The little dog laughed to see such sport,",
+          "And the dish ran away with the spoon."
+        ],
+        "marks": 10
       }
     ],
     "oppositeWords": [
       {
         "id": "c2e-op1",
-        "chapterId": "c2-e-u7",
-        "lessonId": "c2-e-u7-l3",
-        "word": "Big",
-        "opposite": "Small",
+        "chapterId": "c2-e-u1",
+        "lessonId": "c2-e-u1-l3",
+        "word": "Hello",
+        "opposite": "Goodbye",
         "marks": 1
       },
       {
         "id": "c2e-op2",
-        "chapterId": "c2-e-u7",
-        "lessonId": "c2-e-u7-l3",
-        "word": "Tall",
-        "opposite": "Short",
+        "chapterId": "c2-e-u2",
+        "lessonId": "c2-e-u2-l4",
+        "word": "Strong",
+        "opposite": "Weak",
         "marks": 1
       },
       {
         "id": "c2e-op3",
-        "chapterId": "c2-e-u7",
-        "lessonId": "c2-e-u7-l3",
-        "word": "Hot",
-        "opposite": "Cold",
+        "chapterId": "c2-e-u3",
+        "lessonId": "c2-e-u3-l1",
+        "word": "Open",
+        "opposite": "Close",
         "marks": 1
       },
       {
         "id": "c2e-op4",
-        "chapterId": "c2-e-u7",
-        "lessonId": "c2-e-u7-l3",
-        "word": "Day",
-        "opposite": "Night",
+        "chapterId": "c2-e-u4",
+        "lessonId": "c2-e-u4-l1",
+        "word": "Good",
+        "opposite": "Bad",
         "marks": 1
       },
       {
         "id": "c2e-op5",
         "chapterId": "c2-e-u4",
-        "lessonId": "c2-e-u4-l3",
-        "word": "Clean",
-        "opposite": "Dirty",
-        "marks": 1
-      }
-    ],
-    "spelling": [
-      {
-        "id": "c2e-sp1",
-        "chapterId": "c2-e-u2",
-        "lessonId": "c2-e-u2-l1",
-        "incorrect": "Framr",
-        "correct": "Farmer",
+        "lessonId": "c2-e-u4-l1",
+        "word": "Early",
+        "opposite": "Late",
         "marks": 1
       },
       {
-        "id": "c2e-sp2",
-        "chapterId": "c2-e-u5",
-        "lessonId": "c2-e-u5-l1",
-        "incorrect": "Saturdy",
-        "correct": "Saturday",
+        "id": "c2e-op6",
+        "chapterId": "c2-e-u4",
+        "lessonId": "c2-e-u4-l2",
+        "word": "Village",
+        "opposite": "City",
         "marks": 1
       },
       {
-        "id": "c2e-sp3",
-        "chapterId": "c2-e-u5",
-        "lessonId": "c2-e-u5-l1",
-        "incorrect": "Munday",
-        "correct": "Monday",
+        "id": "c2e-op7",
+        "chapterId": "c2-e-u6",
+        "lessonId": "c2-e-u6-l1",
+        "word": "Same",
+        "opposite": "Different",
         "marks": 1
       },
       {
-        "id": "c2e-sp4",
+        "id": "c2e-op8",
+        "chapterId": "c2-e-u6",
+        "lessonId": "c2-e-u6-l2",
+        "word": "Initial",
+        "opposite": "Final",
+        "marks": 1
+      },
+      {
+        "id": "c2e-op9",
         "chapterId": "c2-e-u7",
         "lessonId": "c2-e-u7-l2",
-        "incorrect": "Circl",
-        "correct": "Circle",
+        "word": "Tall",
+        "opposite": "Short",
         "marks": 1
       },
       {
-        "id": "c2e-sp5",
-        "chapterId": "c2-e-u3",
-        "lessonId": "c2-e-u3-l2",
-        "incorrect": "Twelv",
-        "correct": "Twelve",
+        "id": "c2e-op10",
+        "chapterId": "c2-e-u7",
+        "lessonId": "c2-e-u7-l2",
+        "word": "Big",
+        "opposite": "Small",
+        "marks": 1
+      },
+      {
+        "id": "c2e-op11",
+        "chapterId": "c2-e-u7",
+        "lessonId": "c2-e-u7-l2",
+        "word": "Fat",
+        "opposite": "Thin",
+        "marks": 1
+      },
+      {
+        "id": "c2e-op12",
+        "chapterId": "c2-e-u7",
+        "lessonId": "c2-e-u7-l3",
+        "word": "Stop",
+        "opposite": "Go",
+        "marks": 1
+      },
+      {
+        "id": "c2e-op13",
+        "chapterId": "c2-e-u8",
+        "lessonId": "c2-e-u8-l2",
+        "word": "Happy",
+        "opposite": "Sad",
+        "marks": 1
+      },
+      {
+        "id": "c2e-op14",
+        "chapterId": "c2-e-u9",
+        "lessonId": "c2-e-u9-l2",
+        "word": "Domestic",
+        "opposite": "Wild",
+        "marks": 1
+      },
+      {
+        "id": "c2e-op15",
+        "chapterId": "c2-e-u10",
+        "lessonId": "c2-e-u10-l2",
+        "word": "Cruel",
+        "opposite": "Kind",
         "marks": 1
       }
     ],
@@ -24428,44 +25688,572 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
       {
         "id": "c2e-sy1",
         "chapterId": "c2-e-u1",
-        "lessonId": "c2-e-u1-l1",
-        "word": "Happy",
+        "lessonId": "c2-e-u1-l2",
+        "word": "Fine",
         "synonyms": [
-          "Glad",
+          "Well",
           "Sad",
-          "Angry",
-          "Slow"
+          "Sick",
+          "Late"
         ],
-        "answer": "Glad",
+        "answer": "Well",
         "marks": 1
       },
       {
         "id": "c2e-sy2",
-        "chapterId": "c2-e-u8",
-        "lessonId": "c2-e-u8-l1",
+        "chapterId": "c2-e-u2",
+        "lessonId": "c2-e-u2-l4",
+        "word": "Yummy",
+        "synonyms": [
+          "Tasty",
+          "Bitter",
+          "Dry",
+          "Sour"
+        ],
+        "answer": "Tasty",
+        "marks": 1
+      },
+      {
+        "id": "c2e-sy3",
+        "chapterId": "c2-e-u2",
+        "lessonId": "c2-e-u2-l4",
+        "word": "Smart",
+        "synonyms": [
+          "Clever",
+          "Dull",
+          "Weak",
+          "Slow"
+        ],
+        "answer": "Clever",
+        "marks": 1
+      },
+      {
+        "id": "c2e-sy4",
+        "chapterId": "c2-e-u3",
+        "lessonId": "c2-e-u3-l1",
+        "word": "Quiet",
+        "synonyms": [
+          "Silent",
+          "Noisy",
+          "Loud",
+          "Quick"
+        ],
+        "answer": "Silent",
+        "marks": 1
+      },
+      {
+        "id": "c2e-sy5",
+        "chapterId": "c2-e-u4",
+        "lessonId": "c2-e-u4-l2",
+        "word": "Town",
+        "synonyms": [
+          "City",
+          "Forest",
+          "Pond",
+          "River"
+        ],
+        "answer": "City",
+        "marks": 1
+      },
+      {
+        "id": "c2e-sy6",
+        "chapterId": "c2-e-u5",
+        "lessonId": "c2-e-u5-l2",
+        "word": "Small",
+        "synonyms": [
+          "Little",
+          "Huge",
+          "Tall",
+          "Wide"
+        ],
+        "answer": "Little",
+        "marks": 1
+      },
+      {
+        "id": "c2e-sy7",
+        "chapterId": "c2-e-u7",
+        "lessonId": "c2-e-u7-l1",
+        "word": "Bright",
+        "synonyms": [
+          "Shiny",
+          "Dark",
+          "Dim",
+          "Dull"
+        ],
+        "answer": "Shiny",
+        "marks": 1
+      },
+      {
+        "id": "c2e-sy8",
+        "chapterId": "c2-e-u7",
+        "lessonId": "c2-e-u7-l2",
         "word": "Big",
         "synonyms": [
           "Large",
           "Tiny",
-          "Thin",
-          "Short"
+          "Short",
+          "Thin"
         ],
         "answer": "Large",
         "marks": 1
       },
       {
-        "id": "c2e-sy3",
+        "id": "c2e-sy9",
+        "chapterId": "c2-e-u8",
+        "lessonId": "c2-e-u8-l2",
+        "word": "Happy",
+        "synonyms": [
+          "Glad",
+          "Angry",
+          "Sad",
+          "Tired"
+        ],
+        "answer": "Glad",
+        "marks": 1
+      },
+      {
+        "id": "c2e-sy10",
+        "chapterId": "c2-e-u9",
+        "lessonId": "c2-e-u9-l1",
+        "word": "Shed",
+        "synonyms": [
+          "Cowshed",
+          "Kennel",
+          "Lair",
+          "Nest"
+        ],
+        "answer": "Cowshed",
+        "marks": 1
+      },
+      {
+        "id": "c2e-sy11",
         "chapterId": "c2-e-u10",
         "lessonId": "c2-e-u10-l1",
-        "word": "Clever",
+        "word": "Quickly",
         "synonyms": [
-          "Smart / Wise",
-          "Foolish",
-          "Sleepy",
-          "Hungry"
+          "Fast",
+          "Slowly",
+          "Sadly",
+          "Late"
         ],
-        "answer": "Smart / Wise",
+        "answer": "Fast",
         "marks": 1
+      },
+      {
+        "id": "c2e-sy12",
+        "chapterId": "c2-e-u10",
+        "lessonId": "c2-e-u10-l2",
+        "word": "Brave",
+        "synonyms": [
+          "Bold",
+          "Afraid",
+          "Weak",
+          "Timid"
+        ],
+        "answer": "Bold",
+        "marks": 1
+      }
+    ],
+    "spelling": [
+      {
+        "id": "c2e-sp1",
+        "chapterId": "c2-e-u1",
+        "lessonId": "c2-e-u1-l3",
+        "incorrect": "Butterfli",
+        "correct": "Butterfly",
+        "options": [
+          "Butterfly",
+          "Butterfli",
+          "Buterfly",
+          "Batterfly"
+        ],
+        "marks": 1
+      },
+      {
+        "id": "c2e-sp2",
+        "chapterId": "c2-e-u2",
+        "lessonId": "c2-e-u2-l1",
+        "incorrect": "Egiht",
+        "correct": "Eight",
+        "options": [
+          "Eight",
+          "Egiht",
+          "Eigth",
+          "Aight"
+        ],
+        "marks": 1
+      },
+      {
+        "id": "c2e-sp3",
+        "chapterId": "c2-e-u2",
+        "lessonId": "c2-e-u2-l3",
+        "incorrect": "Teliscope",
+        "correct": "Telescope",
+        "options": [
+          "Telescope",
+          "Teliscope",
+          "Telescop",
+          "Tellecope"
+        ],
+        "marks": 1
+      },
+      {
+        "id": "c2e-sp4",
+        "chapterId": "c2-e-u2",
+        "lessonId": "c2-e-u2-l3",
+        "incorrect": "Unifom",
+        "correct": "Uniform",
+        "options": [
+          "Uniform",
+          "Unifom",
+          "Yuniform",
+          "Unifarm"
+        ],
+        "marks": 1
+      },
+      {
+        "id": "c2e-sp5",
+        "chapterId": "c2-e-u2",
+        "lessonId": "c2-e-u2-l4",
+        "incorrect": "Vegitables",
+        "correct": "Vegetables",
+        "options": [
+          "Vegetables",
+          "Vegitables",
+          "Vegetabls",
+          "Vejetables"
+        ],
+        "marks": 1
+      },
+      {
+        "id": "c2e-sp6",
+        "chapterId": "c2-e-u3",
+        "lessonId": "c2-e-u3-l2",
+        "incorrect": "Eracer",
+        "correct": "Eraser",
+        "options": [
+          "Eraser",
+          "Eracer",
+          "Ereser",
+          "Erazor"
+        ],
+        "marks": 1
+      },
+      {
+        "id": "c2e-sp7",
+        "chapterId": "c2-e-u4",
+        "lessonId": "c2-e-u4-l1",
+        "incorrect": "Brekfast",
+        "correct": "Breakfast",
+        "options": [
+          "Breakfast",
+          "Brekfast",
+          "Breakfest",
+          "Brakfast"
+        ],
+        "marks": 1
+      },
+      {
+        "id": "c2e-sp8",
+        "chapterId": "c2-e-u5",
+        "lessonId": "c2-e-u5-l1",
+        "incorrect": "Wenesday",
+        "correct": "Wednesday",
+        "options": [
+          "Wednesday",
+          "Wenesday",
+          "Wednsday",
+          "Wednesdy"
+        ],
+        "marks": 1
+      },
+      {
+        "id": "c2e-sp9",
+        "chapterId": "c2-e-u5",
+        "lessonId": "c2-e-u5-l1",
+        "incorrect": "Thrusday",
+        "correct": "Thursday",
+        "options": [
+          "Thursday",
+          "Thrusday",
+          "Thursdy",
+          "Tharsday"
+        ],
+        "marks": 1
+      },
+      {
+        "id": "c2e-sp10",
+        "chapterId": "c2-e-u7",
+        "lessonId": "c2-e-u7-l1",
+        "incorrect": "Rainbo",
+        "correct": "Rainbow",
+        "options": [
+          "Rainbow",
+          "Rainbo",
+          "Reinbow",
+          "Ranebow"
+        ],
+        "marks": 1
+      },
+      {
+        "id": "c2e-sp11",
+        "chapterId": "c2-e-u7",
+        "lessonId": "c2-e-u7-l2",
+        "incorrect": "Triangel",
+        "correct": "Triangle",
+        "options": [
+          "Triangle",
+          "Triangel",
+          "Tryangle",
+          "Triangul"
+        ],
+        "marks": 1
+      },
+      {
+        "id": "c2e-sp12",
+        "chapterId": "c2-e-u7",
+        "lessonId": "c2-e-u7-l2",
+        "incorrect": "Rectangel",
+        "correct": "Rectangle",
+        "options": [
+          "Rectangle",
+          "Rectangel",
+          "Rectangul",
+          "Ractangle"
+        ],
+        "marks": 1
+      },
+      {
+        "id": "c2e-sp13",
+        "chapterId": "c2-e-u8",
+        "lessonId": "c2-e-u8-l2",
+        "incorrect": "Framer",
+        "correct": "Farmer",
+        "options": [
+          "Farmer",
+          "Framer",
+          "Farmar",
+          "Pharmer"
+        ],
+        "marks": 1
+      },
+      {
+        "id": "c2e-sp14",
+        "chapterId": "c2-e-u9",
+        "lessonId": "c2-e-u9-l2",
+        "incorrect": "Domastic",
+        "correct": "Domestic",
+        "options": [
+          "Domestic",
+          "Domastic",
+          "Domesitc",
+          "Domestik"
+        ],
+        "marks": 1
+      },
+      {
+        "id": "c2e-sp15",
+        "chapterId": "c2-e-u10",
+        "lessonId": "c2-e-u10-l1",
+        "incorrect": "Pebles",
+        "correct": "Pebbles",
+        "options": [
+          "Pebbles",
+          "Pebles",
+          "Pabbles",
+          "Pebbels"
+        ],
+        "marks": 1
+      }
+    ],
+    "punctuation": [
+      {
+        "id": "c2e-pu1",
+        "chapterId": "c2-e-u1",
+        "lessonId": "c2-e-u1-l2",
+        "unpunctuated": "hello ashim how are you today",
+        "punctuated": "Hello, Ashim. How are you today?",
+        "marks": 2
+      },
+      {
+        "id": "c2e-pu2",
+        "chapterId": "c2-e-u1",
+        "lessonId": "c2-e-u1-l1",
+        "unpunctuated": "where do you live i live in ukilpara",
+        "punctuated": "Where do you live? I live in Ukilpara.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-pu3",
+        "chapterId": "c2-e-u3",
+        "lessonId": "c2-e-u3-l2",
+        "unpunctuated": "excuse me rita can i borrow your eraser please",
+        "punctuated": "Excuse me, Rita. Can I borrow your eraser, please?",
+        "marks": 2
+      },
+      {
+        "id": "c2e-pu4",
+        "chapterId": "c2-e-u4",
+        "lessonId": "c2-e-u4-l2",
+        "unpunctuated": "do you like guavas yes i do",
+        "punctuated": "Do you like guavas? Yes, I do.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-pu5",
+        "chapterId": "c2-e-u5",
+        "lessonId": "c2-e-u5-l1",
+        "unpunctuated": "what day is today it is monday",
+        "punctuated": "What day is today? It is Monday.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-pu6",
+        "chapterId": "c2-e-u8",
+        "lessonId": "c2-e-u8-l1",
+        "unpunctuated": "my name is mita i am seven years old",
+        "punctuated": "My name is Mita. I am seven years old.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-pu7",
+        "chapterId": "c2-e-u8",
+        "lessonId": "c2-e-u8-l2",
+        "unpunctuated": "what domestic animals do you have we have cows ducks chickens and goats",
+        "punctuated": "What domestic animals do you have? We have cows, ducks, chickens and goats.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-pu8",
+        "chapterId": "c2-e-u8",
+        "lessonId": "c2-e-u8-l2",
+        "unpunctuated": "how many animals do you have we have twenty six animals",
+        "punctuated": "How many animals do you have? We have twenty six animals.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-pu9",
+        "chapterId": "c2-e-u9",
+        "lessonId": "c2-e-u9-l2",
+        "unpunctuated": "orpa has a pet animal it is a cat its name is nini",
+        "punctuated": "Orpa has a pet animal. It is a cat. Its name is Nini.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-pu10",
+        "chapterId": "c2-e-u9",
+        "lessonId": "c2-e-u9-l2",
+        "unpunctuated": "have you any pet animal do you love it what is its name",
+        "punctuated": "Have you any pet animal? Do you love it? What is its name?",
+        "marks": 2
+      },
+      {
+        "id": "c2e-pu11",
+        "chapterId": "c2-e-u10",
+        "lessonId": "c2-e-u10-l2",
+        "unpunctuated": "at last the boys understand they become sad",
+        "punctuated": "At last, the boys understand. They become sad.",
+        "marks": 2
+      },
+      {
+        "id": "c2e-pu12",
+        "chapterId": "c2-e-u10",
+        "lessonId": "c2-e-u10-l2",
+        "unpunctuated": "are you sad for the frogs what do you learn from the story",
+        "punctuated": "Are you sad for the frogs? What do you learn from the story?",
+        "marks": 2
+      }
+    ],
+    "translation": [
+      {
+        "id": "c2e-tr1",
+        "chapterId": "c2-e-u1",
+        "lessonId": "c2-e-u1-l2",
+        "source": "আমি ভালো আছি। ধন্যবাদ।",
+        "target": "I am fine. Thank you.",
+        "direction": "bn_to_en",
+        "marks": 2
+      },
+      {
+        "id": "c2e-tr2",
+        "chapterId": "c2-e-u1",
+        "lessonId": "c2-e-u1-l1",
+        "source": "তুমি কোথায় থাকো?",
+        "target": "Where do you live?",
+        "direction": "bn_to_en",
+        "marks": 2
+      },
+      {
+        "id": "c2e-tr3",
+        "chapterId": "c2-e-u3",
+        "lessonId": "c2-e-u3-l1",
+        "source": "তোমার হাত তোলো।",
+        "target": "Raise your hand.",
+        "direction": "bn_to_en",
+        "marks": 2
+      },
+      {
+        "id": "c2e-tr4",
+        "chapterId": "c2-e-u4",
+        "lessonId": "c2-e-u4-l1",
+        "source": "আমি সকালে তাড়াতাড়ি ঘুম থেকে উঠি।",
+        "target": "I get up early in the morning.",
+        "direction": "bn_to_en",
+        "marks": 2
+      },
+      {
+        "id": "c2e-tr5",
+        "chapterId": "c2-e-u5",
+        "lessonId": "c2-e-u5-l1",
+        "source": "সাত দিনে এক সপ্তাহ হয়।",
+        "target": "There are seven days in a week.",
+        "direction": "bn_to_en",
+        "marks": 2
+      },
+      {
+        "id": "c2e-tr6",
+        "chapterId": "c2-e-u7",
+        "lessonId": "c2-e-u7-l1",
+        "source": "The rose is red and the sky is blue.",
+        "target": "গোলাপ ফুল লাল এবং আকাশ নীল।",
+        "direction": "en_to_bn",
+        "marks": 2
+      },
+      {
+        "id": "c2e-tr7",
+        "chapterId": "c2-e-u8",
+        "lessonId": "c2-e-u8-l1",
+        "source": "My name is Mita. I read in class 2.",
+        "target": "আমার নাম মিতা। আমি দ্বিতীয় শ্রেণিতে পড়ি।",
+        "direction": "en_to_bn",
+        "marks": 2
+      },
+      {
+        "id": "c2e-tr8",
+        "chapterId": "c2-e-u8",
+        "lessonId": "c2-e-u8-l1",
+        "source": "My mother is a health worker.",
+        "target": "আমার মা একজন স্বাস্থ্যকর্মী।",
+        "direction": "en_to_bn",
+        "marks": 2
+      },
+      {
+        "id": "c2e-tr9",
+        "chapterId": "c2-e-u9",
+        "lessonId": "c2-e-u9-l2",
+        "source": "A cow is a domestic animal. It gives us milk.",
+        "target": "গরু একটি গৃহপালিত প্রাণী। এটি আমাদের দুধ দেয়।",
+        "direction": "en_to_bn",
+        "marks": 2
+      },
+      {
+        "id": "c2e-tr10",
+        "chapterId": "c2-e-u10",
+        "lessonId": "c2-e-u10-l1",
+        "source": "If there is a will, there is a way.",
+        "target": "ইচ্ছা থাকলে উপায় হয়।",
+        "direction": "en_to_bn",
+        "marks": 2
       }
     ]
   },

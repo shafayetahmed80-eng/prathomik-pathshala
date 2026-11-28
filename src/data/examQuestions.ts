@@ -2079,202 +2079,265 @@ export const EXAM_DATABASE: Record<string, ExamQuestionItem> = {
     "id": "c2-e",
     "classId": "class-2",
     "subject": "English",
-    "wordMeaning": [
+    "mcq": [
       {
-        "id": "c2e-w1",
-        "word": "Farmer",
-        "meaning": "কৃষক",
+        "id": "c2e-st-m1",
+        "chapterId": "c2-e-u1",
+        "question": "How old is Ashim in Unit 1, Lesson 2?",
+        "options": [
+          "Eight",
+          "Seven",
+          "Nine",
+          "Ten"
+        ],
+        "answer": "Eight",
         "marks": 2
       },
       {
-        "id": "c2e-w2",
-        "word": "River",
-        "meaning": "নদী",
+        "id": "c2e-st-m2",
+        "chapterId": "c2-e-u5",
+        "question": "Which day begins the week in Unit 5, Lesson 1?",
+        "options": [
+          "Sunday",
+          "Tuesday",
+          "Wednesday",
+          "Friday"
+        ],
+        "answer": "Sunday",
         "marks": 2
       },
       {
-        "id": "c2e-w3",
-        "word": "School",
-        "meaning": "বিদ্যালয়",
+        "id": "c2e-st-m3",
+        "chapterId": "c2-e-u7",
+        "question": "What does the yellow traffic light mean?",
+        "options": [
+          "Wait",
+          "Stop",
+          "Go",
+          "Turn left"
+        ],
+        "answer": "Wait",
         "marks": 2
       },
       {
-        "id": "c2e-w4",
-        "word": "Water",
-        "meaning": "পানি",
+        "id": "c2e-st-m4",
+        "chapterId": "c2-e-u8",
+        "question": "What is Mita's mother Rahela Khatun's job?",
+        "options": [
+          "Health worker",
+          "Teacher",
+          "Farmer",
+          "Driver"
+        ],
+        "answer": "Health worker",
         "marks": 2
       },
       {
-        "id": "c2e-w5",
-        "word": "Hut",
-        "meaning": "কুঁড়েঘর",
+        "id": "c2e-st-m5",
+        "chapterId": "c2-e-u10",
+        "question": "What is the moral of 'The crow and the jar'?",
+        "options": [
+          "If there is a will, there is a way",
+          "Honesty is the best policy",
+          "Early to bed makes a man healthy",
+          "Never tell a lie"
+        ],
+        "answer": "If there is a will, there is a way",
         "marks": 2
       }
     ],
     "fillInTheBlanks": [
       {
-        "id": "c2e-f1",
-        "sentence": "There are ____ days in a week. (seven / six)",
-        "answer": "seven",
+        "id": "c2e-st-f1",
+        "chapterId": "c2-e-u2",
+        "sentence": "Out comes the ____, big and round.",
+        "answer": "sun",
         "marks": 2
       },
       {
-        "id": "c2e-f2",
-        "sentence": "This is ____ apple. (a / an)",
-        "answer": "an",
+        "id": "c2e-st-f2",
+        "chapterId": "c2-e-u4",
+        "sentence": "I brush my teeth after ____ and dinner.",
+        "answer": "breakfast",
         "marks": 2
       },
       {
-        "id": "c2e-f3",
-        "sentence": "A cow gives us ____. (milk / ink)",
-        "answer": "milk",
+        "id": "c2e-st-f3",
+        "chapterId": "c2-e-u5",
+        "sentence": "Rima waters the ____ on Tuesday and Thursday.",
+        "answer": "seed",
         "marks": 2
       },
       {
-        "id": "c2e-f4",
-        "sentence": "The sky is ____. (blue / red)",
-        "answer": "blue",
+        "id": "c2e-st-f4",
+        "chapterId": "c2-e-u8",
+        "sentence": "My mother rides a ____ to visit houses in the village.",
+        "answer": "motorbike",
         "marks": 2
       },
       {
-        "id": "c2e-f5",
-        "sentence": "Saturday, Sunday, ____, Tuesday.",
-        "answer": "Monday",
+        "id": "c2e-st-f5",
+        "chapterId": "c2-e-u9",
+        "sentence": "A hen is a domestic bird that lays ____ for us.",
+        "answer": "eggs",
         "marks": 2
       }
     ],
-    "rearrange": [
+    "trueFalse": [
       {
-        "id": "c2e-r1",
-        "jumbled": "o - o - k - b",
-        "correct": "book",
+        "id": "c2e-st-tf1",
+        "chapterId": "c2-e-u1",
+        "lessonId": "c2-e-u1-l1",
+        "statement": "Fatiha lives near the Town Hall in Lesson 1.",
+        "isTrue": false,
+        "answer": "False (Ashim lives near the Town Hall, and Fatiha lives in Ukilpara.)",
         "marks": 1
       },
       {
-        "id": "c2e-r2",
-        "jumbled": "e - t - r - e",
-        "correct": "tree",
+        "id": "c2e-st-tf2",
+        "chapterId": "c2-e-u3",
+        "lessonId": "c2-e-u3-l2",
+        "statement": "Hillol borrows a sharpner from Rita in the library.",
+        "isTrue": false,
+        "answer": "False (Hillol asks Rita to borrow her eraser.)",
         "marks": 1
       },
       {
-        "id": "c2e-r3",
-        "jumbled": "d - i - r - b",
-        "correct": "bird",
+        "id": "c2e-st-tf3",
+        "chapterId": "c2-e-u7",
+        "lessonId": "c2-e-u7-l1",
+        "statement": "Seven colours make a rainbow.",
+        "isTrue": true,
+        "answer": "True",
         "marks": 1
       },
       {
-        "id": "c2e-r4",
-        "jumbled": "w - a - t - e - r",
-        "correct": "water",
+        "id": "c2e-st-tf4",
+        "chapterId": "c2-e-u8",
+        "lessonId": "c2-e-u8-l2",
+        "statement": "Mita's brother Kamal is ten years old and in class five.",
+        "isTrue": true,
+        "answer": "True",
         "marks": 1
       },
       {
-        "id": "c2e-r5",
-        "jumbled": "c - h - o - o - l - s",
-        "correct": "school",
+        "id": "c2e-st-tf5",
+        "chapterId": "c2-e-u9",
+        "lessonId": "c2-e-u9-l2",
+        "statement": "A tiger eats grass and leaves.",
+        "isTrue": false,
+        "answer": "False (A tiger eats meat.)",
         "marks": 1
       }
     ],
     "matching": {
+      "id": "c2e-st-mat1",
+      "chapterId": "c2-e-u9",
+      "lessonId": "c2-e-u9-l1",
       "left": [
-        "(ক) Saturday",
-        "(খ) Sunday",
-        "(গ) Red",
-        "(ঘ) Green",
-        "(ঙ) Cat"
+        "(a) A dog lives in",
+        "(b) A cow lives in",
+        "(c) A tiger lives in",
+        "(d) A monkey lives in",
+        "(e) A parrot lives in"
       ],
       "right": [
-        "(i) ২য় দিন",
-        "(ii) সবুজ",
-        "(iii) বিড়াল",
-        "(iv) ১ম দিন",
-        "(v) লাল"
+        "(i) a lair",
+        "(ii) a tree hole",
+        "(iii) a kennel",
+        "(iv) a shed",
+        "(v) a tree"
       ],
       "marks": 5,
       "answers": [
-        "(ক) Saturday — (iv) ১ম দিন",
-        "(খ) Sunday — (i) ২য় দিন",
-        "(গ) Red — (v) লাল",
-        "(ঘ) Green — (ii) সবুজ",
-        "(ঙ) Cat — (iii) বিড়াল"
+        "(a) A dog lives in — (iii) a kennel",
+        "(b) A cow lives in — (iv) a shed",
+        "(c) A tiger lives in — (i) a lair",
+        "(d) A monkey lives in — (v) a tree",
+        "(e) A parrot lives in — (ii) a tree hole"
       ]
     },
+    "wordMeaning": [
+      {
+        "id": "c2e-st-w1",
+        "chapterId": "c2-e-u2",
+        "word": "Seed",
+        "meaning": "বীজ",
+        "marks": 1
+      },
+      {
+        "id": "c2e-st-w2",
+        "chapterId": "c2-e-u3",
+        "word": "Eraser",
+        "meaning": "রাবার বা মোছার বস্তু",
+        "marks": 1
+      },
+      {
+        "id": "c2e-st-w3",
+        "chapterId": "c2-e-u7",
+        "word": "Rainbow",
+        "meaning": "রংধনু",
+        "marks": 1
+      },
+      {
+        "id": "c2e-st-w4",
+        "chapterId": "c2-e-u8",
+        "word": "Farmer",
+        "meaning": "কৃষক",
+        "marks": 1
+      },
+      {
+        "id": "c2e-st-w5",
+        "chapterId": "c2-e-u10",
+        "word": "Pebbles",
+        "meaning": "ছোট নুড়ি পাথর",
+        "marks": 1
+      }
+    ],
     "shortQuestions": [
       {
-        "id": "c2e-s1",
-        "question": "How many days are there in a week?",
-        "answer": "There are 7 days in a week.",
+        "id": "c2e-st-s1",
+        "chapterId": "c2-e-u5",
+        "question": "What was in the nest on Sunday in 'Two little birds'?",
+        "answer": "On Sunday, there were two eggs in the nest.",
         "marks": 2
       },
       {
-        "id": "c2e-s2",
-        "question": "What is the colour of a crow?",
-        "answer": "A crow is black.",
+        "id": "c2e-st-s2",
+        "chapterId": "c2-e-u7",
+        "question": "Which traffic light tells a car to go?",
+        "answer": "Green light tells a car to go.",
         "marks": 2
       },
       {
-        "id": "c2e-s3",
-        "question": "Where do birds live?",
-        "answer": "Birds live in nests.",
+        "id": "c2e-st-s3",
+        "chapterId": "c2-e-u8",
+        "question": "What is the name of Mita's father and what does he do?",
+        "answer": "His name is Akbar Ali and he is a farmer.",
         "marks": 2
       },
       {
-        "id": "c2e-s4",
-        "question": "What class do you read in?",
-        "answer": "I read in class 2.",
+        "id": "c2e-st-s4",
+        "chapterId": "c2-e-u9",
+        "question": "What does a cow give us?",
+        "answer": "A cow gives us milk.",
         "marks": 2
       },
       {
-        "id": "c2e-s5",
-        "question": "What do you do in the morning?",
-        "answer": "I brush my teeth and wash my face.",
+        "id": "c2e-st-s5",
+        "chapterId": "c2-e-u10",
+        "question": "How did the thirsty crow raise the water in the jar?",
+        "answer": "The crow dropped pebbles into the jar one by one.",
         "marks": 2
       }
     ],
     "broadQuestions": [
       {
-        "id": "c2e-b1",
-        "question": "Write 4 lines of the rhyme 'Rain, Rain, Go Away' from memory, or copy the sentences neatly:\n\"Speak the truth always. Obey your parents and teachers.\"",
-        "answer": "Rain, rain, go away,\nCome again another day.\nLittle children want to play,\nRain, rain, go away.",
-        "marks": 10
-      }
-    ],
-    "mcq": [
-      {
-        "id": "c2e-m1",
-        "question": "How many days are there in a week?",
-        "options": [
-          "5",
-          "6",
-          "7",
-          "8"
-        ],
-        "answer": "7",
-        "marks": 2
-      },
-      {
-        "id": "c2e-m2",
-        "question": "What day comes after Friday?",
-        "options": [
-          "Sunday",
-          "Saturday",
-          "Monday",
-          "Thursday"
-        ],
-        "answer": "Saturday",
-        "marks": 2
-      },
-      {
-        "id": "c2e-m3",
-        "question": "A crow is usually ____.",
-        "options": [
-          "White",
-          "Black",
-          "Green",
-          "Red"
-        ],
-        "answer": "Black",
-        "marks": 2
+        "id": "c2e-st-b1",
+        "chapterId": "c2-e-u8",
+        "question": "Write 4 simple sentences about 'Myself' following Mita's lesson (Unit 8, Lesson 1).",
+        "answer": "1. My name is Mita. 2. I am seven years old. 3. I am a student of class 2. 4. I do my homework in the evening and like to draw pictures.",
+        "marks": 5
       }
     ]
   },
