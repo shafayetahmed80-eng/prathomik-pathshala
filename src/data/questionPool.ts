@@ -9876,705 +9876,1094 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
   "class-1-english": {
     "mcq": [
       {
-        "id": "c1e-m1",
+        "id": "c1e-u1-m1",
         "chapterId": "c1-e-u1",
         "lessonId": "c1-e-u1-l1",
-        "question": "What do we say when we meet someone in the morning?",
+        "question": "What do the students reply when the teacher says 'Good morning, students'?",
         "options": [
-          "Good morning",
+          "Good morning, teacher",
+          "Goodbye, teacher",
           "Good night",
-          "Goodbye",
-          "Sleep well"
+          "Sit down"
         ],
-        "answer": "Good morning",
-        "marks": 2
+        "answer": "Good morning, teacher",
+        "marks": 1
       },
       {
-        "id": "c1e-m2",
+        "id": "c1e-u1-m2",
         "chapterId": "c1-e-u1",
         "lessonId": "c1-e-u1-l1",
-        "question": "Which word is used to greet a friend casually?",
+        "question": "In Lesson 2, who greets Monika?",
         "options": [
-          "Hello",
-          "Sleep",
-          "Stop",
-          "Cry"
+          "Kaiser",
+          "Raju",
+          "Rita",
+          "Peter"
         ],
-        "answer": "Hello",
-        "marks": 2
+        "answer": "Kaiser",
+        "marks": 1
       },
       {
-        "id": "c1e-m3",
+        "id": "c1e-u1-m3",
         "chapterId": "c1-e-u1",
         "lessonId": "c1-e-u1-l2",
-        "question": "What is the question to ask someone's name?",
+        "question": "What does Shihab say when someone asks 'How are you?'",
         "options": [
-          "What's your name?",
-          "How old are you?",
-          "Where are you?",
-          "What is this?"
+          "I am fine. Thank you.",
+          "Goodbye.",
+          "Open your book.",
+          "I live in a den."
         ],
-        "answer": "What's your name?",
-        "marks": 2
+        "answer": "I am fine. Thank you.",
+        "marks": 1
       },
       {
-        "id": "c1e-m4",
+        "id": "c1e-u1-m4",
+        "chapterId": "c1-e-u1",
+        "lessonId": "c1-e-u1-l2",
+        "question": "Who asks 'Hello, Rita. How are you?' in Lesson 4?",
+        "options": [
+          "The teacher",
+          "Sakib",
+          "Ratan",
+          "Paul"
+        ],
+        "answer": "The teacher",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u1-m5",
         "chapterId": "c1-e-u1",
         "lessonId": "c1-e-u1-l3",
-        "question": "What do we say when leaving school for home?",
+        "question": "What do we say when it is time to leave the class?",
         "options": [
           "Goodbye",
           "Good morning",
-          "Hello",
-          "Come in"
+          "Look here",
+          "Write A"
         ],
         "answer": "Goodbye",
-        "marks": 2
+        "marks": 1
       },
       {
-        "id": "c1e-m5",
+        "id": "c1e-u1-m6",
+        "chapterId": "c1-e-u1",
+        "lessonId": "c1-e-u1-l3",
+        "question": "In Lesson 5, how do Ranu and Robi say goodbye to each other?",
+        "options": [
+          "Bye, Ranu. / Bye bye, Robi.",
+          "Good morning.",
+          "How are you?",
+          "Thank you."
+        ],
+        "answer": "Bye, Ranu. / Bye bye, Robi.",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u1-m7",
+        "chapterId": "c1-e-u1",
+        "lessonId": "c1-e-u1-l3",
+        "question": "Where were the two little blackbirds sitting?",
+        "options": [
+          "On a wall",
+          "In a burrow",
+          "On a boat",
+          "In a nest"
+        ],
+        "answer": "On a wall",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u1-m8",
+        "chapterId": "c1-e-u1",
+        "lessonId": "c1-e-u1-l3",
+        "question": "What were the names of the two little blackbirds?",
+        "options": [
+          "Peter and Paul",
+          "Raju and Alam",
+          "Runa and Toma",
+          "Tuly and Rafi"
+        ],
+        "answer": "Peter and Paul",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u2-m1",
         "chapterId": "c1-e-u2",
         "lessonId": "c1-e-u2-l1",
-        "question": "What is the first letter of the English alphabet?",
+        "question": "Which word starts with the letter 'a' in Lesson 2?",
         "options": [
-          "A",
-          "B",
-          "Z",
-          "M"
+          "ant",
+          "bat",
+          "cat",
+          "dog"
         ],
-        "answer": "A",
-        "marks": 2
+        "answer": "ant",
+        "marks": 1
       },
       {
-        "id": "c1e-m6",
+        "id": "c1e-u2-m2",
         "chapterId": "c1-e-u2",
         "lessonId": "c1-e-u2-l1",
-        "question": "Which letter comes after 'B'?",
+        "question": "In the rhyme 'Two Little Hands', what do two little hands do?",
         "options": [
-          "C",
-          "A",
-          "D",
-          "E"
+          "Clap, clap, clap",
+          "Tap, tap, tap",
+          "Open wide",
+          "Go side to side"
         ],
-        "answer": "C",
-        "marks": 2
+        "answer": "Clap, clap, clap",
+        "marks": 1
       },
       {
-        "id": "c1e-m7",
+        "id": "c1e-u2-m3",
         "chapterId": "c1-e-u2",
         "lessonId": "c1-e-u2-l2",
-        "question": "Which word starts with the letter 'E'?",
+        "question": "Which bird starts with the letter 'E' in Lesson 6?",
         "options": [
-          "Egg",
-          "Cat",
-          "Dog",
-          "Fish"
+          "Eagle",
+          "Hen",
+          "Duck",
+          "Parrot"
         ],
-        "answer": "Egg",
-        "marks": 2
+        "answer": "Eagle",
+        "marks": 1
       },
       {
-        "id": "c1e-m8",
+        "id": "c1e-u2-m4",
         "chapterId": "c1-e-u2",
         "lessonId": "c1-e-u2-l2",
-        "question": "Which word starts with the letter 'F'?",
+        "question": "Which colours are mentioned in 'Counting Cats'?",
         "options": [
-          "Fish",
-          "Apple",
-          "Bat",
-          "Hut"
+          "Brown, white, black, red",
+          "Blue, green, pink, grey",
+          "Yellow, purple, orange",
+          "Gold and silver"
         ],
-        "answer": "Fish",
-        "marks": 2
+        "answer": "Brown, white, black, red",
+        "marks": 1
       },
       {
-        "id": "c1e-m9",
+        "id": "c1e-u2-m5",
         "chapterId": "c1-e-u2",
         "lessonId": "c1-e-u2-l3",
-        "question": "Which word starts with the letter 'K'?",
+        "question": "Which flower starts with the letter 'l' in Lesson 13?",
         "options": [
-          "Kite",
-          "Lion",
-          "Jug",
-          "Net"
+          "lotus",
+          "rose",
+          "marigold",
+          "lily"
         ],
-        "answer": "Kite",
-        "marks": 2
+        "answer": "lotus",
+        "marks": 1
       },
       {
-        "id": "c1e-m10",
+        "id": "c1e-u2-m6",
+        "chapterId": "c1-e-u2",
+        "lessonId": "c1-e-u2-l3",
+        "question": "What did the boy catch in the rhyme 'One, Two, Three, Four, Five'?",
+        "options": [
+          "A fish alive",
+          "A brown cat",
+          "A yellow kite",
+          "A frog"
+        ],
+        "answer": "A fish alive",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u2-m7",
         "chapterId": "c1-e-u2",
         "lessonId": "c1-e-u2-l4",
-        "question": "What is the small letter for 'M'?",
+        "question": "Which word starts with the letter 'q' in Lesson 17?",
         "options": [
-          "m",
-          "w",
-          "n",
-          "u"
+          "queen",
+          "pen",
+          "sun",
+          "van"
         ],
-        "answer": "m",
-        "marks": 2
+        "answer": "queen",
+        "marks": 1
       },
       {
-        "id": "c1e-m11",
+        "id": "c1e-u2-m8",
         "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u2-l5",
-        "question": "Which animal starts with the letter 'T'?",
+        "lessonId": "c1-e-u2-l4",
+        "question": "Which three words are taught in Lesson 20 for letters X, Y, Z?",
         "options": [
-          "Tiger",
-          "Lion",
-          "Cat",
-          "Goat"
+          "x-ray, yoke, zebra",
+          "x-mas, yak, zero",
+          "box, yellow, zoo",
+          "ox, year, zip"
         ],
-        "answer": "Tiger",
-        "marks": 2
-      },
-      {
-        "id": "c1e-m12",
-        "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u2-l6",
-        "question": "What is the last letter of the English alphabet?",
-        "options": [
-          "Z",
-          "Y",
-          "X",
-          "A"
-        ],
-        "answer": "Z",
-        "marks": 2
-      },
-      {
-        "id": "c1e-m13",
-        "chapterId": "c1-e-u3",
-        "lessonId": "c1-e-u3-l1",
-        "question": "What is the word for number '1'?",
-        "options": [
-          "One",
-          "Two",
-          "Three",
-          "Four"
-        ],
-        "answer": "One",
-        "marks": 2
-      },
-      {
-        "id": "c1e-m14",
-        "chapterId": "c1-e-u3",
-        "lessonId": "c1-e-u3-l1",
-        "question": "Which number comes after 3?",
-        "options": [
-          "4",
-          "2",
-          "5",
-          "1"
-        ],
-        "answer": "4",
-        "marks": 2
-      },
-      {
-        "id": "c1e-m15",
-        "chapterId": "c1-e-u3",
-        "lessonId": "c1-e-u3-l2",
-        "question": "How many fingers do you have in one hand?",
-        "options": [
-          "5",
-          "4",
-          "6",
-          "10"
-        ],
-        "answer": "5",
-        "marks": 2
-      },
-      {
-        "id": "c1e-m16",
-        "chapterId": "c1-e-u3",
-        "lessonId": "c1-e-u3-l2",
-        "question": "What is the word for number '8'?",
-        "options": [
-          "Eight",
-          "Seven",
-          "Nine",
-          "Ten"
-        ],
-        "answer": "Eight",
-        "marks": 2
-      },
-      {
-        "id": "c1e-m17",
-        "chapterId": "c1-e-u4",
-        "lessonId": "c1-e-u4-l1",
-        "question": "What does the teacher say when entering the class?",
-        "options": [
-          "Stand up",
-          "Sleep now",
-          "Run away",
-          "Close eyes"
-        ],
-        "answer": "Stand up",
-        "marks": 2
-      },
-      {
-        "id": "c1e-m18",
-        "chapterId": "c1-e-u4",
-        "lessonId": "c1-e-u4-l2",
-        "question": "What should you do before reading?",
-        "options": [
-          "Open your book",
-          "Throw your book",
-          "Close your book",
-          "Hide book"
-        ],
-        "answer": "Open your book",
-        "marks": 2
-      },
-      {
-        "id": "c1e-m19",
-        "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u6-l1",
-        "question": "What color is a ripe banana or the sun?",
-        "options": [
-          "Yellow",
-          "Blue",
-          "Green",
-          "Black"
-        ],
-        "answer": "Yellow",
-        "marks": 2
-      },
-      {
-        "id": "c1e-m20",
-        "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u6-l1",
-        "question": "What color is a leaf?",
-        "options": [
-          "Green",
-          "Red",
-          "Blue",
-          "White"
-        ],
-        "answer": "Green",
-        "marks": 2
-      },
-      {
-        "id": "c1e-m21",
-        "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u6-l2",
-        "question": "Which animal says 'Mew, mew'?",
-        "options": [
-          "Cat",
-          "Dog",
-          "Cow",
-          "Goat"
-        ],
-        "answer": "Cat",
-        "marks": 2
-      },
-      {
-        "id": "c1e-m22",
-        "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u6-l2",
-        "question": "Which animal gives us milk?",
-        "options": [
-          "Cow",
-          "Cat",
-          "Dog",
-          "Tiger"
-        ],
-        "answer": "Cow",
-        "marks": 2
-      },
-      {
-        "id": "c1e-m23",
-        "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u6-l3",
-        "question": "Which one do we write with?",
-        "options": [
-          "Pencil",
-          "Bag",
-          "Desk",
-          "Hat"
-        ],
-        "answer": "Pencil",
-        "marks": 2
-      },
-      {
-        "id": "c1e-m24",
-        "chapterId": "c1-e-u4",
-        "lessonId": "c1-e-u7-l1",
-        "question": "When someone asks 'How are you?', you reply:",
-        "options": [
-          "I am fine, thank you",
-          "I am going",
-          "Goodbye",
-          "No, thank you"
-        ],
-        "answer": "I am fine, thank you",
-        "marks": 2
-      },
-      {
-        "id": "c1e-m25",
-        "chapterId": "c1-e-u4",
-        "lessonId": "c1-e-u7-l2",
-        "question": "What class do you read in?",
-        "options": [
-          "Class 1",
-          "Class 5",
-          "Class 10",
-          "Class 8"
-        ],
-        "answer": "Class 1",
-        "marks": 2
+        "answer": "x-ray, yoke, zebra",
+        "marks": 1
       },
       {
         "id": "c1e-u3-m1",
         "chapterId": "c1-e-u3",
         "lessonId": "c1-e-u3-l1",
-        "question": "What should you do when the teacher says 'Open your book'?",
+        "question": "When the teacher says 'Sit down, please', what do the students reply?",
         "options": [
-          "Open the book",
-          "Close the bag",
-          "Go home",
-          "Sleep"
+          "Thank you.",
+          "Goodbye.",
+          "Open your bag.",
+          "Come here."
         ],
-        "answer": "Open the book",
+        "answer": "Thank you.",
         "marks": 1
       },
       {
         "id": "c1e-u3-m2",
         "chapterId": "c1-e-u3",
         "lessonId": "c1-e-u3-l1",
-        "question": "Which is a polite classroom instruction?",
+        "question": "In Lesson 1, who responds 'Sure, teacher' to 'Stand up, please'?",
         "options": [
-          "Stand up, please.",
-          "Shout loudly.",
-          "Break the pen.",
-          "Run away."
+          "Mouli and Kazi",
+          "Raju and Rita",
+          "Nafis and Tuly",
+          "Sara and Sakib"
         ],
-        "answer": "Stand up, please.",
+        "answer": "Mouli and Kazi",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u3-m3",
+        "chapterId": "c1-e-u3",
+        "lessonId": "c1-e-u3-l2",
+        "question": "Which instruction asks you to take out your textbook?",
+        "options": [
+          "Open your book, please.",
+          "Go to the door, please.",
+          "Listen, please.",
+          "Sit down, please."
+        ],
+        "answer": "Open your book, please.",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u3-m4",
+        "chapterId": "c1-e-u3",
+        "lessonId": "c1-e-u3-l2",
+        "question": "In the 'Simon says' game, when should Student B NOT follow the order?",
+        "options": [
+          "When the instruction does not start with 'Simon says'",
+          "When the teacher smiles",
+          "When the student is sitting",
+          "When the door is open"
+        ],
+        "answer": "When the instruction does not start with 'Simon says'",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u3-m5",
+        "chapterId": "c1-e-u3",
+        "lessonId": "c1-e-u3-l3",
+        "question": "What is written on the blackboard in Lesson 3 picture A?",
+        "options": [
+          "a A",
+          "b B",
+          "1 2 3",
+          "Cat"
+        ],
+        "answer": "a A",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u3-m6",
+        "chapterId": "c1-e-u3",
+        "lessonId": "c1-e-u3-l3",
+        "question": "In Lesson 3, what does the teacher say when pointing at a picture on the board?",
+        "options": [
+          "Look at the picture.",
+          "Go to your seat.",
+          "Open your bag.",
+          "Goodbye."
+        ],
+        "answer": "Look at the picture.",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u3-m7",
+        "chapterId": "c1-e-u3",
+        "lessonId": "c1-e-u3-l3",
+        "question": "In 'The Song' (Lesson 3), which four body parts come in the main refrain?",
+        "options": [
+          "Head, shoulders, knees and toes",
+          "Hair, neck, chest and arm",
+          "Hand, finger, leg and ear",
+          "Back, nose, chin and foot"
+        ],
+        "answer": "Head, shoulders, knees and toes",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u3-m8",
+        "chapterId": "c1-e-u3",
+        "lessonId": "c1-e-u3-l3",
+        "question": "Which body parts appear in the middle verse of 'The Song'?",
+        "options": [
+          "Eyes, ears, mouth and nose",
+          "Hand, knee, chest and neck",
+          "Fingers and arm",
+          "Hair and leg"
+        ],
+        "answer": "Eyes, ears, mouth and nose",
         "marks": 1
       },
       {
         "id": "c1e-u4-m1",
         "chapterId": "c1-e-u4",
         "lessonId": "c1-e-u4-l1",
-        "question": "What do you answer to 'What's your name?'",
+        "question": "In Unit 4 Lesson 1, who says 'Hi! I'm Nue Ching. What's your name?'",
         "options": [
-          "My name is ...",
-          "Three apples",
-          "Blue sky",
-          "Stand up"
+          "Nue Ching",
+          "Rita",
+          "Mouli",
+          "Ranu"
         ],
-        "answer": "My name is ...",
+        "answer": "Nue Ching",
         "marks": 1
       },
       {
         "id": "c1e-u4-m2",
         "chapterId": "c1-e-u4",
         "lessonId": "c1-e-u4-l1",
-        "question": "Where do we study with friends and teachers?",
+        "question": "How does Nafis answer Nue Ching?",
         "options": [
-          "In the classroom",
-          "In a jungle",
-          "On a boat",
-          "Under water"
+          "Hi! Nue Ching. I'm Nafis.",
+          "Good morning, teacher.",
+          "Goodbye, Rita.",
+          "I live in a burrow."
         ],
-        "answer": "In the classroom",
+        "answer": "Hi! Nue Ching. I'm Nafis.",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u4-m3",
+        "chapterId": "c1-e-u4",
+        "lessonId": "c1-e-u4-l1",
+        "question": "Which water transport is shown in Lesson 2 'In the Village'?",
+        "options": [
+          "A boat",
+          "A bus",
+          "A jeep",
+          "A van"
+        ],
+        "answer": "A boat",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u4-m4",
+        "chapterId": "c1-e-u4",
+        "lessonId": "c1-e-u4-l2",
+        "question": "Where do pedestrians walk safely along the side of a city road?",
+        "options": [
+          "A footpath",
+          "A bridge",
+          "A river",
+          "A mat"
+        ],
+        "answer": "A footpath",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u4-m5",
+        "chapterId": "c1-e-u4",
+        "lessonId": "c1-e-u4-l2",
+        "question": "Which white-striped crossing is shown in Lesson 3 'In the City'?",
+        "options": [
+          "A zebra crossing",
+          "A nest",
+          "A gate",
+          "A garden"
+        ],
+        "answer": "A zebra crossing",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u4-m6",
+        "chapterId": "c1-e-u4",
+        "lessonId": "c1-e-u4-l2",
+        "question": "Which household thing is shown first in Lesson 4 'At Village Home'?",
+        "options": [
+          "A mat",
+          "A bus",
+          "A footpath",
+          "A blackboard"
+        ],
+        "answer": "A mat",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u4-m7",
+        "chapterId": "c1-e-u4",
+        "lessonId": "c1-e-u4-l3",
+        "question": "Which items do two students point at in pairs in Lesson 5 'In the Classroom'?",
+        "options": [
+          "A book and a pen",
+          "A river and a boat",
+          "A cow and a hen",
+          "A car and a bus"
+        ],
+        "answer": "A book and a pen",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u4-m8",
+        "chapterId": "c1-e-u4",
+        "lessonId": "c1-e-u4-l3",
+        "question": "In Lesson 6 'Review Lesson', what do students throw while asking 'What's your name?'",
+        "options": [
+          "A ball",
+          "A kite",
+          "A book",
+          "A pen"
+        ],
+        "answer": "A ball",
         "marks": 1
       },
       {
         "id": "c1e-u5-m1",
         "chapterId": "c1-e-u5",
         "lessonId": "c1-e-u5-l1",
-        "question": "Which sound does a cat make?",
+        "question": "Which sound does a dog make in 'Animal Sounds'?",
         "options": [
-          "Meow",
-          "Bark",
-          "Moo",
-          "Quack"
+          "Woof, woof, woof",
+          "Meow, meow, meow",
+          "Quack, quack, quack",
+          "Moo, moo, moo"
         ],
-        "answer": "Meow",
+        "answer": "Woof, woof, woof",
         "marks": 1
       },
       {
         "id": "c1e-u5-m2",
         "chapterId": "c1-e-u5",
         "lessonId": "c1-e-u5-l1",
-        "question": "Who are part of a family tree?",
+        "question": "Which animal says 'Squeak, squeak, squeak'?",
         "options": [
-          "Father, mother, brother, sister",
-          "Only cars",
-          "Trees only",
-          "Books"
+          "A mouse",
+          "A duck",
+          "A hen",
+          "A cat"
         ],
-        "answer": "Father, mother, brother, sister",
+        "answer": "A mouse",
         "marks": 1
       },
       {
-        "id": "c1e-tp-m1",
+        "id": "c1e-u5-m3",
         "chapterId": "c1-e-u5",
         "lessonId": "c1-e-u5-l1",
-        "question": "What sound does a hen make in the rhyme 'Animal Sounds'?",
+        "question": "Which bird says 'Cluck, cluck, cluck'?",
         "options": [
-          "Moo",
-          "Quack",
-          "Cluck",
-          "Squeak"
+          "A hen",
+          "A duck",
+          "An eagle",
+          "A parrot"
         ],
-        "answer": "Cluck",
+        "answer": "A hen",
         "marks": 1
       },
       {
-        "id": "c1e-tp-m2",
+        "id": "c1e-u5-m4",
         "chapterId": "c1-e-u5",
-        "lessonId": "c1-e-u5-l1",
-        "question": "Where does Father Rabbit live according to 'Where Do You Live?'",
+        "lessonId": "c1-e-u5-l2",
+        "question": "Where does Father Rabbit live?",
         "options": [
-          "In a den",
           "In a burrow",
-          "In a nest",
+          "In a den",
+          "In a web",
           "In a cowshed"
         ],
         "answer": "In a burrow",
         "marks": 1
       },
       {
-        "id": "c1e-tp-m3",
+        "id": "c1e-u5-m5",
         "chapterId": "c1-e-u5",
-        "lessonId": "c1-e-u5-l1",
-        "question": "Where does Baby Spider live?",
+        "lessonId": "c1-e-u5-l2",
+        "question": "Where does Brother Lion live?",
         "options": [
-          "In a cowshed",
+          "In a den",
           "In a nest",
-          "In her web",
-          "In a den"
+          "In a burrow",
+          "In a house"
         ],
-        "answer": "In her web",
+        "answer": "In a den",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u5-m6",
+        "chapterId": "c1-e-u5",
+        "lessonId": "c1-e-u5-l2",
+        "question": "Who lives in a nest according to Lesson 2?",
+        "options": [
+          "Sister Parrot",
+          "Baby Spider",
+          "Mummy Cow",
+          "Father Rabbit"
+        ],
+        "answer": "Sister Parrot",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u5-m7",
+        "chapterId": "c1-e-u5",
+        "lessonId": "c1-e-u5-l2",
+        "question": "Who says 'I live in our house' in Lesson 2?",
+        "options": [
+          "Dear Friend",
+          "Brother Lion",
+          "Baby Spider",
+          "Mummy Cow"
+        ],
+        "answer": "Dear Friend",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u5-m8",
+        "chapterId": "c1-e-u5",
+        "lessonId": "c1-e-u5-l3",
+        "question": "Which pair of elders is at the bottom of the Family Tree in Lesson 3?",
+        "options": [
+          "Father and Grandfather / Grandmother",
+          "Aunt and Uncle",
+          "Cousin and Neighbour",
+          "Teacher and Friend"
+        ],
+        "answer": "Father and Grandfather / Grandmother",
         "marks": 1
       }
     ],
     "fillInTheBlanks": [
       {
-        "id": "c1e-f1",
-        "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u2-l1",
-        "sentence": "C _ T (Fill missing letter: a / o) ➔ C [ _ ] T",
-        "answer": "a (Cat)",
-        "marks": 2
-      },
-      {
-        "id": "c1e-f2",
-        "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u2-l1",
-        "sentence": "B _ L L (Fill missing letter: a / e) ➔ B [ _ ] L L",
-        "answer": "a (Ball)",
-        "marks": 2
-      },
-      {
-        "id": "c1e-f3",
-        "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u2-l1",
-        "sentence": "D _ G (Fill missing letter: o / u) ➔ D [ _ ] G",
-        "answer": "o (Dog)",
-        "marks": 2
-      },
-      {
-        "id": "c1e-f4",
-        "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u2-l2",
-        "sentence": "E _ G (Fill missing letter: g / d) ➔ E [ _ ] G",
-        "answer": "g (Egg)",
-        "marks": 2
-      },
-      {
-        "id": "c1e-f5",
-        "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u2-l2",
-        "sentence": "F _ S H (Fill missing letter: i / e) ➔ F [ _ ] S H",
-        "answer": "i (Fish)",
-        "marks": 2
-      },
-      {
-        "id": "c1e-f6",
-        "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u2-l2",
-        "sentence": "H _ T (Fill missing letter: u / a) ➔ H [ _ ] T",
-        "answer": "u (Hut)",
-        "marks": 2
-      },
-      {
-        "id": "c1e-f7",
-        "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u2-l3",
-        "sentence": "K _ T E (Fill missing letter: i / o) ➔ K [ _ ] T E",
-        "answer": "i (Kite)",
-        "marks": 2
-      },
-      {
-        "id": "c1e-f8",
-        "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u2-l3",
-        "sentence": "L _ O N (Fill missing letter: i / e) ➔ L [ _ ] O N",
-        "answer": "i (Lion)",
-        "marks": 2
-      },
-      {
-        "id": "c1e-f9",
-        "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u2-l4",
-        "sentence": "P _ N (Fill missing letter: e / a) ➔ P [ _ ] N",
-        "answer": "e (Pen)",
-        "marks": 2
-      },
-      {
-        "id": "c1e-f10",
-        "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u2-l4",
-        "sentence": "M _ N G O (Fill missing letter: a / o) ➔ M [ _ ] N G O",
-        "answer": "a (Mango)",
-        "marks": 2
-      },
-      {
-        "id": "c1e-f11",
-        "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u2-l5",
-        "sentence": "S _ N (Fill missing letter: u / a) ➔ S [ _ ] N",
-        "answer": "u (Sun)",
-        "marks": 2
-      },
-      {
-        "id": "c1e-f12",
-        "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u2-l6",
-        "sentence": "V _ N (Fill missing letter: a / o) ➔ V [ _ ] N",
-        "answer": "a (Van)",
-        "marks": 2
-      },
-      {
-        "id": "c1e-f13",
-        "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u2-l7",
-        "sentence": "Write missing capital letter: A, B, [ ____ ], D, E.",
-        "answer": "C",
-        "marks": 2
-      },
-      {
-        "id": "c1e-f14",
-        "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u2-l7",
-        "sentence": "Write missing capital letter: F, G, [ ____ ], I, J.",
-        "answer": "H",
-        "marks": 2
-      },
-      {
-        "id": "c1e-f15",
-        "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u2-l7",
-        "sentence": "Write missing capital letter: K, L, [ ____ ], N, O.",
-        "answer": "M",
-        "marks": 2
-      },
-      {
-        "id": "c1e-f16",
-        "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u2-l7",
-        "sentence": "Write missing small letter: a, b, [ ____ ], d, e.",
-        "answer": "c",
-        "marks": 2
-      },
-      {
-        "id": "c1e-f17",
-        "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u2-l7",
-        "sentence": "Write missing small letter: p, q, [ ____ ], s, t.",
-        "answer": "r",
-        "marks": 2
-      },
-      {
-        "id": "c1e-f18",
+        "id": "c1e-u1-f1",
         "chapterId": "c1-e-u1",
         "lessonId": "c1-e-u1-l1",
-        "sentence": "Good [ ________ ], teacher. (morning / night)",
-        "answer": "morning",
-        "marks": 2
+        "sentence": "____ morning, teacher.",
+        "answer": "Good",
+        "marks": 1
       },
       {
-        "id": "c1e-f19",
+        "id": "c1e-u1-f2",
+        "chapterId": "c1-e-u1",
+        "lessonId": "c1-e-u1-l2",
+        "sentence": "____ are you?",
+        "answer": "How",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u1-f3",
+        "chapterId": "c1-e-u1",
+        "lessonId": "c1-e-u1-l2",
+        "sentence": "I am ____. Thank you. And you?",
+        "answer": "fine",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u1-f4",
         "chapterId": "c1-e-u1",
         "lessonId": "c1-e-u1-l3",
-        "sentence": "[ ________ ], teacher. See you tomorrow. (Goodbye / Hello)",
+        "sentence": "____, students. It's time to go.",
         "answer": "Goodbye",
-        "marks": 2
+        "marks": 1
       },
       {
-        "id": "c1e-f20",
+        "id": "c1e-u1-f5",
+        "chapterId": "c1-e-u1",
+        "lessonId": "c1-e-u1-l3",
+        "sentence": "Two little blackbirds sitting on a ____.",
+        "answer": "wall",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u1-f6",
+        "chapterId": "c1-e-u1",
+        "lessonId": "c1-e-u1-l3",
+        "sentence": "One called ____, one called Paul.",
+        "answer": "Peter",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u2-f1",
+        "chapterId": "c1-e-u2",
+        "lessonId": "c1-e-u2-l1",
+        "sentence": "An ____ has tiny legs and rhymes with 'a'.",
+        "answer": "ant",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u2-f2",
+        "chapterId": "c1-e-u2",
+        "lessonId": "c1-e-u2-l1",
+        "sentence": "A ____ swims in the pond and starts with 'd'.",
+        "answer": "duck",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u2-f3",
+        "chapterId": "c1-e-u2",
+        "lessonId": "c1-e-u2-l2",
+        "sentence": "The big bird that starts with 'E' is an ____.",
+        "answer": "eagle",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u2-f4",
+        "chapterId": "c1-e-u2",
+        "lessonId": "c1-e-u2-l2",
+        "sentence": "G for ____ and H for hen.",
+        "answer": "goat",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u2-f5",
+        "chapterId": "c1-e-u2",
+        "lessonId": "c1-e-u2-l3",
+        "sentence": "K for ____ and kingfisher.",
+        "answer": "kite",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u2-f6",
+        "chapterId": "c1-e-u2",
+        "lessonId": "c1-e-u2-l4",
+        "sentence": "Y for yoke and Z for ____.",
+        "answer": "zebra",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u3-f1",
         "chapterId": "c1-e-u3",
         "lessonId": "c1-e-u3-l1",
-        "sentence": "1, 2, [ ____ ], 4, 5.",
-        "answer": "3",
-        "marks": 2
+        "sentence": "Sit ____, please.",
+        "answer": "down",
+        "marks": 1
       },
       {
-        "id": "c1e-f21",
+        "id": "c1e-u3-f2",
         "chapterId": "c1-e-u3",
         "lessonId": "c1-e-u3-l2",
-        "sentence": "6, 7, [ ____ ], 9, 10.",
-        "answer": "8",
-        "marks": 2
+        "sentence": "____ your book, please.",
+        "answer": "Open",
+        "marks": 1
       },
       {
-        "id": "c1e-f22",
+        "id": "c1e-u3-f3",
+        "chapterId": "c1-e-u3",
+        "lessonId": "c1-e-u3-l3",
+        "sentence": "Look at the ____.",
+        "answer": "board",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u3-f4",
+        "chapterId": "c1-e-u3",
+        "lessonId": "c1-e-u3-l3",
+        "sentence": "____ 'A', please.",
+        "answer": "Write",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u3-f5",
+        "chapterId": "c1-e-u3",
+        "lessonId": "c1-e-u3-l3",
+        "sentence": "Head, ____, knees and toes.",
+        "answer": "shoulders",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u3-f6",
+        "chapterId": "c1-e-u3",
+        "lessonId": "c1-e-u3-l3",
+        "sentence": "And mouth and ____.",
+        "answer": "nose",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u4-f1",
+        "chapterId": "c1-e-u4",
+        "lessonId": "c1-e-u4-l1",
+        "sentence": "People sail across the ____ in a boat.",
+        "answer": "river",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u4-f2",
+        "chapterId": "c1-e-u4",
+        "lessonId": "c1-e-u4-l1",
+        "sentence": "Look at the green leaves on that tall ____.",
+        "answer": "tree",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u4-f3",
         "chapterId": "c1-e-u4",
         "lessonId": "c1-e-u4-l2",
-        "sentence": "[ ________ ] your book. (Open / Sleep)",
-        "answer": "Open",
-        "marks": 2
+        "sentence": "Walk safely on the ____ beside the road.",
+        "answer": "footpath",
+        "marks": 1
       },
       {
-        "id": "c1e-f23",
-        "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u6-l1",
-        "sentence": "The rose is [ ________ ]. (red / blue)",
-        "answer": "red",
-        "marks": 2
-      },
-      {
-        "id": "c1e-f24",
+        "id": "c1e-u4-f4",
         "chapterId": "c1-e-u4",
-        "lessonId": "c1-e-u7-l1",
-        "sentence": "How are you? I am [ ________ ], thank you. (fine / bad)",
-        "answer": "fine",
-        "marks": 2
+        "lessonId": "c1-e-u4-l2",
+        "sentence": "Many passengers travel together on a red ____.",
+        "answer": "bus",
+        "marks": 1
       },
       {
-        "id": "c1e-f25",
+        "id": "c1e-u4-f5",
         "chapterId": "c1-e-u4",
-        "lessonId": "c1-e-u7-l2",
-        "sentence": "I read in class [ ________ ]. (1 / 4)",
-        "answer": "1",
-        "marks": 2
+        "lessonId": "c1-e-u4-l2",
+        "sentence": "We sit on a woven ____ on the floor at village home.",
+        "answer": "mat",
+        "marks": 1
       },
       {
-        "id": "c1e-tp-f1",
+        "id": "c1e-u4-f6",
+        "chapterId": "c1-e-u4",
+        "lessonId": "c1-e-u4-l3",
+        "sentence": "In the classroom, we tell time using the wall ____.",
+        "answer": "clock",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u5-f1",
         "chapterId": "c1-e-u5",
         "lessonId": "c1-e-u5-l1",
-        "sentence": "The dog says ____, woof, woof, woof.",
+        "sentence": "The dog says ____.",
         "answer": "woof",
         "marks": 1
       },
       {
-        "id": "c1e-tp-f2",
+        "id": "c1e-u5-f2",
         "chapterId": "c1-e-u5",
         "lessonId": "c1-e-u5-l1",
-        "sentence": "Brother Lion lives in a ____.",
-        "answer": "den",
+        "sentence": "The duck says ____.",
+        "answer": "quack",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u5-f3",
+        "chapterId": "c1-e-u5",
+        "lessonId": "c1-e-u5-l1",
+        "sentence": "The hen says ____.",
+        "answer": "cluck",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u5-f4",
+        "chapterId": "c1-e-u5",
+        "lessonId": "c1-e-u5-l2",
+        "sentence": "Father Rabbit lives in a ____.",
+        "answer": "burrow",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u5-f5",
+        "chapterId": "c1-e-u5",
+        "lessonId": "c1-e-u5-l2",
+        "sentence": "Mummy Cow lives in a ____.",
+        "answer": "cowshed",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u5-f6",
+        "chapterId": "c1-e-u5",
+        "lessonId": "c1-e-u5-l3",
+        "sentence": "On the family tree, our parents' father is our ____.",
+        "answer": "Grandfather",
+        "marks": 1
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "c1e-u1-tf1",
+        "chapterId": "c1-e-u1",
+        "lessonId": "c1-e-u1-l1",
+        "statement": "When entering class in the morning, students say 'Good morning, teacher'.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u1-tf2",
+        "chapterId": "c1-e-u1",
+        "lessonId": "c1-e-u1-l2",
+        "statement": "When Rita meets her teacher in Lesson 4, she says 'I am fine, thank you'.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u1-tf3",
+        "chapterId": "c1-e-u1",
+        "lessonId": "c1-e-u1-l3",
+        "statement": "Students say 'Good morning' when leaving school for home.",
+        "isTrue": false,
+        "answer": "False (We say 'Goodbye' or 'Bye' when leaving.)",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u1-tf4",
+        "chapterId": "c1-e-u1",
+        "lessonId": "c1-e-u1-l3",
+        "statement": "In 'Two Little Blackbirds', the two birds are named Peter and Paul.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u1-tf5",
+        "chapterId": "c1-e-u1",
+        "lessonId": "c1-e-u1-l3",
+        "statement": "The rhyme says 'Three little blackbirds sitting on a tree'.",
+        "isTrue": false,
+        "answer": "False (It says 'Two little blackbirds sitting on a wall'.)",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u2-tf1",
+        "chapterId": "c1-e-u2",
+        "lessonId": "c1-e-u2-l1",
+        "statement": "The English alphabet has 26 letters from A to Z.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u2-tf2",
+        "chapterId": "c1-e-u2",
+        "lessonId": "c1-e-u2-l2",
+        "statement": "In Lesson 8 'Counting Cats', there are brown, white, black and red cats.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u2-tf3",
+        "chapterId": "c1-e-u2",
+        "lessonId": "c1-e-u2-l3",
+        "statement": "The word 'kite' begins with the letter 'L'.",
+        "isTrue": false,
+        "answer": "False (Kite begins with 'k', and 'lotus' and 'leaf' begin with 'l'.)",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u2-tf4",
+        "chapterId": "c1-e-u2",
+        "lessonId": "c1-e-u2-l3",
+        "statement": "In Lesson 15, the rhyme counts from one to ten after catching a fish alive.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u2-tf5",
+        "chapterId": "c1-e-u2",
+        "lessonId": "c1-e-u2-l4",
+        "statement": "'quilt' and 'queen' are words for the letter 'r'.",
+        "isTrue": false,
+        "answer": "False (quilt and queen start with 'q'; 'ruler' and 'rat' start with 'r'.)",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u3-tf1",
+        "chapterId": "c1-e-u3",
+        "lessonId": "c1-e-u3-l1",
+        "statement": "'Come in, please' and 'Stand up, please' are classroom instructions in Unit 3.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u3-tf2",
+        "chapterId": "c1-e-u3",
+        "lessonId": "c1-e-u3-l2",
+        "statement": "'Open your bag' means close your textbook.",
+        "isTrue": false,
+        "answer": "False (Open your bag means open your school bag; Open your book means open the book.)",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u3-tf3",
+        "chapterId": "c1-e-u3",
+        "lessonId": "c1-e-u3-l2",
+        "statement": "In the Simon says game, students act even if 'Simon says' is missing.",
+        "isTrue": false,
+        "answer": "False (Students only do the action when the order begins with 'Simon says'.)",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u3-tf4",
+        "chapterId": "c1-e-u3",
+        "lessonId": "c1-e-u3-l3",
+        "statement": "'Look at the board' asks students to look at the classroom board.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u3-tf5",
+        "chapterId": "c1-e-u3",
+        "lessonId": "c1-e-u3-l3",
+        "statement": "Head, eyes, ears, knees and toes are parts of the body.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u4-tf1",
+        "chapterId": "c1-e-u4",
+        "lessonId": "c1-e-u4-l1",
+        "statement": "In Lesson 1, Nue Ching and Nafis ask each other's names politely.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u4-tf2",
+        "chapterId": "c1-e-u4",
+        "lessonId": "c1-e-u4-l1",
+        "statement": "A zebra crossing and a bus are shown in 'In the Village'.",
+        "isTrue": false,
+        "answer": "False (A zebra crossing and a bus are shown in Lesson 3 'In the City'.)",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u4-tf3",
+        "chapterId": "c1-e-u4",
+        "lessonId": "c1-e-u4-l2",
+        "statement": "A cow and a hen are shown in Lesson 3 'In the City'.",
+        "isTrue": false,
+        "answer": "False (A cow and a hen are shown in 'At Village Home', while cars, buses and a footpath are in 'In the City'.)",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u4-tf4",
+        "chapterId": "c1-e-u4",
+        "lessonId": "c1-e-u4-l2",
+        "statement": "In Lesson 4 'At Village Home', we see a mat, a cow and domestic birds.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u4-tf5",
+        "chapterId": "c1-e-u4",
+        "lessonId": "c1-e-u4-l3",
+        "statement": "A blackboard, a table, a book and a clock can be seen in the classroom.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u5-tf1",
+        "chapterId": "c1-e-u5",
+        "lessonId": "c1-e-u5-l1",
+        "statement": "The cat says 'Meow, meow, meow' in 'Animal Sounds'.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u5-tf2",
+        "chapterId": "c1-e-u5",
+        "lessonId": "c1-e-u5-l1",
+        "statement": "The mouse says 'Woof, woof, woof'.",
+        "isTrue": false,
+        "answer": "False (The mouse says 'Squeak, squeak, squeak', while the dog says 'Woof, woof, woof'.)",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u5-tf3",
+        "chapterId": "c1-e-u5",
+        "lessonId": "c1-e-u5-l2",
+        "statement": "Sister Parrot lives in a nest.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u5-tf4",
+        "chapterId": "c1-e-u5",
+        "lessonId": "c1-e-u5-l2",
+        "statement": "Brother Lion lives in a web.",
+        "isTrue": false,
+        "answer": "False (Brother Lion lives in a den, and Baby Spider lives in its web.)",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u5-tf5",
+        "chapterId": "c1-e-u5",
+        "lessonId": "c1-e-u5-l3",
+        "statement": "A family tree in Lesson 3 shows Grandmother, Grandfather, Mother, Father, Sister and Brother.",
+        "isTrue": true,
+        "answer": "True",
         "marks": 1
       }
     ],
     "matching": [
       {
-        "id": "c1e-mt1",
+        "id": "c1e-u1-mat1",
+        "chapterId": "c1-e-u1",
+        "lessonId": "c1-e-u1-l2",
+        "left": [
+          "(a) Good morning",
+          "(b) How are you?",
+          "(c) Goodbye",
+          "(d) Sitting on a wall",
+          "(e) Fly away"
+        ],
+        "right": [
+          "(i) When leaving",
+          "(ii) Peter and Paul",
+          "(iii) Morning greeting",
+          "(iv) I am fine, thank you",
+          "(v) Two little blackbirds"
+        ],
+        "marks": 5,
+        "answers": [
+          "(a) Good morning — (iii) Morning greeting",
+          "(b) How are you? — (iv) I am fine, thank you",
+          "(c) Goodbye — (i) When leaving",
+          "(d) Sitting on a wall — (v) Two little blackbirds",
+          "(e) Fly away — (ii) Peter and Paul"
+        ]
+      },
+      {
+        "id": "c1e-u1-mat2",
+        "chapterId": "c1-e-u1",
+        "lessonId": "c1-e-u1-l3",
+        "left": [
+          "(a) Teacher says",
+          "(b) Students say",
+          "(c) Fine, thank you",
+          "(d) Ranu and Robi",
+          "(e) Peter"
+        ],
+        "right": [
+          "(i) And you?",
+          "(ii) First blackbird",
+          "(iii) Good morning, students",
+          "(iv) Good morning, teacher",
+          "(v) Bye, bye"
+        ],
+        "marks": 5,
+        "answers": [
+          "(a) Teacher says — (iii) Good morning, students",
+          "(b) Students say — (iv) Good morning, teacher",
+          "(c) Fine, thank you — (i) And you?",
+          "(d) Ranu and Robi — (v) Bye, bye",
+          "(e) Peter — (ii) First blackbird"
+        ]
+      },
+      {
+        "id": "c1e-u2-mat1",
         "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u2-l7",
+        "lessonId": "c1-e-u2-l1",
         "left": [
           "(a) A",
           "(b) B",
@@ -10583,828 +10972,1126 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
           "(e) E"
         ],
         "right": [
-          "(1) c",
-          "(2) e",
-          "(3) a",
-          "(4) b",
-          "(5) d"
+          "(i) c (cat)",
+          "(ii) e (eagle)",
+          "(iii) a (apple)",
+          "(iv) b (ball)",
+          "(v) d (duck)"
         ],
         "marks": 5,
         "answers": [
-          "(a) A — (3) a",
-          "(b) B — (4) b",
-          "(c) C — (1) c",
-          "(d) D — (5) d",
-          "(e) E — (2) e"
+          "(a) A — (iii) a (apple)",
+          "(b) B — (iv) b (ball)",
+          "(c) C — (i) c (cat)",
+          "(d) D — (v) d (duck)",
+          "(e) E — (ii) e (eagle)"
         ]
       },
       {
-        "id": "c1e-mt2",
+        "id": "c1e-u2-mat2",
         "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u2-l7",
+        "lessonId": "c1-e-u2-l4",
         "left": [
-          "(a) F",
-          "(b) G",
-          "(c) H",
-          "(d) I",
-          "(e) J"
+          "(a) K",
+          "(b) M",
+          "(c) Q",
+          "(d) T",
+          "(e) Z"
         ],
         "right": [
-          "(1) g",
-          "(2) i",
-          "(3) j",
-          "(4) f",
-          "(5) h"
+          "(i) queen",
+          "(ii) zebra",
+          "(iii) kite",
+          "(iv) mango",
+          "(v) turtle"
         ],
         "marks": 5,
         "answers": [
-          "(a) F — (4) f",
-          "(b) G — (1) g",
-          "(c) H — (5) h",
-          "(d) I — (2) i",
-          "(e) J — (3) j"
+          "(a) K — (iii) kite",
+          "(b) M — (iv) mango",
+          "(c) Q — (i) queen",
+          "(d) T — (v) turtle",
+          "(e) Z — (ii) zebra"
         ]
       },
       {
-        "id": "c1e-mt3",
-        "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u2-l7",
-        "left": [
-          "(a) M",
-          "(b) N",
-          "(c) O",
-          "(d) P",
-          "(e) Q"
-        ],
-        "right": [
-          "(1) o",
-          "(2) q",
-          "(3) m",
-          "(4) n",
-          "(5) p"
-        ],
-        "marks": 5,
-        "answers": [
-          "(a) M — (3) m",
-          "(b) N — (4) n",
-          "(c) O — (1) o",
-          "(d) P — (5) p",
-          "(e) Q — (2) q"
-        ]
-      },
-      {
-        "id": "c1e-mt4",
-        "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u2-l7",
-        "left": [
-          "(a) R",
-          "(b) S",
-          "(c) T",
-          "(d) U",
-          "(e) V"
-        ],
-        "right": [
-          "(1) s",
-          "(2) u",
-          "(3) v",
-          "(4) r",
-          "(5) t"
-        ],
-        "marks": 5,
-        "answers": [
-          "(a) R — (4) r",
-          "(b) S — (1) s",
-          "(c) T — (5) t",
-          "(d) U — (2) u",
-          "(e) V — (3) v"
-        ]
-      },
-      {
-        "id": "c1e-mt5",
-        "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u2-l1",
-        "left": [
-          "(ক) Apple",
-          "(খ) Ball",
-          "(গ) Cat",
-          "(ঘ) Dog",
-          "(ঙ) Egg"
-        ],
-        "right": [
-          "(i) বিড়াল",
-          "(ii) ডিম",
-          "(iii) আপেল",
-          "(iv) বল",
-          "(v) কুকুর"
-        ],
-        "marks": 5,
-        "answers": [
-          "(ক) Apple — (iii) আপেল",
-          "(খ) Ball — (iv) বল",
-          "(গ) Cat — (i) বিড়াল",
-          "(ঘ) Dog — (v) কুকুর",
-          "(ঙ) Egg — (ii) ডিম"
-        ]
-      },
-      {
-        "id": "c1e-mt6",
-        "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u2-l3",
-        "left": [
-          "(ক) Fish",
-          "(খ) Girl",
-          "(গ) Hut",
-          "(ঘ) Kite",
-          "(ঙ) Lion"
-        ],
-        "right": [
-          "(i) বালিকা",
-          "(ii) ঘুড়ি",
-          "(iii) সিংহ",
-          "(iv) মাছ",
-          "(v) কুঁড়েঘর"
-        ],
-        "marks": 5,
-        "answers": [
-          "(ক) Fish — (iv) মাছ",
-          "(খ) Girl — (i) বালিকা",
-          "(গ) Hut — (v) কুঁড়েঘর",
-          "(ঘ) Kite — (ii) ঘুড়ি",
-          "(ঙ) Lion — (iii) সিংহ"
-        ]
-      },
-      {
-        "id": "c1e-mt7",
-        "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u6-l3",
-        "left": [
-          "(ক) Book",
-          "(খ) Pen",
-          "(গ) Bag",
-          "(ঘ) Pencil",
-          "(ঙ) Desk"
-        ],
-        "right": [
-          "(i) ব্যাগ",
-          "(ii) পড়ার টেবিল",
-          "(iii) বই",
-          "(iv) কলম",
-          "(v) পেন্সিল"
-        ],
-        "marks": 5,
-        "answers": [
-          "(ক) Book — (iii) বই",
-          "(খ) Pen — (iv) কলম",
-          "(গ) Bag — (i) ব্যাগ",
-          "(ঘ) Pencil — (v) পেন্সিল",
-          "(ঙ) Desk — (ii) পড়ার টেবিল"
-        ]
-      },
-      {
-        "id": "c1e-mt8",
+        "id": "c1e-u3-mat1",
         "chapterId": "c1-e-u3",
         "lessonId": "c1-e-u3-l1",
         "left": [
-          "(a) 1",
-          "(b) 2",
-          "(c) 3",
-          "(d) 4",
-          "(e) 5"
+          "(a) Stand",
+          "(b) Sit",
+          "(c) Open",
+          "(d) Look at",
+          "(e) Go to"
         ],
         "right": [
-          "(1) Two",
-          "(2) Four",
-          "(3) Five",
-          "(4) One",
-          "(5) Three"
+          "(i) your book, please",
+          "(ii) your seat",
+          "(iii) up, please",
+          "(iv) down, please",
+          "(v) the board"
         ],
         "marks": 5,
         "answers": [
-          "(a) 1 — (4) One",
-          "(b) 2 — (1) Two",
-          "(c) 3 — (5) Three",
-          "(d) 4 — (2) Four",
-          "(e) 5 — (3) Five"
+          "(a) Stand — (iii) up, please",
+          "(b) Sit — (iv) down, please",
+          "(c) Open — (i) your book, please",
+          "(d) Look at — (v) the board",
+          "(e) Go to — (ii) your seat"
         ]
       },
       {
-        "id": "c1e-mt9",
+        "id": "c1e-u3-mat2",
         "chapterId": "c1-e-u3",
-        "lessonId": "c1-e-u3-l2",
+        "lessonId": "c1-e-u3-l3",
         "left": [
-          "(a) 6",
-          "(b) 7",
-          "(c) 8",
-          "(d) 9",
-          "(e) 10"
+          "(a) Head",
+          "(b) Eye",
+          "(c) Ear",
+          "(d) Hand",
+          "(e) Knee"
         ],
         "right": [
-          "(1) Eight",
-          "(2) Ten",
-          "(3) Six",
-          "(4) Seven",
-          "(5) Nine"
+          "(i) কান",
+          "(ii) হাঁটু",
+          "(iii) মাথা",
+          "(iv) চোখ",
+          "(v) হাত"
         ],
         "marks": 5,
         "answers": [
-          "(a) 6 — (3) Six",
-          "(b) 7 — (4) Seven",
-          "(c) 8 — (1) Eight",
-          "(d) 9 — (5) Nine",
-          "(e) 10 — (2) Ten"
+          "(a) Head — (iii) মাথা",
+          "(b) Eye — (iv) চোখ",
+          "(c) Ear — (i) কান",
+          "(d) Hand — (v) হাত",
+          "(e) Knee — (ii) হাঁটু"
         ]
       },
       {
-        "id": "c1e-mt10",
-        "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u6-l1",
+        "id": "c1e-u4-mat1",
+        "chapterId": "c1-e-u4",
+        "lessonId": "c1-e-u4-l1",
         "left": [
-          "(a) Red",
-          "(b) Green",
-          "(c) Yellow",
-          "(d) Blue",
-          "(e) White"
+          "(a) What's your name?",
+          "(b) In the Village",
+          "(c) In the City",
+          "(d) At Village Home",
+          "(e) In the Classroom"
         ],
         "right": [
-          "(1) Leaf",
-          "(2) Sky",
-          "(3) Cloud",
-          "(4) Rose",
-          "(5) Sun"
+          "(i) A zebra crossing and a bus",
+          "(ii) A blackboard and a desk",
+          "(iii) Hi! I'm Rita",
+          "(iv) A river and a boat",
+          "(v) A mat and a cow"
         ],
         "marks": 5,
         "answers": [
-          "(a) Red — (4) Rose",
-          "(b) Green — (1) Leaf",
-          "(c) Yellow — (5) Sun",
-          "(d) Blue — (2) Sky",
-          "(e) White — (3) Cloud"
+          "(a) What's your name? — (iii) Hi! I'm Rita",
+          "(b) In the Village — (iv) A river and a boat",
+          "(c) In the City — (i) A zebra crossing and a bus",
+          "(d) At Village Home — (v) A mat and a cow",
+          "(e) In the Classroom — (ii) A blackboard and a desk"
+        ]
+      },
+      {
+        "id": "c1e-u4-mat2",
+        "chapterId": "c1-e-u4",
+        "lessonId": "c1-e-u4-l3",
+        "left": [
+          "(a) river",
+          "(b) boat",
+          "(c) footpath",
+          "(d) clock",
+          "(e) table"
+        ],
+        "right": [
+          "(i) পায়ে হাঁটার পথ",
+          "(ii) টেবিল",
+          "(iii) নদী",
+          "(iv) নৌকা",
+          "(v) ঘড়ি"
+        ],
+        "marks": 5,
+        "answers": [
+          "(a) river — (iii) নদী",
+          "(b) boat — (iv) নৌকা",
+          "(c) footpath — (i) পায়ে হাঁটার পথ",
+          "(d) clock — (v) ঘড়ি",
+          "(e) table — (ii) টেবিল"
+        ]
+      },
+      {
+        "id": "c1e-u5-mat1",
+        "chapterId": "c1-e-u5",
+        "lessonId": "c1-e-u5-l1",
+        "left": [
+          "(a) Dog",
+          "(b) Cat",
+          "(c) Duck",
+          "(d) Hen",
+          "(e) Mouse"
+        ],
+        "right": [
+          "(i) Quack, quack",
+          "(ii) Squeak, squeak",
+          "(iii) Woof, woof",
+          "(iv) Meow, meow",
+          "(v) Cluck, cluck"
+        ],
+        "marks": 5,
+        "answers": [
+          "(a) Dog — (iii) Woof, woof",
+          "(b) Cat — (iv) Meow, meow",
+          "(c) Duck — (i) Quack, quack",
+          "(d) Hen — (v) Cluck, cluck",
+          "(e) Mouse — (ii) Squeak, squeak"
+        ]
+      },
+      {
+        "id": "c1e-u5-mat2",
+        "chapterId": "c1-e-u5",
+        "lessonId": "c1-e-u5-l2",
+        "left": [
+          "(a) Father Rabbit",
+          "(b) Mummy Cow",
+          "(c) Brother Lion",
+          "(d) Sister Parrot",
+          "(e) Baby Spider"
+        ],
+        "right": [
+          "(i) Den",
+          "(ii) Web",
+          "(iii) Burrow",
+          "(iv) Cowshed",
+          "(v) Nest"
+        ],
+        "marks": 5,
+        "answers": [
+          "(a) Father Rabbit — (iii) Burrow",
+          "(b) Mummy Cow — (iv) Cowshed",
+          "(c) Brother Lion — (i) Den",
+          "(d) Sister Parrot — (v) Nest",
+          "(e) Baby Spider — (ii) Web"
         ]
       }
     ],
     "wordMeaning": [
       {
-        "id": "c1e-w1",
+        "id": "c1e-u1-w1",
+        "chapterId": "c1-e-u1",
+        "lessonId": "c1-e-u1-l1",
+        "word": "Good morning",
+        "meaning": "শুভ সকাল",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u1-w2",
+        "chapterId": "c1-e-u1",
+        "lessonId": "c1-e-u1-l1",
+        "word": "Teacher",
+        "meaning": "শিক্ষক / শিক্ষিকা",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u1-w3",
+        "chapterId": "c1-e-u1",
+        "lessonId": "c1-e-u1-l2",
+        "word": "Fine",
+        "meaning": "ভালো",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u1-w4",
+        "chapterId": "c1-e-u1",
+        "lessonId": "c1-e-u1-l2",
+        "word": "Thank you",
+        "meaning": "ধন্যবাদ",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u1-w5",
+        "chapterId": "c1-e-u1",
+        "lessonId": "c1-e-u1-l3",
+        "word": "Goodbye",
+        "meaning": "বিদায়",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u1-w6",
+        "chapterId": "c1-e-u1",
+        "lessonId": "c1-e-u1-l3",
+        "word": "Wall",
+        "meaning": "দেয়াল",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u2-w1",
         "chapterId": "c1-e-u2",
         "lessonId": "c1-e-u2-l1",
-        "word": "Apple",
-        "meaning": "আপেল",
-        "marks": 2
+        "word": "Ant",
+        "meaning": "পিঁপড়া",
+        "marks": 1
       },
       {
-        "id": "c1e-w2",
-        "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u2-l1",
-        "word": "Ball",
-        "meaning": "বল",
-        "marks": 2
-      },
-      {
-        "id": "c1e-w3",
-        "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u2-l1",
-        "word": "Cat",
-        "meaning": "বিড়াল",
-        "marks": 2
-      },
-      {
-        "id": "c1e-w4",
-        "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u2-l1",
-        "word": "Dog",
-        "meaning": "কুকুর",
-        "marks": 2
-      },
-      {
-        "id": "c1e-w5",
+        "id": "c1e-u2-w2",
         "chapterId": "c1-e-u2",
         "lessonId": "c1-e-u2-l2",
-        "word": "Egg",
-        "meaning": "ডিম",
-        "marks": 2
+        "word": "Eagle",
+        "meaning": "ঈগল পাখি",
+        "marks": 1
       },
       {
-        "id": "c1e-w6",
+        "id": "c1e-u2-w3",
         "chapterId": "c1-e-u2",
         "lessonId": "c1-e-u2-l2",
-        "word": "Fish",
-        "meaning": "মাছ",
-        "marks": 2
+        "word": "Goat",
+        "meaning": "ছাগল",
+        "marks": 1
       },
       {
-        "id": "c1e-w7",
-        "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u2-l2",
-        "word": "Girl",
-        "meaning": "বালিকা / মেয়ে",
-        "marks": 2
-      },
-      {
-        "id": "c1e-w8",
-        "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u2-l2",
-        "word": "Hut",
-        "meaning": "কুঁড়েঘর",
-        "marks": 2
-      },
-      {
-        "id": "c1e-w9",
+        "id": "c1e-u2-w4",
         "chapterId": "c1-e-u2",
         "lessonId": "c1-e-u2-l3",
-        "word": "Jug",
-        "meaning": "জগ",
-        "marks": 2
+        "word": "Kingfisher",
+        "meaning": "মাছরাঙা",
+        "marks": 1
       },
       {
-        "id": "c1e-w10",
-        "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u2-l3",
-        "word": "Kite",
-        "meaning": "ঘুড়ি",
-        "marks": 2
-      },
-      {
-        "id": "c1e-w11",
-        "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u2-l3",
-        "word": "Lion",
-        "meaning": "সিংহ",
-        "marks": 2
-      },
-      {
-        "id": "c1e-w12",
+        "id": "c1e-u2-w5",
         "chapterId": "c1-e-u2",
         "lessonId": "c1-e-u2-l4",
-        "word": "Mango",
-        "meaning": "আম",
-        "marks": 2
+        "word": "Quilt",
+        "meaning": "লেপ / কাঁথা",
+        "marks": 1
       },
       {
-        "id": "c1e-w13",
+        "id": "c1e-u2-w6",
         "chapterId": "c1-e-u2",
         "lessonId": "c1-e-u2-l4",
-        "word": "Net",
-        "meaning": "জাল",
-        "marks": 2
-      },
-      {
-        "id": "c1e-w14",
-        "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u2-l4",
-        "word": "Orange",
-        "meaning": "কমলা",
-        "marks": 2
-      },
-      {
-        "id": "c1e-w15",
-        "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u2-l4",
-        "word": "Pen",
-        "meaning": "কলম",
-        "marks": 2
-      },
-      {
-        "id": "c1e-w16",
-        "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u2-l5",
-        "word": "Rose",
-        "meaning": "গোলাপ",
-        "marks": 2
-      },
-      {
-        "id": "c1e-w17",
-        "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u2-l5",
-        "word": "Sun",
-        "meaning": "সূর্য",
-        "marks": 2
-      },
-      {
-        "id": "c1e-w18",
-        "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u2-l6",
         "word": "Umbrella",
         "meaning": "ছাতা",
-        "marks": 2
+        "marks": 1
       },
       {
-        "id": "c1e-w19",
-        "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u6-l2",
-        "word": "Cow",
-        "meaning": "গরু",
-        "marks": 2
+        "id": "c1e-u3-w1",
+        "chapterId": "c1-e-u3",
+        "lessonId": "c1-e-u3-l1",
+        "word": "Stand up",
+        "meaning": "দাঁড়াও",
+        "marks": 1
       },
       {
-        "id": "c1e-w20",
-        "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u6-l3",
-        "word": "Book",
-        "meaning": "বই",
-        "marks": 2
+        "id": "c1e-u3-w2",
+        "chapterId": "c1-e-u3",
+        "lessonId": "c1-e-u3-l1",
+        "word": "Sit down",
+        "meaning": "বসো",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u3-w3",
+        "chapterId": "c1-e-u3",
+        "lessonId": "c1-e-u3-l2",
+        "word": "Open",
+        "meaning": "খোলা",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u3-w4",
+        "chapterId": "c1-e-u3",
+        "lessonId": "c1-e-u3-l2",
+        "word": "Door",
+        "meaning": "দরজা",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u3-w5",
+        "chapterId": "c1-e-u3",
+        "lessonId": "c1-e-u3-l3",
+        "word": "Head",
+        "meaning": "মাথা",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u3-w6",
+        "chapterId": "c1-e-u3",
+        "lessonId": "c1-e-u3-l3",
+        "word": "Finger",
+        "meaning": "আঙুল",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u4-w1",
+        "chapterId": "c1-e-u4",
+        "lessonId": "c1-e-u4-l1",
+        "word": "Village",
+        "meaning": "গ্রাম",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u4-w2",
+        "chapterId": "c1-e-u4",
+        "lessonId": "c1-e-u4-l1",
+        "word": "River",
+        "meaning": "নদী",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u4-w3",
+        "chapterId": "c1-e-u4",
+        "lessonId": "c1-e-u4-l2",
+        "word": "City",
+        "meaning": "শহর",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u4-w4",
+        "chapterId": "c1-e-u4",
+        "lessonId": "c1-e-u4-l2",
+        "word": "Mat",
+        "meaning": "মাদুর / পাটি",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u4-w5",
+        "chapterId": "c1-e-u4",
+        "lessonId": "c1-e-u4-l3",
+        "word": "Clock",
+        "meaning": "ঘড়ি",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u4-w6",
+        "chapterId": "c1-e-u4",
+        "lessonId": "c1-e-u4-l3",
+        "word": "Classroom",
+        "meaning": "শ্রেণিকক্ষ",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u5-w1",
+        "chapterId": "c1-e-u5",
+        "lessonId": "c1-e-u5-l1",
+        "word": "Mouse",
+        "meaning": "ইঁদুর",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u5-w2",
+        "chapterId": "c1-e-u5",
+        "lessonId": "c1-e-u5-l2",
+        "word": "Burrow",
+        "meaning": "খরগোশের গর্ত",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u5-w3",
+        "chapterId": "c1-e-u5",
+        "lessonId": "c1-e-u5-l2",
+        "word": "Den",
+        "meaning": "সিংহের গুহা",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u5-w4",
+        "chapterId": "c1-e-u5",
+        "lessonId": "c1-e-u5-l2",
+        "word": "Web",
+        "meaning": "মাকড়সার জাল",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u5-w5",
+        "chapterId": "c1-e-u5",
+        "lessonId": "c1-e-u5-l3",
+        "word": "Grandmother",
+        "meaning": "দাদি / নানি",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u5-w6",
+        "chapterId": "c1-e-u5",
+        "lessonId": "c1-e-u5-l3",
+        "word": "Brother",
+        "meaning": "ভাই",
+        "marks": 1
       }
     ],
     "shortQuestions": [
       {
-        "id": "c1e-s1",
+        "id": "c1e-u1-s1",
+        "chapterId": "c1-e-u1",
+        "lessonId": "c1-e-u1-l1",
+        "question": "What do we say to our teacher in the morning?",
+        "answer": "Good morning, teacher.",
+        "marks": 2
+      },
+      {
+        "id": "c1e-u1-s2",
         "chapterId": "c1-e-u1",
         "lessonId": "c1-e-u1-l2",
-        "question": "What is your name? [Ans: My name is ....................]",
-        "answer": "My name is [Student Name].",
+        "question": "Write a reply to 'How are you?'",
+        "answer": "I am fine, thank you. And you?",
         "marks": 2
       },
       {
-        "id": "c1e-s2",
-        "chapterId": "c1-e-u4",
-        "lessonId": "c1-e-u7-l2",
-        "question": "What class are you in? [Ans: I am in class ....................]",
-        "answer": "I am in class 1.",
+        "id": "c1e-u1-s3",
+        "chapterId": "c1-e-u1",
+        "lessonId": "c1-e-u1-l2",
+        "question": "Name four students from Unit 1 Lessons 2–3.",
+        "answer": "Tuly, Rafi, Raju and Sheela.",
         "marks": 2
       },
       {
-        "id": "c1e-s3",
-        "chapterId": "c1-e-u4",
-        "lessonId": "c1-e-u7-l3",
-        "question": "How old are you? [Ans: I am .................... years old.]",
-        "answer": "I am 6 years old.",
+        "id": "c1e-u1-s4",
+        "chapterId": "c1-e-u1",
+        "lessonId": "c1-e-u1-l3",
+        "question": "What do you say to your friends when going home from school?",
+        "answer": "Goodbye / Bye.",
         "marks": 2
       },
       {
-        "id": "c1e-s4",
-        "chapterId": "c1-e-u4",
-        "lessonId": "c1-e-u7-l1",
-        "question": "How are you? [Ans: I am ...................., thank you.]",
-        "answer": "I am fine, thank you.",
+        "id": "c1e-u1-s5",
+        "chapterId": "c1-e-u1",
+        "lessonId": "c1-e-u1-l3",
+        "question": "Where were the two little blackbirds sitting in Lesson 6?",
+        "answer": "On a wall.",
         "marks": 2
       },
       {
-        "id": "c1e-s5",
-        "chapterId": "c1-e-u3",
-        "lessonId": "c1-e-u3-l1",
-        "question": "Write the number in words: 1 = ...................., 2 = ....................",
-        "answer": "1 = One, 2 = Two",
+        "id": "c1e-u1-s6",
+        "chapterId": "c1-e-u1",
+        "lessonId": "c1-e-u1-l3",
+        "question": "What are the names of the two little blackbirds?",
+        "answer": "Peter and Paul.",
         "marks": 2
       },
       {
-        "id": "c1e-s6",
-        "chapterId": "c1-e-u3",
-        "lessonId": "c1-e-u3-l1",
-        "question": "Write the number in words: 3 = ...................., 4 = ....................",
-        "answer": "3 = Three, 4 = Four",
-        "marks": 2
-      },
-      {
-        "id": "c1e-s7",
-        "chapterId": "c1-e-u3",
-        "lessonId": "c1-e-u3-l1",
-        "question": "Write the number in words: 5 = ....................",
-        "answer": "5 = Five",
-        "marks": 2
-      },
-      {
-        "id": "c1e-s8",
+        "id": "c1e-u2-s1",
         "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u6-l1",
-        "question": "Write the names of two colours in English. [Ans: .................... and ....................]",
-        "answer": "Red and Blue (or Green, Yellow)",
+        "lessonId": "c1-e-u2-l1",
+        "question": "Write two words starting with 'a' and two starting with 'b' (Lesson 2).",
+        "answer": "ant, apple; bat, ball.",
         "marks": 2
       },
       {
-        "id": "c1e-s9",
+        "id": "c1e-u2-s2",
         "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u6-l2",
-        "question": "Name two domestic animals in English. [Ans: .................... and ....................]",
-        "answer": "Cow and Cat (or Dog, Goat)",
+        "lessonId": "c1-e-u2-l1",
+        "question": "In 'Two Little Hands', what do hands and legs do?",
+        "answer": "Two little hands clap, clap, clap and two little legs go tap, tap, tap.",
         "marks": 2
       },
       {
-        "id": "c1e-s10",
+        "id": "c1e-u2-s3",
         "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u6-l3",
-        "question": "Name two things you bring in your school bag. [Ans: .................... and ....................]",
-        "answer": "Book and Pen (or Pencil, Ruler)",
+        "lessonId": "c1-e-u2-l2",
+        "question": "Name the four words taught with 'e' and 'f' in Lesson 6.",
+        "answer": "egg, eagle, fish, frog.",
         "marks": 2
       },
       {
-        "id": "c1e-s11",
+        "id": "c1e-u2-s4",
         "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u2-l7",
-        "question": "Write small letters for given capital letters: A ➔ [ _ ], B ➔ [ _ ], D ➔ [ _ ]",
-        "answer": "A ➔ a, B ➔ b, D ➔ d",
+        "lessonId": "c1-e-u2-l2",
+        "question": "Write the numbers 1 to 5 in words.",
+        "answer": "One, two, three, four, five.",
         "marks": 2
       },
       {
-        "id": "c1e-s12",
+        "id": "c1e-u2-s5",
         "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u2-l7",
-        "question": "Write capital letters for given small letters: m ➔ [ _ ], p ➔ [ _ ], t ➔ [ _ ]",
-        "answer": "m ➔ M, p ➔ P, t ➔ T",
+        "lessonId": "c1-e-u2-l3",
+        "question": "Name two words starting with 'm' and two with 'n' in Lesson 14.",
+        "answer": "moon, mango; net, nest.",
+        "marks": 2
+      },
+      {
+        "id": "c1e-u2-s6",
+        "chapterId": "c1-e-u2",
+        "lessonId": "c1-e-u2-l4",
+        "question": "Write three words from Lessons 19–20 starting with u, y and z.",
+        "answer": "umbrella, yoke, zebra.",
         "marks": 2
       },
       {
         "id": "c1e-u3-s1",
         "chapterId": "c1-e-u3",
         "lessonId": "c1-e-u3-l1",
-        "question": "Write two classroom instructions.",
-        "answer": "1. Stand up, please. 2. Open your book.",
+        "question": "Write any two classroom instructions from Lesson 1.",
+        "answer": "Sit down, please. / Stand up, please.",
+        "marks": 2
+      },
+      {
+        "id": "c1e-u3-s2",
+        "chapterId": "c1-e-u3",
+        "lessonId": "c1-e-u3-l1",
+        "question": "What polite word do we add at the end of an instruction?",
+        "answer": "please",
+        "marks": 2
+      },
+      {
+        "id": "c1e-u3-s3",
+        "chapterId": "c1-e-u3",
+        "lessonId": "c1-e-u3-l2",
+        "question": "Write two instructions using 'Open' from Lesson 2.",
+        "answer": "Open your book, please. / Open your bag, please.",
+        "marks": 2
+      },
+      {
+        "id": "c1e-u3-s4",
+        "chapterId": "c1-e-u3",
+        "lessonId": "c1-e-u3-l2",
+        "question": "When should you obey an order in the 'Simon says' game?",
+        "answer": "Only when the instruction starts with 'Simon says'.",
+        "marks": 2
+      },
+      {
+        "id": "c1e-u3-s5",
+        "chapterId": "c1-e-u3",
+        "lessonId": "c1-e-u3-l3",
+        "question": "What does the teacher say about the blackboard and picture in Lesson 3?",
+        "answer": "Look at the board. / Look at the picture.",
+        "marks": 2
+      },
+      {
+        "id": "c1e-u3-s6",
+        "chapterId": "c1-e-u3",
+        "lessonId": "c1-e-u3-l3",
+        "question": "Write the names of any four body parts from Unit 3 Lesson 3.",
+        "answer": "head, eyes, ears, nose (or shoulders, knees, toes).",
         "marks": 2
       },
       {
         "id": "c1e-u4-s1",
         "chapterId": "c1-e-u4",
         "lessonId": "c1-e-u4-l1",
-        "question": "How do you introduce yourself in one sentence?",
-        "answer": "Hello! My name is [Name] and I read in Class 1.",
+        "question": "How do you introduce yourself and ask a friend's name?",
+        "answer": "Hi! I'm [Name]. What's your name?",
+        "marks": 2
+      },
+      {
+        "id": "c1e-u4-s2",
+        "chapterId": "c1-e-u4",
+        "lessonId": "c1-e-u4-l1",
+        "question": "Name three things you see in 'In the Village' (Lesson 2).",
+        "answer": "A river, a boat and a bridge.",
+        "marks": 2
+      },
+      {
+        "id": "c1e-u4-s3",
+        "chapterId": "c1-e-u4",
+        "lessonId": "c1-e-u4-l2",
+        "question": "Name three things you see in 'In the City' (Lesson 3).",
+        "answer": "A zebra crossing, a footpath and a bus.",
+        "marks": 2
+      },
+      {
+        "id": "c1e-u4-s4",
+        "chapterId": "c1-e-u4",
+        "lessonId": "c1-e-u4-l2",
+        "question": "Write the names of three animals or things seen 'At Village Home'.",
+        "answer": "A mat, a cow and a goat (or a hen).",
+        "marks": 2
+      },
+      {
+        "id": "c1e-u4-s5",
+        "chapterId": "c1-e-u4",
+        "lessonId": "c1-e-u4-l3",
+        "question": "Name four things inside the classroom shown in Lesson 5.",
+        "answer": "A table, a chair, a book and a pen.",
+        "marks": 2
+      },
+      {
+        "id": "c1e-u4-s6",
+        "chapterId": "c1-e-u4",
+        "lessonId": "c1-e-u4-l3",
+        "question": "What do students answer when shown a flashcard with 'What's this?'",
+        "answer": "They say its name, such as 'a book' or 'a boat'.",
         "marks": 2
       },
       {
         "id": "c1e-u5-s1",
         "chapterId": "c1-e-u5",
         "lessonId": "c1-e-u5-l1",
-        "question": "What sound does a cow make and what sound does a duck make?",
-        "answer": "A cow says 'moo', and a duck says 'quack'.",
+        "question": "Which two animals say 'Meow' and 'Woof'?",
+        "answer": "The cat says 'Meow' and the dog says 'Woof'.",
         "marks": 2
       },
       {
-        "id": "c1e-tp-s1",
+        "id": "c1e-u5-s2",
         "chapterId": "c1-e-u5",
         "lessonId": "c1-e-u5-l1",
-        "question": "Write the names of four members of a family tree from Unit 5.",
-        "answer": "Father, Mother, Brother, Sister (and Grandmother, Grandfather).",
+        "question": "What sounds do a duck and a cow make?",
+        "answer": "The duck says 'quack' and the cow says 'moo'.",
+        "marks": 2
+      },
+      {
+        "id": "c1e-u5-s3",
+        "chapterId": "c1-e-u5",
+        "lessonId": "c1-e-u5-l1",
+        "question": "What sound does a mouse make in 'Animal Sounds'?",
+        "answer": "Squeak, squeak, squeak.",
+        "marks": 2
+      },
+      {
+        "id": "c1e-u5-s4",
+        "chapterId": "c1-e-u5",
+        "lessonId": "c1-e-u5-l2",
+        "question": "Where do Father Rabbit and Mummy Cow live?",
+        "answer": "Father Rabbit lives in a burrow and Mummy Cow lives in a cowshed.",
+        "marks": 2
+      },
+      {
+        "id": "c1e-u5-s5",
+        "chapterId": "c1-e-u5",
+        "lessonId": "c1-e-u5-l2",
+        "question": "Where do Brother Lion, Sister Parrot and Baby Spider live?",
+        "answer": "Brother Lion in a den, Sister Parrot in a nest and Baby Spider in its web.",
+        "marks": 2
+      },
+      {
+        "id": "c1e-u5-s6",
+        "chapterId": "c1-e-u5",
+        "lessonId": "c1-e-u5-l3",
+        "question": "List all six family members shown in 'A Family Tree'.",
+        "answer": "Grandmother, Grandfather, Mother, Father, Sister and Brother.",
         "marks": 2
       }
     ],
     "broadQuestions": [
       {
-        "id": "c1e-b1",
-        "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u2-l7",
-        "question": "Good Handwriting: Copy the capital letters neatly in ruled lines:\nA   B   C   D   E   F   G   H",
-        "answer": "A B C D E F G H (Written neatly in four-line handwriting guidelines)",
-        "marks": 10
-      },
-      {
-        "id": "c1e-b2",
-        "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u2-l7",
-        "question": "Good Handwriting: Copy the small letters neatly in ruled lines:\na   b   c   d   e   f   g   h",
-        "answer": "a b c d e f g h (Written neatly in four-line handwriting guidelines)",
-        "marks": 10
-      },
-      {
-        "id": "c1e-b3",
+        "id": "c1e-u1-b1",
         "chapterId": "c1-e-u1",
         "lessonId": "c1-e-u1-l1",
-        "question": "Copy the sentence neatly on the ruled lines:\n\"Good morning, teacher. I love my school.\"",
-        "answer": "Good morning, teacher. I love my school. (Neat handwriting)",
-        "marks": 10
+        "question": "Write a short 4-line morning dialogue between a teacher and a student.",
+        "answer": "Teacher: Good morning, Rita. How are you?\nRita: Good morning, teacher. I am fine. Thank you. And you?\nTeacher: I am fine too. Thanks.",
+        "marks": 5
       },
       {
-        "id": "c1e-b4",
+        "id": "c1e-u1-b2",
+        "chapterId": "c1-e-u1",
+        "lessonId": "c1-e-u1-l3",
+        "question": "Write the first four lines of 'Two Little Blackbirds' with their names.",
+        "answer": "Two little blackbirds\nSitting on a wall.\nOne called Peter,\nOne called Paul.",
+        "marks": 5
+      },
+      {
+        "id": "c1e-u1-b3",
+        "chapterId": "c1-e-u1",
+        "lessonId": "c1-e-u1-l2",
+        "question": "Write five polite greeting and farewell expressions from Unit 1.",
+        "answer": "1. Good morning. 2. Hello, how are you? 3. I am fine, thank you. 4. Goodbye. 5. Bye bye.",
+        "marks": 5
+      },
+      {
+        "id": "c1e-u2-b1",
+        "chapterId": "c1-e-u2",
+        "lessonId": "c1-e-u2-l4",
+        "question": "Write all 10 capital and small letter pairs from A to J neatly: Aa–Jj.",
+        "answer": "a A, b B, c C, d D, e E, f F, g G, h H, i I, j J.",
+        "marks": 5
+      },
+      {
+        "id": "c1e-u2-b2",
+        "chapterId": "c1-e-u2",
+        "lessonId": "c1-e-u2-l3",
+        "question": "Write numbers 1 to 10 in both figures and words.",
+        "answer": "1 One, 2 Two, 3 Three, 4 Four, 5 Five, 6 Six, 7 Seven, 8 Eight, 9 Nine, 10 Ten.",
+        "marks": 5
+      },
+      {
+        "id": "c1e-u2-b3",
+        "chapterId": "c1-e-u2",
+        "lessonId": "c1-e-u2-l2",
+        "question": "Write one word from Unit 2 for each of the letters a, c, e, k, q, t, u, z.",
+        "answer": "a-apple, c-cat, e-eagle, k-kite, q-queen, t-turtle, u-umbrella, z-zebra.",
+        "marks": 5
+      },
+      {
+        "id": "c1e-u3-b1",
+        "chapterId": "c1-e-u3",
+        "lessonId": "c1-e-u3-l1",
+        "question": "Write five classroom instructions used in Unit 3.",
+        "answer": "1. Sit down, please. 2. Stand up, please. 3. Come in, please. 4. Open your book, please. 5. Look at the board.",
+        "marks": 5
+      },
+      {
+        "id": "c1e-u3-b2",
         "chapterId": "c1-e-u3",
         "lessonId": "c1-e-u3-l3",
-        "question": "Count and write the numbers 1 to 5 in English figures and words:\n1 = One, 2 = Two, 3 = Three, 4 = Four, 5 = Five",
-        "answer": "1 = One, 2 = Two, 3 = Three, 4 = Four, 5 = Five",
-        "marks": 10
+        "question": "Name eight parts of the human body shown in Unit 3 Lesson 3.",
+        "answer": "Head, hair, eye, ear, nose, mouth, hand, knee (and toes).",
+        "marks": 5
+      },
+      {
+        "id": "c1e-u3-b3",
+        "chapterId": "c1-e-u3",
+        "lessonId": "c1-e-u3-l2",
+        "question": "Write a short 4-line 'Simon says' conversation from Lesson 2.",
+        "answer": "Student A: Simon says, stand up.\nStudent B: (Stands up)\nStudent A: Show me your book, please.\nStudent B: (Does not show it because 'Simon says' was not used.)",
+        "marks": 5
+      },
+      {
+        "id": "c1e-u4-b1",
+        "chapterId": "c1-e-u4",
+        "lessonId": "c1-e-u4-l1",
+        "question": "Write 5 things we see in a village from Unit 4 Lesson 2 & 4.",
+        "answer": "A river, a boat, a bridge, a house and a cow (or tree, mat, hen).",
+        "marks": 5
+      },
+      {
+        "id": "c1e-u4-b2",
+        "chapterId": "c1-e-u4",
+        "lessonId": "c1-e-u4-l2",
+        "question": "Write 5 things we see in a city or classroom from Unit 4 Lessons 3 & 5.",
+        "answer": "In the city: zebra crossing, footpath, car, bus. In the classroom: table, book, pen, clock, blackboard.",
+        "marks": 5
+      },
+      {
+        "id": "c1e-u4-b3",
+        "chapterId": "c1-e-u4",
+        "lessonId": "c1-e-u4-l1",
+        "question": "Write a short self-introduction dialogue of 3 sentences using Unit 4 Lesson 1.",
+        "answer": "Student 1: Hi! I'm Nue Ching. What's your name?\nStudent 2: Hi, Nue Ching. I'm Nafis.\nStudent 1: Nice to meet you.",
+        "marks": 5
+      },
+      {
+        "id": "c1e-u5-b1",
+        "chapterId": "c1-e-u5",
+        "lessonId": "c1-e-u5-l1",
+        "question": "Write five animals and the sounds they make from Lesson 1.",
+        "answer": "Dog - woof; Cat - meow; Duck - quack; Hen - cluck; Cow - moo (Mouse - squeak).",
+        "marks": 5
+      },
+      {
+        "id": "c1e-u5-b2",
+        "chapterId": "c1-e-u5",
+        "lessonId": "c1-e-u5-l2",
+        "question": "Write the names of five animals and their homes from 'Where Do You Live?'.",
+        "answer": "Rabbit - burrow; Cow - cowshed; Lion - den; Parrot - nest; Spider - web.",
+        "marks": 5
+      },
+      {
+        "id": "c1e-u5-b3",
+        "chapterId": "c1-e-u5",
+        "lessonId": "c1-e-u5-l3",
+        "question": "Draw/list the six members of 'A Family Tree' in Unit 5 Lesson 3 with their Bangla meanings.",
+        "answer": "Grandmother (দাদি/নানি), Grandfather (দাদা/নানা), Mother (মা), Father (বাবা), Sister (বোন), Brother (ভাই).",
+        "marks": 5
       }
     ],
     "rearrange": [
       {
-        "id": "c1e-r1",
+        "id": "c1e-u1-r1",
         "chapterId": "c1-e-u1",
         "lessonId": "c1-e-u1-l1",
-        "jumbled": "morning / Good / teacher",
+        "jumbled": "morning / teacher / Good",
         "correct": "Good morning, teacher.",
-        "marks": 1
+        "marks": 2
       },
       {
-        "id": "c1e-r2",
+        "id": "c1e-u1-r2",
         "chapterId": "c1-e-u1",
-        "lessonId": "c1-e-u1-l1",
-        "jumbled": "you / are / How / ?",
+        "lessonId": "c1-e-u1-l2",
+        "jumbled": "you / How / are / ?",
         "correct": "How are you?",
-        "marks": 1
+        "marks": 2
       },
       {
-        "id": "c1e-r3",
+        "id": "c1e-u1-r3",
         "chapterId": "c1-e-u1",
-        "lessonId": "c1-e-u1-l1",
-        "jumbled": "fine / am / thank / you / I",
+        "lessonId": "c1-e-u1-l2",
+        "jumbled": "fine / am / thank / I / you",
         "correct": "I am fine, thank you.",
-        "marks": 1
+        "marks": 2
       },
       {
-        "id": "c1e-r4",
+        "id": "c1e-u1-r4",
+        "chapterId": "c1-e-u1",
+        "lessonId": "c1-e-u1-l3",
+        "jumbled": "on / Sitting / a / wall",
+        "correct": "Sitting on a wall.",
+        "marks": 2
+      },
+      {
+        "id": "c1e-u2-r1",
         "chapterId": "c1-e-u2",
         "lessonId": "c1-e-u2-l1",
-        "jumbled": "a / cat / is / It",
-        "correct": "It is a cat.",
-        "marks": 1
+        "jumbled": "an / It / is / apple",
+        "correct": "It is an apple.",
+        "marks": 2
       },
       {
-        "id": "c1e-r5",
+        "id": "c1e-u2-r2",
         "chapterId": "c1-e-u2",
         "lessonId": "c1-e-u2-l1",
-        "jumbled": "See / red / apples / two",
-        "correct": "See two red apples.",
-        "marks": 1
+        "jumbled": "hands / Two / little / clap",
+        "correct": "Two little hands clap.",
+        "marks": 2
       },
       {
-        "id": "c1e-r6",
+        "id": "c1e-u2-r3",
+        "chapterId": "c1-e-u2",
+        "lessonId": "c1-e-u2-l3",
+        "jumbled": "caught / fish / I / a / alive",
+        "correct": "I caught a fish alive.",
+        "marks": 2
+      },
+      {
+        "id": "c1e-u2-r4",
+        "chapterId": "c1-e-u2",
+        "lessonId": "c1-e-u2-l4",
+        "jumbled": "from / a / Write / to / z",
+        "correct": "Write from a to z.",
+        "marks": 2
+      },
+      {
+        "id": "c1e-u3-r1",
+        "chapterId": "c1-e-u3",
+        "lessonId": "c1-e-u3-l1",
+        "jumbled": "down / Sit / please",
+        "correct": "Sit down, please.",
+        "marks": 2
+      },
+      {
+        "id": "c1e-u3-r2",
         "chapterId": "c1-e-u3",
         "lessonId": "c1-e-u3-l1",
         "jumbled": "up / Stand / please",
         "correct": "Stand up, please.",
-        "marks": 1
+        "marks": 2
       },
       {
-        "id": "c1e-r7",
+        "id": "c1e-u3-r3",
         "chapterId": "c1-e-u3",
-        "lessonId": "c1-e-u3-l1",
-        "jumbled": "book / your / Open",
-        "correct": "Open your book.",
-        "marks": 1
+        "lessonId": "c1-e-u3-l2",
+        "jumbled": "book / your / Open / please",
+        "correct": "Open your book, please.",
+        "marks": 2
       },
       {
-        "id": "c1e-r8",
+        "id": "c1e-u3-r4",
+        "chapterId": "c1-e-u3",
+        "lessonId": "c1-e-u3-l3",
+        "jumbled": "the / Look / board / at",
+        "correct": "Look at the board.",
+        "marks": 2
+      },
+      {
+        "id": "c1e-u4-r1",
         "chapterId": "c1-e-u4",
         "lessonId": "c1-e-u4-l1",
-        "jumbled": "is / your / What / name / ?",
-        "correct": "What is your name?",
-        "marks": 1
+        "jumbled": "name / your / What's / ?",
+        "correct": "What's your name?",
+        "marks": 2
       },
       {
-        "id": "c1e-r9",
+        "id": "c1e-u4-r2",
         "chapterId": "c1-e-u4",
         "lessonId": "c1-e-u4-l1",
-        "jumbled": "in / live / a / I / village",
-        "correct": "I live in a village.",
-        "marks": 1
+        "jumbled": "Rita / Hi / I'm",
+        "correct": "Hi, I'm Rita.",
+        "marks": 2
       },
       {
-        "id": "c1e-r10",
-        "chapterId": "c1-e-u5",
-        "lessonId": "c1-e-u5-l1",
-        "jumbled": "love / family / my / I",
-        "correct": "I love my family.",
-        "marks": 1
+        "id": "c1e-u4-r3",
+        "chapterId": "c1-e-u4",
+        "lessonId": "c1-e-u4-l1",
+        "jumbled": "is / a / This / boat",
+        "correct": "This is a boat.",
+        "marks": 2
       },
       {
-        "id": "c1e-tp-r1",
-        "chapterId": "c1-e-u5",
-        "lessonId": "c1-e-u5-l1",
-        "jumbled": "web / I / my / in / live / .",
-        "correct": "I live in my web.",
-        "marks": 1
+        "id": "c1e-u4-r4",
+        "chapterId": "c1-e-u4",
+        "lessonId": "c1-e-u4-l3",
+        "jumbled": "table / is / It / a",
+        "correct": "It is a table.",
+        "marks": 2
       },
       {
-        "id": "c1e-tp-r2",
+        "id": "c1e-u5-r1",
         "chapterId": "c1-e-u5",
         "lessonId": "c1-e-u5-l1",
-        "jumbled": "squeak / The / says / mouse / .",
+        "jumbled": "meow / cat / says / The",
+        "correct": "The cat says meow.",
+        "marks": 2
+      },
+      {
+        "id": "c1e-u5-r2",
+        "chapterId": "c1-e-u5",
+        "lessonId": "c1-e-u5-l1",
+        "jumbled": "squeak / says / mouse / The",
         "correct": "The mouse says squeak.",
-        "marks": 1
-      }
-    ],
-    "trueFalse": [
-      {
-        "id": "c1e-tf1",
-        "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u2-l1",
-        "statement": "An apple is a fruit.",
-        "isTrue": true,
-        "answer": "True",
-        "marks": 1
+        "marks": 2
       },
       {
-        "id": "c1e-tf2",
-        "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u6-l1",
-        "statement": "The sun is yellow.",
-        "isTrue": true,
-        "answer": "True",
-        "marks": 1
+        "id": "c1e-u5-r3",
+        "chapterId": "c1-e-u5",
+        "lessonId": "c1-e-u5-l2",
+        "jumbled": "in / live / web / my / I",
+        "correct": "I live in my web.",
+        "marks": 2
       },
       {
-        "id": "c1e-tf3",
-        "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u6-l2",
-        "statement": "A crow is white.",
-        "isTrue": false,
-        "answer": "False",
-        "marks": 1
-      },
-      {
-        "id": "c1e-tf4",
-        "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u6-l2",
-        "statement": "A cat says 'Mew'.",
-        "isTrue": true,
-        "answer": "True",
-        "marks": 1
-      },
-      {
-        "id": "c1e-tf5",
-        "chapterId": "c1-e-u3",
-        "lessonId": "c1-e-u3-l1",
-        "statement": "Number '3' in words is 'Four'.",
-        "isTrue": false,
-        "answer": "False",
-        "marks": 1
-      },
-      {
-        "id": "c1e-tf6",
-        "chapterId": "c1-e-u4",
-        "lessonId": "c1-e-u4-l1",
-        "statement": "'Stand up' means sit down on a chair.",
-        "isTrue": false,
-        "answer": "False",
-        "marks": 1
+        "id": "c1e-u5-r4",
+        "chapterId": "c1-e-u5",
+        "lessonId": "c1-e-u5-l2",
+        "jumbled": "do / live / Where / you / ?",
+        "correct": "Where do you live?",
+        "marks": 2
       }
     ],
     "poemCompletion": [
       {
-        "id": "c1e-pm1",
-        "chapterId": "c1-e-u5",
-        "lessonId": "c1-e-u5-l1",
+        "id": "c1e-p1",
+        "chapterId": "c1-e-u1",
+        "lessonId": "c1-e-u1-l3",
+        "poet": "Traditional Nursery Rhyme",
         "title": "Two Little Blackbirds",
-        "prompt": "Complete the rhyme 'Two Little Blackbirds':",
+        "prompt": "Write the 8 lines of the rhyme 'Two Little Blackbirds':",
         "lines": [
-          "Two little blackbirds sitting on a hill,",
-          "One named Jack, and one named Jill.",
-          "Fly away Jack, fly away Jill,",
-          "Come back Jack, come back Jill."
+          "Two little blackbirds",
+          "Sitting on a wall.",
+          "One called Peter,",
+          "One called Paul.",
+          "Fly away, Peter.",
+          "Fly away, Paul.",
+          "Goodbye, Peter.",
+          "Goodbye, Paul."
         ],
         "marks": 10
       },
       {
-        "id": "c1e-pm2",
-        "chapterId": "c1-e-u5",
-        "lessonId": "c1-e-u5-l2",
-        "title": "The Alphabet Song",
-        "prompt": "Sing and write 'The Alphabet Song':",
+        "id": "c1e-p2",
+        "chapterId": "c1-e-u2",
+        "lessonId": "c1-e-u2-l1",
+        "poet": "Traditional Rhyme",
+        "title": "Two Little Hands",
+        "prompt": "Write the 8 lines of the rhyme 'Two Little Hands':",
         "lines": [
-          "A B C D E F G,",
-          "H I J K L M N O P,",
-          "Q R S T U V,",
-          "W X Y and Z."
+          "Two little hands to",
+          "Clap, clap, clap",
+          "Two little legs go",
+          "Tap, tap, tap",
+          "Two little eyes are",
+          "Open wide",
+          "One little head goes",
+          "Side to side."
         ],
         "marks": 10
-      }
-    ],
-    "spelling": [
-      {
-        "id": "c1e-sp1",
-        "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u2-l1",
-        "incorrect": "Kat",
-        "correct": "Cat",
-        "marks": 1
       },
       {
-        "id": "c1e-sp2",
-        "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u2-l1",
-        "incorrect": "Aple",
-        "correct": "Apple",
-        "marks": 1
-      },
-      {
-        "id": "c1e-sp3",
+        "id": "c1e-p3",
         "chapterId": "c1-e-u2",
         "lessonId": "c1-e-u2-l2",
-        "incorrect": "Fis",
-        "correct": "Fish",
-        "marks": 1
+        "poet": "Traditional Rhyme",
+        "title": "Counting Cats",
+        "prompt": "Write the 4 lines of the rhyme 'Counting Cats':",
+        "lines": [
+          "1 cat, 2 cats.",
+          "Brown cat, white cat.",
+          "3 cats, 4 cats.",
+          "Black cat, red cat."
+        ],
+        "marks": 10
       },
       {
-        "id": "c1e-sp4",
+        "id": "c1e-p4",
         "chapterId": "c1-e-u2",
-        "lessonId": "c1-e-u2-l4",
-        "incorrect": "Pencl",
-        "correct": "Pencil",
-        "marks": 1
+        "lessonId": "c1-e-u2-l3",
+        "poet": "Traditional Nursery Rhyme",
+        "title": "One, Two, Three, Four, Five",
+        "prompt": "Write the 4 lines of 'One, Two, Three, Four, Five':",
+        "lines": [
+          "One, two, three, four, five,",
+          "Once I caught a fish alive.",
+          "Six, seven, eight, nine, ten,",
+          "Then I let it go again."
+        ],
+        "marks": 10
       },
       {
-        "id": "c1e-sp5",
+        "id": "c1e-p5",
         "chapterId": "c1-e-u3",
-        "lessonId": "c1-e-u3-l1",
-        "incorrect": "Wun",
-        "correct": "One",
-        "marks": 1
+        "lessonId": "c1-e-u3-l3",
+        "poet": "Traditional Children's Song",
+        "title": "Head, Shoulders, Knees and Toes",
+        "prompt": "Write the first 9 lines of 'The Song' (Head, Shoulders, knees and toes):",
+        "lines": [
+          "Head,",
+          "Shoulders, knees and toes",
+          "Knees and toes",
+          "Head,",
+          "Shoulders, knees and toes",
+          "Knees and toes",
+          "And eyes",
+          "And ears",
+          "And mouth and nose"
+        ],
+        "marks": 10
+      },
+      {
+        "id": "c1e-p6",
+        "chapterId": "c1-e-u5",
+        "lessonId": "c1-e-u5-l1",
+        "poet": "NCTB 2026 Rhyme",
+        "title": "Animal Sounds",
+        "prompt": "Write the first 8 lines of 'Animal Sounds':",
+        "lines": [
+          "The dog says woof,",
+          "Woof, woof, woof.",
+          "The cat says meow,",
+          "Meow, meow, meow.",
+          "The duck says quack,",
+          "Quack, quack, quack.",
+          "The hen says cluck,",
+          "Cluck, cluck, cluck."
+        ],
+        "marks": 10
+      },
+      {
+        "id": "c1e-p7",
+        "chapterId": "c1-e-u5",
+        "lessonId": "c1-e-u5-l2",
+        "poet": "NCTB 2026 Rhyme",
+        "title": "Where Do You Live?",
+        "prompt": "Write the first two stanzas (8 lines) of 'Where Do You Live?':",
+        "lines": [
+          "Father Rabbit, Father Rabbit, where are you?",
+          "Here I am.",
+          "Where do you live?",
+          "I live in a burrow.",
+          "Mummy Cow, Mummy Cow, where are you?",
+          "Here I am.",
+          "Where do you live?",
+          "I live in a cowshed."
+        ],
+        "marks": 10
       }
     ],
     "oppositeWords": [
       {
-        "id": "c1e-op1",
+        "id": "c1e-u1-op1",
         "chapterId": "c1-e-u1",
         "lessonId": "c1-e-u1-l1",
-        "word": "Good",
-        "opposite": "Bad",
+        "word": "Morning",
+        "opposite": "Evening",
         "marks": 1
       },
       {
-        "id": "c1e-op2",
+        "id": "c1e-u1-op2",
+        "chapterId": "c1-e-u1",
+        "lessonId": "c1-e-u1-l3",
+        "word": "Goodbye",
+        "opposite": "Hello",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u2-op1",
         "chapterId": "c1-e-u2",
         "lessonId": "c1-e-u2-l1",
         "word": "Little",
@@ -11412,15 +12099,15 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "marks": 1
       },
       {
-        "id": "c1e-op3",
-        "chapterId": "c1-e-u3",
-        "lessonId": "c1-e-u3-l1",
-        "word": "Open",
-        "opposite": "Close",
+        "id": "c1e-u2-op2",
+        "chapterId": "c1-e-u2",
+        "lessonId": "c1-e-u2-l2",
+        "word": "Black",
+        "opposite": "White",
         "marks": 1
       },
       {
-        "id": "c1e-op4",
+        "id": "c1e-u3-op1",
         "chapterId": "c1-e-u3",
         "lessonId": "c1-e-u3-l1",
         "word": "Stand up",
@@ -11428,57 +12115,77 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "marks": 1
       },
       {
-        "id": "c1e-op5",
+        "id": "c1e-u3-op2",
+        "chapterId": "c1-e-u3",
+        "lessonId": "c1-e-u3-l2",
+        "word": "Open",
+        "opposite": "Close",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u4-op1",
         "chapterId": "c1-e-u4",
         "lessonId": "c1-e-u4-l1",
         "word": "Village",
         "opposite": "City",
         "marks": 1
-      }
-    ],
-    "punctuation": [
-      {
-        "id": "c1e-pn1",
-        "chapterId": "c1-e-u1",
-        "lessonId": "c1-e-u1-l1",
-        "unpunctuated": "good morning how are you",
-        "punctuated": "Good morning! How are you?",
-        "marks": 2
       },
       {
-        "id": "c1e-pn2",
-        "chapterId": "c1-e-u3",
-        "lessonId": "c1-e-u3-l1",
-        "unpunctuated": "open your book please",
-        "punctuated": "Open your book, please.",
-        "marks": 2
-      },
-      {
-        "id": "c1e-pn3",
+        "id": "c1e-u4-op2",
         "chapterId": "c1-e-u4",
-        "lessonId": "c1-e-u4-l1",
-        "unpunctuated": "what is your name",
-        "punctuated": "What is your name?",
-        "marks": 2
+        "lessonId": "c1-e-u4-l2",
+        "word": "Come",
+        "opposite": "Go",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u5-op1",
+        "chapterId": "c1-e-u5",
+        "lessonId": "c1-e-u5-l3",
+        "word": "Mother",
+        "opposite": "Father",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u5-op2",
+        "chapterId": "c1-e-u5",
+        "lessonId": "c1-e-u5-l3",
+        "word": "Sister",
+        "opposite": "Brother",
+        "marks": 1
       }
     ],
     "synonyms": [
       {
-        "id": "c1e-sy1",
+        "id": "c1e-u1-sy1",
         "chapterId": "c1-e-u1",
-        "lessonId": "c1-e-u1-l1",
+        "lessonId": "c1-e-u1-l2",
         "word": "Fine",
         "synonyms": [
-          "Well / Good",
+          "Well",
           "Sad",
           "Bad",
           "Slow"
         ],
-        "answer": "Well / Good",
+        "answer": "Well",
         "marks": 1
       },
       {
-        "id": "c1e-sy2",
+        "id": "c1e-u1-sy2",
+        "chapterId": "c1-e-u1",
+        "lessonId": "c1-e-u1-l3",
+        "word": "Bye",
+        "synonyms": [
+          "Goodbye",
+          "Hello",
+          "Morning",
+          "Listen"
+        ],
+        "answer": "Goodbye",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u2-sy1",
         "chapterId": "c1-e-u2",
         "lessonId": "c1-e-u2-l1",
         "word": "Little",
@@ -11492,17 +12199,325 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "marks": 1
       },
       {
-        "id": "c1e-sy3",
+        "id": "c1e-u2-sy2",
+        "chapterId": "c1-e-u2",
+        "lessonId": "c1-e-u2-l4",
+        "word": "See",
+        "synonyms": [
+          "Look",
+          "Run",
+          "Write",
+          "Sit"
+        ],
+        "answer": "Look",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u3-sy1",
+        "chapterId": "c1-e-u3",
+        "lessonId": "c1-e-u3-l1",
+        "word": "Speak",
+        "synonyms": [
+          "Say",
+          "Write",
+          "Open",
+          "Draw"
+        ],
+        "answer": "Say",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u3-sy2",
+        "chapterId": "c1-e-u3",
+        "lessonId": "c1-e-u3-l2",
+        "word": "Seat",
+        "synonyms": [
+          "Chair",
+          "Book",
+          "Door",
+          "Board"
+        ],
+        "answer": "Chair",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u4-sy1",
         "chapterId": "c1-e-u4",
-        "lessonId": "c1-e-u4-l1",
+        "lessonId": "c1-e-u4-l2",
         "word": "Home",
         "synonyms": [
           "House",
           "Road",
           "River",
-          "Field"
+          "Bus"
         ],
         "answer": "House",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u4-sy2",
+        "chapterId": "c1-e-u4",
+        "lessonId": "c1-e-u4-l2",
+        "word": "Street",
+        "synonyms": [
+          "Road",
+          "Boat",
+          "Tree",
+          "Clock"
+        ],
+        "answer": "Road",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u5-sy1",
+        "chapterId": "c1-e-u5",
+        "lessonId": "c1-e-u5-l2",
+        "word": "Live",
+        "synonyms": [
+          "Stay",
+          "Fly",
+          "Clap",
+          "Count"
+        ],
+        "answer": "Stay",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u5-sy2",
+        "chapterId": "c1-e-u5",
+        "lessonId": "c1-e-u5-l3",
+        "word": "Mummy",
+        "synonyms": [
+          "Mother",
+          "Sister",
+          "Father",
+          "Friend"
+        ],
+        "answer": "Mother",
+        "marks": 1
+      }
+    ],
+    "spelling": [
+      {
+        "id": "c1e-u1-sp1",
+        "chapterId": "c1-e-u1",
+        "lessonId": "c1-e-u1-l1",
+        "incorrect": "Morneeng",
+        "correct": "Morning",
+        "options": [
+          "Morning",
+          "Morneeng",
+          "Moring",
+          "Murning"
+        ],
+        "marks": 1
+      },
+      {
+        "id": "c1e-u1-sp2",
+        "chapterId": "c1-e-u1",
+        "lessonId": "c1-e-u1-l3",
+        "incorrect": "Blakbird",
+        "correct": "Blackbird",
+        "options": [
+          "Blackbird",
+          "Blakbird",
+          "Blackberd",
+          "Blacbird"
+        ],
+        "marks": 1
+      },
+      {
+        "id": "c1e-u2-sp1",
+        "chapterId": "c1-e-u2",
+        "lessonId": "c1-e-u2-l1",
+        "incorrect": "Aple",
+        "correct": "Apple",
+        "options": [
+          "Apple",
+          "Aple",
+          "Appal",
+          "Applle"
+        ],
+        "marks": 1
+      },
+      {
+        "id": "c1e-u2-sp2",
+        "chapterId": "c1-e-u2",
+        "lessonId": "c1-e-u2-l4",
+        "incorrect": "Umbrela",
+        "correct": "Umbrella",
+        "options": [
+          "Umbrella",
+          "Umbrela",
+          "Ambrella",
+          "Umbella"
+        ],
+        "marks": 1
+      },
+      {
+        "id": "c1e-u3-sp1",
+        "chapterId": "c1-e-u3",
+        "lessonId": "c1-e-u3-l2",
+        "incorrect": "Plese",
+        "correct": "Please",
+        "options": [
+          "Please",
+          "Plese",
+          "Pleaze",
+          "Plase"
+        ],
+        "marks": 1
+      },
+      {
+        "id": "c1e-u3-sp2",
+        "chapterId": "c1-e-u3",
+        "lessonId": "c1-e-u3-l3",
+        "incorrect": "Shulder",
+        "correct": "Shoulder",
+        "options": [
+          "Shoulder",
+          "Shulder",
+          "Sholder",
+          "Shouldar"
+        ],
+        "marks": 1
+      },
+      {
+        "id": "c1e-u4-sp1",
+        "chapterId": "c1-e-u4",
+        "lessonId": "c1-e-u4-l1",
+        "incorrect": "Vilage",
+        "correct": "Village",
+        "options": [
+          "Village",
+          "Vilage",
+          "Villaje",
+          "Villege"
+        ],
+        "marks": 1
+      },
+      {
+        "id": "c1e-u4-sp2",
+        "chapterId": "c1-e-u4",
+        "lessonId": "c1-e-u4-l2",
+        "incorrect": "Foothpath",
+        "correct": "Footpath",
+        "options": [
+          "Footpath",
+          "Foothpath",
+          "Futpath",
+          "Footpat"
+        ],
+        "marks": 1
+      },
+      {
+        "id": "c1e-u5-sp1",
+        "chapterId": "c1-e-u5",
+        "lessonId": "c1-e-u5-l2",
+        "incorrect": "Burow",
+        "correct": "Burrow",
+        "options": [
+          "Burrow",
+          "Burow",
+          "Barrow",
+          "Burro"
+        ],
+        "marks": 1
+      },
+      {
+        "id": "c1e-u5-sp2",
+        "chapterId": "c1-e-u5",
+        "lessonId": "c1-e-u5-l3",
+        "incorrect": "Gradmother",
+        "correct": "Grandmother",
+        "options": [
+          "Grandmother",
+          "Gradmother",
+          "Grandmadar",
+          "Grndmother"
+        ],
+        "marks": 1
+      }
+    ],
+    "punctuation": [
+      {
+        "id": "c1e-u1-pn1",
+        "chapterId": "c1-e-u1",
+        "lessonId": "c1-e-u1-l1",
+        "unpunctuated": "good morning students",
+        "punctuated": "Good morning, students.",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u1-pn2",
+        "chapterId": "c1-e-u1",
+        "lessonId": "c1-e-u1-l2",
+        "unpunctuated": "hello raju how are you",
+        "punctuated": "Hello, Raju! How are you?",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u2-pn1",
+        "chapterId": "c1-e-u2",
+        "lessonId": "c1-e-u2-l1",
+        "unpunctuated": "two little hands clap clap clap",
+        "punctuated": "Two little hands clap, clap, clap.",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u2-pn2",
+        "chapterId": "c1-e-u2",
+        "lessonId": "c1-e-u2-l3",
+        "unpunctuated": "one two three four five",
+        "punctuated": "One, two, three, four, five.",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u3-pn1",
+        "chapterId": "c1-e-u3",
+        "lessonId": "c1-e-u3-l1",
+        "unpunctuated": "stand up mouli please",
+        "punctuated": "Stand up, Mouli, please.",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u3-pn2",
+        "chapterId": "c1-e-u3",
+        "lessonId": "c1-e-u3-l2",
+        "unpunctuated": "open your book please",
+        "punctuated": "Open your book, please.",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u4-pn1",
+        "chapterId": "c1-e-u4",
+        "lessonId": "c1-e-u4-l1",
+        "unpunctuated": "hi i'm rita what's your name",
+        "punctuated": "Hi! I'm Rita. What's your name?",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u4-pn2",
+        "chapterId": "c1-e-u4",
+        "lessonId": "c1-e-u4-l1",
+        "unpunctuated": "what's this a river",
+        "punctuated": "What's this? A river.",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u5-pn1",
+        "chapterId": "c1-e-u5",
+        "lessonId": "c1-e-u5-l1",
+        "unpunctuated": "the cow says moo moo moo",
+        "punctuated": "The cow says moo, moo, moo.",
+        "marks": 1
+      },
+      {
+        "id": "c1e-u5-pn2",
+        "chapterId": "c1-e-u5",
+        "lessonId": "c1-e-u5-l2",
+        "unpunctuated": "where do you live i live in a den",
+        "punctuated": "Where do you live? I live in a den.",
         "marks": 1
       }
     ]

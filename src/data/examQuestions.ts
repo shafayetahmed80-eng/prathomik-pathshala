@@ -1296,192 +1296,263 @@ export const EXAM_DATABASE: Record<string, ExamQuestionItem> = {
     "subject": "English",
     "mcq": [
       {
-        "id": "c1e-m1",
-        "question": "What is the first letter of the English alphabet?",
+        "id": "c1e-st-m1",
+        "chapterId": "c1-e-u1",
+        "question": "What do we say when we meet our teacher in the morning?",
         "options": [
-          "B",
-          "C",
-          "A",
-          "Z"
+          "Good morning",
+          "Good night",
+          "Goodbye",
+          "Come in"
         ],
-        "answer": "A",
+        "answer": "Good morning",
         "marks": 2
       },
       {
-        "id": "c1e-m2",
-        "question": "What color is the sun?",
+        "id": "c1e-st-m2",
+        "chapterId": "c1-e-u2",
+        "question": "Which word starts with the letter 'e' in Lesson 6?",
         "options": [
-          "Blue",
-          "Yellow",
-          "Green",
-          "Black"
+          "eagle",
+          "apple",
+          "kite",
+          "sun"
         ],
-        "answer": "Yellow",
+        "answer": "eagle",
         "marks": 2
       },
       {
-        "id": "c1e-m3",
-        "question": "Which animal says 'Meow'?",
+        "id": "c1e-st-m3",
+        "chapterId": "c1-e-u3",
+        "question": "When a teacher says 'Open your book, please', what do you do?",
         "options": [
-          "Dog",
-          "Cat",
-          "Cow",
-          "Bird"
+          "Open your book",
+          "Stand up",
+          "Close the door",
+          "Look at the floor"
         ],
-        "answer": "Cat",
+        "answer": "Open your book",
         "marks": 2
       },
       {
-        "id": "c1e-m4",
-        "question": "What is the English word for 'মাছ'?",
+        "id": "c1e-st-m4",
+        "chapterId": "c1-e-u4",
+        "question": "Which one do we use to cross a busy city road safely?",
         "options": [
-          "Fish",
-          "Bird",
-          "Tree",
-          "Pen"
+          "A zebra crossing",
+          "A river",
+          "A boat",
+          "A mat"
         ],
-        "answer": "Fish",
+        "answer": "A zebra crossing",
         "marks": 2
       },
       {
-        "id": "c1e-m5",
-        "question": "Which number comes after 4?",
+        "id": "c1e-st-m5",
+        "chapterId": "c1-e-u5",
+        "question": "Which sound does a cow make in 'Animal Sounds'?",
         "options": [
-          "3",
-          "5",
-          "6",
-          "2"
+          "Moo, moo, moo",
+          "Woof, woof, woof",
+          "Quack, quack, quack",
+          "Meow, meow, meow"
         ],
-        "answer": "5",
+        "answer": "Moo, moo, moo",
         "marks": 2
       }
     ],
     "fillInTheBlanks": [
       {
-        "id": "c1e-f1",
-        "sentence": "C _ T (Fill missing letter: a / o)",
-        "answer": "a",
-        "marks": 2
-      },
-      {
-        "id": "c1e-f2",
-        "sentence": "B _ L L (Fill missing letter: a / e)",
-        "answer": "a",
-        "marks": 2
-      },
-      {
-        "id": "c1e-f3",
-        "sentence": "F _ S H (Fill missing letter: i / u)",
-        "answer": "i",
-        "marks": 2
-      },
-      {
-        "id": "c1e-f4",
-        "sentence": "A, B, ____, D, E.",
-        "answer": "C",
-        "marks": 2
-      },
-      {
-        "id": "c1e-f5",
-        "sentence": "Good ____, teacher. (morning / night)",
+        "id": "c1e-st-f1",
+        "chapterId": "c1-e-u1",
+        "sentence": "Good ____, students.",
         "answer": "morning",
+        "marks": 2
+      },
+      {
+        "id": "c1e-st-f2",
+        "chapterId": "c1-e-u2",
+        "sentence": "a for ____ and b for ball.",
+        "answer": "apple",
+        "marks": 2
+      },
+      {
+        "id": "c1e-st-f3",
+        "chapterId": "c1-e-u3",
+        "sentence": "Stand ____, please.",
+        "answer": "up",
+        "marks": 2
+      },
+      {
+        "id": "c1e-st-f4",
+        "chapterId": "c1-e-u4",
+        "sentence": "Hi! I'm Rita. What's your ____?",
+        "answer": "name",
+        "marks": 2
+      },
+      {
+        "id": "c1e-st-f5",
+        "chapterId": "c1-e-u5",
+        "sentence": "Baby Spider lives in its ____.",
+        "answer": "web",
         "marks": 2
       }
     ],
+    "trueFalse": [
+      {
+        "id": "c1e-st-tf1",
+        "chapterId": "c1-e-u1",
+        "lessonId": "c1-e-u1-l3",
+        "statement": "In 'Two Little Blackbirds', the two birds are Peter and Paul.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c1e-st-tf2",
+        "chapterId": "c1-e-u2",
+        "lessonId": "c1-e-u2-l4",
+        "statement": "The word 'zebra' starts with the letter 'x'.",
+        "isTrue": false,
+        "answer": "False (Zebra starts with 'z', and 'x-ray' starts with 'x'.)",
+        "marks": 1
+      },
+      {
+        "id": "c1e-st-tf3",
+        "chapterId": "c1-e-u3",
+        "lessonId": "c1-e-u3-l2",
+        "statement": "In the Simon says game, students follow instructions only when it starts with 'Simon says'.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c1e-st-tf4",
+        "chapterId": "c1-e-u4",
+        "lessonId": "c1-e-u4-l1",
+        "statement": "A boat and a bridge are seen in the village lesson.",
+        "isTrue": true,
+        "answer": "True",
+        "marks": 1
+      },
+      {
+        "id": "c1e-st-tf5",
+        "chapterId": "c1-e-u5",
+        "lessonId": "c1-e-u5-l2",
+        "statement": "Father Rabbit lives in a cowshed.",
+        "isTrue": false,
+        "answer": "False (Father Rabbit lives in a burrow, and Mummy Cow lives in a cowshed.)",
+        "marks": 1
+      }
+    ],
     "matching": {
+      "id": "c1e-st-mat1",
+      "chapterId": "c1-e-u5",
+      "lessonId": "c1-e-u5-l1",
       "left": [
-        "(a) A",
-        "(b) B",
-        "(c) C",
-        "(d) D",
-        "(e) E"
+        "(a) The dog says",
+        "(b) The cat says",
+        "(c) The duck says",
+        "(d) The mouse says",
+        "(e) The cow says"
       ],
       "right": [
-        "(1) c (small)",
-        "(2) e (small)",
-        "(3) a (small)",
-        "(4) b (small)",
-        "(5) d (small)"
+        "(i) quack, quack, quack",
+        "(ii) moo, moo, moo",
+        "(iii) woof, woof, woof",
+        "(iv) meow, meow, meow",
+        "(v) squeak, squeak, squeak"
       ],
       "marks": 5,
       "answers": [
-        "(a) A — (3) a (small)",
-        "(b) B — (4) b (small)",
-        "(c) C — (1) c (small)",
-        "(d) D — (5) d (small)",
-        "(e) E — (2) e (small)"
+        "(a) The dog says — (iii) woof, woof, woof",
+        "(b) The cat says — (iv) meow, meow, meow",
+        "(c) The duck says — (i) quack, quack, quack",
+        "(d) The mouse says — (v) squeak, squeak, squeak",
+        "(e) The cow says — (ii) moo, moo, moo"
       ]
     },
     "wordMeaning": [
       {
-        "id": "c1e-w1",
-        "word": "Apple",
-        "meaning": "আপেল",
-        "marks": 2
+        "id": "c1e-st-w1",
+        "chapterId": "c1-e-u1",
+        "word": "Morning",
+        "meaning": "সকাল",
+        "marks": 1
       },
       {
-        "id": "c1e-w2",
-        "word": "Ball",
-        "meaning": "বল",
-        "marks": 2
+        "id": "c1e-st-w2",
+        "chapterId": "c1-e-u2",
+        "word": "Lotus",
+        "meaning": "পদ্ম ফুল",
+        "marks": 1
       },
       {
-        "id": "c1e-w3",
-        "word": "Cat",
-        "meaning": "বিড়াল",
-        "marks": 2
+        "id": "c1e-st-w3",
+        "chapterId": "c1-e-u3",
+        "word": "Shoulder",
+        "meaning": "কাঁধ",
+        "marks": 1
       },
       {
-        "id": "c1e-w4",
-        "word": "Fish",
-        "meaning": "মাছ",
-        "marks": 2
+        "id": "c1e-st-w4",
+        "chapterId": "c1-e-u4",
+        "word": "Bridge",
+        "meaning": "সেতু",
+        "marks": 1
       },
       {
-        "id": "c1e-w5",
-        "word": "Pen",
-        "meaning": "কলম",
-        "marks": 2
+        "id": "c1e-st-w5",
+        "chapterId": "c1-e-u5",
+        "word": "Nest",
+        "meaning": "পাখির বাসা",
+        "marks": 1
       }
     ],
     "shortQuestions": [
       {
-        "id": "c1e-s1",
-        "question": "What is your name? [Ans: My name is ....................]",
-        "answer": "My name is [Student Name].",
+        "id": "c1e-st-s1",
+        "chapterId": "c1-e-u1",
+        "question": "How do you answer when someone asks 'How are you?'",
+        "answer": "I am fine, thank you. And you?",
         "marks": 2
       },
       {
-        "id": "c1e-s2",
-        "question": "What class are you in? [Ans: I am in class ....................]",
-        "answer": "I am in class 1.",
+        "id": "c1e-st-s2",
+        "chapterId": "c1-e-u2",
+        "question": "Write two words beginning with 'k' and 'l' from Unit 2.",
+        "answer": "kite, lotus (also kingfisher, leaf).",
         "marks": 2
       },
       {
-        "id": "c1e-s3",
-        "question": "How old are you? [Ans: I am .................... years old.]",
-        "answer": "I am 6 years old.",
+        "id": "c1e-st-s3",
+        "chapterId": "c1-e-u3",
+        "question": "Write two polite classroom instructions from Unit 3.",
+        "answer": "Sit down, please. / Open your book, please.",
         "marks": 2
       },
       {
-        "id": "c1e-s4",
-        "question": "How are you? [Ans: I am ...................., thank you.]",
-        "answer": "I am fine, thank you.",
+        "id": "c1e-st-s4",
+        "chapterId": "c1-e-u4",
+        "question": "Name two things you see in the village (Unit 4, Lesson 2).",
+        "answer": "A river and a boat (also house, bridge, tree).",
         "marks": 2
       },
       {
-        "id": "c1e-s5",
-        "question": "Write in words: 5 = ....................",
-        "answer": "Five",
+        "id": "c1e-st-s5",
+        "chapterId": "c1-e-u5",
+        "question": "Who are the six members shown on the Family Tree (Unit 5, Lesson 3)?",
+        "answer": "Grandmother, Grandfather, Mother, Father, Sister and Brother.",
         "marks": 2
       }
     ],
     "broadQuestions": [
       {
-        "id": "c1e-b1",
-        "question": "Good Handwriting: Copy the letters neatly in four lines:\nA  B  C  D  E  F  G",
-        "answer": "A B C D E F G (Neat handwriting)",
-        "marks": 10
+        "id": "c1e-st-b1",
+        "chapterId": "c1-e-u2",
+        "question": "Write five words from Unit 2 along with their Bangla meanings (apple, eagle, lotus, umbrella, zebra).",
+        "answer": "apple = আপেল, eagle = ঈগল, lotus = পদ্ম, umbrella = ছাতা, zebra = জেব্রা।",
+        "marks": 5
       }
     ]
   },

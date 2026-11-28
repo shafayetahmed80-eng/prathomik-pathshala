@@ -806,36 +806,142 @@ export const NCTB_CURRICULUM_TOPICS: Record<string, SubjectTopics[]> = {
           "id": "c1-e-u1",
           "unitNumber": 1,
           "name": "Unit 1: Greetings and Farewells",
-          "description": "Good Morning, How Are You?, Goodbye, and Rhyme: Two Little Blackbirds",
-          "pageRange": "pp. 2-9"
+          "description": "Good Morning (1 & 2), How Are You? (1 & 2), Goodbye, and Rhyme: Two Little Blackbirds",
+          "pageRange": "pp. 2-9",
+          "lessons": [
+            {
+              "id": "c1-e-u1-l1",
+              "name": "Lessons 1-2: Good Morning (1 & 2)",
+              "page": "pp. 2-4",
+              "description": "Morning greetings between teacher and students (Tuly, Rafi, Kaiser, Monika, Mala, Atina)"
+            },
+            {
+              "id": "c1-e-u1-l2",
+              "name": "Lessons 3-4: How Are You? (1 & 2)",
+              "page": "pp. 5-7",
+              "description": "Asking 'How are you?' and replying 'I am fine, thank you. And you?' (Raju, Sheela, Alam, Shihab, Sakib, Sara, Rita)"
+            },
+            {
+              "id": "c1-e-u1-l3",
+              "name": "Lessons 5-6: Goodbye & Two Little Blackbirds",
+              "page": "pp. 8-9",
+              "description": "Saying 'Goodbye' / 'Bye' (Runa, Ratan, Toma, Ranu, Robi) and reciting 'Two Little Blackbirds'"
+            }
+          ]
         },
         {
           "id": "c1-e-u2",
           "unitNumber": 2,
           "name": "Unit 2: Alphabet and Numbers",
-          "description": "The Alphabet Song, Letters aA–zZ, Numbers 1–10, Two Little Hands, Counting Cats",
-          "pageRange": "pp. 12-63"
+          "description": "The Alphabet Song, Letters aA–zZ, Numbers 1–10, Two Little Hands, Counting Cats & One, Two, Three, Four, Five",
+          "pageRange": "pp. 12-64",
+          "lessons": [
+            {
+              "id": "c1-e-u2-l1",
+              "name": "Lessons 1-5: Alphabet Song, aA–dD, Numbers 1–2 & Two Little Hands",
+              "page": "pp. 12-22",
+              "description": "Letters a-z, ant-apple-bat-ball, cat-cow-dog-duck, numbers 1-2, and rhyme 'Two Little Hands'"
+            },
+            {
+              "id": "c1-e-u2-l2",
+              "name": "Lessons 6-10: eE–hH, Numbers 3–6 & Counting Cats",
+              "page": "pp. 23-33",
+              "description": "egg-eagle-fish-frog, numbers 3-6, Counting Cats rhyme, and goat-girl-hen-home"
+            },
+            {
+              "id": "c1-e-u2-l3",
+              "name": "Lessons 11-15: iI–nN, Numbers 7–10 & Fish Rhyme",
+              "page": "pp. 34-47",
+              "description": "insects-ice-jug-jeep, numbers 7-10, kite-kingfisher-lotus-leaf, moon-mango-net-nest, 'One, Two, Three, Four, Five'"
+            },
+            {
+              "id": "c1-e-u2-l4",
+              "name": "Lessons 16-21: oO–zZ & Review of aA–zZ",
+              "page": "pp. 48-64",
+              "description": "ox-oil-pen-pot, quilt-queen-ruler-rat, sun-sky-tomato-turtle, umbrella-van-water, x-ray-yoke-zebra, and aA-zZ review"
+            }
+          ]
         },
         {
           "id": "c1-e-u3",
           "unitNumber": 3,
           "name": "Unit 3: Classroom Instructions",
-          "description": "Classroom Instructions 1, 2, 3 (Stand up, Sit down, Open/Close book)",
-          "pageRange": "pp. 65-70"
+          "description": "Classroom Instructions 1, 2, 3, Simon Says game, Parts of the Body & The Song 'Head, Shoulders, Knees and Toes'",
+          "pageRange": "pp. 65-74",
+          "lessons": [
+            {
+              "id": "c1-e-u3-l1",
+              "name": "Lesson 1: Classroom Instructions 1",
+              "page": "pp. 65-66",
+              "description": "Sit down, come in, stand up, listen, and come here with polite 'please' and 'Thank you' (Mouli & Kazi)"
+            },
+            {
+              "id": "c1-e-u3-l2",
+              "name": "Lesson 2: Classroom Instructions 2 & Simon Says",
+              "page": "pp. 67-69",
+              "description": "Go to your seat, show me your book, open your book/bag, go to the door, and 'Simon says' game"
+            },
+            {
+              "id": "c1-e-u3-l3",
+              "name": "Lesson 3: Instructions 3, Body Parts & The Song",
+              "page": "pp. 70-74",
+              "description": "Look at the board/picture/number, say/write 'A', body parts (head to toes) and 'Head, Shoulders, knees and toes'"
+            }
+          ]
         },
         {
           "id": "c1-e-u4",
           "unitNumber": 4,
           "name": "Unit 4: Questions and Answers",
-          "description": "Self-introduction, In the Village, In the City, At Village Home, In the Classroom",
-          "pageRange": "pp. 75-84"
+          "description": "Self-introduction, In the Village, In the City, At Village Home, In the Classroom & Review Lesson",
+          "pageRange": "pp. 75-84",
+          "lessons": [
+            {
+              "id": "c1-e-u4-l1",
+              "name": "Lessons 1-2: Self-introduction & In the Village",
+              "page": "pp. 75-77",
+              "description": "'Hi! I'm... What's your name?' (Rita, Nue Ching, Nafis) and identifying a river, boat, bridge, tree, house"
+            },
+            {
+              "id": "c1-e-u4-l2",
+              "name": "Lessons 3-4: In the City & At Village Home",
+              "page": "pp. 78-81",
+              "description": "City objects (zebra crossing, footpath, car, bus) and village home items (mat, cow, goat, hen)"
+            },
+            {
+              "id": "c1-e-u4-l3",
+              "name": "Lessons 5-6: In the Classroom & Review Lesson",
+              "page": "pp. 82-84",
+              "description": "Classroom items (table, chair, clock, book, pen, blackboard) and flashcard/ball review games"
+            }
+          ]
         },
         {
           "id": "c1-e-u5",
           "unitNumber": 5,
           "name": "Unit 5: Rhymes and Sounds",
-          "description": "Animal Sounds, Where Do You Live?, and A Family Tree",
-          "pageRange": "pp. 86-92"
+          "description": "Animal Sounds (woof, meow, quack, cluck, squeak, moo), Where Do You Live? & A Family Tree",
+          "pageRange": "pp. 86-92",
+          "lessons": [
+            {
+              "id": "c1-e-u5-l1",
+              "name": "Lesson 1: Animal Sounds",
+              "page": "pp. 86-88",
+              "description": "Sounds made by dog (woof), cat (meow), duck (quack), hen (cluck), mouse (squeak) and cow (moo)"
+            },
+            {
+              "id": "c1-e-u5-l2",
+              "name": "Lesson 2: Where Do You Live?",
+              "page": "pp. 89-90",
+              "description": "Homes of rabbit (burrow), cow (cowshed), lion (den), parrot (nest), spider (web) and friend (house)"
+            },
+            {
+              "id": "c1-e-u5-l3",
+              "name": "Lesson 3: A Family Tree",
+              "page": "pp. 91-92",
+              "description": "Identifying Grandmother, Grandfather, Mother, Father, Sister and Brother on a family tree"
+            }
+          ]
         }
       ]
     },
