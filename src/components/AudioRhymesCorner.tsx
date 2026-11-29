@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { 
   Play, 
+  Pause,
   RotateCcw, 
   Square, 
   Sparkles, 
@@ -19,11 +20,31 @@ import {
   Search,
   X,
   ChevronLeft,
-  ChevronRight
+  ChevronRight,
+  Sliders
 } from "lucide-react";
 import confetti from "canvas-confetti";
 import { RHYMES_STORIES_DATA, AudioRhymeStory } from "@/data/rhymesData";
-import { safeSpeak, stopSpeech, preloadSpeech } from "@/utils/mobileSpeech";
+import {
+  safeSpeak,
+  stopSpeech,
+  preloadExpressiveSegment,
+  playExpressiveSegment,
+  pauseSpeech,
+  resumeSpeech,
+  unlockMobileAudio,
+  getTtsProviderConfig,
+  setTtsProviderConfig,
+  type TtsTierMode,
+} from "@/utils/mobileSpeech";
+import {
+  buildExpressiveSequence,
+  buildSingleLineSegments,
+  detectDuetSpeaker,
+  hasDialogueLines,
+  type DuetSpeaker,
+  type ExpressiveSegment,
+} from "@/utils/prosodyAnalyzer";
 import { bgmEngine, BgmMood } from "@/utils/audioBgm";
 import { studioAcoustics, AcousticPreset } from "@/utils/studioAcoustics";
 import { Button, IconButton, SegmentedControl, AudioButton } from "@/components/ui";
@@ -45,45 +66,6 @@ function getSupportedMimeType(): string {
     }
   }
   return "";
-}
-
-/**
- * 🌟 Phase 2: Calculates phonetic syllable weight for Bengali and English words
- * to keep the bouncing ball and word karaoke in sync with spoken audio.
- */
-function getWordPhoneticWeight(word: string, isEnglish: boolean): number {
-  const cleanWord = word.replace(/[.,/#!$%^&*;:{}=\-_`~()"।?!]/g, "").trim();
-  if (!cleanWord) return 1.0;
-
-  if (isEnglish) {
-    const vowelClusters = cleanWord.match(/[aeiouy]{1,2}/gi);
-    const baseCount = vowelClusters ? Math.max(1, vowelClusters.length) : 1;
-    const syllableCount =
-      cleanWord.length > 3 && cleanWord.endsWith("e") && !cleanWord.endsWith("le")
-        ? Math.max(1, baseCount - 1)
-        : baseCount;
-    return Math.max(1.0, syllableCount * 1.35);
-  }
-
-  // Bengali Phonetic Syllable Estimation
-  const vowels = cleanWord.match(/[অআইঈউঊঋএঐওঔািীুূৃেৈোৌংঃ]/g);
-  const rawVowelCount = vowels ? vowels.length : 0;
-  const consonants = cleanWord.match(/[ক-হড়-ঢ়য়]/g);
-  const totalConsonants = consonants ? consonants.length : 0;
-  const hasantaCount = (cleanWord.match(/্/g) || []).length;
-  const effectiveConsonants = Math.max(0, totalConsonants - hasantaCount);
-
-  const estimatedSyllables = Math.max(
-    1,
-    rawVowelCount > 0 ? rawVowelCount : Math.ceil(effectiveConsonants * 0.8)
-  );
-
-  // Extra breathing pause hold time for punctuation
-  let punctuationBonus = 0;
-  if (/[।?!]/.test(word)) punctuationBonus += 1.4;
-  else if (/[,;]/.test(word)) punctuationBonus += 0.8;
-
-  return Math.max(1.0, estimatedSyllables * 1.3 + punctuationBonus);
 }
 
 function cleanStringForMatch(str: string): string[] {
@@ -178,199 +160,7 @@ export const VOICE_PERSONAS: VoicePersonaOption[] = [
   },
 ];
 
-export interface DuetSpeaker {
-  persona: string;
-  name: string;
-  avatar: string;
-  colorClass: string;
-}
-
-export function detectDuetSpeaker(
-  line: string,
-  lineIndex: number,
-  basePersona: string,
-  title: string,
-  language: "bn-BD" | "en-US" = "bn-BD"
-): DuetSpeaker {
-  const cleanLine = line.trim();
-
-  // 0. English rhymes, dialogues & fables MUST stay strictly on English neural voices
-  if (language === "en-US") {
-    const englishBase =
-      basePersona === "buddy" || basePersona === "ana" || basePersona === "guy"
-        ? basePersona
-        : "buddy";
-    if (/^Abid\s*:/i.test(cleanLine)) {
-      return { persona: "guy", name: "Abid", avatar: "🧑", colorClass: "text-blue-600 bg-blue-50 border-blue-200" };
-    }
-    if (/^Neelima\s*:/i.test(cleanLine)) {
-      return { persona: "neerja", name: "Neelima", avatar: "👧", colorClass: "text-rose-600 bg-rose-50 border-rose-200" };
-    }
-    if (/^Wind\s*:/i.test(cleanLine)) {
-      return { persona: "prabhat", name: "The Wind", avatar: "🌬️", colorClass: "text-sky-700 bg-sky-50 border-sky-200" };
-    }
-    if (/^Sun\s*:/i.test(cleanLine)) {
-      return { persona: "ana", name: "The Sun", avatar: "☀️", colorClass: "text-amber-600 bg-amber-50 border-amber-200" };
-    }
-    if (/^Man\s*:/i.test(cleanLine)) {
-      return { persona: "guy", name: "Traveller", avatar: "🧥", colorClass: "text-emerald-700 bg-emerald-50 border-emerald-200" };
-    }
-    if (lineIndex % 2 === 1) {
-      return {
-        persona: englishBase === "guy" ? "ana" : "guy",
-        name: "Co-Narrator",
-        avatar: "👧",
-        colorClass: "text-indigo-600 bg-indigo-50 border-indigo-200",
-      };
-    }
-    return {
-      persona: englishBase,
-      name: "Storyteller",
-      avatar: "🎙️",
-      colorClass: "text-slate-700 bg-slate-50 border-slate-200",
-    };
-  }
-
-  // 1. Explicit Bengali character dialogue prefixes
-  if (/^(মা|আম্মু|জননী|ময়ূর|শিয়ালনী|মা-চিল)\s*[:—\-]/i.test(cleanLine)) {
-    const label = cleanLine.match(/^([^\s:—\-]+)/)?.[1] || "স্নেহময়ী মা";
-    return {
-      persona: "didimoni",
-      name: label === "ময়ূর" ? "ময়ূর" : label,
-      avatar: label === "ময়ূর" ? "🦚" : "👩‍🍼",
-      colorClass: "text-rose-600 bg-rose-50 border-rose-200",
-    };
-  }
-  if (/^(খোকন|খোকা|বাচ্চা|শিশু|মেয়ে|মেয়েটি|খুকু|অমল|রেবা|খরগোশ|পিঁপড়া|ব্যাঙ্গমি|ইঁদুর|বিড়াল|পাখি|তোতা|দোয়েল)\s*[:—\-]/i.test(cleanLine)) {
-    const label = cleanLine.match(/^([^\s:—\-]+)/)?.[1] || "ছোট্ট খোকন";
-    return {
-      persona: "khukumoni",
-      name: label,
-      avatar: label === "খরগোশ" ? "🐇" : label === "অমল" ? "🧒" : label === "রেবা" ? "👧" : "👶",
-      colorClass: "text-amber-700 bg-amber-50 border-amber-200",
-    };
-  }
-  if (/^(রাখাল|কিশোর|ছেলে|বালক|ঘাসফড়িং|ব্যাঙ্গমা|হরিণ)\s*[:—\-]/i.test(cleanLine)) {
-    const label = cleanLine.match(/^([^\s:—\-]+)/)?.[1] || "চঞ্চল রাখাল";
-    return {
-      persona: "kishor",
-      name: label,
-      avatar: label === "ঘাসফড়িং" ? "🦗" : label === "হরিণ" ? "🦌" : "👦",
-      colorClass: "text-blue-600 bg-blue-50 border-blue-200",
-    };
-  }
-  if (/^(দাদু|নানা|বৃদ্ধ|দইওয়ালা|মোষ|বাঘ|সিংহ|ভাল্লুক)\s*[:—\-]/i.test(cleanLine)) {
-    const label = cleanLine.match(/^([^\s:—\-]+)/)?.[1] || "গল্পের দাদু";
-    return {
-      persona: "dadu",
-      name: label === "দইওয়ালা" ? "দইওয়ালা" : label === "মোষ" ? "সভাপতি মোষ" : label,
-      avatar: label === "দইওয়ালা" ? "🏺" : label === "মোষ" ? "🐃" : label === "বাঘ" ? "🐯" : "👴",
-      colorClass: "text-emerald-700 bg-emerald-50 border-emerald-200",
-    };
-  }
-  if (/^(শিক্ষক|মাস্টার মশাই|হারুন মামা|হারুন চাচা|শজারু|শেয়াল|শিয়াল|একজন ক্রেতা|গ্রামবাসী|শিকারি)\s*[:—\-]/i.test(cleanLine)) {
-    const label = cleanLine.match(/^([^:—\-]+)/)?.[1]?.trim() || "শিক্ষক মশাই";
-    return {
-      persona: "shikkhok",
-      name: label,
-      avatar: label.includes("শেয়াল") || label.includes("শিয়াল") ? "🦊" : label === "শজারু" ? "🦔" : label.includes("হারুন") ? "🛒" : "👨‍🏫",
-      colorClass: "text-indigo-600 bg-indigo-50 border-indigo-200",
-    };
-  }
-
-  // 2. Specific Antiphonal Poems & Fables by title/content
-  if (title.includes("রাখাল ছেলে")) {
-    if (cleanLine.includes("রাখাল ছেলে!")) {
-      return { persona: "didimoni", name: "কবির আহ্বান", avatar: "🌿", colorClass: "text-rose-600 bg-rose-50 border-rose-200" };
-    }
-    return { persona: "kishor", name: "রাখাল ছেলে", avatar: "👦", colorClass: "text-blue-600 bg-blue-50 border-blue-200" };
-  }
-
-  if (title.includes("আমি হব")) {
-    if (cleanLine.includes("মা বলবেন রেগে")) {
-      return { persona: "didimoni", name: "স্নেহময়ী মা", avatar: "👩‍🍼", colorClass: "text-rose-600 bg-rose-50 border-rose-200" };
-    }
-    return { persona: "kishor", name: "খোকা", avatar: "🐤", colorClass: "text-amber-700 bg-amber-50 border-amber-200" };
-  }
-
-  if (title.includes("ভয় পেয়ো না")) {
-    return {
-      persona: lineIndex % 2 === 0 ? "dadu" : "shikkhok",
-      name: "মজার দৈত্য",
-      avatar: "👹",
-      colorClass: "text-purple-700 bg-purple-50 border-purple-200",
-    };
-  }
-
-  if (title.includes("খোকন")) {
-    if (lineIndex % 4 === 0) return { persona: "didimoni", name: "স্নেহময়ী মা", avatar: "👩‍🍼", colorClass: "text-rose-600 bg-rose-50 border-rose-200" };
-    if (lineIndex % 4 === 1) return { persona: "dadu", name: "গল্পের দাদু", avatar: "👴", colorClass: "text-emerald-700 bg-emerald-50 border-emerald-200" };
-    if (lineIndex % 4 === 2) return { persona: "didimoni", name: "স্নেহময়ী মা", avatar: "👩‍🍼", colorClass: "text-rose-600 bg-rose-50 border-rose-200" };
-    return { persona: "khukumoni", name: "ছোট্ট খোকন", avatar: "👶", colorClass: "text-amber-600 bg-amber-50 border-amber-200" };
-  }
-
-  if (title.includes("বাঘ ও রাখাল")) {
-    if (cleanLine.includes("বাঘ")) {
-      return { persona: "kishor", name: "রাখাল বালক", avatar: "👦", colorClass: "text-blue-600 bg-blue-50 border-blue-200" };
-    }
-    return { persona: "dadu", name: "গল্পের দাদু", avatar: "👴", colorClass: "text-emerald-700 bg-emerald-50 border-emerald-200" };
-  }
-
-  if (title.includes("সিংহ") || title.includes("ইঁদুর")) {
-    if (lineIndex % 2 === 0) {
-      return { persona: "shikkhok", name: "সিংহ মামা", avatar: "🦁", colorClass: "text-orange-700 bg-orange-50 border-orange-200" };
-    } else {
-      return { persona: "khukumoni", name: "ছোট্ট ইঁদুর", avatar: "🐭", colorClass: "text-teal-600 bg-teal-50 border-teal-200" };
-    }
-  }
-
-  // 3. General antiphonal alternating lines (Couplets)
-  if (lineIndex % 2 === 1) {
-    return {
-      persona: basePersona === "khukumoni" ? "didimoni" : "khukumoni",
-      name: "সহ-আবৃত্তিকার",
-      avatar: "👧",
-      colorClass: "text-pink-600 bg-pink-50 border-pink-200",
-    };
-  }
-
-  // Default to base persona
-  return {
-    persona: basePersona,
-    name: "মূল আবৃত্তিকার",
-    avatar: "🎙️",
-    colorClass: "text-slate-700 bg-slate-50 border-slate-200",
-  };
-}
-
-export function hasDialogueLines(item: AudioRhymeStory): boolean {
-  const dialogueTitles = [
-    "খোকন",
-    "রাখাল ছেলে",
-    "বাঘ ও রাখাল",
-    "সিংহ",
-    "ইঁদুর",
-    "কুপোকাত",
-    "অমল ও দইওয়ালা",
-    "ময়লার বাকসো",
-    "ঘাসফড়িং",
-    "বাঘখেকো",
-    "আমি হব",
-    "কাজলা দিদি",
-    "শিক্ষাগুরুর মর্যাদা",
-    "Caring for Others",
-    "The Wind and the Sun",
-    "The Giving Tree",
-    "The boys and the frogs",
-    "The Ant and the Grasshopper",
-  ];
-  if (dialogueTitles.some((t) => item.title.includes(t))) {
-    return true;
-  }
-  return item.lines.some((line) =>
-    /^(মা|আম্মু|খোকন|খোকা|রাখাল|দাদু|শিক্ষক|বাঘ|সিংহ|ইঁদুর|ছেলে|অমল|দইওয়ালা|মোষ|শেয়াল|শিয়াল|খরগোশ|শজারু|ময়ূর|হরিণ|রেবা|হারুন মামা|Abid|Neelima|Wind|Sun|Man)\s*[:—\-]/i.test(line.trim())
-  );
-}
+export { detectDuetSpeaker, hasDialogueLines, type DuetSpeaker } from "@/utils/prosodyAnalyzer";
 
 const GRADE_OPTIONS = [
   { id: "all", label: "সকল শ্রেণি", icon: "🌈" },
@@ -406,6 +196,7 @@ export default function AudioRhymesCorner() {
   const carouselItemRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
+  const [isPaused, setIsPaused] = useState<boolean>(false);
   const [currentLineIndex, setCurrentLineIndex] = useState<number>(-1);
   const [currentWordIndex, setCurrentWordIndex] = useState<number>(-1);
 
@@ -417,15 +208,32 @@ export default function AudioRhymesCorner() {
   const [currentDuetSpeaker, setCurrentDuetSpeaker] = useState<DuetSpeaker | null>(null);
   const [previewingPersona, setPreviewingPersona] = useState<string | null>(null);
 
+  const isEnglishVoiceId = (id: string) => id === "buddy" || id === "ana" || id === "guy";
+
   const effectiveVoice = isEnglishItem
-    ? selectedPersona === "buddy" || selectedPersona === "ana" || selectedPersona === "guy"
+    ? isEnglishVoiceId(selectedPersona)
       ? selectedPersona
       : "buddy"
+    : isEnglishVoiceId(selectedPersona)
+    ? "didimoni"
     : selectedPersona;
 
   const [selectedMood, setSelectedMood] = useState<BgmMood>("melody");
   const [playbackSpeed, setPlaybackSpeed] = useState<number>(1.0);
   const [isBgmEnabled, setIsBgmEnabled] = useState<boolean>(true);
+
+  // 🌟 Tier-2 Pro Studio Engine & Static Cache Settings
+  const [showVoiceEnginePanel, setShowVoiceEnginePanel] = useState<boolean>(false);
+  const [ttsTierMode, setTtsTierMode] = useState<TtsTierMode>("auto");
+  const [geminiTtsKey, setGeminiTtsKey] = useState<string>("");
+  const [azureSpeechKey, setAzureSpeechKey] = useState<string>("");
+  const [azureSpeechRegion, setAzureSpeechRegion] = useState<string>("eastus");
+  const [activeProviderBadge, setActiveProviderBadge] = useState<string>("edge");
+  const [serverCapabilities, setServerCapabilities] = useState<{
+    hasServerAzure: boolean;
+    hasServerGemini: boolean;
+    staticCacheCount: number;
+  }>({ hasServerAzure: false, hasServerGemini: false, staticCacheCount: 0 });
 
   // 🌟 Feature 3: Listen & Repeat Practice Mode State
   const [isRepeatMode, setIsRepeatMode] = useState<boolean>(false);
@@ -452,14 +260,43 @@ export default function AudioRhymesCorner() {
 
   const speechTimerRef = useRef<NodeJS.Timeout | null>(null);
   const countdownTimerRef = useRef<NodeJS.Timeout | null>(null);
-  const wordPacerRef = useRef<NodeJS.Timeout | null>(null);
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const audioChunksRef = useRef<Blob[]>([]);
   const recordTimerRef = useRef<NodeJS.Timeout | null>(null);
   const recordStartTimeRef = useRef<number>(0);
 
+  // Live setting refs & expressive queue state so mid-playback controls take effect without stopping
+  const playbackTokenRef = useRef<number>(0);
+  const activeQueueRef = useRef<ExpressiveSegment[]>([]);
+  const activeQueuePosRef = useRef<number>(0);
+  const settingsDirtyRef = useRef<boolean>(false);
+  const pausedBetweenNextLineRef = useRef<number | null>(null);
+
+  const selectedItemRef = useRef<AudioRhymeStory>(selectedItem);
+  const selectedMoodRef = useRef<BgmMood>(selectedMood);
+  const playbackSpeedRef = useRef<number>(playbackSpeed);
+  const effectiveVoiceRef = useRef<string>(effectiveVoice);
+  const isDuetModeRef = useRef<boolean>(isDuetMode);
+  const isBgmEnabledRef = useRef<boolean>(isBgmEnabled);
+  const isRepeatModeRef = useRef<boolean>(isRepeatMode);
+  const isPlayingRef = useRef<boolean>(isPlaying);
+
+  selectedItemRef.current = selectedItem;
+  selectedMoodRef.current = selectedMood;
+  playbackSpeedRef.current = playbackSpeed;
+  effectiveVoiceRef.current = effectiveVoice;
+  isDuetModeRef.current = isDuetMode;
+  isBgmEnabledRef.current = isBgmEnabled;
+  isRepeatModeRef.current = isRepeatMode;
+  isPlayingRef.current = isPlaying;
+
   // Stop playback and reset transient states
   const stopAudio = () => {
+    playbackTokenRef.current += 1;
+    activeQueueRef.current = [];
+    activeQueuePosRef.current = 0;
+    settingsDirtyRef.current = false;
+    pausedBetweenNextLineRef.current = null;
     stopSpeech();
     bgmEngine.stopBgm();
     if (speechTimerRef.current) {
@@ -469,10 +306,6 @@ export default function AudioRhymesCorner() {
     if (countdownTimerRef.current) {
       clearInterval(countdownTimerRef.current);
       countdownTimerRef.current = null;
-    }
-    if (wordPacerRef.current) {
-      clearTimeout(wordPacerRef.current);
-      wordPacerRef.current = null;
     }
     if (recordTimerRef.current) {
       clearInterval(recordTimerRef.current);
@@ -491,6 +324,7 @@ export default function AudioRhymesCorner() {
       speechRecognizerRef.current = null;
     }
     setIsPlaying(false);
+    setIsPaused(false);
     setIsRecognizing(false);
     setCurrentLineIndex(-1);
     setCurrentWordIndex(-1);
@@ -503,6 +337,7 @@ export default function AudioRhymesCorner() {
 
   const updatePersona = (personaId: string) => {
     setSelectedPersona(personaId);
+    settingsDirtyRef.current = true;
     try {
       localStorage.setItem("pp_rhyme_persona", personaId);
     } catch {}
@@ -518,6 +353,8 @@ export default function AudioRhymesCorner() {
 
   const updateDuetMode = (enabled: boolean) => {
     setIsDuetMode(enabled);
+    isDuetModeRef.current = enabled;
+    settingsDirtyRef.current = true;
     try {
       localStorage.setItem("pp_duet_mode", String(enabled));
     } catch {}
@@ -525,8 +362,12 @@ export default function AudioRhymesCorner() {
 
   const updateBgmEnabled = (enabled: boolean) => {
     setIsBgmEnabled(enabled);
+    isBgmEnabledRef.current = enabled;
     if (!enabled) bgmEngine.stopBgm();
-    else if (isPlaying) bgmEngine.startBgm();
+    else if (isPlayingRef.current) {
+      bgmEngine.setMood(selectedMoodRef.current);
+      bgmEngine.startBgm();
+    }
     try {
       localStorage.setItem("pp_bgm_enabled", String(enabled));
     } catch {}
@@ -534,6 +375,8 @@ export default function AudioRhymesCorner() {
 
   const updatePlaybackSpeed = (speed: number) => {
     setPlaybackSpeed(speed);
+    playbackSpeedRef.current = speed;
+    settingsDirtyRef.current = true;
     try {
       localStorage.setItem("pp_rhyme_speed", String(speed));
     } catch {}
@@ -545,37 +388,41 @@ export default function AudioRhymesCorner() {
     setCompletedLineIndices(new Set());
     setRecordedAudioUrl(null);
     setSelectedItem(item);
+    selectedItemRef.current = item;
 
     const isEng = item.language === "en-US" || item.category === "English Rhymes";
+    let baseVoice = selectedPersona;
     if (isEng && selectedPersona !== "buddy" && selectedPersona !== "ana" && selectedPersona !== "guy") {
+      baseVoice = "buddy";
       updatePersona("buddy");
     } else if (!isEng && (selectedPersona === "buddy" || selectedPersona === "ana" || selectedPersona === "guy")) {
+      baseVoice = "didimoni";
       updatePersona("didimoni");
     }
 
-    // ⚡ Pre-buffer first two lines immediately so playback begins with ZERO delay
+    // ⚡ Pre-decode initial expressive phrase/couplet immediately so playback begins with ZERO delay
     if (item.lines.length > 0) {
-      const baseVoice = isEng ? "buddy" : selectedPersona;
-      const firstDuet = isDuetMode ? detectDuetSpeaker(item.lines[0], 0, baseVoice, item.title, item.language) : null;
-      const voice = firstDuet ? firstDuet.persona : baseVoice;
-      const rate = getEffectiveRate();
-      preloadSpeech(item.lines[0], { lang: item.language, rate, voice });
-      if (item.lines.length > 1) {
-        const secondDuet = isDuetMode ? detectDuetSpeaker(item.lines[1], 1, baseVoice, item.title, item.language) : null;
-        preloadSpeech(item.lines[1], { lang: item.language, rate, voice: secondDuet ? secondDuet.persona : voice });
-      }
+      const seq = buildExpressiveSequence(item, 0, {
+        mood: selectedMoodRef.current,
+        playbackSpeed: playbackSpeedRef.current,
+        effectiveVoice: baseVoice,
+        isDuetMode: isDuetModeRef.current,
+        isRepeatMode: isRepeatModeRef.current,
+      });
+      if (seq[0]) preloadExpressiveSegment(seq[0]);
+      if (seq[1]) preloadExpressiveSegment(seq[1]);
     }
   };
 
   useEffect(() => {
-    // Pre-buffer initial rhyme lines on client mount
-    if (selectedItem.lines.length > 0) {
-      const isEng = selectedItem.language === "en-US" || selectedItem.category === "English Rhymes";
-      const voice = isEng ? "buddy" : selectedPersona;
-      preloadSpeech(selectedItem.lines[0], { lang: selectedItem.language, rate: 0.85, voice });
-    }
+    // Load persisted audio studio preferences first, then pre-buffer initial rhyme phrase
+    let initPersona = selectedPersona;
+    let initMood = selectedMood;
+    let initDuet = isDuetMode;
+    let initSpeed = playbackSpeed;
 
-    // Load persisted audio studio preferences from localStorage on mount
+    const isInitEng = selectedItem.language === "en-US" || selectedItem.category === "English Rhymes";
+
     try {
       const savedPersona = localStorage.getItem("pp_rhyme_persona");
       const savedEcho = localStorage.getItem("pp_studio_echo");
@@ -583,10 +430,33 @@ export default function AudioRhymesCorner() {
       const savedBgm = localStorage.getItem("pp_bgm_enabled");
       const savedSpeed = localStorage.getItem("pp_rhyme_speed");
 
+      if (savedPersona && VOICE_PERSONAS.some((p) => p.id === savedPersona)) {
+        initPersona =
+          !isInitEng && isEnglishVoiceId(savedPersona)
+            ? "didimoni"
+            : isInitEng && !isEnglishVoiceId(savedPersona)
+            ? "buddy"
+            : savedPersona;
+      }
+      if (savedDuet !== null) {
+        initDuet = savedDuet === "true";
+      }
+      if (savedSpeed) {
+        const parsed = parseFloat(savedSpeed);
+        if ([0.75, 1.0, 1.25].includes(parsed)) {
+          initSpeed = parsed;
+        }
+      }
+
       queueMicrotask(() => {
         if (savedPersona && VOICE_PERSONAS.some((p) => p.id === savedPersona)) {
-          setSelectedPersona(savedPersona);
+          setSelectedPersona(initPersona);
         }
+        const cfg = getTtsProviderConfig();
+        setTtsTierMode(cfg.tierMode);
+        setGeminiTtsKey(cfg.geminiApiKey || "");
+        setAzureSpeechKey(cfg.azureSpeechKey || "");
+        setAzureSpeechRegion(cfg.azureSpeechRegion || "eastus");
         if (savedEcho === "studio" || savedEcho === "hall" || savedEcho === "off") {
           setEchoPreset(savedEcho);
           studioAcoustics.setPreset(savedEcho);
@@ -608,6 +478,24 @@ export default function AudioRhymesCorner() {
       // Storage access may be restricted in sandboxed or private contexts
     }
 
+    if (selectedItem.lines.length > 0) {
+      const seq = buildExpressiveSequence(selectedItem, 0, {
+        mood: initMood,
+        playbackSpeed: initSpeed,
+        effectiveVoice: initPersona,
+        isDuetMode: initDuet,
+        isRepeatMode: false,
+      });
+      if (seq[0]) preloadExpressiveSegment(seq[0]);
+    }
+
+    fetch("/api/tts?capabilities=1")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((caps) => {
+        if (caps) setServerCapabilities(caps);
+      })
+      .catch(() => {});
+
     return () => {
       stopAudio();
       if (recordTimerRef.current) clearInterval(recordTimerRef.current);
@@ -618,6 +506,7 @@ export default function AudioRhymesCorner() {
   const handlePreviewPersona = (personaId: string) => {
     const p = VOICE_PERSONAS.find((item) => item.id === personaId);
     if (!p) return;
+    unlockMobileAudio({ primeSilent: true });
     stopAudio();
     setPreviewingPersona(personaId);
     safeSpeak(p.sampleText, {
@@ -706,40 +595,11 @@ export default function AudioRhymesCorner() {
     handleSelectItem(filteredItems[nextIdx]);
   };
 
-  // Mood and Speed combined playback rate
-  const getEffectiveRate = () => {
-    let baseRate = 0.88;
-    if (selectedMood === "beat") baseRate = 1.02;
-    else if (selectedMood === "drama") baseRate = 0.78;
-    return Number((baseRate * playbackSpeed).toFixed(2));
-  };
-
-  // 🌟 Phase 2: Syllable-Aware Bouncing Ball Word-by-Word Pacer
-  const startWordPacing = (lineText: string, rate: number) => {
-    if (wordPacerRef.current) clearTimeout(wordPacerRef.current);
-    const words = lineText.split(" ").filter(Boolean);
-    if (words.length === 0) return;
-
-    setCurrentWordIndex(0);
-
-    const weights = words.map((w) => getWordPhoneticWeight(w, isEnglishItem));
-    const totalWeight = weights.reduce((acc, curr) => acc + curr, 0);
-    const estimatedTotalMs = Math.max(1200, (lineText.length * 72) / rate);
-
-    const wordDurations = weights.map((w) =>
-      Math.max(260, Math.round((w / totalWeight) * estimatedTotalMs))
-    );
-
-    let currentIndex = 0;
-    const scheduleNext = () => {
-      currentIndex++;
-      if (currentIndex < words.length) {
-        setCurrentWordIndex(currentIndex);
-        wordPacerRef.current = setTimeout(scheduleNext, wordDurations[currentIndex]);
-      }
-    };
-
-    wordPacerRef.current = setTimeout(scheduleNext, wordDurations[0]);
+  const finishRecitation = () => {
+    stopAudio();
+    setIsCompletedPoem(true);
+    bgmEngine.playCelebrationChime();
+    confetti({ particleCount: 160, spread: 90, origin: { y: 0.5 } });
   };
 
   const stopSpeechRecognition = () => {
@@ -774,7 +634,7 @@ export default function AudioRhymesCorner() {
     });
 
     speechTimerRef.current = setTimeout(() => {
-      speakLine(index + 1);
+      startRecitationFromLine(index + 1);
     }, 1500);
   };
 
@@ -854,106 +714,198 @@ export default function AudioRhymesCorner() {
     }
   };
 
-  const speakLine = (index: number) => {
-    if (typeof window === "undefined") return;
-    if (index >= selectedItem.lines.length) {
-      stopAudio();
-      setIsCompletedPoem(true);
-      bgmEngine.playCelebrationChime();
-      confetti({ particleCount: 160, spread: 90, origin: { y: 0.5 } });
+  const playQueueSegment = (qPos: number, token: number) => {
+    if (typeof window === "undefined" || playbackTokenRef.current !== token) return;
+
+    const queue = activeQueueRef.current;
+    const item = selectedItemRef.current;
+
+    if (qPos >= queue.length) {
+      finishRecitation();
       return;
     }
 
+    const seg = queue[qPos];
+    activeQueuePosRef.current = qPos;
+    pausedBetweenNextLineRef.current = null;
+
     setIsCompletedPoem(false);
-    setCurrentLineIndex(index);
-    const lineText = selectedItem.lines[index];
-    const rate = getEffectiveRate();
+    setCurrentDuetSpeaker(seg.duetSpeaker);
+    setCurrentLineIndex(seg.lineIndices[0]);
+    setCurrentWordIndex(seg.wordTargets[0]?.wordIndex ?? -1);
 
-    // 🎭 Dynamic Duet Speaker determination
-    const activeDuet = isDuetMode
-      ? detectDuetSpeaker(lineText, index, effectiveVoice, selectedItem.title, selectedItem.language)
-      : null;
-    const currentVoice = activeDuet ? activeDuet.persona : effectiveVoice;
-    setCurrentDuetSpeaker(activeDuet);
+    // Pre-decode next 2 phrases in the background for zero-gap recitation transitions
+    if (queue[qPos + 1]) preloadExpressiveSegment(queue[qPos + 1]);
+    if (queue[qPos + 2]) preloadExpressiveSegment(queue[qPos + 2]);
 
-    // ⚡ Pre-buffer next line immediately in background to eliminate dead silence between stanzas
-    if (index + 1 < selectedItem.lines.length) {
-      const nextLine = selectedItem.lines[index + 1];
-      const nextDuet = isDuetMode
-        ? detectDuetSpeaker(nextLine, index + 1, effectiveVoice, selectedItem.title, selectedItem.language)
-        : null;
-      const nextVoice = nextDuet ? nextDuet.persona : effectiveVoice;
-      preloadSpeech(nextLine, {
-        lang: selectedItem.language,
-        rate,
-        voice: nextVoice,
-      });
-    }
-
-    // BGM handling with auto-ducking during speech
-    if (isBgmEnabled) {
-      bgmEngine.setMood(selectedMood);
+    if (isBgmEnabledRef.current) {
+      bgmEngine.setMood(selectedMoodRef.current);
       bgmEngine.startBgm();
-      bgmEngine.duckBgm(true);
+      bgmEngine.duckBgm("speaking");
     }
 
-    if (isRepeatMode) {
+    if (isRepeatModeRef.current) {
       setRepeatPhase("speaking_system");
     }
 
-    safeSpeak(lineText, {
-      lang: selectedItem.language,
-      rate,
-      voice: currentVoice,
-      onStart: () => {
-        // Start word-by-word bouncing ball animation with syllable-aware pacing exactly when audio starts playing
-        startWordPacing(lineText, rate);
+    playExpressiveSegment(seg, {
+      onProviderResolved: (provider) => {
+        if (playbackTokenRef.current === token) {
+          setActiveProviderBadge(provider);
+        }
+      },
+      onWordHighlight: (lineIdx, wordIdx) => {
+        if (playbackTokenRef.current !== token) return;
+        setCurrentLineIndex(lineIdx);
+        setCurrentWordIndex(wordIdx);
       },
       onEnd: () => {
-        if (wordPacerRef.current) {
-          clearTimeout(wordPacerRef.current);
+        if (playbackTokenRef.current !== token) return;
+
+        const isLastSubSegInRepeatLine =
+          isRepeatModeRef.current &&
+          (qPos + 1 >= queue.length ||
+            queue[qPos + 1].lineIndices[0] !== seg.lineIndices[0]);
+
+        if (isRepeatModeRef.current) {
+          if (isLastSubSegInRepeatLine) {
+            if (isBgmEnabledRef.current) {
+              bgmEngine.duckBgm("idle");
+            }
+            setRepeatPhase("waiting_user");
+            startListeningUser(seg.lineIndices[0]);
+          } else {
+            speechTimerRef.current = setTimeout(() => {
+              playQueueSegment(qPos + 1, token);
+            }, Math.min(350, seg.pauseAfterMs));
+          }
+          return;
         }
 
-        // Un-duck BGM during pause
-        if (isBgmEnabled) {
-          bgmEngine.duckBgm(false);
+        const lastCompletedLine = seg.lineIndices[seg.lineIndices.length - 1];
+        const nextLine = lastCompletedLine + 1;
+
+        if (qPos + 1 >= queue.length && !settingsDirtyRef.current) {
+          finishRecitation();
+          return;
         }
 
-        if (isRepeatMode) {
-          setRepeatPhase("waiting_user");
-          startListeningUser(index);
-        } else {
-          // Because next line is pre-buffered in memory, this 500ms pause is true natural rhythm!
-          speechTimerRef.current = setTimeout(() => {
-            speakLine(index + 1);
-          }, 500);
+        if (settingsDirtyRef.current && nextLine >= item.lines.length) {
+          finishRecitation();
+          return;
         }
+
+        // Smooth non-pumping BGM ducking: keep gentle bed on short breaths, bloom on stanza breaks
+        if (isBgmEnabledRef.current) {
+          bgmEngine.duckBgm(seg.pauseAfterMs >= 750 ? "idle" : "pause");
+        }
+
+        pausedBetweenNextLineRef.current = nextLine;
+        speechTimerRef.current = setTimeout(() => {
+          if (playbackTokenRef.current !== token) return;
+          pausedBetweenNextLineRef.current = null;
+          if (settingsDirtyRef.current) {
+            startRecitationFromLine(nextLine);
+          } else {
+            playQueueSegment(qPos + 1, token);
+          }
+        }, seg.pauseAfterMs);
       },
       onError: () => {
-        stopAudio();
-      }
+        if (playbackTokenRef.current === token) {
+          stopAudio();
+        }
+      },
     });
+  };
+
+  const startRecitationFromLine = (startLineIdx: number) => {
+    if (typeof window === "undefined") return;
+    const item = selectedItemRef.current;
+
+    if (startLineIdx >= item.lines.length) {
+      finishRecitation();
+      return;
+    }
+
+    if (speechTimerRef.current) {
+      clearTimeout(speechTimerRef.current);
+      speechTimerRef.current = null;
+    }
+
+    const token = playbackTokenRef.current;
+    const options = {
+      mood: selectedMoodRef.current,
+      playbackSpeed: playbackSpeedRef.current,
+      effectiveVoice: effectiveVoiceRef.current,
+      isDuetMode: isDuetModeRef.current,
+    };
+
+    activeQueueRef.current = isRepeatModeRef.current
+      ? buildSingleLineSegments(item, startLineIdx, options)
+      : buildExpressiveSequence(item, startLineIdx, { ...options, isRepeatMode: false });
+
+    activeQueuePosRef.current = 0;
+    settingsDirtyRef.current = false;
+    pausedBetweenNextLineRef.current = null;
+    playQueueSegment(0, token);
   };
 
   const handlePlay = () => {
     if (isPlaying) {
-      stopAudio();
-    } else {
-      if (isRecording) {
-        stopRecording();
+      // Pause cleanly at current millisecond position
+      if (speechTimerRef.current) {
+        clearTimeout(speechTimerRef.current);
+        speechTimerRef.current = null;
       }
-      setIsPlaying(true);
-      speakLine(0);
+      pauseSpeech();
+      bgmEngine.duckBgm("idle");
+      setIsPlaying(false);
+      setIsPaused(true);
+      return;
     }
+
+    unlockMobileAudio({ primeSilent: true });
+
+    if (isPaused) {
+      // Resume from exact paused position (either mid-segment AudioBuffer or inter-line breath)
+      setIsPlaying(true);
+      setIsPaused(false);
+      if (isBgmEnabledRef.current) {
+        bgmEngine.setMood(selectedMoodRef.current);
+        bgmEngine.startBgm();
+        bgmEngine.duckBgm("speaking");
+      }
+      if (resumeSpeech()) {
+        return;
+      }
+      if (pausedBetweenNextLineRef.current !== null) {
+        const nextLine = pausedBetweenNextLineRef.current;
+        pausedBetweenNextLineRef.current = null;
+        startRecitationFromLine(nextLine);
+        return;
+      }
+      playQueueSegment(activeQueuePosRef.current, playbackTokenRef.current);
+      return;
+    }
+
+    if (isRecording) {
+      stopRecording();
+    }
+    setIsPlaying(true);
+    setIsPaused(false);
+    startRecitationFromLine(0);
   };
 
   const handleRestart = () => {
+    unlockMobileAudio({ primeSilent: true });
     stopAudio();
     setCompletedLineIndices(new Set());
     setTimeout(() => {
       setIsPlaying(true);
-      speakLine(0);
-    }, 80);
+      setIsPaused(false);
+      startRecitationFromLine(0);
+    }, 60);
   };
 
   // MediaRecorder Handlers with cross-platform MIME type detection (iOS Safari / Android / PC)
@@ -1023,7 +975,9 @@ export default function AudioRhymesCorner() {
       : "ছড়াটি";
 
   const playButtonLabel = isPlaying
-    ? "থামাও"
+    ? "বিরতি (Pause)"
+    : isPaused
+    ? "আবার চালু করো"
     : isRepeatMode
     ? "অনুশীলন শুরু করো"
     : selectedItem.category === "শিক্ষণীয় গল্প"
@@ -1062,6 +1016,8 @@ export default function AudioRhymesCorner() {
             value={selectedMood}
             onChange={(mood) => {
               setSelectedMood(mood);
+              selectedMoodRef.current = mood;
+              settingsDirtyRef.current = true;
               bgmEngine.setMood(mood);
             }}
             ariaLabel="ছড়ার মুড নির্বাচন"
@@ -1335,7 +1291,163 @@ export default function AudioRhymesCorner() {
           >
             শোনো ও বলো: {isRepeatMode ? "চালু" : "বন্ধ"}
           </Button>
+
+          {/* 🎛️ Pro Studio / Tier-2 Engine Selector Toggle */}
+          <Button
+            variant={showVoiceEnginePanel || ttsTierMode !== "auto" ? "primary" : "secondary"}
+            size="sm"
+            leftIcon={<Sliders className="w-3.5 h-3.5" />}
+            onClick={() => setShowVoiceEnginePanel(!showVoiceEnginePanel)}
+            aria-expanded={showVoiceEnginePanel}
+            title="ঐচ্ছিক Pro ভয়েস ইঞ্জিন (Gemini / Azure SSML) ও স্ট্যাটিক ক্যাশ সেটিংস"
+          >
+            ইঞ্জিন:{" "}
+            {ttsTierMode === "gemini"
+              ? "Gemini Pro"
+              : ttsTierMode === "azure"
+              ? "Azure SSML"
+              : "ফ্রি স্টুডিও"}
+          </Button>
         </div>
+
+        {/* Collapsible Tier-2 Studio Voice Engine (BYOK + Static Cache Info) */}
+        {showVoiceEnginePanel && (
+          <div className="pt-3 border-t border-slate-200/80 space-y-2.5 text-left">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="text-xs font-bold text-slate-700">
+                🎙️ ভয়েস ইঞ্জিন নির্বাচন (Tier-2 স্টুডিও ও স্ট্যাটিক ক্যাশ)
+              </div>
+              <div className="flex items-center gap-1.5 flex-wrap">
+                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#EEF8F3] text-[#00563F] border border-[#CBE5D8]">
+                  সক্রিয়:{" "}
+                  {activeProviderBadge === "gemini"
+                    ? "Gemini Audio"
+                    : activeProviderBadge === "azure"
+                    ? "Azure SSML"
+                    : activeProviderBadge === "static-cache"
+                    ? "অফলাইন স্ট্যাটিক ক্যাশ"
+                    : activeProviderBadge === "google-fallback"
+                    ? "ব্যাকআপ TTS"
+                    : "Edge Neural"}
+                </span>
+                {serverCapabilities.staticCacheCount > 0 && (
+                  <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
+                    স্ট্যাটিক ক্যাশ: {serverCapabilities.staticCacheCount} ফ্রেজ
+                  </span>
+                )}
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              {(
+                [
+                  { id: "auto", label: "অটো / ফ্রি Edge Neural (ডিফল্ট)" },
+                  { id: "gemini", label: "Gemini Audio TTS (BYOK)" },
+                  { id: "azure", label: "Azure Speech SSML (BYOK)" },
+                ] as const
+              ).map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => {
+                    stopAudio();
+                    setTtsTierMode(opt.id);
+                    setTtsProviderConfig({
+                      tierMode: opt.id,
+                      geminiApiKey: geminiTtsKey,
+                      azureSpeechKey,
+                      azureSpeechRegion,
+                    });
+                  }}
+                  aria-pressed={ttsTierMode === opt.id}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
+                    ttsTierMode === opt.id
+                      ? "bg-[#006A4E] text-white border-[#006A4E]"
+                      : "bg-white text-slate-700 border-slate-200 hover:border-[#006A4E]"
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+
+            {ttsTierMode === "gemini" && (
+              <div className="flex flex-col sm:flex-row sm:items-center gap-2 bg-white p-2.5 rounded-xl border border-slate-200">
+                <label htmlFor="gemini-tts-key" className="text-[11px] font-bold text-slate-700 shrink-0">
+                  Gemini API Key:
+                </label>
+                <input
+                  id="gemini-tts-key"
+                  type="password"
+                  value={geminiTtsKey}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    setGeminiTtsKey(val);
+                    setTtsProviderConfig({
+                      tierMode: "gemini",
+                      geminiApiKey: val,
+                      azureSpeechKey,
+                      azureSpeechRegion,
+                    });
+                  }}
+                  placeholder={
+                    serverCapabilities.hasServerGemini
+                      ? "সার্ভার কী সক্রিয় (ঐচ্ছিক নিজস্ব কী লিখুন)"
+                      : "AIza... (ব্রাউজারে সংরক্ষিত থাকবে)"
+                  }
+                  className="flex-1 text-xs px-2.5 py-1.5 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#006A4E]"
+                />
+              </div>
+            )}
+
+            {ttsTierMode === "azure" && (
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 bg-white p-2.5 rounded-xl border border-slate-200">
+                <input
+                  type="password"
+                  value={azureSpeechKey}
+                  aria-label="Azure Speech Key"
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    setAzureSpeechKey(val);
+                    setTtsProviderConfig({
+                      tierMode: "azure",
+                      geminiApiKey: geminiTtsKey,
+                      azureSpeechKey: val,
+                      azureSpeechRegion,
+                    });
+                  }}
+                  placeholder={
+                    serverCapabilities.hasServerAzure
+                      ? "সার্ভার কী সক্রিয় (ঐচ্ছিক)"
+                      : "Azure Speech Key"
+                  }
+                  className="sm:col-span-2 text-xs px-2.5 py-1.5 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#006A4E]"
+                />
+                <input
+                  type="text"
+                  value={azureSpeechRegion}
+                  aria-label="Azure Speech Region"
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    setAzureSpeechRegion(val);
+                    setTtsProviderConfig({
+                      tierMode: "azure",
+                      geminiApiKey: geminiTtsKey,
+                      azureSpeechKey,
+                      azureSpeechRegion: val,
+                    });
+                  }}
+                  placeholder="Region (যেমন eastus)"
+                  className="text-xs px-2.5 py-1.5 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#006A4E]"
+                />
+              </div>
+            )}
+
+            <p className="text-[11px] text-slate-500">
+              টিপস: Pro কী না থাকলেও অথবা কোটা শেষ হলেও স্বয়ংক্রিয়ভাবে ফ্রি Edge Neural ভয়েস দিয়েই আবৃত্তি চলবে।
+            </p>
+          </div>
+        )}
       </div>
 
       {/* 🎭 Interactive Karaoke Audio Player Arena */}
@@ -1427,9 +1539,11 @@ export default function AudioRhymesCorner() {
                 }}
                 type="button"
                 onClick={() => {
+                  unlockMobileAudio({ primeSilent: true });
                   stopAudio();
                   setIsPlaying(true);
-                  speakLine(idx);
+                  setIsPaused(false);
+                  startRecitationFromLine(idx);
                 }}
                 aria-label={`লাইন ${idx + 1}: ${line} - শুনতে বা অনুশীলন করতে ট্যাপ করুন`}
                 aria-current={isCurrentLine ? "true" : undefined}
@@ -1556,7 +1670,7 @@ export default function AudioRhymesCorner() {
           </div>
         )}
 
-        {/* Playback Controls Bar (Soft-Solid 2.0 Student Play + Audio Equalizer) */}
+        {/* Playback Controls Bar (Soft-Solid 2.0 Student Play / Pause / Stop) */}
         <div className="flex items-center justify-center gap-3 pt-2 relative z-10">
           <IconButton
             icon={<RotateCcw className="w-5 h-5" />}
@@ -1570,7 +1684,7 @@ export default function AudioRhymesCorner() {
             variant={isPlaying ? "play-marigold" : "play-green"}
             leftIcon={
               isPlaying ? (
-                <Square className="w-5 h-5 fill-current" />
+                <Pause className="w-5 h-5 fill-current" />
               ) : (
                 <Play className="w-5 h-5 fill-current" />
               )
@@ -1581,13 +1695,16 @@ export default function AudioRhymesCorner() {
             {playButtonLabel}
           </Button>
 
-          <AudioButton
-            isPlaying={isPlaying}
-            onClick={isPlaying ? stopAudio : handlePlay}
-            size="md"
-            ariaLabel="আবৃত্তি শুরু করো"
-            playingAriaLabel="অডিও থামাও"
-          />
+          {(isPlaying || isPaused) && (
+            <IconButton
+              icon={<Square className="w-4 h-4 fill-current" />}
+              ariaLabel="আবৃত্তি থামান"
+              variant="danger-tonal"
+              size="lg"
+              onClick={stopAudio}
+              title="সম্পূর্ণ থামাও"
+            />
+          )}
         </div>
 
         {/* 🎙️ Feature 4: My Recitation Audio Recorder Deck */}

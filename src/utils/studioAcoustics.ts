@@ -1,7 +1,8 @@
 /**
- * Studio Acoustics & Echo DSP Engine (Zero-Latency Web Audio API)
- * Provides real-time tape delay, sweet condenser microphone warmth,
- * and concert hall reverberation directly in the browser with zero audio lag.
+ * Studio Acoustics & Warm Room DSP Engine (Unified Web Audio API)
+ * Provides silky condenser vocal warmth EQ, crisp sibilance control,
+ * and procedural Impulse-Response studio/hall convolution reverb
+ * over a single shared AudioContext.
  */
 
 export type AcousticPreset = "off" | "studio" | "hall";
@@ -9,137 +10,241 @@ export type AcousticPreset = "off" | "studio" | "hall";
 class StudioAcousticsEngine {
   private ctx: AudioContext | null = null;
   private connectedElements = new WeakMap<HTMLAudioElement, MediaElementAudioSourceNode>();
-  private sourceNode: MediaElementAudioSourceNode | null = null;
-  private lowpassFilter: BiquadFilterNode | null = null;
-  private delayNode: DelayNode | null = null;
-  private feedbackGain: GainNode | null = null;
+
+  // Vocal warmth & clarity chain (always clean, never muffles above 4.5kHz)
+  private voiceInputGain: GainNode | null = null;
+  private rumbleHighpass: BiquadFilterNode | null = null;
+  private chestWarmthEq: BiquadFilterNode | null = null;
+  private mudCutEq: BiquadFilterNode | null = null;
+  private presenceEq: BiquadFilterNode | null = null;
+  private silkShelfEq: BiquadFilterNode | null = null;
+
+  // Dry / Wet routing with procedural Impulse Response Convolver
   private dryGain: GainNode | null = null;
   private wetGain: GainNode | null = null;
+  private reverbPreDelay: DelayNode | null = null;
+  private convolverNode: ConvolverNode | null = null;
+  private wetHighpass: BiquadFilterNode | null = null;
+  private wetLowpass: BiquadFilterNode | null = null;
   private masterCompressor: DynamicsCompressorNode | null = null;
+
+  private studioIr: AudioBuffer | null = null;
+  private hallIr: AudioBuffer | null = null;
   private currentPreset: AcousticPreset = "off";
 
-  private initContext() {
-    if (typeof window === "undefined") return;
-    if (this.ctx) return;
+  /**
+   * Generates a natural stereo diffuse Exponential Impulse Response buffer
+   * so studio/hall ambience sounds warm and airy rather than metallic.
+   */
+  private buildRoomImpulse(ctx: AudioContext, durationSec: number, decay: number): AudioBuffer {
+    const sampleRate = ctx.sampleRate;
+    const length = Math.max(1, Math.floor(sampleRate * durationSec));
+    const impulse = ctx.createBuffer(2, length, sampleRate);
+
+    for (let ch = 0; ch < 2; ch++) {
+      const channelData = impulse.getChannelData(ch);
+      // Early reflection softness + diffuse tail
+      let prev = 0;
+      for (let i = 0; i < length; i++) {
+        const t = i / length;
+        const env = Math.pow(1 - t, decay) * Math.min(1, i / (sampleRate * 0.012));
+        const white = Math.random() * 2 - 1;
+        // One-pole air damping inside impulse so high tail rolls off organically
+        prev = prev * 0.45 + white * 0.55;
+        channelData[i] = prev * env;
+      }
+    }
+    return impulse;
+  }
+
+  private initContext(): AudioContext | null {
+    if (typeof window === "undefined") return null;
+    if (this.ctx) return this.ctx;
 
     try {
       const AudioContextClass =
         window.AudioContext ||
         (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
 
-      if (!AudioContextClass) return;
+      if (!AudioContextClass) return null;
+      const ctx = new AudioContextClass();
+      this.ctx = ctx;
 
-      this.ctx = new AudioContextClass();
+      // 1. Entry bus for both AudioBufferSourceNodes and attached HTMLAudioElements
+      this.voiceInputGain = ctx.createGain();
+      this.voiceInputGain.gain.setValueAtTime(1.0, ctx.currentTime);
 
-      // 1. Warm condenser microphone low-pass filter (4.5 kHz) to tame harsh high frequencies
-      this.lowpassFilter = this.ctx.createBiquadFilter();
-      this.lowpassFilter.type = "lowpass";
-      this.lowpassFilter.frequency.setValueAtTime(4500, this.ctx.currentTime);
-      this.lowpassFilter.Q.setValueAtTime(0.7, this.ctx.currentTime);
+      // 2. Studio vocal tone-shaping chain (transparent crispness, zero dull 4.5kHz cutoff)
+      this.rumbleHighpass = ctx.createBiquadFilter();
+      this.rumbleHighpass.type = "highpass";
+      this.rumbleHighpass.frequency.setValueAtTime(85, ctx.currentTime);
+      this.rumbleHighpass.Q.setValueAtTime(0.7, ctx.currentTime);
 
-      // 2. Tape slapback delay node
-      this.delayNode = this.ctx.createDelay(1.0);
-      this.delayNode.delayTime.setValueAtTime(0.115, this.ctx.currentTime); // 115ms sweet studio echo
+      this.chestWarmthEq = ctx.createBiquadFilter();
+      this.chestWarmthEq.type = "peaking";
+      this.chestWarmthEq.frequency.setValueAtTime(175, ctx.currentTime);
+      this.chestWarmthEq.Q.setValueAtTime(0.85, ctx.currentTime);
+      this.chestWarmthEq.gain.setValueAtTime(1.4, ctx.currentTime);
 
-      // 3. Feedback loop gain
-      this.feedbackGain = this.ctx.createGain();
-      this.feedbackGain.gain.setValueAtTime(0.28, this.ctx.currentTime);
+      this.mudCutEq = ctx.createBiquadFilter();
+      this.mudCutEq.type = "peaking";
+      this.mudCutEq.frequency.setValueAtTime(340, ctx.currentTime);
+      this.mudCutEq.Q.setValueAtTime(1.2, ctx.currentTime);
+      this.mudCutEq.gain.setValueAtTime(-1.8, ctx.currentTime);
 
-      // 4. Dry & Wet mix controls
-      this.dryGain = this.ctx.createGain();
-      this.dryGain.gain.setValueAtTime(1.0, this.ctx.currentTime);
+      this.presenceEq = ctx.createBiquadFilter();
+      this.presenceEq.type = "peaking";
+      this.presenceEq.frequency.setValueAtTime(3200, ctx.currentTime);
+      this.presenceEq.Q.setValueAtTime(1.0, ctx.currentTime);
+      this.presenceEq.gain.setValueAtTime(1.6, ctx.currentTime);
 
-      this.wetGain = this.ctx.createGain();
-      // Default OFF as requested by user
-      this.wetGain.gain.setValueAtTime(0.0, this.ctx.currentTime);
+      this.silkShelfEq = ctx.createBiquadFilter();
+      this.silkShelfEq.type = "highshelf";
+      this.silkShelfEq.frequency.setValueAtTime(8500, ctx.currentTime);
+      this.silkShelfEq.gain.setValueAtTime(-1.5, ctx.currentTime);
 
-      // 5. Studio limiter/compressor to eliminate any clipping
-      this.masterCompressor = this.ctx.createDynamicsCompressor();
-      this.masterCompressor.threshold.setValueAtTime(-6, this.ctx.currentTime);
-      this.masterCompressor.knee.setValueAtTime(12, this.ctx.currentTime);
-      this.masterCompressor.ratio.setValueAtTime(4, this.ctx.currentTime);
-      this.masterCompressor.attack.setValueAtTime(0.003, this.ctx.currentTime);
-      this.masterCompressor.release.setValueAtTime(0.15, this.ctx.currentTime);
+      // 3. Dry / Wet stereo reverb return
+      this.dryGain = ctx.createGain();
+      this.dryGain.gain.setValueAtTime(1.0, ctx.currentTime);
 
-      // Internal routing:
-      // Dry path: Lowpass -> DryGain -> Compressor -> Destination
-      this.lowpassFilter.connect(this.dryGain);
+      this.reverbPreDelay = ctx.createDelay(0.1);
+      this.reverbPreDelay.delayTime.setValueAtTime(0.018, ctx.currentTime);
+
+      this.studioIr = this.buildRoomImpulse(ctx, 0.6, 2.8);
+      this.hallIr = this.buildRoomImpulse(ctx, 1.35, 2.1);
+
+      this.convolverNode = ctx.createConvolver();
+      this.convolverNode.buffer = this.studioIr;
+
+      this.wetHighpass = ctx.createBiquadFilter();
+      this.wetHighpass.type = "highpass";
+      this.wetHighpass.frequency.setValueAtTime(280, ctx.currentTime);
+
+      this.wetLowpass = ctx.createBiquadFilter();
+      this.wetLowpass.type = "lowpass";
+      this.wetLowpass.frequency.setValueAtTime(5200, ctx.currentTime);
+
+      this.wetGain = ctx.createGain();
+      this.wetGain.gain.setValueAtTime(0.0, ctx.currentTime);
+
+      // 4. Broadcast vocal limiter / glue compressor
+      this.masterCompressor = ctx.createDynamicsCompressor();
+      this.masterCompressor.threshold.setValueAtTime(-6, ctx.currentTime);
+      this.masterCompressor.knee.setValueAtTime(12, ctx.currentTime);
+      this.masterCompressor.ratio.setValueAtTime(3.2, ctx.currentTime);
+      this.masterCompressor.attack.setValueAtTime(0.004, ctx.currentTime);
+      this.masterCompressor.release.setValueAtTime(0.16, ctx.currentTime);
+
+      // Chain vocal EQ
+      this.voiceInputGain.connect(this.rumbleHighpass);
+      this.rumbleHighpass.connect(this.chestWarmthEq);
+      this.chestWarmthEq.connect(this.mudCutEq);
+      this.mudCutEq.connect(this.presenceEq);
+      this.presenceEq.connect(this.silkShelfEq);
+
+      // Dry path
+      this.silkShelfEq.connect(this.dryGain);
       this.dryGain.connect(this.masterCompressor);
 
-      // Wet/Echo path: Lowpass -> DelayNode -> Feedback -> DelayNode & WetGain -> Compressor
-      this.lowpassFilter.connect(this.delayNode);
-      this.delayNode.connect(this.feedbackGain);
-      this.feedbackGain.connect(this.delayNode);
-      this.delayNode.connect(this.wetGain);
+      // Wet convolution room path
+      this.silkShelfEq.connect(this.reverbPreDelay);
+      this.reverbPreDelay.connect(this.convolverNode);
+      this.convolverNode.connect(this.wetHighpass);
+      this.wetHighpass.connect(this.wetLowpass);
+      this.wetLowpass.connect(this.wetGain);
       this.wetGain.connect(this.masterCompressor);
 
-      // Master output
-      this.masterCompressor.connect(this.ctx.destination);
+      // Master out
+      this.masterCompressor.connect(ctx.destination);
+
+      // Apply preset if toggled before init
+      this.applyPresetParams(this.currentPreset);
     } catch {
-      // Graceful fallback if Web Audio API initialization fails
+      // Graceful fallback if Web Audio fails
     }
+
+    return this.ctx;
+  }
+
+  /**
+   * Returns the single shared AudioContext used across voice, acoustics, and BGM.
+   */
+  public getContext(): AudioContext | null {
+    return this.initContext();
+  }
+
+  /**
+   * Returns the studio vocal DSP input node so AudioBufferSourceNodes route cleanly through warmth EQ & reverb.
+   */
+  public getVoiceInputNode(): AudioNode | null {
+    this.initContext();
+    return this.voiceInputGain;
   }
 
   public async resumeContext(): Promise<void> {
-    if (this.ctx && this.ctx.state === "suspended") {
+    const ctx = this.initContext();
+    if (ctx && ctx.state === "suspended") {
       try {
-        await this.ctx.resume();
+        await ctx.resume();
       } catch {}
     }
   }
 
   /**
-   * Attaches an HTMLAudioElement to the Web Audio DSP graph.
-   * Uses WeakMap to ensure createMediaElementSource is called strictly once per element.
+   * Attaches an HTMLAudioElement to the Web Audio DSP graph (idempotent via WeakMap).
    */
   public attachAudio(audioElement: HTMLAudioElement): void {
     if (typeof window === "undefined" || !audioElement) return;
 
-    this.initContext();
-    if (!this.ctx || !this.lowpassFilter) return;
+    const ctx = this.initContext();
+    if (!ctx || !this.voiceInputGain) return;
 
     this.resumeContext();
 
     try {
       let source = this.connectedElements.get(audioElement);
       if (!source) {
-        source = this.ctx.createMediaElementSource(audioElement);
+        source = ctx.createMediaElementSource(audioElement);
         this.connectedElements.set(audioElement, source);
-        source.connect(this.lowpassFilter);
+        source.connect(this.voiceInputGain);
       }
-      this.sourceNode = source;
     } catch {
-      // In case element was already attached or restricted
+      // Already attached or restricted
     }
   }
 
-  /**
-   * Sets the acoustic preset mode
-   */
-  public setPreset(mode: AcousticPreset): void {
-    this.currentPreset = mode;
-    this.initContext();
-    if (!this.ctx || !this.wetGain || !this.delayNode || !this.feedbackGain) return;
-
+  private applyPresetParams(mode: AcousticPreset): void {
+    if (!this.ctx || !this.wetGain || !this.convolverNode || !this.reverbPreDelay || !this.wetLowpass) return;
     const now = this.ctx.currentTime;
 
     if (mode === "off") {
-      this.wetGain.gain.setTargetAtTime(0.0, now, 0.05);
+      this.wetGain.gain.setTargetAtTime(0.0, now, 0.06);
     } else if (mode === "studio") {
-      // Sweet acoustic studio ambiance (115ms delay, 26% feedback, 32% wet)
-      this.delayNode.delayTime.setTargetAtTime(0.115, now, 0.05);
-      this.feedbackGain.gain.setTargetAtTime(0.26, now, 0.05);
-      this.wetGain.gain.setTargetAtTime(0.32, now, 0.05);
+      if (this.studioIr && this.convolverNode.buffer !== this.studioIr) {
+        this.convolverNode.buffer = this.studioIr;
+      }
+      this.reverbPreDelay.delayTime.setTargetAtTime(0.018, now, 0.04);
+      this.wetLowpass.frequency.setTargetAtTime(5200, now, 0.05);
+      this.wetGain.gain.setTargetAtTime(0.24, now, 0.06);
     } else if (mode === "hall") {
-      // Grand auditorium echo (220ms delay, 40% feedback, 48% wet)
-      this.delayNode.delayTime.setTargetAtTime(0.22, now, 0.05);
-      this.feedbackGain.gain.setTargetAtTime(0.40, now, 0.05);
-      this.wetGain.gain.setTargetAtTime(0.48, now, 0.05);
+      if (this.hallIr && this.convolverNode.buffer !== this.hallIr) {
+        this.convolverNode.buffer = this.hallIr;
+      }
+      this.reverbPreDelay.delayTime.setTargetAtTime(0.032, now, 0.04);
+      this.wetLowpass.frequency.setTargetAtTime(4200, now, 0.05);
+      this.wetGain.gain.setTargetAtTime(0.36, now, 0.06);
     }
   }
 
+  public setPreset(mode: AcousticPreset): void {
+    this.currentPreset = mode;
+    this.initContext();
+    this.applyPresetParams(mode);
+  }
+
   public toggleEcho(): AcousticPreset {
-    const nextPreset: AcousticPreset = this.currentPreset === "off" ? "studio" : this.currentPreset === "studio" ? "hall" : "off";
+    const nextPreset: AcousticPreset =
+      this.currentPreset === "off" ? "studio" : this.currentPreset === "studio" ? "hall" : "off";
     this.setPreset(nextPreset);
     return nextPreset;
   }
