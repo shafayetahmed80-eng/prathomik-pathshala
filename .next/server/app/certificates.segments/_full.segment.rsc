@@ -1,9 +1,9 @@
 1:"$Sreact.fragment"
-3:"static/chunks/app/layout-fd859b1a6ba92473.js"
-4:I[8346,["177","$3"],"default"]
-5:I[6626,[],""]
-6:I[7632,[],""]
-e:I[2410,[],"default",1]
+3:"static/chunks/app/layout-c633057793287235.js"
+4:I[8995,["177","$3"],"default"]
+5:I[3013,[],""]
+6:I[4497,[],""]
+e:I[4599,[],"default",1]
 :HL["/_next/static/css/1337848a4d20c67c.css","style"]
 :HL["https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700&family=Atma:wght@400;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Mina:wght@400;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Serif+Bengali:wght@400;600;700&display=swap","style"]
 2:T6e6,
@@ -37,18 +37,18 @@ e:I[2410,[],"default",1]
               } catch (e) {}
             b:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$Lc","p":false,"v":null}}]]
 9:[["children",{"s":"certificates","h":512,"d":{"r":"$La","p":false,"v":null},"c":"$Qb"}]]
-0:{"P":null,"c":["","certificates"],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/1337848a4d20c67c.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"bn","className":"scroll-smooth glass-light-mode","suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","link",null,{"rel":"preconnect","href":"https://fonts.googleapis.com"}],["$","link",null,{"rel":"preconnect","href":"https://fonts.gstatic.com","crossOrigin":"anonymous"}],["$","link",null,{"href":"https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700&family=Atma:wght@400;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Mina:wght@400;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Serif+Bengali:wght@400;600;700&display=swap","rel":"stylesheet"}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}]]}],["$","body",null,{"className":"min-h-screen bg-slate-50 text-slate-800 antialiased","suppressHydrationWarning":true,"children":[["$","$L4",null,{}],["$","$L5",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],"$L7","$L8"]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}]]}]]}],"p":false,"v":null},"c":"$Q9"},"h":{"r":"$Ld","p":false,"v":null}},"m":"$undefined","G":["$e",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"uo38AiNHBjIDWJ2s61N6H"}
-f:I[4659,[],"ClientPageRoot"]
-10:"static/chunks/102-24becac7ca9f25b8.js"
-11:"static/chunks/597-f8fba3cb6394850e.js"
-12:"static/chunks/app/certificates/page-3a310e26b6a4005c.js"
-13:I[109,["102","$10","597","$11","55","$12"],"default"]
-16:I[4395,[],"OutletBoundary"]
+0:{"P":null,"c":["","certificates"],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/1337848a4d20c67c.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"bn","className":"scroll-smooth glass-light-mode","suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","link",null,{"rel":"preconnect","href":"https://fonts.googleapis.com"}],["$","link",null,{"rel":"preconnect","href":"https://fonts.gstatic.com","crossOrigin":"anonymous"}],["$","link",null,{"href":"https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700&family=Atma:wght@400;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Mina:wght@400;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Serif+Bengali:wght@400;600;700&display=swap","rel":"stylesheet"}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}]]}],["$","body",null,{"className":"min-h-screen bg-slate-50 text-slate-800 antialiased","suppressHydrationWarning":true,"children":[["$","$L4",null,{}],["$","$L5",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],"$L7","$L8"]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}]]}]]}],"p":false,"v":null},"c":"$Q9"},"h":{"r":"$Ld","p":false,"v":null}},"m":"$undefined","G":["$e",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"kNzubN0sXfkiOttdDiIPA"}
+f:I[1980,[],"ClientPageRoot"]
+10:"static/chunks/815-67c37fca1db1e5a2.js"
+11:"static/chunks/877-684a6cd97f069a3e.js"
+12:"static/chunks/app/certificates/page-63b1370370d4b36b.js"
+13:I[7546,["815","$10","877","$11","55","$12"],"default"]
+16:I[7688,[],"OutletBoundary"]
 17:"$Sreact.suspense"
 19:"ViewportBoundary"
-1a:I[4395,[],"$19"]
+1a:I[7688,[],"$19"]
 1c:"MetadataBoundary"
-1d:I[4395,[],"$1c"]
+1d:I[7688,[],"$1c"]
 7:["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}]
 8:["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]
 a:["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
@@ -57,6 +57,6 @@ d:["$","$1","h",{"children":[null,["$","$L1a",null,{"children":"$L1b"}],["$","$L
 14:{}
 15:"$c:props:children:0:props:serverProvidedParams:params"
 1b:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, maximum-scale=5"}],["$","meta","2",{"name":"theme-color","content":"#059669"}]]
-1f:I[466,[],"IconMark"]
+1f:I[9521,[],"IconMark"]
 18:null
 1e:[["$","title","0",{"children":"প্রত্যয়নপত্র ও সনদপত্র মেকার | প্রাথমিক পাঠশালা"}],["$","meta","1",{"name":"description","content":"বাংলাদেশ প্রাথমিক বিদ্যালয়ের শিক্ষার্থীদের জন্য সরকারি ফরম্যাটে প্রত্যয়নপত্র ও সনদপত্র তৈরি, কাস্টমাইজ, প্রিন্ট ও PDF ডাউনলোড স্টুডিও।"}],["$","meta","2",{"name":"application-name","content":"প্রাথমিক পাঠশালা"}],["$","link","3",{"rel":"manifest","href":"/manifest.webmanifest","crossOrigin":"$undefined"}],["$","meta","4",{"name":"keywords","content":"প্রত্যয়নপত্র মেকার,সনদপত্র মেকার,প্রাথমিক বিদ্যালয় প্রত্যয়নপত্র,Primary School Certificate,Testimonial Maker,A4 Certificate Maker Bangladesh"}],["$","meta","5",{"name":"mobile-web-app-capable","content":"yes"}],["$","meta","6",{"name":"apple-mobile-web-app-title","content":"প্রাথমিক পাঠশালা"}],["$","meta","7",{"name":"apple-mobile-web-app-status-bar-style","content":"default"}],["$","meta","8",{"property":"og:title","content":"প্রত্যয়নপত্র ও সনদপত্র মেকার | প্রাথমিক পাঠশালা"}],["$","meta","9",{"property":"og:description","content":"৫টি সরকারি ফরম্যাটে প্রাথমিক বিদ্যালয়ের শিক্ষার্থীদের জন্য প্রিন্ট-রেডি প্রত্যয়নপত্র ও সনদপত্র তৈরি করুন।"}],["$","meta","10",{"name":"twitter:card","content":"summary"}],["$","meta","11",{"name":"twitter:title","content":"প্রত্যয়নপত্র ও সনদপত্র মেকার | প্রাথমিক পাঠশালা"}],["$","meta","12",{"name":"twitter:description","content":"৫টি সরকারি ফরম্যাটে প্রাথমিক বিদ্যালয়ের শিক্ষার্থীদের জন্য প্রিন্ট-রেডি প্রত্যয়নপত্র ও সনদপত্র তৈরি করুন।"}],["$","link","13",{"rel":"icon","href":"/favicon.ico?7161ee1d105bc9c7","type":"image/x-icon","sizes":"48x48"}],["$","link","14",{"rel":"icon","href":"/pwa-192x192.png","sizes":"192x192","type":"image/png"}],["$","link","15",{"rel":"icon","href":"/pwa-512x512.png","sizes":"512x512","type":"image/png"}],["$","link","16",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png","sizes":"180x180","type":"image/png"}],["$","$L1f","17",{}]]
