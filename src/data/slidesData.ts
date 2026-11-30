@@ -24,6 +24,22 @@ export interface PunctuationChallenge {
   options: string[];
 }
 
+export interface SlideDebatePrompt {
+  title?: string;
+  question: string;
+  optionA: {
+    label: string;
+    statLabel: string;
+    reason: string;
+  };
+  optionB: {
+    label: string;
+    statLabel: string;
+    reason: string;
+  };
+  teacherTip?: string;
+}
+
 export interface SlideItem {
   id: number;
   title: string;
@@ -37,6 +53,7 @@ export interface SlideItem {
   content: {
     englishText: string[];
     banglaExplanation?: string;
+    enableColoringStudio?: boolean;
     vocabulary?: SyllableWord[];
     dialogue?: { 
       speaker: string; 
@@ -62,6 +79,7 @@ export interface SlideItem {
       answer: string;
       hint: string;
     };
+    debatePrompt?: SlideDebatePrompt;
     activityTask?: string;
   };
   teacherNotes: string;
@@ -120,6 +138,7 @@ export const ANT_AND_GRASSHOPPER_DECK: SlideDeck = {
       sceneType: "summer",
       content: {
         englishText: [],
+        enableColoringStudio: true,
         activityTask: "শিক্ষার্থীদের স্ক্রিনের ইন্টারেক্টিভ এসভিজি ছবিতে রং করতে বলুন এবং পিঁপড়া ও ঘাসফড়িং নিয়ে প্রাক-পঠন আলোচনা করান।"
       },
       teacherNotes: "শিক্ষার্থীদের পাঠের প্রতি আগ্রহী করতে শুরুতেই প্রজেক্টরে পিঁপড়া ও ঘাসফড়িংয়ের আউটলাইন ড্রয়িং দেখিয়ে আলোচনা করতে দিন। সবাইকে হাত তুলে কথা বলতে উৎসাহিত করুন।",
@@ -325,6 +344,21 @@ export const ANT_AND_GRASSHOPPER_DECK: SlideDeck = {
           "Moral Lesson: 'Work hard today, enjoy tomorrow.'"
         ],
         banglaExplanation: "এনসিটিবি পৃষ্ঠা ১১২ Activity D: জোড়ায় প্রশ্ন ও উত্তর অনুশীলন করো। গল্প থেকে আমরা শিখলাম: সময়ের কাজ সময়ে করলে ভবিষ্যৎ নিরাপদ ও আনন্দময় হয়।",
+        debatePrompt: {
+          title: "🤔 মোরাল কম্পাস: নৈতিক সিদ্ধান্ত (Moral Dilemma)",
+          question: "তুমি যদি সেই পরিশ্রমী পিঁপড়া হতে, তবে অনাহারে কাঁপতে থাকা বন্ধু ঘাসফড়িংকে খাবার দিতে?",
+          optionA: {
+            label: "💚 অপশন ১: খাবার দিয়ে বাঁচাতাম",
+            statLabel: "৬৪% শিক্ষার্থী",
+            reason: "কারণ: বিপদের দিনে প্রকৃত বন্ধুকে ফিরিয়ে দেওয়া যায় না (সহমর্মিতা ও বন্ধুত্ব)।"
+          },
+          optionB: {
+            label: "🧡 অপশন ২: কঠোর হয়ে শিক্ষা দিতাম",
+            statLabel: "৩৬% শিক্ষার্থী",
+            reason: "কারণ: অলসতার কুফল না বুঝলে সে ভবিষ্যতেও পরিশ্রম করতে শিখবে না (দায়িত্ববোধ)।"
+          },
+          teacherTip: "উভয় উত্তরেরই যৌক্তিক ভিত্তি রয়েছে। শিক্ষার্থীদের যুক্তি উপস্থাপনের সুযোগ দিন!"
+        },
         activityTask: "সহপাঠীর সাথে প্রশ্ন-উত্তর অনুশীলন: একজন প্রশ্ন করবে, অন্যজন উত্তর দেবে।"
       },
       teacherNotes: "শিশুদের দৈনন্দিন জীবনের সাথে মিলান: যেমন পরীক্ষার প্রস্তুতি আগে নিলে নিশ্চিন্ত থাকা যায় এবং বন্ধুদের বিপদে সাহায্য করা মহৎ গুণ।",
@@ -415,6 +449,17 @@ export const ANT_AND_GRASSHOPPER_DECK: SlideDeck = {
               options: ["!", "?", ","]
             }
           ]
+        },
+        quiz: {
+          question: "What did the hardworking ant carry to her house during summer?",
+          options: [
+            "An ear of corn",
+            "A basket of mangoes",
+            "Dry leaves and twigs",
+            "A pitcher of water"
+          ],
+          answer: "An ear of corn",
+          hint: "গ্রীষ্মকালে পরিশ্রমী পিঁপড়া শীতের সঞ্চয়ের জন্য ভুট্টার ছড়া (an ear of corn) বাসায় বয়ে নিয়ে যাচ্ছিল।"
         }
       },
       teacherNotes: "বোর্ডে বিরামচিহ্নের কার্ডগুলো দেখিয়ে প্রতিটি বাক্যের অর্থ বুঝিয়ে দিন। ক্লাস শেষে ১-ক্লিকে বাড়ির কাজের প্রিন্ট শিট দিন।",
@@ -860,6 +905,17 @@ export const KITE_SLIDE_DECK: SlideDeck = {
           "5. Where does the kite fly? -> In the windy sky."
         ],
         banglaExplanation: "পাঠ সমাপ্তি: শিক্ষার্থীরা সহজ ইংরেজি নির্দেশ অনুসরণ করে জিনিস তৈরি করতে শিখেছে। ক্লাস শেষে ১-ক্লিকে বাড়ির কাজের প্রিন্ট শিট দিন।",
+        quiz: {
+          question: "What shape of paper do you need first to make a paper kite?",
+          options: [
+            "A square piece of paper",
+            "A round circle of paper",
+            "A small triangle of paper",
+            "A rolled tube of paper"
+          ],
+          answer: "A square piece of paper",
+          hint: "ঘুড়ি তৈরির প্রথম ধাপেই একটি বর্গাকৃতির কাগজ (a square piece of paper) প্রয়োজন হয়।"
+        },
         activityTask: "সহপাঠীর সাথে প্রশ্ন-উত্তর অনুশীলন: একজন প্রশ্ন করবে, অন্যজন উত্তর দেবে।"
       },
       teacherNotes: "ক্লাস শেষে শিক্ষার্থীদের প্রশংসা করুন এবং 'ওয়ার্কশিট প্রিন্ট' বোতামে চাপ দিয়ে সবার জন্য অফলাইন অনুশীলন শিট সংগ্রহ করুন।",
@@ -9136,7 +9192,18 @@ export const TRAFFIC_SAFETY_SLIDE_DECK: SlideDeck = {
           "3. Where should pedestrians cross a busy street? (Zebra crossing / Overbridge)",
           "4. Why must we never run across a road? (To prevent serious accidents)"
         ],
-        banglaExplanation: "দ্রুত প্রশ্নের উত্তর দাও এবং নিজের সড়ক নিরাপত্তা জ্ঞান যাচাই করো!"
+        banglaExplanation: "দ্রুত প্রশ্নের উত্তর দাও এবং নিজের সড়ক নিরাপত্তা জ্ঞান যাচাই করো!",
+        quiz: {
+          question: "What should drivers do when the yellow traffic light turns on?",
+          options: [
+            "Slow down and wait",
+            "Drive much faster",
+            "Cross the zebra crossing",
+            "Sound the horn loudly"
+          ],
+          answer: "Slow down and wait",
+          hint: "হলুদ বাতি জ্বললে গাড়ির গতি কমিয়ে থামার জন্য অপেক্ষা করতে হয় (Slow down and wait)।"
+        }
       },
       teacherNotes: "শিক্ষার্থীদের হাত তুলতে বলুন এবং দলগতভাবে সঠিক উত্তর দিন।",
       quickTeachingSteps: [
@@ -9469,7 +9536,13 @@ export const RAJU_FIREFIGHTER_C4_SLIDE_DECK: SlideDeck = {
           "3. What did Raju join after finishing college? (A volunteer fire department)",
           "4. What does Raju teach young people today? (Fire safety rules)"
         ],
-        banglaExplanation: "প্রশ্নগুলোর উত্তর দাও এবং রাজুর বীরত্বপূর্ণ জীবনের গুরুত্বপূর্ণ তথ্যগুলো পুনরাবৃত্তি করো!"
+        banglaExplanation: "প্রশ্নগুলোর উত্তর দাও এবং রাজুর বীরত্বপূর্ণ জীবনের গুরুত্বপূর্ণ তথ্যগুলো পুনরাবৃত্তি করো!",
+        quiz: {
+          question: "Which class was Raju in when a fire broke out at his school?",
+          options: ["Class 5", "Class 3", "Class 4", "Class 8"],
+          answer: "Class 5",
+          hint: "রাজু যখন ৫ম শ্রেণিতে (Class 5) পড়ত, তখন তার বিদ্যালয়ে আগুন লেগেছিল।"
+        }
       },
       teacherNotes: "শিক্ষার্থীদের দ্রুত হাত তুলে উত্তর দিতে উৎসাহিত করুন।",
       quickTeachingSteps: [
@@ -9798,7 +9871,18 @@ export const SREEMANGAL_TEA_SLIDE_DECK: SlideDeck = {
           "3. What do women tea pluckers carry on their backs? (Large bamboo baskets)",
           "4. Name the national park located near the tea gardens. (Lawachara National Park)"
         ],
-        banglaExplanation: "দ্রুত প্রশ্নের উত্তর দাও এবং শ্রীমঙ্গলের গুরুত্বপূর্ণ তথ্যগুলো পুনরায় ঝালিয়ে নাও!"
+        banglaExplanation: "দ্রুত প্রশ্নের উত্তর দাও এবং শ্রীমঙ্গলের গুরুত্বপূর্ণ তথ্যগুলো পুনরায় ঝালিয়ে নাও!",
+        quiz: {
+          question: "In which district is Sreemangal, the tea capital of Bangladesh, situated?",
+          options: [
+            "Moulvibazar district",
+            "Sylhet district",
+            "Kishoreganj district",
+            "Bandarban district"
+          ],
+          answer: "Moulvibazar district",
+          hint: "বাংলাদেশের চায়ের রাজধানী শ্রীমঙ্গল মৌলভীবাজার জেলায় (Moulvibazar district) অবস্থিত।"
+        }
       },
       teacherNotes: "শিক্ষার্থীদের দ্রুত হাত তুলতে বলুন এবং উত্তর দিতে উৎসাহিত করুন।",
       quickTeachingSteps: [
@@ -10128,7 +10212,18 @@ export const RESHMA_WORKER_SLIDE_DECK: SlideDeck = {
           "3. What are her daily working hours? (8:00 am to 5:00 pm)",
           "4. Whom does Reshma support with her earnings? (Her parents and younger brother Babul)"
         ],
-        banglaExplanation: "দ্রুত প্রশ্নের উত্তর দিয়ে পাঠের গুরুত্বপূর্ণ তথ্যগুলো পুনরাবৃত্তি করো!"
+        banglaExplanation: "দ্রুত প্রশ্নের উত্তর দিয়ে পাঠের গুরুত্বপূর্ণ তথ্যগুলো পুনরাবৃত্তি করো!",
+        quiz: {
+          question: "Why did Reshma's family move from Kurigram to Dhaka?",
+          options: [
+            "Because of river erosion",
+            "For a summer holiday",
+            "To visit a museum",
+            "To open a tea garden"
+          ],
+          answer: "Because of river erosion",
+          hint: "নদীভাঙনের (river erosion) কারণে কুড়িগ্রামের ভিটেমাটি হারিয়ে রেশমার পরিবার ঢাকায় এসেছিল।"
+        }
       },
       teacherNotes: "শিক্ষার্থীদের দ্রুত হাত তুলতে উৎসাহিত করুন।",
       quickTeachingSteps: [
@@ -10432,7 +10527,22 @@ export const LION_AND_MOUSE_SLIDE_DECK: SlideDeck = {
           "2. DO NOT UNDERESTIMATE ANYONE: Never laugh at or look down on someone small or quiet.",
           "3. EVEN THE SMALLEST FRIEND CAN BE MIGHTY: In danger, a humble friend may have the exact skill needed to save you!"
         ],
-        banglaExplanation: "উপকথাটির তিনটি চিরন্তন শিক্ষা: ১. কোনো দয়াই কখনো বৃথা যায় না—মহানুভবতা সবসময় শুভ ফল বয়ে আনে। ২. কাউকে ছোট বা দুর্বল ভেবে অবজ্ঞা করবে না। ৩. ক্ষুদ্রতম বন্ধুও বিপদের দিনে পরম ত্রাণকর্তা হতে পারে!"
+        banglaExplanation: "উপকথাটির তিনটি চিরন্তন শিক্ষা: ১. কোনো দয়াই কখনো বৃথা যায় না—মহানুভবতা সবসময় শুভ ফল বয়ে আনে। ২. কাউকে ছোট বা দুর্বল ভেবে অবজ্ঞা করবে না। ৩. ক্ষুদ্রতম বন্ধুও বিপদের দিনে পরম ত্রাণকর্তা হতে পারে!",
+        debatePrompt: {
+          title: "🤔 মোরাল কম্পাস: ক্ষমা ও সহমর্মিতা (Moral Dilemma)",
+          question: "তুমি যদি বনের রাজা সিংহ হতে, ঘুম ভাঙানোর অপরাধে ছোট্ট ইঁদুরটিকে ছেড়ে দিতে নাকি শাস্তি দিতে?",
+          optionA: {
+            label: "💚 অপশন ১: দয়া দেখিয়ে ছেড়ে দিতাম",
+            statLabel: "৭৮% শিক্ষার্থী",
+            reason: "কারণ: ক্ষমা মহৎ গুণ, আর ছোট প্রাণীও একদিন বিপদে বড় বন্ধু হয়ে পাশে দাঁড়াতে পারে।"
+          },
+          optionB: {
+            label: "🧡 অপশন ২: সতর্ক করে শাসন করতাম",
+            statLabel: "২২% শিক্ষার্থী",
+            reason: "কারণ: অন্যের বিশ্রামের সময় অসতর্ক না হওয়ার নিয়মও শেখানো প্রয়োজন।"
+          },
+          teacherTip: "ক্ষমাশীলতা কীভাবে শত্রুকেও মিত্রে পরিণত করে তা শিক্ষার্থীদের উদাহরণসহ বলুন।"
+        }
       },
       teacherNotes: "শিক্ষার্থীদের দৈনন্দিন জীবনে সহপাঠীদের সাহায্য করার উদাহরণ দিতে বলুন।",
       quickTeachingSteps: [
@@ -10459,7 +10569,18 @@ export const LION_AND_MOUSE_SLIDE_DECK: SlideDeck = {
           "3. How was the lion trapped later? (In a hunter's strong rope net)",
           "4. How did the little mouse free the king of the jungle? (By chewing the ropes with sharp teeth)"
         ],
-        banglaExplanation: "দ্রুত প্রশ্নের উত্তর দাও এবং গল্পের ঘটনাবলি ধারাবাহিকভাবে স্মরণ করো!"
+        banglaExplanation: "দ্রুত প্রশ্নের উত্তর দাও এবং গল্পের ঘটনাবলি ধারাবাহিকভাবে স্মরণ করো!",
+        quiz: {
+          question: "How did the little mouse free the lion from the hunter's trap?",
+          options: [
+            "By chewing the ropes with sharp teeth",
+            "By calling other lions for help",
+            "By pushing a heavy rock",
+            "By unlocking an iron cage"
+          ],
+          answer: "By chewing the ropes with sharp teeth",
+          hint: "ছোট্ট ইঁদুরটি তার ধারালো দাঁত দিয়ে শিকারির জালের দড়ি কেটে (chewing the ropes) সিংহকে মুক্ত করেছিল।"
+        }
       },
       teacherNotes: "শিক্ষার্থীদের দ্রুত হাত তুলতে উৎসাহিত করুন।",
       quickTeachingSteps: [
@@ -10762,7 +10883,22 @@ export const CLEVER_CROW_SLIDE_DECK: SlideDeck = {
           "2. THINK SCIENTIFICALLY: Brute force (overturning the pitcher) failed, but scientific displacement worked!",
           "3. PATIENCE AND DILIGENCE: Dropping stones one by one requires continuous, focused patience."
         ],
-        banglaExplanation: "কাকের গল্প আমাদের কী শেখায়: ১. 'ইচ্ছা থাকলে উপায় হয়'—দৃঢ় সংকল্প থাকলে কঠিনতম সমস্যারও সমাধান মেলে। ২. গায়ের জোরের চেয়ে বুদ্ধির জোর অনেক বেশি কার্যকর। ৩. ধৈর্য ও একাগ্রতার সাথে লেগে থাকলে সফলতা আসবেই।"
+        banglaExplanation: "কাকের গল্প আমাদের কী শেখায়: ১. 'ইচ্ছা থাকলে উপায় হয়'—দৃঢ় সংকল্প থাকলে কঠিনতম সমস্যারও সমাধান মেলে। ২. গায়ের জোরের চেয়ে বুদ্ধির জোর অনেক বেশি কার্যকর। ৩. ধৈর্য ও একাগ্রতার সাথে লেগে থাকলে সফলতা আসবেই।",
+        debatePrompt: {
+          title: "🤔 মোরাল কম্পাস: শক্তি নাকি বুদ্ধিমত্তা? (Problem-Solving Debate)",
+          question: "কলসের পানি নিচে থাকলে তৃষ্ণার্ত কাকটির কোন পথ বেছে নেওয়া সবচেয়ে বুদ্ধিমানের কাজ?",
+          optionA: {
+            label: "💚 অপশন ১: নুড়ি পাথর ফেলে পানি ওপরে তোলা",
+            statLabel: "৮২% শিক্ষার্থী",
+            reason: "কারণ: ধৈর্য ও বিজ্ঞানের বুদ্ধি খাটালে একবিন্দু পানিও নষ্ট না করে তৃষ্ণা মেটানো যায়।"
+          },
+          optionB: {
+            label: "🧡 অপশন ২: অন্য কোথাও জলাশয় খুঁজতে উড়ে যাওয়া",
+            statLabel: "১৮% শিক্ষার্থী",
+            reason: "কারণ: আশপাশে পুকুর বা নদী থাকলে দ্রুত বেশি পানি পাওয়ার সম্ভাবনাও থাকে।"
+          },
+          teacherTip: "বাস্তব সমস্যার মুখোমুখি হলে হাল না ছেড়ে উপস্থিত বুদ্ধি ব্যবহারের গুরুত্ব আলোচনা করুন।"
+        }
       },
       teacherNotes: "শিক্ষার্থীদের ক্লাসের পড়াশোনা বা গণিতের সমস্যায় হতাশ না হয়ে বুদ্ধি খাটাতে অনুপ্রাণিত করুন।",
       quickTeachingSteps: [
@@ -10789,7 +10925,18 @@ export const CLEVER_CROW_SLIDE_DECK: SlideDeck = {
           "3. Why was the pitcher difficult to overturn? (It was too heavy)",
           "4. How did the crow make the water rise? (By dropping pebbles one by one into the pitcher)"
         ],
-        banglaExplanation: "দ্রুত প্রশ্নের উত্তর দাও এবং গল্পের প্রতিটি গুরুত্বপূর্ণ তথ্য ঝালিয়ে নাও!"
+        banglaExplanation: "দ্রুত প্রশ্নের উত্তর দাও এবং গল্পের প্রতিটি গুরুত্বপূর্ণ তথ্য ঝালিয়ে নাও!",
+        quiz: {
+          question: "How did the clever crow raise the water level inside the heavy pitcher?",
+          options: [
+            "By dropping pebbles one by one",
+            "By breaking the clay pitcher",
+            "By tipping the pitcher over",
+            "By waiting for heavy rain"
+          ],
+          answer: "By dropping pebbles one by one",
+          hint: "বুদ্ধিমান কাকটি একটি একটি করে নুড়ি পাথর (pebbles) কলসে ফেলে পানির উচ্চতা ওপরে তুলেছিল।"
+        }
       },
       teacherNotes: "শিক্ষার্থীদের দ্রুত হাত তুলতে উৎসাহিত করুন।",
       quickTeachingSteps: [
@@ -11120,7 +11267,13 @@ export const SIMA_JESSICA_SLIDE_DECK: SlideDeck = {
           "3. Where is Jessica from? (The United Kingdom)",
           "4. In how many minutes is Jessica's train leaving? (In 10 minutes)"
         ],
-        banglaExplanation: "দ্রুত প্রশ্নের উত্তর দাও এবং পাঠের গুরুত্বপূর্ণ তথ্যগুলো ঝালিয়ে নাও!"
+        banglaExplanation: "দ্রুত প্রশ্নের উত্তর দাও এবং পাঠের গুরুত্বপূর্ণ তথ্যগুলো ঝালিয়ে নাও!",
+        quiz: {
+          question: "Where is Jessica going on holiday in Bangladesh?",
+          options: ["Chattogram", "Sylhet", "Bogura", "Rajshahi"],
+          answer: "Chattogram",
+          hint: "সীমা সিলেটে যাচ্ছে আর যুক্তরাজ্য থেকে আসা জেসিকা ছুটি কাটাতে চট্টগ্রাম (Chattogram) যাচ্ছে।"
+        }
       },
       teacherNotes: "শিক্ষার্থীদের দ্রুত হাত তুলতে উৎসাহিত করুন।",
       quickTeachingSteps: [
@@ -11450,7 +11603,18 @@ export const SAIKATS_FAMILY_SLIDE_DECK: SlideDeck = {
           "3. What does his mother do in her free time? (Enjoys sewing and makes dresses)",
           "4. What does Saikat do to improve his English? (Watches cartoons on TV and reads animal books)"
         ],
-        banglaExplanation: "দ্রুত প্রশ্নের উত্তর দাও এবং পাঠের গুরুত্বপূর্ণ তথ্যগুলো পুনরাবৃত্তি করো!"
+        banglaExplanation: "দ্রুত প্রশ্নের উত্তর দাও এবং পাঠের গুরুত্বপূর্ণ তথ্যগুলো পুনরাবৃত্তি করো!",
+        quiz: {
+          question: "What does Saikat watch on TV every day to improve his English?",
+          options: [
+            "Cartoons in English",
+            "Football matches",
+            "Cooking shows",
+            "Weather reports"
+          ],
+          answer: "Cartoons in English",
+          hint: "ইংরেজি দক্ষতা বাড়াতে সৈকত প্রতিদিন টিভিতে ইংরেজি কার্টুন (Cartoons in English) দেখে এবং বই পড়ে।"
+        }
       },
       teacherNotes: "শিক্ষার্থীদের দ্রুত হাত তুলতে উৎসাহিত করুন।",
       quickTeachingSteps: [
@@ -11781,7 +11945,18 @@ export const FOOD_PYRAMID_SLIDE_DECK: SlideDeck = {
           "3. Which foods give us vitamins for our eyes and health? (Fruits and vegetables)",
           "4. Which foods help our teeth and bones? (Dairy products like milk and eggs)"
         ],
-        banglaExplanation: "দ্রুত প্রশ্নের উত্তর দাও এবং প্রতিটি খাদ্যস্তরের পুষ্টিগুণ পুনরাবৃত্তি করো!"
+        banglaExplanation: "দ্রুত প্রশ্নের উত্তর দাও এবং প্রতিটি খাদ্যস্তরের পুষ্টিগুণ পুনরাবৃত্তি করো!",
+        quiz: {
+          question: "Which food group sits at the bottom base of the Food Pyramid and gives us energy?",
+          options: [
+            "Grains like rice, ruti, and bread",
+            "Fat and cooking oil",
+            "Sweets and butter",
+            "Only cold drinks"
+          ],
+          answer: "Grains like rice, ruti, and bread",
+          hint: "খাদ্য পিরামিডের একদম নিচের ভিত্তি স্তরে ভাত, রুটি ও পাউরুটির মতো দানাদার শস্য (Grains) থাকে যা আমাদের শক্তি জোগায়।"
+        }
       },
       teacherNotes: "শিক্ষার্থীদের দ্রুত হাত তুলতে উৎসাহিত করুন।",
       quickTeachingSteps: [
@@ -12113,7 +12288,18 @@ export const DOCTORS_ADVICE_SLIDE_DECK: SlideDeck = {
           "3. What drinks did the doctor recommend? (A lot of water or juice)",
           "4. What should Sima use when coughing or sneezing? (A tissue, not her hand)"
         ],
-        banglaExplanation: "দ্রুত প্রশ্নের উত্তর দিয়ে পাঠের গুরুত্বপূর্ণ তথ্যগুলো পুনরাবৃত্তি করো!"
+        banglaExplanation: "দ্রুত প্রশ্নের উত্তর দিয়ে পাঠের গুরুত্বপূর্ণ তথ্যগুলো পুনরাবৃত্তি করো!",
+        quiz: {
+          question: "What should Sima cover her mouth and nose with when coughing or sneezing?",
+          options: [
+            "A clean tissue or handkerchief",
+            "Her bare palm",
+            "Her school book",
+            "Nothing at all"
+          ],
+          answer: "A clean tissue or handkerchief",
+          hint: "ফ্লু ছড়ানো রোধে হাঁচি বা কাশির সময় হাত নয়, পরিষ্কার টিস্যু বা রুমাল (tissue or handkerchief) ব্যবহার করা উচিত।"
+        }
       },
       teacherNotes: "শিক্ষার্থীদের দ্রুত হাত তুলতে উৎসাহিত করুন।",
       quickTeachingSteps: [
@@ -12444,7 +12630,18 @@ export const RAJU_OCCUPATIONS_C5_SLIDE_DECK: SlideDeck = {
           "3. What extra task does Raju do in his full-time job? (He teaches new firefighters about safety)",
           "4. What does Raju do in his free time? (He visits schools and talks to students about fire safety)"
         ],
-        banglaExplanation: "দ্রুত প্রশ্নের উত্তর দাও এবং রাজুর কর্মজীবনের গুরুত্বপূর্ণ তথ্যগুলো ঝালিয়ে নাও!"
+        banglaExplanation: "দ্রুত প্রশ্নের উত্তর দাও এবং রাজুর কর্মজীবনের গুরুত্বপূর্ণ তথ্যগুলো ঝালিয়ে নাও!",
+        quiz: {
+          question: "What does Raju love doing in his free time?",
+          options: [
+            "Visiting schools to talk about fire safety",
+            "Traveling abroad by ship",
+            "Selling fire trucks",
+            "Writing storybooks at night"
+          ],
+          answer: "Visiting schools to talk about fire safety",
+          hint: "অবসর সময়ে রাজু বিভিন্ন বিদ্যালয়ে গিয়ে শিক্ষার্থীদের অগ্নি-নিরাপত্তা সম্পর্কে সচেতন করতে ভালোবাসে।"
+        }
       },
       teacherNotes: "শিক্ষার্থীদের দ্রুত হাত তুলতে উৎসাহিত করুন।",
       quickTeachingSteps: [
@@ -12864,7 +13061,18 @@ export const KISHOREGANJ_DISTRICT_SLIDE_DECK: SlideDeck = {
           "• Birthplace of Chandrabati, Sukumar Ray, Zainul Abedin, and Syed Nazrul Islam.",
           "Now complete the 20-mark companion worksheet below!"
         ],
-        banglaExplanation: "অভিনন্দন! তোমরা ৫ম শ্রেণির 'মাই হোম ডিস্ট্রিক্ট: কিশোরগঞ্জ' পাঠটি সম্পূর্ণ করেছ। এবার নিচের ২০ নম্বরের সঙ্গী ওয়ার্কশিটটি পূরণ করো!"
+        banglaExplanation: "অভিনন্দন! তোমরা ৫ম শ্রেণির 'মাই হোম ডিস্ট্রিক্ট: কিশোরগঞ্জ' পাঠটি সম্পূর্ণ করেছ। এবার নিচের ২০ নম্বরের সঙ্গী ওয়ার্কশিটটি পূরণ করো!",
+        quiz: {
+          question: "Which river flows through Kishoreganj town?",
+          options: [
+            "The Narasunda river",
+            "The Karnaphuli river",
+            "The Surma river",
+            "The Teesta river"
+          ],
+          answer: "The Narasunda river",
+          hint: "কিশোরগঞ্জ শহরের বুক চিরে নরসুন্দা নদী (Narasunda river) বয়ে গেছে এবং এখানে শোলাকিয়া ঈদগাহ অবস্থিত।"
+        }
       },
       teacherNotes: "শিক্ষার্থীদের ২০ নম্বরের পূর্ণাঙ্গ সঙ্গী ওয়ার্কশিট সমাধান করতে দিন।",
       quickTeachingSteps: [
@@ -13234,7 +13442,18 @@ export const SAINT_MARTINS_SLIDE_DECK: SlideDeck = {
           "• Famous for sweet coconut water, delicious fish, and peaceful beaches.",
           "Now complete your 20-mark companion worksheet below!"
         ],
-        banglaExplanation: "অভিনন্দন! তোমরা সেন্ট মার্টিন্স প্রবাল দ্বীপের পাঠ সফলভাবে সমাপ্ত করেছ। এবার নিচের ২০ নম্বরের পূর্ণাঙ্গ সঙ্গী ওয়ার্কশিটটি পূরণ করো!"
+        banglaExplanation: "অভিনন্দন! তোমরা সেন্ট মার্টিন্স প্রবাল দ্বীপের পাঠ সফলভাবে সমাপ্ত করেছ। এবার নিচের ২০ নম্বরের পূর্ণাঙ্গ সঙ্গী ওয়ার্কশিটটি পূরণ করো!",
+        quiz: {
+          question: "What makes Saint Martin's Island unique in Bangladesh?",
+          options: [
+            "It is the only coral island in Bangladesh",
+            "It is the highest mountain peak",
+            "It is the largest tea garden",
+            "It is a desert in Rajshahi"
+          ],
+          answer: "It is the only coral island in Bangladesh",
+          hint: "বঙ্গোপসাগরে অবস্থিত সেন্ট মার্টিন্স বাংলাদেশের একমাত্র প্রবাল দ্বীপ (only coral island)।"
+        }
       },
       teacherNotes: "শিক্ষার্থীদের ২০ নম্বরের পূর্ণাঙ্গ সঙ্গী ওয়ার্কশিট সমাধান করতে দিন।",
       quickTeachingSteps: [
@@ -13567,7 +13786,22 @@ export const HARE_AND_TORTOISE_SLIDE_DECK: SlideDeck = {
           "The tortoise crossed the finish line and won the competition.",
           "The tortoise looked back at the hare and smiled. 'Slow and steady wins the race,' he said."
         ],
-        banglaExplanation: "যখন খরগোশের ঘুম ভাঙল, সে ফিনিশ লাইনের দিকে তাকাল। সে নিজের চোখকে বিশ্বাস করতে পারল না! কচ্ছপ প্রায় ফিনিশ লাইনে পৌঁছে গেছে! খরগোশ তার সর্বোচ্চ গতিতে দৌড়াল, কিন্তু বড্ড দেরি হয়ে গিয়েছিল। কচ্ছপ ফিনিশ লাইন অতিক্রম করে প্রতিযোগিতায় বিজয়ী হলো। কচ্ছপ পেছনে ফিরে খরগোশের দিকে তাকিয়ে হাসল। সে বলল, 'ধীর কিন্তু অবিচল ব্যক্তিই দৌড়ে জয়ী হয়।'"
+        banglaExplanation: "যখন খরগোশের ঘুম ভাঙল, সে ফিনিশ লাইনের দিকে তাকাল। সে নিজের চোখকে বিশ্বাস করতে পারল না! কচ্ছপ প্রায় ফিনিশ লাইনে পৌঁছে গেছে! খরগোশ তার সর্বোচ্চ গতিতে দৌড়াল, কিন্তু বড্ড দেরি হয়ে গিয়েছিল। কচ্ছপ ফিনিশ লাইন অতিক্রম করে প্রতিযোগিতায় বিজয়ী হলো। কচ্ছপ পেছনে ফিরে খরগোশের দিকে তাকিয়ে হাসল। সে বলল, 'ধীর কিন্তু অবিচল ব্যক্তিই দৌড়ে জয়ী হয়।'",
+        debatePrompt: {
+          title: "🤔 মোরাল কম্পাস: প্রতিভা নাকি নিয়মিত অধ্যবসায়?",
+          question: "পড়াশোনা বা খেলাধুলায় বড় সাফল্যের জন্য তোমার মতে কোন গুণটি বেশি জরুরি?",
+          optionA: {
+            label: "💚 অপশন ১: কচ্ছপের মতো নিয়মিত ও অবিচল চেষ্টা",
+            statLabel: "৭৬% শিক্ষার্থী",
+            reason: "কারণ: প্রতিদিন অল্প অল্প করে নিরবচ্ছিন্ন পরিশ্রম করলে লক্ষ্য অর্জন নিশ্চিত হয়।"
+          },
+          optionB: {
+            label: "🧡 অপশন ২: খরগোশের মতো দ্রুতগতি ও সতর্কতা",
+            statLabel: "২৪% শিক্ষার্থী",
+            reason: "কারণ: অহংকার ও আলস্য ত্যাগ করতে পারলে দ্রুতগতিও জয়ের বড় শক্তি হতে পারে।"
+          },
+          teacherTip: "প্রতিভা ও নিয়মিত অনুশীলনের সমন্বয় যে সেরা ফলাফল দেয় তা শিক্ষার্থীদের বুঝিয়ে বলুন।"
+        }
       },
       teacherNotes: "গল্পের অমর নীতিবাক্য 'Slow and steady wins the race' বোর্ডে বড় অক্ষরে লিখে সবাইকে দিয়ে পড়ান।",
       quickTeachingSteps: [
@@ -13595,7 +13829,18 @@ export const HARE_AND_TORTOISE_SLIDE_DECK: SlideDeck = {
           "• Tortoise won the race: 'Slow and steady wins the race!',",
           "Now complete your 20-mark companion worksheet below!"
         ],
-        banglaExplanation: "অভিনন্দন! তোমরা খরগোশ ও কচ্ছপের কালজয়ী গল্পের পাঠ সফলভাবে সম্পন্ন করেছ। এবার নিচের ২০ নম্বরের সঙ্গী ওয়ার্কশিটটি পূরণ করো!"
+        banglaExplanation: "অভিনন্দন! তোমরা খরগোশ ও কচ্ছপের কালজয়ী গল্পের পাঠ সফলভাবে সম্পন্ন করেছ। এবার নিচের ২০ নম্বরের সঙ্গী ওয়ার্কশিটটি পূরণ করো!",
+        quiz: {
+          question: "Why did the fast hare lose the race against the tortoise?",
+          options: [
+            "He became overconfident and slept under a tree",
+            "He forgot the way to the river",
+            "He hurt his leg in the forest",
+            "He stopped to swim in a pond"
+          ],
+          answer: "He became overconfident and slept under a tree",
+          hint: "খরগোশ অতিরিক্ত আত্মবিশ্বাসী হয়ে গাছের নিচে ঘুমিয়ে পড়ায় অবিচলভাবে হাঁটা কচ্ছপটি জিতে যায়।"
+        }
       },
       teacherNotes: "শিক্ষার্থীদের ২০ নম্বরের পূর্ণাঙ্গ সঙ্গী ওয়ার্কশিট সমাধান করতে দিন।",
       quickTeachingSteps: [
@@ -14007,7 +14252,18 @@ export const LIBERATION_WAR_MUSEUM_SLIDE_DECK: SlideDeck = {
           "• Saw the personal belongings of martyred intellectuals with deep respect.",
           "Now complete your 20-mark companion worksheet below!"
         ],
-        banglaExplanation: "অভিনন্দন! তোমরা মুক্তিযুদ্ধ জাদুঘর শিক্ষাসফরের পাঠ সফলভাবে সম্পন্ন করেছ। এবার নিচের ২০ নম্বরের সঙ্গী ওয়ার্কশিটটি সমাধান করো!"
+        banglaExplanation: "অভিনন্দন! তোমরা মুক্তিযুদ্ধ জাদুঘর শিক্ষাসফরের পাঠ সফলভাবে সম্পন্ন করেছ। এবার নিচের ২০ নম্বরের সঙ্গী ওয়ার্কশিটটি সমাধান করো!",
+        quiz: {
+          question: "On which date did the students visit the Liberation War Museum?",
+          options: [
+            "14 December",
+            "21 February",
+            "26 March",
+            "16 December"
+          ],
+          answer: "14 December",
+          hint: "পাঠ্যবই অনুযায়ী শিক্ষার্থীরা ১৪ই ডিসেম্বর (14 December) শিক্ষাসফরে মুক্তিযুদ্ধ জাদুঘরে গিয়েছিল।"
+        }
       },
       teacherNotes: "শিক্ষার্থীদের ২০ নম্বরের পূর্ণাঙ্গ সঙ্গী ওয়ার্কশিট সমাধান করতে দিন।",
       quickTeachingSteps: [
@@ -14398,7 +14654,18 @@ export const MARIA_BEAUTIFUL_SLIDE_DECK: SlideDeck = {
           "• Her dreams: go to university, become a writer, and build a school for children.",
           "Now solve your 20-mark companion worksheet below!"
         ],
-        banglaExplanation: "অভিনন্দন! তোমরা 'লাইফ ইজ বিউটিফুল: মারিয়ার অনুপ্রেরণাদায়ী গল্প' পাঠটি সফলভাবে সম্পন্ন করেছ। এবার নিচের ২০ নম্বরের চূড়ান্ত মূল্যায়ন ওয়ার্কশিটটি সমাধান করো!"
+        banglaExplanation: "অভিনন্দন! তোমরা 'লাইফ ইজ বিউটিফুল: মারিয়ার অনুপ্রেরণাদায়ী গল্প' পাঠটি সফলভাবে সম্পন্ন করেছ। এবার নিচের ২০ নম্বরের চূড়ান্ত মূল্যায়ন ওয়ার্কশিটটি সমাধান করো!",
+        quiz: {
+          question: "How does Maria read her lessons every day?",
+          options: [
+            "Using Braille by touching raised dots",
+            "Using a magnifying glass",
+            "Only listening to television",
+            "Reading large wall posters"
+          ],
+          answer: "Using Braille by touching raised dots",
+          hint: "দৃষ্টিপ্রতিবন্ধী মারিয়া আঙুলের ডগা দিয়ে উঁচু বিন্দু ছুঁয়ে ব্রেইল (Braille) পদ্ধতিতে পড়াশোনা করে।"
+        }
       },
       teacherNotes: "শিক্ষার্থীদের ২০ নম্বরের পূর্ণাঙ্গ সঙ্গী ওয়ার্কশিট সমাধান করতে দিন।",
       quickTeachingSteps: [

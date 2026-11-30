@@ -64,6 +64,7 @@ import { SLIDE_DECKS, PILOT_SLIDE_DECK, SlideItem, SyllableWord, SortingItem, Pu
 import { isMobileBrowser, safeSpeak, stopSpeech, unlockMobileAudio } from "@/utils/mobileSpeech";
 import { Button, IconButton, SegmentedControl, AudioButton } from "@/components/ui";
 import { toBnDigits } from "@/utils/bnDigits";
+import SlideInteractiveActivities from "./SlideInteractiveActivities";
 import ActivityAColoringCanvas from "./ActivityAColoringCanvas";
 import StoryVisualStage from "./StoryVisualStage";
 import GenericLessonVisualStage from "./GenericLessonVisualStage";
@@ -183,8 +184,12 @@ export default function MultimediaSlideDeck() {
   const [activeMicSentence, setActiveMicSentence] = useState<number | null>(null);
   const [speechFeedback, setSpeechFeedback] = useState<{ sentenceIdx: number; score: number; text: string; status: "listening" | "success" | "retry" } | null>(null);
 
-  // 2. Character Roleplay Mode (Team Ant vs Team Grasshopper)
-  const [roleplayMode, setRoleplayMode] = useState<"none" | "ant" | "grasshopper">("none");
+  // 2. Dynamic Character Roleplay Mode (keyed per slide so teams auto-reset cleanly)
+  const [roleplayState, setRoleplayState] = useState<{ key: string; mode: string }>({
+    key: "",
+    mode: "none",
+  });
+  const hasHydratedSlidePrefsRef = useRef<boolean>(false);
 
   // 3. Sentence Builder Puzzle
   const [showSentencePuzzle, setShowSentencePuzzle] = useState<boolean>(false);
@@ -219,12 +224,18 @@ export default function MultimediaSlideDeck() {
   // Story Sub-tab Mode (Reading vs Roleplay Dialogue - Option ক)
   const [activeStorySubTab, setActiveStorySubTab] = useState<"reading" | "roleplay">("reading");
 
-  // 9. Interactive Moral Compass Decision (Slide 6)
-  const [moralVote, setMoralVote] = useState<"help" | "strict" | null>(null);
+  // 9. Interactive Moral Compass / Classroom Debate Decision (keyed per slide)
+  const [moralVoteState, setMoralVoteState] = useState<{
+    key: string;
+    vote: "help" | "strict" | null;
+  }>({ key: "", vote: null });
 
   // Sorting Game State (Slide 6 & 7)
   const [sortedItems, setSortedItems] = useState<{ [id: string]: string }>({});
-  const [quizAnswer, setQuizAnswer] = useState<string | null>(null);
+  const [quizState, setQuizState] = useState<{ key: string; answer: string | null }>({
+    key: "",
+    answer: null,
+  });
 
   // Punctuation Game State (Slide 8)
   const [punctuationAnswers, setPunctuationAnswers] = useState<{ [id: string]: string }>({});
@@ -238,6 +249,17 @@ export default function MultimediaSlideDeck() {
   const activeDeck: SlideDeck = SLIDE_DECKS[selectedDeckId] || PILOT_SLIDE_DECK;
   const currentSlide: SlideItem = activeDeck.slides[currentSlideIndex] || activeDeck.slides[0];
   const totalSlides = activeDeck.slides.length;
+  const slideStateKey = `${activeDeck.id}::${currentSlideIndex}`;
+
+  const roleplayMode = roleplayState.key === slideStateKey ? roleplayState.mode : "none";
+  const setRoleplayMode = (mode: string) => setRoleplayState({ key: slideStateKey, mode });
+
+  const quizAnswer = quizState.key === slideStateKey ? quizState.answer : null;
+  const setQuizAnswer = (answer: string | null) => setQuizState({ key: slideStateKey, answer });
+
+  const moralVote = moralVoteState.key === slideStateKey ? moralVoteState.vote : null;
+  const setMoralVote = (vote: "help" | "strict" | null) =>
+    setMoralVoteState({ key: slideStateKey, vote });
 
   // Reusable sound chime helper using Web Audio API (Mobile-Safe Singleton)
   const audioCtxRef = useRef<AudioContext | null>(null);
@@ -543,6 +565,121 @@ export default function MultimediaSlideDeck() {
       }
     };
   }, []);
+
+  // Hydrate initial deck, slide, and classroom studio preferences from URL (?deck=&slide=) & localStorage
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const urlDeck = params.get("deck");
+    const urlSlideRaw = Number.parseInt(params.get("slide") || "", 10);
+
+    let saved: {
+      deckId?: string;
+      slideIndex?: number;
+      accentMode?: "bd" | "intl";
+      speechSpeed?: 0.25 | 0.5 | 0.7 | 0.85;
+      storyViewMode?: "split" | "visual" | "text";
+      teamShaplaScore?: number;
+      teamGolapScore?: number;
+    } | null = null;
+
+    try {
+      const raw = window.localStorage.getItem("pp_slides_state_v1");
+      if (raw) saved = JSON.parse(raw);
+    } catch {}
+
+    const resolvedDeckId =
+      urlDeck && SLIDE_DECKS[urlDeck]
+        ? urlDeck
+        : saved?.deckId && SLIDE_DECKS[saved.deckId]
+          ? saved.deckId
+          : "introducing-jerin";
+
+    const targetDeck = SLIDE_DECKS[resolvedDeckId] || PILOT_SLIDE_DECK;
+    const maxIdx = Math.max(0, targetDeck.slides.length - 1);
+
+    let resolvedSlideIdx = 0;
+    if (urlDeck && SLIDE_DECKS[urlDeck]) {
+      if (Number.isFinite(urlSlideRaw) && urlSlideRaw >= 1) {
+        resolvedSlideIdx = Math.min(urlSlideRaw - 1, maxIdx);
+      }
+    } else if (Number.isFinite(urlSlideRaw) && urlSlideRaw >= 1) {
+      resolvedSlideIdx = Math.min(urlSlideRaw - 1, maxIdx);
+    } else if (typeof saved?.slideIndex === "number" && saved.slideIndex >= 0) {
+      resolvedSlideIdx = Math.min(saved.slideIndex, maxIdx);
+    }
+
+    queueMicrotask(() => {
+      setSelectedDeckId(resolvedDeckId);
+      setCurrentSlideIndex(resolvedSlideIdx);
+      if (saved?.accentMode === "bd" || saved?.accentMode === "intl") {
+        setAccentMode(saved.accentMode);
+      }
+      if (
+        saved?.speechSpeed === 0.25 ||
+        saved?.speechSpeed === 0.5 ||
+        saved?.speechSpeed === 0.7 ||
+        saved?.speechSpeed === 0.85
+      ) {
+        setSpeechSpeed(saved.speechSpeed);
+      }
+      if (
+        saved?.storyViewMode === "split" ||
+        saved?.storyViewMode === "visual" ||
+        saved?.storyViewMode === "text"
+      ) {
+        setStoryViewMode(saved.storyViewMode);
+      }
+      if (typeof saved?.teamShaplaScore === "number" && saved.teamShaplaScore >= 0) {
+        setTeamShaplaScore(saved.teamShaplaScore);
+      }
+      if (typeof saved?.teamGolapScore === "number" && saved.teamGolapScore >= 0) {
+        setTeamGolapScore(saved.teamGolapScore);
+      }
+      hasHydratedSlidePrefsRef.current = true;
+    });
+  }, []);
+
+  // Persist active deck/slide to URL query params (?deck=&slide=) & localStorage
+  useEffect(() => {
+    if (typeof window === "undefined" || !hasHydratedSlidePrefsRef.current) return;
+
+    try {
+      window.localStorage.setItem(
+        "pp_slides_state_v1",
+        JSON.stringify({
+          deckId: activeDeck.id,
+          slideIndex: currentSlideIndex,
+          accentMode,
+          speechSpeed,
+          storyViewMode,
+          teamShaplaScore,
+          teamGolapScore,
+        })
+      );
+    } catch {}
+
+    try {
+      const url = new URL(window.location.href);
+      const desiredSlide = String(currentSlideIndex + 1);
+      if (
+        url.searchParams.get("deck") !== activeDeck.id ||
+        url.searchParams.get("slide") !== desiredSlide
+      ) {
+        url.searchParams.set("deck", activeDeck.id);
+        url.searchParams.set("slide", desiredSlide);
+        window.history.replaceState(null, "", `${url.pathname}?${url.searchParams.toString()}`);
+      }
+    } catch {}
+  }, [
+    activeDeck.id,
+    currentSlideIndex,
+    accentMode,
+    speechSpeed,
+    storyViewMode,
+    teamShaplaScore,
+    teamGolapScore,
+  ]);
 
   // Auto-stop speech on slide change or deck switch
   useEffect(() => {
@@ -2879,33 +3016,74 @@ export default function MultimediaSlideDeck() {
     URL.revokeObjectURL(url);
   };
 
-  const isStorySlide = Boolean(currentSlide.hasVisualStage || currentSlide.id === 3 || currentSlide.id === 4 || currentSlide.id === 5);
+  const isColoringSlide = Boolean(
+    currentSlide.content.enableColoringStudio ||
+      (currentSlide.id === 1 && selectedDeckId === "ant-and-grasshopper")
+  );
+  const isStorySlide = Boolean(
+    currentSlide.hasVisualStage ||
+      currentSlide.id === 3 ||
+      currentSlide.id === 4 ||
+      currentSlide.id === 5
+  );
+
+  // Extract dynamic roleplay teams from current slide's dialogue (replaces hardcoded Ant/Grasshopper)
+  const dialogueRoles = Array.from(
+    new Map(
+      (currentSlide.content.dialogue || []).map((d) => {
+        const roleKey = d.team || d.speaker;
+        const cleanSpeaker = d.speaker.replace(/\s*\([^)]*\)/g, "").trim();
+        return [
+          roleKey,
+          {
+            value: roleKey,
+            label: `${d.avatar} ${cleanSpeaker}`,
+            speaker: d.speaker,
+          },
+        ];
+      })
+    ).values()
+  );
 
   // Reusable Story Reading & Roleplay Dialogue Arena Renderer (Option ক: Sub-tabbed Architecture)
   const renderStoryContent = () => {
     const hasDialogue = Boolean(currentSlide.content.dialogue && currentSlide.content.dialogue.length > 0);
+    const hasEnglishSentences = Boolean(
+      currentSlide.content.englishText && currentSlide.content.englishText.length > 0
+    );
+
+    if (!hasDialogue && !hasEnglishSentences) {
+      return null;
+    }
 
     return (
       <div className="space-y-3">
         {/* Sub-tab Switcher Header when slide has dialogue */}
         {hasDialogue ? (
           <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-2 border-b border-slate-200 gap-2 shrink-0">
-            <SegmentedControl
-              value={activeStorySubTab}
-              onChange={(v) => {
-                setActiveStorySubTab(v);
-                playChime("click");
-              }}
-              ariaLabel="গল্প ও সংলাপ মোড"
-              roleMode="tablist"
-              size="sm"
-              options={[
-                { value: "reading", label: "📖 গল্প পাঠ", icon: <BookOpen className="w-3.5 h-3.5" /> },
-                { value: "roleplay", label: "🎭 রোলপ্লে সংলাপ", icon: <Sparkles className="w-3.5 h-3.5" /> },
-              ]}
-            />
+            {hasEnglishSentences ? (
+              <SegmentedControl
+                value={activeStorySubTab}
+                onChange={(v) => {
+                  setActiveStorySubTab(v);
+                  playChime("click");
+                }}
+                ariaLabel="গল্প ও সংলাপ মোড"
+                roleMode="tablist"
+                size="sm"
+                options={[
+                  { value: "reading", label: "📖 গল্প পাঠ", icon: <BookOpen className="w-3.5 h-3.5" /> },
+                  { value: "roleplay", label: "🎭 রোলপ্লে সংলাপ", icon: <Sparkles className="w-3.5 h-3.5" /> },
+                ]}
+              />
+            ) : (
+              <span className="flex items-center gap-1.5 text-xs font-bold text-[#0F172A]">
+                <Sparkles className="w-4 h-4 text-[#006A4E]" />
+                <span>🎭 রোলপ্লে সংলাপ</span>
+              </span>
+            )}
 
-            {activeStorySubTab === "reading" ? (
+            {hasEnglishSentences && activeStorySubTab === "reading" ? (
               <SegmentedControl
                 value={storyLayoutMode}
                 onChange={(v) => {
@@ -2922,7 +3100,7 @@ export default function MultimediaSlideDeck() {
                 ]}
               />
             ) : (
-              <SegmentedControl
+              <SegmentedControl<string>
                 value={roleplayMode}
                 onChange={(v) => {
                   setRoleplayMode(v);
@@ -2934,8 +3112,7 @@ export default function MultimediaSlideDeck() {
                 className="self-end sm:self-auto"
                 options={[
                   { value: "none", label: "সকল" },
-                  { value: "ant", label: "🐜 দল পিঁপড়া" },
-                  { value: "grasshopper", label: "🦗 দল ঘাসফড়িং" },
+                  ...dialogueRoles.map((r) => ({ value: r.value, label: r.label })),
                 ]}
               />
             )}
@@ -2974,7 +3151,7 @@ export default function MultimediaSlideDeck() {
         )}
 
         {/* Sub-Tab 1: Reading Text Area */}
-        {(!hasDialogue || activeStorySubTab === "reading") && (
+        {hasEnglishSentences && (!hasDialogue || activeStorySubTab === "reading") && (
           <div className="space-y-3">
 
       {/* Mode 1: Natural Flowing Textbook Paragraph */}
@@ -3281,14 +3458,16 @@ export default function MultimediaSlideDeck() {
     </div>
   )}
 
-  {/* Sub-Tab 2: Roleplay Dialogue Arena (Slide 4) */}
-  {hasDialogue && activeStorySubTab === "roleplay" && (
+  {/* Sub-Tab 2: Roleplay Dialogue Arena */}
+  {hasDialogue && (!hasEnglishSentences || activeStorySubTab === "roleplay") && (
     <div className="space-y-3 animate-fade-in">
       <div className="grid grid-cols-1 gap-2.5">
             {currentSlide.content.dialogue?.map((d, dIdx) => {
-              const isAntOrGuide = d.speaker === "Ant" || d.speaker.includes("Guide") || d.speaker.includes("Student A");
-              const isMyTeam = (roleplayMode === "ant" && isAntOrGuide) || (roleplayMode === "grasshopper" && !isAntOrGuide);
-              const isOtherTeam = (roleplayMode === "ant" && !isAntOrGuide) || (roleplayMode === "grasshopper" && isAntOrGuide);
+              const roleKey = d.team || d.speaker;
+              const roleIndex = dialogueRoles.findIndex((r) => r.value === roleKey);
+              const isWarmTone = roleIndex <= 0 || roleIndex % 2 === 0;
+              const isMyTeam = roleplayMode !== "none" && roleplayMode === roleKey;
+              const isOtherTeam = roleplayMode !== "none" && roleplayMode !== roleKey;
 
               return (
                 <div 
@@ -3314,14 +3493,14 @@ export default function MultimediaSlideDeck() {
                     }
                   }}
                   className={`p-4 rounded-2xl border text-sm font-semibold flex items-start gap-3.5 cursor-pointer hover:shadow-md transition-all touch-manipulation select-none active:scale-98 relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 ${
-                    isAntOrGuide 
+                    isWarmTone 
                       ? "bg-amber-50/80 border-amber-200 text-amber-950 hover:border-amber-300 active:bg-amber-100" 
                       : "bg-sky-50/80 border-sky-200 text-sky-950 hover:border-sky-300 active:bg-sky-100"
                   } ${isMyTeam ? "ring-2 ring-purple-500 shadow-md scale-102" : isOtherTeam ? "opacity-75" : ""}`}
                   title="সংলাপটি শব্দ ধরে ধরে শুনতে ক্লিক করুন"
                 >
                   {isMyTeam && (
-                    <span className="absolute -top-2.5 right-3 px-2 py-0.5 rounded-full bg-purple-600 text-white text-[10px] font-black shadow-xs flex items-center gap-1 animate-pulse">
+                    <span className="absolute -top-2.5 right-3 px-2 py-0.5 rounded-full bg-purple-600 text-white text-[10px] font-bold shadow-xs flex items-center gap-1">
                       <span>⭐ তোমার দলের সংলাপ!</span>
                     </span>
                   )}
@@ -3330,7 +3509,7 @@ export default function MultimediaSlideDeck() {
                   </span>
                   <div className="flex-1">
                     <div className="flex items-center gap-1.5">
-                      <strong className={`block text-xs uppercase tracking-wider ${d.speaker === "Ant" ? "text-amber-800" : "text-sky-800"}`}>
+                      <strong className={`block text-xs uppercase tracking-wider ${isWarmTone ? "text-amber-800" : "text-sky-800"}`}>
                         {d.speaker}:
                       </strong>
                       <span className="text-[10px] px-2 py-0.2 rounded-full font-bold bg-white/80 border border-slate-200 text-slate-600">
@@ -3362,6 +3541,44 @@ export default function MultimediaSlideDeck() {
     </div>
   );
 };
+
+  const activeDebate =
+    currentSlide.content.debatePrompt ||
+    ((currentSlide.id === 6 || currentSlide.id === 5) && selectedDeckId === "ant-and-grasshopper"
+      ? {
+          title: "🤔 মোরাল কম্পাস: নৈতিক সিদ্ধান্ত (Moral Dilemma)",
+          question:
+            "তুমি যদি সেই পরিশ্রমী পিঁপড়া হতে, তবে অনাহারে কাঁপতে থাকা বন্ধু ঘাসফড়িংকে খাবার দিতে?",
+          optionA: {
+            label: "💚 অপশন ১: খাবার দিয়ে বাঁচাতাম",
+            statLabel: "৬৪% শিক্ষার্থী",
+            reason:
+              "কারণ: বিপদের দিনে প্রকৃত বন্ধুকে ফিরিয়ে দেওয়া যায় না (সহমর্মিতা ও বন্ধুত্ব)।",
+          },
+          optionB: {
+            label: "🧡 অপশন ২: কঠোর হয়ে শিক্ষা দিতাম",
+            statLabel: "৩৬% শিক্ষার্থী",
+            reason:
+              "কারণ: অলসতার কুফল না বুঝলে সে ভবিষ্যতেও পরিশ্রম করতে শিখবে না (দায়িত্ববোধ)।",
+          },
+          teacherTip:
+            "উভয় উত্তরেরই যৌক্তিক ভিত্তি রয়েছে। শিক্ষার্থীদের যুক্তি উপস্থাপনের সুযোগ দিন!",
+        }
+      : undefined);
+
+  const hasInteractiveBlocks = Boolean(
+    (currentSlide.content.vocabulary && currentSlide.content.vocabulary.length > 0) ||
+      currentSlide.content.sortingGame ||
+      currentSlide.content.punctuationDrill ||
+      currentSlide.content.quiz ||
+      activeDebate
+  );
+
+  const handleInspectWord = (word: SyllableWord) => {
+    setInspectedWord(word);
+    handleSpeak(word.word);
+    playChime("click");
+  };
 
   return (
     <article 
@@ -4410,8 +4627,8 @@ export default function MultimediaSlideDeck() {
 
           {/* 📖 Slide Presentation Arena */}
           <div className="w-full">
-            {/* 🎨 Activity A: Interactive SVG Coloring Studio (Ant & Grasshopper Slide 1 Exclusive) */}
-            {currentSlide.id === 1 && selectedDeckId === "ant-and-grasshopper" && (
+            {/* 🎨 Interactive SVG Coloring Studio (Schema-driven via enableColoringStudio) */}
+            {isColoringSlide && (
               <div className="p-3.5 sm:p-5 rounded-3xl bg-white border border-slate-200 shadow-xs">
                 <ActivityAColoringCanvas playChime={playChime} />
               </div>
@@ -4698,8 +4915,24 @@ export default function MultimediaSlideDeck() {
                     </div>
                     {/* Right 50%: Tabbed Story Reading & Roleplay Arena */}
                     <div className="h-full flex flex-col min-h-0 p-3.5 sm:p-5 rounded-3xl bg-white border border-slate-200 shadow-2xs">
-                      <div className="flex-1 overflow-y-auto pr-1 sm:pr-1.5 scrollbar-thin scrollbar-thumb-purple-200 hover:scrollbar-thumb-purple-300 min-h-0">
+                      <div className="flex-1 overflow-y-auto pr-1 sm:pr-1.5 scrollbar-thin scrollbar-thumb-purple-200 hover:scrollbar-thumb-purple-300 min-h-0 space-y-4">
                         {renderStoryContent()}
+                        <SlideInteractiveActivities
+                          activeDeck={activeDeck}
+                          currentSlide={currentSlide}
+                          activeDebate={activeDebate}
+                          compactGrid={true}
+                          sortedItems={sortedItems}
+                          punctuationAnswers={punctuationAnswers}
+                          quizAnswer={quizAnswer}
+                          moralVote={moralVote}
+                          onInspectWord={handleInspectWord}
+                          onSortItem={handleSortItem}
+                          onPunctuationAnswer={handlePunctuationAnswer}
+                          onSelectQuizAnswer={setQuizAnswer}
+                          onSelectMoralVote={setMoralVote}
+                          playChime={playChime}
+                        />
                       </div>
                       {currentSlide.content.banglaExplanation && (
                         <div className="mt-2.5 pt-2 border-t border-purple-100 flex items-start justify-between gap-2 shrink-0">
@@ -5040,8 +5273,24 @@ export default function MultimediaSlideDeck() {
 
                     {/* Mode 3: Full-Width Story Text Reading */}
                     {storyViewMode === "text" && (
-                      <div className="p-4 sm:p-6 rounded-3xl bg-white border border-slate-200 shadow-2xs">
+                      <div className="p-4 sm:p-6 rounded-3xl bg-white border border-slate-200 shadow-2xs space-y-4">
                         {renderStoryContent()}
+                        <SlideInteractiveActivities
+                          activeDeck={activeDeck}
+                          currentSlide={currentSlide}
+                          activeDebate={activeDebate}
+                          compactGrid={false}
+                          sortedItems={sortedItems}
+                          punctuationAnswers={punctuationAnswers}
+                          quizAnswer={quizAnswer}
+                          moralVote={moralVote}
+                          onInspectWord={handleInspectWord}
+                          onSortItem={handleSortItem}
+                          onPunctuationAnswer={handlePunctuationAnswer}
+                          onSelectQuizAnswer={setQuizAnswer}
+                          onSelectMoralVote={setMoralVote}
+                          playChime={playChime}
+                        />
                         {currentSlide.content.banglaExplanation && (
                           <div className="mt-3 pt-2.5 border-t border-purple-100 flex items-start justify-between gap-2">
                             <p className="text-xs sm:text-sm text-purple-900 font-medium leading-relaxed">
@@ -5062,357 +5311,49 @@ export default function MultimediaSlideDeck() {
                       </div>
                     )}
                   </div>
-                ) : currentSlide.id !== 1 ? (
+                ) : !(
+                    isColoringSlide &&
+                    !currentSlide.content.englishText?.length &&
+                    !hasInteractiveBlocks &&
+                    !currentSlide.content.banglaExplanation
+                  ) ? (
                   <div className="p-4 sm:p-6 rounded-3xl bg-white border border-slate-200 shadow-xs space-y-4">
-                    {currentSlide.content.englishText && currentSlide.content.englishText.length > 0 && renderStoryContent()}
+                    {renderStoryContent()}
+                    <SlideInteractiveActivities
+                      activeDeck={activeDeck}
+                      currentSlide={currentSlide}
+                      activeDebate={activeDebate}
+                      compactGrid={false}
+                      sortedItems={sortedItems}
+                      punctuationAnswers={punctuationAnswers}
+                      quizAnswer={quizAnswer}
+                      moralVote={moralVote}
+                      onInspectWord={handleInspectWord}
+                      onSortItem={handleSortItem}
+                      onPunctuationAnswer={handlePunctuationAnswer}
+                      onSelectQuizAnswer={setQuizAnswer}
+                      onSelectMoralVote={setMoralVote}
+                      playChime={playChime}
+                    />
 
-                {/* 🔤 Syllable Phonics Lab & Visual Picture Cards (Slide 2) */}
-                {currentSlide.content.vocabulary && (
-                  <div className="space-y-2.5">
-                    <div className="flex items-center justify-between pb-1 border-b border-slate-100">
-                      <p className="text-xs font-black uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
-                        <Volume2 className="w-3.5 h-3.5 text-emerald-600" />
-                        <span>শব্দভাণ্ডার ও পিকচার ফ্ল্যাশকার্ড (শব্দে ক্লিক করে বড় করে দেখুন):</span>
-                      </p>
-                      <span className="text-[11px] text-emerald-700 font-bold hidden sm:inline">🎴 ভিজ্যুয়াল ফ্ল্যাশকার্ড ভিউ</span>
-                    </div>
-
-                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                      {currentSlide.content.vocabulary.map((v, vIdx) => (
-                        <button
-                          key={vIdx}
-                          type="button"
-                          onClick={() => {
-                            setInspectedWord(v);
-                            handleSpeak(v.word);
-                            playChime("click");
-                          }}
-                          className="group p-3.5 rounded-2xl border border-slate-200 bg-slate-50/80 hover:bg-emerald-50 hover:border-emerald-300 active:bg-emerald-100 text-left transition-all hover:scale-102 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 shadow-2xs touch-manipulation select-none relative overflow-hidden"
-                        >
-                          <div className="flex items-center justify-between">
-                            <strong className="text-emerald-800 text-sm sm:text-base flex items-center gap-1.5 group-hover:scale-105 transition-transform">
-                              <span className="text-xl sm:text-2xl p-1 bg-white rounded-lg shadow-2xs">{v.icon}</span>
-                              <span>{v.word}</span>
-                            </strong>
-                            <span className="text-[10px] text-slate-400 font-mono">{v.phonetic}</span>
-                          </div>
-                          <div className="text-[11px] font-bold text-purple-700 mt-2 flex items-center gap-1">
-                            <span>{v.syllables.join(" • ")}</span>
-                          </div>
-                          <span className="text-xs text-slate-600 block mt-0.5 font-medium">{v.meaning}</span>
-                          <div className="mt-2 text-[10px] font-bold text-emerald-600 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                            <span>🔍 বিস্তারিত ফ্ল্যাশকার্ড খুলুন</span>
-                          </div>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                {/* 🧺 Dynamic Sorting Game (Materials vs Steps / Summer vs Winter) */}
-                {currentSlide.content.sortingGame && (() => {
-                  const categories = currentSlide.content.sortingGame.categories || {
-                    cat1: { id: "summer", label: "☀️ Summer Basket (গ্রীষ্মের ঝুড়ি)", icon: "☀️", theme: "amber" },
-                    cat2: { id: "winter", label: "❄️ Winter Basket (শীতের ঝুড়ি)", icon: "❄️", theme: "sky" }
-                  };
-
-                  return (
-                    <div className="space-y-4">
-                      <div className="flex items-center justify-between pb-1 border-b border-slate-100">
-                        <span className="text-xs font-black uppercase text-amber-800 tracking-wider flex items-center gap-1.5">
-                          <Sparkles className="w-4 h-4 text-amber-600" />
-                          <span>{currentSlide.content.sortingGame.instruction || "শব্দ বাছাই খেলা (Sorting Game)"}</span>
-                        </span>
-                        <span className="text-[11px] text-slate-500 font-semibold">কার্ডে ক্লিক করে সঠিক ঝুড়িতে পাঠাও</span>
-                      </div>
-
-                      {/* Two Baskets Arena */}
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        {/* Basket 1 */}
-                        <div className="p-4 rounded-2xl bg-amber-50/80 border-2 border-amber-300/80 space-y-2 min-h-[140px] flex flex-col">
-                          <div className="flex items-center justify-between">
-                            <span className="font-black text-amber-900 text-sm flex items-center gap-1.5">
-                              <span>{categories.cat1.icon}</span>
-                              <span>{categories.cat1.label}</span>
-                            </span>
-                            <span className="text-xs font-bold text-amber-800 px-2 py-0.5 rounded-full bg-white">
-                              {Object.values(sortedItems).filter((v) => v === categories.cat1.id).length} টি আইটেম
-                            </span>
-                          </div>
-                          <div className="flex-1 flex flex-wrap gap-1.5 content-start pt-1">
-                            {currentSlide.content.sortingGame.items
-                              .filter((item) => sortedItems[item.id] === categories.cat1.id)
-                              .map((item) => (
-                                <span 
-                                  key={item.id} 
-                                  className="px-2.5 py-1 rounded-xl text-xs font-bold bg-white text-amber-900 border border-amber-200 shadow-2xs flex items-center gap-1 animate-scale-up"
-                                >
-                                  <span>{item.icon}</span>
-                                  <span>{item.label}</span>
-                                </span>
-                              ))}
-                          </div>
-                        </div>
-
-                        {/* Basket 2 */}
-                        <div className="p-4 rounded-2xl bg-sky-50/80 border-2 border-sky-300/80 space-y-2 min-h-[140px] flex flex-col">
-                          <div className="flex items-center justify-between">
-                            <span className="font-black text-sky-900 text-sm flex items-center gap-1.5">
-                              <span>{categories.cat2.icon}</span>
-                              <span>{categories.cat2.label}</span>
-                            </span>
-                            <span className="text-xs font-bold text-sky-800 px-2 py-0.5 rounded-full bg-white">
-                              {Object.values(sortedItems).filter((v) => v === categories.cat2.id).length} টি আইটেম
-                            </span>
-                          </div>
-                          <div className="flex-1 flex flex-wrap gap-1.5 content-start pt-1">
-                            {currentSlide.content.sortingGame.items
-                              .filter((item) => sortedItems[item.id] === categories.cat2.id)
-                              .map((item) => (
-                                <span 
-                                  key={item.id} 
-                                  className="px-2.5 py-1 rounded-xl text-xs font-bold bg-white text-sky-900 border border-sky-200 shadow-2xs flex items-center gap-1 animate-scale-up"
-                                >
-                                  <span>{item.icon}</span>
-                                  <span>{item.label}</span>
-                                </span>
-                              ))}
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Available Unsorted Words Pool */}
-                      <div className="space-y-1.5 pt-1">
-                        <p className="text-[11px] font-bold uppercase text-slate-500">বাকি আইটেমগুলো ঝুড়িতে পাঠাও (ক্লিক করো):</p>
-                        <div className="flex flex-wrap gap-2">
-                          {currentSlide.content.sortingGame.items
-                            .filter((item) => !sortedItems[item.id])
-                            .map((item) => (
-                              <div key={item.id} className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
-                                <span className="text-xs font-bold px-2 py-0.5 text-slate-800">{item.icon} {item.label}</span>
-                                <button
-                                  type="button"
-                                  onClick={() => handleSortItem(item.id, categories.cat1.id)}
-                                  className="px-2.5 py-1 min-h-[32px] rounded-lg bg-amber-500 text-white font-bold text-xs hover:bg-amber-600 active:scale-95 touch-manipulation select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
-                                  title={`${categories.cat1.label} এ দাও`}
-                                >
-                                  {categories.cat1.label.split("(")[0]}
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={() => handleSortItem(item.id, categories.cat2.id)}
-                                  className="px-2.5 py-1 min-h-[32px] rounded-lg bg-sky-500 text-white font-bold text-xs hover:bg-sky-600 active:scale-95 touch-manipulation select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
-                                  title={`${categories.cat2.label} এ দাও`}
-                                >
-                                  {categories.cat2.label.split("(")[0]}
-                                </button>
-                              </div>
-                            ))}
-                          {currentSlide.content.sortingGame.items.every((item) => sortedItems[item.id]) && (
-                            <div className="w-full p-2.5 rounded-xl bg-emerald-100 text-emerald-800 font-bold text-xs text-center flex items-center justify-center gap-2">
-                              <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                              <span>চমৎকার! সকল উপাদান সঠিকভাবে সাজানো সম্পন্ন হয়েছে! 🎉</span>
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })()}
-
-                {/* ✍️ Punctuation Detective Drill (Slide 8) */}
-                {currentSlide.content.punctuationDrill && (
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between pb-1 border-b border-slate-100">
-                      <span className="text-xs font-black uppercase text-indigo-800 tracking-wider flex items-center gap-1.5">
-                        <Sparkles className="w-4 h-4 text-indigo-600" />
-                        <span>এনসিটিবি Page 113: বিরামচিহ্ন ডিটেকটিভ (Punctuation Detective)</span>
-                      </span>
-                      <span className="text-[11px] text-slate-500 font-semibold">সঠিক চিহ্ন বাছাই করো</span>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      {currentSlide.content.punctuationDrill.challenges.map((c) => {
-                        const userChoice = punctuationAnswers[c.id];
-                        const isCorrect = userChoice === c.missingMark;
-
-                        return (
-                          <div key={c.id} className="p-3.5 rounded-2xl border border-slate-200 bg-slate-50 space-y-2">
-                            <p className="font-bold text-sm text-slate-800">
-                              <span>{c.sentenceBefore} </span>
-                              <span className={`inline-block px-2 py-0.5 rounded-md font-mono font-black text-sm border ${
-                                userChoice
-                                  ? isCorrect
-                                    ? "bg-emerald-100 text-emerald-800 border-emerald-300"
-                                    : "bg-rose-100 text-rose-800 border-rose-300"
-                                  : "bg-white text-slate-400 border-slate-300"
-                              }`}>
-                                {userChoice || "[ ? ]"}
-                              </span>
-                              <span> {c.sentenceAfter || ""}</span>
-                            </p>
-                            <p className="text-[11px] text-slate-500 font-medium">অর্থ: {c.meaning}</p>
-                            <div className="flex items-center gap-1.5 pt-1">
-                              {c.options.map((opt) => (
-                                <button
-                                  key={opt}
-                                  type="button"
-                                  onClick={() => handlePunctuationAnswer(c.id, opt)}
-                                  className={`px-3 py-1.5 min-h-[32px] rounded-lg text-xs font-bold border transition-all touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
-                                    userChoice === opt
-                                      ? isCorrect
-                                        ? "bg-emerald-600 text-white border-emerald-700"
-                                        : "bg-rose-500 text-white border-rose-600"
-                                      : "bg-white text-slate-700 border-slate-200 hover:bg-slate-100"
-                                  }`}
-                                >
-                                  {opt}
-                                </button>
-                              ))}
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-                )}
-
-                {/* Interactive MCQ Quiz Activity */}
-                {currentSlide.content.quiz && (
-                  <div className="space-y-3">
-                    <p className="text-xs font-bold uppercase tracking-wider text-purple-700">
-                      শ্রেণিকক্ষের কুইজ: {currentSlide.content.quiz.question}
-                    </p>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                      {currentSlide.content.quiz.options.map((opt, oIdx) => {
-                        const isCorrect = opt === currentSlide.content.quiz?.answer;
-                        const isSelected = quizAnswer === opt;
-                        let btnStyle = "bg-slate-50 border-slate-200 text-slate-800 hover:bg-slate-100";
-
-                        if (quizAnswer) {
-                          if (isCorrect) {
-                            btnStyle = "bg-emerald-500 text-white border-emerald-600 shadow-sm";
-                          } else if (isSelected && !isCorrect) {
-                            btnStyle = "bg-rose-500 text-white border-rose-600";
-                          } else {
-                            btnStyle = "bg-slate-50 border-slate-200 opacity-60";
-                          }
-                        }
-
-                        return (
-                          <button
-                            key={oIdx}
-                            type="button"
-                            onClick={() => {
-                              setQuizAnswer(opt);
-                              if (isCorrect) playChime("fanfare");
-                              else playChime("click");
-                            }}
-                            className={`p-3 rounded-xl border font-bold text-xs sm:text-sm text-left transition-all ${btnStyle}`}
-                          >
-                            {opt}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                )}
-
-                {/* 🤔 Moral Compass: Moral Dilemma (Ant and Grasshopper Slide 5 & 6) */}
-                {(currentSlide.id === 6 || currentSlide.id === 5) && selectedDeckId === "ant-and-grasshopper" && (
-                  <div className="p-4 rounded-2xl bg-gradient-to-br from-purple-50 via-indigo-50 to-pink-50 border-2 border-purple-200/80 shadow-xs space-y-3">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-black uppercase text-purple-900 tracking-wider flex items-center gap-1.5">
-                        <Sparkles className="w-4 h-4 text-purple-600" />
-                        <span>🤔 মোরাল কম্পাস: নৈতিক সিদ্ধান্ত (Moral Dilemma)</span>
-                      </span>
-                      <span className="text-[11px] font-bold text-purple-700 bg-white/90 px-2 py-0.5 rounded-full border border-purple-200">
-                        শ্রেণিকক্ষে বিতর্ক
-                      </span>
-                    </div>
-                    <p className="text-xs sm:text-sm font-bold text-slate-800">
-                      &quot;তুমি যদি সেই পরিশ্রমী পিঁপড়া হতে, তবে অনাহারে কাঁপতে থাকা বন্ধু ঘাসফড়িংকে খাবার দিতে?&quot;
-                    </p>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setMoralVote("help");
-                          playChime("fanfare");
-                          confetti({ particleCount: 35, spread: 60, origin: { y: 0.6 } });
-                        }}
-                        className={`p-3 rounded-xl border text-left transition-all active:scale-95 ${
-                          moralVote === "help"
-                            ? "bg-emerald-600 text-white border-emerald-700 shadow-md ring-2 ring-emerald-400 font-bold"
-                            : "bg-white text-slate-800 border-slate-200 hover:bg-emerald-50 hover:border-emerald-300 font-semibold"
-                        }`}
-                      >
-                        <div className="flex items-center justify-between text-xs sm:text-sm">
-                          <span>💚 অপশন ১: খাবার দিয়ে বাঁচাতাম</span>
-                          {moralVote && <span className="font-mono font-black text-xs">৬৪% শিক্ষার্থী</span>}
-                        </div>
-                        <p className={`text-[11px] mt-1 ${moralVote === "help" ? "text-emerald-100" : "text-slate-500"}`}>
-                          কারণ: বিপদের দিনে প্রকৃত বন্ধুকে ফিরিয়ে দেওয়া যায় না (সহমর্মিতা ও বন্ধুত্ব)।
+                    {/* Bangla Meaning & Context Box */}
+                    {currentSlide.content.banglaExplanation && (
+                      <div className="p-3.5 rounded-2xl bg-[#EEF8F3]/70 border border-[#CBE5D8] flex items-start justify-between gap-3">
+                        <p className="text-xs sm:text-sm text-[#0F172A] leading-relaxed font-medium">
+                          <strong className="text-[#00563F] font-bold">বাংলা ভাবার্থ:</strong> {currentSlide.content.banglaExplanation}
                         </p>
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setMoralVote("strict");
-                          playChime("click");
-                          confetti({ particleCount: 20, spread: 40, origin: { y: 0.6 } });
-                        }}
-                        className={`p-3 rounded-xl border text-left transition-all active:scale-95 ${
-                          moralVote === "strict"
-                            ? "bg-amber-600 text-white border-amber-700 shadow-md ring-2 ring-amber-400 font-bold"
-                            : "bg-white text-slate-800 border-slate-200 hover:bg-amber-50 hover:border-amber-300 font-semibold"
-                        }`}
-                      >
-                        <div className="flex items-center justify-between text-xs sm:text-sm">
-                          <span>🧡 অপশন ২: কঠোর হয়ে শিক্ষা দিতাম</span>
-                          {moralVote && <span className="font-mono font-black text-xs">৩৬% শিক্ষার্থী</span>}
-                        </div>
-                        <p className={`text-[11px] mt-1 ${moralVote === "strict" ? "text-amber-100" : "text-slate-500"}`}>
-                          কারণ: অলসতার কুফল না বুঝলে সে ভবিষ্যতেও পরিশ্রম করতে শিখবে না (দায়িত্ববোধ)।
-                        </p>
-                      </button>
-                    </div>
-
-                    {moralVote && (
-                      <div className="p-2.5 rounded-xl bg-white/90 border border-purple-200 text-xs font-semibold text-purple-900 flex items-center justify-between gap-2 animate-fade-in">
-                        <span>💡 শিক্ষক সহায়িকা নোট: উভয় উত্তরেরই যৌক্তিক ভিত্তি রয়েছে। শিক্ষার্থীদের যুক্তি উপস্থাপনের সুযোগ দিন!</span>
-                        <button
-                          type="button"
-                          onClick={() => setMoralVote(null)}
-                          className="text-[11px] text-purple-600 hover:underline shrink-0 font-bold"
-                        >
-                          ভোট রিসেট
-                        </button>
+                        <AudioButton
+                          isPlaying={isBanglaSpeaking}
+                          onClick={() => isBanglaSpeaking ? stopAllSpeech() : speakBangla(currentSlide.content.banglaExplanation!)}
+                          size="sm"
+                          ariaLabel="বাংলায় ভাবার্থ শুনুন"
+                          playingAriaLabel="বাংলা ভাবার্থ থামান"
+                          className="shrink-0"
+                        />
                       </div>
                     )}
                   </div>
-                )}
-
-                {/* Bangla Meaning & Context Box */}
-                {currentSlide.content.banglaExplanation && (
-                  <div className="p-3.5 rounded-2xl bg-[#EEF8F3]/70 border border-[#CBE5D8] flex items-start justify-between gap-3">
-                    <p className="text-xs sm:text-sm text-[#0F172A] leading-relaxed font-medium">
-                      <strong className="text-[#00563F] font-bold">বাংলা ভাবার্থ:</strong> {currentSlide.content.banglaExplanation}
-                    </p>
-                    <AudioButton
-                      isPlaying={isBanglaSpeaking}
-                      onClick={() => isBanglaSpeaking ? stopAllSpeech() : speakBangla(currentSlide.content.banglaExplanation!)}
-                      size="sm"
-                      ariaLabel="বাংলায় ভাবার্থ শুনুন"
-                      playingAriaLabel="বাংলা ভাবার্থ থামান"
-                      className="shrink-0"
-                    />
-                  </div>
-                )}
-              </div>
-            ) : null}
+                ) : null}
           </div>
         </div>
 

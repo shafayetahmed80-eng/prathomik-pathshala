@@ -1,5 +1,5 @@
-:HL["/_next/static/css/1337848a4d20c67c.css","style"]
+:HL["/_next/static/css/972da341805f9ab2.css","style"]
 :HL["https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700&family=Atma:wght@400;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Mina:wght@400;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Serif+Bengali:wght@400;600;700&display=swap","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"8hYyRzJ1WICdLnFkEoKhp","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"fAo12Z2Hb_-JK-Ew7gon6","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
