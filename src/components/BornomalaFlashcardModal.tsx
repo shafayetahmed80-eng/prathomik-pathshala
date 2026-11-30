@@ -1,15 +1,18 @@
 "use client";
 
 import { useState, useEffect, useCallback, useRef } from "react";
-import { X, Play, Pause, ChevronLeft, ChevronRight, Volume2 } from "lucide-react";
+import { X, Play, Pause, ChevronLeft, ChevronRight, Volume2, Shuffle, RefreshCw } from "lucide-react";
 import { BornomalaItem } from "@/data/bornomalaData";
 import { EnglishAlphabetItem } from "@/data/englishAlphabetData";
 import { safeSpeak, stopSpeech, unlockMobileAudio } from "@/utils/mobileSpeech";
 import { playPopSound } from "@/utils/bornomalaAudio";
+import { applyShuffledIdOrder, shuffleOrder } from "@/utils/bornomalaOrder";
+import { toBnDigits } from "@/utils/bnDigits";
 import { Button, IconButton } from "@/components/ui";
 
 interface Props {
   items: (BornomalaItem | EnglishAlphabetItem)[];
+  initialShuffledItems?: (BornomalaItem | EnglishAlphabetItem)[];
   isOpen: boolean;
   onClose: () => void;
   languageMode?: "bangla" | "english";
@@ -18,6 +21,7 @@ interface Props {
 
 export default function BornomalaFlashcardModal({
   items,
+  initialShuffledItems,
   isOpen,
   onClose,
   languageMode = "bangla",
@@ -25,11 +29,21 @@ export default function BornomalaFlashcardModal({
 }: Props) {
   const [index, setIndex] = useState<number>(0);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
+  const [isShuffled, setIsShuffled] = useState<boolean>(
+    Boolean(initialShuffledItems && initialShuffledItems.length > 0)
+  );
+  const [shuffledOrderIds, setShuffledOrderIds] = useState<string[]>(() =>
+    initialShuffledItems ? initialShuffledItems.map((item) => item.id) : []
+  );
   const advanceTimerRef = useRef<NodeJS.Timeout | null>(null);
 
-  const safeLength = Math.max(1, items.length);
+  const activeItems = isShuffled
+    ? applyShuffledIdOrder(items, shuffledOrderIds)
+    : items;
+
+  const safeLength = Math.max(1, activeItems.length);
   const safeIndex = index >= safeLength ? 0 : index;
-  const currentItem = items[safeIndex] || items[0];
+  const currentItem = activeItems[safeIndex] || activeItems[0];
   const isEng = languageMode === "english" || (currentItem && (/[a-zA-Z]/.test(currentItem.char) || ("upperChar" in currentItem)));
   const isNum = currentItem?.type === "number";
 
@@ -109,10 +123,10 @@ export default function BornomalaFlashcardModal({
     stopSpeech();
     const nextIdx = (safeIndex + 1) % safeLength;
     setIndex(nextIdx);
-    if (!isPlaying && items[nextIdx]) {
-      handleSpeakCurrent(items[nextIdx]);
+    if (!isPlaying && activeItems[nextIdx]) {
+      handleSpeakCurrent(activeItems[nextIdx]);
     }
-  }, [clearAdvanceTimer, handleSpeakCurrent, isPlaying, items, safeIndex, safeLength]);
+  }, [activeItems, clearAdvanceTimer, handleSpeakCurrent, isPlaying, safeIndex, safeLength]);
 
   const handlePrev = useCallback(() => {
     playPopSound();
@@ -121,10 +135,44 @@ export default function BornomalaFlashcardModal({
     stopSpeech();
     const prevIdx = (safeIndex - 1 + safeLength) % safeLength;
     setIndex(prevIdx);
-    if (!isPlaying && items[prevIdx]) {
-      handleSpeakCurrent(items[prevIdx]);
+    if (!isPlaying && activeItems[prevIdx]) {
+      handleSpeakCurrent(activeItems[prevIdx]);
     }
-  }, [clearAdvanceTimer, handleSpeakCurrent, isPlaying, items, safeIndex, safeLength]);
+  }, [activeItems, clearAdvanceTimer, handleSpeakCurrent, isPlaying, safeIndex, safeLength]);
+
+  const handleToggleShuffle = useCallback(() => {
+    if (items.length <= 1) return;
+    playPopSound();
+    unlockMobileAudio({ primeSilent: true });
+    clearAdvanceTimer();
+    stopSpeech();
+
+    if (isShuffled) {
+      const sequentialIdx = currentItem
+        ? items.findIndex((item) => item.id === currentItem.id)
+        : 0;
+      setIsShuffled(false);
+      setIndex(sequentialIdx >= 0 ? sequentialIdx : 0);
+    } else {
+      const nextShuffled = shuffleOrder(items);
+      setShuffledOrderIds(nextShuffled.map((item) => item.id));
+      setIsShuffled(true);
+      setIndex(0);
+    }
+  }, [clearAdvanceTimer, currentItem, isShuffled, items]);
+
+  const handleReshuffle = useCallback(() => {
+    if (items.length <= 1) return;
+    playPopSound();
+    unlockMobileAudio({ primeSilent: true });
+    clearAdvanceTimer();
+    stopSpeech();
+
+    const nextShuffled = shuffleOrder(items);
+    setShuffledOrderIds(nextShuffled.map((item) => item.id));
+    setIsShuffled(true);
+    setIndex(0);
+  }, [clearAdvanceTimer, items]);
 
   // Keyboard navigation listeners: Escape to close, Arrows to flip, Space to speak
   useEffect(() => {
@@ -173,20 +221,55 @@ export default function BornomalaFlashcardModal({
         aria-labelledby="flashcard-title"
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-[#F8FAFC]">
-          <div className="flex items-center gap-2">
-            <span className="text-xl">🎴</span>
-            <h3 id="flashcard-title" className="text-sm sm:text-base font-bold text-slate-900">
-              ক্লাসরুম ফ্ল্যাশ কার্ড মোড ({safeIndex + 1}/{items.length})
+        <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6 py-3.5 sm:py-4 border-b border-slate-200 bg-[#F8FAFC]">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="text-xl shrink-0" aria-hidden="true">🎴</span>
+            <h3 id="flashcard-title" className="text-sm sm:text-base font-bold text-slate-900 truncate">
+              <span className="hidden sm:inline">ক্লাসরুম </span>ফ্ল্যাশ কার্ড মোড (
+              {isEng
+                ? `${safeIndex + 1}/${activeItems.length}`
+                : `${toBnDigits(safeIndex + 1)}/${toBnDigits(activeItems.length)}`}
+              )
             </h3>
           </div>
-          <IconButton
-            icon={<X className="w-5 h-5" />}
-            ariaLabel="ফ্ল্যাশ কার্ড বন্ধ করুন"
-            variant="ghost"
-            size="sm"
-            onClick={handleClose}
-          />
+          <div className="flex items-center gap-1.5 shrink-0">
+            {activeItems.length > 1 && (
+              <>
+                <Button
+                  variant={isShuffled ? "primary" : "secondary"}
+                  size="sm"
+                  leftIcon={<Shuffle className="w-3.5 h-3.5" />}
+                  onClick={handleToggleShuffle}
+                  aria-pressed={isShuffled}
+                  title={
+                    isEng
+                      ? "Toggle shuffled card order"
+                      : "ক্রমানুসার বা এলোমেলো (শাফল) মোড চালু/বন্ধ করুন"
+                  }
+                >
+                  {isShuffled
+                    ? isEng ? "Shuffled" : "এলোমেলো"
+                    : isEng ? "Shuffle" : "শাফল"}
+                </Button>
+                {isShuffled && (
+                  <IconButton
+                    icon={<RefreshCw className="w-4 h-4" />}
+                    ariaLabel={isEng ? "Reshuffle cards" : "আবার শাফল করুন"}
+                    variant="secondary"
+                    size="sm"
+                    onClick={handleReshuffle}
+                  />
+                )}
+              </>
+            )}
+            <IconButton
+              icon={<X className="w-5 h-5" />}
+              ariaLabel="ফ্ল্যাশ কার্ড বন্ধ করুন"
+              variant="ghost"
+              size="sm"
+              onClick={handleClose}
+            />
+          </div>
         </div>
 
         {/* Big Interactive Card Body */}
