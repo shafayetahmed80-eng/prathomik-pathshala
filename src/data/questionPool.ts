@@ -50469,7 +50469,7 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "options": [
           "ছোটো",
           "বড়ো",
-          "বড়ো",
+          "নতুন",
           "সহজ"
         ],
         "answer": "ছোটো",
@@ -50722,7 +50722,7 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
           "কঠিন",
           "সহজ",
           "বড়ো",
-          "সহজ"
+          "সুন্দর"
         ],
         "answer": "কঠিন",
         "marks": 1
@@ -50763,7 +50763,7 @@ export const DEEP_QUESTION_BANKS: Record<string, DeepSubjectBank> = {
         "options": [
           "বড়ো",
           "ছোটো",
-          "বড়ো",
+          "নতুন",
           "সহজ"
         ],
         "answer": "বড়ো",
