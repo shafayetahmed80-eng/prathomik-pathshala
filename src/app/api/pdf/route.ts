@@ -141,7 +141,44 @@ function createNodeFileWebStream(
   });
 }
 
+const MAX_LOCAL_PATH_CACHE = 256;
+const NEGATIVE_PATH_CACHE_TTL_MS = 60_000;
+const SMALL_RANGE_READ_LIMIT = 2 * 1024 * 1024;
+const localPathCache = new Map<string, { path: string | null; checkedAt: number }>();
+
+function getCachedLocalPath(cacheKey: string): string | null | undefined {
+  const cached = localPathCache.get(cacheKey);
+  if (!cached) return undefined;
+
+  if (cached.path) {
+    if (fs.existsSync(/*turbopackIgnore: true*/ cached.path)) {
+      return cached.path;
+    }
+    localPathCache.delete(cacheKey);
+    return undefined;
+  }
+
+  if (Date.now() - cached.checkedAt < NEGATIVE_PATH_CACHE_TTL_MS) {
+    return null;
+  }
+
+  localPathCache.delete(cacheKey);
+  return undefined;
+}
+
+function setCachedLocalPath(cacheKey: string, resolvedPath: string | null) {
+  if (localPathCache.size >= MAX_LOCAL_PATH_CACHE) {
+    const oldestKey = localPathCache.keys().next().value;
+    if (oldestKey !== undefined) localPathCache.delete(oldestKey);
+  }
+  localPathCache.set(cacheKey, { path: resolvedPath, checkedAt: Date.now() });
+}
+
 function resolveLocalPdfPath(query: ParsedPdfQuery): string | null {
+  const cacheKey = `${query.classId}::${query.type}::${query.fileName}`;
+  const cached = getCachedLocalPath(cacheKey);
+  if (cached !== undefined) return cached;
+
   const baseDirs = getCollectionRoots();
   const folderName = CLASS_FOLDER_MAP[query.classId] || path.basename(query.classId);
   const subFolder = query.type === "textbook" ? "পাঠ্যবই" : "শিক্ষক সহায়িকা";
@@ -153,6 +190,7 @@ function resolveLocalPdfPath(query: ParsedPdfQuery): string | null {
     const candidatePath = path.join(/*turbopackIgnore: true*/ targetDir, fullFileName);
 
     if (fs.existsSync(/*turbopackIgnore: true*/ candidatePath)) {
+      setCachedLocalPath(cacheKey, candidatePath);
       return candidatePath;
     }
 
@@ -189,13 +227,16 @@ function resolveLocalPdfPath(query: ParsedPdfQuery): string | null {
       }
 
       if (match) {
-        return path.join(/*turbopackIgnore: true*/ targetDir, match);
+        const resolved = path.join(/*turbopackIgnore: true*/ targetDir, match);
+        setCachedLocalPath(cacheKey, resolved);
+        return resolved;
       }
     } catch {
       // Fallback gracefully if directory read fails
     }
   }
 
+  setCachedLocalPath(cacheKey, null);
   return null;
 }
 
@@ -241,7 +282,7 @@ export async function HEAD(request: NextRequest) {
 
   const localPath = resolveLocalPdfPath(query);
   if (localPath && fs.existsSync(/*turbopackIgnore: true*/ localPath)) {
-    const stat = fs.statSync(/*turbopackIgnore: true*/ localPath);
+    const stat = await fs.promises.stat(/*turbopackIgnore: true*/ localPath);
     const sizeStr = stat.size.toString();
     return new NextResponse(null, {
       status: 200,
@@ -251,7 +292,7 @@ export async function HEAD(request: NextRequest) {
         "X-PDF-Size": sizeStr,
         "Accept-Ranges": "bytes",
         "X-PDF-Source": "local",
-        "Cache-Control": "no-store",
+        "Cache-Control": "public, max-age=3600, stale-while-revalidate=86400",
       },
     });
   }
@@ -264,7 +305,6 @@ export async function HEAD(request: NextRequest) {
   try {
     const upstream = await fetch(cdnUrl, {
       method: "HEAD",
-      cache: "no-store",
       signal: AbortSignal.timeout(8000),
     });
     if (upstream.ok) {
@@ -276,7 +316,7 @@ export async function HEAD(request: NextRequest) {
           ...(len ? { "Content-Length": len, "X-PDF-Size": len } : {}),
           "Accept-Ranges": "bytes",
           "X-PDF-Source": "cloudflare-r2",
-          "Cache-Control": "no-store",
+          "Cache-Control": "public, max-age=300, stale-while-revalidate=3600",
         },
       });
     }
@@ -317,7 +357,7 @@ export async function GET(request: NextRequest) {
       return NextResponse.redirect(cdnUrl, {
         status: 307,
         headers: {
-          "Cache-Control": "no-store",
+          "Cache-Control": "public, max-age=300, stale-while-revalidate=3600",
           "X-PDF-Source": "cloudflare-r2",
         },
       });
@@ -327,7 +367,6 @@ export async function GET(request: NextRequest) {
     try {
       const upstream = await fetch(cdnUrl, {
         headers: range ? { Range: range } : undefined,
-        cache: "no-store",
         signal: request.signal,
       });
 
@@ -351,12 +390,20 @@ export async function GET(request: NextRequest) {
         "Content-Disposition": buildContentDisposition(dispositionType, query.fileName),
         "Cache-Control": "public, max-age=3600",
         "X-PDF-Source": "cloudflare-r2-proxy",
+        "Access-Control-Expose-Headers":
+          "Content-Range, Accept-Ranges, Content-Length, X-PDF-Size, X-PDF-Source",
       };
 
       const contentLength = upstream.headers.get("content-length");
       const contentRange = upstream.headers.get("content-range");
       if (contentLength) headers["Content-Length"] = contentLength;
-      if (contentRange) headers["Content-Range"] = contentRange;
+      if (contentRange) {
+        headers["Content-Range"] = contentRange;
+        const totalMatch = contentRange.match(/\/(\d+)$/);
+        if (totalMatch?.[1]) headers["X-PDF-Size"] = totalMatch[1];
+      } else if (contentLength) {
+        headers["X-PDF-Size"] = contentLength;
+      }
 
       return new NextResponse(upstream.body, {
         status: upstream.status,
@@ -376,7 +423,7 @@ export async function GET(request: NextRequest) {
   );
 
   try {
-    const stat = fs.statSync(/*turbopackIgnore: true*/ localPath);
+    const stat = await fs.promises.stat(/*turbopackIgnore: true*/ localPath);
     const fileSize = stat.size;
 
     if (range) {
@@ -390,6 +437,52 @@ export async function GET(request: NextRequest) {
 
       const { start, end } = parsedRange;
       const chunksize = end - start + 1;
+
+      if (chunksize <= SMALL_RANGE_READ_LIMIT) {
+        const handle = await fs.promises.open(/*turbopackIgnore: true*/ localPath, "r");
+        try {
+          const buffer = new Uint8Array(chunksize);
+          let offset = 0;
+          while (offset < chunksize) {
+            const { bytesRead } = await handle.read(
+              buffer,
+              offset,
+              chunksize - offset,
+              start + offset
+            );
+            if (bytesRead === 0) break;
+            offset += bytesRead;
+          }
+
+          if (offset === 0) {
+            return new NextResponse(null, {
+              status: 416,
+              headers: { "Content-Range": `bytes */${fileSize}` },
+            });
+          }
+
+          const payload = offset === chunksize ? buffer : buffer.subarray(0, offset);
+          const actualEnd = start + payload.byteLength - 1;
+          return new NextResponse(payload, {
+            status: 206,
+            headers: {
+              "Content-Range": `bytes ${start}-${actualEnd}/${fileSize}`,
+              "Accept-Ranges": "bytes",
+              "Content-Length": payload.byteLength.toString(),
+              "X-PDF-Size": fileSize.toString(),
+              "X-PDF-Source": "local",
+              "Access-Control-Expose-Headers":
+                "Content-Range, Accept-Ranges, Content-Length, X-PDF-Size, X-PDF-Source",
+              "Content-Type": "application/pdf",
+              "Content-Disposition": contentDisposition,
+              "Cache-Control": "public, max-age=3600",
+            },
+          });
+        } finally {
+          await handle.close();
+        }
+      }
+
       const stream = createNodeFileWebStream(localPath, { start, end });
 
       return new NextResponse(stream, {
@@ -398,6 +491,10 @@ export async function GET(request: NextRequest) {
           "Content-Range": `bytes ${start}-${end}/${fileSize}`,
           "Accept-Ranges": "bytes",
           "Content-Length": chunksize.toString(),
+          "X-PDF-Size": fileSize.toString(),
+          "X-PDF-Source": "local",
+          "Access-Control-Expose-Headers":
+            "Content-Range, Accept-Ranges, Content-Length, X-PDF-Size, X-PDF-Source",
           "Content-Type": "application/pdf",
           "Content-Disposition": contentDisposition,
           "Cache-Control": "public, max-age=3600",
@@ -410,6 +507,8 @@ export async function GET(request: NextRequest) {
       status: 200,
       headers: {
         "Content-Length": fileSize.toString(),
+        "X-PDF-Size": fileSize.toString(),
+        "X-PDF-Source": "local",
         "Content-Type": "application/pdf",
         "Content-Disposition": contentDisposition,
         "Accept-Ranges": "bytes",
