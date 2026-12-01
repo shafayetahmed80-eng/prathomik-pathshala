@@ -238,7 +238,7 @@
   "components\\slides\\SlideVisualStageHost.tsx -> ./Class5English2026VisualStage": {
     "id": 1822,
     "files": [
-      "static/chunks/1822.250d108403857f88.js"
+      "static/chunks/1822.06733884ec41d46f.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ./MathManipulativeVisualStage": {
@@ -281,6 +281,12 @@
     "id": 2910,
     "files": [
       "static/chunks/2910.2fc6b59ff6796183.js"
+    ]
+  },
+  "data\\slidesRegistry.ts -> ./slidesClass5Unit16to20": {
+    "id": 8755,
+    "files": [
+      "static/chunks/8755.215d132afcf14ac6.js"
     ]
   },
   "data\\slidesRegistry.ts -> ./slidesClass5Unit1to10": {

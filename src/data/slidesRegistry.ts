@@ -450,6 +450,66 @@ export const SLIDE_DECK_MANIFEST: SlideDeckManifestItem[] = [
     "firstSlideSubtitle": "মার্গারেট ওয়াইজ ব্রাউনের প্রকৃতিবিষয়ক রহস্যময় কবিতা 'The Secret Song' (পৃষ্ঠা ৭৯)"
   },
   {
+    "id": "c5-u16-the-giving-tree",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "English for Today",
+    "unit": "Unit 16: The Giving Tree",
+    "lesson": "Activities 1.1–4.1: Shel Silverstein's Story & Making Wh-questions",
+    "topic": "The Boy & the Selfless Tree (Leaves, Apples, Branches, Trunk, Stump) & 9 Wh-words (pp. 82–90)",
+    "category": "english",
+    "thumbnailEmoji": "🌳 🍎 🛶",
+    "totalSlides": 9,
+    "firstSlideSubtitle": "প্রিয় বৃক্ষ ও গাছ কীভাবে আমাদের নিঃস্বার্থভাবে সাহায্য করে (পৃষ্ঠা ৮২)"
+  },
+  {
+    "id": "c5-u17-the-air-we-share",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "English for Today",
+    "unit": "Unit 17: The Air We Share",
+    "lesson": "Activities 1.1–4.1: Newspaper Article on Air Pollution, Paragraph & Tree Diary",
+    "topic": "Fossil Fuels, Asthma, Global Warming, Ozone Layer, Paragraph Steps & City Tree Diary (pp. 91–96)",
+    "category": "english",
+    "thumbnailEmoji": "🌍 🌳 🚲",
+    "totalSlides": 8,
+    "firstSlideSubtitle": "বিধানের পড়া সংবাদপত্রের নিবন্ধ — বায়ুদূষণ ও জীবাশ্ম জ্বালানি (পৃষ্ঠা ৯১)"
+  },
+  {
+    "id": "c5-u18-nakshi-kantha",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "English for Today",
+    "unit": "Unit 18: Nakshi Kantha",
+    "lesson": "Activities 1.1–4.1: Adiba's Birthday Nakshi Kantha & Simple Past Tense",
+    "topic": "Dictionary Words, Grandmother's Handmade Quilt for Adiba in New York & Regular/Irregular Past Verbs (pp. 97–99)",
+    "category": "english",
+    "thumbnailEmoji": "🧵 🌸 👵",
+    "totalSlides": 8,
+    "firstSlideSubtitle": "অভিধান দেখে নকশিকাঁথার ৫টি মূল শব্দের অর্থ মিলকরণ (পৃষ্ঠা ৯৭)"
+  },
+  {
+    "id": "c5-u19-the-wind-and-the-sun",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "English for Today",
+    "unit": "Unit 19: The Wind and the Sun",
+    "lesson": "Activities 1.1–4.1: Aesop's Fable & Comparison of Adjectives",
+    "topic": "Contest of Wind & Sun, Gentle Warmth vs Force & Positive/Comparative/Superlative Adjectives (pp. 100–105)",
+    "category": "english",
+    "thumbnailEmoji": "💨 ☀️ 🧥",
+    "totalSlides": 8,
+    "firstSlideSubtitle": "বাতাস ও সূর্যের তর্ক এবং শীতের জ্যাকেট খোলার প্রতিযোগিতা (পৃষ্ঠা ১০০)"
+  },
+  {
+    "id": "c5-u20-writing-a-story",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "English for Today",
+    "unit": "Unit 20: Writing a Story",
+    "lesson": "Activities 1.1–4.2: 'The Crow and the Jar', Story Elements & Rescued Deer Story",
+    "topic": "Picture Sequencing, 6 Elements of a Story, Title-Beginning-Middle-End & Kind Boy Saving a Fawn (pp. 106–112)",
+    "category": "english",
+    "thumbnailEmoji": "🐦‍⬛ 🏺 🦌",
+    "totalSlides": 8,
+    "firstSlideSubtitle": "৬টি ধারাবাহিক ছবি দেখে তৃষ্ণার্ত কাক ও কলসির গল্প তৈরি (পৃষ্ঠা ১০৬–১০৭)"
+  },
+  {
     "id": "clever-crow",
     "grade": "Class 4 (৪র্থ শ্রেণি)",
     "subject": "English for Today",
@@ -775,12 +835,12 @@ export const LEGACY_SLIDE_DECK_REDIRECTS: Record<string, string> = {
   "raju-occupations-c5": "raju-firefighter-c4",
   "kishoreganj-district": "c5-u4-my-home-district",
   "saint-martins-island": "c5-u7-the-sundarbans",
-  "hare-and-tortoise": "c5-u1-at-the-library",
+  "hare-and-tortoise": "c5-u19-the-wind-and-the-sun",
   "liberation-war-museum": "c5-u8-field-trip-to-remember",
   "maria-life-is-beautiful": "c5-u14-the-champion-girl",
 };
 
-type DeckChunkGroup = "early" | "bm35" | "sci35" | "c3u1" | "c3u7" | "c3a" | "c3b" | "c4" | "c5u1_10" | "c5u6_10" | "c5u11_15";
+type DeckChunkGroup = "early" | "bm35" | "sci35" | "c3u1" | "c3u7" | "c3a" | "c3b" | "c4" | "c5u1_10" | "c5u6_10" | "c5u11_15" | "c5u16_20";
 
 const DECK_TO_CHUNK: Record<string, DeckChunkGroup> = {
   "pp-bangla-swarabarna": "early",
@@ -820,6 +880,11 @@ const DECK_TO_CHUNK: Record<string, DeckChunkGroup> = {
   "c5-u13-quality-time-together": "c5u11_15",
   "c5-u14-the-champion-girl": "c5u11_15",
   "c5-u15-poem-the-secret-song": "c5u11_15",
+  "c5-u16-the-giving-tree": "c5u16_20",
+  "c5-u17-the-air-we-share": "c5u16_20",
+  "c5-u18-nakshi-kantha": "c5u16_20",
+  "c5-u19-the-wind-and-the-sun": "c5u16_20",
+  "c5-u20-writing-a-story": "c5u16_20",
   "clever-crow": "c4",
   "lion-and-mouse": "c4",
   "reshma-worker": "c4",
@@ -892,6 +957,9 @@ function fetchChunkGroup(group: DeckChunkGroup): Promise<Record<string, SlideDec
       break;
     case "c5u11_15":
       loaderPromise = import("./slidesClass5Unit11to15").then((m) => m.CLASS5_UNIT11_TO_15_DECKS);
+      break;
+    case "c5u16_20":
+      loaderPromise = import("./slidesClass5Unit16to20").then((m) => m.CLASS5_UNIT16_TO_20_DECKS);
       break;
   }
 

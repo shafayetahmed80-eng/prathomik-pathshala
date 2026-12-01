@@ -249,6 +249,59 @@ const U15_RHYMES = [
   { w1: "stone", w2: "alone", bn: "পাথর — একাকী" },
 ];
 
+const U16_TREE_STAGES = [
+  { stage: "1. Leaves & Shade", emoji: "👑", quote: "Every day the boy gathered leaves to make crowns and slept in her shade.", feeling: "And the tree was happy! 💚", bn: "ছোটবেলায় পাতার মুকুট ও শীতল ছায়ায় খেলাধুলা।" },
+  { stage: "2. Apples for Money", emoji: "🍎", quote: "Take my apples, Boy, and sell them in the city.", feeling: "And the tree was happy! 💚", bn: "যৌবনে টাকার প্রয়োজনে সব আপেল দিয়ে দেওয়া।" },
+  { stage: "3. Branches for House", emoji: "🏠", quote: "You may cut off my branches and build a house to keep warm.", feeling: "And the tree was happy! 💚", bn: "ঘর তৈরির জন্য নিজের ডালপালা দিয়ে দেওয়া।" },
+  { stage: "4. Trunk for Boat", emoji: "🛶", quote: "Cut down my trunk and make a boat to sail away.", feeling: "The tree was happy, but not really... 💔", bn: "দূরে যাওয়ার নৌকা বানাতে মূল কাণ্ডটিও দিয়ে দেওয়া।" },
+  { stage: "5. Quiet Old Stump", emoji: "🪵", quote: "Come, Boy, sit down and rest on my old stump.", feeling: "And the tree was truly happy again! 🌟", bn: "বৃদ্ধ বয়সে ক্লান্ত মানুষটিকে গুঁড়িতে বসে বিশ্রামের জায়গা দেওয়া।" },
+];
+
+const U16_WH_ITEMS = [
+  { wh: "Who", use: "people (ব্যক্তি)", q: "Who loved the tree very much?", ans: "The boy loved the tree very much." },
+  { wh: "What", use: "things/actions (বস্তু/কাজ)", q: "What did the boy sell in the city?", ans: "He sold the apples in the city." },
+  { wh: "Where", use: "places (স্থান)", q: "Where would he sleep when tired?", ans: "He would sleep in her shade." },
+  { wh: "When", use: "time (সময়)", q: "When did the boy come back?", ans: "He came back after a long time." },
+  { wh: "Why", use: "reasons (কারণ)", q: "Why could the boy not climb the tree?", ans: "Because he grew up." },
+  { wh: "Whose", use: "ownership (মালিকানা)", q: "Whose book is this?", ans: "This is Rina's favourite book." },
+];
+
+const U17_PARAGRAPH_PARTS = [
+  { label: "1. Topic Sentence", text: "I love playing football.", bn: "অনুচ্ছেদের প্রথম বাক্যে মূল বিষয় পরিচয় করানো হয়।" },
+  { label: "2. Supporting Sentences", text: "Football is a fun sport. We get to run around and kick a ball.", bn: "মূল বাক্যকে সমর্থন করে ২টি বাক্য।" },
+  { label: "3. Details", text: "Playing football is a teamwork. We pass the ball to our teammates. All players try to score goals.", bn: "দলগত খেলার বিস্তারিত বিবরণ।" },
+  { label: "4. Closing Sentence", text: "That is why I like football the most.", bn: "সবশেষে মূল ভাবের সমাপনী বাক্য।" },
+];
+
+const U18_PAST_VERBS = [
+  { present: "stitch", past: "stitched", kind: "Regular (-ed)", bn: "সেলাই করেছিল" },
+  { present: "wrap", past: "wrapped", kind: "Regular (double p + ed)", bn: "গায়ে জড়িয়েছিল" },
+  { present: "cherish", past: "cherished", kind: "Regular (-ed)", bn: "সযত্নে লালন করেছিল" },
+  { present: "begin", past: "began", kind: "Irregular", bn: "শুরু করেছিল" },
+  { present: "make", past: "made", kind: "Irregular", bn: "তৈরি করেছিল" },
+  { present: "take", past: "took", kind: "Irregular", bn: "সময় নিয়েছিল" },
+  { present: "tell", past: "told", kind: "Irregular", bn: "গল্প বলেছিল" },
+  { present: "feel", past: "felt", kind: "Irregular", bn: "অনুভব করেছিল" },
+];
+
+const U19_DEGREE_LADDER = [
+  { pos: "strong", comp: "stronger", sup: "the strongest", rule: "1 syllable → +er / +est" },
+  { pos: "warm", comp: "warmer", sup: "the warmest", rule: "1 syllable → +er / +est" },
+  { pos: "happy", comp: "happier", sup: "the happiest", rule: "Ends in -y → ier / iest" },
+  { pos: "good", comp: "better", sup: "the best", rule: "Irregular adjective!" },
+  { pos: "careful", comp: "more careful", sup: "the most careful", rule: "Multi-syllable → more / most" },
+  { pos: "comfortable", comp: "more comfortable", sup: "the most comfortable", rule: "Multi-syllable → more / most" },
+];
+
+const U20_FAWN_STORYBOARD = [
+  { code: "a", part: "Beginning", badge: "🦌 a) Trapped Fawn", line: "One afternoon, a little spotted fawn was trapped in a hunter's net in the forest.", bn: "বনের ভেতর শিকারির জালে একটি চিত্রা হরিণছানা আটকে পড়েছিল।" },
+  { code: "b", part: "Middle (1)", badge: "👦 b) Kind Rescue", line: "A kind boy named Ratan saw the fawn and gently untied the net to free it.", bn: "রতন নামের এক দয়ালু বালক যত্ন করে জাল খুলে হরিণছানাটিকে মুক্ত করল।" },
+  { code: "c", part: "Middle (2)", badge: "🌿 c) Running Free", line: "The rescued fawn leaped happily back into the green forest.", bn: "মুক্ত হরিণছানাটি আনন্দে বনের ভেতরে দৌড়ে চলে গেল।" },
+  { code: "d", part: "Middle (3)", badge: "🧭 d) Lost at Crossroads", line: "Walking deeper, Ratan lost his way at a forest crossroads and felt worried.", bn: "বনের গভীরে দুটি পথের মোড়ে রতন পথ হারিয়ে চিন্তিত হয়ে পড়ল।" },
+  { code: "e", part: "End (1)", badge: "🦌🦌 e) Grateful Friends", line: "Suddenly, the mother deer and the little fawn appeared before him!", bn: "হঠাৎ মা হরিণ ও সেই হরিণছানাটি তার সামনে এসে হাজির হলো!" },
+  { code: "f", part: "End (2)", badge: "🏡 f) Guided Home", line: "They guided the kind boy safely out of the forest toward his village home.", bn: "তারা পথ দেখিয়ে দয়ালু বালকটিকে নিরাপদে গ্রামের পথে পৌঁছে দিল।" },
+];
+
 export default function Class5English2026VisualStage({
   deckId,
   slideId,
@@ -341,6 +394,31 @@ export default function Class5English2026VisualStage({
   const [u15WitnessIdx, setU15WitnessIdx] = useState<number>(0);
   const [u15RhymeIdx, setU15RhymeIdx] = useState<number>(0);
 
+  // Unit 16 states
+  const [u16Tab, setU16Tab] = useState<"tree" | "wh" | null>(null);
+  const [u16StageIdx, setU16StageIdx] = useState<number>(0);
+  const [u16WhIdx, setU16WhIdx] = useState<number>(0);
+
+  // Unit 17 states
+  const [u17Tab, setU17Tab] = useState<"air" | "paragraph" | null>(null);
+  const [u17GreenMode, setU17GreenMode] = useState<boolean>(true);
+  const [u17ParaIdx, setU17ParaIdx] = useState<number>(0);
+
+  // Unit 18 states
+  const [u18Tab, setU18Tab] = useState<"kantha" | "past" | null>(null);
+  const [u18MotifIdx, setU18MotifIdx] = useState<number>(0);
+  const [u18VerbIdx, setU18VerbIdx] = useState<number>(0);
+
+  // Unit 19 states
+  const [u19Tab, setU19Tab] = useState<"contest" | "degrees" | null>(null);
+  const [u19WinnerSun, setU19WinnerSun] = useState<boolean>(false);
+  const [u19DegIdx, setU19DegIdx] = useState<number>(3);
+
+  // Unit 20 states
+  const [u20Tab, setU20Tab] = useState<"crow" | "fawn" | null>(null);
+  const [pebbleCount, setPebbleCount] = useState<number>(1);
+  const [fawnStepIdx, setFawnStepIdx] = useState<number>(0);
+
   // Auto-default tab hints from slideId while keeping manual tab switching interactive
   const activeU1Tab = slideId === 5 || slideId === 6 ? (u1Tab === "library" ? "clap" : u1Tab) : slideId === 7 ? (u1Tab === "library" ? "intonation" : u1Tab) : u1Tab;
   const activeU2Tab = slideId >= 5 ? (u2Tab === "garden" ? "collective" : u2Tab) : u2Tab;
@@ -357,6 +435,11 @@ export default function Class5English2026VisualStage({
   const activeU13Tab = u13Tab ?? (slideId >= 4 ? "affixes" : "balance");
   const activeU14Tab = u14Tab ?? (slideId >= 5 ? "professions" : "lipi");
   const activeU15Tab = u15Tab ?? (slideId >= 4 ? "rhymes" : "witnesses");
+  const activeU16Tab = u16Tab ?? (slideId >= 5 ? "wh" : "tree");
+  const activeU17Tab = u17Tab ?? (slideId >= 5 ? "paragraph" : "air");
+  const activeU18Tab = u18Tab ?? (slideId >= 4 ? "past" : "kantha");
+  const activeU19Tab = u19Tab ?? (slideId >= 4 ? "degrees" : "contest");
+  const activeU20Tab = u20Tab ?? (slideId >= 5 ? "fawn" : "crow");
 
   const activeClock = U8_CLOCK_PRESETS[clockIdx];
   const minuteAngle = activeClock.min * 6;
@@ -2551,6 +2634,628 @@ export default function Class5English2026VisualStage({
                 >
                   <Volume2 className="w-4 h-4" />
                 </button>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* ============================================================
+          UNIT 16: THE GIVING TREE
+      ============================================================ */}
+      {deckId === "c5-u16-the-giving-tree" && (
+        <div className="flex-1 flex flex-col gap-3">
+          <div className="flex flex-wrap gap-1.5">
+            {[
+              { id: "tree", label: "🌳 দাতা বৃক্ষের ৫ ধাপ (1.2)" },
+              { id: "wh", label: "❓ Wh-Questions স্টুডিও (3.1)" },
+            ].map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => {
+                  setU16Tab(t.id as "tree" | "wh");
+                  playChime("click");
+                }}
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${
+                  activeU16Tab === t.id
+                    ? "bg-emerald-600 text-white"
+                    : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                }`}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+
+          {activeU16Tab === "tree" ? (
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+              <div className="flex flex-wrap gap-1.5">
+                {U16_TREE_STAGES.map((st, idx) => (
+                  <button
+                    key={st.stage}
+                    type="button"
+                    onClick={() => {
+                      setU16StageIdx(idx);
+                      playChime("click");
+                      handleSpeak(st.quote);
+                    }}
+                    className={`px-2.5 py-1.5 rounded-xl text-xs font-bold ${
+                      u16StageIdx === idx
+                        ? "bg-emerald-500 text-slate-950"
+                        : "bg-slate-900 border border-slate-800 text-slate-300"
+                    }`}
+                  >
+                    {st.emoji} {st.stage}
+                  </button>
+                ))}
+              </div>
+
+              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-amber-300">
+                    {U16_TREE_STAGES[u16StageIdx].feeling}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => handleSpeak(U16_TREE_STAGES[u16StageIdx].quote)}
+                    className="p-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white"
+                    title="বাক্যটি শুনুন"
+                  >
+                    <Volume2 className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+                <p className="text-xs sm:text-sm font-semibold text-white">
+                  &ldquo;{U16_TREE_STAGES[u16StageIdx].quote}&rdquo;
+                </p>
+                <p className="text-xs text-emerald-300">{U16_TREE_STAGES[u16StageIdx].bn}</p>
+              </div>
+            </div>
+          ) : (
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+              <div className="flex flex-wrap gap-1.5">
+                {U16_WH_ITEMS.map((item, idx) => (
+                  <button
+                    key={item.wh}
+                    type="button"
+                    onClick={() => {
+                      setU16WhIdx(idx);
+                      playChime("click");
+                      handleSpeak(item.q);
+                    }}
+                    className={`px-2.5 py-1.5 rounded-xl text-xs font-bold ${
+                      u16WhIdx === idx
+                        ? "bg-sky-500 text-slate-950"
+                        : "bg-slate-900 border border-slate-800 text-slate-300"
+                    }`}
+                  >
+                    {item.wh}?
+                  </button>
+                ))}
+              </div>
+
+              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-sky-300">
+                    {U16_WH_ITEMS[u16WhIdx].wh} → asks about {U16_WH_ITEMS[u16WhIdx].use}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => handleSpeak(U16_WH_ITEMS[u16WhIdx].q)}
+                    className="p-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white"
+                    title="প্রশ্নটি শুনুন"
+                  >
+                    <Volume2 className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+                <p className="text-xs sm:text-sm font-bold text-white">
+                  Q: {U16_WH_ITEMS[u16WhIdx].q}
+                </p>
+                <p className="text-xs text-emerald-300">A: {U16_WH_ITEMS[u16WhIdx].ans}</p>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* ============================================================
+          UNIT 17: THE AIR WE SHARE
+      ============================================================ */}
+      {deckId === "c5-u17-the-air-we-share" && (
+        <div className="flex-1 flex flex-col gap-3">
+          <div className="flex flex-wrap gap-1.5">
+            {[
+              { id: "air", label: "🌍 বায়ুদূষণ বনাম নির্মল বাতাস (1.1)" },
+              { id: "paragraph", label: "📝 অনুচ্ছেদ গঠন ধাপ (3.1)" },
+            ].map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => {
+                  setU17Tab(t.id as "air" | "paragraph");
+                  playChime("click");
+                }}
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${
+                  activeU17Tab === t.id
+                    ? "bg-teal-600 text-white"
+                    : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                }`}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+
+          {activeU17Tab === "air" ? (
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setU17GreenMode(false);
+                    playChime("click");
+                    handleSpeak("Burning coal, oil, and natural gas causes air pollution, asthma, global warming, and harms the ozone layer.");
+                  }}
+                  className={`flex-1 py-2 rounded-xl text-xs font-bold ${
+                    !u17GreenMode
+                      ? "bg-rose-600 text-white"
+                      : "bg-slate-900 border border-slate-800 text-slate-300"
+                  }`}
+                >
+                  🏭 জীবাশ্ম জ্বালানি ও ধোঁয়া
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setU17GreenMode(true);
+                    playChime("correct");
+                    handleSpeak("Trees absorb harmful gases and release oxygen! Walking and cycling keep the air clean.");
+                  }}
+                  className={`flex-1 py-2 rounded-xl text-xs font-bold ${
+                    u17GreenMode
+                      ? "bg-emerald-600 text-white"
+                      : "bg-slate-900 border border-slate-800 text-slate-300"
+                  }`}
+                >
+                  🌱 বৃক্ষরোপণ ও সাইকেল চলাচল
+                </button>
+              </div>
+
+              <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+                <p className="text-xs sm:text-sm font-bold text-white">
+                  {u17GreenMode
+                    ? "🌳 Clean Air Action: Trees absorb harmful gases & filter pollutants!"
+                    : "⚠️ Fossil Fuels (Coal, Oil, Gas): Causes Asthma, Global Warming & Ozone Harm!"}
+                </p>
+                <p className="text-xs text-emerald-300">
+                  {u17GreenMode
+                    ? "বেশি করে গাছ লাগানো এবং অল্প দূরত্বে হেঁটে বা সাইকেলে যাতায়াত করলে জীবাশ্ম জ্বালানি পোড়ানো কমে ও বাতাস নির্মল থাকে।"
+                    : "কলকারখানা ও গাড়ির ধোঁয়ায় হাঁপানি (asthma), ব্রঙ্কাইটিস ও পৃথিবীর তাপমাত্রা বৃদ্ধি (global warming) ঘটে।"}
+                </p>
+              </div>
+            </div>
+          ) : (
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+              <div className="flex flex-wrap gap-1.5">
+                {U17_PARAGRAPH_PARTS.map((pt, idx) => (
+                  <button
+                    key={pt.label}
+                    type="button"
+                    onClick={() => {
+                      setU17ParaIdx(idx);
+                      playChime("click");
+                      handleSpeak(pt.text);
+                    }}
+                    className={`px-2.5 py-1 rounded-lg text-[11px] font-bold ${
+                      u17ParaIdx === idx
+                        ? "bg-amber-400 text-slate-950"
+                        : "bg-slate-900 border border-slate-800 text-slate-300"
+                    }`}
+                  >
+                    {pt.label}
+                  </button>
+                ))}
+              </div>
+
+              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+                <p className="text-xs font-bold text-amber-300">
+                  My Favourite Sport • {U17_PARAGRAPH_PARTS[u17ParaIdx].label}
+                </p>
+                <p className="text-xs sm:text-sm font-semibold text-white">
+                  &ldquo;{U17_PARAGRAPH_PARTS[u17ParaIdx].text}&rdquo;
+                </p>
+                <p className="text-xs text-emerald-300">{U17_PARAGRAPH_PARTS[u17ParaIdx].bn}</p>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* ============================================================
+          UNIT 18: NAKSHI KANTHA
+      ============================================================ */}
+      {deckId === "c5-u18-nakshi-kantha" && (
+        <div className="flex-1 flex flex-col gap-3">
+          <div className="flex flex-wrap gap-1.5">
+            {[
+              { id: "kantha", label: "🧵 নকশিকাঁথার বুনন ও গল্প (1.2)" },
+              { id: "past", label: "⏳ Past Simple ক্রিয়া ল্যাব (3.1)" },
+            ].map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => {
+                  setU18Tab(t.id as "kantha" | "past");
+                  playChime("click");
+                }}
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${
+                  activeU18Tab === t.id
+                    ? "bg-rose-600 text-white"
+                    : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                }`}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+
+          {activeU18Tab === "kantha" ? (
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+              <div className="grid grid-cols-3 gap-2">
+                {[
+                  { title: "🪡 Old Sarees", line: "Grandmother began by gathering colourful pieces of old sarees.", bn: "পুরোনো রঙিন শাড়ির টুকরো জড়ো করে বুননের শুরু।" },
+                  { title: "🌸 Flowers & Birds", line: "She stitched a beautiful pattern of flowers and birds over many days and nights.", bn: "অনেক দিন-রাত ধরে ফুল ও পাখির নকশা সেলাই।" },
+                  { title: "🗽 Gift to Adiba", line: "Sent to Adiba in New York as a symbol of love and Bangladeshi tradition.", bn: "নিউ ইয়র্কে আদীবার কাছে পাঠানো দাদির ভালোবাসা ও ঐতিহ্যের প্রতীক।" },
+                ].map((m, idx) => (
+                  <button
+                    key={m.title}
+                    type="button"
+                    onClick={() => {
+                      setU18MotifIdx(idx);
+                      playChime("click");
+                      handleSpeak(m.line);
+                    }}
+                    className={`p-2 rounded-xl border text-left ${
+                      u18MotifIdx === idx
+                        ? "bg-rose-500/25 border-rose-400 text-white"
+                        : "bg-slate-900 border-slate-800 text-slate-300"
+                    }`}
+                  >
+                    <p className="text-xs font-bold">{m.title}</p>
+                  </button>
+                ))}
+              </div>
+
+              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
+                <p className="text-xs sm:text-sm font-semibold text-white">
+                  {[
+                    "Grandmother began by gathering colourful pieces of old sarees.",
+                    "She stitched a beautiful pattern of flowers and birds over many days and nights.",
+                    "Sent to Adiba in New York as a symbol of love and Bangladeshi tradition.",
+                  ][u18MotifIdx]}
+                </p>
+                <p className="text-xs text-emerald-300">
+                  {[
+                    "পুরোনো রঙিন শাড়ির টুকরো জড়ো করে বুননের শুরু।",
+                    "অনেক দিন-রাত ধরে ফুল ও পাখির নকশা সেলাই।",
+                    "নিউ ইয়র্কে আদীবার কাছে পাঠানো দাদির ভালোবাসা ও ঐতিহ্যের প্রতীক।",
+                  ][u18MotifIdx]}
+                </p>
+              </div>
+            </div>
+          ) : (
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+              <div className="grid grid-cols-4 gap-1.5">
+                {U18_PAST_VERBS.map((v, idx) => (
+                  <button
+                    key={v.present}
+                    type="button"
+                    onClick={() => {
+                      setU18VerbIdx(idx);
+                      playChime("correct");
+                      handleSpeak(`${v.present}, ${v.past}`);
+                    }}
+                    className={`p-2 rounded-xl border text-center ${
+                      u18VerbIdx === idx
+                        ? "bg-indigo-500/30 border-indigo-400 text-white"
+                        : "bg-slate-900 border-slate-800 text-slate-300"
+                    }`}
+                  >
+                    <p className="text-xs font-bold">{v.present}</p>
+                  </button>
+                ))}
+              </div>
+
+              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-between">
+                <div>
+                  <span className="text-[11px] font-bold text-amber-300">
+                    {U18_PAST_VERBS[u18VerbIdx].kind} • Page 99
+                  </span>
+                  <p className="text-sm font-bold text-white">
+                    {U18_PAST_VERBS[u18VerbIdx].present} →{" "}
+                    <span className="text-emerald-300">{U18_PAST_VERBS[u18VerbIdx].past}</span>
+                  </p>
+                  <p className="text-xs text-slate-300">{U18_PAST_VERBS[u18VerbIdx].bn}</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    handleSpeak(
+                      `${U18_PAST_VERBS[u18VerbIdx].present}, past form ${U18_PAST_VERBS[u18VerbIdx].past}`
+                    )
+                  }
+                  className="p-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white"
+                  title="উচ্চারণ শুনুন"
+                >
+                  <Volume2 className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* ============================================================
+          UNIT 19: THE WIND AND THE SUN
+      ============================================================ */}
+      {deckId === "c5-u19-the-wind-and-the-sun" && (
+        <div className="flex-1 flex flex-col gap-3">
+          <div className="flex flex-wrap gap-1.5">
+            {[
+              { id: "contest", label: "💨 বাতাস বনাম ☀️ সূর্য (1.1)" },
+              { id: "degrees", label: "📏 বিশেষণের ৩ স্তর ল্যাব (3.1)" },
+            ].map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => {
+                  setU19Tab(t.id as "contest" | "degrees");
+                  playChime("click");
+                }}
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${
+                  activeU19Tab === t.id
+                    ? "bg-amber-500 text-slate-950"
+                    : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                }`}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+
+          {activeU19Tab === "contest" ? (
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setU19WinnerSun(false);
+                    playChime("click");
+                    handleSpeak("The wind blew its strongest gust, but the shivering man zipped his jacket higher to cover his nose!");
+                  }}
+                  className={`flex-1 py-2 rounded-xl text-xs font-bold ${
+                    !u19WinnerSun
+                      ? "bg-sky-600 text-white"
+                      : "bg-slate-900 border border-slate-800 text-slate-300"
+                  }`}
+                >
+                  💨 প্রচণ্ড ঝড়ো বাতাস
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setU19WinnerSun(true);
+                    playChime("fanfare");
+                    handleSpeak("The sun gently shone down and increased the temperature. Sweating, the man removed his jacket! The sun won!");
+                  }}
+                  className={`flex-1 py-2 rounded-xl text-xs font-bold ${
+                    u19WinnerSun
+                      ? "bg-amber-500 text-slate-950"
+                      : "bg-slate-900 border border-slate-800 text-slate-300"
+                  }`}
+                >
+                  ☀️ সূর্যের উষ্ণ রোদ (বিজয়ী!)
+                </button>
+              </div>
+
+              <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
+                <p className="text-xs sm:text-sm font-bold text-white">
+                  {u19WinnerSun
+                    ? "☀️ Sun Wins! The man began to sweat, removed his jacket & rested under the tallest tree."
+                    : "🥶 Cold Storm Fails! The man shivered and zipped his winter jacket higher."}
+                </p>
+                <p className="text-xs text-emerald-300">
+                  {u19WinnerSun
+                    ? "কোমল উষ্ণতায় মানুষটি স্বেচ্ছায় জ্যাকেট খুলে ফেলল—জোরজবরদস্তির চেয়ে সদয় আচরণ বেশি শক্তিশালী!"
+                    : "বাতাস যত জোরে ঝড় তুলল, মানুষটি তত শক্ত করে জ্যাকেট আঁকড়ে ধরল।"}
+                </p>
+              </div>
+            </div>
+          ) : (
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+              <div className="flex flex-wrap gap-1.5">
+                {U19_DEGREE_LADDER.map((d, idx) => (
+                  <button
+                    key={d.pos}
+                    type="button"
+                    onClick={() => {
+                      setU19DegIdx(idx);
+                      playChime("click");
+                      handleSpeak(`${d.pos}, ${d.comp}, ${d.sup}`);
+                    }}
+                    className={`px-2.5 py-1 rounded-lg text-xs font-bold ${
+                      u19DegIdx === idx
+                        ? "bg-amber-400 text-slate-950"
+                        : "bg-slate-900 border border-slate-800 text-slate-300"
+                    }`}
+                  >
+                    {d.pos}
+                  </button>
+                ))}
+              </div>
+
+              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-sky-300">
+                    Rule: {U19_DEGREE_LADDER[u19DegIdx].rule}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      handleSpeak(
+                        `${U19_DEGREE_LADDER[u19DegIdx].pos}, ${U19_DEGREE_LADDER[u19DegIdx].comp}, ${U19_DEGREE_LADDER[u19DegIdx].sup}`
+                      )
+                    }
+                    className="p-1.5 rounded-lg bg-amber-500 text-slate-950"
+                    title="উচ্চারণ শুনুন"
+                  >
+                    <Volume2 className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+                <div className="grid grid-cols-3 gap-2 text-center text-xs font-bold">
+                  <div className="p-2 rounded-lg bg-slate-950 border border-slate-800 text-slate-200">
+                    {U19_DEGREE_LADDER[u19DegIdx].pos}
+                  </div>
+                  <div className="p-2 rounded-lg bg-slate-950 border border-sky-500/40 text-sky-300">
+                    {U19_DEGREE_LADDER[u19DegIdx].comp}
+                  </div>
+                  <div className="p-2 rounded-lg bg-slate-950 border border-amber-400/50 text-amber-300">
+                    {U19_DEGREE_LADDER[u19DegIdx].sup}
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* ============================================================
+          UNIT 20: WRITING A STORY
+      ============================================================ */}
+      {deckId === "c5-u20-writing-a-story" && (
+        <div className="flex-1 flex flex-col gap-3">
+          <div className="flex flex-wrap gap-1.5">
+            {[
+              { id: "crow", label: "🐦‍⬛ কাক ও কলসি সিমুলেটর (2.1)" },
+              { id: "fawn", label: "🦌 হরিণছানা উদ্ধার স্টোরিবোর্ড (4.1)" },
+            ].map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => {
+                  setU20Tab(t.id as "crow" | "fawn");
+                  playChime("click");
+                }}
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${
+                  activeU20Tab === t.id
+                    ? "bg-emerald-600 text-white"
+                    : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                }`}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+
+          {activeU20Tab === "crow" ? (
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+              <div className="flex items-center justify-between gap-3">
+                <div className="space-y-1">
+                  <p className="text-xs font-bold text-sky-300">
+                    🏺 কলসিতে ফেলা নুড়িপাথর (Pebbles): {toBnDigits(pebbleCount)}/৫
+                  </p>
+                  <p className="text-xs text-slate-200">
+                    {pebbleCount >= 5
+                      ? "💧 The water rose to the brim! The crow drank happily!"
+                      : "🪨 ঠোঁট দিয়ে কলসিতে আরও নুড়িপাথর ফেলো যেন পানি ওপরে ওঠে!"}
+                  </p>
+                </div>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    disabled={pebbleCount >= 5}
+                    onClick={() => {
+                      const next = Math.min(5, pebbleCount + 1);
+                      setPebbleCount(next);
+                      playChime(next === 5 ? "fanfare" : "correct");
+                      if (next === 5) {
+                        handleSpeak("The water rose to the brim of the jar. The crow drank the water and flew away happily!");
+                      }
+                    }}
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold ${
+                      pebbleCount >= 5
+                        ? "bg-emerald-700/50 text-emerald-200 cursor-default"
+                        : "bg-sky-600 hover:bg-sky-500 text-white"
+                    }`}
+                  >
+                    + নুড়িপাথর ফেলো
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setPebbleCount(0)}
+                    className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300"
+                    title="রিসেট"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+
+              <div className="w-full h-7 rounded-full bg-slate-900 border border-slate-700 overflow-hidden p-1">
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-sky-500 to-cyan-400 transition-all duration-300"
+                  style={{ width: `${20 + pebbleCount * 16}%` }}
+                />
+              </div>
+
+              <div className="grid grid-cols-4 gap-1.5 text-[11px] text-center font-bold">
+                <span className="p-1.5 rounded-lg bg-slate-900 border border-slate-800 text-amber-300">1. Title</span>
+                <span className="p-1.5 rounded-lg bg-slate-900 border border-slate-800 text-sky-300">2. Beginning</span>
+                <span className="p-1.5 rounded-lg bg-slate-900 border border-slate-800 text-violet-300">3. Middle</span>
+                <span className="p-1.5 rounded-lg bg-slate-900 border border-slate-800 text-emerald-300">4. End</span>
+              </div>
+            </div>
+          ) : (
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+              <div className="grid grid-cols-3 gap-1.5">
+                {U20_FAWN_STORYBOARD.map((panel, idx) => (
+                  <button
+                    key={panel.code}
+                    type="button"
+                    onClick={() => {
+                      setFawnStepIdx(idx);
+                      playChime(idx === 5 ? "fanfare" : "click");
+                      handleSpeak(panel.line);
+                    }}
+                    className={`p-2 rounded-xl border text-left ${
+                      fawnStepIdx === idx
+                        ? "bg-emerald-500/25 border-emerald-400 text-white"
+                        : "bg-slate-900 border-slate-800 text-slate-300"
+                    }`}
+                  >
+                    <p className="text-[11px] font-bold truncate">{panel.badge}</p>
+                  </button>
+                ))}
+              </div>
+
+              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-amber-300">
+                    {U20_FAWN_STORYBOARD[fawnStepIdx].part} • Picture ({U20_FAWN_STORYBOARD[fawnStepIdx].code})
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => handleSpeak(U20_FAWN_STORYBOARD[fawnStepIdx].line)}
+                    className="p-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white"
+                    title="বাক্যটি শুনুন"
+                  >
+                    <Volume2 className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+                <p className="text-xs sm:text-sm font-semibold text-white">
+                  {U20_FAWN_STORYBOARD[fawnStepIdx].line}
+                </p>
+                <p className="text-xs text-emerald-300">{U20_FAWN_STORYBOARD[fawnStepIdx].bn}</p>
               </div>
             </div>
           )}
