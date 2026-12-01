@@ -1,10 +1,10 @@
 "use client";
 
 import React, { useState, useRef } from "react";
-import confetti from "canvas-confetti";
-import { Sparkles, RotateCcw, Palette, CheckCircle2, Paintbrush } from "lucide-react";
+import { Sparkles, RotateCcw, CheckCircle2, Paintbrush } from "lucide-react";
 
 interface ActivityAColoringCanvasProps {
+  deckId?: string;
   playChime?: (type: "correct" | "click" | "fanfare") => void;
 }
 
@@ -16,33 +16,28 @@ interface PaletteColor {
 }
 
 const PALETTE_COLORS: PaletteColor[] = [
-  { id: "yellow", name: "সূর্যের হলুদ", hex: "#FACC15", icon: "☀️" },
-  { id: "lime", name: "ঘাসফড়িং লাইম", hex: "#84CC16", icon: "🦗" },
-  { id: "green", name: "শ্যামল ঘাস", hex: "#22C55E", icon: "🌾" },
-  { id: "brown", name: "পিঁপড়ার বাদামী", hex: "#92400E", icon: "🐜" },
-  { id: "amber", name: "ভুট্টার সোনালী", hex: "#F59E0B", icon: "🌽" },
   { id: "sky", name: "আকাশি নীল", hex: "#38BDF8", icon: "☁️" },
-  { id: "pink", name: "ফুলের গোলাপী", hex: "#EC4899", icon: "🌸" },
+  { id: "green", name: "সবুজ বাগান", hex: "#22C55E", icon: "🌿" },
+  { id: "brown", name: "বাদামী ছাদ/মাটি", hex: "#92400E", icon: "🏡" },
+  { id: "yellow", name: "সূর্যের হলুদ", hex: "#FACC15", icon: "☀️" },
+  { id: "lime", name: "কচি পাতা লাইম", hex: "#84CC16", icon: "🌳" },
+  { id: "amber", name: "সোনালী দেয়াল/ভুট্টা", hex: "#F59E0B", icon: "✨" },
+  { id: "pink", name: "গোলাপী পোশাক/ফুল", hex: "#EC4899", icon: "🌸" },
   { id: "white", name: "মুছুন (সাদা)", hex: "#FFFFFF", icon: "🧼" },
 ];
 
-const TARGET_AUTO_COLORS: Record<string, string> = {
-  sky: "#E0F2FE",
-  sun: "#FDE047",
-  clouds: "#F8FAFC",
-  hill: "#BBF7D0",
-  grass: "#4ADE80",
-  corn: "#F59E0B",
-  ant: "#92400E",
-  grasshopper: "#84CC16",
-  flowers: "#F472B6",
-};
+function fireConfetti(particleCount: number, spread: number) {
+  void import("canvas-confetti").then((m) => {
+    m.default({ particleCount, spread, origin: { y: 0.6 } });
+  });
+}
 
-export default function ActivityAColoringCanvas({ playChime }: ActivityAColoringCanvasProps) {
-  const [activeColor, setActiveColor] = useState<string>("#84CC16"); // Default: Grasshopper lime
+export default function ActivityAColoringCanvas({ deckId, playChime }: ActivityAColoringCanvasProps) {
+  const isSwingScene = deckId === "c5-u10-poem-the-swing";
+  const [activeColor, setActiveColor] = useState<string>(isSwingScene ? "#38BDF8" : "#84CC16");
   const [coloredParts, setColoredParts] = useState<Record<string, string>>({});
   const [isAutoColoring, setIsAutoColoring] = useState<boolean>(false);
-  const [activePartRipple, setActivePartRipple] = useState<string | null>(null);
+  const [, setActivePartRipple] = useState<string | null>(null);
   const [celebrated, setCelebrated] = useState<boolean>(false);
   const autoColorTimerRef = useRef<NodeJS.Timeout[]>([]);
 
@@ -51,27 +46,23 @@ export default function ActivityAColoringCanvas({ playChime }: ActivityAColoring
 
     setColoredParts((prev) => {
       const next = { ...prev, [partId]: activeColor };
-      
-      // Trigger ripple
+
       setActivePartRipple(partId);
       setTimeout(() => setActivePartRipple(null), 400);
 
       if (playChime) {
-        playChime(activeColor === "#FFFFFF" ? "click" : "click");
+        playChime("click");
       }
 
-      // Check if all primary parts are colored
-      const coreParts = ["sun", "grass", "grasshopper", "ant", "corn"];
+      const coreParts = isSwingScene
+        ? ["sky", "tree", "garden", "roof", "river", "swingChild"]
+        : ["sun", "grass", "grasshopper", "ant", "corn"];
       const allCoreColored = coreParts.every((k) => next[k] && next[k] !== "#FFFFFF");
 
       if (allCoreColored && !celebrated) {
         setCelebrated(true);
         if (playChime) playChime("fanfare");
-        confetti({
-          particleCount: 50,
-          spread: 70,
-          origin: { y: 0.6 },
-        });
+        fireConfetti(50, 70);
       }
 
       return next;
@@ -83,21 +74,31 @@ export default function ActivityAColoringCanvas({ playChime }: ActivityAColoring
     setIsAutoColoring(true);
     setCelebrated(false);
 
-    // Clear existing timers
     autoColorTimerRef.current.forEach(clearTimeout);
     autoColorTimerRef.current = [];
 
-    const sequence: { partId: string; color: string; delay: number }[] = [
-      { partId: "sky", color: "#E0F2FE", delay: 100 },
-      { partId: "sun", color: "#FDE047", delay: 400 },
-      { partId: "clouds", color: "#F8FAFC", delay: 700 },
-      { partId: "hill", color: "#BBF7D0", delay: 1000 },
-      { partId: "grass", color: "#4ADE80", delay: 1300 },
-      { partId: "corn", color: "#F59E0B", delay: 1600 },
-      { partId: "ant", color: "#92400E", delay: 1900 },
-      { partId: "grasshopper", color: "#84CC16", delay: 2200 },
-      { partId: "flowers", color: "#F472B6", delay: 2500 },
-    ];
+    const sequence: { partId: string; color: string; delay: number }[] = isSwingScene
+      ? [
+          { partId: "sky", color: "#BAE6FD", delay: 100 },
+          { partId: "sun", color: "#FDE047", delay: 400 },
+          { partId: "river", color: "#38BDF8", delay: 700 },
+          { partId: "garden", color: "#4ADE80", delay: 1000 },
+          { partId: "wall", color: "#F59E0B", delay: 1300 },
+          { partId: "roof", color: "#92400E", delay: 1600 },
+          { partId: "tree", color: "#22C55E", delay: 1900 },
+          { partId: "swingChild", color: "#EC4899", delay: 2200 },
+        ]
+      : [
+          { partId: "sky", color: "#E0F2FE", delay: 100 },
+          { partId: "sun", color: "#FDE047", delay: 400 },
+          { partId: "clouds", color: "#F8FAFC", delay: 700 },
+          { partId: "hill", color: "#BBF7D0", delay: 1000 },
+          { partId: "grass", color: "#4ADE80", delay: 1300 },
+          { partId: "corn", color: "#F59E0B", delay: 1600 },
+          { partId: "ant", color: "#92400E", delay: 1900 },
+          { partId: "grasshopper", color: "#84CC16", delay: 2200 },
+          { partId: "flowers", color: "#F472B6", delay: 2500 },
+        ];
 
     sequence.forEach(({ partId, color, delay }) => {
       const t = setTimeout(() => {
@@ -113,12 +114,8 @@ export default function ActivityAColoringCanvas({ playChime }: ActivityAColoring
       setIsAutoColoring(false);
       setCelebrated(true);
       if (playChime) playChime("fanfare");
-      confetti({
-        particleCount: 60,
-        spread: 80,
-        origin: { y: 0.6 },
-      });
-    }, 2800);
+      fireConfetti(60, 80);
+    }, isSwingScene ? 2500 : 2800);
     autoColorTimerRef.current.push(finishTimer);
   };
 
@@ -202,6 +199,124 @@ export default function ActivityAColoringCanvas({ playChime }: ActivityAColoring
 
       {/* 🖼️ Interactive SVG Coloring Stage */}
       <div className="relative rounded-2xl bg-white border border-slate-200 shadow-inner overflow-hidden flex items-center justify-center p-1 sm:p-2 touch-manipulation select-none">
+        {isSwingScene ? (
+          <svg
+            viewBox="0 0 760 380"
+            className="w-full h-auto max-h-[460px] select-none touch-manipulation"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            {/* 1. Air So Blue (Sky) */}
+            <rect
+              x="0"
+              y="0"
+              width="760"
+              height="380"
+              rx="16"
+              fill={getPartFill("sky")}
+              onClick={() => handleColorPart("sky")}
+              className="cursor-pointer transition-colors duration-300"
+              stroke="#cbd5e1"
+              strokeWidth="1.5"
+            />
+            {/* Sun */}
+            <g onClick={() => handleColorPart("sun")} className="cursor-pointer">
+              <circle
+                cx="660"
+                cy="72"
+                r="34"
+                fill={getPartFill("sun")}
+                stroke="#334155"
+                strokeWidth="3"
+              />
+              <text x="660" y="122" textAnchor="middle" className="text-[11px] font-bold fill-slate-600">
+                Air So Blue
+              </text>
+            </g>
+            {/* Garden Green */}
+            <path
+              d="M 0 235 Q 240 205 490 235 T 760 225 L 760 380 L 0 380 Z"
+              fill={getPartFill("garden")}
+              onClick={() => handleColorPart("garden")}
+              className="cursor-pointer transition-colors duration-300"
+              stroke="#1e293b"
+              strokeWidth="3"
+            />
+            {/* Winding River over the Countryside */}
+            <path
+              d="M 430 232 Q 505 268 470 315 T 575 380 L 655 380 Q 560 315 585 270 T 505 228 Z"
+              fill={getPartFill("river")}
+              onClick={() => handleColorPart("river")}
+              className="cursor-pointer transition-colors duration-300"
+              stroke="#1e293b"
+              strokeWidth="2.5"
+            />
+            {/* Garden Wall */}
+            <rect
+              x="335"
+              y="212"
+              width="150"
+              height="34"
+              rx="4"
+              fill={getPartFill("wall")}
+              onClick={() => handleColorPart("wall")}
+              className="cursor-pointer"
+              stroke="#1e293b"
+              strokeWidth="2.5"
+            />
+            {/* Cottage with Roof So Brown */}
+            <g className="cursor-pointer" onClick={() => handleColorPart("roof")}>
+              <rect x="595" y="210" width="115" height="75" fill="#F8FAFC" stroke="#1e293b" strokeWidth="2.5" />
+              <polygon
+                points="580,212 652,158 725,212"
+                fill={getPartFill("roof")}
+                stroke="#1e293b"
+                strokeWidth="3"
+              />
+              <rect x="638" y="242" width="28" height="43" fill="#CBD5E1" stroke="#1e293b" strokeWidth="2" />
+              <text x="652" y="304" textAnchor="middle" className="text-[11px] font-bold fill-slate-700">
+                Roof So Brown
+              </text>
+            </g>
+            {/* Big Tree & Canopy */}
+            <g className="cursor-pointer" onClick={() => handleColorPart("tree")}>
+              <path
+                d="M 105 355 L 120 150 L 265 140 L 265 156 L 158 166 L 168 355 Z"
+                fill="#92400E"
+                stroke="#1e293b"
+                strokeWidth="3"
+              />
+              <path
+                d="M 45 150 Q 35 95 90 80 Q 130 35 195 55 Q 260 40 290 95 Q 325 135 275 165 L 65 165 Z"
+                fill={getPartFill("tree")}
+                stroke="#1e293b"
+                strokeWidth="3"
+              />
+            </g>
+            {/* Child on the Swing */}
+            <g className="cursor-pointer" onClick={() => handleColorPart("swingChild")}>
+              <line x1="215" y1="158" x2="245" y2="255" stroke="#1e293b" strokeWidth="2.5" />
+              <line x1="252" y1="155" x2="282" y2="252" stroke="#1e293b" strokeWidth="2.5" />
+              <rect x="236" y="250" width="54" height="9" rx="4" fill="#92400E" stroke="#1e293b" strokeWidth="2" />
+              <circle cx="262" cy="204" r="15" fill="#FDE68A" stroke="#1e293b" strokeWidth="2.5" />
+              <path d="M 256 206 Q 262 213 268 206" fill="none" stroke="#1e293b" strokeWidth="2" />
+              <path
+                d="M 244 220 L 280 220 L 288 250 L 238 250 Z"
+                fill={getPartFill("swingChild")}
+                stroke="#1e293b"
+                strokeWidth="2.5"
+              />
+              <text x="262" y="282" textAnchor="middle" className="text-[12px] font-bold fill-slate-700">
+                Up in a Swing!
+              </text>
+            </g>
+            <text x="210" y="352" textAnchor="middle" className="text-[12px] font-bold fill-slate-700">
+              Garden Green
+            </text>
+            <text x="530" y="352" textAnchor="middle" className="text-[12px] font-bold fill-slate-700">
+              River
+            </text>
+          </svg>
+        ) : (
         <svg
           viewBox="0 0 760 380"
           className="w-full h-auto max-h-[460px] select-none touch-manipulation"
@@ -543,6 +658,7 @@ export default function ActivityAColoringCanvas({ playChime }: ActivityAColoring
             />
           </g>
         </svg>
+        )}
 
         {/* Floating Success Pill when all colored */}
         {celebrated && (

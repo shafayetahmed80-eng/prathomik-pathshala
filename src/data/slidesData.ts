@@ -70,6 +70,13 @@ import {
   C5_U4_MY_HOME_DISTRICT_DECK,
   C5_U5_STUDENT_COUNCIL_DECK,
 } from "./slidesClass5Unit1to10";
+import {
+  C5_U6_EMAIL_FROM_INDONESIA_DECK,
+  C5_U7_THE_SUNDARBANS_DECK,
+  C5_U8_FIELD_TRIP_DECK,
+  C5_U9_GET_READY_TO_LISTEN_DECK,
+  C5_U10_POEM_THE_SWING_DECK,
+} from "./slidesClass5Unit6to10";
 
 export {
   HELLO_GREETINGS_SLIDE_DECK,
@@ -113,6 +120,11 @@ export {
   C5_U3_BE_QUIET_PLEASE_DECK,
   C5_U4_MY_HOME_DISTRICT_DECK,
   C5_U5_STUDENT_COUNCIL_DECK,
+  C5_U6_EMAIL_FROM_INDONESIA_DECK,
+  C5_U7_THE_SUNDARBANS_DECK,
+  C5_U8_FIELD_TRIP_DECK,
+  C5_U9_GET_READY_TO_LISTEN_DECK,
+  C5_U10_POEM_THE_SWING_DECK,
   PP_BANGLA_SWARABARNA_DECK,
   PP_MATH_NUMBERS_SHAPES_DECK,
   C1_BANGLA_ATA_GACHE_DECK,
@@ -160,12 +172,17 @@ export const SLIDE_DECKS: Record<string, SlideDeck> = {
   // --- Class 3 English: Unit 7 (Lesson 2) — 100% Verbatim NCTB 2026 ---
   "uses-of-water": USES_OF_WATER_SLIDE_DECK,
 
-  // --- Class 5 English (NCTB 2026 Units 1–5) ---
+  // --- Class 5 English (NCTB 2026 Units 1–10) ---
   "c5-u1-at-the-library": C5_U1_AT_THE_LIBRARY_DECK,
   "c5-u2-our-school-garden": C5_U2_OUR_SCHOOL_GARDEN_DECK,
   "c5-u3-be-quiet-please": C5_U3_BE_QUIET_PLEASE_DECK,
   "c5-u4-my-home-district": C5_U4_MY_HOME_DISTRICT_DECK,
   "c5-u5-student-council": C5_U5_STUDENT_COUNCIL_DECK,
+  "c5-u6-email-from-indonesia": C5_U6_EMAIL_FROM_INDONESIA_DECK,
+  "c5-u7-the-sundarbans": C5_U7_THE_SUNDARBANS_DECK,
+  "c5-u8-field-trip-to-remember": C5_U8_FIELD_TRIP_DECK,
+  "c5-u9-get-ready-to-listen": C5_U9_GET_READY_TO_LISTEN_DECK,
+  "c5-u10-poem-the-swing": C5_U10_POEM_THE_SWING_DECK,
   "clever-crow": CLEVER_CROW_SLIDE_DECK,
   "lion-and-mouse": LION_AND_MOUSE_SLIDE_DECK,
   "reshma-worker": RESHMA_WORKER_SLIDE_DECK,

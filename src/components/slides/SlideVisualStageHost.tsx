@@ -22,6 +22,7 @@ interface GenericStageProps extends StandardVisualStageProps {
 }
 
 interface ColoringCanvasProps {
+  deckId?: string;
   playChime: (type: StageChimeType) => void;
 }
 
