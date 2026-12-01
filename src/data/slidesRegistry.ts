@@ -330,6 +330,66 @@ export const SLIDE_DECK_MANIFEST: SlideDeckManifestItem[] = [
     "firstSlideSubtitle": "বিদ্যালয়ে স্টুডেন্ট কাউন্সিল নির্বাচন ও নেতৃত্বের অনুশীলন (পৃষ্ঠা ২৪)"
   },
   {
+    "id": "c5-u6-email-from-indonesia",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "English for Today",
+    "unit": "Unit 6: An Email from Indonesia",
+    "lesson": "Activities 1.1–4.1: Intan's Email & 9 Parts of Email Writing",
+    "topic": "Indonesia's 17,000+ Islands, Bali, Jakarta, Nasi Goreng & Writing an Email (pp. 30–34)",
+    "category": "english",
+    "thumbnailEmoji": "📧 🏝️ 🍛",
+    "totalSlides": 8,
+    "firstSlideSubtitle": "ডাক হরকরা ও চিঠি থেকে আধুনিক ল্যাপটপ ও স্মার্টফোন ইমেইল (পৃষ্ঠা ৩০)"
+  },
+  {
+    "id": "c5-u7-the-sundarbans",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "English for Today",
+    "unit": "Unit 7: The Sundarbans",
+    "lesson": "Activities 1.1–4.2: Mangrove Forest, Royal Bengal Tiger & Cyclone 'Remal'",
+    "topic": "Largest Mangrove Forest, Wildlife, Coastal Storm Shield & Cyclone 'Remal' Sequence (pp. 35–38)",
+    "category": "english",
+    "thumbnailEmoji": "🐅 🌿 🌊",
+    "totalSlides": 8,
+    "firstSlideSubtitle": "বিশ্বের বৃহত্তম ম্যানগ্রোভ বন সুন্দরবন ও রয়েল বেঙ্গল টাইগার (পৃষ্ঠা ৩৫)"
+  },
+  {
+    "id": "c5-u8-field-trip-to-remember",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "English for Today",
+    "unit": "Unit 8: A Field Trip to Remember",
+    "lesson": "Activities 1.1–5.2: Liberation War Museum, Telling Time (a.m./p.m.) & Forms",
+    "topic": "Museum Trip, Quarter Past/To & Half Past, Registration Form & Departure Card (pp. 39–46)",
+    "category": "english",
+    "thumbnailEmoji": "🏛️ 🕙 ✈️",
+    "totalSlides": 9,
+    "firstSlideSubtitle": "মুক্তিযুদ্ধ জাদুঘর, কক্সবাজার ও সুন্দরবনে শিক্ষাসফরের প্রস্তুতি (পৃষ্ঠা ৩৯)"
+  },
+  {
+    "id": "c5-u9-get-ready-to-listen",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "English for Today",
+    "unit": "Unit 9: Get Ready to Listen",
+    "lesson": "Activities 1.1–4.1: Public Announcements & School Notice Writing",
+    "topic": "Sports Day Flags, Rangpur Express, Dhaka Metro Rail & Wall Magazine Notice (pp. 47–51)",
+    "category": "english",
+    "thumbnailEmoji": "📢 🚆 🚇",
+    "totalSlides": 8,
+    "firstSlideSubtitle": "রেলস্টেশন ও বিমানবন্দরে মাইকের ঘোষণা শোনার অভ্যাস (পৃষ্ঠা ৪৭)"
+  },
+  {
+    "id": "c5-u10-poem-the-swing",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "English for Today",
+    "unit": "Unit 10: Poem: The Swing",
+    "lesson": "Activities 1.1–4.1: Recitation, Rhyming Words & Drawing Experience",
+    "topic": "Robert Louis Stevenson's 'The Swing', Rhyming Pairs & Creative Expression (pp. 52–53)",
+    "category": "english",
+    "thumbnailEmoji": "🌳 👧 🌤️",
+    "totalSlides": 8,
+    "firstSlideSubtitle": "রবার্ট লুই স্টিভেনসনের বিখ্যাত কিশোর কবিতা 'The Swing' (পৃষ্ঠা ৫২)"
+  },
+  {
     "id": "clever-crow",
     "grade": "Class 4 (৪র্থ শ্রেণি)",
     "subject": "English for Today",
@@ -654,13 +714,13 @@ export const LEGACY_SLIDE_DECK_REDIRECTS: Record<string, string> = {
   "doctors-advice": "c5-u3-be-quiet-please",
   "raju-occupations-c5": "raju-firefighter-c4",
   "kishoreganj-district": "c5-u4-my-home-district",
-  "saint-martins-island": "c5-u4-my-home-district",
+  "saint-martins-island": "c5-u7-the-sundarbans",
   "hare-and-tortoise": "c5-u1-at-the-library",
-  "liberation-war-museum": "c5-u4-my-home-district",
+  "liberation-war-museum": "c5-u8-field-trip-to-remember",
   "maria-life-is-beautiful": "c5-u5-student-council",
 };
 
-type DeckChunkGroup = "early" | "bm35" | "sci35" | "c3u1" | "c3u7" | "c3a" | "c3b" | "c4" | "c5u1_10";
+type DeckChunkGroup = "early" | "bm35" | "sci35" | "c3u1" | "c3u7" | "c3a" | "c3b" | "c4" | "c5u1_10" | "c5u6_10";
 
 const DECK_TO_CHUNK: Record<string, DeckChunkGroup> = {
   "pp-bangla-swarabarna": "early",
@@ -690,6 +750,11 @@ const DECK_TO_CHUNK: Record<string, DeckChunkGroup> = {
   "c5-u3-be-quiet-please": "c5u1_10",
   "c5-u4-my-home-district": "c5u1_10",
   "c5-u5-student-council": "c5u1_10",
+  "c5-u6-email-from-indonesia": "c5u6_10",
+  "c5-u7-the-sundarbans": "c5u6_10",
+  "c5-u8-field-trip-to-remember": "c5u6_10",
+  "c5-u9-get-ready-to-listen": "c5u6_10",
+  "c5-u10-poem-the-swing": "c5u6_10",
   "clever-crow": "c4",
   "lion-and-mouse": "c4",
   "reshma-worker": "c4",
@@ -756,6 +821,9 @@ function fetchChunkGroup(group: DeckChunkGroup): Promise<Record<string, SlideDec
       break;
     case "c5u1_10":
       loaderPromise = import("./slidesClass5Unit1to10").then((m) => m.CLASS5_UNIT1_TO_10_DECKS);
+      break;
+    case "c5u6_10":
+      loaderPromise = import("./slidesClass5Unit6to10").then((m) => m.CLASS5_UNIT6_TO_10_DECKS);
       break;
   }
 

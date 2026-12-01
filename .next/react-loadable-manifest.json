@@ -11,6 +11,10 @@
       "static/chunks/3979.452d2cf662fd3b23.js"
     ]
   },
+  "components\\ActivityAColoringCanvas.tsx -> canvas-confetti": {
+    "id": 775,
+    "files": []
+  },
   "components\\MultimediaSlideDeck.tsx -> ./slides/SlideLessonSelectorModal": {
     "id": 1568,
     "files": [
@@ -54,7 +58,7 @@
   "components\\slides\\SlideVisualStageHost.tsx -> ../ActivityAColoringCanvas": {
     "id": 1892,
     "files": [
-      "static/chunks/1892.e213043953a36da4.js"
+      "static/chunks/1892.fb2df3b1402e13d8.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ../CalendarMonthsVisualStage": {
@@ -234,7 +238,7 @@
   "components\\slides\\SlideVisualStageHost.tsx -> ./Class5English2026VisualStage": {
     "id": 1822,
     "files": [
-      "static/chunks/1822.8e75030da3e0f9ab.js"
+      "static/chunks/1822.8e6184f21493fc29.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ./MathManipulativeVisualStage": {
@@ -277,6 +281,12 @@
     "id": 298,
     "files": [
       "static/chunks/298.65022901bcf61fba.js"
+    ]
+  },
+  "data\\slidesRegistry.ts -> ./slidesClass5Unit6to10": {
+    "id": 8971,
+    "files": [
+      "static/chunks/8971.7a4da78ccd60553e.js"
     ]
   },
   "data\\slidesRegistry.ts -> ./slidesEarlyGrades": {

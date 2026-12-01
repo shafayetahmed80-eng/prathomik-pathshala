@@ -2558,7 +2558,7 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
             {/* 🎨 Interactive SVG Coloring Studio (Schema-driven via enableColoringStudio) */}
             {isColoringSlide && (
               <div className="p-3.5 sm:p-5 rounded-3xl bg-white border border-slate-200 shadow-xs">
-                <DynamicActivityColoringCanvas playChime={playChime} />
+                <DynamicActivityColoringCanvas deckId={activeDeck.id} playChime={playChime} />
               </div>
             )}
 
