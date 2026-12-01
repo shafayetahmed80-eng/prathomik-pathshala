@@ -14,13 +14,13 @@
   "components\\MultimediaSlideDeck.tsx -> ./slides/SlideLessonSelectorModal": {
     "id": 81568,
     "files": [
-      "static/chunks/1568.09b19f400296703c.js"
+      "static/chunks/1568.f3371fe5488c8f88.js"
     ]
   },
   "components\\MultimediaSlideDeck.tsx -> ./slides/SlideSmartMarkerOverlay": {
     "id": 92077,
     "files": [
-      "static/chunks/2077.876fc0e273e471db.js"
+      "static/chunks/2077.3241980b6b4d5cf6.js"
     ]
   },
   "components\\MultimediaSlideDeck.tsx -> ./slides/SlideWorksheetModal": {
@@ -39,6 +39,10 @@
     "id": 70775,
     "files": []
   },
+  "components\\SlideInteractiveActivities.tsx -> canvas-confetti": {
+    "id": 70775,
+    "files": []
+  },
   "components\\slides\\SlideDialogs.tsx -> canvas-confetti": {
     "id": 70775,
     "files": []
@@ -50,235 +54,235 @@
   "components\\slides\\SlideVisualStageHost.tsx -> ../ActivityAColoringCanvas": {
     "id": 21892,
     "files": [
-      "static/chunks/1892.4d951d55bb4f4277.js"
+      "static/chunks/1892.e0ecd0cb18c60588.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ../CalendarMonthsVisualStage": {
     "id": 71842,
     "files": [
-      "static/chunks/1842.564132148863a0cd.js"
+      "static/chunks/1842.2be093256450e62e.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ../CleverCrowVisualStage": {
     "id": 93072,
     "files": [
-      "static/chunks/3072.4b63e7a892967cca.js"
+      "static/chunks/3072.7edcf7f0aa225b24.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ../DoctorsAdviceVisualStage": {
     "id": 32593,
     "files": [
-      "static/chunks/2593.d08f386123fd4ec1.js"
+      "static/chunks/2593.b2c1f17a33a9b9f4.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ../FazleAnitaBreakfastVisualStage": {
     "id": 18536,
     "files": [
-      "static/chunks/8536.cbf3c5f1b4074620.js"
+      "static/chunks/8536.b80e6f15a6cefa56.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ../FoodPyramidVisualStage": {
     "id": 73472,
     "files": [
-      "static/chunks/3472.f87af2084d70e278.js"
+      "static/chunks/3472.ab06bfe73fbbe379.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ../GenericLessonVisualStage": {
     "id": 32605,
     "files": [
-      "static/chunks/2605.c6f606996bd37569.js"
+      "static/chunks/2605.ea29725c2568e378.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ../HandwashingVisualStage": {
     "id": 58398,
     "files": [
-      "static/chunks/8398.77bcb6f22792f6df.js"
+      "static/chunks/8398.188f7c568534a7b0.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ../HareAndTortoiseVisualStage": {
     "id": 76952,
     "files": [
-      "static/chunks/6952.37981b57eaf23e03.js"
+      "static/chunks/6952.ca294ea4874bcf84.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ../HillFestivalVisualStage": {
     "id": 58963,
     "files": [
-      "static/chunks/8963.f8a2353ffd810126.js"
+      "static/chunks/8963.f2c639188b5fab4f.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ../InclusiveEducationVisualStage": {
     "id": 98792,
     "files": [
-      "static/chunks/6411.06df708620a642b3.js"
+      "static/chunks/6411.71c752cbdfe5ef94.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ../IntroducingJerinVisualStage": {
     "id": 91728,
     "files": [
-      "static/chunks/1728.42d90468491031cd.js"
+      "static/chunks/1728.a208b2244a96d1e7.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ../KishoreganjDistrictVisualStage": {
     "id": 32142,
     "files": [
-      "static/chunks/2142.f63dc4a9674e1ab2.js"
+      "static/chunks/2142.60b4ce9bdc239c45.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ../KiteCraftingVisualStage": {
     "id": 90093,
     "files": [
-      "static/chunks/93.b8ce128cf4ea23f2.js"
+      "static/chunks/93.4b28e93a308d9dc2.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ../LiberationWarMuseumVisualStage": {
     "id": 96533,
     "files": [
-      "static/chunks/6533.2ca880c62b824d6a.js"
+      "static/chunks/6533.07933c54d7b99188.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ../LionAndMouseVisualStage": {
     "id": 16606,
     "files": [
-      "static/chunks/6606.28578941e2378325.js"
+      "static/chunks/6606.08e05f0c4b7d342c.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ../MariaLifeIsBeautifulVisualStage": {
     "id": 26685,
     "files": [
-      "static/chunks/6685.b93e76c860624b3c.js"
+      "static/chunks/6685.6de5ada35bf53f78.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ../MitasDayVisualStage": {
     "id": 52276,
     "files": [
-      "static/chunks/2276.d78230e977a57ec9.js"
+      "static/chunks/2276.9367b2c4dc87b23d.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ../NusairCleanlinessVisualStage": {
     "id": 17219,
     "files": [
-      "static/chunks/7219.077976acf88e8621.js"
+      "static/chunks/7219.3d4575d54489ae86.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ../OsmansVillageLifeVisualStage": {
     "id": 2647,
     "files": [
-      "static/chunks/2647.401121a4224573fa.js"
+      "static/chunks/2647.8291cff9a374d628.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ../OyshisCityLifeVisualStage": {
     "id": 74558,
     "files": [
-      "static/chunks/4558.85ce54d0012af162.js"
+      "static/chunks/4558.c1f4200fd4960165.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ../PorshisSchoolVisualStage": {
     "id": 74976,
     "files": [
-      "static/chunks/4976.e2f7a14306416a7a.js"
+      "static/chunks/4976.e0ab241d240dfbca.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ../RajuFirefighterVisualStage": {
     "id": 83465,
     "files": [
-      "static/chunks/3465.004b91eedc9eca9c.js"
+      "static/chunks/3465.d2a181a778d5222a.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ../RajuOccupationsC5VisualStage": {
     "id": 84712,
     "files": [
-      "static/chunks/4712.b423518083be2baf.js"
+      "static/chunks/4712.bbc5ebdbb56c5acc.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ../ReshmaGarmentsWorkerVisualStage": {
     "id": 98199,
     "files": [
-      "static/chunks/8199.2a427ec767a4ff72.js"
+      "static/chunks/8199.74edb9d79f51d5a5.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ../SabihasFamilyVisualStage": {
     "id": 28159,
     "files": [
-      "static/chunks/8159.acd45b1b714150ea.js"
+      "static/chunks/8159.dfe2b0a784cb7e37.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ../SagarFamilyVisualStage": {
     "id": 12546,
     "files": [
-      "static/chunks/2546.d6f54293872be3b9.js"
+      "static/chunks/2546.dbd272becbd935d9.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ../SagarsWeekVisualStage": {
     "id": 21759,
     "files": [
-      "static/chunks/1759.a30e2ecb85826603.js"
+      "static/chunks/1759.39d5000be03a1254.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ../SaikatsFamilyVisualStage": {
     "id": 83376,
     "files": [
-      "static/chunks/3376.ddfe20a09aa7d54a.js"
+      "static/chunks/3376.e116b5ebffe210f3.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ../SaintMartinsIslandVisualStage": {
     "id": 88896,
     "files": [
-      "static/chunks/8896.b0167bee37388285.js"
+      "static/chunks/8896.def55814ecc113da.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ../SaveWaterVisualStage": {
     "id": 12428,
     "files": [
-      "static/chunks/2428.423ddb941ebc8b3a.js"
+      "static/chunks/2428.92510d26ace9c0c7.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ../SchoolLibraryCardVisualStage": {
     "id": 9445,
     "files": [
-      "static/chunks/9445.db39621b3feb4309.js"
+      "static/chunks/9445.7d739c08ff7aeb2e.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ../SimaJessicaVisualStage": {
     "id": 75302,
     "files": [
-      "static/chunks/5302.6e498fdbea43865e.js"
+      "static/chunks/5302.51db4d010a5f5071.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ../SreemangalTeaVisualStage": {
     "id": 16039,
     "files": [
-      "static/chunks/6039.f7d63fb8793c715e.js"
+      "static/chunks/6039.eecfd5ef71d147a1.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ../StationeryShopVisualStage": {
     "id": 27622,
     "files": [
-      "static/chunks/7622.a696d860aad22d5a.js"
+      "static/chunks/7622.429b6f30f9cd2fe4.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ../StoryVisualStage": {
     "id": 27417,
     "files": [
-      "static/chunks/7417.f12e97fd21b20700.js"
+      "static/chunks/7417.373eaa33a2d1d5ac.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ../SunilRahatFriendshipVisualStage": {
     "id": 60877,
     "files": [
-      "static/chunks/877.bc0ac2936f9c9614.js"
+      "static/chunks/877.29d3f1bc785ae216.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ../TrafficSafetyVisualStage": {
     "id": 19336,
     "files": [
-      "static/chunks/9336.eba900bc598f40ae.js"
+      "static/chunks/9336.cb43c882d9e3acd6.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ../WaterPollutionVisualStage": {
     "id": 41875,
     "files": [
-      "static/chunks/1875.824d17864de570bb.js"
+      "static/chunks/1875.c73593081ce3fcf4.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ./BanglaSahityaVisualStage": {

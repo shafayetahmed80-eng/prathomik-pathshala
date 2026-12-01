@@ -85,7 +85,7 @@ export const TrafficSafetyVisualStage: React.FC<TrafficSafetyVisualStageProps> =
             <ShieldCheck className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="font-black text-white text-sm sm:text-base flex items-center gap-2">
+            <h3 className="font-bold text-white text-sm sm:text-base flex items-center gap-2">
               Traffic Lights & Road Safety
               <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/40">
                 Class 4 • Unit 7
@@ -148,7 +148,7 @@ export const TrafficSafetyVisualStage: React.FC<TrafficSafetyVisualStageProps> =
                     : "bg-rose-950/60 opacity-40 hover:opacity-70"
                 }`}
               >
-                <span className="text-[10px] font-black uppercase text-white tracking-widest">STOP</span>
+                <span className="text-[10px] font-bold uppercase text-white tracking-widest">STOP</span>
               </button>
 
               {/* Yellow Light */}
@@ -160,7 +160,7 @@ export const TrafficSafetyVisualStage: React.FC<TrafficSafetyVisualStageProps> =
                     : "bg-amber-950/60 opacity-40 hover:opacity-70"
                 }`}
               >
-                <span className="text-[10px] font-black uppercase text-white tracking-widest">WAIT</span>
+                <span className="text-[10px] font-bold uppercase text-white tracking-widest">WAIT</span>
               </button>
 
               {/* Green Light */}
@@ -172,7 +172,7 @@ export const TrafficSafetyVisualStage: React.FC<TrafficSafetyVisualStageProps> =
                     : "bg-emerald-950/60 opacity-40 hover:opacity-70"
                 }`}
               >
-                <span className="text-[10px] font-black uppercase text-white tracking-widest">GO</span>
+                <span className="text-[10px] font-bold uppercase text-white tracking-widest">GO</span>
               </button>
             </div>
 
@@ -184,7 +184,7 @@ export const TrafficSafetyVisualStage: React.FC<TrafficSafetyVisualStageProps> =
                 </span>
                 {currentLight === "red" && (
                   <div className="space-y-1">
-                    <h4 className="text-xl font-black text-rose-400 flex items-center gap-2">
+                    <h4 className="text-xl font-bold text-rose-400 flex items-center gap-2">
                       🛑 RED: Stop Immediately!
                     </h4>
                     <p className="text-xs text-slate-300">
@@ -194,7 +194,7 @@ export const TrafficSafetyVisualStage: React.FC<TrafficSafetyVisualStageProps> =
                 )}
                 {currentLight === "yellow" && (
                   <div className="space-y-1">
-                    <h4 className="text-xl font-black text-amber-400 flex items-center gap-2">
+                    <h4 className="text-xl font-bold text-amber-400 flex items-center gap-2">
                       ⚠️ YELLOW: Slow Down & Wait!
                     </h4>
                     <p className="text-xs text-slate-300">
@@ -204,7 +204,7 @@ export const TrafficSafetyVisualStage: React.FC<TrafficSafetyVisualStageProps> =
                 )}
                 {currentLight === "green" && (
                   <div className="space-y-1">
-                    <h4 className="text-xl font-black text-emerald-400 flex items-center gap-2">
+                    <h4 className="text-xl font-bold text-emerald-400 flex items-center gap-2">
                       🟢 GREEN: Vehicles Can Go!
                     </h4>
                     <p className="text-xs text-slate-300">
@@ -244,7 +244,7 @@ export const TrafficSafetyVisualStage: React.FC<TrafficSafetyVisualStageProps> =
           <div className="space-y-4">
             <div className="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 flex flex-col sm:flex-row items-center justify-between gap-3">
               <div>
-                <h4 className="font-black text-sm text-white">
+                <h4 className="font-bold text-sm text-white">
                   জেব্রা ক্রসিং সিমুলেটর: রাস্তা পারাপারের সঠিক নিয়ম
                 </h4>
                 <p className="text-xs text-slate-300">
@@ -272,7 +272,7 @@ export const TrafficSafetyVisualStage: React.FC<TrafficSafetyVisualStageProps> =
               <div className="absolute inset-x-0 flex items-center justify-between px-8 pointer-events-none">
                 <span className="text-3xl">🚗</span>
                 {pedestrianCrossed && (
-                  <span className="text-4xl animate-bounce">🚶‍♂️</span>
+                  <span className="text-4xl ">🚶‍♂️</span>
                 )}
                 <span className="text-3xl">🚌</span>
               </div>
@@ -310,7 +310,7 @@ export const TrafficSafetyVisualStage: React.FC<TrafficSafetyVisualStageProps> =
                   <div className="flex items-center gap-3">
                     <span className="text-2xl">{rule.emoji}</span>
                     <div>
-                      <h5 className="font-black text-xs text-white">{rule.title}</h5>
+                      <h5 className="font-bold text-xs text-white">{rule.title}</h5>
                       <p className="text-[11px] text-slate-300">{rule.bangla}</p>
                     </div>
                   </div>

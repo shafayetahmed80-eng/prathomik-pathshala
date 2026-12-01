@@ -70,7 +70,7 @@ export const ReshmaGarmentsWorkerVisualStage: React.FC<ReshmaGarmentsWorkerVisua
             <Shirt className="w-5 h-5 text-indigo-200" />
           </div>
           <div>
-            <h3 className="font-black text-white text-sm sm:text-base flex items-center gap-2">
+            <h3 className="font-bold text-white text-sm sm:text-base flex items-center gap-2">
               Reshma: The Garments Worker
               <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/40">
                 Class 4 • Unit 11
@@ -179,7 +179,7 @@ export const ReshmaGarmentsWorkerVisualStage: React.FC<ReshmaGarmentsWorkerVisua
                 <div className="flex flex-col items-center">
                   <div className="text-5xl relative">
                     👕
-                    <span className="absolute -top-1 -right-2 bg-rose-500 text-white text-[10px] font-black w-6 h-6 rounded-full flex items-center justify-center border-2 border-white shadow-md">
+                    <span className="absolute -top-1 -right-2 bg-rose-500 text-white text-[10px] font-bold w-6 h-6 rounded-full flex items-center justify-center border-2 border-white shadow-md">
                       {stitchedPieces}
                     </span>
                   </div>
@@ -195,15 +195,15 @@ export const ReshmaGarmentsWorkerVisualStage: React.FC<ReshmaGarmentsWorkerVisua
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-center">
               <div className="bg-slate-800/70 p-2.5 rounded-xl border border-indigo-800/50">
                 <span className="text-xs font-bold text-indigo-400">Workplace</span>
-                <p className="text-xs text-white font-black">Mirpur, Dhaka</p>
+                <p className="text-xs text-white font-bold">Mirpur, Dhaka</p>
               </div>
               <div className="bg-slate-800/70 p-2.5 rounded-xl border border-indigo-800/50">
                 <span className="text-xs font-bold text-rose-400">Regular Work Hours</span>
-                <p className="text-xs text-white font-black">8:00 AM – 5:00 PM</p>
+                <p className="text-xs text-white font-bold">8:00 AM – 5:00 PM</p>
               </div>
               <div className="bg-slate-800/70 p-2.5 rounded-xl border border-indigo-800/50">
                 <span className="text-xs font-bold text-emerald-400">Life Principle</span>
-                <p className="text-xs text-white font-black">Dignity & Independence</p>
+                <p className="text-xs text-white font-bold">Dignity & Independence</p>
               </div>
             </div>
           </div>
@@ -227,7 +227,7 @@ export const ReshmaGarmentsWorkerVisualStage: React.FC<ReshmaGarmentsWorkerVisua
               >
                 <div className="flex items-center gap-2 mb-2">
                   <Clock className="w-5 h-5 text-indigo-400" />
-                  <h4 className="font-black text-sm text-white">Regular Shift: 8 AM – 5 PM</h4>
+                  <h4 className="font-bold text-sm text-white">Regular Shift: 8 AM – 5 PM</h4>
                 </div>
                 <p className="text-xs text-slate-300 leading-relaxed">
                   Reshma works 9 hours every day from morning to evening, operating the sewing machine with focused attention.
@@ -253,7 +253,7 @@ export const ReshmaGarmentsWorkerVisualStage: React.FC<ReshmaGarmentsWorkerVisua
               >
                 <div className="flex items-center gap-2 mb-2">
                   <Banknote className="w-5 h-5 text-rose-400" />
-                  <h4 className="font-black text-sm text-white">Overtime Work (অতিরিক্ত কাজ)</h4>
+                  <h4 className="font-bold text-sm text-white">Overtime Work (অতিরিক্ত কাজ)</h4>
                 </div>
                 <p className="text-xs text-slate-300 leading-relaxed">
                   Occasionally, Reshma voluntarily stays late to earn overtime pay, helping her support her parents and brother.
@@ -285,7 +285,7 @@ export const ReshmaGarmentsWorkerVisualStage: React.FC<ReshmaGarmentsWorkerVisua
               {/* Kurigram Erosion */}
               <div className="bg-slate-800/80 p-3.5 rounded-xl border border-slate-700 flex flex-col justify-between">
                 <div>
-                  <span className="text-xs font-black px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-400/30">
+                  <span className="text-xs font-bold px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-400/30">
                     Origins
                   </span>
                   <h5 className="font-bold text-xs text-white mt-1.5">River Erosion in Kurigram</h5>
@@ -299,7 +299,7 @@ export const ReshmaGarmentsWorkerVisualStage: React.FC<ReshmaGarmentsWorkerVisua
               {/* Reshma's Dignity */}
               <div className="bg-indigo-950/40 p-3.5 rounded-xl border border-indigo-700/50 flex flex-col justify-between">
                 <div>
-                  <span className="text-xs font-black px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">
+                  <span className="text-xs font-bold px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">
                     Mirpur, Dhaka
                   </span>
                   <h5 className="font-bold text-xs text-indigo-200 mt-1.5">Dignity of Labor</h5>
@@ -313,7 +313,7 @@ export const ReshmaGarmentsWorkerVisualStage: React.FC<ReshmaGarmentsWorkerVisua
               {/* Brother Babul's Education */}
               <div className="bg-emerald-950/40 p-3.5 rounded-xl border border-emerald-700/50 flex flex-col justify-between">
                 <div>
-                  <span className="text-xs font-black px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                  <span className="text-xs font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
                     Sacrifice & Love
                   </span>
                   <h5 className="font-bold text-xs text-emerald-200 mt-1.5">Babul's Education</h5>

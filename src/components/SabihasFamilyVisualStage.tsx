@@ -127,14 +127,14 @@ export default function SabihasFamilyVisualStage({
           </span>
           <div>
             <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-100 text-amber-900 border border-amber-200">
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-200">
                 Unit 2 • Lesson 3
               </span>
               <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800">
                 4 Family Members
               </span>
             </div>
-            <h3 className="text-xs sm:text-sm font-black text-slate-800">
+            <h3 className="text-xs sm:text-sm font-bold text-slate-800">
               My Family — Sabiha's Family (সাবিহার পরিবার)
             </h3>
           </div>
@@ -194,7 +194,7 @@ export default function SabihasFamilyVisualStage({
       <div className="relative flex-1 min-h-[300px] w-full mt-2.5 rounded-2xl overflow-hidden border border-amber-200/80 bg-linear-to-b from-sky-100 via-amber-50 to-emerald-100 select-none flex flex-col justify-between p-3">
         {/* Village Backdrop: Blue sky, trees & cozy village cottage */}
         <div className="absolute top-2.5 left-3 z-10 flex items-center gap-2">
-          <div className="px-3 py-1 rounded-xl bg-white/95 backdrop-blur-xs border border-amber-300 shadow-2xs text-[11px] font-black text-amber-950 flex items-center gap-1.5">
+          <div className="px-3 py-1 rounded-xl bg-white/95 backdrop-blur-xs border border-amber-300 shadow-2xs text-[11px] font-bold text-amber-950 flex items-center gap-1.5">
             <Home className="w-3.5 h-3.5 text-amber-600" />
             <span>শান্তিময় গ্রামীণ আবাস • ৪ জনের সুখী পরিবার</span>
           </div>
@@ -221,9 +221,9 @@ export default function SabihasFamilyVisualStage({
                   >
                     {/* Speech Badge */}
                     <span
-                      className={`px-2 py-0.5 rounded-full text-[9px] font-black shadow-xs mb-1 whitespace-nowrap transition-all ${
+                      className={`px-2 py-0.5 rounded-full text-[9px] font-bold shadow-xs mb-1 whitespace-nowrap transition-all ${
                         isSelected
-                          ? "bg-rose-500 text-white animate-bounce ring-2 ring-amber-300"
+                          ? "bg-rose-500 text-white  ring-2 ring-amber-300"
                           : "bg-white/90 text-slate-700 border border-slate-200"
                       }`}
                     >
@@ -261,7 +261,7 @@ export default function SabihasFamilyVisualStage({
                 </span>
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
-                    <h4 className="font-black text-xs sm:text-sm text-slate-900">{currentMember.name}</h4>
+                    <h4 className="font-bold text-xs sm:text-sm text-slate-900">{currentMember.name}</h4>
                     <span className="px-2 py-0.2 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-200">
                       {currentMember.banglaRelation}
                     </span>
@@ -311,11 +311,11 @@ export default function SabihasFamilyVisualStage({
               <div className="flex items-center gap-2">
                 <span className="text-xl">🌳</span>
                 <div>
-                  <h4 className="text-xs font-black">সাবিহার ফ্যামিলি ট্রি (Family Tree Structure)</h4>
+                  <h4 className="text-xs font-bold">সাবিহার ফ্যামিলি ট্রি (Family Tree Structure)</h4>
                   <p className="text-[10px] text-emerald-200">"There are four members in her family."</p>
                 </div>
               </div>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-400 text-emerald-950">
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-400 text-emerald-950">
                 Parents & Children
               </span>
             </div>
@@ -330,7 +330,7 @@ export default function SabihasFamilyVisualStage({
                   className="p-2 rounded-2xl bg-white border-2 border-emerald-300 shadow-sm flex flex-col items-center cursor-pointer hover:scale-105"
                 >
                   <span className="text-3xl">👨‍🏫</span>
-                  <span className="text-[10px] font-black text-slate-800">Mr. Aminul Islam</span>
+                  <span className="text-[10px] font-bold text-slate-800">Mr. Aminul Islam</span>
                   <span className="text-[9px] font-bold text-emerald-700">Father (বাবা)</span>
                 </div>
 
@@ -342,7 +342,7 @@ export default function SabihasFamilyVisualStage({
                   className="p-2 rounded-2xl bg-white border-2 border-emerald-300 shadow-sm flex flex-col items-center cursor-pointer hover:scale-105"
                 >
                   <span className="text-3xl">👩‍🍳</span>
-                  <span className="text-[10px] font-black text-slate-800">Mrs. Fatema Begum</span>
+                  <span className="text-[10px] font-bold text-slate-800">Mrs. Fatema Begum</span>
                   <span className="text-[9px] font-bold text-emerald-700">Mother (মা)</span>
                 </div>
               </div>
@@ -359,7 +359,7 @@ export default function SabihasFamilyVisualStage({
                   className="p-2 rounded-2xl bg-white border-2 border-rose-300 shadow-sm flex flex-col items-center cursor-pointer hover:scale-105"
                 >
                   <span className="text-3xl">👧</span>
-                  <span className="text-[10px] font-black text-slate-800">Sabiha (8 yrs)</span>
+                  <span className="text-[10px] font-bold text-slate-800">Sabiha (8 yrs)</span>
                   <span className="text-[9px] font-bold text-rose-700">Daughter (মেয়ে)</span>
                 </div>
 
@@ -369,7 +369,7 @@ export default function SabihasFamilyVisualStage({
                   className="p-2 rounded-2xl bg-white border-2 border-amber-300 shadow-sm flex flex-col items-center cursor-pointer hover:scale-105"
                 >
                   <span className="text-3xl">👶</span>
-                  <span className="text-[10px] font-black text-slate-800">Alvi (3 yrs)</span>
+                  <span className="text-[10px] font-bold text-slate-800">Alvi (3 yrs)</span>
                   <span className="text-[9px] font-bold text-amber-700">Son (ছেলে)</span>
                 </div>
               </div>
@@ -392,7 +392,7 @@ export default function SabihasFamilyVisualStage({
               <div className="flex items-center gap-2">
                 <span className="text-xl">💼</span>
                 <div>
-                  <h4 className="text-xs font-black">পেশা ও দায়িত্ব ল্যাব (Occupations & Daily Roles)</h4>
+                  <h4 className="text-xs font-bold">পেশা ও দায়িত্ব ল্যাব (Occupations & Daily Roles)</h4>
                   <p className="text-[10px] text-amber-200">পরিবারের সদস্যদের ভিন্ন ভিন্ন ভূমিকা ও পেশা জানুন</p>
                 </div>
               </div>
@@ -406,7 +406,7 @@ export default function SabihasFamilyVisualStage({
               >
                 <span className="text-3xl p-1 rounded-xl bg-amber-100">👨‍🏫</span>
                 <div>
-                  <h5 className="font-black text-xs text-slate-900">Teacher (শিক্ষক)</h5>
+                  <h5 className="font-bold text-xs text-slate-900">Teacher (শিক্ষক)</h5>
                   <p className="text-[10px] text-amber-800 font-bold">পিতা: জনাব আমিনুল ইসলাম</p>
                   <p className="text-[11px] text-slate-600 mt-0.5">
                     প্রাথমিক বিদ্যালয়ে শিশুদের পরম স্নেহে পাঠদান করেন।
@@ -420,7 +420,7 @@ export default function SabihasFamilyVisualStage({
               >
                 <span className="text-3xl p-1 rounded-xl bg-rose-100">👩‍🍳</span>
                 <div>
-                  <h5 className="font-black text-xs text-slate-900">Homemaker (গৃহিণী)</h5>
+                  <h5 className="font-bold text-xs text-slate-900">Homemaker (গৃহিণী)</h5>
                   <p className="text-[10px] text-rose-800 font-bold">মাতা: ফাতেমা বেগম</p>
                   <p className="text-[11px] text-slate-600 mt-0.5">
                     রান্নাবান্না, ঘর সাজানো এবং সবার যত্ন নেওয়ার দায়িত্ব পালন করেন।
@@ -434,7 +434,7 @@ export default function SabihasFamilyVisualStage({
               >
                 <span className="text-3xl p-1 rounded-xl bg-emerald-100">👧</span>
                 <div>
-                  <h5 className="font-black text-xs text-slate-900">Student (শিক্ষার্থী)</h5>
+                  <h5 className="font-bold text-xs text-slate-900">Student (শিক্ষার্থী)</h5>
                   <p className="text-[10px] text-emerald-800 font-bold">কন্যা: সাবিহা (৮ বছর)</p>
                   <p className="text-[11px] text-slate-600 mt-0.5">
                     ৩য় শ্রেণির মনোযোগী ছাত্রী এবং ক্লাসের ভালো বন্ধুদের একজন।
@@ -448,7 +448,7 @@ export default function SabihasFamilyVisualStage({
               >
                 <span className="text-3xl p-1 rounded-xl bg-sky-100">👶</span>
                 <div>
-                  <h5 className="font-black text-xs text-slate-900">Younger Brother (ছোট ভাই)</h5>
+                  <h5 className="font-bold text-xs text-slate-900">Younger Brother (ছোট ভাই)</h5>
                   <p className="text-[10px] text-sky-800 font-bold">পুত্র: আলভী (৩ বছর)</p>
                   <p className="text-[11px] text-slate-600 mt-0.5">
                     পরিবারের সবার আনন্দ ও ভালোবাসার কেন্দ্রবিন্দু।

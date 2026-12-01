@@ -117,19 +117,19 @@ export default function FazleAnitaBreakfastVisualStage({
       {/* Header Banner */}
       <div className="flex items-center justify-between pb-3 border-b border-amber-200/70 gap-2 flex-wrap">
         <div className="flex items-center gap-2.5">
-          <div className="w-10 h-10 rounded-2xl bg-linear-to-tr from-amber-500 to-orange-500 text-white flex items-center justify-center font-black text-xl shadow-md ring-2 ring-amber-200 shrink-0">
+          <div className="w-10 h-10 rounded-2xl bg-linear-to-tr from-amber-500 to-orange-500 text-white flex items-center justify-center font-bold text-xl shadow-md ring-2 ring-amber-200 shrink-0">
             🍳
           </div>
           <div>
             <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-200">
+              <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-200">
                 Unit 4 • Lesson 2
               </span>
               <span className="text-[10px] font-bold text-orange-700 bg-orange-100/80 px-2 py-0.5 rounded-full">
                 Healthy Breakfast (pp. 54–57)
               </span>
             </div>
-            <h3 className="font-black text-slate-800 text-sm sm:text-base leading-tight mt-0.5">
+            <h3 className="font-bold text-slate-800 text-sm sm:text-base leading-tight mt-0.5">
               Breakfast with Fazle and Anita (সকালের পুষ্টিকর নাশতা)
             </h3>
           </div>
@@ -191,7 +191,7 @@ export default function FazleAnitaBreakfastVisualStage({
             {/* Visual Table & Plates */}
             <div className="relative rounded-2xl bg-linear-to-b from-amber-100 via-orange-50 to-yellow-100 border-2 border-amber-300 p-4 shadow-md">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-black text-amber-950 bg-white/80 px-2.5 py-0.5 rounded-xl border border-amber-200 shadow-2xs flex items-center gap-1">
+                <span className="text-xs font-bold text-amber-950 bg-white/80 px-2.5 py-0.5 rounded-xl border border-amber-200 shadow-2xs flex items-center gap-1">
                   <Clock className="w-3.5 h-3.5 text-amber-700" />
                   <span>7:00 AM Dining Room</span>
                 </span>
@@ -205,7 +205,7 @@ export default function FazleAnitaBreakfastVisualStage({
                 {/* Anita's Plate */}
                 <div className="p-3 bg-white/90 rounded-2xl border-2 border-rose-200 shadow-sm">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="font-black text-xs text-rose-800 flex items-center gap-1">
+                    <span className="font-bold text-xs text-rose-800 flex items-center gap-1">
                       <span>👧 Anita's Plate</span>
                     </span>
                     <span className="text-[10px] text-slate-500 font-bold">Eggs, Fruits & Milk</span>
@@ -225,7 +225,7 @@ export default function FazleAnitaBreakfastVisualStage({
                         >
                           <span className="text-xl">{f.icon}</span>
                           <div>
-                            <div className="text-[11px] font-black leading-tight">{f.name}</div>
+                            <div className="text-[11px] font-bold leading-tight">{f.name}</div>
                             <div className="text-[9px] text-slate-500">{f.bangla}</div>
                           </div>
                         </button>
@@ -236,7 +236,7 @@ export default function FazleAnitaBreakfastVisualStage({
                 {/* Fazle's Plate */}
                 <div className="p-3 bg-white/90 rounded-2xl border-2 border-amber-200 shadow-sm">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="font-black text-xs text-amber-800 flex items-center gap-1">
+                    <span className="font-bold text-xs text-amber-800 flex items-center gap-1">
                       <span>👦 Fazle's Plate</span>
                     </span>
                     <span className="text-[10px] text-slate-500 font-bold">Ruti, Veg & Tea</span>
@@ -256,7 +256,7 @@ export default function FazleAnitaBreakfastVisualStage({
                         >
                           <span className="text-xl">{f.icon}</span>
                           <div>
-                            <div className="text-[11px] font-black leading-tight">{f.name}</div>
+                            <div className="text-[11px] font-bold leading-tight">{f.name}</div>
                             <div className="text-[9px] text-slate-500">{f.bangla}</div>
                           </div>
                         </button>
@@ -290,7 +290,7 @@ export default function FazleAnitaBreakfastVisualStage({
 
               <div className="text-xs font-bold text-slate-700">
                 <span>Items Served: </span>
-                <span className="font-black text-amber-800">{servedCount} of 7</span>
+                <span className="font-bold text-amber-800">{servedCount} of 7</span>
               </div>
             </div>
           </div>
@@ -302,7 +302,7 @@ export default function FazleAnitaBreakfastVisualStage({
         {activeTab === "manners" && (
           <div className="space-y-3">
             <div className="p-3 bg-linear-to-r from-amber-100 to-orange-100 rounded-2xl border border-amber-300">
-              <span className="text-xs font-black text-amber-900 block mb-1">
+              <span className="text-xs font-bold text-amber-900 block mb-1">
                 💬 Polite Table Requests: "Can I have..., please?"
               </span>
               <p className="text-[11px] text-slate-700">
@@ -343,7 +343,7 @@ export default function FazleAnitaBreakfastVisualStage({
                   <div className="flex items-center gap-2">
                     <span className="text-2xl">{dialogue.icon}</span>
                     <div>
-                      <div className="text-xs font-black text-slate-800">
+                      <div className="text-xs font-bold text-slate-800">
                         {dialogue.q} <span className="text-amber-700 font-bold">➔ {dialogue.a}</span>
                       </div>
                       <div className="text-[10px] text-slate-500">{dialogue.b}</div>
@@ -363,7 +363,7 @@ export default function FazleAnitaBreakfastVisualStage({
           <div className="space-y-3">
             <div className="p-4 bg-linear-to-b from-sky-50 to-teal-50 rounded-2xl border-2 border-teal-300 text-center shadow-md">
               <span className="text-4xl mb-2 block">🧼 💧 🤲</span>
-              <h4 className="font-black text-sm text-teal-950">
+              <h4 className="font-bold text-sm text-teal-950">
                 "They always wash their hands with soap and water before eating."
               </h4>
               <p className="text-xs text-teal-800 mt-1">

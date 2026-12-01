@@ -74,7 +74,25 @@ const fireConfetti = (opts: Record<string, unknown>) => {
   void import("canvas-confetti").then((m) => m.default(opts));
 };
 
-export default function MultimediaSlideDeck() {
+type WebkitFullscreenDocument = Document & {
+  webkitFullscreenElement?: Element | null;
+  webkitExitFullscreen?: () => Promise<void> | void;
+};
+
+type WebkitFullscreenElement = HTMLElement & {
+  webkitRequestFullscreen?: () => Promise<void> | void;
+};
+
+type WebkitAudioWindow = Window & {
+  webkitAudioContext?: typeof AudioContext;
+};
+
+export interface MultimediaSlideDeckProps {
+  mode?: "student" | "teacher";
+}
+
+export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlideDeckProps = {}) {
+  const isStudentMode = mode === "student";
   const [selectedDeckId, setSelectedDeckId] = useState<string>("introducing-jerin");
   const [isDeckSelectorOpen, setIsDeckSelectorOpen] = useState<boolean>(false);
   const [currentSlideIndex, setCurrentSlideIndex] = useState<number>(0);
@@ -151,7 +169,7 @@ export default function MultimediaSlideDeck() {
 
   // 7. Ambient Story Soundscape
   const [isAmbiencePlaying, setIsAmbiencePlaying] = useState<boolean>(false);
-  const ambienceOscRef = useRef<any>(null);
+  const ambienceOscRef = useRef<OscillatorNode | null>(null);
 
   // 8. Dual-Language Interlinear Translation
   const [showInterlinear, setShowInterlinear] = useState<boolean>(false);
@@ -691,7 +709,10 @@ export default function MultimediaSlideDeck() {
 
   // Auto-stop speech on slide change or deck switch
   useEffect(() => {
-    stopAllSpeech();
+    const id = window.setTimeout(() => {
+      stopAllSpeech();
+    }, 0);
+    return () => window.clearTimeout(id);
   }, [selectedDeckId, currentSlideIndex]);
 
   // Stream Microsoft Edge Neural Bengali Voice (/api/tts with offline cache & watchdog)
@@ -1058,26 +1079,27 @@ export default function MultimediaSlideDeck() {
   // Native Fullscreen API integration with seamless fallback
   const toggleFullscreen = async () => {
     try {
+      const webkitDoc = document as WebkitFullscreenDocument;
       const isCurrentlyFullscreen = !!(
         document.fullscreenElement ||
-        (document as any).webkitFullscreenElement ||
+        webkitDoc.webkitFullscreenElement ||
         isFullscreen
       );
 
       if (!isCurrentlyFullscreen) {
-        const container = deckContainerRef.current || document.documentElement;
+        const container = (deckContainerRef.current || document.documentElement) as WebkitFullscreenElement;
         if (container.requestFullscreen) {
           await container.requestFullscreen();
-        } else if ((container as any).webkitRequestFullscreen) {
-          await (container as any).webkitRequestFullscreen();
+        } else if (container.webkitRequestFullscreen) {
+          await container.webkitRequestFullscreen();
         }
         setIsFullscreen(true);
       } else {
-        if (document.fullscreenElement || (document as any).webkitFullscreenElement) {
+        if (document.fullscreenElement || webkitDoc.webkitFullscreenElement) {
           if (document.exitFullscreen) {
             await document.exitFullscreen();
-          } else if ((document as any).webkitExitFullscreen) {
-            await (document as any).webkitExitFullscreen();
+          } else if (webkitDoc.webkitExitFullscreen) {
+            await webkitDoc.webkitExitFullscreen();
           }
         }
         setIsFullscreen(false);
@@ -1092,9 +1114,10 @@ export default function MultimediaSlideDeck() {
   // Sync state when native fullscreen state changes (e.g. via F11 or Esc)
   useEffect(() => {
     const handleFullscreenChange = () => {
+      const webkitDoc = document as WebkitFullscreenDocument;
       const activeFullscreen = !!(
         document.fullscreenElement ||
-        (document as any).webkitFullscreenElement
+        webkitDoc.webkitFullscreenElement
       );
       setIsFullscreen(activeFullscreen);
     };
@@ -1372,7 +1395,9 @@ export default function MultimediaSlideDeck() {
     } else {
       try {
         if (!audioCtxRef.current) {
-          audioCtxRef.current = new (window.AudioContext || (window as any).webkitAudioContext)();
+          const AudioCtx = window.AudioContext || (window as WebkitAudioWindow).webkitAudioContext;
+          if (!AudioCtx) return;
+          audioCtxRef.current = new AudioCtx();
         }
         const ctx = audioCtxRef.current;
         if (ctx.state === "suspended") ctx.resume();
@@ -1631,7 +1656,7 @@ export default function MultimediaSlideDeck() {
                             }}
                             className={`cursor-pointer select-none active:scale-95 touch-manipulation transition-all duration-150 inline-block px-1 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 ${
                               isHighlighted
-                                ? "bg-gradient-to-r from-amber-300 to-yellow-300 text-amber-950 font-black scale-110 shadow-xs ring-2 ring-amber-400 border border-amber-400 animate-pulse"
+                                ? "bg-gradient-to-r from-amber-300 to-yellow-300 text-amber-950 font-bold scale-110 shadow-xs ring-2 ring-amber-400 border border-amber-400 "
                                 : "text-slate-900 hover:bg-purple-200/70 hover:text-purple-950"
                             }`}
                             title="উচ্চারণ শুনতে ক্লিক করুন"
@@ -1677,6 +1702,19 @@ export default function MultimediaSlideDeck() {
                     >
                       <Mic className="w-3.5 h-3.5" />
                     </button>
+                    {sentence.trim().split(/\s+/).length >= 3 && (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          initSentencePuzzle(sentence);
+                        }}
+                        className="p-1 rounded-lg text-slate-400 hover:text-indigo-700 hover:bg-indigo-50 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E]"
+                        title="বাক্য সাজানোর পাজল খেলো"
+                      >
+                        <Puzzle className="w-3.5 h-3.5" />
+                      </button>
+                    )}
                   </span>
                 </span>
               );
@@ -1782,7 +1820,7 @@ export default function MultimediaSlideDeck() {
                               }}
                               className={`cursor-pointer select-none active:scale-95 touch-manipulation transition-all duration-150 inline-block px-1.5 py-0.5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 ${
                                 isHighlighted
-                                  ? "bg-gradient-to-r from-amber-300 to-yellow-300 text-amber-950 font-black scale-110 shadow-xs ring-2 ring-amber-400 border border-amber-400 animate-pulse"
+                                  ? "bg-gradient-to-r from-amber-300 to-yellow-300 text-amber-950 font-bold scale-110 shadow-xs ring-2 ring-amber-400 border border-amber-400 "
                                   : "text-slate-900 hover:bg-purple-100 hover:text-purple-950"
                               }`}
                               title="উচ্চারণ শুনতে ক্লিক করুন"
@@ -1830,6 +1868,19 @@ export default function MultimediaSlideDeck() {
                     >
                       <Mic className="w-4 h-4" />
                     </button>
+                    {sentence.trim().split(/\s+/).length >= 3 && (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          initSentencePuzzle(sentence);
+                        }}
+                        className="p-1.5 rounded-xl text-slate-400 hover:text-indigo-700 hover:bg-indigo-50 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E]"
+                        title="বাক্য সাজানোর পাজল খেলো"
+                      >
+                        <Puzzle className="w-4 h-4" />
+                      </button>
+                    )}
                   </div>
                 </div>
 
@@ -1931,7 +1982,7 @@ export default function MultimediaSlideDeck() {
                           <span
                             key={dwIdx}
                             className={`inline-block px-1 py-0.5 rounded transition-all ${
-                              isDwHighlighted ? "bg-amber-300 text-amber-950 font-black scale-110 ring-2 ring-amber-400" : "text-slate-900"
+                              isDwHighlighted ? "bg-amber-300 text-amber-950 font-bold scale-110 ring-2 ring-amber-400" : "text-slate-900"
                             }`}
                           >
                             {dw}
@@ -2006,7 +2057,7 @@ export default function MultimediaSlideDeck() {
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <span className="text-xl sm:text-2xl" aria-hidden="true">🧘</span>
             <div className="min-w-0">
-              <span className="text-xs sm:text-sm font-black text-white truncate block">
+              <span className="text-xs sm:text-sm font-bold text-white truncate block">
                 {activeDeck.lesson} {currentSlide?.title ? `• ${currentSlide.title}` : ""}
               </span>
               <span className="text-[10px] sm:text-[11px] text-purple-300 font-bold block">
@@ -2053,7 +2104,7 @@ export default function MultimediaSlideDeck() {
         </div>
       ) : (
       /* 🌟 Consolidated Command Header & Classroom Studio Dock (Row 1) */
-      <div className={`px-3 sm:px-6 bg-white/95 backdrop-blur-md flex flex-wrap items-center justify-between border-b border-slate-200/90 shrink-0 gap-2 print:hidden shadow-2xs z-30 transition-all ${
+      <div data-paper-card="true" className={`px-3 sm:px-6 bg-white/95 backdrop-blur-md flex flex-wrap items-center justify-between border-b border-slate-200/90 shrink-0 gap-2 print:hidden shadow-2xs z-30 transition-all ${
         isFullscreen ? "py-1.5" : "py-2 sm:py-2.5"
       }`}>
         {/* Left: Lesson & Grade Branding */}
@@ -2178,49 +2229,53 @@ export default function MultimediaSlideDeck() {
             />
           </div>
 
-          {/* Teacher Digital Pen */}
-          <Button
-            variant={isPenActive ? "danger" : "secondary"}
-            size="sm"
-            leftIcon={<PenTool className="w-3.5 h-3.5" />}
-            onClick={() => {
-              const next = !isPenActive;
-              if (next) setHasOpenedMarker(true);
-              setIsPenActive(next);
-              playChime("click");
-            }}
-            aria-pressed={isPenActive}
-            title="স্ক্রিনে লেখার ডিজিটাল পেন"
-          >
-            <span className="hidden sm:inline">মার্কার</span>
-          </Button>
+          {!isStudentMode && (
+            <>
+              {/* Teacher Digital Pen */}
+              <Button
+                variant={isPenActive ? "danger" : "secondary"}
+                size="sm"
+                leftIcon={<PenTool className="w-3.5 h-3.5" />}
+                onClick={() => {
+                  const next = !isPenActive;
+                  if (next) setHasOpenedMarker(true);
+                  setIsPenActive(next);
+                  playChime("click");
+                }}
+                aria-pressed={isPenActive}
+                title="স্ক্রিনে লেখার ডিজিটাল পেন"
+              >
+                <span className="hidden sm:inline">মার্কার</span>
+              </Button>
 
-          {/* Classroom Timer */}
-          <Button
-            variant={showTimerWidget ? "primary" : "secondary"}
-            size="sm"
-            leftIcon={<Clock className="w-3.5 h-3.5" />}
-            onClick={() => setShowTimerWidget(!showTimerWidget)}
-            aria-pressed={showTimerWidget}
-            title="ক্লাসরুম টাইমার"
-          >
-            <span className="hidden sm:inline">টাইমার</span>
-          </Button>
+              {/* Classroom Timer */}
+              <Button
+                variant={showTimerWidget ? "primary" : "secondary"}
+                size="sm"
+                leftIcon={<Clock className="w-3.5 h-3.5" />}
+                onClick={() => setShowTimerWidget(!showTimerWidget)}
+                aria-pressed={showTimerWidget}
+                title="ক্লাসরুম টাইমার"
+              >
+                <span className="hidden sm:inline">টাইমার</span>
+              </Button>
 
-          {/* Zen / Focus Presentation Mode Toggle */}
-          <Button
-            variant={isZenMode ? "primary" : "secondary"}
-            size="sm"
-            onClick={() => {
-              setIsZenMode((prev) => !prev);
-              playChime("click");
-            }}
-            aria-pressed={isZenMode}
-            title="ক্লাসরুম ফোকাস / জেন মোড (Z)"
-          >
-            <span>🧘</span>
-            <span className="hidden sm:inline">ফোকাস মোড</span>
-          </Button>
+              {/* Zen / Focus Presentation Mode Toggle */}
+              <Button
+                variant={isZenMode ? "primary" : "secondary"}
+                size="sm"
+                onClick={() => {
+                  setIsZenMode((prev) => !prev);
+                  playChime("click");
+                }}
+                aria-pressed={isZenMode}
+                title="ক্লাসরুম ফোকাস / জেন মোড (Z)"
+              >
+                <span>🧘</span>
+                <span className="hidden sm:inline">ফোকাস মোড</span>
+              </Button>
+            </>
+          )}
 
           {/* Fullscreen Button */}
           <IconButton
@@ -2238,7 +2293,7 @@ export default function MultimediaSlideDeck() {
       {/* 🌟 Slide Context & Utilities Ribbon (Row 2 - Meta Ribbon) */}
       {!isZenMode && (
       <div className="relative w-full overflow-hidden print:hidden">
-        <div className={`px-3 sm:px-5 bg-[#F8FAFC] border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 z-20 shrink-0 transition-all ${
+        <div data-paper-inner="true" className={`px-3 sm:px-5 bg-[#F8FAFC] border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 z-20 shrink-0 transition-all ${
           isFullscreen ? "py-1.5" : "py-2"
         }`}>
         {/* Left: Slide Number, Phase, Slide Title */}
@@ -2297,56 +2352,64 @@ export default function MultimediaSlideDeck() {
             <span className="hidden md:inline">{isAmbiencePlaying ? "আবহ চালু" : "আবহ ধ্বনি"}</span>
           </Button>
 
-          {/* Team Scoreboard Toggle */}
-          <Button
-            variant={showScoreboard ? "tonal" : "secondary"}
-            size="sm"
-            leftIcon={<Trophy className="w-3.5 h-3.5 text-[#D98A00]" />}
-            onClick={() => { setShowScoreboard(!showScoreboard); playChime("click"); }}
-            aria-pressed={showScoreboard}
-            title="শ্রেণিকক্ষে দল শাপলা ও গোলাপ এর স্কোর কাউন্টার"
-          >
-            <span className="hidden md:inline">টিম স্কোর</span>
-          </Button>
+          {isStudentMode ? (
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#EEF8F3] text-[#00563F] border border-[#CBE5D8]">
+              <span>🎒 সেলফ-স্টাডি রিভিশন</span>
+            </span>
+          ) : (
+            <>
+              {/* Team Scoreboard Toggle */}
+              <Button
+                variant={showScoreboard ? "tonal" : "secondary"}
+                size="sm"
+                leftIcon={<Trophy className="w-3.5 h-3.5 text-[#D98A00]" />}
+                onClick={() => { setShowScoreboard(!showScoreboard); playChime("click"); }}
+                aria-pressed={showScoreboard}
+                title="শ্রেণিকক্ষে দল শাপলা ও গোলাপ এর স্কোর কাউন্টার"
+              >
+                <span className="hidden md:inline">টিম স্কোর</span>
+              </Button>
 
-          <div className="h-4 w-px bg-slate-200 mx-0.5 hidden sm:block" />
+              <div className="h-4 w-px bg-slate-200 mx-0.5 hidden sm:block" />
 
-          {/* Teacher Guide Slide-Up Drawer Trigger */}
-          <Button
-            variant={isTeacherNotesExpanded ? "primary" : "tonal"}
-            size="sm"
-            leftIcon={<GraduationCap className="w-3.5 h-3.5" />}
-            onClick={() => {
-              setIsTeacherNotesExpanded(!isTeacherNotesExpanded);
-              playChime("click");
-            }}
-            title="এনসিটিবি শিক্ষক সহায়িকা টেলিপ্রম্পটার খুলুন"
-            aria-pressed={isTeacherNotesExpanded}
-          >
-            শিক্ষক সহায়িকা
-          </Button>
+              {/* Teacher Guide Slide-Up Drawer Trigger */}
+              <Button
+                variant={isTeacherNotesExpanded ? "primary" : "tonal"}
+                size="sm"
+                leftIcon={<GraduationCap className="w-3.5 h-3.5" />}
+                onClick={() => {
+                  setIsTeacherNotesExpanded(!isTeacherNotesExpanded);
+                  playChime("click");
+                }}
+                title="এনসিটিবি শিক্ষক সহায়িকা টেলিপ্রম্পটার খুলুন"
+                aria-pressed={isTeacherNotesExpanded}
+              >
+                শিক্ষক সহায়িকা
+              </Button>
 
-          {/* Worksheet Print */}
-          <Button
-            variant="secondary"
-            size="sm"
-            leftIcon={<FileText className="w-3.5 h-3.5 text-[#006A4E]" />}
-            onClick={() => setShowWorksheetModal(true)}
-            title="১ পাতার প্র্যাকটিস শিট প্রিন্ট করুন"
-          >
-            <span className="hidden lg:inline">ওয়ার্কশিট</span>
-          </Button>
+              {/* Worksheet Print */}
+              <Button
+                variant="secondary"
+                size="sm"
+                leftIcon={<FileText className="w-3.5 h-3.5 text-[#006A4E]" />}
+                onClick={() => setShowWorksheetModal(true)}
+                title="১ পাতার প্র্যাকটিস শিট প্রিন্ট করুন"
+              >
+                <span className="hidden lg:inline">ওয়ার্কশিট</span>
+              </Button>
 
-          {/* Download HTML */}
-          <Button
-            variant="secondary"
-            size="sm"
-            leftIcon={<Download className="w-3.5 h-3.5 text-[#006A4E]" />}
-            onClick={handleDownloadOfflineHtml}
-            title="অফলাইন স্লাইড ডাউনলোড (.html)"
-          >
-            <span className="hidden xl:inline">ডাউনলোড</span>
-          </Button>
+              {/* Download HTML */}
+              <Button
+                variant="secondary"
+                size="sm"
+                leftIcon={<Download className="w-3.5 h-3.5 text-[#006A4E]" />}
+                onClick={handleDownloadOfflineHtml}
+                title="অফলাইন স্লাইড ডাউনলোড (.html)"
+              >
+                <span className="hidden xl:inline">ডাউনলোড</span>
+              </Button>
+            </>
+          )}
         </div>
       </div>
       <span className="scroll-fade-edge-r sm:hidden" aria-hidden="true" />
@@ -2354,13 +2417,14 @@ export default function MultimediaSlideDeck() {
     )}
 
       {/* ⏱️ Floating Classroom Activity Countdown Timer Widget */}
-      {showTimerWidget && !isZenMode && (
+      {!isStudentMode && showTimerWidget && !isZenMode && (
         <aside 
+          data-floating-menu="true"
           aria-label="ক্লাসরুম টাইমার"
           className="absolute top-28 right-4 z-40 bg-white/95 backdrop-blur-md p-4 rounded-2xl border border-amber-200 shadow-xl space-y-3 w-64 animate-fade-in"
         >
           <div className="flex items-center justify-between">
-            <span className="text-xs font-black uppercase text-amber-800 flex items-center gap-1.5">
+            <span className="text-xs font-bold uppercase text-amber-800 flex items-center gap-1.5">
               <Clock className="w-4 h-4 text-amber-600 animate-spin" />
               <span>ক্লাসরুম ড্রিল টাইমার</span>
             </span>
@@ -2373,7 +2437,7 @@ export default function MultimediaSlideDeck() {
             </button>
           </div>
 
-          <div className="text-3xl font-black text-center text-slate-800 font-mono tracking-wider py-1 bg-amber-50 rounded-xl border border-amber-200">
+          <div className="text-3xl font-bold text-center text-slate-800 font-mono tracking-wider py-1 bg-amber-50 rounded-xl border border-amber-200">
             {Math.floor(timerSeconds / 60)}:{(timerSeconds % 60).toString().padStart(2, "0")}
           </div>
 
@@ -2437,7 +2501,7 @@ export default function MultimediaSlideDeck() {
         isFullscreen || isZenMode ? "p-3 sm:p-6 lg:p-8" : "p-3.5 sm:p-8 lg:p-10"
       }`}>
         {/* 🖍️ Teacher Smart Marker / Annotation Suite (Lazy-loaded on first use) */}
-        {hasOpenedMarker && (
+        {!isStudentMode && hasOpenedMarker && (
           <DynamicSlideSmartMarkerOverlay
             isActive={isPenActive}
             onClose={() => setIsPenActive(false)}
@@ -2454,13 +2518,14 @@ export default function MultimediaSlideDeck() {
         {currentSlide.sceneType === "winter" && (
           <canvas
             ref={snowCanvasRef}
+            data-slide-overlay-canvas="true"
             className="absolute inset-0 z-0 pointer-events-none opacity-80"
           />
         )}
 
         <div className={`mx-auto w-full space-y-3 sm:space-y-4 relative z-10 transition-all ${isFullscreen || isZenMode ? "max-w-6xl" : "max-w-5xl"}`}>
           {/* 🏆 Classroom Team Battle Scoreboard */}
-          {showScoreboard && (
+          {!isStudentMode && showScoreboard && (
             <SlideTeamScoreboard
               teamShaplaScore={teamShaplaScore}
               teamGolapScore={teamGolapScore}
@@ -2518,7 +2583,7 @@ export default function MultimediaSlideDeck() {
                       />
                     </div>
                     {/* Right 50%: Tabbed Story Reading & Roleplay Arena */}
-                    <div className="h-full flex flex-col min-h-0 p-3.5 sm:p-5 rounded-3xl bg-white border border-slate-200 shadow-2xs">
+                    <div data-paper-card="true" className="h-full flex flex-col min-h-0 p-3.5 sm:p-5 rounded-3xl bg-white border border-slate-200 shadow-2xs">
                       <div className="flex-1 overflow-y-auto pr-1 sm:pr-1.5 scrollbar-thin scrollbar-thumb-purple-200 hover:scrollbar-thumb-purple-300 min-h-0 space-y-4">
                         {renderStoryContent()}
                         <SlideInteractiveActivities
@@ -2526,6 +2591,7 @@ export default function MultimediaSlideDeck() {
                           currentSlide={currentSlide}
                           activeDebate={activeDebate}
                           compactGrid={true}
+                          isStudentMode={isStudentMode}
                           sortedItems={sortedItems}
                           punctuationAnswers={punctuationAnswers}
                           quizAnswer={quizAnswer}
@@ -2572,7 +2638,7 @@ export default function MultimediaSlideDeck() {
                           onOpenWorksheet={() => setShowWorksheetModal(true)}
                         />
                         {/* Cinema Subtitle Bar below the visual stage */}
-                        <div className="p-3.5 rounded-2xl bg-white border border-purple-100 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div data-paper-card="true" className="p-3.5 rounded-2xl bg-white border border-purple-100 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                           <div className="flex items-center gap-2">
                             <span className="p-2 bg-purple-100 text-purple-700 rounded-xl">
                               <Volume2 className="w-4 h-4" />
@@ -2616,13 +2682,14 @@ export default function MultimediaSlideDeck() {
 
                     {/* Mode 3: Full-Width Story Text Reading */}
                     {storyViewMode === "text" && (
-                      <div className="p-4 sm:p-6 rounded-3xl bg-white border border-slate-200 shadow-2xs space-y-4">
+                      <div data-paper-card="true" className="p-4 sm:p-6 rounded-3xl bg-white border border-slate-200 shadow-2xs space-y-4">
                         {renderStoryContent()}
                         <SlideInteractiveActivities
                           activeDeck={activeDeck}
                           currentSlide={currentSlide}
                           activeDebate={activeDebate}
                           compactGrid={false}
+                          isStudentMode={isStudentMode}
                           sortedItems={sortedItems}
                           punctuationAnswers={punctuationAnswers}
                           quizAnswer={quizAnswer}
@@ -2660,13 +2727,14 @@ export default function MultimediaSlideDeck() {
                     !hasInteractiveBlocks &&
                     !currentSlide.content.banglaExplanation
                   ) ? (
-                  <div className="p-4 sm:p-6 rounded-3xl bg-white border border-slate-200 shadow-xs space-y-4">
+                  <div data-paper-card="true" className="p-4 sm:p-6 rounded-3xl bg-white border border-slate-200 shadow-xs space-y-4">
                     {renderStoryContent()}
                     <SlideInteractiveActivities
                       activeDeck={activeDeck}
                       currentSlide={currentSlide}
                       activeDebate={activeDebate}
                       compactGrid={false}
+                          isStudentMode={isStudentMode}
                       sortedItems={sortedItems}
                       punctuationAnswers={punctuationAnswers}
                       quizAnswer={quizAnswer}
@@ -2704,6 +2772,7 @@ export default function MultimediaSlideDeck() {
 
         {/* 🧭 Navigation & Slide Progress Bar (Sticky & Compact) */}
         <nav 
+          data-paper-card="true"
           aria-label="স্লাইড নেভিগেশন ও জাম্প বার"
           className={`mx-auto w-full pt-2 sm:pt-2.5 mt-2 sm:mt-3 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-2.5 z-10 sticky bottom-0 bg-white/95 backdrop-blur-md pb-1.5 rounded-t-2xl px-3 shadow-2xs transition-all ${
             isFullscreen || isZenMode ? "max-w-6xl" : "max-w-5xl"
@@ -2762,7 +2831,7 @@ export default function MultimediaSlideDeck() {
       </div>
 
       {/* 👩‍🏫 NCTB Teacher's Guide Slide-Up Teleprompter Drawer */}
-      {isTeacherNotesExpanded && (
+      {!isStudentMode && isTeacherNotesExpanded && (
         <SlideTeacherGuideDrawer
           currentSlide={currentSlide}
           onClose={() => setIsTeacherNotesExpanded(false)}
@@ -2803,7 +2872,7 @@ export default function MultimediaSlideDeck() {
       )}
 
       {/* 📄 1-Click Printable Practice Worksheet Modal */}
-      {showWorksheetModal && (
+      {!isStudentMode && showWorksheetModal && (
         <DynamicSlideWorksheetModal
           activeDeck={activeDeck}
           onClose={() => setShowWorksheetModal(false)}

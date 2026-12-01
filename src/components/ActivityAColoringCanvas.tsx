@@ -139,7 +139,7 @@ export default function ActivityAColoringCanvas({ playChime }: ActivityAColoring
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-white/95 p-3 rounded-2xl border border-purple-100 shadow-2xs">
         {/* Color Palette Selector */}
         <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-          <span className="text-xs font-black text-slate-700 flex items-center gap-1 mr-1 bg-purple-50 px-2.5 py-1 rounded-xl border border-purple-100">
+          <span className="text-xs font-bold text-slate-700 flex items-center gap-1 mr-1 bg-purple-50 px-2.5 py-1 rounded-xl border border-purple-100">
             <Paintbrush className="w-3.5 h-3.5 text-purple-600" />
             <span>রং নির্বাচন:</span>
           </span>
@@ -546,7 +546,7 @@ export default function ActivityAColoringCanvas({ playChime }: ActivityAColoring
 
         {/* Floating Success Pill when all colored */}
         {celebrated && (
-          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-emerald-600 text-white font-black text-xs shadow-md border border-emerald-400 flex items-center gap-1.5 animate-bounce">
+          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-emerald-600 text-white font-bold text-xs shadow-md border border-emerald-400 flex items-center gap-1.5 ">
             <CheckCircle2 className="w-4 h-4 text-emerald-200" />
             <span>অসাধারণ! সম্পূর্ণ ছবিতে রং করা সম্পন্ন হয়েছে! 🎉</span>
           </div>

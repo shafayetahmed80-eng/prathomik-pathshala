@@ -173,14 +173,14 @@ export default function InclusiveEducationVisualStage({
           </span>
           <div>
             <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-100 text-amber-900 border border-amber-200">
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-200">
                 Joypur Primary School
               </span>
               <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">
                 Inclusive Campus
               </span>
             </div>
-            <h3 className="text-xs sm:text-sm font-black text-slate-800">
+            <h3 className="text-xs sm:text-sm font-bold text-slate-800">
               Rani & Her Caring Friends (রানি ও তার সহপাঠীরা)
             </h3>
           </div>
@@ -256,14 +256,14 @@ export default function InclusiveEducationVisualStage({
       <div className="relative flex-1 min-h-[300px] w-full mt-2.5 rounded-2xl overflow-hidden border border-amber-200/60 bg-linear-to-b from-sky-200 via-sky-100 to-emerald-200 select-none flex flex-col justify-between p-3">
         {/* Background Atmosphere: Clouds, Sun & School Banner */}
         <div className="absolute top-2 left-3 flex items-center gap-2 z-10">
-          <div className="px-2.5 py-1 rounded-xl bg-white/90 backdrop-blur-xs border border-sky-300 shadow-2xs text-[11px] font-black text-sky-900 flex items-center gap-1.5">
+          <div className="px-2.5 py-1 rounded-xl bg-white/90 backdrop-blur-xs border border-sky-300 shadow-2xs text-[11px] font-bold text-sky-900 flex items-center gap-1.5">
             <Sun className="w-3.5 h-3.5 text-amber-500 animate-spin" style={{ animationDuration: "12s" }} />
             <span>জয়পুর সরকারি প্রাথমিক বিদ্যালয় • অন্তর্ভুক্তিমূলক ক্যাম্পাস</span>
           </div>
         </div>
 
         {/* Clouds Animation in Sky */}
-        <div className="absolute top-4 right-10 text-3xl opacity-60 pointer-events-none animate-pulse">
+        <div className="absolute top-4 right-10 text-3xl opacity-60 pointer-events-none ">
           ☁️
         </div>
         <div className="absolute top-7 left-1/3 text-2xl opacity-50 pointer-events-none">
@@ -278,13 +278,13 @@ export default function InclusiveEducationVisualStage({
             {/* School Building Facade at the top-right */}
             <div className="relative w-full flex justify-end pr-2 sm:pr-8">
               <div className="w-48 sm:w-64 p-3 rounded-2xl bg-amber-100/90 border-2 border-amber-300 shadow-sm text-center relative">
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-md bg-red-600 text-white text-[9px] font-black uppercase tracking-wider">
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-md bg-red-600 text-white text-[9px] font-bold uppercase tracking-wider">
                   Class 3 Room
                 </div>
                 <div className="flex items-center justify-center gap-2 my-1">
                   <span className="text-2xl">🚪</span>
                   <div className="text-left">
-                    <p className="text-[11px] font-black text-slate-800">শ্রেণিকক্ষ প্রবেশদ্বার</p>
+                    <p className="text-[11px] font-bold text-slate-800">শ্রেণিকক্ষ প্রবেশদ্বার</p>
                     <p className="text-[9px] text-slate-600 font-medium">প্রশস্ত দরজা ও মসৃণ মেঝে</p>
                   </div>
                 </div>
@@ -323,7 +323,7 @@ export default function InclusiveEducationVisualStage({
               >
                 {/* Mita (Caring friend) */}
                 <div className="flex flex-col items-center">
-                  <div className="px-1.5 py-0.5 rounded-md bg-purple-600 text-white text-[9px] font-bold shadow-2xs whitespace-nowrap animate-bounce">
+                  <div className="px-1.5 py-0.5 rounded-md bg-purple-600 text-white text-[9px] font-bold shadow-2xs whitespace-nowrap ">
                     মিতা (Mita)
                   </div>
                   <div className="text-3xl sm:text-4xl filter drop-shadow-md">
@@ -370,7 +370,7 @@ export default function InclusiveEducationVisualStage({
                   🤝
                 </span>
                 <div>
-                  <p className="text-xs font-black text-slate-800">
+                  <p className="text-xs font-bold text-slate-800">
                     মিতার সহযোগিতা: র‍্যাম্প দিয়ে ক্লাসরুমে প্রবেশ
                   </p>
                   <p className="text-[11px] text-slate-600">
@@ -416,16 +416,16 @@ export default function InclusiveEducationVisualStage({
             <div className="flex items-center justify-between bg-white/90 p-2 rounded-xl border border-emerald-200 shadow-2xs">
               <div className="flex items-center gap-1.5">
                 <span className="text-lg">⚽</span>
-                <span className="text-xs font-black text-emerald-900">
+                <span className="text-xs font-bold text-emerald-900">
                   ইনক্লুসিভ বল পাসিং খেলা (Passing the Ball Game)
                 </span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-[11px] font-bold text-slate-600">
-                  মোট পাস: <strong className="text-emerald-700 font-black">{passCount}</strong>
+                  মোট পাস: <strong className="text-emerald-700 font-bold">{passCount}</strong>
                 </span>
                 {isCheering && (
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-pink-500 text-white animate-bounce shadow-xs">
+                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-pink-500 text-white  shadow-xs">
                     🎉 সাবাশ রানি!
                   </span>
                 )}
@@ -446,11 +446,11 @@ export default function InclusiveEducationVisualStage({
  }`}
                 >
                   <span className="text-2xl sm:text-3xl">👨‍🏫</span>
-                  <span className="text-[10px] font-black px-1.5 py-0.2 rounded-md bg-blue-600 text-white shadow-2xs">
+                  <span className="text-[10px] font-bold px-1.5 py-0.2 rounded-md bg-blue-600 text-white shadow-2xs">
                     Teacher (শিক্ষক)
                   </span>
                   {ballHolder === "teacher" && (
-                    <span className="absolute -bottom-2 text-xl animate-bounce">⚽</span>
+                    <span className="absolute -bottom-2 text-xl ">⚽</span>
                   )}
                 </button>
 
@@ -464,11 +464,11 @@ export default function InclusiveEducationVisualStage({
  }`}
                 >
                   <span className="text-2xl sm:text-3xl">👧</span>
-                  <span className="text-[10px] font-black px-1.5 py-0.2 rounded-md bg-purple-600 text-white shadow-2xs">
+                  <span className="text-[10px] font-bold px-1.5 py-0.2 rounded-md bg-purple-600 text-white shadow-2xs">
                     Mita (মিতা)
                   </span>
                   {ballHolder === "mita" && (
-                    <span className="absolute -bottom-2 text-xl animate-bounce">⚽</span>
+                    <span className="absolute -bottom-2 text-xl ">⚽</span>
                   )}
                 </button>
 
@@ -482,11 +482,11 @@ export default function InclusiveEducationVisualStage({
  }`}
                 >
                   <span className="text-2xl sm:text-3xl">👦</span>
-                  <span className="text-[10px] font-black px-1.5 py-0.2 rounded-md bg-teal-600 text-white shadow-2xs">
+                  <span className="text-[10px] font-bold px-1.5 py-0.2 rounded-md bg-teal-600 text-white shadow-2xs">
                     Porshi (পড়শী)
                   </span>
                   {ballHolder === "porshi" && (
-                    <span className="absolute -bottom-2 text-xl animate-bounce">⚽</span>
+                    <span className="absolute -bottom-2 text-xl ">⚽</span>
                   )}
                 </button>
 
@@ -502,12 +502,12 @@ export default function InclusiveEducationVisualStage({
                   <div className="relative">
                     <span className="text-3xl sm:text-4xl">👩‍🦽</span>
                     {ballHolder === "rani" && (
-                      <span className="absolute -top-3 right-0 text-2xl animate-bounce">
+                      <span className="absolute -top-3 right-0 text-2xl ">
                         ⚽✨
                       </span>
                     )}
                   </div>
-                  <span className="text-[11px] font-black px-2 py-0.5 rounded-full bg-emerald-700 text-white shadow-xs flex items-center gap-1">
+                  <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-700 text-white shadow-xs flex items-center gap-1">
                     <Star className="w-3 h-3 fill-current text-amber-300" />
                     <span>Rani (রানি)</span>
                   </span>
@@ -555,11 +555,11 @@ export default function InclusiveEducationVisualStage({
               <div className="flex items-center gap-2">
                 <span className="text-xl">🎙️</span>
                 <div>
-                  <h4 className="text-xs font-black">রানির আবৃত্তি ও গল্প বলার আসর (Talent Spotlight)</h4>
+                  <h4 className="text-xs font-bold">রানির আবৃত্তি ও গল্প বলার আসর (Talent Spotlight)</h4>
                   <p className="text-[10px] text-indigo-200">"Rani is very good at recitation and storytelling."</p>
                 </div>
               </div>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-400 text-indigo-950">
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-400 text-indigo-950">
                 ⭐ Star Performer
               </span>
             </div>
@@ -568,7 +568,7 @@ export default function InclusiveEducationVisualStage({
             <div className="flex-1 flex flex-col items-center justify-center p-3 relative">
               {/* Cheerful Poem Speech Bubble */}
               <div className={`max-w-md p-3.5 rounded-2xl bg-white border-2 border-indigo-400 shadow-md text-center transition-all ${isReciting ? "scale-105 ring-4 ring-amber-300" : ""}`}>
-                <p className="text-xs sm:text-sm font-black text-indigo-950 leading-relaxed">
+                <p className="text-xs sm:text-sm font-bold text-indigo-950 leading-relaxed">
                   "The sun is bright, the sky is blue.<br />
                   We are friends, caring and true.<br />
                   Together we learn, together we play,<br />
@@ -586,7 +586,7 @@ export default function InclusiveEducationVisualStage({
                   <div className="text-4xl sm:text-5xl filter drop-shadow-md">
                     👩‍🦽🎙️
                   </div>
-                  <span className="mt-1 px-3 py-0.5 rounded-full bg-indigo-600 text-white text-[11px] font-black shadow-xs">
+                  <span className="mt-1 px-3 py-0.5 rounded-full bg-indigo-600 text-white text-[11px] font-bold shadow-xs">
                     Rani (রানি)
                   </span>
                 </div>
@@ -621,7 +621,7 @@ export default function InclusiveEducationVisualStage({
               <div className="flex items-center gap-2">
                 <span className="text-xl">🔍</span>
                 <div>
-                  <h4 className="text-xs font-black">অন্তর্ভুক্তি ও সহমর্মিতা ল্যাব (Inclusion & Accessibility)</h4>
+                  <h4 className="text-xs font-bold">অন্তর্ভুক্তি ও সহমর্মিতা ল্যাব (Inclusion & Accessibility)</h4>
                   <p className="text-[10px] text-purple-200">ছবিটির বিভিন্ন উপাদানে ক্লিক করে বিস্তারিত জানুন</p>
                 </div>
               </div>
@@ -652,7 +652,7 @@ export default function InclusiveEducationVisualStage({
  }`}
                 >
                   <span className="text-base">{spot.icon}</span>
-                  <span className="text-[10px] font-black whitespace-nowrap">{spot.name}</span>
+                  <span className="text-[10px] font-bold whitespace-nowrap">{spot.name}</span>
                 </button>
               ))}
             </div>
@@ -666,7 +666,7 @@ export default function InclusiveEducationVisualStage({
                   </span>
                   <div>
                     <div className="flex items-center gap-2">
-                      <h4 className="font-black text-xs text-purple-950">{activeHotspot.name}</h4>
+                      <h4 className="font-bold text-xs text-purple-950">{activeHotspot.name}</h4>
                       <span className="text-[10px] font-bold text-purple-700">({activeHotspot.bangla})</span>
                     </div>
                     <p className="text-[11px] text-slate-700 mt-0.5 leading-relaxed font-medium">

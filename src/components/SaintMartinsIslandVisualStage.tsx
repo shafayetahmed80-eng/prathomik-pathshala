@@ -142,7 +142,7 @@ export const SaintMartinsIslandVisualStage: React.FC<SaintMartinsIslandVisualSta
             <Shell className="w-5 h-5 text-amber-200" />
           </div>
           <div>
-            <h3 className="font-black text-white text-sm sm:text-base flex items-center gap-2">
+            <h3 className="font-bold text-white text-sm sm:text-base flex items-center gap-2">
               How Far is Saint Martin's? Coral Island
               <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/40">
                 Class 5 • Unit 12
@@ -281,7 +281,7 @@ export const SaintMartinsIslandVisualStage: React.FC<SaintMartinsIslandVisualSta
               </div>
 
               <div className="bg-gradient-to-r from-teal-950/60 to-cyan-950/60 p-3 rounded-lg border border-teal-700/50 mb-3">
-                <h4 className="font-black text-sm text-amber-300 mb-1">
+                <h4 className="font-bold text-sm text-amber-300 mb-1">
                   {turtleStages[turtleStep].title}
                 </h4>
                 <p className="text-xs text-slate-200 leading-relaxed">
@@ -390,7 +390,7 @@ export const SaintMartinsIslandVisualStage: React.FC<SaintMartinsIslandVisualSta
                     জাহাজে চড়ে সমুদ্রযাত্রা শুরু করো! (Start Voyage)
                   </button>
                 ) : voyageProgress === 1 ? (
-                  <div className="w-full py-2 text-center text-xs text-amber-300 font-bold animate-pulse">
+                  <div className="w-full py-2 text-center text-xs text-amber-300 font-bold ">
                     🚢 জলযানটি নাফ নদী পেরিয়ে বঙ্গোপসাগরের নীল জলরাশি অতিক্রম করছে...
                   </div>
                 ) : (

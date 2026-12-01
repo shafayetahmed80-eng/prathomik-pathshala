@@ -1,14 +1,18 @@
 "use client";
 
 import { CheckCircle2, HelpCircle, Sparkles, Volume2 } from "lucide-react";
-import confetti from "canvas-confetti";
 import type { SlideDebatePrompt, SlideDeck, SlideItem, SyllableWord } from "@/data/slidesTypes";
+
+const fireConfetti = (opts: Record<string, unknown>) => {
+  void import("canvas-confetti").then((m) => m.default(opts));
+};
 
 interface SlideInteractiveActivitiesProps {
   activeDeck: SlideDeck;
   currentSlide: SlideItem;
   activeDebate?: SlideDebatePrompt;
   compactGrid?: boolean;
+  isStudentMode?: boolean;
   sortedItems: { [id: string]: string };
   punctuationAnswers: { [id: string]: string };
   quizAnswer: string | null;
@@ -26,6 +30,7 @@ export default function SlideInteractiveActivities({
   currentSlide,
   activeDebate,
   compactGrid = false,
+  isStudentMode = false,
   sortedItems,
   punctuationAnswers,
   quizAnswer,
@@ -381,7 +386,7 @@ export default function SlideInteractiveActivities({
               onClick={() => {
                 onSelectMoralVote("help");
                 playChime("fanfare");
-                confetti({ particleCount: 35, spread: 60, origin: { y: 0.6 } });
+                fireConfetti({ particleCount: 35, spread: 60, origin: { y: 0.6 } });
               }}
               className={`p-3 rounded-xl border text-left transition-all active:scale-95 cursor-pointer ${
                 moralVote === "help"
@@ -411,7 +416,7 @@ export default function SlideInteractiveActivities({
               onClick={() => {
                 onSelectMoralVote("strict");
                 playChime("click");
-                confetti({ particleCount: 20, spread: 40, origin: { y: 0.6 } });
+                fireConfetti({ particleCount: 20, spread: 40, origin: { y: 0.6 } });
               }}
               className={`p-3 rounded-xl border text-left transition-all active:scale-95 cursor-pointer ${
                 moralVote === "strict"
@@ -440,9 +445,12 @@ export default function SlideInteractiveActivities({
           {moralVote && (
             <div className="p-2.5 rounded-xl bg-white/90 border border-purple-200 text-xs font-semibold text-purple-900 flex items-center justify-between gap-2 animate-fade-in">
               <span>
-                💡 শিক্ষক সহায়িকা নোট:{" "}
-                {activeDebate.teacherTip ||
-                  "উভয় উত্তরেরই যৌক্তিক ভিত্তি রয়েছে। শিক্ষার্থীদের যুক্তি উপস্থাপনের সুযোগ দিন!"}
+                {isStudentMode
+                  ? "💡 মূল ভাবনা: উভয় যুক্তি মনোযোগ দিয়ে পড়ে নিজের মতামত যাচাই করো!"
+                  : `💡 শিক্ষক সহায়িকা নোট: ${
+                      activeDebate.teacherTip ||
+                      "উভয় উত্তরেরই যৌক্তিক ভিত্তি রয়েছে। শিক্ষার্থীদের যুক্তি উপস্থাপনের সুযোগ দিন!"
+                    }`}
               </span>
               <button
                 type="button"

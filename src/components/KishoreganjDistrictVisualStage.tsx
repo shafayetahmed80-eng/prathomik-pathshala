@@ -162,7 +162,7 @@ export const KishoreganjDistrictVisualStage: React.FC<KishoreganjDistrictVisualS
             <Compass className="w-5 h-5 text-amber-200" />
           </div>
           <div>
-            <h3 className="font-black text-white text-sm sm:text-base flex items-center gap-2">
+            <h3 className="font-bold text-white text-sm sm:text-base flex items-center gap-2">
               My Home District: Kishoreganj
               <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-teal-500/20 text-teal-300 border border-teal-400/40">
                 Class 5 • Unit 10
@@ -247,7 +247,7 @@ export const KishoreganjDistrictVisualStage: React.FC<KishoreganjDistrictVisualS
                 >
                   <div className="flex items-center justify-between mb-1">
                     <span className="text-xl">{item.icon}</span>
-                    <span className="text-base sm:text-lg font-black text-amber-300 font-mono">
+                    <span className="text-base sm:text-lg font-bold text-amber-300 font-mono">
                       {item.value}
                     </span>
                   </div>
@@ -317,7 +317,7 @@ export const KishoreganjDistrictVisualStage: React.FC<KishoreganjDistrictVisualS
                     {landmarks[selectedLandmark].tag}
                   </span>
                 </div>
-                <h4 className="text-base font-black text-white mb-1">
+                <h4 className="text-base font-bold text-white mb-1">
                   {landmarks[selectedLandmark].name}
                 </h4>
                 <p className="text-xs text-teal-100 font-medium mb-2 leading-relaxed">

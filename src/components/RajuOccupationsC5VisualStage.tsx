@@ -54,7 +54,7 @@ export const RajuOccupationsC5VisualStage: React.FC<RajuOccupationsC5VisualStage
             <Flame className="w-5 h-5 text-amber-200" />
           </div>
           <div>
-            <h3 className="font-black text-white text-sm sm:text-base flex items-center gap-2">
+            <h3 className="font-bold text-white text-sm sm:text-base flex items-center gap-2">
               Occupations: Raju the Firefighter
               <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-red-500/20 text-red-300 border border-red-400/40">
                 Class 5 • Unit 9
@@ -108,7 +108,7 @@ export const RajuOccupationsC5VisualStage: React.FC<RajuOccupationsC5VisualStage
             <div className="grid grid-cols-1 sm:grid-cols-4 gap-2">
               <div className="bg-slate-800/80 p-3 rounded-xl border border-slate-700 flex flex-col justify-between">
                 <div>
-                  <span className="text-[10px] font-black px-2 py-0.5 rounded bg-blue-500/20 text-blue-300">
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-500/20 text-blue-300">
                     Step 1: School Days
                   </span>
                   <h5 className="font-bold text-xs text-white mt-1.5">Class 5 Fire</h5>
@@ -121,7 +121,7 @@ export const RajuOccupationsC5VisualStage: React.FC<RajuOccupationsC5VisualStage
 
               <div className="bg-slate-800/80 p-3 rounded-xl border border-slate-700 flex flex-col justify-between">
                 <div>
-                  <span className="text-[10px] font-black px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">
                     Step 2: After College
                   </span>
                   <h5 className="font-bold text-xs text-white mt-1.5">Volunteer Service</h5>
@@ -134,7 +134,7 @@ export const RajuOccupationsC5VisualStage: React.FC<RajuOccupationsC5VisualStage
 
               <div className="bg-slate-800/80 p-3 rounded-xl border border-slate-700 flex flex-col justify-between">
                 <div>
-                  <span className="text-[10px] font-black px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">
                     Step 3: Profession
                   </span>
                   <h5 className="font-bold text-xs text-white mt-1.5">Full-time Job</h5>
@@ -147,7 +147,7 @@ export const RajuOccupationsC5VisualStage: React.FC<RajuOccupationsC5VisualStage
 
               <div className="bg-slate-800/80 p-3 rounded-xl border border-slate-700 flex flex-col justify-between">
                 <div>
-                  <span className="text-[10px] font-black px-2 py-0.5 rounded bg-purple-500/20 text-purple-300">
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-purple-500/20 text-purple-300">
                     Step 4: Instructor
                   </span>
                   <h5 className="font-bold text-xs text-white mt-1.5">Safety Teacher</h5>
@@ -231,7 +231,7 @@ export const RajuOccupationsC5VisualStage: React.FC<RajuOccupationsC5VisualStage
 
                 {/* Calm Students Evacuating */}
                 <div className="flex flex-col items-center">
-                  <div className={`text-5xl transition-all ${drillCompleted ? "animate-bounce" : ""}`}>
+                  <div className={`text-5xl transition-all ${drillCompleted ? "" : ""}`}>
                     {drillCompleted ? "🚶‍♂️🚶‍♀️✨" : "👫"}
                   </div>
                   <span className={`text-xs font-bold mt-1 ${drillCompleted ? "text-emerald-300" : "text-slate-300"}`}>

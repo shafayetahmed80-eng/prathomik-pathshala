@@ -32,6 +32,7 @@ export function SlideTeacherGuideDrawer({
       className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/40 backdrop-blur-xs p-0 sm:p-4 animate-fade-in pointer-events-auto"
     >
       <div
+        data-paper-card="true"
         className="bg-white rounded-t-3xl sm:rounded-3xl border border-purple-200 shadow-2xl w-full max-w-4xl max-h-[85vh] sm:max-h-[75vh] flex flex-col overflow-hidden animate-slide-up"
         onClick={(e) => e.stopPropagation()}
       >
@@ -145,7 +146,7 @@ export function SlideSentencePuzzleModal({
       aria-label="সেন্টেন্স বিল্ডার পাজল"
       className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-3 sm:p-4 animate-fade-in"
     >
-      <div className="bg-white rounded-3xl p-5 sm:p-7 max-w-xl w-full border border-slate-200 shadow-2xl space-y-5 animate-scale-up">
+      <div data-paper-card="true" className="bg-white rounded-3xl p-5 sm:p-7 max-w-xl w-full border border-slate-200 shadow-2xl space-y-5 animate-scale-up">
         <div className="flex items-center justify-between pb-2 border-b border-slate-100">
           <div className="flex items-center gap-2">
             <span className="p-2 bg-amber-100 text-amber-900 rounded-xl text-xl">🧩</span>
@@ -304,7 +305,7 @@ export function SlideSyllableInspectorModal({
       }}
       className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-sm p-3 sm:p-4 animate-fade-in overflow-y-auto"
     >
-      <div className="bg-white rounded-3xl p-5 sm:p-8 max-w-md w-full border border-slate-200 shadow-2xl space-y-4 max-h-[88vh] overflow-y-auto no-scrollbar my-auto">
+      <div data-paper-card="true" className="bg-white rounded-3xl p-5 sm:p-8 max-w-md w-full border border-slate-200 shadow-2xl space-y-4 max-h-[88vh] overflow-y-auto no-scrollbar my-auto">
         <div className="flex items-center justify-between">
           <span className="text-3xl p-2 bg-emerald-50 rounded-2xl border border-emerald-100">
             {inspectedWord.icon}

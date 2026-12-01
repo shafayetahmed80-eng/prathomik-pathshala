@@ -83,7 +83,7 @@ export const SaikatsFamilyVisualStage: React.FC<SaikatsFamilyVisualStageProps> =
             <Home className="w-5 h-5 text-indigo-200" />
           </div>
           <div>
-            <h3 className="font-black text-white text-sm sm:text-base flex items-center gap-2">
+            <h3 className="font-bold text-white text-sm sm:text-base flex items-center gap-2">
               Saikat's Family in Bogura
               <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/40">
                 Class 5 • Unit 3
@@ -152,7 +152,7 @@ export const SaikatsFamilyVisualStage: React.FC<SaikatsFamilyVisualStageProps> =
                     }`}
                   >
                     <span className="text-4xl block mb-1">{member.avatar}</span>
-                    <h5 className="font-black text-xs text-white">{member.name}</h5>
+                    <h5 className="font-bold text-xs text-white">{member.name}</h5>
                     <p className="text-[10px] text-indigo-300">{member.role}</p>
                   </button>
                 );
@@ -167,7 +167,7 @@ export const SaikatsFamilyVisualStage: React.FC<SaikatsFamilyVisualStageProps> =
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <h4 className="text-sm font-black text-white">{current.name}</h4>
+                    <h4 className="text-sm font-bold text-white">{current.name}</h4>
                     <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-indigo-500/30 text-indigo-200">
                       {current.role}
                     </span>
@@ -223,7 +223,7 @@ export const SaikatsFamilyVisualStage: React.FC<SaikatsFamilyVisualStageProps> =
                 {/* Animated TV Screen Center */}
                 <div className="w-32 h-24 rounded-xl border-4 border-slate-700 bg-slate-900 flex flex-col items-center justify-center p-2 relative shadow-lg">
                   {tvPlaying ? (
-                    <div className="flex flex-col items-center animate-bounce">
+                    <div className="flex flex-col items-center ">
                       <span className="text-3xl">🐯🦁✨</span>
                       <span className="text-[9px] text-amber-300 font-bold uppercase mt-1">English Fun!</span>
                     </div>
@@ -269,7 +269,7 @@ export const SaikatsFamilyVisualStage: React.FC<SaikatsFamilyVisualStageProps> =
                   ✍️🎵
                 </div>
                 <div>
-                  <h5 className="font-black text-xs text-blue-300">Father: Writing & Music</h5>
+                  <h5 className="font-bold text-xs text-blue-300">Father: Writing & Music</h5>
                   <p className="text-[11px] text-slate-300 mt-1">
                     Mr. Rashidul Islam writes creative stories and listens to music to relax after work.
                   </p>
@@ -285,7 +285,7 @@ export const SaikatsFamilyVisualStage: React.FC<SaikatsFamilyVisualStageProps> =
                   🧵👗
                 </div>
                 <div>
-                  <h5 className="font-black text-xs text-rose-300">Mother: Sewing Dresses</h5>
+                  <h5 className="font-bold text-xs text-rose-300">Mother: Sewing Dresses</h5>
                   <p className="text-[11px] text-slate-300 mt-1">
                     Mrs. Monwara Islam loves sewing dresses and receives orders from friends and neighbours.
                   </p>

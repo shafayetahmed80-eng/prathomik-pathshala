@@ -96,7 +96,7 @@ export const FoodPyramidVisualStage: React.FC<FoodPyramidVisualStageProps> = ({
             <Utensils className="w-5 h-5 text-emerald-200" />
           </div>
           <div>
-            <h3 className="font-black text-white text-sm sm:text-base flex items-center gap-2">
+            <h3 className="font-bold text-white text-sm sm:text-base flex items-center gap-2">
               The Food Pyramid — Eat Healthy
               <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
                 Class 5 • Unit 6
@@ -223,7 +223,7 @@ export const FoodPyramidVisualStage: React.FC<FoodPyramidVisualStageProps> = ({
             <div className="bg-slate-800/90 p-3.5 rounded-2xl border border-slate-700 flex items-center justify-between">
               <div>
                 <div className="flex items-center gap-2">
-                  <h4 className="text-xs font-black text-amber-300">
+                  <h4 className="text-xs font-bold text-amber-300">
                     {tiers[selectedTier].name} ({tiers[selectedTier].bangla})
                   </h4>
                   <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
@@ -267,7 +267,7 @@ export const FoodPyramidVisualStage: React.FC<FoodPyramidVisualStageProps> = ({
                   </div>
                 </div>
 
-                <span className={`text-xs font-black px-2.5 py-1 rounded-xl ${plateCount === 4 ? "bg-emerald-600 text-white" : "bg-slate-700 text-slate-300"}`}>
+                <span className={`text-xs font-bold px-2.5 py-1 rounded-xl ${plateCount === 4 ? "bg-emerald-600 text-white" : "bg-slate-700 text-slate-300"}`}>
                   {plateCount === 4 ? "100% Balanced! ✓" : `${plateCount * 25}% Balanced`}
                 </span>
               </div>

@@ -114,19 +114,19 @@ export default function WaterPollutionVisualStage({
       {/* Header Banner */}
       <div className="flex items-center justify-between pb-3 border-b border-teal-200/70 gap-2 flex-wrap">
         <div className="flex items-center gap-2.5">
-          <div className="w-10 h-10 rounded-2xl bg-linear-to-tr from-cyan-600 to-teal-500 text-white flex items-center justify-center font-black text-xl shadow-md ring-2 ring-teal-200 shrink-0">
+          <div className="w-10 h-10 rounded-2xl bg-linear-to-tr from-cyan-600 to-teal-500 text-white flex items-center justify-center font-bold text-xl shadow-md ring-2 ring-teal-200 shrink-0">
             🌊
           </div>
           <div>
             <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 border border-teal-200">
+              <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 border border-teal-200">
                 Unit 7 • Lesson 1
               </span>
               <span className="text-[10px] font-bold text-sky-700 bg-sky-100/80 px-2 py-0.5 rounded-full">
                 Village Pond Ecology (pp. 97–100)
               </span>
             </div>
-            <h3 className="font-black text-slate-800 text-sm sm:text-base leading-tight mt-0.5">
+            <h3 className="font-bold text-slate-800 text-sm sm:text-base leading-tight mt-0.5">
               Shihab & Kaniz at the Village Pond (পুকুরের পানি দূষণ প্রতিরোধ)
             </h3>
           </div>
@@ -195,11 +195,11 @@ export default function WaterPollutionVisualStage({
             >
               {/* Header inside pond */}
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-black text-slate-900 bg-white/80 px-2.5 py-0.5 rounded-xl border border-slate-200 shadow-2xs">
+                <span className="text-xs font-bold text-slate-900 bg-white/80 px-2.5 py-0.5 rounded-xl border border-slate-200 shadow-2xs">
                   {cleanlinessPercentage === 100 ? "✨ Clean Village Pond" : "⚠️ Murky & Polluted Pond"}
                 </span>
                 <span
-                  className={`text-xs font-black px-2.5 py-0.5 rounded-full ${
+                  className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${
                     cleanlinessPercentage === 100
                       ? "bg-teal-600 text-white"
                       : "bg-amber-600 text-white"
@@ -230,7 +230,7 @@ export default function WaterPollutionVisualStage({
                       <span className="font-bold text-xs text-slate-800">{item.name}</span>
                       <span className="text-[10px] text-slate-500">{item.bangla}</span>
                       {!item.cleaned && (
-                        <span className="mt-1 text-[9px] font-black text-rose-700 bg-rose-100 px-1.5 py-0.2 rounded-full">
+                        <span className="mt-1 text-[9px] font-bold text-rose-700 bg-rose-100 px-1.5 py-0.2 rounded-full">
                           Click to Clean 🗑️
                         </span>
                       )}
@@ -240,7 +240,7 @@ export default function WaterPollutionVisualStage({
 
                 {/* Healthy fish swimming when cleaned */}
                 {cleanlinessPercentage === 100 && (
-                  <div className="mt-3 flex items-center gap-3 text-2xl animate-bounce">
+                  <div className="mt-3 flex items-center gap-3 text-2xl ">
                     <span>🐟</span>
                     <span>🪷</span>
                     <span>🐠</span>
@@ -275,7 +275,7 @@ export default function WaterPollutionVisualStage({
 
               <div className="text-xs font-bold text-slate-700">
                 <span>Items Cleaned: </span>
-                <span className="font-black text-teal-700">{cleanedCount} of 4</span>
+                <span className="font-bold text-teal-700">{cleanedCount} of 4</span>
               </div>
             </div>
           </div>
@@ -289,7 +289,7 @@ export default function WaterPollutionVisualStage({
             {/* Visual Rally Scene */}
             <div className="relative rounded-2xl bg-linear-to-b from-amber-100 via-sky-100 to-teal-100 border-2 border-amber-300 p-4 shadow-md">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-black text-amber-900 bg-white/80 px-2.5 py-0.5 rounded-xl border border-amber-200 shadow-2xs">
+                <span className="text-xs font-bold text-amber-900 bg-white/80 px-2.5 py-0.5 rounded-xl border border-amber-200 shadow-2xs">
                   📢 Student Awareness Rally with Headteacher
                 </span>
                 <span className="text-xs font-bold text-teal-800 bg-teal-100 px-2 py-0.5 rounded-full">
@@ -301,17 +301,17 @@ export default function WaterPollutionVisualStage({
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 my-3">
                 <div className="p-3 bg-white rounded-xl border-2 border-rose-300 shadow-2xs text-center">
                   <span className="text-2xl mb-1 block">🚫 🧴</span>
-                  <h5 className="font-black text-rose-700 text-xs sm:text-sm">Stop Plastic Waste!</h5>
+                  <h5 className="font-bold text-rose-700 text-xs sm:text-sm">Stop Plastic Waste!</h5>
                   <p className="text-[10px] text-slate-600 mt-0.5">পুকুরে প্লাস্টিকের প্যাকেট ও বোতল ফেলা বন্ধ করো</p>
                 </div>
                 <div className="p-3 bg-white rounded-xl border-2 border-teal-300 shadow-2xs text-center">
                   <span className="text-2xl mb-1 block">🌊 🐟</span>
-                  <h5 className="font-black text-teal-700 text-xs sm:text-sm">Save Village Pond!</h5>
+                  <h5 className="font-bold text-teal-700 text-xs sm:text-sm">Save Village Pond!</h5>
                   <p className="text-[10px] text-slate-600 mt-0.5">আমাদের প্রিয় পুকুরের পানি দূষণমুক্ত রাখো</p>
                 </div>
                 <div className="p-3 bg-white rounded-xl border-2 border-emerald-300 shadow-2xs text-center">
                   <span className="text-2xl mb-1 block">🩺 💧</span>
-                  <h5 className="font-black text-emerald-700 text-xs sm:text-sm">Clean Water, Safe Life!</h5>
+                  <h5 className="font-bold text-emerald-700 text-xs sm:text-sm">Clean Water, Safe Life!</h5>
                   <p className="text-[10px] text-slate-600 mt-0.5">বিশুদ্ধ পানিই সুস্বাস্থ্যের চাবিকাঠি</p>
                 </div>
               </div>
@@ -326,7 +326,7 @@ export default function WaterPollutionVisualStage({
               </div>
 
               {isChanting && (
-                <div className="mt-2 bg-amber-700 text-white p-2 rounded-xl text-center shadow-md animate-fadeIn text-xs font-black">
+                <div className="mt-2 bg-amber-700 text-white p-2 rounded-xl text-center shadow-md animate-fadeIn text-xs font-bold">
                   📢 "Stop Water Pollution! Protect Our Village Pond!"
                 </div>
               )}
@@ -343,7 +343,7 @@ export default function WaterPollutionVisualStage({
 
               <div className="flex items-center gap-2">
                 <span className="text-xs font-bold text-slate-700">Rallies Organized:</span>
-                <span className="px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-800 font-black text-xs">
+                <span className="px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-800 font-bold text-xs">
                   {rallyCount} ★
                 </span>
               </div>
@@ -359,7 +359,7 @@ export default function WaterPollutionVisualStage({
             <div className="p-3 bg-linear-to-r from-rose-50 to-amber-50 rounded-2xl border border-rose-200 flex items-center gap-2.5">
               <span className="text-3xl">⚠️</span>
               <div>
-                <h4 className="font-black text-rose-900 text-xs sm:text-sm">
+                <h4 className="font-bold text-rose-900 text-xs sm:text-sm">
                   Dangers of Polluted Water (দূষিত পানির স্বাস্থ্যঝুঁকি)
                 </h4>
                 <p className="text-[11px] text-slate-600">
@@ -372,17 +372,17 @@ export default function WaterPollutionVisualStage({
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               <div className="p-3 bg-white rounded-xl border-2 border-rose-200 shadow-2xs">
                 <span className="text-2xl mb-1 block">🦠</span>
-                <h5 className="font-black text-rose-800 text-xs sm:text-sm">Cholera (কলেরা)</h5>
+                <h5 className="font-bold text-rose-800 text-xs sm:text-sm">Cholera (কলেরা)</h5>
                 <p className="text-[11px] text-slate-600 mt-1">Causes severe dehydration from drinking dirty water.</p>
               </div>
               <div className="p-3 bg-white rounded-xl border-2 border-amber-200 shadow-2xs">
                 <span className="text-2xl mb-1 block">🤒</span>
-                <h5 className="font-black text-amber-800 text-xs sm:text-sm">Typhoid (টাইফয়েড)</h5>
+                <h5 className="font-bold text-amber-800 text-xs sm:text-sm">Typhoid (টাইফয়েড)</h5>
                 <p className="text-[11px] text-slate-600 mt-1">High fever caused by bacterial contamination in water.</p>
               </div>
               <div className="p-3 bg-white rounded-xl border-2 border-cyan-200 shadow-2xs">
                 <span className="text-2xl mb-1 block">💧</span>
-                <h5 className="font-black text-cyan-800 text-xs sm:text-sm">Diarrhea (ডায়রিয়া)</h5>
+                <h5 className="font-bold text-cyan-800 text-xs sm:text-sm">Diarrhea (ডায়রিয়া)</h5>
                 <p className="text-[11px] text-slate-600 mt-1">Stomach infection spread by unhygienic contaminated ponds.</p>
               </div>
             </div>

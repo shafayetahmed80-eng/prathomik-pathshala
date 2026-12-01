@@ -920,6 +920,7 @@ export default function SlideSmartMarkerOverlay({
       ) : (
         <aside
           role="toolbar"
+          data-floating-menu="true"
           aria-label="স্মার্ট মার্কার ও ক্লাসরুম অ্যানোটেশন টুলস"
           style={
             toolbarPos
@@ -1378,11 +1379,13 @@ export default function SlideSmartMarkerOverlay({
 
       <canvas
         ref={penCanvasRef}
+        data-slide-overlay-canvas="true"
         className="absolute inset-0 w-full h-full touch-none"
       />
 
       <canvas
         ref={laserCanvasRef}
+        data-slide-overlay-canvas="true"
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}

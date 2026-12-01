@@ -128,7 +128,7 @@ export const LiberationWarMuseumVisualStage: React.FC<LiberationWarMuseumVisualS
             <Flag className="w-5 h-5 text-amber-200" />
           </div>
           <div>
-            <h3 className="font-black text-white text-sm sm:text-base flex items-center gap-2">
+            <h3 className="font-bold text-white text-sm sm:text-base flex items-center gap-2">
               The Liberation War Museum: A Field Trip
               <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
                 Class 5 • Unit 19
@@ -211,7 +211,7 @@ export const LiberationWarMuseumVisualStage: React.FC<LiberationWarMuseumVisualS
                     Permanent Gallery {galleries[selectedGallery].id}
                   </span>
                 </div>
-                <h4 className="text-base font-black text-amber-300 mb-1">
+                <h4 className="text-base font-bold text-amber-300 mb-1">
                   {galleries[selectedGallery].title}
                 </h4>
                 <p className="text-xs text-slate-200 font-medium mb-2 leading-relaxed">

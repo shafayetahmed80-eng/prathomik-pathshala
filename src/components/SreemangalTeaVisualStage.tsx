@@ -95,7 +95,7 @@ export const SreemangalTeaVisualStage: React.FC<SreemangalTeaVisualStageProps> =
             <Leaf className="w-5 h-5 text-emerald-200" />
           </div>
           <div>
-            <h3 className="font-black text-white text-sm sm:text-base flex items-center gap-2">
+            <h3 className="font-bold text-white text-sm sm:text-base flex items-center gap-2">
               Sreemangal: The Tea Capital
               <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
                 Class 4 • Unit 10
@@ -204,7 +204,7 @@ export const SreemangalTeaVisualStage: React.FC<SreemangalTeaVisualStageProps> =
                       🪴
                     </button>
                     {/* Plucked leaves counter badges */}
-                    <div className="absolute -top-1 -right-2 bg-emerald-500 text-white text-[10px] font-black w-6 h-6 rounded-full flex items-center justify-center border-2 border-emerald-200 shadow-md">
+                    <div className="absolute -top-1 -right-2 bg-emerald-500 text-white text-[10px] font-bold w-6 h-6 rounded-full flex items-center justify-center border-2 border-emerald-200 shadow-md">
                       {pluckedCount}
                     </div>
                   </div>
@@ -219,7 +219,7 @@ export const SreemangalTeaVisualStage: React.FC<SreemangalTeaVisualStageProps> =
                   <span className="text-[11px] font-bold text-amber-200 mt-1">
                     Bamboo Basket (খাঁচা)
                   </span>
-                  <span className={`text-[10px] font-black uppercase tracking-wider ${basketFull ? "text-emerald-300" : "text-slate-400"}`}>
+                  <span className={`text-[10px] font-bold uppercase tracking-wider ${basketFull ? "text-emerald-300" : "text-slate-400"}`}>
                     {basketFull ? "Basket Full! ✓" : `${8 - pluckedCount} leaves needed`}
                   </span>
                 </div>
@@ -230,15 +230,15 @@ export const SreemangalTeaVisualStage: React.FC<SreemangalTeaVisualStageProps> =
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-center">
               <div className="bg-slate-800/70 p-2.5 rounded-xl border border-emerald-800/50">
                 <span className="text-xs font-bold text-emerald-400">Location</span>
-                <p className="text-xs text-white font-black">Moulvibazar, Sylhet</p>
+                <p className="text-xs text-white font-bold">Moulvibazar, Sylhet</p>
               </div>
               <div className="bg-slate-800/70 p-2.5 rounded-xl border border-emerald-800/50">
                 <span className="text-xs font-bold text-emerald-400">Famous Title</span>
-                <p className="text-xs text-white font-black">Tea Capital of Bangladesh</p>
+                <p className="text-xs text-white font-bold">Tea Capital of Bangladesh</p>
               </div>
               <div className="bg-slate-800/70 p-2.5 rounded-xl border border-emerald-800/50">
                 <span className="text-xs font-bold text-emerald-400">Nature & Climate</span>
-                <p className="text-xs text-white font-black">Cool Breeze & Rolling Hills</p>
+                <p className="text-xs text-white font-bold">Cool Breeze & Rolling Hills</p>
               </div>
             </div>
           </div>
@@ -250,7 +250,7 @@ export const SreemangalTeaVisualStage: React.FC<SreemangalTeaVisualStageProps> =
               <div className="flex items-center gap-3">
                 <TreePine className="w-8 h-8 text-teal-400 shrink-0" />
                 <div>
-                  <h4 className="text-sm font-black text-teal-200">
+                  <h4 className="text-sm font-bold text-teal-200">
                     Lawachara National Park (লাউয়াছড়া জাতীয় উদ্যান)
                   </h4>
                   <p className="text-xs text-slate-300">
@@ -292,7 +292,7 @@ export const SreemangalTeaVisualStage: React.FC<SreemangalTeaVisualStageProps> =
                     <div className="flex items-center gap-2 mb-1.5">
                       <span className="text-2xl">{item.emoji}</span>
                       <div>
-                        <h5 className="font-black text-xs text-white">{item.name}</h5>
+                        <h5 className="font-bold text-xs text-white">{item.name}</h5>
                         <p className="text-[10px] text-teal-300">{item.bangla}</p>
                       </div>
                     </div>
@@ -334,7 +334,7 @@ export const SreemangalTeaVisualStage: React.FC<SreemangalTeaVisualStageProps> =
                     ☕
                   </div>
                   <div>
-                    <h4 className="text-sm font-black text-amber-200">Seven-Layer Tea (সাত রঙের চা)</h4>
+                    <h4 className="text-sm font-bold text-amber-200">Seven-Layer Tea (সাত রঙের চা)</h4>
                     <p className="text-xs text-slate-300 mt-1">
                       A visual and culinary wonder created by local tea maestro Romesh Ram Gour in Sreemangal. Seven different colored layers with distinct herbal and spiced flavors stay separate in one single transparent glass.
                     </p>
