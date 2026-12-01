@@ -6,6 +6,150 @@ export const DEFAULT_SLIDE_DECK: SlideDeck = JERIN_INTRODUCING_DECK;
 
 export const SLIDE_DECK_MANIFEST: SlideDeckManifestItem[] = [
   {
+    "id": "pp-bangla-swarabarna",
+    "grade": "প্রাক-প্রাথমিক (Pre-Primary)",
+    "subject": "বাংলা ও বর্ণমালা (আমার বই)",
+    "unit": "অধ্যায় ১: স্বরবর্ণের আনন্দ (অ থেকে ঔ)",
+    "lesson": "পাঠ ১: অ থেকে ঔ — ছবি ও ছন্দে স্বরবর্ণ চিনি",
+    "topic": "এনসিটিবি প্রাক-প্রাথমিক আমার বই (৪+ ও ৫+ স্তর)",
+    "category": "bangla",
+    "thumbnailEmoji": "অ",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "ছবি দেখে ও ছড়া শুনে অ থেকে ঔ চিনি"
+  },
+  {
+    "id": "pp-math-numbers-shapes",
+    "grade": "প্রাক-প্রাথমিক (Pre-Primary)",
+    "subject": "গণিত ও সংখ্যা ধারণা",
+    "unit": "অধ্যায় ২–৩: জ্যামিতিক আকৃতি ও সংখ্যা গণনা",
+    "lesson": "পাঠ ২: গোল-তিনকোনা-চারকোনা ও ১ থেকে ১০ গণনা",
+    "topic": "এনসিটিবি প্রাক-প্রাথমিক গণিত (আকৃতি চেনা ও ছবি গুনে সংখ্যা শেখা)",
+    "category": "math",
+    "thumbnailEmoji": "🔢",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "চারপাশের জিনিস দেখে গোল, তিনকোনা, চারকোনা ও সংখ্যা চিনি"
+  },
+  {
+    "id": "c1-bangla-ata-gache-tota",
+    "grade": "Class 1 (১ম শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ৮–৯: ছড়া ও নীতিকথা",
+    "lesson": "পাঠ ৮: আতা গাছে তোতা পাখি (ছড়া ও শব্দ শেখা)",
+    "topic": "এনসিটিবি ১ম শ্রেণি আমার বাংলা বই — ছন্দের আনন্দে ছড়া ও সত্যবাদিতা",
+    "category": "bangla",
+    "thumbnailEmoji": "🦜",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "গ্রামবাংলার চিরচেনা ছড়া ও পাখির গল্প"
+  },
+  {
+    "id": "c1-english-greetings-alphabet",
+    "grade": "Class 1 (১ম শ্রেণি)",
+    "subject": "English for Today",
+    "unit": "Unit 1–2: Greetings & Alphabet Fun",
+    "lesson": "Lesson 1: Good Morning & Letters Aa–Dd",
+    "topic": "NCTB Class 1 English for Today (pp. 2–18) — Greetings & Phonics Aa–Dd",
+    "category": "english",
+    "thumbnailEmoji": "🔤",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "সকালের শুভেচ্ছা ও ইংরেজি ক্লাসে স্বাগতম"
+  },
+  {
+    "id": "c2-bangla-amar-porichoy-school",
+    "grade": "Class 2 (২য় শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ১–২: আমার পরিচয় ও বিদ্যালয়",
+    "lesson": "পাঠ ১–২: আমার পরিচয় ও স্কুলে কেমন লাগছে",
+    "topic": "এনসিটিবি ২য় শ্রেণি আমার বাংলা বই (পৃষ্ঠা ১–৪) — নিজের ও বিদ্যালয়ের পরিচয়",
+    "category": "bangla",
+    "thumbnailEmoji": "🏫",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "২য় শ্রেণির প্রথম দিনে নিজের ও বন্ধুদের পরিচয় জেনে নিই"
+  },
+  {
+    "id": "c2-math-place-value-addition",
+    "grade": "Class 2 (২য় শ্রেণি)",
+    "subject": "প্রাথমিক গণিত",
+    "unit": "অধ্যায় ১–২: সংখ্যা, স্থানীয় মান ও যোগ-বিয়োগ",
+    "lesson": "পাঠ ১: দশক-একক স্থানীয় মান ও দুই অঙ্কের যোগ-বিয়োগ",
+    "topic": "এনসিটিবি ২য় শ্রেণি প্রাথমিক গণিত (পৃষ্ঠা ১–৫৫) — দশের বান্ডিল, জোড়-বিজোড় ও যোগ",
+    "category": "math",
+    "thumbnailEmoji": "🧮",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "অনেকগুলো কাঠি বা ব্লক দ্রুত গোনার সহজ কৌশল"
+  },
+  {
+    "id": "c3-math-numbers-addition",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "প্রাথমিক গণিত",
+    "unit": "অধ্যায় ১–২: সংখ্যা ও যোগ (পৃষ্ঠা ১–৩০)",
+    "lesson": "পাঠ ১: শতক-দশক-একক স্থানীয় মান ও তিন অঙ্কের যোগ",
+    "topic": "এনসিটিবি ৩য় শ্রেণি প্রাথমিক গণিত — ১০,০০০ পর্যন্ত সংখ্যা ও হাতে রেখে যোগ",
+    "category": "math",
+    "thumbnailEmoji": "📐",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "১০টি দশকের বান্ডিল মিলে তৈরি হয় ১টি শতক (১০০)"
+  },
+  {
+    "id": "c3-science-plants-and-parts",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "প্রাথমিক বিজ্ঞান",
+    "unit": "অধ্যায় ১: উদ্ভিদ পরিচিতি (পৃষ্ঠা ১–১০)",
+    "lesson": "পাঠ ১–২: উদ্ভিদের বিভিন্ন অংশ এবং শ্রেণিবিভাগ",
+    "topic": "এনসিটিবি ৩য় শ্রেণি প্রাথমিক বিজ্ঞান — মূল, কাণ্ড, পাতা, সপুষ্পক-অপুষ্পক ও বিরুৎ-গুল্ম-বৃক্ষ",
+    "category": "science",
+    "thumbnailEmoji": "🌿",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "আম, জবা, ধান ও মরিচ গাছ পর্যবেক্ষণ করি"
+  },
+  {
+    "id": "c4-bangla-rupmoy-bangladesh",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ১: প্রকৃতি ও দেশপ্রেম (পৃষ্ঠা ১–৬)",
+    "lesson": "পাঠ ১: রূপময় বাংলাদেশ (ষড়ঋতু ও প্রাকৃতিক সৌন্দর্য)",
+    "topic": "এনসিটিবি ৪র্থ শ্রেণি আমার বাংলা বই — ষড়ঋতুর বাংলাদেশের অপরূপ রূপবৈচিত্র্য",
+    "category": "bangla",
+    "thumbnailEmoji": "🌾",
+    "totalSlides": 8,
+    "firstSlideSubtitle": "নদী, মাঠ, পাহাড় ও ছয় ঋতুর অপরূপ লীলাভূমি"
+  },
+  {
+    "id": "c4-science-states-of-matter",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "প্রাথমিক বিজ্ঞান",
+    "unit": "অধ্যায় ৪: পদার্থ (পৃষ্ঠা ৩৭–৫২)",
+    "lesson": "পাঠ ১–২: পদার্থের বৈশিষ্ট্য ও তিন অবস্থা (কঠিন, তরল ও বায়বীয়)",
+    "topic": "এনসিটিবি ৪র্থ শ্রেণি প্রাথমিক বিজ্ঞান — ওজন, আয়তন, বায়ু যে পদার্থ এবং অবস্থার রূপান্তর",
+    "category": "science",
+    "thumbnailEmoji": "🧊",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "বই, চেয়ার, পানি ও বাতাস — সবই পদার্থ দিয়ে তৈরি"
+  },
+  {
+    "id": "c5-math-common-fractions",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "প্রাথমিক গণিত",
+    "unit": "অধ্যায় ৪: সাধারণ ভগ্নাংশ (পৃষ্ঠা ৪৯–৬২)",
+    "lesson": "পাঠ ১: প্রকৃত, অপ্রকৃত ও মিশ্র ভগ্নাংশ এবং সমহর যোগ",
+    "topic": "এনসিটিবি ৫ম শ্রেণি প্রাথমিক গণিত — লব-হর, ভগ্নাংশের প্রকারভেদ ও যোগ-বিয়োগ",
+    "category": "math",
+    "thumbnailEmoji": "🍕",
+    "totalSlides": 8,
+    "firstSlideSubtitle": "একটি রুটি বা পিৎজা সমান ভাগে ভাগ করলে প্রতিটি অংশ কত?"
+  },
+  {
+    "id": "c5-science-environment-water-cycle",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "প্রাথমিক বিজ্ঞান",
+    "unit": "অধ্যায় ২: জীব ও পরিবেশের পারস্পরিক নির্ভরশীলতা (পৃষ্ঠা ১১–২১)",
+    "lesson": "পাঠ ১–২: খাদ্যশৃঙ্খল, খাদ্যজাল ও উদ্ভিদ-প্রাণীর নির্ভরশীলতা",
+    "topic": "এনসিটিবি ৫ম শ্রেণি প্রাথমিক বিজ্ঞান — সূর্য, উৎপাদক, খাদক, খাদ্যশৃঙ্খল ও অক্সিজেন-কার্বন ডাইঅক্সাইড চক্র",
+    "category": "science",
+    "thumbnailEmoji": "🌍",
+    "totalSlides": 8,
+    "firstSlideSubtitle": "পরিবেশে উদ্ভিদ ও প্রাণী কীভাবে একে অপরের ওপর নির্ভরশীল?"
+  },
+  {
     "id": "hello-greetings",
     "grade": "Class 3 (৩য় শ্রেণি)",
     "subject": "English for Today",
@@ -563,9 +707,21 @@ export const SLIDE_DECK_MANIFEST_BY_ID: Record<string, SlideDeckManifestItem> = 
   SLIDE_DECK_MANIFEST.map((item) => [item.id, item])
 );
 
-type DeckChunkGroup = "c3u1" | "c3u7" | "c3a" | "c3b" | "c4" | "c5";
+type DeckChunkGroup = "early" | "bm35" | "sci35" | "c3u1" | "c3u7" | "c3a" | "c3b" | "c4" | "c5";
 
 const DECK_TO_CHUNK: Record<string, DeckChunkGroup> = {
+  "pp-bangla-swarabarna": "early",
+  "pp-math-numbers-shapes": "early",
+  "c1-bangla-ata-gache-tota": "early",
+  "c1-english-greetings-alphabet": "early",
+  "c2-bangla-amar-porichoy-school": "early",
+  "c2-math-place-value-addition": "early",
+  "c3-math-numbers-addition": "bm35",
+  "c3-science-plants-and-parts": "sci35",
+  "c4-bangla-rupmoy-bangladesh": "bm35",
+  "c4-science-states-of-matter": "sci35",
+  "c5-math-common-fractions": "bm35",
+  "c5-science-environment-water-cycle": "sci35",
   "hello-greetings": "c3u1",
   "talking-about-myself": "c3u1",
   "classroom-greetings": "c3u1",
@@ -626,6 +782,15 @@ function fetchChunkGroup(group: DeckChunkGroup): Promise<Record<string, SlideDec
 
   let loaderPromise: Promise<Record<string, SlideDeck>>;
   switch (group) {
+    case "early":
+      loaderPromise = import("./slidesEarlyGrades").then((m) => m.EARLY_GRADES_DECKS);
+      break;
+    case "bm35":
+      loaderPromise = import("./slidesBanglaMath3to5").then((m) => m.BANGLA_MATH_3TO5_DECKS);
+      break;
+    case "sci35":
+      loaderPromise = import("./slidesScience3to5").then((m) => m.SCIENCE_3TO5_DECKS);
+      break;
     case "c3u1":
       loaderPromise = import("./slidesUnit1").then((m) => m.CLASS3_UNIT1_DECKS);
       break;

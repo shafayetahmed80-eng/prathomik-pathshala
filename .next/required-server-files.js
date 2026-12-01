@@ -104,7 +104,7 @@ self.__SERVER_FILES_MANIFEST={
         "transform": "lodash/{{member}}"
       }
     },
-    "outputFileTracingRoot": "C:\\Projects\\prathomik-pathshala\\scratch\\slides-p1-worktree",
+    "outputFileTracingRoot": "C:\\Projects\\prathomik-pathshala\\scratch\\slides-p2-worktree",
     "enablePrerenderSourceMaps": true,
     "cacheComponents": false,
     "cacheLife": {
@@ -346,13 +346,13 @@ self.__SERVER_FILES_MANIFEST={
           "as": "*.css"
         }
       },
-      "root": "C:\\Projects\\prathomik-pathshala\\scratch\\slides-p1-worktree"
+      "root": "C:\\Projects\\prathomik-pathshala\\scratch\\slides-p2-worktree"
     },
-    "repoRoot": "C:\\Projects\\prathomik-pathshala\\scratch\\slides-p1-worktree",
+    "repoRoot": "C:\\Projects\\prathomik-pathshala\\scratch\\slides-p2-worktree",
     "distDirRoot": ".next",
     "supportsImmutableAssets": false
   },
-  "appDir": "C:\\Projects\\prathomik-pathshala\\scratch\\slides-p1-worktree",
+  "appDir": "C:\\Projects\\prathomik-pathshala\\scratch\\slides-p2-worktree",
   "relativeAppDir": "",
   "files": [
     ".next\\package.json",

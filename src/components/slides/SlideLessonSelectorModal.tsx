@@ -1,39 +1,139 @@
 "use client";
 
 import { Search, X } from "lucide-react";
-import { Button, IconButton, SegmentedControl } from "@/components/ui";
+import { Button, IconButton } from "@/components/ui";
 import { SLIDE_DECK_MANIFEST, preloadSlideDeck } from "@/data/slidesRegistry";
+import type { SlideDeckManifestItem, SlideSubjectCategory } from "@/data/slidesTypes";
 import { toBnDigits } from "@/utils/bnDigits";
 import type { ChimeType } from "./SlideVisualStageHost";
 
-export type ModalClassFilter = "all" | "class3" | "class4" | "class5";
+export type ModalClassFilter =
+  | "all"
+  | "pre-primary"
+  | "class1"
+  | "class2"
+  | "class3"
+  | "class4"
+  | "class5";
+
+export type ModalSubjectFilter = "all" | SlideSubjectCategory;
 
 export interface SlideLessonSelectorModalProps {
   selectedDeckId: string;
   modalClassFilter: ModalClassFilter;
+  modalSubjectFilter: ModalSubjectFilter;
   modalSearchQuery: string;
   onClassFilterChange: (filter: ModalClassFilter) => void;
+  onSubjectFilterChange: (filter: ModalSubjectFilter) => void;
   onSearchQueryChange: (query: string) => void;
   onSelectDeck: (deckId: string) => void;
   onClose: () => void;
   playChime: (type: ChimeType) => void;
 }
 
-const C3_COUNT = SLIDE_DECK_MANIFEST.filter(
-  (d) => d.grade.includes("3") || d.grade.includes("৩")
-).length;
-const C4_COUNT = SLIDE_DECK_MANIFEST.filter(
-  (d) => d.grade.includes("4") || d.grade.includes("৪")
-).length;
-const C5_COUNT = SLIDE_DECK_MANIFEST.filter(
-  (d) => d.grade.includes("5") || d.grade.includes("৫")
-).length;
+export function matchesClassFilter(grade: string, filter: ModalClassFilter): boolean {
+  if (filter === "all") return true;
+  if (filter === "pre-primary") {
+    return grade.includes("প্রাক") || /pre-?primary/i.test(grade);
+  }
+  if (filter === "class1") {
+    return /\bclass\s*1\b/i.test(grade) || grade.includes("১ম");
+  }
+  if (filter === "class2") {
+    return /\bclass\s*2\b/i.test(grade) || grade.includes("২য়") || grade.includes("২য়");
+  }
+  if (filter === "class3") {
+    return /\bclass\s*3\b/i.test(grade) || grade.includes("৩য়") || grade.includes("৩য়");
+  }
+  if (filter === "class4") {
+    return /\bclass\s*4\b/i.test(grade) || grade.includes("৪র্থ");
+  }
+  if (filter === "class5") {
+    return /\bclass\s*5\b/i.test(grade) || grade.includes("৫ম");
+  }
+  return true;
+}
+
+const CLASS_FILTER_DEFS: Array<{ value: ModalClassFilter; label: string }> = [
+  { value: "all", label: "সকল শ্রেণি" },
+  { value: "pre-primary", label: "প্রাক-প্রাথমিক" },
+  { value: "class1", label: "১ম শ্রেণি" },
+  { value: "class2", label: "২য় শ্রেণি" },
+  { value: "class3", label: "৩য় শ্রেণি" },
+  { value: "class4", label: "৪র্থ শ্রেণি" },
+  { value: "class5", label: "৫ম শ্রেণি" },
+];
+
+const SUBJECT_FILTER_DEFS: Array<{
+  value: ModalSubjectFilter;
+  label: string;
+  icon: string;
+}> = [
+  { value: "all", label: "সকল বিষয়", icon: "📚" },
+  { value: "bangla", label: "বাংলা", icon: "অ" },
+  { value: "english", label: "ইংরেজি", icon: "🔤" },
+  { value: "math", label: "গণিত", icon: "🔢" },
+  { value: "science", label: "বিজ্ঞান", icon: "🔬" },
+];
+
+function getSubjectBadgeMeta(category: SlideSubjectCategory): {
+  label: string;
+  className: string;
+} {
+  switch (category) {
+    case "bangla":
+      return {
+        label: "বাংলা",
+        className: "bg-emerald-50 text-emerald-800 border-emerald-200",
+      };
+    case "math":
+      return {
+        label: "গণিত",
+        className: "bg-amber-50 text-amber-800 border-amber-200",
+      };
+    case "science":
+      return {
+        label: "বিজ্ঞান",
+        className: "bg-sky-50 text-sky-800 border-sky-200",
+      };
+    default:
+      return {
+        label: "English",
+        className: "bg-purple-50 text-purple-800 border-purple-200",
+      };
+  }
+}
+
+function getShortGradeLabel(grade: string): string {
+  if (grade.includes("প্রাক") || /pre-?primary/i.test(grade)) return "প্রাক-প্রাথমিক";
+  if (/\bclass\s*1\b/i.test(grade) || grade.includes("১ম")) return "১ম শ্রেণি";
+  if (/\bclass\s*2\b/i.test(grade) || grade.includes("২য়") || grade.includes("২য়")) return "২য় শ্রেণি";
+  if (/\bclass\s*3\b/i.test(grade) || grade.includes("৩য়") || grade.includes("৩য়")) return "৩য় শ্রেণি";
+  if (/\bclass\s*4\b/i.test(grade) || grade.includes("৪র্থ")) return "৪র্থ শ্রেণি";
+  if (/\bclass\s*5\b/i.test(grade) || grade.includes("৫ম")) return "৫ম শ্রেণি";
+  return grade;
+}
+
+function matchesSearch(deck: SlideDeckManifestItem, query: string): boolean {
+  if (!query) return true;
+  return (
+    deck.id.toLowerCase().includes(query) ||
+    deck.grade.toLowerCase().includes(query) ||
+    deck.subject.toLowerCase().includes(query) ||
+    deck.unit.toLowerCase().includes(query) ||
+    deck.lesson.toLowerCase().includes(query) ||
+    deck.topic.toLowerCase().includes(query) ||
+    deck.firstSlideSubtitle.toLowerCase().includes(query)
+  );
+}
 
 export default function SlideLessonSelectorModal({
   selectedDeckId,
   modalClassFilter,
+  modalSubjectFilter,
   modalSearchQuery,
   onClassFilterChange,
+  onSubjectFilterChange,
   onSearchQueryChange,
   onSelectDeck,
   onClose,
@@ -41,41 +141,22 @@ export default function SlideLessonSelectorModal({
 }: SlideLessonSelectorModalProps) {
   const query = modalSearchQuery.trim().toLowerCase();
 
-  const filteredDecks = SLIDE_DECK_MANIFEST.filter((deck) => {
-    if (
-      modalClassFilter === "class3" &&
-      !deck.grade.includes("3") &&
-      !deck.grade.includes("৩")
-    ) {
-      return false;
-    }
-    if (
-      modalClassFilter === "class4" &&
-      !deck.grade.includes("4") &&
-      !deck.grade.includes("৪")
-    ) {
-      return false;
-    }
-    if (
-      modalClassFilter === "class5" &&
-      !deck.grade.includes("5") &&
-      !deck.grade.includes("৫")
-    ) {
-      return false;
-    }
+  // Counts for class tabs (respecting active subject filter)
+  const subjectScopedDecks =
+    modalSubjectFilter === "all"
+      ? SLIDE_DECK_MANIFEST
+      : SLIDE_DECK_MANIFEST.filter((d) => d.category === modalSubjectFilter);
 
-    if (query) {
-      return (
-        deck.id.toLowerCase().includes(query) ||
-        deck.grade.toLowerCase().includes(query) ||
-        deck.unit.toLowerCase().includes(query) ||
-        deck.lesson.toLowerCase().includes(query) ||
-        deck.topic.toLowerCase().includes(query) ||
-        deck.firstSlideSubtitle.toLowerCase().includes(query)
-      );
-    }
+  // Counts for subject tabs (respecting active class filter)
+  const classScopedDecks = SLIDE_DECK_MANIFEST.filter((d) =>
+    matchesClassFilter(d.grade, modalClassFilter)
+  );
 
-    return true;
+  const filteredDecks = classScopedDecks.filter((deck) => {
+    if (modalSubjectFilter !== "all" && deck.category !== modalSubjectFilter) {
+      return false;
+    }
+    return matchesSearch(deck, query);
   });
 
   return (
@@ -86,11 +167,11 @@ export default function SlideLessonSelectorModal({
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-4 animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-2.5 sm:p-4 animate-fade-in"
     >
-      <div className="bg-white rounded-3xl max-w-2xl w-full border border-slate-200 shadow-2xl overflow-hidden animate-scale-up flex flex-col max-h-[90vh]">
+      <div className="bg-white rounded-3xl max-w-4xl w-full border border-slate-200 shadow-2xl overflow-hidden animate-scale-up flex flex-col max-h-[92vh]">
         {/* Modal Header */}
-        <div className="p-4 sm:p-5 bg-[#F8FAFC] border-b border-slate-200 flex items-center justify-between">
+        <div className="p-4 sm:p-5 bg-[#F8FAFC] border-b border-slate-200 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <span className="p-2.5 rounded-2xl bg-[#006A4E] text-white shadow-xs text-xl">
               📚
@@ -100,7 +181,7 @@ export default function SlideLessonSelectorModal({
                 মাল্টিমিডিয়া পাঠ ও অধ্যায় নির্বাচন (Lesson Hub)
               </h3>
               <p className="text-xs text-slate-600 font-medium">
-                শ্রেণিকক্ষে উপস্থাপনার জন্য এনসিটিবি অনুমোদিত অধ্যায় বেছে নিন
+                প্রাক-প্রাথমিক থেকে ৫ম শ্রেণি • বাংলা, ইংরেজি, গণিত ও বিজ্ঞান ({toBnDigits(SLIDE_DECK_MANIFEST.length)}টি পাঠ)
               </p>
             </div>
           </div>
@@ -113,15 +194,16 @@ export default function SlideLessonSelectorModal({
           />
         </div>
 
-        {/* Filter Tabs & Search Bar */}
-        <div className="p-3.5 sm:p-4 bg-slate-50 border-b border-slate-200 space-y-3 shrink-0">
+        {/* Search + Class & Subject Filter Bars */}
+        <div className="p-3.5 sm:p-4 bg-slate-50 border-b border-slate-200 space-y-2.5 shrink-0">
+          {/* Search Input */}
           <div className="relative">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={modalSearchQuery}
               onChange={(e) => onSearchQueryChange(e.target.value)}
-              placeholder="পাঠ বা বিষয় খুঁজুন (যেমন: Ant, Mita, Jerin, Unit, শ্রেণি)..."
+              placeholder="পাঠ, বিষয় বা শ্রেণি খুঁজুন (যেমন: স্বরবর্ণ, ভগ্নাংশ, উদ্ভিদ, Mita, Food Pyramid)..."
               className="w-full pl-9 pr-8 py-2 rounded-xl text-xs sm:text-sm bg-white border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#006A4E] text-slate-800 placeholder-slate-400 shadow-2xs"
             />
             {modalSearchQuery && (
@@ -136,22 +218,75 @@ export default function SlideLessonSelectorModal({
             )}
           </div>
 
-          <SegmentedControl
-            value={modalClassFilter}
-            onChange={(val) => {
-              onClassFilterChange(val);
-              playChime("click");
-            }}
-            ariaLabel="শ্রেণি অনুযায়ী পাঠ ফিল্টার"
-            roleMode="tablist"
-            size="sm"
-            options={[
-              { value: "all", label: `সকল পাঠ (${toBnDigits(SLIDE_DECK_MANIFEST.length)})` },
-              { value: "class3", label: `৩য় শ্রেণি (${toBnDigits(C3_COUNT)})` },
-              { value: "class4", label: `৪র্থ শ্রেণি (${toBnDigits(C4_COUNT)})` },
-              { value: "class5", label: `৫ম শ্রেণি (${toBnDigits(C5_COUNT)})` },
-            ]}
-          />
+          {/* Class Filter Tabs (All 6 Primary Levels) */}
+          <div
+            role="tablist"
+            aria-label="শ্রেণি অনুযায়ী পাঠ ফিল্টার"
+            className="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar"
+          >
+            {CLASS_FILTER_DEFS.map((tab) => {
+              const count = subjectScopedDecks.filter((d) =>
+                matchesClassFilter(d.grade, tab.value)
+              ).length;
+              const active = modalClassFilter === tab.value;
+              return (
+                <button
+                  key={tab.value}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => {
+                    onClassFilterChange(tab.value);
+                    playChime("click");
+                  }}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap border transition-colors cursor-pointer shrink-0 ${
+                    active
+                      ? "bg-[#006A4E] text-white border-[#006A4E] shadow-2xs"
+                      : "bg-white text-slate-700 border-slate-200 hover:bg-[#EEF8F3] hover:border-[#CBE5D8]"
+                  }`}
+                >
+                  {tab.label} ({toBnDigits(count)})
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Subject Filter Tabs (All / Bangla / English / Math / Science) */}
+          <div
+            role="tablist"
+            aria-label="বিষয় অনুযায়ী পাঠ ফিল্টার"
+            className="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar"
+          >
+            {SUBJECT_FILTER_DEFS.map((subj) => {
+              const count =
+                subj.value === "all"
+                  ? classScopedDecks.length
+                  : classScopedDecks.filter((d) => d.category === subj.value).length;
+              const active = modalSubjectFilter === subj.value;
+              return (
+                <button
+                  key={subj.value}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => {
+                    onSubjectFilterChange(subj.value);
+                    playChime("click");
+                  }}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap border transition-colors cursor-pointer shrink-0 ${
+                    active
+                      ? "bg-slate-900 text-white border-slate-900 shadow-2xs"
+                      : "bg-white text-slate-700 border-slate-200 hover:bg-slate-100"
+                  }`}
+                >
+                  <span>{subj.icon}</span>
+                  <span>
+                    {subj.label} ({toBnDigits(count)})
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {/* Modal Decks Grid */}
@@ -165,16 +300,18 @@ export default function SlideLessonSelectorModal({
                 onClick={() => {
                   onSearchQueryChange("");
                   onClassFilterChange("all");
+                  onSubjectFilterChange("all");
                 }}
                 className="text-xs text-purple-600 hover:underline font-bold"
               >
-                ফিল্টার রিসেট করুন
+                সব ফিল্টার রিসেট করুন
               </button>
             </div>
           ) : (
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 sm:gap-3">
               {filteredDecks.map((deck) => {
                 const isSelected = selectedDeckId === deck.id;
+                const subjMeta = getSubjectBadgeMeta(deck.category);
                 return (
                   <button
                     key={deck.id}
@@ -184,20 +321,33 @@ export default function SlideLessonSelectorModal({
                     onClick={() => onSelectDeck(deck.id)}
                     aria-pressed={isSelected}
                     aria-label={`${deck.lesson} পাঠটি শুরু করুন`}
-                    className={`group p-3.5 sm:p-4 rounded-2xl border-2 transition-all flex flex-col items-center justify-between text-center min-h-[125px] sm:min-h-[136px] cursor-pointer touch-manipulation active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E] relative overflow-hidden ${
+                    className={`group p-3 sm:p-3.5 rounded-2xl border-2 transition-all flex flex-col items-center justify-between text-center min-h-[142px] sm:min-h-[152px] cursor-pointer touch-manipulation active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E] relative overflow-hidden ${
                       isSelected
                         ? "border-[#006A4E] bg-[#EEF8F3] shadow-sm"
                         : "border-[#D5DCE4] bg-white hover:border-[#006A4E]/50 hover:bg-[#F8FAFC] shadow-2xs"
                     }`}
                   >
-                    <span className="h-11 sm:h-12 px-2.5 max-w-full rounded-2xl bg-[#EEF8F3] border border-[#CBE5D8] inline-flex items-center justify-center text-lg sm:text-xl leading-none whitespace-nowrap overflow-hidden shrink-0 tracking-tight">
+                    <div className="w-full flex items-center justify-between gap-1 text-[10px] font-bold">
+                      <span className="px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-600 border border-slate-200 truncate">
+                        {getShortGradeLabel(deck.grade)}
+                      </span>
+                      <span
+                        className={`px-1.5 py-0.5 rounded-md border shrink-0 ${subjMeta.className}`}
+                      >
+                        {subjMeta.label}
+                      </span>
+                    </div>
+
+                    <span className="h-10 sm:h-11 px-2.5 mt-1.5 max-w-full rounded-2xl bg-[#EEF8F3] border border-[#CBE5D8] inline-flex items-center justify-center text-lg sm:text-xl leading-none whitespace-nowrap overflow-hidden shrink-0 tracking-tight">
                       {deck.thumbnailEmoji || "📖"}
                     </span>
-                    <span className="font-bold text-xs sm:text-sm text-slate-900 group-hover:text-[#00563F] transition-colors line-clamp-2 leading-snug mt-2">
+
+                    <span className="font-bold text-xs sm:text-sm text-slate-900 group-hover:text-[#00563F] transition-colors line-clamp-2 leading-snug mt-1.5">
                       {deck.lesson}
                     </span>
+
                     {isSelected && (
-                      <span className="absolute top-2 right-2 w-5 h-5 rounded-full bg-[#006A4E] text-white flex items-center justify-center text-[10px] shadow-xs">
+                      <span className="absolute bottom-2 right-2 w-5 h-5 rounded-full bg-[#006A4E] text-white flex items-center justify-center text-[10px] shadow-xs">
                         ✓
                       </span>
                     )}
@@ -210,7 +360,9 @@ export default function SlideLessonSelectorModal({
 
         {/* Modal Footer */}
         <div className="p-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500 shrink-0">
-          <span>যেকোনো পাঠে ক্লিক করলেই স্লাইড স্বয়ংক্রিয়ভাবে লোড হবে</span>
+          <span>
+            প্রদর্শিত পাঠ: {toBnDigits(filteredDecks.length)}টি • ক্লিক করলেই স্লাইড লোড হবে
+          </span>
           <Button variant="secondary" size="sm" onClick={onClose}>
             বন্ধ করুন
           </Button>

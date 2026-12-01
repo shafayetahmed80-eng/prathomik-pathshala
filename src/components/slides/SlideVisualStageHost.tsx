@@ -3,6 +3,7 @@
 import type { ComponentType } from "react";
 import dynamic from "next/dynamic";
 import type { SlideDeck, SlideItem } from "@/data/slidesTypes";
+import type { DomainVisualStageProps } from "./BanglaSahityaVisualStage";
 
 export type ChimeType = "correct" | "click" | "fanfare" | "pop" | "wrong";
 export type StageChimeType = "correct" | "click" | "fanfare";
@@ -65,6 +66,21 @@ export const DynamicActivityColoringCanvas = dynamic<ColoringCanvasProps>(
 
 const DynamicGenericLessonVisualStage = dynamic<GenericStageProps>(
   () => import("../GenericLessonVisualStage"),
+  { loading: () => <VisualStageFallback /> }
+);
+
+const DynamicBanglaSahityaVisualStage = dynamic<DomainVisualStageProps>(
+  () => import("./BanglaSahityaVisualStage"),
+  { loading: () => <VisualStageFallback /> }
+);
+
+const DynamicMathManipulativeVisualStage = dynamic<DomainVisualStageProps>(
+  () => import("./MathManipulativeVisualStage"),
+  { loading: () => <VisualStageFallback /> }
+);
+
+const DynamicScienceLabVisualStage = dynamic<DomainVisualStageProps>(
+  () => import("./ScienceLabVisualStage"),
   { loading: () => <VisualStageFallback /> }
 );
 
@@ -231,6 +247,48 @@ export default function SlideVisualStageHost({
     return (
       <SpecificStage
         slideId={currentSlide.id}
+        playChime={playChime}
+        handleSpeak={handleSpeak}
+        isFullTheater={isFullTheater}
+      />
+    );
+  }
+
+  if (activeDeck.category === "bangla") {
+    return (
+      <DynamicBanglaSahityaVisualStage
+        deckId={deckId}
+        slideId={currentSlide.id}
+        currentSlide={currentSlide}
+        deck={activeDeck}
+        playChime={playChime}
+        handleSpeak={handleSpeak}
+        isFullTheater={isFullTheater}
+      />
+    );
+  }
+
+  if (activeDeck.category === "math") {
+    return (
+      <DynamicMathManipulativeVisualStage
+        deckId={deckId}
+        slideId={currentSlide.id}
+        currentSlide={currentSlide}
+        deck={activeDeck}
+        playChime={playChime}
+        handleSpeak={handleSpeak}
+        isFullTheater={isFullTheater}
+      />
+    );
+  }
+
+  if (activeDeck.category === "science") {
+    return (
+      <DynamicScienceLabVisualStage
+        deckId={deckId}
+        slideId={currentSlide.id}
+        currentSlide={currentSlide}
+        deck={activeDeck}
         playChime={playChime}
         handleSpeak={handleSpeak}
         isFullTheater={isFullTheater}

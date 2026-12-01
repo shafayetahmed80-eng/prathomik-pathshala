@@ -46,6 +46,24 @@ import {
   CLEVER_CROW_SLIDE_DECK,
 } from "./slidesClass4";
 import {
+  PP_BANGLA_SWARABARNA_DECK,
+  PP_MATH_NUMBERS_SHAPES_DECK,
+  C1_BANGLA_ATA_GACHE_DECK,
+  C1_ENGLISH_GREETINGS_ALPHABET_DECK,
+  C2_BANGLA_AMAR_PORICHOY_DECK,
+  C2_MATH_PLACE_VALUE_DECK,
+} from "./slidesEarlyGrades";
+import {
+  C3_MATH_NUMBERS_ADDITION_DECK,
+  C4_BANGLA_RUPMOY_BANGLADESH_DECK,
+  C5_MATH_COMMON_FRACTIONS_DECK,
+} from "./slidesBanglaMath3to5";
+import {
+  C3_SCIENCE_PLANTS_DECK,
+  C4_SCIENCE_MATTER_DECK,
+  C5_SCIENCE_ECOSYSTEM_DECK,
+} from "./slidesScience3to5";
+import {
   SIMA_JESSICA_SLIDE_DECK,
   SAIKATS_FAMILY_SLIDE_DECK,
   FOOD_PYRAMID_SLIDE_DECK,
@@ -105,12 +123,39 @@ export {
   HARE_AND_TORTOISE_SLIDE_DECK,
   LIBERATION_WAR_MUSEUM_SLIDE_DECK,
   MARIA_BEAUTIFUL_SLIDE_DECK,
+  PP_BANGLA_SWARABARNA_DECK,
+  PP_MATH_NUMBERS_SHAPES_DECK,
+  C1_BANGLA_ATA_GACHE_DECK,
+  C1_ENGLISH_GREETINGS_ALPHABET_DECK,
+  C2_BANGLA_AMAR_PORICHOY_DECK,
+  C2_MATH_PLACE_VALUE_DECK,
+  C3_MATH_NUMBERS_ADDITION_DECK,
+  C4_BANGLA_RUPMOY_BANGLADESH_DECK,
+  C5_MATH_COMMON_FRACTIONS_DECK,
+  C3_SCIENCE_PLANTS_DECK,
+  C4_SCIENCE_MATTER_DECK,
+  C5_SCIENCE_ECOSYSTEM_DECK,
 };
 
 // =========================================================================
 // REGISTRY OF ALL AVAILABLE SLIDE DECKS
 // =========================================================================
 export const SLIDE_DECKS: Record<string, SlideDeck> = {
+  // --- Pre-Primary, Class 1 & Class 2 (NCTB 2026 Multi-Subject) ---
+  "pp-bangla-swarabarna": PP_BANGLA_SWARABARNA_DECK,
+  "pp-math-numbers-shapes": PP_MATH_NUMBERS_SHAPES_DECK,
+  "c1-bangla-ata-gache-tota": C1_BANGLA_ATA_GACHE_DECK,
+  "c1-english-greetings-alphabet": C1_ENGLISH_GREETINGS_ALPHABET_DECK,
+  "c2-bangla-amar-porichoy-school": C2_BANGLA_AMAR_PORICHOY_DECK,
+  "c2-math-place-value-addition": C2_MATH_PLACE_VALUE_DECK,
+
+  // --- Class 3–5 Bangla, Math & Science (NCTB 2026) ---
+  "c3-math-numbers-addition": C3_MATH_NUMBERS_ADDITION_DECK,
+  "c3-science-plants-and-parts": C3_SCIENCE_PLANTS_DECK,
+  "c4-bangla-rupmoy-bangladesh": C4_BANGLA_RUPMOY_BANGLADESH_DECK,
+  "c4-science-states-of-matter": C4_SCIENCE_MATTER_DECK,
+  "c5-math-common-fractions": C5_MATH_COMMON_FRACTIONS_DECK,
+  "c5-science-environment-water-cycle": C5_SCIENCE_ECOSYSTEM_DECK,
   // --- Class 3 English: Unit 1 (Lessons 1-9) — 100% Verbatim NCTB 2026 ---
   "hello-greetings": HELLO_GREETINGS_SLIDE_DECK,
   "talking-about-myself": TALKING_ABOUT_MYSELF_SLIDE_DECK,
