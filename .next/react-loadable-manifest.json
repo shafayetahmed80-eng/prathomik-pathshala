@@ -58,7 +58,7 @@
   "components\\slides\\SlideVisualStageHost.tsx -> ../ActivityAColoringCanvas": {
     "id": 1892,
     "files": [
-      "static/chunks/1892.fb2df3b1402e13d8.js"
+      "static/chunks/1892.0ae26e738e82a45d.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ../CalendarMonthsVisualStage": {
@@ -238,7 +238,7 @@
   "components\\slides\\SlideVisualStageHost.tsx -> ./Class5English2026VisualStage": {
     "id": 1822,
     "files": [
-      "static/chunks/1822.8e6184f21493fc29.js"
+      "static/chunks/1822.250d108403857f88.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ./MathManipulativeVisualStage": {
@@ -275,6 +275,12 @@
     "id": 7142,
     "files": [
       "static/chunks/7142.bbfd3af7f3ca21ae.js"
+    ]
+  },
+  "data\\slidesRegistry.ts -> ./slidesClass5Unit11to15": {
+    "id": 2910,
+    "files": [
+      "static/chunks/2910.2fc6b59ff6796183.js"
     ]
   },
   "data\\slidesRegistry.ts -> ./slidesClass5Unit1to10": {

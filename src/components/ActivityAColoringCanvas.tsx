@@ -34,7 +34,10 @@ function fireConfetti(particleCount: number, spread: number) {
 
 export default function ActivityAColoringCanvas({ deckId, playChime }: ActivityAColoringCanvasProps) {
   const isSwingScene = deckId === "c5-u10-poem-the-swing";
-  const [activeColor, setActiveColor] = useState<string>(isSwingScene ? "#38BDF8" : "#84CC16");
+  const isSecretSongScene = deckId === "c5-u15-poem-the-secret-song";
+  const [activeColor, setActiveColor] = useState<string>(
+    isSecretSongScene ? "#EC4899" : isSwingScene ? "#38BDF8" : "#84CC16"
+  );
   const [coloredParts, setColoredParts] = useState<Record<string, string>>({});
   const [isAutoColoring, setIsAutoColoring] = useState<boolean>(false);
   const [, setActivePartRipple] = useState<string | null>(null);
@@ -54,7 +57,9 @@ export default function ActivityAColoringCanvas({ deckId, playChime }: ActivityA
         playChime("click");
       }
 
-      const coreParts = isSwingScene
+      const coreParts = isSecretSongScene
+        ? ["sky", "sunset", "school", "tree", "rose", "mossStone"]
+        : isSwingScene
         ? ["sky", "tree", "garden", "roof", "river", "swingChild"]
         : ["sun", "grass", "grasshopper", "ant", "corn"];
       const allCoreColored = coreParts.every((k) => next[k] && next[k] !== "#FFFFFF");
@@ -77,7 +82,17 @@ export default function ActivityAColoringCanvas({ deckId, playChime }: ActivityA
     autoColorTimerRef.current.forEach(clearTimeout);
     autoColorTimerRef.current = [];
 
-    const sequence: { partId: string; color: string; delay: number }[] = isSwingScene
+    const sequence: { partId: string; color: string; delay: number }[] = isSecretSongScene
+      ? [
+          { partId: "sky", color: "#FEF3C7", delay: 100 },
+          { partId: "sunset", color: "#F59E0B", delay: 400 },
+          { partId: "lawn", color: "#4ADE80", delay: 700 },
+          { partId: "school", color: "#38BDF8", delay: 1000 },
+          { partId: "tree", color: "#22C55E", delay: 1300 },
+          { partId: "rose", color: "#EC4899", delay: 1600 },
+          { partId: "mossStone", color: "#84CC16", delay: 1900 },
+        ]
+      : isSwingScene
       ? [
           { partId: "sky", color: "#BAE6FD", delay: 100 },
           { partId: "sun", color: "#FDE047", delay: 400 },
@@ -115,7 +130,7 @@ export default function ActivityAColoringCanvas({ deckId, playChime }: ActivityA
       setCelebrated(true);
       if (playChime) playChime("fanfare");
       fireConfetti(60, 80);
-    }, isSwingScene ? 2500 : 2800);
+    }, isSecretSongScene ? 2200 : isSwingScene ? 2500 : 2800);
     autoColorTimerRef.current.push(finishTimer);
   };
 
@@ -199,7 +214,93 @@ export default function ActivityAColoringCanvas({ deckId, playChime }: ActivityA
 
       {/* 🖼️ Interactive SVG Coloring Stage */}
       <div className="relative rounded-2xl bg-white border border-slate-200 shadow-inner overflow-hidden flex items-center justify-center p-1 sm:p-2 touch-manipulation select-none">
-        {isSwingScene ? (
+        {isSecretSongScene ? (
+          <svg
+            viewBox="0 0 760 380"
+            className="w-full h-auto max-h-[460px] select-none touch-manipulation"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            {/* Sky */}
+            <rect
+              x="0"
+              y="0"
+              width="760"
+              height="380"
+              rx="16"
+              fill={getPartFill("sky")}
+              onClick={() => handleColorPart("sky")}
+              className="cursor-pointer transition-colors duration-300"
+              stroke="#cbd5e1"
+              strokeWidth="1.5"
+            />
+            {/* Poster Title Banner */}
+            <rect x="175" y="14" width="410" height="32" rx="10" fill="#FFFFFF" stroke="#0f172a" strokeWidth="2" />
+            <text x="380" y="35" textAnchor="middle" className="text-[13px] font-bold fill-slate-800">
+              The Beautiful Things around Our School
+            </text>
+            {/* Golden Sunset */}
+            <g className="cursor-pointer" onClick={() => handleColorPart("sunset")}>
+              <circle cx="655" cy="95" r="36" fill={getPartFill("sunset")} stroke="#1e293b" strokeWidth="3" />
+              <text x="655" y="148" textAnchor="middle" className="text-[11px] font-bold fill-slate-700">
+                Golden Sunset
+              </text>
+            </g>
+            {/* Green School Lawn */}
+            <path
+              d="M 0 245 Q 240 215 510 245 T 760 235 L 760 380 L 0 380 Z"
+              fill={getPartFill("lawn")}
+              onClick={() => handleColorPart("lawn")}
+              className="cursor-pointer transition-colors duration-300"
+              stroke="#1e293b"
+              strokeWidth="3"
+            />
+            {/* Primary School Building */}
+            <g className="cursor-pointer" onClick={() => handleColorPart("school")}>
+              <rect x="470" y="170" width="210" height="82" rx="4" fill={getPartFill("school")} stroke="#1e293b" strokeWidth="3" />
+              <polygon points="458,172 575,130 692,172" fill="#92400E" stroke="#1e293b" strokeWidth="2.5" />
+              <rect x="556" y="206" width="38" height="46" fill="#F8FAFC" stroke="#1e293b" strokeWidth="2" />
+              <rect x="495" y="192" width="34" height="28" fill="#F8FAFC" stroke="#1e293b" strokeWidth="2" />
+              <rect x="620" y="192" width="34" height="28" fill="#F8FAFC" stroke="#1e293b" strokeWidth="2" />
+              <text x="575" y="272" textAnchor="middle" className="text-[11px] font-bold fill-slate-800">
+                Our School
+              </text>
+            </g>
+            {/* Big Shade Tree & Night Owl Branch */}
+            <g className="cursor-pointer" onClick={() => handleColorPart("tree")}>
+              <rect x="112" y="160" width="36" height="145" fill="#92400E" stroke="#1e293b" strokeWidth="3" />
+              <path
+                d="M 45 168 Q 35 110 88 92 Q 125 52 182 72 Q 235 65 250 118 Q 272 155 225 174 L 62 174 Z"
+                fill={getPartFill("tree")}
+                stroke="#1e293b"
+                strokeWidth="3"
+              />
+            </g>
+            {/* Blooming Rose Bush & Dropping Petals */}
+            <g className="cursor-pointer" onClick={() => handleColorPart("rose")}>
+              <line x1="295" y1="265" x2="295" y2="330" stroke="#15803d" strokeWidth="4" />
+              <circle cx="295" cy="252" r="24" fill={getPartFill("rose")} stroke="#1e293b" strokeWidth="2.5" />
+              <circle cx="295" cy="252" r="9" fill="#FDE047" stroke="#1e293b" strokeWidth="1.5" />
+              <ellipse cx="268" cy="306" rx="8" ry="5" fill={getPartFill("rose")} stroke="#1e293b" strokeWidth="1.5" />
+              <ellipse cx="320" cy="316" rx="8" ry="5" fill={getPartFill("rose")} stroke="#1e293b" strokeWidth="1.5" />
+              <text x="295" y="352" textAnchor="middle" className="text-[11px] font-bold fill-slate-800">
+                Rose &amp; Petals
+              </text>
+            </g>
+            {/* Moss Creeping Over the Stone */}
+            <g className="cursor-pointer" onClick={() => handleColorPart("mossStone")}>
+              <ellipse cx="435" cy="322" rx="48" ry="24" fill="#94A3B8" stroke="#1e293b" strokeWidth="2.5" />
+              <path
+                d="M 398 316 Q 422 292 455 304 Q 478 308 472 322 Q 440 318 398 316 Z"
+                fill={getPartFill("mossStone")}
+                stroke="#1e293b"
+                strokeWidth="2"
+              />
+              <text x="435" y="362" textAnchor="middle" className="text-[11px] font-bold fill-slate-800">
+                Moss on Stone
+              </text>
+            </g>
+          </svg>
+        ) : isSwingScene ? (
           <svg
             viewBox="0 0 760 380"
             className="w-full h-auto max-h-[460px] select-none touch-manipulation"
