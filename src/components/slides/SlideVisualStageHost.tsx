@@ -84,6 +84,11 @@ const DynamicScienceLabVisualStage = dynamic<DomainVisualStageProps>(
   { loading: () => <VisualStageFallback /> }
 );
 
+const DynamicClass5English2026VisualStage = dynamic<DomainVisualStageProps>(
+  () => import("./Class5English2026VisualStage"),
+  { loading: () => <VisualStageFallback /> }
+);
+
 const SaveWaterStage = dynamic<StandardVisualStageProps>(
   () => import("../SaveWaterVisualStage"),
   { loading: () => <VisualStageFallback /> }
@@ -129,56 +134,6 @@ const DECK_VISUAL_STAGE_REGISTRY: Record<string, ComponentType<StandardVisualSta
     loading: () => <VisualStageFallback />,
   }),
   "clever-crow": dynamic<StandardVisualStageProps>(() => import("../CleverCrowVisualStage"), {
-    loading: () => <VisualStageFallback />,
-  }),
-  "sima-jessica": dynamic<StandardVisualStageProps>(() => import("../SimaJessicaVisualStage"), {
-    loading: () => <VisualStageFallback />,
-  }),
-  "saikats-family": dynamic<StandardVisualStageProps>(() => import("../SaikatsFamilyVisualStage"), {
-    loading: () => <VisualStageFallback />,
-  }),
-  "food-pyramid": dynamic<StandardVisualStageProps>(() => import("../FoodPyramidVisualStage"), {
-    loading: () => <VisualStageFallback />,
-  }),
-  "doctors-advice": dynamic<StandardVisualStageProps>(() => import("../DoctorsAdviceVisualStage"), {
-    loading: () => <VisualStageFallback />,
-  }),
-  "maria-life-is-beautiful": dynamic<StandardVisualStageProps>(
-    () =>
-      import("../MariaLifeIsBeautifulVisualStage").then(
-        (m) => m.MariaLifeIsBeautifulVisualStage
-      ),
-    { loading: () => <VisualStageFallback /> }
-  ),
-  "liberation-war-museum": dynamic<StandardVisualStageProps>(
-    () =>
-      import("../LiberationWarMuseumVisualStage").then(
-        (m) => m.LiberationWarMuseumVisualStage
-      ),
-    { loading: () => <VisualStageFallback /> }
-  ),
-  "hare-and-tortoise": dynamic<StandardVisualStageProps>(
-    () =>
-      import("../HareAndTortoiseVisualStage").then(
-        (m) => m.HareAndTortoiseVisualStage
-      ),
-    { loading: () => <VisualStageFallback /> }
-  ),
-  "saint-martins-island": dynamic<StandardVisualStageProps>(
-    () =>
-      import("../SaintMartinsIslandVisualStage").then(
-        (m) => m.SaintMartinsIslandVisualStage
-      ),
-    { loading: () => <VisualStageFallback /> }
-  ),
-  "kishoreganj-district": dynamic<StandardVisualStageProps>(
-    () =>
-      import("../KishoreganjDistrictVisualStage").then(
-        (m) => m.KishoreganjDistrictVisualStage
-      ),
-    { loading: () => <VisualStageFallback /> }
-  ),
-  "raju-occupations-c5": dynamic<StandardVisualStageProps>(() => import("../RajuOccupationsC5VisualStage"), {
     loading: () => <VisualStageFallback />,
   }),
   "introducing-jerin": dynamic<StandardVisualStageProps>(() => import("../IntroducingJerinVisualStage"), {
@@ -247,6 +202,20 @@ export default function SlideVisualStageHost({
     return (
       <SpecificStage
         slideId={currentSlide.id}
+        playChime={playChime}
+        handleSpeak={handleSpeak}
+        isFullTheater={isFullTheater}
+      />
+    );
+  }
+
+  if (deckId.startsWith("c5-u")) {
+    return (
+      <DynamicClass5English2026VisualStage
+        deckId={deckId}
+        slideId={currentSlide.id}
+        currentSlide={currentSlide}
+        deck={activeDeck}
         playChime={playChime}
         handleSpeak={handleSpeak}
         isFullTheater={isFullTheater}

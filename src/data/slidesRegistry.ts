@@ -270,124 +270,64 @@ export const SLIDE_DECK_MANIFEST: SlideDeckManifestItem[] = [
     "firstSlideSubtitle": "পাঠ্যবই পৃষ্ঠা ১০১: পানিকে কেন জীবন বলা হয় এবং পানির উৎস (Orientation)"
   },
   {
-    "id": "maria-life-is-beautiful",
+    "id": "c5-u1-at-the-library",
     "grade": "Class 5 (৫ম শ্রেণি)",
     "subject": "English for Today",
-    "unit": "Unit 20: Life is Beautiful",
-    "lesson": "Lesson 1: Life is Beautiful - Maria's Inspiring Story",
-    "topic": "Life is Beautiful: Maria's Story, Braille Reading & High Dreams (pp. 78–81)",
+    "unit": "Unit 1: At the Library",
+    "lesson": "Activities 1.1–4.1: Meeting at the Library, Stress & Intonation",
+    "topic": "Public Library Dialogue (Rina, Omar & Rupa), Stressed Syllables & Voice Intonation (pp. 1–6)",
     "category": "english",
-    "thumbnailEmoji": "🌸 ✋ 💖",
-    "totalSlides": 7,
-    "firstSlideSubtitle": "বসন্তের এক মনোরম সকাল: জানালায় হাত রেখে উষ্ণতা অনুভব (Activity A)"
-  },
-  {
-    "id": "liberation-war-museum",
-    "grade": "Class 5 (৫ম শ্রেণি)",
-    "subject": "English for Today",
-    "unit": "Unit 19: The Liberation War Museum",
-    "lesson": "Lesson 1: The Liberation War Museum - A Field Trip",
-    "topic": "A Field Trip to Liberation War Museum: Galleries, Declaration & Martyrs (pp. 74–77)",
-    "category": "english",
-    "thumbnailEmoji": "🏛️ 🇧🇩 🎖️",
-    "totalSlides": 7,
-    "firstSlideSubtitle": "১৪ ডিসেম্বরের শিক্ষাসফর: মুক্তিযুদ্ধ জাদুঘরের উদ্দেশ্যে যাত্রা (Activity A)"
-  },
-  {
-    "id": "hare-and-tortoise",
-    "grade": "Class 5 (৫ম শ্রেণি)",
-    "subject": "English for Today",
-    "unit": "Unit 14: Story: The Hare and the Tortoise",
-    "lesson": "Lesson 1: Story: The Hare and the Tortoise",
-    "topic": "Story: The Hare and the Tortoise, Race & Moral Wisdom (pp. 54–57)",
-    "category": "english",
-    "thumbnailEmoji": "🐇 🐢 🏁",
-    "totalSlides": 7,
-    "firstSlideSubtitle": "বনের দুই প্রাণী: দ্রুততম খরগোশ ও ধীরগতির কচ্ছপের পরিচয় (Activity A)"
-  },
-  {
-    "id": "saint-martins-island",
-    "grade": "Class 5 (৫ম শ্রেণি)",
-    "subject": "English for Today",
-    "unit": "Unit 12: How Far is Saint Martin's?",
-    "lesson": "Lesson 1: How Far is Saint Martin's? - Coral Island",
-    "topic": "Coral Island: Saint Martin's, Marine Turtles, Corals & Sea Voyage (pp. 46–49)",
-    "category": "english",
-    "thumbnailEmoji": "🏝️ 🐢 🚢",
-    "totalSlides": 7,
-    "firstSlideSubtitle": "সেন্ট মার্টিন্স: বাংলাদেশের একমাত্র প্রবাল দ্বীপ ও বঙ্গোপসাগরের নীল জল (Activity A)"
-  },
-  {
-    "id": "kishoreganj-district",
-    "grade": "Class 5 (৫ম শ্রেণি)",
-    "subject": "English for Today",
-    "unit": "Unit 10: My Home District",
-    "lesson": "Lesson 1: My Home District - Kishoreganj",
-    "topic": "My Home District: Kishoreganj, Landmarks & Great Personalities (pp. 38–42)",
-    "category": "english",
-    "thumbnailEmoji": "🕌 🏛️ 🎨",
-    "totalSlides": 7,
-    "firstSlideSubtitle": "কিশোরগঞ্জ জেলার ভৌগোলিক অবস্থান ও নামকরণের পটভূমি (Activity A)"
-  },
-  {
-    "id": "raju-occupations-c5",
-    "grade": "Class 5 (৫ম শ্রেণি)",
-    "subject": "English for Today",
-    "unit": "Unit 9: Occupations",
-    "lesson": "Lesson 1: Occupations - Raju the Firefighter",
-    "topic": "Occupations: Raju the Firefighter, Volunteering, Training & Safety (pp. 34–37)",
-    "category": "english",
-    "thumbnailEmoji": "👨‍🚒 🚒 🎓",
+    "thumbnailEmoji": "📚 🏛️ 🎵",
     "totalSlides": 8,
-    "firstSlideSubtitle": "পেশা, নিঃস্বার্থ সমাজসেবা ও অগ্নিনিরাপত্তা সচেতনতা (Orientation & Noble Careers)"
+    "firstSlideSubtitle": "পাবলিক লাইব্রেরিতে বই পড়া ও নতুন বন্ধুর সাথে পরিচয় (পৃষ্ঠা ১)"
   },
   {
-    "id": "doctors-advice",
+    "id": "c5-u2-our-school-garden",
     "grade": "Class 5 (৫ম শ্রেণি)",
     "subject": "English for Today",
-    "unit": "Unit 8: Write to Me Soon!",
-    "lesson": "Lesson 1: Doctor's Advice for Sima",
-    "topic": "Doctor's Advice for Sima: Illness, Rest, Fluids & Hygiene (pp. 30–33)",
+    "unit": "Unit 2: Our School Garden",
+    "lesson": "Activities 1.1–4.4: School Garden, Common & Collective Nouns",
+    "topic": "Taking Care of Our School Garden, Word Categories, Common & Collective Nouns (pp. 7–11)",
     "category": "english",
-    "thumbnailEmoji": "🩺 🤒 🧻",
+    "thumbnailEmoji": "🌻 🦋 🧑‍🌾",
     "totalSlides": 8,
-    "firstSlideSubtitle": "সীমার অসুস্থতা, ফ্লুর লক্ষণ ও সুস্থ হয়ে ওঠার স্বাস্থ্যবিধি (Orientation & Health Care)"
+    "firstSlideSubtitle": "খেলার মাঠের সামনে আমাদের সুন্দর স্কুল বাগান (পৃষ্ঠা ৭)"
   },
   {
-    "id": "food-pyramid",
+    "id": "c5-u3-be-quiet-please",
     "grade": "Class 5 (৫ম শ্রেণি)",
     "subject": "English for Today",
-    "unit": "Unit 6: Eat Healthy",
-    "lesson": "Lesson 1: Eat Healthy - The Food Pyramid",
-    "topic": "Eat Healthy: The Food Pyramid, 4 Food Tiers & Balanced Diet (pp. 22–25)",
+    "unit": "Unit 3: Be Quiet, Please",
+    "lesson": "Activities 1.1–4.1: Playing Quietly, Antonyms & Imperative Sentences",
+    "topic": "Erhan & Rayan Dialogue, Opposite Words (Antonyms) & Imperative Sentences (pp. 12–15)",
     "category": "english",
-    "thumbnailEmoji": "🔺 🥗 🍎",
+    "thumbnailEmoji": "🤫 🎯 💬",
     "totalSlides": 8,
-    "firstSlideSubtitle": "খাদ্য পিরামিড ও সুষম খাদ্যের প্রাথমিক ধারণা (Orientation & Food Groups)"
+    "firstSlideSubtitle": "ছোট বোন ঘুমানোর সময় নিচু স্বরে কথা বলা ও শিষ্টাচার (পৃষ্ঠা ১২)"
   },
   {
-    "id": "saikats-family",
+    "id": "c5-u4-my-home-district",
     "grade": "Class 5 (৫ম শ্রেণি)",
     "subject": "English for Today",
-    "unit": "Unit 3: Saikat's Family",
-    "lesson": "Lesson 1: Saikat's Family - Life in Bogura",
-    "topic": "Saikat's Family: Life in Bogura, Constructive Hobbies & Improving English (pp. 10–13)",
+    "unit": "Unit 4: My Home District",
+    "lesson": "Activities 1.1–4.1: Fatiha's Kishoreganj, Capital Letters & Articles",
+    "topic": "Fatiha & Grandfather on Kishoreganj, Landmarks, Writers, Capitalization & Articles a/an/the (pp. 16–23)",
     "category": "english",
-    "thumbnailEmoji": "👨‍👩‍👦 📺 📚",
-    "totalSlides": 8,
-    "firstSlideSubtitle": "বগুড়ার একটি সুখী পরিবার, পেশা ও অবসরের সৃজনশীল শখ (Orientation & Family Intro)"
+    "thumbnailEmoji": "🗺️ 🕌 🪶",
+    "totalSlides": 9,
+    "firstSlideSubtitle": "বাংলাদেশের মানচিত্রে নিজ জেলা ও পার্শ্ববর্তী জেলা চেনা (পৃষ্ঠা ১৬)"
   },
   {
-    "id": "sima-jessica",
+    "id": "c5-u5-student-council",
     "grade": "Class 5 (৫ম শ্রেণি)",
     "subject": "English for Today",
-    "unit": "Unit 1: Hello!",
-    "lesson": "Lesson 1: Hello! - Sima and Jessica at Railway Station",
-    "topic": "Sima and Jessica at Railway Station: Introductions & Travel Courtesies (pp. 2–5)",
+    "unit": "Unit 5: Student Council",
+    "lesson": "Activities 1.1–5.3: Election Dialogue, Simple Future Tense & Formal Applications",
+    "topic": "Student Council Election (Upala & Sadia), Simple Future Tense ('will') & Headteacher Applications (pp. 24–29)",
     "category": "english",
-    "thumbnailEmoji": "🚂 🇬🇧 🇧🇩",
-    "totalSlides": 8,
-    "firstSlideSubtitle": "রেলওয়ে স্টেশনে কুশল বিনিময় ও নতুন বন্ধুত্বের সূচনা (Orientation & Greetings)"
+    "thumbnailEmoji": "🗳️ 🎤 ✉️",
+    "totalSlides": 9,
+    "firstSlideSubtitle": "বিদ্যালয়ে স্টুডেন্ট কাউন্সিল নির্বাচন ও নেতৃত্বের অনুশীলন (পৃষ্ঠা ২৪)"
   },
   {
     "id": "clever-crow",
@@ -707,7 +647,20 @@ export const SLIDE_DECK_MANIFEST_BY_ID: Record<string, SlideDeckManifestItem> = 
   SLIDE_DECK_MANIFEST.map((item) => [item.id, item])
 );
 
-type DeckChunkGroup = "early" | "bm35" | "sci35" | "c3u1" | "c3u7" | "c3a" | "c3b" | "c4" | "c5";
+export const LEGACY_SLIDE_DECK_REDIRECTS: Record<string, string> = {
+  "sima-jessica": "c5-u1-at-the-library",
+  "saikats-family": "c5-u3-be-quiet-please",
+  "food-pyramid": "c5-u2-our-school-garden",
+  "doctors-advice": "c5-u3-be-quiet-please",
+  "raju-occupations-c5": "raju-firefighter-c4",
+  "kishoreganj-district": "c5-u4-my-home-district",
+  "saint-martins-island": "c5-u4-my-home-district",
+  "hare-and-tortoise": "c5-u1-at-the-library",
+  "liberation-war-museum": "c5-u4-my-home-district",
+  "maria-life-is-beautiful": "c5-u5-student-council",
+};
+
+type DeckChunkGroup = "early" | "bm35" | "sci35" | "c3u1" | "c3u7" | "c3a" | "c3b" | "c4" | "c5u1_10";
 
 const DECK_TO_CHUNK: Record<string, DeckChunkGroup> = {
   "pp-bangla-swarabarna": "early",
@@ -732,16 +685,11 @@ const DECK_TO_CHUNK: Record<string, DeckChunkGroup> = {
   "introducing-someone": "c3u1",
   "numbers-11-20-words": "c3u1",
   "uses-of-water": "c3u7",
-  "maria-life-is-beautiful": "c5",
-  "liberation-war-museum": "c5",
-  "hare-and-tortoise": "c5",
-  "saint-martins-island": "c5",
-  "kishoreganj-district": "c5",
-  "raju-occupations-c5": "c5",
-  "doctors-advice": "c5",
-  "food-pyramid": "c5",
-  "saikats-family": "c5",
-  "sima-jessica": "c5",
+  "c5-u1-at-the-library": "c5u1_10",
+  "c5-u2-our-school-garden": "c5u1_10",
+  "c5-u3-be-quiet-please": "c5u1_10",
+  "c5-u4-my-home-district": "c5u1_10",
+  "c5-u5-student-council": "c5u1_10",
   "clever-crow": "c4",
   "lion-and-mouse": "c4",
   "reshma-worker": "c4",
@@ -806,8 +754,8 @@ function fetchChunkGroup(group: DeckChunkGroup): Promise<Record<string, SlideDec
     case "c4":
       loaderPromise = import("./slidesClass4").then((m) => m.CLASS4_DECKS);
       break;
-    case "c5":
-      loaderPromise = import("./slidesClass5").then((m) => m.CLASS5_DECKS);
+    case "c5u1_10":
+      loaderPromise = import("./slidesClass5Unit1to10").then((m) => m.CLASS5_UNIT1_TO_10_DECKS);
       break;
   }
 
@@ -822,28 +770,38 @@ function fetchChunkGroup(group: DeckChunkGroup): Promise<Record<string, SlideDec
   return wrapped;
 }
 
+export function resolveSlideDeckId(deckId: string | null | undefined): string | null {
+  if (!deckId) return null;
+  if (SLIDE_DECK_MANIFEST_BY_ID[deckId]) return deckId;
+  const redirected = LEGACY_SLIDE_DECK_REDIRECTS[deckId];
+  return redirected && SLIDE_DECK_MANIFEST_BY_ID[redirected] ? redirected : null;
+}
+
 export function isValidSlideDeckId(deckId: string | null | undefined): deckId is string {
-  return Boolean(deckId && SLIDE_DECK_MANIFEST_BY_ID[deckId]);
+  return Boolean(resolveSlideDeckId(deckId));
 }
 
 export function getCachedSlideDeck(deckId: string): SlideDeck | undefined {
-  return deckCache.get(deckId);
+  const resolved = resolveSlideDeckId(deckId) ?? deckId;
+  return deckCache.get(resolved);
 }
 
 export async function loadSlideDeck(deckId: string): Promise<SlideDeck> {
-  const cached = deckCache.get(deckId);
+  const resolved = resolveSlideDeckId(deckId) ?? deckId;
+  const cached = deckCache.get(resolved);
   if (cached) return cached;
 
-  const group = DECK_TO_CHUNK[deckId];
+  const group = DECK_TO_CHUNK[resolved];
   if (!group) return DEFAULT_SLIDE_DECK;
 
   const decks = await fetchChunkGroup(group);
-  return decks[deckId] || DEFAULT_SLIDE_DECK;
+  return decks[resolved] || DEFAULT_SLIDE_DECK;
 }
 
 export function preloadSlideDeck(deckId: string): void {
-  if (deckCache.has(deckId)) return;
-  const group = DECK_TO_CHUNK[deckId];
+  const resolved = resolveSlideDeckId(deckId) ?? deckId;
+  if (deckCache.has(resolved)) return;
+  const group = DECK_TO_CHUNK[resolved];
   if (group) {
     void fetchChunkGroup(group);
   }
