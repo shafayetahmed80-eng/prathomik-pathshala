@@ -38,8 +38,8 @@ import {
   DEFAULT_SLIDE_DECK_ID,
   SLIDE_DECK_MANIFEST_BY_ID,
   getCachedSlideDeck,
-  isValidSlideDeckId,
   loadSlideDeck,
+  resolveSlideDeckId,
 } from "@/data/slidesRegistry";
 import { WORD_BANGLA_MAP } from "@/data/slideWordDictionary";
 import { isMobileBrowser, safeSpeak, stopSpeech, unlockMobileAudio } from "@/utils/mobileSpeech";
@@ -581,18 +581,16 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
       if (raw) saved = JSON.parse(raw);
     } catch {}
 
-    const resolvedDeckId = isValidSlideDeckId(urlDeck)
-      ? urlDeck
-      : isValidSlideDeckId(saved?.deckId)
-        ? saved.deckId
-        : DEFAULT_SLIDE_DECK_ID;
+    const mappedUrlDeck = resolveSlideDeckId(urlDeck);
+    const mappedSavedDeck = resolveSlideDeckId(saved?.deckId);
+    const resolvedDeckId = mappedUrlDeck ?? mappedSavedDeck ?? DEFAULT_SLIDE_DECK_ID;
 
     const manifestTotalSlides =
       SLIDE_DECK_MANIFEST_BY_ID[resolvedDeckId]?.totalSlides ?? DEFAULT_SLIDE_DECK.slides.length;
     const maxIdx = Math.max(0, manifestTotalSlides - 1);
 
     let resolvedSlideIdx = 0;
-    if (isValidSlideDeckId(urlDeck)) {
+    if (mappedUrlDeck) {
       if (Number.isFinite(urlSlideRaw) && urlSlideRaw >= 1) {
         resolvedSlideIdx = Math.min(urlSlideRaw - 1, maxIdx);
       }
