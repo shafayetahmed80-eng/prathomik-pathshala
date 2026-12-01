@@ -1,48 +1,25 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { 
-  ChevronLeft, 
-  ChevronRight, 
-  Maximize2, 
-  Minimize2, 
-  Volume2, 
-  Download, 
-  Printer, 
-  Clock, 
-  GraduationCap, 
-  Sparkles, 
-  CheckCircle2, 
-  HelpCircle,
-  Info,
+import dynamic from "next/dynamic";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Maximize2,
+  Minimize2,
+  Volume2,
+  Download,
+  Clock,
+  GraduationCap,
+  Sparkles,
+  Music,
   PenTool,
   RotateCcw,
   Play,
   Pause,
-  Trash2,
   FileText,
-  Award,
   X,
-  Music,
-  Sun,
-  Snowflake,
-  Layers,
-  Smile,
-  Undo2,
-  Redo2,
-  Eraser,
-  Highlighter,
-  Zap,
-  Circle,
-  Square,
-  ArrowRight,
-  Camera,
-  GripVertical,
-  ChevronUp,
   ChevronDown,
-  Flashlight,
-  Stamp,
-  Heart,
   Mic,
   Puzzle,
   Trophy,
@@ -50,60 +27,51 @@ import {
   EyeOff,
   Languages,
   Wind,
-  ThumbsUp,
-  ThumbsDown,
-  RefreshCw,
   BookOpen,
   LayoutList,
   Columns2,
   Image as ImageIcon,
-  Search
 } from "lucide-react";
-import confetti from "canvas-confetti";
-import { SLIDE_DECKS, PILOT_SLIDE_DECK, SlideItem, SyllableWord, SortingItem, PunctuationChallenge, SlideDeck } from "@/data/slidesData";
+import type { SlideDeck, SlideItem, SyllableWord } from "@/data/slidesTypes";
+import {
+  DEFAULT_SLIDE_DECK,
+  DEFAULT_SLIDE_DECK_ID,
+  SLIDE_DECK_MANIFEST_BY_ID,
+  getCachedSlideDeck,
+  isValidSlideDeckId,
+  loadSlideDeck,
+} from "@/data/slidesRegistry";
+import { WORD_BANGLA_MAP } from "@/data/slideWordDictionary";
 import { isMobileBrowser, safeSpeak, stopSpeech, unlockMobileAudio } from "@/utils/mobileSpeech";
 import { Button, IconButton, SegmentedControl, AudioButton } from "@/components/ui";
 import { toBnDigits } from "@/utils/bnDigits";
 import SlideInteractiveActivities from "./SlideInteractiveActivities";
-import ActivityAColoringCanvas from "./ActivityAColoringCanvas";
-import StoryVisualStage from "./StoryVisualStage";
-import GenericLessonVisualStage from "./GenericLessonVisualStage";
-import KiteCraftingVisualStage from "./KiteCraftingVisualStage";
-import IntroducingJerinVisualStage from "./IntroducingJerinVisualStage";
-import SabihasFamilyVisualStage from "./SabihasFamilyVisualStage";
-import SunilRahatFriendshipVisualStage from "./SunilRahatFriendshipVisualStage";
-import PorshisSchoolVisualStage from "./PorshisSchoolVisualStage";
-import NusairCleanlinessVisualStage from "./NusairCleanlinessVisualStage";
-import WaterPollutionVisualStage from "./WaterPollutionVisualStage";
-import OsmansVillageLifeVisualStage from "./OsmansVillageLifeVisualStage";
-import FazleAnitaBreakfastVisualStage from "./FazleAnitaBreakfastVisualStage";
-import CalendarMonthsVisualStage from "./CalendarMonthsVisualStage";
-import SchoolLibraryCardVisualStage from "./SchoolLibraryCardVisualStage";
-import MitasDayVisualStage from "./MitasDayVisualStage";
-import SagarFamilyVisualStage from "./SagarFamilyVisualStage";
-import SagarsWeekVisualStage from "./SagarsWeekVisualStage";
-import StationeryShopVisualStage from "./StationeryShopVisualStage";
-import TrafficSafetyVisualStage from "./TrafficSafetyVisualStage";
-import RajuFirefighterVisualStage from "./RajuFirefighterVisualStage";
-import SreemangalTeaVisualStage from "./SreemangalTeaVisualStage";
-import ReshmaGarmentsWorkerVisualStage from "./ReshmaGarmentsWorkerVisualStage";
-import LionAndMouseVisualStage from "./LionAndMouseVisualStage";
-import CleverCrowVisualStage from "./CleverCrowVisualStage";
-import SimaJessicaVisualStage from "./SimaJessicaVisualStage";
-import SaikatsFamilyVisualStage from "./SaikatsFamilyVisualStage";
-import FoodPyramidVisualStage from "./FoodPyramidVisualStage";
-import DoctorsAdviceVisualStage from "./DoctorsAdviceVisualStage";
-import RajuOccupationsC5VisualStage from "./RajuOccupationsC5VisualStage";
-import { KishoreganjDistrictVisualStage } from "./KishoreganjDistrictVisualStage";
-import { SaintMartinsIslandVisualStage } from "./SaintMartinsIslandVisualStage";
-import { HareAndTortoiseVisualStage } from "./HareAndTortoiseVisualStage";
-import { LiberationWarMuseumVisualStage } from "./LiberationWarMuseumVisualStage";
-import { MariaLifeIsBeautifulVisualStage } from "./MariaLifeIsBeautifulVisualStage";
-import OyshisCityLifeVisualStage from "./OyshisCityLifeVisualStage";
-import HandwashingVisualStage from "./HandwashingVisualStage";
-import InclusiveEducationVisualStage from "./InclusiveEducationVisualStage";
-import SaveWaterVisualStage from "./SaveWaterVisualStage";
-import HillFestivalVisualStage from "./HillFestivalVisualStage";
+import SlideVisualStageHost, { DynamicActivityColoringCanvas } from "./slides/SlideVisualStageHost";
+import {
+  SlideSentencePuzzleModal,
+  SlideSyllableInspectorModal,
+  SlideTeacherGuideDrawer,
+  SlideTeamScoreboard,
+} from "./slides/SlideDialogs";
+
+const DynamicSlideSmartMarkerOverlay = dynamic(
+  () => import("./slides/SlideSmartMarkerOverlay"),
+  { ssr: false }
+);
+
+const DynamicSlideWorksheetModal = dynamic(
+  () => import("./slides/SlideWorksheetModal"),
+  { ssr: false }
+);
+
+const DynamicSlideLessonSelectorModal = dynamic(
+  () => import("./slides/SlideLessonSelectorModal"),
+  { ssr: false }
+);
+
+const fireConfetti = (opts: Record<string, unknown>) => {
+  void import("canvas-confetti").then((m) => m.default(opts));
+};
 
 export default function MultimediaSlideDeck() {
   const [selectedDeckId, setSelectedDeckId] = useState<string>("introducing-jerin");
@@ -140,39 +108,10 @@ export default function MultimediaSlideDeck() {
   // Active word in Syllable Phonics Inspector modal
   const [inspectedWord, setInspectedWord] = useState<SyllableWord | null>(null);
 
-  // Teacher Smart Marker / Annotation Suite (Full Phase 1 & Phase 2 Suite)
+  // Teacher Smart Marker / Annotation Suite (Lazy-loaded overlay)
   const [isPenActive, setIsPenActive] = useState<boolean>(false);
-  const [markerTool, setMarkerTool] = useState<"pen" | "highlighter" | "laser" | "eraser" | "shape" | "stamp" | "spotlight">("pen");
-  const [shapeType, setShapeType] = useState<"circle" | "arrow" | "box">("circle");
-  const [selectedStamp, setSelectedStamp] = useState<string>("⭐");
-  const [penColor, setPenColor] = useState<string>("#ef4444"); // Red, Amber, Emerald, Sky, Purple, Dark
-  const [brushSize, setBrushSize] = useState<"fine" | "medium" | "bold">("medium");
-  const [canUndo, setCanUndo] = useState<boolean>(false);
-  const [canRedo, setCanRedo] = useState<boolean>(false);
-  const [markerPopover, setMarkerPopover] = useState<"color" | "shape" | "stamp" | null>(null);
-
-  // Draggable & Minimizable Floating Toolbar States
-  const [isToolbarMinimized, setIsToolbarMinimized] = useState<boolean>(false);
-  const [toolbarPos, setToolbarPos] = useState<{ x: number; y: number } | null>(null);
-  const isDraggingToolbarRef = useRef<boolean>(false);
-  const dragStartOffsetRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
-
-  const penCanvasRef = useRef<HTMLCanvasElement | null>(null);
-  const laserCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const [hasOpenedMarker, setHasOpenedMarker] = useState<boolean>(false);
   const [isDrawing, setIsDrawing] = useState<boolean>(false);
-  const shapeStartCoordsRef = useRef<{ x: number; y: number } | null>(null);
-
-  // Undo / Redo Stacks
-  const undoStackRef = useRef<ImageData[]>([]);
-  const redoStackRef = useRef<ImageData[]>([]);
-
-  // Slide-wise drawing persistence
-  const slideDrawingsRef = useRef<{ [slideIndex: number]: ImageData }>({});
-  const prevSlideIndexRef = useRef<number>(currentSlideIndex);
-
-  // Magic Laser Pointer Trail with Auto-Fade RAF loop
-  const laserTrailRef = useRef<Array<{ x: number; y: number; time: number }>>([]);
-  const laserRafIdRef = useRef<number | null>(null);
 
   // Classroom Countdown Timer
   const [timerSeconds, setTimerSeconds] = useState<number>(180); // 3 minutes default
@@ -246,10 +185,44 @@ export default function MultimediaSlideDeck() {
   // Snowflake Canvas ref for winter scene
   const snowCanvasRef = useRef<HTMLCanvasElement | null>(null);
 
-  const activeDeck: SlideDeck = SLIDE_DECKS[selectedDeckId] || PILOT_SLIDE_DECK;
+  const [loadedDeck, setLoadedDeck] = useState<SlideDeck>(DEFAULT_SLIDE_DECK);
+  const [isDeckLoading, setIsDeckLoading] = useState<boolean>(false);
+  const deckLoadSeqRef = useRef<number>(0);
+
+  const activeDeck: SlideDeck = loadedDeck;
+  const activeHeaderMeta = SLIDE_DECK_MANIFEST_BY_ID[selectedDeckId] || activeDeck;
   const currentSlide: SlideItem = activeDeck.slides[currentSlideIndex] || activeDeck.slides[0];
   const totalSlides = activeDeck.slides.length;
   const slideStateKey = `${activeDeck.id}::${currentSlideIndex}`;
+
+  const selectAndLoadDeck = (deckId: string, targetSlideIdx = 0) => {
+    const cached = getCachedSlideDeck(deckId);
+    if (cached) {
+      const clampedIdx = Math.min(Math.max(0, targetSlideIdx), Math.max(0, cached.slides.length - 1));
+      setLoadedDeck(cached);
+      setSelectedDeckId(cached.id);
+      setCurrentSlideIndex(clampedIdx);
+      setIsDeckLoading(false);
+      return;
+    }
+
+    const seq = ++deckLoadSeqRef.current;
+    setSelectedDeckId(deckId);
+    setIsDeckLoading(true);
+    void loadSlideDeck(deckId)
+      .then((deck) => {
+        if (deckLoadSeqRef.current !== seq) return;
+        const clampedIdx = Math.min(Math.max(0, targetSlideIdx), Math.max(0, deck.slides.length - 1));
+        setLoadedDeck(deck);
+        setSelectedDeckId(deck.id);
+        setCurrentSlideIndex(clampedIdx);
+        setIsDeckLoading(false);
+      })
+      .catch(() => {
+        if (deckLoadSeqRef.current !== seq) return;
+        setIsDeckLoading(false);
+      });
+  };
 
   const roleplayMode = roleplayState.key === slideStateKey ? roleplayState.mode : "none";
   const setRoleplayMode = (mode: string) => setRoleplayState({ key: slideStateKey, mode });
@@ -588,18 +561,18 @@ export default function MultimediaSlideDeck() {
       if (raw) saved = JSON.parse(raw);
     } catch {}
 
-    const resolvedDeckId =
-      urlDeck && SLIDE_DECKS[urlDeck]
-        ? urlDeck
-        : saved?.deckId && SLIDE_DECKS[saved.deckId]
-          ? saved.deckId
-          : "introducing-jerin";
+    const resolvedDeckId = isValidSlideDeckId(urlDeck)
+      ? urlDeck
+      : isValidSlideDeckId(saved?.deckId)
+        ? saved.deckId
+        : DEFAULT_SLIDE_DECK_ID;
 
-    const targetDeck = SLIDE_DECKS[resolvedDeckId] || PILOT_SLIDE_DECK;
-    const maxIdx = Math.max(0, targetDeck.slides.length - 1);
+    const manifestTotalSlides =
+      SLIDE_DECK_MANIFEST_BY_ID[resolvedDeckId]?.totalSlides ?? DEFAULT_SLIDE_DECK.slides.length;
+    const maxIdx = Math.max(0, manifestTotalSlides - 1);
 
     let resolvedSlideIdx = 0;
-    if (urlDeck && SLIDE_DECKS[urlDeck]) {
+    if (isValidSlideDeckId(urlDeck)) {
       if (Number.isFinite(urlSlideRaw) && urlSlideRaw >= 1) {
         resolvedSlideIdx = Math.min(urlSlideRaw - 1, maxIdx);
       }
@@ -610,8 +583,6 @@ export default function MultimediaSlideDeck() {
     }
 
     queueMicrotask(() => {
-      setSelectedDeckId(resolvedDeckId);
-      setCurrentSlideIndex(resolvedSlideIdx);
       if (saved?.accentMode === "bd" || saved?.accentMode === "intl") {
         setAccentMode(saved.accentMode);
       }
@@ -636,13 +607,46 @@ export default function MultimediaSlideDeck() {
       if (typeof saved?.teamGolapScore === "number" && saved.teamGolapScore >= 0) {
         setTeamGolapScore(saved.teamGolapScore);
       }
-      hasHydratedSlidePrefsRef.current = true;
+
+      const cached = getCachedSlideDeck(resolvedDeckId);
+      if (cached) {
+        setLoadedDeck(cached);
+        setSelectedDeckId(cached.id);
+        setCurrentSlideIndex(Math.min(resolvedSlideIdx, Math.max(0, cached.slides.length - 1)));
+        setIsDeckLoading(false);
+        hasHydratedSlidePrefsRef.current = true;
+      } else {
+        const seq = ++deckLoadSeqRef.current;
+        setSelectedDeckId(resolvedDeckId);
+        setIsDeckLoading(true);
+        void loadSlideDeck(resolvedDeckId)
+          .then((deck) => {
+            if (deckLoadSeqRef.current !== seq) return;
+            setLoadedDeck(deck);
+            setSelectedDeckId(deck.id);
+            setCurrentSlideIndex(Math.min(resolvedSlideIdx, Math.max(0, deck.slides.length - 1)));
+            setIsDeckLoading(false);
+            hasHydratedSlidePrefsRef.current = true;
+          })
+          .catch(() => {
+            if (deckLoadSeqRef.current !== seq) return;
+            setIsDeckLoading(false);
+            hasHydratedSlidePrefsRef.current = true;
+          });
+      }
     });
   }, []);
 
   // Persist active deck/slide to URL query params (?deck=&slide=) & localStorage
   useEffect(() => {
-    if (typeof window === "undefined" || !hasHydratedSlidePrefsRef.current) return;
+    if (
+      typeof window === "undefined" ||
+      !hasHydratedSlidePrefsRef.current ||
+      isDeckLoading ||
+      activeDeck.id !== selectedDeckId
+    ) {
+      return;
+    }
 
     try {
       window.localStorage.setItem(
@@ -673,6 +677,8 @@ export default function MultimediaSlideDeck() {
     } catch {}
   }, [
     activeDeck.id,
+    selectedDeckId,
+    isDeckLoading,
     currentSlideIndex,
     accentMode,
     speechSpeed,
@@ -1190,754 +1196,6 @@ export default function MultimediaSlideDeck() {
     isTeacherNotesExpanded,
   ]);
 
-  // Smart Marker Size Presets (Phase 1)
-  const getPenWidth = (size: "fine" | "medium" | "bold") => {
-    switch (size) {
-      case "fine": return 2.5;
-      case "medium": return 5;
-      case "bold": return 10;
-    }
-  };
-
-  const getHighlighterWidth = (size: "fine" | "medium" | "bold") => {
-    switch (size) {
-      case "fine": return 14;
-      case "medium": return 24;
-      case "bold": return 38;
-    }
-  };
-
-  const getEraserWidth = (size: "fine" | "medium" | "bold") => {
-    switch (size) {
-      case "fine": return 16;
-      case "medium": return 28;
-      case "bold": return 44;
-    }
-  };
-
-  // Synchronize drawing & laser canvas resolution with exact display pixels
-  useEffect(() => {
-    if (!isPenActive) return;
-    const canvas = penCanvasRef.current;
-    const laserCanvas = laserCanvasRef.current;
-    if (!canvas) return;
-
-    const syncCanvasSize = () => {
-      const rect = canvas.getBoundingClientRect();
-      if (rect.width > 0 && rect.height > 0) {
-        const dpr = window.devicePixelRatio || 1;
-        const targetW = Math.round(rect.width * dpr);
-        const targetH = Math.round(rect.height * dpr);
-
-        const oldW = canvas.width;
-        const oldH = canvas.height;
-        let offscreen: HTMLCanvasElement | null = null;
-        if (oldW > 0 && oldH > 0) {
-          offscreen = document.createElement("canvas");
-          offscreen.width = oldW;
-          offscreen.height = oldH;
-          const offCtx = offscreen.getContext("2d");
-          if (offCtx) {
-            offCtx.drawImage(canvas, 0, 0);
-          }
-        }
-
-        canvas.width = targetW;
-        canvas.height = targetH;
-        const ctx = canvas.getContext("2d");
-        if (ctx) {
-          ctx.scale(dpr, dpr);
-          if (offscreen && oldW > 0 && oldH > 0) {
-            ctx.drawImage(offscreen, 0, 0, rect.width, rect.height);
-          } else if (slideDrawingsRef.current[currentSlideIndex]) {
-            try {
-              ctx.putImageData(slideDrawingsRef.current[currentSlideIndex], 0, 0);
-            } catch {}
-          }
-        }
-
-        if (laserCanvas) {
-          laserCanvas.width = targetW;
-          laserCanvas.height = targetH;
-          const laserCtx = laserCanvas.getContext("2d");
-          if (laserCtx) {
-            laserCtx.scale(dpr, dpr);
-          }
-        }
-      }
-    };
-
-    const timer = setTimeout(syncCanvasSize, 50);
-    window.addEventListener("resize", syncCanvasSize);
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener("resize", syncCanvasSize);
-    };
-  }, [isPenActive, isFullscreen, currentSlideIndex]);
-
-  // Slide-wise drawing persistence (remembers each slide's annotations)
-  useEffect(() => {
-    const canvas = penCanvasRef.current;
-    if (!canvas) {
-      prevSlideIndexRef.current = currentSlideIndex;
-      return;
-    }
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    // Save drawing of previous slide
-    try {
-      slideDrawingsRef.current[prevSlideIndexRef.current] = ctx.getImageData(0, 0, canvas.width, canvas.height);
-    } catch {}
-
-    // Clear canvas
-    ctx.save();
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.restore();
-
-    // If active slide has saved notes, restore them
-    if (slideDrawingsRef.current[currentSlideIndex]) {
-      try {
-        ctx.putImageData(slideDrawingsRef.current[currentSlideIndex], 0, 0);
-      } catch {}
-    }
-
-    // Reset undo/redo stacks for the new slide
-    undoStackRef.current = [];
-    redoStackRef.current = [];
-    setCanUndo(false);
-    setCanRedo(false);
-
-    // Clear laser points and canvas
-    if (laserCanvasRef.current) {
-      const laserCtx = laserCanvasRef.current.getContext("2d");
-      if (laserCtx) {
-        laserCtx.save();
-        laserCtx.setTransform(1, 0, 0, 1, 0, 0);
-        laserCtx.clearRect(0, 0, laserCanvasRef.current.width, laserCanvasRef.current.height);
-        laserCtx.restore();
-      }
-    }
-    laserTrailRef.current = [];
-
-    prevSlideIndexRef.current = currentSlideIndex;
-  }, [currentSlideIndex]);
-
-  // Magic Laser Auto-Fade Animation Loop using requestAnimationFrame
-  const startLaserLoop = () => {
-    if (laserRafIdRef.current !== null) return;
-
-    const renderLaser = () => {
-      const laserCanvas = laserCanvasRef.current;
-      if (!laserCanvas) {
-        laserRafIdRef.current = null;
-        return;
-      }
-      const ctx = laserCanvas.getContext("2d");
-      if (!ctx) {
-        laserRafIdRef.current = null;
-        return;
-      }
-
-      const now = performance.now();
-      // Auto-fade trail: remove points older than 650ms
-      laserTrailRef.current = laserTrailRef.current.filter((p) => now - p.time < 650);
-
-      // Clear laser canvas
-      ctx.save();
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.clearRect(0, 0, laserCanvas.width, laserCanvas.height);
-      ctx.restore();
-
-      if (laserTrailRef.current.length > 0) {
-        const points = laserTrailRef.current;
-
-        // Draw glowing neon trail
-        for (let i = 0; i < points.length - 1; i++) {
-          const p1 = points[i];
-          const p2 = points[i + 1];
-          const age = now - p2.time;
-          const ratio = Math.max(0, 1 - age / 650);
-
-          ctx.beginPath();
-          ctx.moveTo(p1.x, p1.y);
-          ctx.lineTo(p2.x, p2.y);
-          ctx.strokeStyle = `rgba(239, 68, 68, ${ratio * 0.9})`;
-          ctx.lineWidth = 3 + ratio * 5;
-          ctx.lineCap = "round";
-          ctx.lineJoin = "round";
-          ctx.shadowBlur = 12 * ratio;
-          ctx.shadowColor = "#ef4444";
-          ctx.stroke();
-        }
-
-        // Draw glowing laser head at the latest point
-        const head = points[points.length - 1];
-        ctx.shadowBlur = 16;
-        ctx.shadowColor = "#ef4444";
-
-        // Outer halo
-        ctx.beginPath();
-        ctx.arc(head.x, head.y, 10, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(239, 68, 68, 0.35)";
-        ctx.fill();
-
-        // Core laser dot
-        ctx.beginPath();
-        ctx.arc(head.x, head.y, 5, 0, Math.PI * 2);
-        ctx.fillStyle = "#ef4444";
-        ctx.fill();
-
-        // White-hot center
-        ctx.beginPath();
-        ctx.arc(head.x, head.y, 2, 0, Math.PI * 2);
-        ctx.fillStyle = "#ffffff";
-        ctx.fill();
-
-        ctx.shadowBlur = 0;
-
-        laserRafIdRef.current = requestAnimationFrame(renderLaser);
-      } else {
-        laserRafIdRef.current = null;
-      }
-    };
-
-    laserRafIdRef.current = requestAnimationFrame(renderLaser);
-  };
-
-  // Clear spotlight or preview overlay when switching away from spotlight
-  useEffect(() => {
-    if (markerTool !== "spotlight" && laserCanvasRef.current) {
-      const ctx = laserCanvasRef.current.getContext("2d");
-      if (ctx) {
-        ctx.save();
-        ctx.setTransform(1, 0, 0, 1, 0, 0);
-        ctx.clearRect(0, 0, laserCanvasRef.current.width, laserCanvasRef.current.height);
-        ctx.restore();
-      }
-    }
-  }, [markerTool]);
-
-  // Helper to accurately map screen coordinates 1:1 with canvas display pixels
-  const getCanvasCoords = (clientX: number, clientY: number) => {
-    const canvas = penCanvasRef.current;
-    if (!canvas) return { x: 0, y: 0 };
-    const rect = canvas.getBoundingClientRect();
-    return {
-      x: clientX - rect.left,
-      y: clientY - rect.top,
-    };
-  };
-
-  // Helper to draw geometric shapes (Circle, Arrow, Box)
-  const renderShapePath = (
-    ctx: CanvasRenderingContext2D,
-    type: "circle" | "arrow" | "box",
-    startX: number,
-    startY: number,
-    endX: number,
-    endY: number,
-    color: string,
-    width: number
-  ) => {
-    ctx.save();
-    ctx.strokeStyle = color;
-    ctx.lineWidth = width;
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
-
-    if (type === "circle") {
-      const radiusX = Math.abs(endX - startX) / 2;
-      const radiusY = Math.abs(endY - startY) / 2;
-      const centerX = Math.min(startX, endX) + radiusX;
-      const centerY = Math.min(startY, endY) + radiusY;
-      ctx.beginPath();
-      ctx.ellipse(centerX, centerY, Math.max(1, radiusX), Math.max(1, radiusY), 0, 0, Math.PI * 2);
-      ctx.stroke();
-    } else if (type === "box") {
-      const left = Math.min(startX, endX);
-      const top = Math.min(startY, endY);
-      const w = Math.abs(endX - startX);
-      const h = Math.abs(endY - startY);
-      ctx.beginPath();
-      if (typeof ctx.roundRect === "function") {
-        ctx.roundRect(left, top, w, h, 8);
-      } else {
-        ctx.rect(left, top, w, h);
-      }
-      ctx.stroke();
-    } else if (type === "arrow") {
-      const angle = Math.atan2(endY - startY, endX - startX);
-      const headLen = Math.max(14, width * 2.8);
-
-      // Main line
-      ctx.beginPath();
-      ctx.moveTo(startX, startY);
-      ctx.lineTo(endX, endY);
-      ctx.stroke();
-
-      // Directional arrow head
-      ctx.beginPath();
-      ctx.moveTo(endX, endY);
-      ctx.lineTo(
-        endX - headLen * Math.cos(angle - Math.PI / 6),
-        endY - headLen * Math.sin(angle - Math.PI / 6)
-      );
-      ctx.moveTo(endX, endY);
-      ctx.lineTo(
-        endX - headLen * Math.cos(angle + Math.PI / 6),
-        endY - headLen * Math.sin(angle + Math.PI / 6)
-      );
-      ctx.stroke();
-    }
-    ctx.restore();
-  };
-
-  const drawShapePreview = (startX: number, startY: number, endX: number, endY: number) => {
-    const laserCanvas = laserCanvasRef.current;
-    if (!laserCanvas) return;
-    const ctx = laserCanvas.getContext("2d");
-    if (!ctx) return;
-
-    ctx.save();
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.clearRect(0, 0, laserCanvas.width, laserCanvas.height);
-    ctx.restore();
-
-    renderShapePath(ctx, shapeType, startX, startY, endX, endY, penColor, getPenWidth(brushSize));
-  };
-
-  const commitShapeToCanvas = (startX: number, startY: number, endX: number, endY: number) => {
-    const penCanvas = penCanvasRef.current;
-    if (!penCanvas) return;
-    const ctx = penCanvas.getContext("2d");
-    if (!ctx) return;
-
-    // Save snapshot to undo stack
-    try {
-      const snapshot = ctx.getImageData(0, 0, penCanvas.width, penCanvas.height);
-      undoStackRef.current.push(snapshot);
-      if (undoStackRef.current.length > 20) undoStackRef.current.shift();
-      redoStackRef.current = [];
-      setCanUndo(true);
-      setCanRedo(false);
-    } catch {}
-
-    renderShapePath(ctx, shapeType, startX, startY, endX, endY, penColor, getPenWidth(brushSize));
-  };
-
-  // Helper to draw classroom spotlight beam
-  const drawSpotlight = (x: number, y: number) => {
-    const laserCanvas = laserCanvasRef.current;
-    if (!laserCanvas) return;
-    const ctx = laserCanvas.getContext("2d");
-    if (!ctx) return;
-
-    const rect = laserCanvas.getBoundingClientRect();
-    const radius = brushSize === "fine" ? 65 : brushSize === "medium" ? 100 : 145;
-
-    ctx.save();
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.clearRect(0, 0, laserCanvas.width, laserCanvas.height);
-    ctx.restore();
-
-    // Dark slate classroom veil
-    ctx.fillStyle = "rgba(15, 23, 42, 0.78)";
-    ctx.fillRect(0, 0, rect.width, rect.height);
-
-    // Cut out clear circular hole
-    ctx.globalCompositeOperation = "destination-out";
-    ctx.beginPath();
-    ctx.arc(x, y, radius, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Glowing border around spotlight beam
-    ctx.globalCompositeOperation = "source-over";
-    ctx.beginPath();
-    ctx.arc(x, y, radius, 0, Math.PI * 2);
-    ctx.strokeStyle = "rgba(56, 189, 248, 0.9)";
-    ctx.lineWidth = 3.5;
-    ctx.shadowBlur = 14;
-    ctx.shadowColor = "#38bdf8";
-    ctx.stroke();
-
-    ctx.restore();
-  };
-
-  // Export Annotated Slide as PNG Handnote
-  const exportAnnotatedSlide = () => {
-    const penCanvas = penCanvasRef.current;
-    const width = 1600;
-    const height = 900;
-
-    const offscreen = document.createElement("canvas");
-    offscreen.width = width;
-    offscreen.height = height;
-    const ctx = offscreen.getContext("2d");
-    if (!ctx) return;
-
-    // 1. Soft themed background gradient matching slide
-    const bgGrad = ctx.createLinearGradient(0, 0, width, height);
-    if (currentSlide.sceneType === "winter") {
-      bgGrad.addColorStop(0, "#e0f2fe");
-      bgGrad.addColorStop(0.5, "#f0f9ff");
-      bgGrad.addColorStop(1, "#bae6fd");
-    } else {
-      bgGrad.addColorStop(0, "#f8fafc");
-      bgGrad.addColorStop(0.5, "#ffffff");
-      bgGrad.addColorStop(1, "#fdf4ff");
-    }
-    ctx.fillStyle = bgGrad;
-    ctx.fillRect(0, 0, width, height);
-
-    // Decorative Card frame
-    ctx.fillStyle = "#ffffff";
-    ctx.shadowColor = "rgba(0, 0, 0, 0.08)";
-    ctx.shadowBlur = 24;
-    ctx.beginPath();
-    if (typeof ctx.roundRect === "function") {
-      ctx.roundRect(60, 60, width - 120, height - 120, 24);
-    } else {
-      ctx.rect(60, 60, width - 120, height - 120);
-    }
-    ctx.fill();
-    ctx.shadowBlur = 0;
-    ctx.strokeStyle = "#e2e8f0";
-    ctx.lineWidth = 2;
-    ctx.stroke();
-
-    // Header Meta Pill
-    ctx.fillStyle = "#f3e8ff";
-    ctx.beginPath();
-    if (typeof ctx.roundRect === "function") {
-      ctx.roundRect(100, 95, 450, 42, 21);
-    } else {
-      ctx.rect(100, 95, 450, 42);
-    }
-    ctx.fill();
-    ctx.fillStyle = "#6b21a8";
-    ctx.font = "bold 18px 'Hind Siliguri', -apple-system, sans-serif";
-    ctx.fillText("Class 3 English • Unit 8: Facts & Fables", 125, 122);
-
-    // Slide Title
-    ctx.fillStyle = "#0f172a";
-    ctx.font = "bold 38px 'Hind Siliguri', -apple-system, sans-serif";
-    ctx.fillText(`${currentSlide.title} • ${currentSlide.subtitle}`, 100, 185);
-
-    // Slide Content Text preview
-    if (currentSlide.content.englishText && currentSlide.content.englishText.length > 0) {
-      ctx.fillStyle = "#334155";
-      ctx.font = "bold 24px 'Hind Siliguri', -apple-system, sans-serif";
-      currentSlide.content.englishText.slice(0, 4).forEach((line, idx) => {
-        ctx.fillText(`“${line}”`, 100, 250 + idx * 46);
-      });
-    } else if (currentSlide.content.dialogue && currentSlide.content.dialogue.length > 0) {
-      currentSlide.content.dialogue.slice(0, 3).forEach((d, idx) => {
-        ctx.fillStyle = d.speaker === "Ant" ? "#d97706" : "#0284c7";
-        ctx.font = "bold 22px 'Hind Siliguri', -apple-system, sans-serif";
-        ctx.fillText(`${d.avatar} ${d.speaker}: ${d.text}`, 100, 260 + idx * 56);
-      });
-    }
-
-    // 2. Overlay teacher's drawn notes & stamps from penCanvas
-    if (penCanvas) {
-      ctx.drawImage(penCanvas, 0, 0, width, height);
-    }
-
-    // Footer Watermark
-    ctx.fillStyle = "#94a3b8";
-    ctx.font = "bold 16px 'Hind Siliguri', -apple-system, sans-serif";
-    ctx.fillText("প্রাথমিক পাঠশালা • স্মার্ট ক্লাসরুম হ্যান্ডনোট ও শিক্ষক সহায়িকা", 100, height - 90);
-    ctx.fillText(`স্লাইড: ${currentSlideIndex + 1}/${totalSlides}`, width - 240, height - 90);
-
-    // Trigger download
-    const link = document.createElement("a");
-    link.download = `Class_3_English_Unit_8_Slide_${currentSlideIndex + 1}_Handnote.png`;
-    link.href = offscreen.toDataURL("image/png");
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-
-    playChime("fanfare");
-  };
-
-  // Draggable toolbar pointer handlers
-  const handleToolbarDragStart = (e: React.PointerEvent<HTMLDivElement>) => {
-    e.preventDefault();
-    try {
-      e.currentTarget.setPointerCapture(e.pointerId);
-    } catch {}
-    isDraggingToolbarRef.current = true;
-    const currentX = toolbarPos ? toolbarPos.x : (window.innerWidth / 2) - 260;
-    const currentY = toolbarPos ? toolbarPos.y : 16;
-    dragStartOffsetRef.current = {
-      x: e.clientX - currentX,
-      y: e.clientY - currentY,
-    };
-  };
-
-  const handleToolbarDragMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!isDraggingToolbarRef.current) return;
-    e.preventDefault();
-    const newX = Math.max(10, Math.min(window.innerWidth - 300, e.clientX - dragStartOffsetRef.current.x));
-    const newY = Math.max(8, Math.min(window.innerHeight - 80, e.clientY - dragStartOffsetRef.current.y));
-    setToolbarPos({ x: newX, y: newY });
-  };
-
-  const handleToolbarDragEnd = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (isDraggingToolbarRef.current) {
-      isDraggingToolbarRef.current = false;
-      try {
-        e.currentTarget.releasePointerCapture(e.pointerId);
-      } catch {}
-    }
-  };
-
-  // Drawing Canvas Functions for Teacher Pen tool using Pointer Events
-  const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
-    if (!isPenActive) return;
-    setMarkerPopover(null);
-    e.preventDefault();
-    try {
-      e.currentTarget.setPointerCapture(e.pointerId);
-    } catch {}
-
-    const { x, y } = getCanvasCoords(e.clientX, e.clientY);
-
-    // Spotlight mode
-    if (markerTool === "spotlight") {
-      drawSpotlight(x, y);
-      setIsDrawing(true);
-      return;
-    }
-
-    // Stamp mode
-    if (markerTool === "stamp") {
-      const canvas = penCanvasRef.current;
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return;
-
-      // Save snapshot to undo stack
-      try {
-        const snapshot = ctx.getImageData(0, 0, canvas.width, canvas.height);
-        undoStackRef.current.push(snapshot);
-        if (undoStackRef.current.length > 20) undoStackRef.current.shift();
-        redoStackRef.current = [];
-        setCanUndo(true);
-        setCanRedo(false);
-      } catch {}
-
-      // Draw stamp emoji with subtle drop shadow
-      ctx.save();
-      const fontSize = brushSize === "fine" ? 34 : brushSize === "medium" ? 48 : 64;
-      ctx.font = `bold ${fontSize}px 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif`;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.shadowBlur = 8;
-      ctx.shadowColor = "rgba(0, 0, 0, 0.25)";
-      ctx.fillText(selectedStamp, x, y);
-      ctx.restore();
-
-      playChime("correct");
-
-      // Mini reward confetti at click point
-      const normX = e.clientX / window.innerWidth;
-      const normY = e.clientY / window.innerHeight;
-      confetti({
-        particleCount: 20,
-        spread: 55,
-        origin: { x: normX, y: normY },
-        colors: ["#f59e0b", "#10b981", "#6366f1", "#ec4899", "#38bdf8"]
-      });
-      return;
-    }
-
-    // Shape mode
-    if (markerTool === "shape") {
-      shapeStartCoordsRef.current = { x, y };
-      setIsDrawing(true);
-      return;
-    }
-
-    // Laser mode
-    if (markerTool === "laser") {
-      laserTrailRef.current = [{ x, y, time: performance.now() }];
-      startLaserLoop();
-      setIsDrawing(true);
-      return;
-    }
-
-    // Pen / Highlighter / Eraser
-    const canvas = penCanvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    // Save snapshot to undo stack before drawing
-    try {
-      const snapshot = ctx.getImageData(0, 0, canvas.width, canvas.height);
-      undoStackRef.current.push(snapshot);
-      if (undoStackRef.current.length > 20) undoStackRef.current.shift();
-      redoStackRef.current = [];
-      setCanUndo(true);
-      setCanRedo(false);
-    } catch {}
-
-    ctx.beginPath();
-    ctx.moveTo(x, y);
-
-    if (markerTool === "eraser") {
-      ctx.globalCompositeOperation = "destination-out";
-      ctx.lineWidth = getEraserWidth(brushSize);
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
-    } else if (markerTool === "highlighter") {
-      ctx.globalCompositeOperation = "source-over";
-      // 35% translucent color so text remains crisp and readable underneath
-      ctx.strokeStyle = penColor.length === 7 ? penColor + "55" : penColor;
-      ctx.lineWidth = getHighlighterWidth(brushSize);
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
-    } else {
-      ctx.globalCompositeOperation = "source-over";
-      ctx.strokeStyle = penColor;
-      ctx.lineWidth = getPenWidth(brushSize);
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
-    }
-
-    setIsDrawing(true);
-  };
-
-  const handlePointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
-    if (!isPenActive) return;
-    const { x, y } = getCanvasCoords(e.clientX, e.clientY);
-
-    // Spotlight follows pointer smoothly
-    if (markerTool === "spotlight") {
-      drawSpotlight(x, y);
-      return;
-    }
-
-    if (!isDrawing) return;
-    e.preventDefault();
-
-    // Shapes: live preview on top laserCanvasRef
-    if (markerTool === "shape" && shapeStartCoordsRef.current) {
-      drawShapePreview(shapeStartCoordsRef.current.x, shapeStartCoordsRef.current.y, x, y);
-      return;
-    }
-
-    // Laser
-    if (markerTool === "laser") {
-      laserTrailRef.current.push({ x, y, time: performance.now() });
-      startLaserLoop();
-      return;
-    }
-
-    // Pen / Highlighter / Eraser
-    const canvas = penCanvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    ctx.lineTo(x, y);
-    ctx.stroke();
-  };
-
-  const handlePointerUp = (e: React.PointerEvent<HTMLCanvasElement>) => {
-    if (!isDrawing && markerTool !== "shape") return;
-    setIsDrawing(false);
-    try {
-      e.currentTarget.releasePointerCapture(e.pointerId);
-    } catch {}
-
-    // Commit shape to permanent ink layer
-    if (markerTool === "shape" && shapeStartCoordsRef.current) {
-      const { x, y } = getCanvasCoords(e.clientX, e.clientY);
-      commitShapeToCanvas(shapeStartCoordsRef.current.x, shapeStartCoordsRef.current.y, x, y);
-      shapeStartCoordsRef.current = null;
-
-      // Clear preview from laser canvas
-      if (laserCanvasRef.current) {
-        const lCtx = laserCanvasRef.current.getContext("2d");
-        if (lCtx) {
-          lCtx.save();
-          lCtx.setTransform(1, 0, 0, 1, 0, 0);
-          lCtx.clearRect(0, 0, laserCanvasRef.current.width, laserCanvasRef.current.height);
-          lCtx.restore();
-        }
-      }
-      playChime("click");
-      return;
-    }
-
-    if (markerTool !== "laser" && markerTool !== "spotlight" && markerTool !== "stamp") {
-      const canvas = penCanvasRef.current;
-      const ctx = canvas?.getContext("2d");
-      if (ctx) {
-        ctx.closePath();
-        ctx.globalCompositeOperation = "source-over";
-      }
-    }
-  };
-
-  const handleUndo = () => {
-    const canvas = penCanvasRef.current;
-    const ctx = canvas?.getContext("2d");
-    if (!canvas || !ctx || undoStackRef.current.length === 0) return;
-
-    try {
-      const current = ctx.getImageData(0, 0, canvas.width, canvas.height);
-      redoStackRef.current.push(current);
-      const prev = undoStackRef.current.pop()!;
-      ctx.putImageData(prev, 0, 0);
-      setCanUndo(undoStackRef.current.length > 0);
-      setCanRedo(true);
-      playChime("click");
-    } catch {}
-  };
-
-  const handleRedo = () => {
-    const canvas = penCanvasRef.current;
-    const ctx = canvas?.getContext("2d");
-    if (!canvas || !ctx || redoStackRef.current.length === 0) return;
-
-    try {
-      const current = ctx.getImageData(0, 0, canvas.width, canvas.height);
-      undoStackRef.current.push(current);
-      const next = redoStackRef.current.pop()!;
-      ctx.putImageData(next, 0, 0);
-      setCanUndo(true);
-      setCanRedo(redoStackRef.current.length > 0);
-      playChime("click");
-    } catch {}
-  };
-
-  const clearPenCanvas = () => {
-    const canvas = penCanvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    try {
-      // Save snapshot so "Clear" is reversible by Undo!
-      const snapshot = ctx.getImageData(0, 0, canvas.width, canvas.height);
-      undoStackRef.current.push(snapshot);
-      redoStackRef.current = [];
-      setCanUndo(true);
-      setCanRedo(false);
-
-      ctx.save();
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.restore();
-      playChime("click");
-    } catch {}
-  };
-
   // Sorting game action (Slide 6 & 7)
   const handleSortItem = (itemId: string, targetCategory: string) => {
     const item = currentSlide.content.sortingGame?.items.find((i) => i.id === itemId);
@@ -1962,467 +1220,6 @@ export default function MultimediaSlideDeck() {
       [challengeId]: mark
     }));
     playChime("correct");
-  };
-
-  // Word-by-Word Interlinear Bangla Dictionary
-  const WORD_BANGLA_MAP: { [key: string]: string } = {
-    an: "একটি",
-    ant: "পিঁপড়া",
-    and: "এবং",
-    a: "একটি",
-    grasshopper: "ঘাসফড়িং",
-    are: "হয়",
-    two: "দুই",
-    good: "ভালো",
-    friends: "বন্ধু",
-    they: "তারা",
-    live: "বাস করে",
-    in: "মাঠে/মধ্যে",
-    grassy: "ঘাসযুক্ত/শ্যামল",
-    field: "মাঠ",
-    it: "ইহা",
-    is: "হয়",
-    sunny: "রৌদ্রময়",
-    summer: "গ্রীষ্ম",
-    morning: "সকাল",
-    the: "টি",
-    enjoying: "উপভোগ করছে",
-    sun: "সূর্য",
-    he: "সে",
-    dancing: "নাচছে",
-    singing: "গান গাইছে",
-    happily: "আনন্দে",
-    does: "করে",
-    not: "না",
-    usually: "সাধারণত",
-    like: "পছন্দ করে",
-    to: "করতে",
-    work: "কাজ",
-    now: "এখন",
-    passing: "যাচ্ছে",
-    by: "পাশ দিয়ে",
-    she: "সে",
-    carrying: "বহন করছে",
-    ear: "শীষ",
-    of: "এর",
-    corn: "শস্য",
-    her: "তার",
-    house: "ঘর",
-    storing: "জমা করছে",
-    food: "খাবার",
-    for: "জন্য",
-    winter: "শীত",
-    laughs: "হাসে",
-    at: "প্রতি",
-    speaks: "কথা বলে",
-    hard: "কঠোরভাবে",
-    all: "সব",
-    time: "সময়",
-    come: "এসো",
-    join: "যুক্ত হও",
-    me: "আমার সাথে",
-    "let's": "চলো",
-    enjoy: "উপভোগ করি",
-    coming: "আসছে",
-    collect: "সংগ্রহ করি",
-    some: "কিছু",
-    corns: "শস্যদানা",
-    together: "একসাথে",
-    listen: "শোনা",
-    so: "তাই",
-    goes: "যায়",
-    way: "পথ",
-    continues: "চালিয়ে যায়",
-    after: "পরে",
-    begins: "শুরু হয়",
-    days: "দিনগুলো",
-    become: "হয়",
-    very: "খুব",
-    cold: "ঠান্ডা",
-    leaves: "পাতাগুলো",
-    falling: "ঝরছে/পড়ছে",
-    start: "শুরু করে",
-    fall: "ঝরতে",
-    everywhere: "সব জায়গায়",
-    finds: "খুঁজে পায়",
-    eat: "খেতে",
-    starves: "অনাহারে থাকে",
-    weak: "দুর্বল",
-    says: "বলে",
-    sad: "বিষণ্ন",
-    other: "অন্য",
-    hand: "দিকে",
-    has: "আছে",
-    plenty: "প্রচুর",
-    cozy: "উষ্ণ-আরামদায়ক",
-    home: "ঘর",
-    where: "কোথায়",
-    do: "করে",
-    what: "কী",
-    happens: "ঘটে",
-    carry: "বহন করে",
-    today: "আজ",
-    tomorrow: "আগামীকাল",
-    tra: "ত্রা",
-    la: "লা",
-    lovely: "সুন্দর",
-    day: "দিন",
-    hey: "আরে",
-    why: "কেন",
-    oh: "ওহ",
-    brrr: "হাড় কাঁপানো ঠান্ডা",
-    wind: "বাতাস",
-    hungry: "ক্ষুধার্ত",
-    making: "বানানো",
-    paper: "কাগজের",
-    kite: "ঘুড়ি",
-    fun: "মজার",
-    easy: "সহজ",
-    first: "প্রথমে",
-    take: "নাও",
-    square: "চারকোনা",
-    piece: "টুকরো",
-    thin: "পাতলা",
-    coloured: "রঙিন",
-    next: "এরপর",
-    get: "নাও/সংগ্রহ করো",
-    bamboo: "বাঁশের",
-    sticks: "কাঠিগুলো",
-    stick: "কাঠি",
-    place: "রাখো/বসাও",
-    one: "একটি",
-    straight: "সোজাভাবে",
-    down: "নিচে",
-    middle: "মাঝখান",
-    bend: "বাঁকা করো",
-    second: "দ্বিতীয়",
-    into: "রূপান্তর করে",
-    arc: "ধনুকাকৃতি",
-    across: "আড়াআড়ি",
-    fasten: "দৃঢ়ভাবে আটকাও",
-    securely: "নিরাপদে/শক্তভাবে",
-    with: "দিয়ে",
-    strong: "শক্তিশালী",
-    glue: "আঠা",
-    tape: "টেপ",
-    then: "তারপর",
-    tie: "বাঁধো",
-    long: "লম্বা",
-    light: "হালকা",
-    string: "সুতা",
-    finally: "সবশেষে",
-    attach: "সংযুক্ত করো",
-    colourful: "রঙবেরঙের",
-    ribbons: "ফিতাগুলো",
-    bottom: "তলদেশ/নিচে",
-    tail: "লেজ",
-    ready: "প্রস্তুত",
-    fly: "ওড়াতে",
-    windy: "দমকা বাতাসযুক্ত",
-    sky: "আকাশ",
-    hello: "হ্যালো/ওহে",
-    jerin: "জেরিন",
-    eight: "আট",
-    years: "বছর",
-    old: "বয়সী",
-    class: "শ্রেণি",
-    primary: "প্রাথমিক",
-    school: "বিদ্যালয়",
-    mohonpur: "মোহনপুর",
-    father: "বাবা/পিতা",
-    mother: "মা/মাতা",
-    teacher: "শিক্ষক",
-    banker: "ব্যাংক কর্মকর্তা",
-    brother: "ভাই",
-    family: "পরিবার",
-    happy: "সুখী",
-    // Handwashing Lesson additions
-    washing: "ধোয়া",
-    hands: "হাতগুলো",
-    properly: "সঠিকভাবে",
-    best: "সর্বোত্তম",
-    prevent: "প্রতিরোধ করা",
-    germs: "রোগজীবাণু",
-    diseases: "রোগসমূহ",
-    doctors: "চিকিৎসকেরা",
-    doctor: "ডাক্তার/চিকিৎসক",
-    recommend: "পরামর্শ দেন",
-    six: "ছয়",
-    steps: "ধাপগুলো",
-    step: "ধাপ",
-    wash: "ধোয়া",
-    our: "আমাদের",
-    wet: "ভেজা/ভেজাও",
-    your: "তোমার",
-    running: "বহমান",
-    water: "পানি",
-    apply: "প্রয়োগ করো/লাগাঁও",
-    soap: "সাবান",
-    rub: "ঘষা/ঘষো",
-    palms: "হাতের তালু",
-    back: "পিঠ",
-    both: "উভয়",
-    clean: "পরিষ্কার করো",
-    between: "মাঝখানে/ফাঁকে",
-    fingers: "আঙুলগুলো",
-    third: "তৃতীয়",
-    fourth: "চতুর্থ",
-    fifth: "পঞ্চম",
-    sixth: "ষষ্ঠ",
-    around: "চারপাশে",
-    thumbs: "বুড়ো আঙুল",
-    fingertips: "আঙুলের ডগা ও নখ",
-    wrists: "কবজিগুলো",
-    rinse: "পানিতে ধুয়ে ফেলা",
-    thoroughly: "পুঙ্খানুপুঙ্খভাবে",
-    dry: "শুকনো/মোছা",
-    towel: "তোয়ালে",
-    must: "অবশ্যই",
-    always: "সবসময়",
-    before: "আগে",
-    eating: "খাওয়া",
-    toilet: "শৌচাগার",
-    coughing: "কাশি দেওয়া",
-    sneezing: "হাঁচি দেওয়া",
-    touching: "স্পর্শ করা",
-    pets: "পোষা প্রাণী",
-    healthy: "সুস্থ",
-    living: "জীবন্ত",
-    organisms: "অণুজীবসমূহ",
-    cause: "কারণ হওয়া",
-    sickness: "অসুস্থতা",
-    cannot: "পারে না",
-    see: "দেখতে",
-    eyes: "চোখগুলো",
-    hide: "লুকিয়ে থাকে",
-    dirty: "নোংরা",
-    spot: "শনাক্ত করা",
-    scrub: "ঘষে পরিষ্কার করা",
-    seconds: "সেকেন্ড",
-    twenty: "বিশ",
-    song: "গান",
-    habits: "অভ্যাসসমূহ",
-    traps: "ফাঁদসমূহ",
-    nusair: "নুসাইর",
-    jesmin: "জেসমিন",
-    energetic: "কর্মচঞ্চল",
-    safe: "নিরাপদ",
-    bubble: "বুদবুদ/ফেনা",
-    lather: "ফেনা তোলা",
-    interlace: "আঙুল জড়ানো",
-    // Inclusive Education (Rani in Wheelchair) additions
-    wheelchair: "হুইলচেয়ার",
-    ramp: "ঢালু পথ/র‍্যাম্প",
-    cheerful: "হাসিখুশি/প্রফুল্ল",
-    caring: "যত্নশীল/সহমর্মী",
-    lonely: "একাকী",
-    classmates: "সহপাঠীরা",
-    classmate: "সহপাঠী",
-    push: "ঠেলা/ধাক্কা দেওয়া",
-    arranges: "আয়োজন করেন",
-    special: "বিশেষ",
-    valued: "মূল্যায়িত",
-    respected: "সম্মানিত",
-    equally: "সমানভাবে",
-    recitation: "আবৃত্তি",
-    storytelling: "গল্প বলা",
-    legs: "পাগুলো",
-    child: "শিশু",
-    disability: "প্রতিবন্ধকতা",
-    hold: "ধরে রাখা",
-    excited: "উত্তেজিত/উৎসাহিত",
-    sweet: "মিষ্টি/স্নেহশীল",
-    physical: "শারীরিক",
-    education: "শিক্ষা",
-    mita: "মিতা",
-    rani: "রানি",
-    porshi: "পড়শী",
-    joypur: "জয়পুর",
-    // Save Our Water additions
-    survive: "বেঁচে থাকা",
-    precious: "মূল্যবান",
-    limited: "সীমিত",
-    utensils: "থালাবাসন",
-    waste: "অপচয় করা",
-    unnecessarily: "অনর্থক/অপ্রয়োজনে",
-    tightly: "শক্তভাবে",
-    leaky: "ফুটোযুক্ত",
-    protect: "রক্ষা করা",
-    pipe: "নল/পাইপ",
-    tap: "পানির কল",
-    inform: "জানানো",
-    adults: "বড়রা/অভিভাবক",
-    immediately: "অবিলম্বে/সাথে সাথে",
-    fix: "মেরামত করা",
-    saving: "বাঁচানো",
-    drop: "ফোঁটা",
-    future: "ভবিষ্যৎ",
-    creature: "জীব/প্রাণী",
-    plant: "উদ্ভিদ/গাছপালা",
-    cooking: "রান্নাবান্না",
-    meals: "খাবারগুলো",
-    bathing: "গোসল করা",
-    dishes: "থালাবাসন",
-    growing: "ফলানো/উৎপাদন করা",
-    crops: "ফসলগুলো",
-    teeth: "দাঁতগুলো",
-    knob: "কলের হাতল",
-    pure: "বিশুদ্ধ",
-    kaniz: "কানিজ",
-    shihab: "শিহাব",
-    drip: "ফোঁটা ফোঁটা পড়া",
-    dripping: "ফোঁটা পড়া",
-    broken: "ভাঙা",
-    // Hill Festival (Biju in Bandarban) additions
-    traditional: "ঐতিহ্যবাহী",
-    celebrate: "উদযাপন করা",
-    dawn: "ভোরবেলা/প্রত্যুষ",
-    floating: "ভাসমান/ভাসানো",
-    float: "ভাসিয়ে দেওয়া",
-    pachan: "পাঁচন (পাহাড়ি ব্যঞ্জন)",
-    herbs: "ভেষজ/শাকসবজি",
-    herb: "ভেষজ",
-    blessings: "আশীর্বাদসমূহ",
-    blessing: "আশীর্বাদ",
-    harmony: "সম্প্রীতি/মেলবন্ধন",
-    unity: "একতা/ঐক্য",
-    hilly: "পাহাড়ি",
-    district: "জেলা",
-    bandarban: "বান্দরবান",
-    savana: "সাভানা",
-    anika: "আনিকা",
-    phool: "ফুল",
-    biju: "বিজু",
-    mul: "মূল",
-    gajjya: "গোজ্যা",
-    pajjya: "পোজ্যা",
-    peaceful: "শান্তিময়",
-    elders: "বয়োজ্যেষ্ঠরা/গুরুজন",
-    prayers: "প্রার্থনাগুলো",
-    peace: "শান্তি",
-    wild: "বুনো/বন্য",
-    forest: "বন/জঙ্গল",
-    flowers: "ফুলগুলো",
-    thirty: "ত্রিশ",
-    prepared: "প্রস্তুতকৃত",
-    fills: "ভরিয়ে তোলে",
-    heart: "হৃদয়/মন",
-    orchids: "অর্কিড ফুলগুলো",
-    sangu: "সাংগু",
-    // Sabiha's Family additions
-    sabiha: "সাবিহা",
-    alvi: "আলভী",
-    fatema: "ফাতেমা",
-    begum: "বেগম",
-    aminul: "আমিনুল",
-    islam: "ইসলাম",
-    homemaker: "গৃহিণী",
-    younger: "ছোট/কনিষ্ঠ",
-    dearly: "গভীরভাবে/পরম স্নেহে",
-    members: "সদস্যগণ",
-    member: "সদস্য",
-    toddler: "ছোট শিশু",
-    sister: "বোন",
-    // Oyshi's City Life additions
-    oyshi: "ঐশী",
-    apartment: "ফ্ল্যাট/বাসস্থান",
-    rooftop: "ছাদ",
-    coriander: "ধনেপাতা",
-    marigold: "গাঁদা ফুল",
-    marigolds: "গাঁদা ফুলগুলো",
-    pots: "মাটির পাত্র/টবগুলো",
-    eagerly: "আগ্রহভরে/ব্যগ্রভাবে",
-    borrow: "ধার নেওয়া",
-    borrows: "ধার নেয়",
-    fairy: "পরী/রূপকথা",
-    tales: "গল্পগুলো",
-    illustrated: "চিত্রসমৃদ্ধ/ছবিতে সাজানো",
-    lively: "প্রাণবন্ত/আনন্দমুখর",
-    // Porshi's School additions
-    kushtia: "কুষ্টিয়া",
-    assembly: "সমাবেশ",
-    anthem: "জাতীয় সঙ্গীত",
-    exercises: "শারীরিক কসরত/ব্যায়াম",
-    divides: "ভাগ করে দেন",
-    puzzles: "ধাঁধাসমূহ",
-    poems: "কবিতাগুলো",
-    // Nusair's Good Habits additions
-    neat: "পরিপাটি",
-    strictly: "কঠোরভাবে/নিষ্ঠার সাথে",
-    refreshing: "সতেজতাদায়ক",
-    fingernails: "হাতের নখগুলো",
-    toenails: "পায়ের নখগুলো",
-    ironed: "ইস্ত্রি করা",
-    rarely: "কদাচিৎ/খুব কমই",
-    // Water Pollution (Shihab & Kaniz at Pond) additions
-    murky: "ঘোলাটে",
-    garbage: "আবর্জনা/ময়লা",
-    cattle: "গবাদিপশু",
-    greasy: "তেলতেলে",
-    cholera: "কলেরা",
-    typhoid: "টাইফয়েড",
-    diarrhea: "ডায়রিয়া",
-    headteacher: "প্রধান শিক্ষক",
-    rally: "শোভাযাত্রা/র‍্যালি",
-    packets: "প্যাকেটগুলো",
-    // Osman's Village Life additions
-    osman: "ওসমান",
-    surrounded: "ঘেরা/বেষ্টিত",
-    paddy: "ধানক্ষেত",
-    lentils: "ডাল",
-    muddy: "কাদাময়/কাঁচা",
-    hadudu: "হা-ডু-ডু",
-    lamp: "কুপি বাতি/প্রদীপ",
-    simplicity: "সরলতা",
-    // Breakfast with Fazle & Anita additions
-    fazle: "ফজলে",
-    anita: "অনীতা",
-    breakfast: "সকালের নাশতা",
-    boiled: "সেদ্ধ",
-    bananas: "কলাগুলো",
-    mangoes: "আমগুলো",
-    ruti: "রুটি",
-    // My Friend - Sunil & Rahat additions
-    sunil: "সুনীল",
-    rahat: "রাহাত",
-    banyan: "বটগাছ",
-    tiffin: "টিফিন",
-    adventure: "দুঃসাহসিক অভিযান",
-    homemade: "ঘরের তৈরি",
-    // The Calendar & 12 Months additions
-    calendar: "ক্যালেন্ডার / দিনপঞ্জি",
-    normal: "স্বাভাবিক / সাধারণ",
-    twelfth: "দ্বাদশ / ১২তম",
-    january: "জানুয়ারি",
-    february: "ফেব্রুয়ারি",
-    december: "ডিসেম্বর",
-    // School Library Card additions
-    library: "গ্রন্থাগার / পাঠাগার",
-    silence: "নীরবতা",
-    gently: "আলতোভাবে / সাবধানে",
-    photograph: "ছবি / আলোকচিত্র",
-    // Mita's Daily Routine additions
-    routine: "দিনলিপি / রুটিন",
-    grandmother: "নানি / দাদি",
-    returns: "ফিরে আসে",
-    // Sagar and His Family additions
-    sagar: "সাগর",
-    keya: "কেয়া",
-    lawyer: "আইনজীবী",
-    cucumber: "শসা",
-    delicious: "সুস্বাদু",
-    neighborhood: "প্রতিবেশ / পাড়া",
-    // Sagar's Weekly Routine additions
-    weekdays: "কাজের দিনসমূহ",
-    favourite: "সবচেয়ে পছন্দের / প্রিয়",
-    uniform: "পোশাক / ইউনিফর্ম",
-    cousins: "কাজিনরা / ভাই-বোন",
-    // At the Stationery Shop additions
-    stationery: "লেখাপড়ার সরঞ্জাম",
-    shopkeeper: "দোকানদার",
-    eraser: "ইরেজার / রাবার",
-    notebook: "নোটবই / খাতা",
-    politely: "ভদ্রভাবে / বিনীতভাবে"
   };
 
   // 1. Voice Practice (Speak & Score with Mic)
@@ -2473,7 +1270,7 @@ export default function MultimediaSlideDeck() {
             status: "success"
           });
           playChime("fanfare");
-          confetti({ particleCount: 30, spread: 60, origin: { y: 0.6 } });
+          fireConfetti({ particleCount: 30, spread: 60, origin: { y: 0.6 } });
         } else {
           setSpeechFeedback({
             sentenceIdx: sIdx,
@@ -2541,7 +1338,7 @@ export default function MultimediaSlideDeck() {
     if (currentBuilt === targetClean) {
       setPuzzleSolved(true);
       playChime("fanfare");
-      confetti({ particleCount: 45, spread: 75, origin: { y: 0.6 } });
+      fireConfetti({ particleCount: 45, spread: 75, origin: { y: 0.6 } });
       setTimeout(() => {
         handleSpeak(puzzleTargetSentence);
       }, 700);
@@ -2605,415 +1402,11 @@ export default function MultimediaSlideDeck() {
     return clean.length >= 4 && !["that", "this", "they", "from", "with"].includes(clean);
   };
 
-  // Download Standalone Offline HTML Presentation
+  // Download Standalone Offline HTML Presentation (Lazy-loaded exporter)
   const handleDownloadOfflineHtml = () => {
-    const deckData = JSON.stringify(activeDeck, null, 2);
-    const htmlTemplate = `<!DOCTYPE html>
-<html lang="bn">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${activeDeck.grade} - ${activeDeck.lesson} (আন্তর্জাতিক অফলাইন স্লাইড)</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    @media print {
-      .no-print { display: none !important; }
-      body { background: white !important; }
-      .slide-page { page-break-after: always; height: auto !important; }
-    }
-    @keyframes pulseSlow {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.08); opacity: 0.9; }
-    }
-    .animate-pulse-slow {
-      animation: pulseSlow 4s infinite ease-in-out;
-    }
-  </style>
-</head>
-<body class="bg-gradient-to-b from-purple-50 via-white to-sky-50 text-slate-900 min-h-screen flex flex-col font-sans antialiased">
-  <div id="deck-container" class="flex-1 flex flex-col h-screen overflow-hidden">
-    <!-- Tier 1: Clean Top Command Header -->
-    <header class="px-4 sm:px-6 py-3 bg-white/95 border-b border-purple-100 flex flex-col sm:flex-row sm:items-center justify-between no-print shrink-0 shadow-xs gap-2">
-      <div class="flex items-start sm:items-center gap-3 min-w-0">
-        <span class="text-2xl p-1.5 bg-purple-100 rounded-xl shrink-0">📽️</span>
-        <div class="min-w-0 space-y-0.5">
-          <div class="flex items-center gap-1.5 flex-wrap">
-            <span class="text-xs px-2.5 py-0.5 rounded-full font-bold bg-sky-100 text-sky-800 border border-sky-200">${activeDeck.unit}</span>
-            <span class="text-xs px-2.5 py-0.5 rounded-full font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">${activeDeck.grade}</span>
-          </div>
-          <h1 class="text-xs sm:text-base font-black text-slate-900 leading-snug break-words">${activeDeck.lesson}</h1>
-        </div>
-      </div>
-      <div class="flex items-center gap-2 self-end sm:self-auto shrink-0">
-        <button id="notes-btn" type="button" onclick="toggleNotes()" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#EEF8F3] text-[#00563F] border border-[#CBE5D8] hover:bg-[#DCF2E7] whitespace-nowrap">
-          👩‍🏫 শিক্ষক সহায়িকা
-        </button>
-        <button type="button" onclick="window.print()" class="p-2 rounded-xl bg-white text-slate-700 hover:bg-slate-100 border border-[#D5DCE4]" title="প্রিন্ট করো">
-          🖨️
-        </button>
-      </div>
-    </header>
-
-    <!-- Tier 2: Dedicated Audio & Phonics Teaching Ribbon -->
-    <nav aria-label="উচ্চারণ ও ফোনেটিক্স কন্ট্রোল বার" class="px-6 py-2.5 bg-white border-b border-slate-200 flex items-center justify-between gap-3 flex-wrap no-print shadow-2xs">
-      <div class="flex items-center gap-2 flex-wrap">
-        <button id="audio-play-btn" type="button" onclick="speakSlide()" class="px-3.5 py-1.5 rounded-xl bg-[#006A4E] text-white hover:bg-[#005C44] font-semibold text-xs flex items-center gap-1.5 shadow-xs whitespace-nowrap" title="শব্দ ধরে ধরে পাঠ শোনো">
-          🔊 <span id="audio-btn-text">পাঠ শোনো</span>
-        </button>
-        <button id="accent-btn" type="button" onclick="toggleAccent()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#EEF8F3] text-[#00563F] border border-[#CBE5D8] shadow-2xs whitespace-nowrap">
-          🇧🇩 দেশীয় উচ্চারণ
-        </button>
-        <!-- Offline Speed Controls: 0.25x, 0.5x, 0.7x, 0.85x -->
-        <div class="flex items-center p-0.5 bg-slate-100 rounded-full border border-slate-200">
-          <span class="text-[10px] font-semibold text-slate-500 px-2">গতি:</span>
-          <button id="spd-btn-025" type="button" onclick="setSpeed(0.25)" class="px-2.5 py-0.5 rounded-full text-xs font-semibold text-slate-600 hover:text-slate-900" title="খুব ধীর গতি (সিলেবল ড্রিল)">🐢 ০.২৫x</button>
-          <button id="spd-btn-05" type="button" onclick="setSpeed(0.5)" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#006A4E] text-white shadow-2xs" title="ধীর ও স্পষ্ট গতি">০.৫x</button>
-          <button id="spd-btn-07" type="button" onclick="setSpeed(0.7)" class="px-2.5 py-0.5 rounded-full text-xs font-semibold text-slate-600 hover:text-slate-900" title="মাঝারি গতি">০.৭x</button>
-          <button id="spd-btn-085" type="button" onclick="setSpeed(0.85)" class="px-2.5 py-0.5 rounded-full text-xs font-semibold text-slate-600 hover:text-slate-900" title="স্বাভাবিক গতি">স্বাভাবিক</button>
-        </div>
-      </div>
-      <div class="text-xs font-bold text-slate-500">
-        🔊 যেকোনো শব্দে ক্লিক করে উচ্চারণ শুনুন
-      </div>
-    </nav>
-
-    <!-- Slide Content -->
-    <main class="flex-1 flex flex-col justify-between p-6 sm:p-10 bg-slate-50/50 overflow-y-auto">
-      <div class="max-w-4xl mx-auto w-full space-y-6">
-        <div class="flex items-center justify-between">
-          <span id="slide-phase" class="px-3 py-1 rounded-full text-xs font-bold bg-purple-100 text-purple-900 border border-purple-200"></span>
-          <span id="slide-num" class="text-xs font-bold text-slate-500"></span>
-        </div>
-
-        <div class="flex items-center justify-between gap-4">
-          <div>
-            <h2 id="slide-title" class="text-3xl sm:text-4xl font-black text-slate-900"></h2>
-            <p id="slide-sub" class="text-slate-600 font-semibold mt-1"></p>
-          </div>
-          <div id="slide-emoji" class="text-6xl p-3 bg-white rounded-3xl border border-slate-200 shadow-xs shrink-0"></div>
-        </div>
-
-        <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-4">
-          <div id="slide-sentences" class="space-y-2 text-xl font-bold text-slate-800"></div>
-          <div id="slide-dialogue" class="space-y-2"></div>
-          <div id="slide-vocab" class="pt-2"></div>
-          <div id="slide-bangla-box" class="pt-3 border-t border-slate-100 text-sm text-slate-600 font-medium">
-            <strong>বাংলা ভাবার্থ:</strong> <span id="slide-bangla"></span>
-          </div>
-        </div>
-
-        <div id="teacher-notes-box" class="p-4 rounded-2xl bg-purple-50/90 border border-purple-200 text-purple-950 text-xs sm:text-sm">
-          <strong class="block text-purple-800 font-bold mb-1">👩‍🏫 এনসিটিবি শিক্ষক সহায়িকা নির্দেশনা:</strong>
-          <p id="slide-notes"></p>
-        </div>
-      </div>
-
-      <!-- Controls -->
-      <footer class="max-w-4xl mx-auto w-full pt-6 mt-4 border-t border-slate-200 flex items-center justify-between gap-4 no-print shrink-0">
-        <button type="button" onclick="prevSlide()" class="px-5 py-2.5 rounded-xl border border-[#D5DCE4] bg-white text-[#0F172A] font-semibold text-sm hover:bg-slate-50 shadow-xs">
-          ◀ পূর্ববর্তী স্লাইড
-        </button>
-        <div id="dots-container" class="flex items-center gap-1.5"></div>
-        <button type="button" onclick="nextSlide()" class="px-5 py-2.5 rounded-xl bg-[#0F172A] text-white font-semibold text-sm hover:bg-[#1E293B] shadow-xs">
-          পরবর্তী স্লাইড ▶
-        </button>
-      </footer>
-    </main>
-  </div>
-
-  <script>
-    const deck = ${deckData};
-    let currentIdx = 0;
-    let showNotes = true;
-    let accentMode = 'bd';
-    let speechSpeed = 0.5;
-    let isSpeaking = false;
-
-    function getWordIndexAtChar(text, charIndex) {
-      let charCount = 0;
-      const words = text.split(' ');
-      for (let i = 0; i < words.length; i++) {
-        const len = words[i].length;
-        if (charIndex >= charCount && charIndex <= charCount + len) {
-          return i;
-        }
-        charCount += len + 1;
-      }
-      return Math.max(0, words.length - 1);
-    }
-
-    function renderSlide() {
-      const slide = deck.slides[currentIdx];
-      document.getElementById('slide-phase').innerText = slide.phase + ' (' + slide.duration + ')';
-      document.getElementById('slide-num').innerText = 'স্লাইড ' + (currentIdx + 1) + ' / ' + deck.slides.length;
-      document.getElementById('slide-title').innerText = slide.title;
-      document.getElementById('slide-sub').innerText = slide.subtitle;
-      document.getElementById('slide-emoji').innerText = slide.imageEmoji;
-      const banglaBox = document.getElementById('slide-bangla-box');
-      if (slide.content.banglaExplanation) {
-        document.getElementById('slide-bangla').innerText = slide.content.banglaExplanation;
-        if (banglaBox) banglaBox.style.display = 'block';
-      } else {
-        if (banglaBox) banglaBox.style.display = 'none';
-      }
-      document.getElementById('slide-notes').innerText = slide.teacherNotes;
-
-      // Sentences with interactive clickable words & karaoke span IDs
-      const sentContainer = document.getElementById('slide-sentences');
-      sentContainer.innerHTML = slide.content.englishText.map((s, sIdx) => {
-        const words = s.split(' ').map((w, wIdx) => 
-          \`<span id="sent-\${sIdx}-word-\${wIdx}" onclick="speakWord('\${w.replace(/[.,/#!$%^&*;:{}=\-_\\\`~()?"']/g, '')}')" class="offline-word cursor-pointer px-1 py-0.5 rounded-lg transition-all duration-150 hover:bg-slate-100 hover:text-emerald-700" title="উচ্চারণ শোনো">\${w}</span>\`
-        ).join(' ');
-
-        return \`
-          <div class="flex items-start gap-2.5 p-2 rounded-xl hover:bg-slate-50 transition-colors">
-            <button type="button" onclick="speakSentence(\${sIdx})" class="mt-0.5 p-1 rounded-lg text-slate-400 hover:text-purple-600 hover:bg-purple-50 shrink-0" title="এই বাক্যটি শোনো">
-              🔊
-            </button>
-            <p class="flex-1 flex flex-wrap gap-x-1.5 gap-y-1 text-slate-800">\${words}</p>
-          </div>
-        \`;
-      }).join('');
-
-      // Dialogue with team styling
-      const diaContainer = document.getElementById('slide-dialogue');
-      if (slide.content.dialogue && slide.content.dialogue.length) {
-        diaContainer.innerHTML = slide.content.dialogue.map((d, dIdx) => {
-          const diaWords = d.text.split(' ').map((w, wIdx) => 
-            \`<span id="dia-\${dIdx}-word-\${wIdx}" onclick="speakWord('\${w.replace(/[.,/#!$%^&*;:{}=\-_\\\`~()?"']/g, '')}')" class="offline-word cursor-pointer px-1 py-0.5 rounded transition-all duration-150" title="উচ্চারণ শোনো">\${w}</span>\`
-          ).join(' ');
-
-          return \`
-            <div class="p-3.5 rounded-2xl border \${d.speaker === 'Ant' ? 'bg-amber-50 border-amber-200 text-amber-950' : 'bg-sky-50 border-sky-200 text-sky-950'} flex items-start gap-3">
-              <span class="text-3xl p-1 bg-white rounded-xl shadow-2xs">\${d.avatar}</span>
-              <div>
-                <strong class="text-xs uppercase tracking-wider \${d.speaker === 'Ant' ? 'text-amber-800' : 'text-sky-800'}">\${d.speaker} (\${d.team}):</strong>
-                <p class="text-base font-bold italic mt-1 flex flex-wrap gap-x-1 gap-y-1">\${diaWords}</p>
-              </div>
-            </div>
-          \`;
-        }).join('');
-      } else {
-        diaContainer.innerHTML = '';
-      }
-
-      // Vocab
-      const vocabContainer = document.getElementById('slide-vocab');
-      if (slide.content.vocabulary && slide.content.vocabulary.length) {
-        vocabContainer.innerHTML = '<p class="text-xs uppercase tracking-wider text-slate-500 font-bold mb-2">শব্দভাণ্ডার ও সিলেবল ভাঙন (ক্লিক করে শুনুন):</p><div class="grid grid-cols-2 sm:grid-cols-3 gap-2">' +
-          slide.content.vocabulary.map(v => \`
-            <div onclick="speakWord('\${v.word}')" class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-emerald-50 hover:border-emerald-300 cursor-pointer transition-all">
-              <div class="flex justify-between items-center"><strong class="text-emerald-800 text-sm">\${v.icon} \${v.word}</strong><span class="text-[10px] text-slate-400 font-mono">\${v.phonetic}</span></div>
-              <span class="text-[11px] text-purple-700 font-semibold block mt-0.5">\${v.syllables.join(' • ')}</span>
-              <span class="text-xs text-slate-600 mt-0.5 block">\${v.meaning}</span>
-            </div>
-          \`).join('') + '</div>';
-      } else {
-        vocabContainer.innerHTML = '';
-      }
-
-      // Dots
-      const dotsContainer = document.getElementById('dots-container');
-      dotsContainer.innerHTML = deck.slides.map((_, i) => \`
-        <button type="button" aria-label="স্লাইড \${i + 1}" onclick="gotoSlide(\${i})" class="h-3.5 p-1 rounded-full transition-all flex items-center justify-center \${i === currentIdx ? 'w-7 bg-purple-600' : 'w-3.5 bg-slate-300 hover:bg-slate-400'}"></button>
-      \`).join('');
-    }
-
-    function clearWordHighlights() {
-      document.querySelectorAll('.offline-word').forEach(el => {
-        el.className = 'offline-word cursor-pointer px-1 py-0.5 rounded-lg transition-all duration-150 hover:bg-slate-100 hover:text-emerald-700';
-      });
-    }
-
-    function highlightWord(elementId) {
-      clearWordHighlights();
-      const el = document.getElementById(elementId);
-      if (el) {
-        el.className = 'offline-word cursor-pointer px-1.5 py-0.5 rounded-lg bg-amber-300 text-amber-950 font-black scale-110 shadow-sm ring-2 ring-amber-400 border border-amber-400';
-      }
-    }
-
-    function setSpeed(spd) {
-      speechSpeed = spd;
-      [0.25, 0.5, 0.7, 0.85].forEach(val => {
-        const id = 'spd-btn-' + (val === 0.25 ? '025' : val === 0.5 ? '05' : val === 0.7 ? '07' : '085');
-        const btn = document.getElementById(id);
-        if (btn) {
-          if (val === spd) {
-            btn.className = 'px-2 py-1 rounded-lg text-xs font-bold bg-purple-600 text-white shadow-2xs';
-          } else {
-            btn.className = 'px-2 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900';
-          }
-        }
-      });
-    }
-
-    function toggleAccent() {
-      accentMode = accentMode === 'bd' ? 'intl' : 'bd';
-      const btn = document.getElementById('accent-btn');
-      btn.innerText = accentMode === 'bd' ? '🇧🇩 দেশীয় উচ্চারণ' : '🌐 আন্তর্জাতিক এক্সেন্ট';
-      btn.className = accentMode === 'bd' 
-        ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-300 shadow-2xs' 
-        : 'px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-50 text-sky-800 border border-sky-300 shadow-2xs';
-    }
-
-    function toggleNotes() {
-      showNotes = !showNotes;
-      document.getElementById('teacher-notes-box').style.display = showNotes ? 'block' : 'none';
-      document.getElementById('notes-btn').classList.toggle('opacity-50', !showNotes);
-    }
-
-    function getSafeRate(rate) {
-      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-      return isMobile ? Math.max(0.5, rate) : rate;
-    }
-
-    function speakWord(word) {
-      if (!('speechSynthesis' in window)) return;
-      try { window.speechSynthesis.cancel(); } catch(e) {}
-      clearWordHighlights();
-
-      const utterance = new SpeechSynthesisUtterance(word);
-      const voices = window.speechSynthesis.getVoices() || [];
-      const safeSpeed = getSafeRate(speechSpeed);
-
-      if (accentMode === 'bd') {
-        const bdVoice = voices.find(v => v.lang.includes('en-IN') || v.name.includes('India')) || voices.find(v => v.lang.startsWith('en')) || voices[0];
-        if (bdVoice) { utterance.voice = bdVoice; utterance.lang = bdVoice.lang; }
-        else { utterance.lang = 'en-IN'; }
-        utterance.rate = safeSpeed;
-        utterance.pitch = 1.05;
-      } else {
-        const intlVoice = voices.find(v => v.lang.includes('en-US') || v.lang.includes('en-GB')) || voices.find(v => v.lang.startsWith('en')) || voices[0];
-        if (intlVoice) { utterance.voice = intlVoice; utterance.lang = intlVoice.lang; }
-        else { utterance.lang = 'en-US'; }
-        utterance.rate = safeSpeed;
-        utterance.pitch = 1.0;
-      }
-
-      if (window.speechSynthesis.paused) {
-        window.speechSynthesis.resume();
-      }
-      if (window.speechSynthesis.paused) {
-        window.speechSynthesis.resume();
-      }
-      window.speechSynthesis.speak(utterance);
-    }
-
-    function speakSentence(sIdx, onDone) {
-      if (!('speechSynthesis' in window)) return;
-      try { window.speechSynthesis.cancel(); } catch(e) {}
-
-      const sentenceText = deck.slides[currentIdx].content.englishText[sIdx];
-      const utterance = new SpeechSynthesisUtterance(sentenceText);
-      const voices = window.speechSynthesis.getVoices() || [];
-      const safeSpeed = getSafeRate(speechSpeed);
-
-      if (accentMode === 'bd') {
-        const bdVoice = voices.find(v => v.lang.includes('en-IN') || v.name.includes('India')) || voices.find(v => v.lang.startsWith('en')) || voices[0];
-        if (bdVoice) { utterance.voice = bdVoice; utterance.lang = bdVoice.lang; }
-        else { utterance.lang = 'en-IN'; }
-        utterance.rate = safeSpeed;
-        utterance.pitch = 1.05;
-      } else {
-        const intlVoice = voices.find(v => v.lang.includes('en-US') || v.lang.includes('en-GB')) || voices.find(v => v.lang.startsWith('en')) || voices[0];
-        if (intlVoice) { utterance.voice = intlVoice; utterance.lang = intlVoice.lang; }
-        else { utterance.lang = 'en-US'; }
-        utterance.rate = safeSpeed;
-        utterance.pitch = 1.0;
-      }
-
-      utterance.onboundary = (e) => {
-        if (e.name === 'word') {
-          const wIdx = getWordIndexAtChar(sentenceText, e.charIndex);
-          highlightWord('sent-' + sIdx + '-word-' + wIdx);
-        }
-      };
-
-      utterance.onend = () => {
-        clearWordHighlights();
-        if (onDone) onDone();
-      };
-      utterance.onerror = () => {
-        clearWordHighlights();
-      };
-
-      if (window.speechSynthesis.paused) {
-        window.speechSynthesis.resume();
-      }
-      window.speechSynthesis.speak(utterance);
-    }
-
-    function speakSlide() {
-      if (!('speechSynthesis' in window)) return;
-      if (isSpeaking) {
-        window.speechSynthesis.cancel();
-        clearWordHighlights();
-        isSpeaking = false;
-        document.getElementById('audio-btn-text').innerText = 'পাঠ শোনো';
-        return;
-      }
-
-      const sentences = deck.slides[currentIdx].content.englishText || [];
-      if (sentences.length === 0) return;
-
-      isSpeaking = true;
-      document.getElementById('audio-btn-text').innerText = 'থামাও';
-
-      let sIdx = 0;
-      function next() {
-        if (sIdx < sentences.length && isSpeaking) {
-          const cur = sIdx++;
-          speakSentence(cur, next);
-        } else {
-          isSpeaking = false;
-          clearWordHighlights();
-          document.getElementById('audio-btn-text').innerText = 'পাঠ শোনো';
-        }
-      }
-      next();
-    }
-
-    function prevSlide() {
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-      clearWordHighlights();
-      isSpeaking = false;
-      if (currentIdx > 0) { currentIdx--; renderSlide(); }
-    }
-
-    function nextSlide() {
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-      clearWordHighlights();
-      isSpeaking = false;
-      if (currentIdx < deck.slides.length - 1) { currentIdx++; renderSlide(); }
-    }
-
-    function gotoSlide(i) {
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-      clearWordHighlights();
-      isSpeaking = false;
-      currentIdx = i; renderSlide();
-    }
-
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight' || e.key === 'Space') nextSlide();
-      else if (e.key === 'ArrowLeft') prevSlide();
-    });
-
-    renderSlide();
-  </script>
-</body>
-</html>`;
-
-    const blob = new Blob([htmlTemplate], { type: "text/html;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `${activeDeck.grade}_${activeDeck.lesson}_Presentation.html`.replace(/[^a-zA-Z0-9_\-\.]/g, "_");
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
+    void import("./slides/slideOfflineHtmlExport").then((m) =>
+      m.downloadOfflineSlideDeckHtml(activeDeck)
+    );
   };
 
   const isColoringSlide = Boolean(
@@ -3479,7 +1872,7 @@ export default function MultimediaSlideDeck() {
                     playSentence(d.text, 100 + dIdx, d.speaker);
                     if (isMyTeam) {
                       playChime("fanfare");
-                      confetti({ particleCount: 25, spread: 50, origin: { y: 0.6 } });
+                      fireConfetti({ particleCount: 25, spread: 50, origin: { y: 0.6 } });
                     }
                   }}
                   onKeyDown={(e) => {
@@ -3488,7 +1881,7 @@ export default function MultimediaSlideDeck() {
                       playSentence(d.text, 100 + dIdx, d.speaker);
                       if (isMyTeam) {
                         playChime("fanfare");
-                        confetti({ particleCount: 25, spread: 50, origin: { y: 0.6 } });
+                        fireConfetti({ particleCount: 25, spread: 50, origin: { y: 0.6 } });
                       }
                     }
                   }}
@@ -3665,13 +2058,13 @@ export default function MultimediaSlideDeck() {
           </Button>
           <div className="min-w-0 max-w-full flex items-center gap-1.5 flex-wrap">
             <span className="text-[10px] sm:text-[11px] px-2 py-0.5 rounded-full font-semibold bg-slate-100 text-slate-700 border border-slate-200 truncate max-w-[200px] sm:max-w-none">
-              {activeDeck.unit}
+              {activeHeaderMeta.unit}
             </span>
             <span className="text-[10px] sm:text-[11px] px-2 py-0.5 rounded-full font-semibold bg-[#EEF8F3] text-[#00563F] border border-[#CBE5D8] shrink-0">
-              {activeDeck.grade}
+              {activeHeaderMeta.grade}
             </span>
             <h2 id="slideshow-title" className="font-bold text-xs sm:text-sm text-slate-900 truncate max-w-[220px] sm:max-w-[240px] md:max-w-none">
-              {activeDeck.lesson}
+              {activeHeaderMeta.lesson}
             </h2>
           </div>
         </div>
@@ -3776,7 +2169,9 @@ export default function MultimediaSlideDeck() {
             size="sm"
             leftIcon={<PenTool className="w-3.5 h-3.5" />}
             onClick={() => {
-              setIsPenActive(!isPenActive);
+              const next = !isPenActive;
+              if (next) setHasOpenedMarker(true);
+              setIsPenActive(next);
               playChime("click");
             }}
             aria-pressed={isPenActive}
@@ -4026,479 +2421,19 @@ export default function MultimediaSlideDeck() {
       <div className={`flex-1 flex flex-col justify-between relative bg-gradient-to-br from-slate-50/80 via-white to-purple-50/20 min-h-0 overflow-y-auto transition-all ${
         isFullscreen || isZenMode ? "p-3 sm:p-6 lg:p-8" : "p-3.5 sm:p-8 lg:p-10"
       }`}>
-        {/* 🖍️ Teacher Smart Marker / Annotation Suite (Phase 1) */}
-        {isPenActive && (
-          <div className="absolute inset-0 z-30 pointer-events-auto overflow-hidden">
-            {/* Floating Smart Marker Dock (Draggable & Minimizable) */}
-            {isToolbarMinimized ? (
-              <div
-                style={toolbarPos ? { left: `${toolbarPos.x}px`, top: `${toolbarPos.y}px` } : undefined}
-                className={toolbarPos ? "fixed z-50 pointer-events-auto flex items-center gap-1.5" : "absolute top-3 sm:top-4 left-1/2 -translate-x-1/2 z-40 pointer-events-auto flex items-center gap-1.5"}
-              >
-                <button
-                  type="button"
-                  onClick={() => { setIsToolbarMinimized(false); playChime("click"); }}
-                  className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 text-slate-800 shadow-xl backdrop-blur-md border border-purple-300 text-xs font-bold transition-all hover:scale-105 active:scale-95 animate-in fade-in zoom-in-95 duration-150"
-                  title="মার্কার টুলস বড় করুন"
-                >
-                  <PenTool className="w-3.5 h-3.5 text-purple-600" />
-                  <span>মার্কার মেনু</span>
-                  <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => { setIsPenActive(false); playChime("click"); }}
-                  className="p-1.5 rounded-full bg-white/95 text-rose-600 shadow-xl backdrop-blur-md border border-rose-200 hover:bg-rose-50 transition-all active:scale-95"
-                  title="মার্কার মোড বন্ধ করুন"
-                  aria-label="মার্কার মোড বন্ধ করুন"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-            ) : (
-              <aside 
-                role="toolbar" 
-                aria-label="স্মার্ট মার্কার ও ক্লাসরুম অ্যানোটেশন টুলস"
-                style={toolbarPos ? { left: `${toolbarPos.x}px`, top: `${toolbarPos.y}px` } : undefined}
-                className={toolbarPos 
-                  ? "fixed z-50 p-1.5 sm:p-2 rounded-2xl bg-white/95 backdrop-blur-md border border-purple-200/90 shadow-2xl flex items-center gap-1 sm:gap-1.5 max-w-[96vw] animate-in fade-in duration-150 select-none touch-manipulation" 
-                  : "absolute top-3 sm:top-4 left-1/2 -translate-x-1/2 p-1.5 sm:p-2 rounded-2xl bg-white/95 backdrop-blur-md border border-purple-200/90 shadow-2xl flex items-center gap-1 sm:gap-1.5 z-40 max-w-[96vw] animate-in fade-in duration-150 select-none touch-manipulation"
-                }
-              >
-                {/* Drag Handle */}
-                <div
-                  onPointerDown={handleToolbarDragStart}
-                  onPointerMove={handleToolbarDragMove}
-                  onPointerUp={handleToolbarDragEnd}
-                  onPointerCancel={handleToolbarDragEnd}
-                  className="cursor-grab active:cursor-grabbing p-1 text-slate-400 hover:text-purple-600 transition-colors select-none shrink-0"
-                  title="টুলবারটি ড্র্যাগ করে যেকোনো পাশে সরান"
-                >
-                  <GripVertical className="w-4 h-4" />
-                </div>
-
-                {/* Primary Tool Mode Cluster */}
-                <div className="flex items-center gap-0.5 sm:gap-1 bg-slate-100 p-0.5 rounded-xl shrink-0">
-                  {/* Pen */}
-                  <button
-                    type="button"
-                    onClick={() => { setMarkerTool("pen"); playChime("click"); }}
-                    className={`p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1 ${
-                      markerTool === "pen"
-                        ? "bg-white text-rose-700 shadow-xs ring-1 ring-rose-200"
-                        : "text-slate-600 hover:text-slate-900"
-                    }`}
-                    title="কলম / পেন মোড (লিখুন ও দাগ দিন)"
-                  >
-                    <PenTool className="w-3.5 h-3.5 text-rose-500" />
-                    <span className="hidden xl:inline">পেন</span>
-                  </button>
-
-                  {/* Highlighter */}
-                  <button
-                    type="button"
-                    onClick={() => { setMarkerTool("highlighter"); playChime("click"); }}
-                    className={`p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1 ${
-                      markerTool === "highlighter"
-                        ? "bg-white text-amber-700 shadow-xs ring-1 ring-amber-200"
-                        : "text-slate-600 hover:text-slate-900"
-                    }`}
-                    title="হাইলাইটার মোড (টেক্সট দৃশ্যমান রেখে হাইলাইট করুন)"
-                  >
-                    <Highlighter className="w-3.5 h-3.5 text-amber-500" />
-                    <span className="hidden xl:inline">হাইলাইটার</span>
-                  </button>
-
-                  {/* Shape with Popover Trigger */}
-                  <div className="relative">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (markerTool !== "shape") {
-                          setMarkerTool("shape");
-                          playChime("click");
-                        } else {
-                          setMarkerPopover(markerPopover === "shape" ? null : "shape");
-                          playChime("click");
-                        }
-                      }}
-                      className={`p-1.5 sm:px-2 sm:py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-0.5 ${
-                        markerTool === "shape"
-                          ? "bg-white text-purple-700 shadow-xs ring-1 ring-purple-300"
-                          : "text-slate-600 hover:text-slate-900"
-                      }`}
-                      title="স্মার্ট শেইপস (ক্লিক করে বৃত্ত/তীর/বক্স পছন্দ করুন)"
-                    >
-                      {shapeType === "circle" ? (
-                        <Circle className="w-3.5 h-3.5 text-purple-600" />
-                      ) : shapeType === "arrow" ? (
-                        <ArrowRight className="w-3.5 h-3.5 text-purple-600" />
-                      ) : (
-                        <Square className="w-3.5 h-3.5 text-purple-600" />
-                      )}
-                      <ChevronDown className="w-3 h-3 text-purple-400" />
-                    </button>
-
-                    {/* Shape Popover Menu */}
-                    {markerPopover === "shape" && (
-                      <div className="absolute top-full left-0 mt-2 z-50 bg-white/95 backdrop-blur-md rounded-2xl shadow-xl border border-purple-200 p-1.5 flex items-center gap-1 animate-in fade-in zoom-in-95 duration-100 min-w-max">
-                        <button
-                          type="button"
-                          onClick={() => { setShapeType("circle"); setMarkerPopover(null); playChime("click"); }}
-                          className={`px-2.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all ${
-                            shapeType === "circle" ? "bg-purple-100 text-purple-900 shadow-2xs" : "hover:bg-slate-100 text-slate-700"
-                          }`}
-                        >
-                          <Circle className="w-3.5 h-3.5 text-purple-600" />
-                          <span>বৃত্ত</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => { setShapeType("arrow"); setMarkerPopover(null); playChime("click"); }}
-                          className={`px-2.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all ${
-                            shapeType === "arrow" ? "bg-purple-100 text-purple-900 shadow-2xs" : "hover:bg-slate-100 text-slate-700"
-                          }`}
-                        >
-                          <ArrowRight className="w-3.5 h-3.5 text-purple-600" />
-                          <span>তীর</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => { setShapeType("box"); setMarkerPopover(null); playChime("click"); }}
-                          className={`px-2.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all ${
-                            shapeType === "box" ? "bg-purple-100 text-purple-900 shadow-2xs" : "hover:bg-slate-100 text-slate-700"
-                          }`}
-                        >
-                          <Square className="w-3.5 h-3.5 text-purple-600" />
-                          <span>বক্স</span>
-                        </button>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Laser */}
-                  <button
-                    type="button"
-                    onClick={() => { setMarkerTool("laser"); playChime("click"); }}
-                    className={`p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1 ${
-                      markerTool === "laser"
-                        ? "bg-white text-red-700 shadow-xs ring-1 ring-red-400"
-                        : "text-slate-600 hover:text-slate-900"
-                    }`}
-                    title="ম্যাজিক লেজার পয়েন্টার (ক্ষণস্থায়ী আলো)"
-                  >
-                    <Zap className="w-3.5 h-3.5 text-red-500 fill-red-500" />
-                    <span className="hidden xl:inline">লেজার</span>
-                  </button>
-
-                  {/* Spotlight */}
-                  <button
-                    type="button"
-                    onClick={() => { setMarkerTool("spotlight"); playChime("click"); }}
-                    className={`p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1 ${
-                      markerTool === "spotlight"
-                        ? "bg-white text-sky-700 shadow-xs ring-1 ring-sky-400"
-                        : "text-slate-600 hover:text-slate-900"
-                    }`}
-                    title="ক্লাসরুম স্পটলাইট (সার্চলাইট)"
-                  >
-                    <Flashlight className="w-3.5 h-3.5 text-sky-600" />
-                    <span className="hidden xl:inline">স্পটলাইট</span>
-                  </button>
-
-                  {/* Stamp with Popover Trigger */}
-                  <div className="relative">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (markerTool !== "stamp") {
-                          setMarkerTool("stamp");
-                          playChime("click");
-                        } else {
-                          setMarkerPopover(markerPopover === "stamp" ? null : "stamp");
-                          playChime("click");
-                        }
-                      }}
-                      className={`p-1.5 sm:px-2 sm:py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-0.5 ${
-                        markerTool === "stamp"
-                          ? "bg-white text-emerald-700 shadow-xs ring-1 ring-emerald-400"
-                          : "text-slate-600 hover:text-slate-900"
-                      }`}
-                      title="রিওয়ার্ড স্ট্যাম্প (ক্লিক করে স্ট্যাম্প পরিবর্তন করুন)"
-                    >
-                      <span className="text-sm leading-none">{selectedStamp}</span>
-                      <ChevronDown className="w-3 h-3 text-emerald-600" />
-                    </button>
-
-                    {/* Stamp Popover Menu */}
-                    {markerPopover === "stamp" && (
-                      <div className="absolute top-full left-0 mt-2 z-50 bg-white/95 backdrop-blur-md rounded-2xl shadow-xl border border-amber-200 p-1.5 flex items-center gap-1.5 animate-in fade-in zoom-in-95 duration-100 min-w-max">
-                        {["⭐", "✔️", "👏", "💯", "❤️"].map((s) => (
-                          <button
-                            key={s}
-                            type="button"
-                            onClick={() => {
-                              setSelectedStamp(s);
-                              setMarkerPopover(null);
-                              playChime("click");
-                            }}
-                            className={`p-1.5 rounded-xl text-lg transition-all ${
-                              selectedStamp === s ? "bg-amber-100 scale-125 shadow-2xs ring-1 ring-amber-400" : "hover:bg-slate-100 hover:scale-110"
-                            }`}
-                            title={`${s} স্ট্যাম্প`}
-                          >
-                            {s}
-                          </button>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Eraser */}
-                  <button
-                    type="button"
-                    onClick={() => { setMarkerTool("eraser"); playChime("click"); }}
-                    className={`p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1 ${
-                      markerTool === "eraser"
-                        ? "bg-white text-indigo-700 shadow-xs ring-1 ring-indigo-200"
-                        : "text-slate-600 hover:text-slate-900"
-                    }`}
-                    title="ইরেজার (ভুল দাগ মুছে ফেলুন)"
-                  >
-                    <Eraser className="w-3.5 h-3.5 text-indigo-600" />
-                    <span className="hidden xl:inline">ইরেজার</span>
-                  </button>
-                </div>
-
-                {/* 🎨 Color & Brush Size Flyout Popover Trigger */}
-                {markerTool !== "eraser" && markerTool !== "laser" && markerTool !== "spotlight" && markerTool !== "stamp" && (
-                  <div className="relative shrink-0">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setMarkerPopover(markerPopover === "color" ? null : "color");
-                        playChime("click");
-                      }}
-                      className={`flex items-center gap-1.5 px-2 py-1 rounded-xl border transition-all ${
-                        markerPopover === "color"
-                          ? "bg-purple-50 border-purple-300 ring-2 ring-purple-400/50 shadow-2xs"
-                          : "bg-slate-50 border-slate-200 hover:bg-slate-100"
-                      }`}
-                      title="রং ও ব্রাশ সাইজ নির্বাচন করুন"
-                      aria-label="রং ও সাইজ প্যালেট"
-                    >
-                      {/* Active Color Swatch Dot */}
-                      <span
-                        className="w-4 h-4 rounded-full border border-slate-400/60 shadow-2xs shrink-0"
-                        style={{ backgroundColor: penColor }}
-                      />
-                      {/* Active Brush Size Dot */}
-                      <span className="flex items-center gap-0.5 shrink-0">
-                        <span 
-                          className="rounded-full bg-slate-700 shrink-0"
-                          style={{
-                            width: brushSize === "fine" ? "4px" : brushSize === "medium" ? "7px" : "10px",
-                            height: brushSize === "fine" ? "4px" : brushSize === "medium" ? "7px" : "10px",
-                          }}
-                        />
-                      </span>
-                      <ChevronDown className="w-3 h-3 text-slate-500" />
-                    </button>
-
-                    {/* Flyout Color & Size Popover Palette */}
-                    {markerPopover === "color" && (
-                      <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 z-50 bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl border border-purple-200 p-3 space-y-3 animate-in fade-in zoom-in-95 duration-100 w-52 select-none">
-                        {/* Header */}
-                        <div className="flex items-center justify-between border-b border-slate-100 pb-1.5">
-                          <span className="text-[11px] font-black uppercase text-purple-900 tracking-wider">রং ও ব্রাশের মাপ</span>
-                          <button
-                            type="button"
-                            onClick={() => setMarkerPopover(null)}
-                            className="p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100"
-                          >
-                            <X className="w-3.5 h-3.5" />
-                          </button>
-                        </div>
-
-                        {/* Color Swatches Grid */}
-                        <div className="space-y-1">
-                          <span className="text-[10px] font-bold text-slate-500 block">মার্কার রং:</span>
-                          <div className="grid grid-cols-6 gap-1 sm:gap-1.5" role="group" aria-label="রং নির্বাচন">
-                            {[
-                              { color: "#ef4444", name: "লাল" },
-                              { color: "#f59e0b", name: "হলুদ" },
-                              { color: "#10b981", name: "সবুজ" },
-                              { color: "#0ea5e9", name: "নীল" },
-                              { color: "#8b5cf6", name: "বেগুনি" },
-                              { color: "#0f172a", name: "কালো" },
-                            ].map((item) => (
-                              <button
-                                key={item.color}
-                                type="button"
-                                onClick={() => {
-                                  setPenColor(item.color);
-                                  playChime("click");
-                                }}
-                                className={`w-8 h-8 sm:w-7 sm:h-7 min-w-[36px] min-h-[36px] rounded-full border-2 transition-transform cursor-pointer touch-manipulation flex items-center justify-center ${
-                                  penColor === item.color
-                                    ? "border-slate-900 scale-110 ring-2 ring-purple-400"
-                                    : "border-white hover:scale-105 shadow-2xs"
-                                }`}
-                                style={{ backgroundColor: item.color }}
-                                title={`${item.name} রং`}
-                              />
-                            ))}
-                          </div>
-                        </div>
-
-                        {/* Brush Thickness Buttons */}
-                        <div className="space-y-1 pt-1 border-t border-slate-100">
-                          <span className="text-[10px] font-bold text-slate-500 block">ব্রাশের মাপ:</span>
-                          <div className="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-xl">
-                            <button
-                              type="button"
-                              onClick={() => { setBrushSize("fine"); playChime("click"); }}
-                              className={`py-2 min-h-[40px] rounded-lg text-xs font-bold flex flex-col items-center justify-center gap-1 transition-all cursor-pointer touch-manipulation ${
-                                brushSize === "fine" ? "bg-white text-purple-900 shadow-2xs" : "text-slate-600 hover:text-slate-900"
-                              }`}
-                            >
-                              <span className="w-1.5 h-1.5 rounded-full bg-slate-800" />
-                              <span>চিকন</span>
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => { setBrushSize("medium"); playChime("click"); }}
-                              className={`py-2 min-h-[40px] rounded-lg text-xs font-bold flex flex-col items-center justify-center gap-1 transition-all cursor-pointer touch-manipulation ${
-                                brushSize === "medium" ? "bg-white text-purple-900 shadow-2xs" : "text-slate-600 hover:text-slate-900"
-                              }`}
-                            >
-                              <span className="w-2.5 h-2.5 rounded-full bg-slate-800" />
-                              <span>মাঝারি</span>
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => { setBrushSize("bold"); playChime("click"); }}
-                              className={`py-2 min-h-[40px] rounded-lg text-xs font-bold flex flex-col items-center justify-center gap-1 transition-all cursor-pointer touch-manipulation ${
-                                brushSize === "bold" ? "bg-white text-purple-900 shadow-2xs" : "text-slate-600 hover:text-slate-900"
-                              }`}
-                            >
-                              <span className="w-3.5 h-3.5 rounded-full bg-slate-800" />
-                              <span>মোটা</span>
-                            </button>
-                          </div>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                )}
-
-                <div className="h-4 w-[1px] bg-slate-200 shrink-0 mx-0.5" />
-
-                {/* Action Buttons: Undo, Redo, Camera, Clear, Minimize, Close */}
-                <div className="flex items-center gap-1 shrink-0" role="group" aria-label="মার্কার অ্যাকশন টুলস">
-                  <button
-                    type="button"
-                    onClick={handleUndo}
-                    disabled={!canUndo}
-                    aria-label="পূর্বের অবস্থায় ফিরুন (Undo)"
-                    className={`p-2 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-xl border transition-all touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 ${
-                      canUndo
-                        ? "bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200 active:scale-95"
-                        : "bg-slate-50 text-slate-300 border-slate-100 cursor-not-allowed"
-                    }`}
-                    title="পূর্বের অবস্থায় ফিরুন (Undo)"
-                  >
-                    <Undo2 className="w-4 h-4" />
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={handleRedo}
-                    disabled={!canRedo}
-                    aria-label="পরবর্তী অবস্থায় যান (Redo)"
-                    className={`p-2 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-xl border transition-all touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 ${
-                      canRedo
-                        ? "bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200 active:scale-95"
-                        : "bg-slate-50 text-slate-300 border-slate-100 cursor-not-allowed"
-                    }`}
-                    title="পরবর্তী অবস্থায় যান (Redo)"
-                  >
-                    <Redo2 className="w-4 h-4" />
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={exportAnnotatedSlide}
-                    aria-label="নোটসহ স্লাইড ছবি হিসেবে সেভ করুন (Save PNG)"
-                    className="p-2 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 transition-colors active:scale-95 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500"
-                    title="নোটসহ স্লাইড ছবি হিসেবে সেভ করুন (Save PNG)"
-                  >
-                    <Camera className="w-4 h-4" />
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={clearPenCanvas}
-                    aria-label="স্লাইডের সব আঁকা মুছে ফেলুন (Clear All)"
-                    className="p-2 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition-colors active:scale-95 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
-                    title="স্লাইডের সব আঁকা মুছে ফেলুন (Clear All)"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => { setIsToolbarMinimized(true); playChime("click"); }}
-                    aria-label="টুলবার ছোট করে রাখুন (Minimize)"
-                    className="p-2 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 border border-slate-200 transition-colors active:scale-95 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500"
-                    title="টুলবার ছোট করে রাখুন (Minimize)"
-                  >
-                    <ChevronUp className="w-4 h-4" />
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setIsPenActive(false)}
-                    aria-label="মার্কার টুলবার বন্ধ করুন (Close)"
-                    className="p-2 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 border border-slate-200 transition-colors active:scale-95 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-500"
-                    title="মার্কার টুলবার বন্ধ করুন (Close)"
-                  >
-                    <X className="w-4 h-4" />
-                  </button>
-                </div>
-              </aside>
-            )}
-
-            {/* Permanent Ink Canvas Layer (Pen, Highlighter, Shapes, Stamps, Eraser) */}
-            <canvas
-              ref={penCanvasRef}
-              className="absolute inset-0 w-full h-full touch-none"
-            />
-
-            {/* Auto-Fade Magic Laser / Spotlight / Shape Preview Layer */}
-            <canvas
-              ref={laserCanvasRef}
-              onPointerDown={handlePointerDown}
-              onPointerMove={handlePointerMove}
-              onPointerUp={handlePointerUp}
-              onPointerCancel={handlePointerUp}
-              className="absolute inset-0 w-full h-full touch-none"
-              style={{
-                cursor:
-                  markerTool === "laser"
-                    ? "crosshair"
-                    : markerTool === "eraser"
-                    ? "cell"
-                    : markerTool === "highlighter"
-                    ? "crosshair"
-                    : markerTool === "spotlight"
-                    ? "none"
-                    : markerTool === "stamp"
-                    ? "copy"
-                    : "crosshair",
-              }}
-            />
-          </div>
+        {/* 🖍️ Teacher Smart Marker / Annotation Suite (Lazy-loaded on first use) */}
+        {hasOpenedMarker && (
+          <DynamicSlideSmartMarkerOverlay
+            isActive={isPenActive}
+            onClose={() => setIsPenActive(false)}
+            activeDeck={activeDeck}
+            currentSlide={currentSlide}
+            currentSlideIndex={currentSlideIndex}
+            totalSlides={totalSlides}
+            isFullscreen={isFullscreen}
+            onDrawingChange={setIsDrawing}
+            playChime={playChime}
+          />
         )}
         {/* Dynamic Winter Snow Particle Canvas (Only active on winter scene) */}
         {currentSlide.sceneType === "winter" && (
@@ -4509,128 +2444,43 @@ export default function MultimediaSlideDeck() {
         )}
 
         <div className={`mx-auto w-full space-y-3 sm:space-y-4 relative z-10 transition-all ${isFullscreen || isZenMode ? "max-w-6xl" : "max-w-5xl"}`}>
-          {/* 🏆 Classroom Team Battle Scoreboard (Collapsible when toggled from top bar) */}
+          {/* 🏆 Classroom Team Battle Scoreboard */}
           {showScoreboard && (
-            <div className="p-4 sm:p-5 rounded-3xl bg-gradient-to-r from-amber-50/90 via-white to-purple-50/90 border border-amber-200 shadow-sm animate-scale-up space-y-3">
-              <div className="flex items-center justify-between pb-1 border-b border-amber-200/60">
-                <div className="flex items-center gap-1.5">
-                  <Trophy className="w-4 h-4 text-amber-500 shrink-0" />
-                  <h4 className="text-xs font-black uppercase text-slate-800">শ্রেণিকক্ষ টিম ব্যাটেল স্কোরবোর্ড</h4>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setShowScoreboard(false)}
-                  className="text-slate-400 hover:text-slate-600 text-xs font-bold px-2 py-0.5 rounded-lg hover:bg-slate-100 transition-colors"
-                >
-                  ✕ বন্ধ করুন
-                </button>
-              </div>
-
-              <div className="grid grid-cols-2 gap-3 sm:gap-4 max-w-md mx-auto">
-                {/* Team Shapla */}
-                <div className="p-3 rounded-2xl bg-emerald-100/80 border border-emerald-300 text-center space-y-1.5 shadow-2xs">
-                  <div className="text-xs font-bold text-emerald-900 flex items-center justify-center gap-1">
-                    <span>🌸</span>
-                    <span>দল শাপলা</span>
-                  </div>
-                  <div className="text-2xl font-black text-emerald-800">{teamShaplaScore}</div>
-                  <div className="flex items-center justify-center gap-2">
-                    <button 
-                      type="button"
-                      onClick={() => { setTeamShaplaScore(s => s + 1); playChime("fanfare"); }} 
-                      className="w-8 h-8 rounded-lg bg-[#006A4E] text-white font-bold text-sm hover:bg-[#005C44] flex items-center justify-center active:translate-y-px shadow-2xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E]"
-                      title="পয়েন্ট যোগ"
-                    >
-                      +
-                    </button>
-                    <button 
-                      type="button"
-                      onClick={() => setTeamShaplaScore(s => Math.max(0, s - 1))} 
-                      className="w-8 h-8 rounded-lg bg-[#EEF8F3] border border-[#CBE5D8] text-[#00563F] font-bold text-sm hover:bg-[#E0F2E9] flex items-center justify-center active:translate-y-px transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E]"
-                      title="পয়েন্ট বিয়োগ"
-                    >
-                      -
-                    </button>
-                  </div>
-                </div>
-
-                {/* Team Golap */}
-                <div className="p-3 rounded-2xl bg-rose-100/80 border border-rose-300 text-center space-y-1.5 shadow-2xs">
-                  <div className="text-xs font-bold text-rose-900 flex items-center justify-center gap-1">
-                    <span>🌹</span>
-                    <span>দল গোলাপ</span>
-                  </div>
-                  <div className="text-2xl font-black text-rose-800">{teamGolapScore}</div>
-                  <div className="flex items-center justify-center gap-2">
-                    <button 
-                      type="button"
-                      onClick={() => { setTeamGolapScore(s => s + 1); playChime("fanfare"); }} 
-                      className="w-8 h-8 rounded-lg bg-[#C0362C] text-white font-bold text-sm hover:bg-[#A1271F] flex items-center justify-center active:translate-y-px shadow-2xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C0362C]"
-                      title="পয়েন্ট যোগ"
-                    >
-                      +
-                    </button>
-                    <button 
-                      type="button"
-                      onClick={() => setTeamGolapScore(s => Math.max(0, s - 1))} 
-                      className="w-8 h-8 rounded-lg bg-[#FEF2F1] border border-[#F4C7C3] text-[#A1271F] font-bold text-sm hover:bg-[#FDE4E1] flex items-center justify-center active:translate-y-px transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C0362C]"
-                      title="পয়েন্ট বিয়োগ"
-                    >
-                      -
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              {/* Winner Announcement Banner */}
-              {scoreboardWinner && (
-                <div className="p-3 bg-gradient-to-r from-amber-500 via-amber-600 to-yellow-500 text-white font-black text-center text-xs sm:text-sm rounded-2xl shadow-md flex items-center justify-center gap-2 animate-bounce">
-                  <span className="text-lg">🏆</span>
-                  <span>{scoreboardWinner}</span>
-                </div>
-              )}
-
-              {/* Declare Winner */}
-              <div className="text-center pt-1 flex items-center justify-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    playChime("fanfare");
-                    confetti({ particleCount: 65, spread: 85, origin: { y: 0.6 } });
-                    const winner = teamShaplaScore > teamGolapScore 
-                      ? "দল শাপলা 🌸 বিজয়ী হয়েছে!" 
-                      : teamGolapScore > teamShaplaScore 
-                      ? "দল গোলাপ 🌹 বিজয়ী হয়েছে!" 
-                      : "উভয় দলই সমান পারদর্শী হয়েছে! 🤝";
-                    setScoreboardWinner(winner);
-                    speakBangla(`অভিনন্দন! ${winner}`);
-                  }}
-                  className="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs shadow-xs transition-all active:scale-95 inline-flex items-center justify-center gap-1.5"
-                  title="ফলাফল ঘোষণা ও কনফেটি"
-                >
-                  <Trophy className="w-3.5 h-3.5" />
-                  <span>ফলাফল ঘোষণা ও কনফেটি</span>
-                </button>
-                {scoreboardWinner && (
-                  <button
-                    type="button"
-                    onClick={() => setScoreboardWinner(null)}
-                    className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-500 text-xs font-bold"
-                    title="ব্যানার লুকান"
-                  >
-                    বন্ধ
-                  </button>
-                )}
-              </div>
-            </div>
+            <SlideTeamScoreboard
+              teamShaplaScore={teamShaplaScore}
+              teamGolapScore={teamGolapScore}
+              scoreboardWinner={scoreboardWinner}
+              onChangeShapla={setTeamShaplaScore}
+              onChangeGolap={setTeamGolapScore}
+              onSetWinner={setScoreboardWinner}
+              onClose={() => setShowScoreboard(false)}
+              playChime={playChime}
+              speakBangla={speakBangla}
+            />
           )}
 
           {/* 📖 Slide Presentation Arena */}
           <div className="w-full">
+            {isDeckLoading ? (
+              <div
+                role="status"
+                aria-live="polite"
+                className="w-full min-h-[420px] rounded-3xl bg-white border border-slate-200 p-8 flex flex-col items-center justify-center gap-3 text-center shadow-2xs"
+              >
+                <span
+                  aria-hidden="true"
+                  className="w-8 h-8 rounded-full border-2 border-[#006A4E]/25 border-t-[#006A4E] animate-spin"
+                />
+                <p className="text-sm font-bold text-slate-800">
+                  {activeHeaderMeta.lesson} পাঠটি লোড হচ্ছে...
+                </p>
+              </div>
+            ) : (
+              <>
             {/* 🎨 Interactive SVG Coloring Studio (Schema-driven via enableColoringStudio) */}
             {isColoringSlide && (
               <div className="p-3.5 sm:p-5 rounded-3xl bg-white border border-slate-200 shadow-xs">
-                <ActivityAColoringCanvas playChime={playChime} />
+                <DynamicActivityColoringCanvas playChime={playChime} />
               </div>
             )}
 
@@ -4640,278 +2490,17 @@ export default function MultimediaSlideDeck() {
                 {/* Mode 1: Split-View (50/50 Side-by-Side) */}
                 {storyViewMode === "split" && (
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-4 items-stretch min-h-[460px] lg:h-[calc(100vh-215px)] lg:max-h-[580px]">
-                    {/* Left 50%: Story / Crafting / Campus Visual Stage */}
+                    {/* Left 50%: Lazy-Loaded Visual Stage */}
                     <div className="h-full flex flex-col min-h-0">
-                      {selectedDeckId === "handwashing-steps" ? (
-                        <HandwashingVisualStage
-                          slideId={currentSlide.id}
-                          playChime={playChime}
-                          handleSpeak={handleSpeak}
-                          isFullTheater={false}
-                        />
-                      ) : selectedDeckId === "inclusive-rani" ? (
-                        <InclusiveEducationVisualStage
-                          slideId={currentSlide.id}
-                          playChime={playChime}
-                          handleSpeak={handleSpeak}
-                          isFullTheater={false}
-                        />
-                      ) : selectedDeckId === "save-water" || selectedDeckId === "uses-of-water" ? (
-                        <SaveWaterVisualStage
-                          slideId={currentSlide.id}
-                          playChime={playChime}
-                          handleSpeak={handleSpeak}
-                          isFullTheater={false}
-                        />
-                      ) : selectedDeckId === "hill-festival" ? (
-                        <HillFestivalVisualStage
-                          slideId={currentSlide.id}
-                          playChime={playChime}
-                          handleSpeak={handleSpeak}
-                          isFullTheater={false}
-                        />
-                      ) : selectedDeckId === "mitas-day" ? (
-                        <MitasDayVisualStage
-                          slideId={currentSlide.id}
-                          playChime={playChime}
-                          handleSpeak={handleSpeak}
-                          isFullTheater={false}
-                        />
-                      ) : selectedDeckId === "sagar-family" ? (
-                        <SagarFamilyVisualStage
-                          slideId={currentSlide.id}
-                          playChime={playChime}
-                          handleSpeak={handleSpeak}
-                          isFullTheater={false}
-                        />
-                      ) : selectedDeckId === "sagar-week" ? (
-                        <SagarsWeekVisualStage
-                          slideId={currentSlide.id}
-                          playChime={playChime}
-                          handleSpeak={handleSpeak}
-                          isFullTheater={false}
-                        />
-                      ) : selectedDeckId === "stationery-shop" ? (
-                        <StationeryShopVisualStage
-                          slideId={currentSlide.id}
-                          playChime={playChime}
-                          handleSpeak={handleSpeak}
-                          isFullTheater={false}
-                        />
-                      ) : selectedDeckId === "traffic-safety" ? (
-                        <TrafficSafetyVisualStage
-                          slideId={currentSlide.id}
-                          playChime={playChime}
-                          handleSpeak={handleSpeak}
-                          isFullTheater={false}
-                        />
-                      ) : selectedDeckId === "raju-firefighter-c4" ? (
-                        <RajuFirefighterVisualStage
-                          slideId={currentSlide.id}
-                          playChime={playChime}
-                          handleSpeak={handleSpeak}
-                          isFullTheater={false}
-                        />
-                      ) : selectedDeckId === "sreemangal-tea" ? (
-                        <SreemangalTeaVisualStage
-                          slideId={currentSlide.id}
-                          playChime={playChime}
-                          handleSpeak={handleSpeak}
-                          isFullTheater={false}
-                        />
-                      ) : selectedDeckId === "reshma-worker" ? (
-                        <ReshmaGarmentsWorkerVisualStage
-                          slideId={currentSlide.id}
-                          playChime={playChime}
-                          handleSpeak={handleSpeak}
-                          isFullTheater={false}
-                        />
-                      ) : selectedDeckId === "lion-and-mouse" ? (
-                        <LionAndMouseVisualStage
-                          slideId={currentSlide.id}
-                          playChime={playChime}
-                          handleSpeak={handleSpeak}
-                          isFullTheater={false}
-                        />
-                      ) : selectedDeckId === "clever-crow" ? (
-                        <CleverCrowVisualStage
-                          slideId={currentSlide.id}
-                          playChime={playChime}
-                          handleSpeak={handleSpeak}
-                          isFullTheater={false}
-                        />
-                      ) : selectedDeckId === "sima-jessica" ? (
-                        <SimaJessicaVisualStage
-                          slideId={currentSlide.id}
-                          playChime={playChime}
-                          handleSpeak={handleSpeak}
-                          isFullTheater={false}
-                        />
-                      ) : selectedDeckId === "saikats-family" ? (
-                        <SaikatsFamilyVisualStage
-                          slideId={currentSlide.id}
-                          playChime={playChime}
-                          handleSpeak={handleSpeak}
-                          isFullTheater={false}
-                        />
-                      ) : selectedDeckId === "food-pyramid" ? (
-                        <FoodPyramidVisualStage
-                          slideId={currentSlide.id}
-                          playChime={playChime}
-                          handleSpeak={handleSpeak}
-                          isFullTheater={false}
-                        />
-                      ) : selectedDeckId === "doctors-advice" ? (
-                        <DoctorsAdviceVisualStage
-                          slideId={currentSlide.id}
-                          playChime={playChime}
-                          handleSpeak={handleSpeak}
-                          isFullTheater={false}
-                        />
-                      ) : selectedDeckId === "maria-life-is-beautiful" ? (
-                        <MariaLifeIsBeautifulVisualStage
-                          slideId={currentSlide.id}
-                          playChime={playChime}
-                          handleSpeak={handleSpeak}
-                          isFullTheater={false}
-                        />
-                      ) : selectedDeckId === "liberation-war-museum" ? (
-                        <LiberationWarMuseumVisualStage
-                          slideId={currentSlide.id}
-                          playChime={playChime}
-                          handleSpeak={handleSpeak}
-                          isFullTheater={false}
-                        />
-                      ) : selectedDeckId === "hare-and-tortoise" ? (
-                        <HareAndTortoiseVisualStage
-                          slideId={currentSlide.id}
-                          playChime={playChime}
-                          handleSpeak={handleSpeak}
-                          isFullTheater={false}
-                        />
-                      ) : selectedDeckId === "saint-martins-island" ? (
-                        <SaintMartinsIslandVisualStage
-                          slideId={currentSlide.id}
-                          playChime={playChime}
-                          handleSpeak={handleSpeak}
-                          isFullTheater={false}
-                        />
-                      ) : selectedDeckId === "kishoreganj-district" ? (
-                        <KishoreganjDistrictVisualStage
-                          slideId={currentSlide.id}
-                          playChime={playChime}
-                          handleSpeak={handleSpeak}
-                          isFullTheater={false}
-                        />
-                      ) : selectedDeckId === "raju-occupations-c5" ? (
-                        <RajuOccupationsC5VisualStage
-                          slideId={currentSlide.id}
-                          playChime={playChime}
-                          handleSpeak={handleSpeak}
-                          isFullTheater={false}
-                        />
-                      ) : selectedDeckId === "introducing-jerin" ? (
-                        <IntroducingJerinVisualStage
-                          slideId={currentSlide.id}
-                          playChime={playChime}
-                          handleSpeak={handleSpeak}
-                          isFullTheater={false}
-                        />
-                      ) : selectedDeckId === "sabiha-family" ? (
-                        <SabihasFamilyVisualStage
-                          slideId={currentSlide.id}
-                          playChime={playChime}
-                          handleSpeak={handleSpeak}
-                          isFullTheater={false}
-                        />
-                      ) : selectedDeckId === "sunil-rahat-friends" ? (
-                        <SunilRahatFriendshipVisualStage
-                          slideId={currentSlide.id}
-                          playChime={playChime}
-                          handleSpeak={handleSpeak}
-                          isFullTheater={false}
-                        />
-                      ) : selectedDeckId === "school-library-card" ? (
-                        <SchoolLibraryCardVisualStage
-                          slideId={currentSlide.id}
-                          playChime={playChime}
-                          handleSpeak={handleSpeak}
-                          isFullTheater={false}
-                        />
-                      ) : selectedDeckId === "breakfast-routine" ? (
-                        <FazleAnitaBreakfastVisualStage
-                          slideId={currentSlide.id}
-                          playChime={playChime}
-                          handleSpeak={handleSpeak}
-                          isFullTheater={false}
-                        />
-                      ) : selectedDeckId === "calendar-months" ? (
-                        <CalendarMonthsVisualStage
-                          slideId={currentSlide.id}
-                          playChime={playChime}
-                          handleSpeak={handleSpeak}
-                          isFullTheater={false}
-                        />
-                      ) : selectedDeckId === "porshi-school" ? (
-                        <PorshisSchoolVisualStage
-                          slideId={currentSlide.id}
-                          playChime={playChime}
-                          handleSpeak={handleSpeak}
-                          isFullTheater={false}
-                        />
-                      ) : selectedDeckId === "osman-village" ? (
-                        <OsmansVillageLifeVisualStage
-                          slideId={currentSlide.id}
-                          playChime={playChime}
-                          handleSpeak={handleSpeak}
-                          isFullTheater={false}
-                        />
-                      ) : selectedDeckId === "oyshi-city-life" ? (
-                        <OyshisCityLifeVisualStage
-                          slideId={currentSlide.id}
-                          playChime={playChime}
-                          handleSpeak={handleSpeak}
-                          isFullTheater={false}
-                        />
-                      ) : selectedDeckId === "nusair-habits" ? (
-                        <NusairCleanlinessVisualStage
-                          slideId={currentSlide.id}
-                          playChime={playChime}
-                          handleSpeak={handleSpeak}
-                          isFullTheater={false}
-                        />
-                      ) : selectedDeckId === "water-pollution" ? (
-                        <WaterPollutionVisualStage
-                          slideId={currentSlide.id}
-                          playChime={playChime}
-                          handleSpeak={handleSpeak}
-                          isFullTheater={false}
-                        />
-                      ) : selectedDeckId === "making-a-paper-kite" ? (
-                        <KiteCraftingVisualStage
-                          slideId={currentSlide.id}
-                          playChime={playChime}
-                          handleSpeak={handleSpeak}
-                          isFullTheater={false}
-                        />
-                      ) : selectedDeckId === "ant-and-grasshopper" ? (
-                        <StoryVisualStage
-                          slideId={currentSlide.id}
-                          playChime={playChime}
-                          handleSpeak={handleSpeak}
-                          isFullTheater={false}
-                        />
-                      ) : (
-                        <GenericLessonVisualStage
-                          slideId={currentSlide.id}
-                          currentSlide={currentSlide}
-                          deck={activeDeck}
-                          playChime={playChime}
-                          handleSpeak={handleSpeak}
-                          isFullTheater={false}
-                          onOpenWorksheet={() => setShowWorksheetModal(true)}
-                        />
-                      )}
+                      <SlideVisualStageHost
+                        deckId={activeDeck.id}
+                        activeDeck={activeDeck}
+                        currentSlide={currentSlide}
+                        isFullTheater={false}
+                        playChime={playChime}
+                        handleSpeak={handleSpeak}
+                        onOpenWorksheet={() => setShowWorksheetModal(true)}
+                      />
                     </div>
                     {/* Right 50%: Tabbed Story Reading & Roleplay Arena */}
                     <div className="h-full flex flex-col min-h-0 p-3.5 sm:p-5 rounded-3xl bg-white border border-slate-200 shadow-2xs">
@@ -4958,276 +2547,15 @@ export default function MultimediaSlideDeck() {
                     {/* Mode 2: Full-Screen Visual Theater */}
                     {storyViewMode === "visual" && (
                       <div className="space-y-3">
-                        {selectedDeckId === "handwashing-steps" ? (
-                          <HandwashingVisualStage
-                            slideId={currentSlide.id}
-                            playChime={playChime}
-                            handleSpeak={handleSpeak}
-                            isFullTheater={true}
-                          />
-                        ) : selectedDeckId === "inclusive-rani" ? (
-                          <InclusiveEducationVisualStage
-                            slideId={currentSlide.id}
-                            playChime={playChime}
-                            handleSpeak={handleSpeak}
-                            isFullTheater={true}
-                          />
-                        ) : selectedDeckId === "save-water" || selectedDeckId === "uses-of-water" ? (
-                          <SaveWaterVisualStage
-                            slideId={currentSlide.id}
-                            playChime={playChime}
-                            handleSpeak={handleSpeak}
-                            isFullTheater={true}
-                          />
-                        ) : selectedDeckId === "hill-festival" ? (
-                          <HillFestivalVisualStage
-                            slideId={currentSlide.id}
-                            playChime={playChime}
-                            handleSpeak={handleSpeak}
-                            isFullTheater={true}
-                          />
-                        ) : selectedDeckId === "mitas-day" ? (
-                          <MitasDayVisualStage
-                            slideId={currentSlide.id}
-                            playChime={playChime}
-                            handleSpeak={handleSpeak}
-                            isFullTheater={true}
-                          />
-                        ) : selectedDeckId === "sagar-family" ? (
-                          <SagarFamilyVisualStage
-                            slideId={currentSlide.id}
-                            playChime={playChime}
-                            handleSpeak={handleSpeak}
-                            isFullTheater={true}
-                          />
-                        ) : selectedDeckId === "sagar-week" ? (
-                          <SagarsWeekVisualStage
-                            slideId={currentSlide.id}
-                            playChime={playChime}
-                            handleSpeak={handleSpeak}
-                            isFullTheater={true}
-                          />
-                        ) : selectedDeckId === "stationery-shop" ? (
-                          <StationeryShopVisualStage
-                            slideId={currentSlide.id}
-                            playChime={playChime}
-                            handleSpeak={handleSpeak}
-                            isFullTheater={true}
-                          />
-                        ) : selectedDeckId === "traffic-safety" ? (
-                          <TrafficSafetyVisualStage
-                            slideId={currentSlide.id}
-                            playChime={playChime}
-                            handleSpeak={handleSpeak}
-                            isFullTheater={true}
-                          />
-                        ) : selectedDeckId === "raju-firefighter-c4" ? (
-                          <RajuFirefighterVisualStage
-                            slideId={currentSlide.id}
-                            playChime={playChime}
-                            handleSpeak={handleSpeak}
-                            isFullTheater={true}
-                          />
-                        ) : selectedDeckId === "sreemangal-tea" ? (
-                          <SreemangalTeaVisualStage
-                            slideId={currentSlide.id}
-                            playChime={playChime}
-                            handleSpeak={handleSpeak}
-                            isFullTheater={true}
-                          />
-                        ) : selectedDeckId === "reshma-worker" ? (
-                          <ReshmaGarmentsWorkerVisualStage
-                            slideId={currentSlide.id}
-                            playChime={playChime}
-                            handleSpeak={handleSpeak}
-                            isFullTheater={true}
-                          />
-                        ) : selectedDeckId === "lion-and-mouse" ? (
-                          <LionAndMouseVisualStage
-                            slideId={currentSlide.id}
-                            playChime={playChime}
-                            handleSpeak={handleSpeak}
-                            isFullTheater={true}
-                          />
-                        ) : selectedDeckId === "clever-crow" ? (
-                          <CleverCrowVisualStage
-                            slideId={currentSlide.id}
-                            playChime={playChime}
-                            handleSpeak={handleSpeak}
-                            isFullTheater={true}
-                          />
-                        ) : selectedDeckId === "sima-jessica" ? (
-                          <SimaJessicaVisualStage
-                            slideId={currentSlide.id}
-                            playChime={playChime}
-                            handleSpeak={handleSpeak}
-                            isFullTheater={true}
-                          />
-                        ) : selectedDeckId === "saikats-family" ? (
-                          <SaikatsFamilyVisualStage
-                            slideId={currentSlide.id}
-                            playChime={playChime}
-                            handleSpeak={handleSpeak}
-                            isFullTheater={true}
-                          />
-                        ) : selectedDeckId === "food-pyramid" ? (
-                          <FoodPyramidVisualStage
-                            slideId={currentSlide.id}
-                            playChime={playChime}
-                            handleSpeak={handleSpeak}
-                            isFullTheater={true}
-                          />
-                        ) : selectedDeckId === "doctors-advice" ? (
-                          <DoctorsAdviceVisualStage
-                            slideId={currentSlide.id}
-                            playChime={playChime}
-                            handleSpeak={handleSpeak}
-                            isFullTheater={true}
-                          />
-                        ) : selectedDeckId === "maria-life-is-beautiful" ? (
-                          <MariaLifeIsBeautifulVisualStage
-                            slideId={currentSlide.id}
-                            playChime={playChime}
-                            handleSpeak={handleSpeak}
-                            isFullTheater={true}
-                          />
-                        ) : selectedDeckId === "liberation-war-museum" ? (
-                          <LiberationWarMuseumVisualStage
-                            slideId={currentSlide.id}
-                            playChime={playChime}
-                            handleSpeak={handleSpeak}
-                            isFullTheater={true}
-                          />
-                        ) : selectedDeckId === "hare-and-tortoise" ? (
-                          <HareAndTortoiseVisualStage
-                            slideId={currentSlide.id}
-                            playChime={playChime}
-                            handleSpeak={handleSpeak}
-                            isFullTheater={true}
-                          />
-                        ) : selectedDeckId === "saint-martins-island" ? (
-                          <SaintMartinsIslandVisualStage
-                            slideId={currentSlide.id}
-                            playChime={playChime}
-                            handleSpeak={handleSpeak}
-                            isFullTheater={true}
-                          />
-                        ) : selectedDeckId === "kishoreganj-district" ? (
-                          <KishoreganjDistrictVisualStage
-                            slideId={currentSlide.id}
-                            playChime={playChime}
-                            handleSpeak={handleSpeak}
-                            isFullTheater={true}
-                          />
-                        ) : selectedDeckId === "raju-occupations-c5" ? (
-                          <RajuOccupationsC5VisualStage
-                            slideId={currentSlide.id}
-                            playChime={playChime}
-                            handleSpeak={handleSpeak}
-                            isFullTheater={true}
-                          />
-                      ) : selectedDeckId === "introducing-jerin" ? (
-                          <IntroducingJerinVisualStage
-                            slideId={currentSlide.id}
-                            playChime={playChime}
-                            handleSpeak={handleSpeak}
-                            isFullTheater={true}
-                          />
-                        ) : selectedDeckId === "sabiha-family" ? (
-                          <SabihasFamilyVisualStage
-                            slideId={currentSlide.id}
-                            playChime={playChime}
-                            handleSpeak={handleSpeak}
-                            isFullTheater={true}
-                          />
-                        ) : selectedDeckId === "sunil-rahat-friends" ? (
-                          <SunilRahatFriendshipVisualStage
-                            slideId={currentSlide.id}
-                            playChime={playChime}
-                            handleSpeak={handleSpeak}
-                            isFullTheater={true}
-                          />
-                        ) : selectedDeckId === "school-library-card" ? (
-                          <SchoolLibraryCardVisualStage
-                            slideId={currentSlide.id}
-                            playChime={playChime}
-                            handleSpeak={handleSpeak}
-                            isFullTheater={true}
-                          />
-                        ) : selectedDeckId === "breakfast-routine" ? (
-                          <FazleAnitaBreakfastVisualStage
-                            slideId={currentSlide.id}
-                            playChime={playChime}
-                            handleSpeak={handleSpeak}
-                            isFullTheater={true}
-                          />
-                        ) : selectedDeckId === "calendar-months" ? (
-                          <CalendarMonthsVisualStage
-                            slideId={currentSlide.id}
-                            playChime={playChime}
-                            handleSpeak={handleSpeak}
-                            isFullTheater={true}
-                          />
-                        ) : selectedDeckId === "porshi-school" ? (
-                          <PorshisSchoolVisualStage
-                            slideId={currentSlide.id}
-                            playChime={playChime}
-                            handleSpeak={handleSpeak}
-                            isFullTheater={true}
-                          />
-                        ) : selectedDeckId === "osman-village" ? (
-                          <OsmansVillageLifeVisualStage
-                            slideId={currentSlide.id}
-                            playChime={playChime}
-                            handleSpeak={handleSpeak}
-                            isFullTheater={true}
-                          />
-                        ) : selectedDeckId === "oyshi-city-life" ? (
-                          <OyshisCityLifeVisualStage
-                            slideId={currentSlide.id}
-                            playChime={playChime}
-                            handleSpeak={handleSpeak}
-                            isFullTheater={true}
-                          />
-                        ) : selectedDeckId === "nusair-habits" ? (
-                          <NusairCleanlinessVisualStage
-                            slideId={currentSlide.id}
-                            playChime={playChime}
-                            handleSpeak={handleSpeak}
-                            isFullTheater={true}
-                          />
-                        ) : selectedDeckId === "water-pollution" ? (
-                          <WaterPollutionVisualStage
-                            slideId={currentSlide.id}
-                            playChime={playChime}
-                            handleSpeak={handleSpeak}
-                            isFullTheater={true}
-                          />
-                        ) : selectedDeckId === "making-a-paper-kite" ? (
-                          <KiteCraftingVisualStage
-                            slideId={currentSlide.id}
-                            playChime={playChime}
-                            handleSpeak={handleSpeak}
-                            isFullTheater={true}
-                          />
-                        ) : selectedDeckId === "ant-and-grasshopper" ? (
-                          <StoryVisualStage
-                            slideId={currentSlide.id}
-                            playChime={playChime}
-                            handleSpeak={handleSpeak}
-                            isFullTheater={true}
-                          />
-                        ) : (
-                          <GenericLessonVisualStage
-                            slideId={currentSlide.id}
-                            currentSlide={currentSlide}
-                            deck={activeDeck}
-                            playChime={playChime}
-                            handleSpeak={handleSpeak}
-                            isFullTheater={true}
-                            onOpenWorksheet={() => setShowWorksheetModal(true)}
-                          />
-                        )}
+                        <SlideVisualStageHost
+                          deckId={activeDeck.id}
+                          activeDeck={activeDeck}
+                          currentSlide={currentSlide}
+                          isFullTheater={true}
+                          playChime={playChime}
+                          handleSpeak={handleSpeak}
+                          onOpenWorksheet={() => setShowWorksheetModal(true)}
+                        />
                         {/* Cinema Subtitle Bar below the visual stage */}
                         <div className="p-3.5 rounded-2xl bg-white border border-purple-100 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                           <div className="flex items-center gap-2">
@@ -5354,6 +2682,8 @@ export default function MultimediaSlideDeck() {
                     )}
                   </div>
                 ) : null}
+              </>
+            )}
           </div>
         </div>
 
@@ -5416,660 +2746,74 @@ export default function MultimediaSlideDeck() {
         </nav>
       </div>
 
-      {/* 👩‍🏫 NCTB Teacher's Guide Slide-Up Teleprompter Drawer (User Option: Drawer Mode) */}
+      {/* 👩‍🏫 NCTB Teacher's Guide Slide-Up Teleprompter Drawer */}
       {isTeacherNotesExpanded && (
-        <div 
-          role="dialog" 
-          aria-modal="true" 
-          aria-label="এনসিটিবি শিক্ষক সহায়িকা নির্দেশনা"
-          onClick={() => {
-            setIsTeacherNotesExpanded(false);
-            playChime("click");
-          }}
-          className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/40 backdrop-blur-xs p-0 sm:p-4 animate-fade-in pointer-events-auto"
-        >
-          <div 
-            className="bg-white rounded-t-3xl sm:rounded-3xl border border-purple-200 shadow-2xl w-full max-w-4xl max-h-[85vh] sm:max-h-[75vh] flex flex-col overflow-hidden animate-slide-up"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Drawer Header */}
-            <div className="p-3.5 sm:p-4 bg-[#F8FAFC] border-b border-slate-200 flex items-center justify-between shrink-0">
-              <div className="flex items-center gap-2.5">
-                <span className="p-2 rounded-xl bg-[#EEF8F3] text-[#00563F] border border-[#CBE5D8] shadow-2xs">
-                  <GraduationCap className="w-5 h-5" />
-                </span>
-                <div>
-                  <h3 className="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2 flex-wrap">
-                    <span>এনসিটিবি শিক্ষক সহায়িকা নির্দেশনা (Teacher&apos;s Guide)</span>
-                    <span className="text-[10px] font-bold text-[#00563F] bg-[#EEF8F3] px-2 py-0.5 rounded-full border border-[#CBE5D8]">
-                      NCTB TG 2026
-                    </span>
-                  </h3>
-                  <p className="text-xs text-slate-500 font-medium">
-                    {currentSlide.phase} • সময় বরাদ্দ: {currentSlide.duration}
-                  </p>
-                </div>
-              </div>
-              <IconButton
-                icon={<X className="w-5 h-5" />}
-                ariaLabel="শিক্ষক সহায়িকা বন্ধ করুন"
-                variant="ghost"
-                size="sm"
-                onClick={() => {
-                  setIsTeacherNotesExpanded(false);
-                  playChime("click");
-                }}
-              />
-            </div>
-
-            {/* Drawer Body */}
-            <div className="p-4 sm:p-6 overflow-y-auto space-y-4 text-xs sm:text-sm">
-              <div className="p-4 rounded-2xl bg-[#EEF8F3] border border-[#CBE5D8] text-slate-900 font-medium leading-relaxed">
-                <p>{currentSlide.teacherNotes}</p>
-              </div>
-
-              {currentSlide.quickTeachingSteps && (
-                <div className="space-y-2">
-                  <h4 className="text-xs font-bold uppercase text-slate-600">৩-ধাপের ক্লাসরুম পাঠদান কৌশল (Quick Steps):</h4>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                    {currentSlide.quickTeachingSteps.map((step, sIdx) => (
-                      <div key={sIdx} className="p-3 rounded-xl bg-white border border-purple-100 shadow-2xs font-semibold text-purple-900 flex items-start gap-2">
-                        <span className="w-5 h-5 rounded-full bg-purple-100 text-purple-700 flex items-center justify-center text-xs font-black shrink-0">
-                          {sIdx + 1}
-                        </span>
-                        <span>{step}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* Drawer Footer */}
-            <div className="p-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 shrink-0">
-              <span>কিবোর্ড শর্টকাট: <kbd className="px-1.5 py-0.5 bg-white border rounded">Esc</kbd> চেপে বন্ধ করুন</span>
-              <Button
-                variant="ink"
-                size="sm"
-                onClick={() => {
-                  setIsTeacherNotesExpanded(false);
-                  playChime("click");
-                }}
-              >
-                বুঝেছি, বন্ধ করুন
-              </Button>
-            </div>
-          </div>
-        </div>
+        <SlideTeacherGuideDrawer
+          currentSlide={currentSlide}
+          onClose={() => setIsTeacherNotesExpanded(false)}
+          playChime={playChime}
+        />
       )}
 
-      {/* 🧩 3. Interactive Sentence Builder Puzzle Modal */}
+      {/* 🧩 Interactive Sentence Builder Puzzle Modal */}
       {showSentencePuzzle && (
-        <div 
-          role="dialog" 
-          aria-modal="true" 
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-3 sm:p-4 animate-fade-in"
-        >
-          <div className="bg-white rounded-3xl p-5 sm:p-7 max-w-xl w-full border border-slate-200 shadow-2xl space-y-5 animate-scale-up">
-            {/* Modal Header */}
-            <div className="flex items-center justify-between pb-2 border-b border-slate-100">
-              <div className="flex items-center gap-2">
-                <span className="p-2 bg-amber-100 text-amber-900 rounded-xl text-xl">🧩</span>
-                <div>
-                  <h3 className="font-black text-base sm:text-lg text-slate-900">
-                    সেন্টেন্স বিল্ডার পাজল (Sentence Builder)
-                  </h3>
-                  <p className="text-xs text-slate-500 font-medium">এলোমেলো শব্দগুলো সাজিয়ে সঠিক বাক্য তৈরি করো</p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setShowSentencePuzzle(false)}
-                className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-500"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            {/* Target hint & audio button */}
-            <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between">
-              <div>
-                <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">লক্ষ্য বাক্য অডিও (Target Audio):</span>
-                <p className="text-xs sm:text-sm font-semibold text-slate-700 italic">সঠিক ক্রম শুনে শব্দে ক্লিক করো</p>
-              </div>
-              <button
-                type="button"
-                onClick={() => handleSpeak(puzzleTargetSentence)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs shadow-2xs transition-all active:scale-95"
-              >
-                <Volume2 className="w-4 h-4" />
-                <span>বাক্যটি শুনুন</span>
-              </button>
-            </div>
-
-            {/* Assembled Sentence Area */}
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-slate-600 uppercase">তোমার সাজানো বাক্য (শব্দ বাদ দিতে ক্লিক করো):</span>
-                {userBuiltWords.length > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setScrambledWords((prev) => [...prev, ...userBuiltWords]);
-                      setUserBuiltWords([]);
-                      setPuzzleSolved(false);
-                    }}
-                    className="text-[11px] text-rose-600 hover:underline font-bold"
-                  >
-                    রিসেট ↺
-                  </button>
-                )}
-              </div>
-              <div className="min-h-[64px] p-3 rounded-2xl bg-amber-50/60 border-2 border-dashed border-amber-300 flex flex-wrap gap-2 items-center">
-                {userBuiltWords.length === 0 ? (
-                  <span className="text-xs text-amber-800/60 font-medium italic">নিচের শব্দগুলোতে ক্লিক করে এখানে যোগ করো...</span>
-                ) : (
-                  userBuiltWords.map((item) => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => handleRemovePuzzleWord(item)}
-                      className="px-3 py-1.5 rounded-xl bg-white border border-amber-300 shadow-2xs text-slate-900 font-bold text-sm hover:bg-rose-50 hover:border-rose-300 hover:text-rose-700 transition-all active:scale-95 flex items-center gap-1"
-                      title="মুছে ফেলতে ক্লিক করো"
-                    >
-                      <span>{item.word}</span>
-                      <span className="text-xs text-slate-400 font-normal">✕</span>
-                    </button>
-                  ))
-                )}
-              </div>
-            </div>
-
-            {/* Scrambled Word Bank */}
-            <div className="space-y-2">
-              <span className="text-xs font-bold text-slate-600 uppercase">শব্দ ভাণ্ডার (ক্লিক করে বাক্যে বসাও):</span>
-              <div className="flex flex-wrap gap-2 min-h-[48px] p-2 bg-slate-50 rounded-2xl border border-slate-200">
-                {scrambledWords.map((item) => (
-                  <Button
-                    key={item.id}
-                    variant="primary"
-                    size="sm"
-                    onClick={() => handlePickPuzzleWord(item)}
-                  >
-                    {item.word}
-                  </Button>
-                ))}
-                {scrambledWords.length === 0 && !puzzleSolved && (
-                  <span className="text-xs text-slate-400 italic">সকল শব্দ সাজানো হয়েছে, যাচাই হচ্ছে...</span>
-                )}
-              </div>
-            </div>
-
-            {/* Completion Banner */}
-            {puzzleSolved && (
-              <div className="p-3.5 rounded-2xl bg-[#EEF8F3] border border-[#10956A] text-[#00563F] flex items-center justify-between gap-3 pp-pop">
-                <div className="flex items-center gap-2">
-                  <span className="text-2xl">🎉</span>
-                  <div>
-                    <p className="font-bold text-sm">অসাধারণ! বাক্য গঠন সম্পূর্ণ হয়েছে!</p>
-                    <p className="text-xs font-medium text-[#006A4E]">&quot;{puzzleTargetSentence}&quot;</p>
-                  </div>
-                </div>
-                <Button
-                  variant="play-green"
-                  size="sm"
-                  onClick={() => {
-                    playChime("fanfare");
-                    confetti({ particleCount: 50, spread: 80, origin: { y: 0.6 } });
-                  }}
-                >
-                  👏 সাবাশ!
-                </Button>
-              </div>
-            )}
-          </div>
-        </div>
+        <SlideSentencePuzzleModal
+          puzzleTargetSentence={puzzleTargetSentence}
+          scrambledWords={scrambledWords}
+          userBuiltWords={userBuiltWords}
+          puzzleSolved={puzzleSolved}
+          onPickWord={handlePickPuzzleWord}
+          onRemoveWord={handleRemovePuzzleWord}
+          onResetWords={() => {
+            setScrambledWords((prev) => [...prev, ...userBuiltWords]);
+            setUserBuiltWords([]);
+            setPuzzleSolved(false);
+          }}
+          onClose={() => setShowSentencePuzzle(false)}
+          handleSpeak={handleSpeak}
+          playChime={playChime}
+        />
       )}
 
       {/* 🔍 Syllable Phonics Inspector Modal */}
       {inspectedWord && (
-        <div 
-          role="dialog" 
-          aria-modal="true" 
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-sm p-3 sm:p-4 animate-fade-in overflow-y-auto"
-        >
-          <div className="bg-white rounded-3xl p-5 sm:p-8 max-w-md w-full border border-slate-200 shadow-2xl space-y-4 max-h-[88vh] overflow-y-auto no-scrollbar my-auto">
-            <div className="flex items-center justify-between">
-              <span className="text-3xl p-2 bg-emerald-50 rounded-2xl border border-emerald-100">
-                {inspectedWord.icon}
-              </span>
-              <button
-                type="button"
-                onClick={() => setInspectedWord(null)}
-                aria-label="শব্দ বিবরণ উইন্ডো বন্ধ করুন"
-                className="p-2 min-w-[40px] min-h-[40px] rounded-xl hover:bg-slate-100 text-slate-400 hover:text-slate-600 flex items-center justify-center touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
-                {inspectedWord.partOfSpeech}
-              </span>
-              <h3 className="text-3xl font-black text-slate-900 mt-1">
-                {inspectedWord.word}
-              </h3>
-              <p className="text-xs font-mono text-slate-400">{inspectedWord.phonetic}</p>
-            </div>
-
-            {/* Syllables Clap Box */}
-            <div className="p-4 rounded-2xl bg-purple-50 border border-purple-200 space-y-2 text-center">
-              <p className="text-xs font-bold text-purple-900 uppercase">সিলেবল ভাঙন (ক্লিক করে হাততালি ড্রিল করো):</p>
-              <div className="flex items-center justify-center gap-2 flex-wrap">
-                {inspectedWord.syllables.map((syl, sIdx) => (
-                  <button 
-                    key={sIdx}
-                    type="button"
-                    onClick={() => {
-                      playChime("click");
-                      handleSpeak(syl);
-                    }}
-                    className="px-4 py-2 rounded-xl bg-white hover:bg-[#EEF8F3] active:translate-y-px border border-[#CBE5D8] text-[#0F172A] font-bold text-lg shadow-2xs transition-colors cursor-pointer inline-flex items-center gap-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E]"
-                    title={`শুনুন: ${syl}`}
-                  >
-                    <span>👏</span>
-                    <span>{syl}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="space-y-1">
-              <strong className="text-xs uppercase text-slate-500 block">বাংলা অর্থ:</strong>
-              <p className="text-base font-bold text-slate-800">{inspectedWord.meaning}</p>
-            </div>
-
-            <div className="space-y-1">
-              <strong className="text-xs uppercase text-slate-500 block">বাক্যে প্রয়োগ (Example Sentence):</strong>
-              <p className="text-sm font-semibold text-slate-700 italic bg-slate-50 p-3 rounded-xl border border-slate-200">
-                &quot;{inspectedWord.example}&quot;
-              </p>
-            </div>
-
-            <div className="pt-3 border-t border-slate-100 space-y-2.5">
-              <div className="flex items-center justify-between gap-2 flex-wrap">
-                <span className="text-xs text-slate-500 font-bold">সিলেবল শোনার গতি:</span>
-                <SegmentedControl
-                  value={String(speechSpeed) as "0.25" | "0.5" | "0.7" | "0.85"}
-                  onChange={(val) => setSpeechSpeed(Number(val) as 0.25 | 0.5 | 0.7 | 0.85)}
-                  ariaLabel="সিলেবল শোনার গতি"
-                  roleMode="radiogroup"
-                  size="sm"
-                  options={[
-                    { value: "0.25", label: "🐢 ০.২৫x" },
-                    { value: "0.5", label: "০.৫x" },
-                    { value: "0.7", label: "০.৭x" },
-                    { value: "0.85", label: "স্বাভাবিক" },
-                  ]}
-                />
-              </div>
-
-              <div className="flex items-center gap-2 w-full">
-                <Button
-                  variant="primary"
-                  size="md"
-                  leftIcon={<Volume2 className="w-4 h-4" />}
-                  onClick={() => handleSpeak(inspectedWord.word, "bd")}
-                  title="সহজ ও স্পষ্ট বাংলাদেশি ক্লাসরুম উচ্চারণ"
-                  className="flex-1"
-                >
-                  🇧🇩 দেশীয় উচ্চারণ
-                </Button>
-                <Button
-                  variant="secondary"
-                  size="md"
-                  leftIcon={<Volume2 className="w-4 h-4 text-[#006A4E]" />}
-                  onClick={() => handleSpeak(inspectedWord.word, "intl")}
-                  title="আন্তর্জাতিক ব্রিটিশ/আমেরিকান এক্সেন্ট"
-                  className="flex-1"
-                >
-                  🌐 আন্তর্জাতিক এক্সেন্ট
-                </Button>
-              </div>
-            </div>
-          </div>
-        </div>
+        <SlideSyllableInspectorModal
+          inspectedWord={inspectedWord}
+          speechSpeed={speechSpeed}
+          onSpeechSpeedChange={setSpeechSpeed}
+          onClose={() => setInspectedWord(null)}
+          handleSpeak={handleSpeak}
+          playChime={playChime}
+        />
       )}
 
-      {/* 📄 1-Click Printable Lesson 1 Practice Worksheet Modal */}
+      {/* 📄 1-Click Printable Practice Worksheet Modal */}
       {showWorksheetModal && (
-        <div 
-          role="dialog" 
-          aria-modal="true" 
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-2 sm:p-4 animate-fade-in overflow-y-auto"
-        >
-          <div className="bg-white rounded-3xl p-4 sm:p-8 max-w-3xl w-full border border-slate-200 shadow-2xl space-y-6 my-auto max-h-[92vh] overflow-y-auto no-scrollbar print:max-h-none print:overflow-visible">
-            {/* Modal Header */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200 print:hidden">
-              <div className="flex items-center gap-2">
-                <FileText className="w-5 h-5 text-purple-600 shrink-0" />
-                <h3 className="font-black text-sm sm:text-lg text-slate-900 leading-snug">
-                  ক্লাসরুম প্র্যাকটিস ওয়ার্কশিট
-                </h3>
-              </div>
-              <div className="flex items-center gap-2 self-end sm:self-auto shrink-0">
-                <Button
-                  variant="ink"
-                  size="sm"
-                  leftIcon={<Printer className="w-3.5 h-3.5" />}
-                  onClick={() => window.print()}
-                >
-                  প্রিন্ট করুন
-                </Button>
-                <IconButton
-                  icon={<X className="w-4 h-4" />}
-                  ariaLabel="ওয়ার্কশিট উইন্ডো বন্ধ করুন"
-                  variant="secondary"
-                  size="sm"
-                  onClick={() => setShowWorksheetModal(false)}
-                />
-              </div>
-            </div>
-
-            {/* Printable A4 Paper Layout Preview */}
-            <div className="worksheet-print-area p-4 sm:p-8 rounded-2xl border-2 border-slate-300 bg-white space-y-5 text-slate-900 print:border-none print:p-0">
-              {/* Paper Top Heading */}
-              <div className="text-center border-b-2 border-slate-900 pb-3 space-y-1">
-                <h2 className="text-lg sm:text-xl font-black">{activeDeck.worksheetCompanion.schoolHeader}</h2>
-                <h3 className="text-sm sm:text-base font-bold text-slate-700">{activeDeck.worksheetCompanion.examTitle}</h3>
-                <div className="flex items-center justify-center gap-2 sm:gap-4 text-xs font-semibold pt-1 flex-wrap">
-                  <span>শ্রেণি: {activeDeck.worksheetCompanion.classGrade}</span>
-                  <span>•</span>
-                  <span>বিষয়: {activeDeck.worksheetCompanion.subject}</span>
-                  <span>•</span>
-                  <span>সময়: {activeDeck.worksheetCompanion.time}</span>
-                  <span>•</span>
-                  <span>পূর্ণমান: {activeDeck.worksheetCompanion.marks}</span>
-                </div>
-                <div className="pt-2 flex flex-wrap gap-2 justify-between text-xs text-slate-600">
-                  <div className="flex items-center gap-1.5 flex-1 min-w-[140px]">
-                    <span className="shrink-0 font-bold">শিক্ষার্থীর নাম:</span>
-                    <span className="border-b border-dotted border-slate-400 flex-1 min-w-[50px] h-3"></span>
-                  </div>
-                  <div className="flex items-center gap-1">
-                    <span className="shrink-0 font-bold">রোল:</span>
-                    <span className="border-b border-dotted border-slate-400 w-10 h-3"></span>
-                  </div>
-                  <div className="flex items-center gap-1">
-                    <span className="shrink-0 font-bold">তারিখ:</span>
-                    <span className="border-b border-dotted border-slate-400 w-20 h-3"></span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Sections */}
-              <div className="space-y-4 text-xs sm:text-sm">
-                {activeDeck.worksheetCompanion?.sections?.map((sec, idx) => (
-                  <div key={idx} className="space-y-2">
-                    <h4 className="font-black text-slate-900">{sec.title}</h4>
-                    <p className="text-slate-600 font-medium italic">{sec.instruction}</p>
-
-                    {sec.type === "mcq" && (
-                      <div className="space-y-2 pl-2">
-                        {(sec.content as { q: string; options: string[]; answer?: string }[]).map((q, qIdx: number) => (
-                          <div key={qIdx} className="space-y-1">
-                            <p className="font-bold">{q.q}</p>
-                            <div className="grid grid-cols-2 gap-2 pl-4">
-                              {q.options.map((opt: string, oIdx: number) => (
-                                <span key={oIdx} className="text-slate-700">▢ {opt}</span>
-                              ))}
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-
-                    {sec.type === "matching" && (
-                      <div className="grid grid-cols-2 gap-3 pl-2">
-                        <div className="space-y-1 font-bold">
-                          <p className="underline text-slate-500">Column A</p>
-                          {(sec.content as { a: string; b: string }[]).map((m, mIdx: number) => (
-                            <p key={mIdx}>{mIdx + 1}. {m.a}</p>
-                          ))}
-                        </div>
-                        <div className="space-y-1 font-bold">
-                          <p className="underline text-slate-500">Column B</p>
-                          {(sec.content as { a: string; b: string }[]).map((m, mIdx: number) => (
-                            <p key={mIdx}>(__) {m.b}</p>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-
-                    {sec.type === "punctuation" && (
-                      <div className="space-y-1.5 pl-2 font-bold">
-                        {(sec.content as string[]).map((line: string, lIdx: number) => (
-                          <p key={lIdx}>{line}</p>
-                        ))}
-                      </div>
-                    )}
-
-                    {sec.type === "fillInTheBlanks" && (
-                      <div className="space-y-1.5 pl-2 font-bold">
-                        {(sec.content as string[]).map((line: string, lIdx: number) => (
-                          <p key={lIdx}>{line}</p>
-                        ))}
-                      </div>
-                    )}
-
-                    {sec.type === "drawing" && (
-                      <div className="space-y-2 pl-2">
-                        <div className="h-28 border-2 border-dashed border-slate-300 rounded-xl flex items-center justify-center text-slate-400 font-medium">
-                          (শিক্ষার্থীরা এখানে চিত্র আঁকবে ও লেবেল করবে)
-                        </div>
-                        {(sec.content as string[]).map((line: string, lIdx: number) => (
-                          <p key={lIdx} className="font-semibold text-slate-600">{line}</p>
-                        ))}
-                      </div>
-                    )}
-
-                    {sec.type === "moral" && (
-                      <div className="space-y-1 pl-2 font-mono text-slate-600">
-                        {(sec.content as string[]).map((line: string, lIdx: number) => (
-                          <p key={lIdx}>{line}</p>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
+        <DynamicSlideWorksheetModal
+          activeDeck={activeDeck}
+          onClose={() => setShowWorksheetModal(false)}
+        />
       )}
 
       {/* 📚 Lesson Selector Modal */}
       {isDeckSelectorOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setIsDeckSelectorOpen(false);
+        <DynamicSlideLessonSelectorModal
+          selectedDeckId={selectedDeckId}
+          modalClassFilter={modalClassFilter}
+          modalSearchQuery={modalSearchQuery}
+          onClassFilterChange={setModalClassFilter}
+          onSearchQueryChange={setModalSearchQuery}
+          onSelectDeck={(deckId) => {
+            stopAllSpeech();
+            selectAndLoadDeck(deckId, 0);
+            setIsDeckSelectorOpen(false);
+            setSortedItems({});
+            setPunctuationAnswers({});
+            playChime("fanfare");
           }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-4 animate-fade-in"
-        >
-          <div className="bg-white rounded-3xl max-w-2xl w-full border border-slate-200 shadow-2xl overflow-hidden animate-scale-up flex flex-col max-h-[90vh]">
-            {/* Modal Header */}
-            <div className="p-4 sm:p-5 bg-[#F8FAFC] border-b border-slate-200 flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <span className="p-2.5 rounded-2xl bg-[#006A4E] text-white shadow-xs text-xl">📚</span>
-                <div>
-                  <h3 className="font-bold text-base sm:text-lg text-slate-900">
-                    মাল্টিমিডিয়া পাঠ ও অধ্যায় নির্বাচন (Lesson Hub)
-                  </h3>
-                  <p className="text-xs text-slate-600 font-medium">শ্রেণিকক্ষে উপস্থাপনার জন্য এনসিটিবি অনুমোদিত অধ্যায় বেছে নিন</p>
-                </div>
-              </div>
-              <IconButton
-                icon={<X className="w-5 h-5" />}
-                ariaLabel="পাঠ নির্বাচন উইন্ডো বন্ধ করুন"
-                variant="secondary"
-                size="sm"
-                onClick={() => setIsDeckSelectorOpen(false)}
-              />
-            </div>
-
-            {/* Filter Tabs & Search Bar */}
-            <div className="p-3.5 sm:p-4 bg-slate-50 border-b border-slate-200 space-y-3 shrink-0">
-              {/* Search Bar */}
-              <div className="relative">
-                <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                <input
-                  type="text"
-                  value={modalSearchQuery}
-                  onChange={(e) => setModalSearchQuery(e.target.value)}
-                  placeholder="পাঠ বা বিষয় খুঁজুন (যেমন: Ant, Mita, Jerin, Unit, শ্রেণি)..."
-                  className="w-full pl-9 pr-8 py-2 rounded-xl text-xs sm:text-sm bg-white border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#006A4E] text-slate-800 placeholder-slate-400 shadow-2xs"
-                />
-                {modalSearchQuery && (
-                  <button
-                    type="button"
-                    onClick={() => setModalSearchQuery("")}
-                    aria-label="অনুসন্ধান মুছুন"
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5 cursor-pointer"
-                  >
-                    <X className="w-4 h-4" />
-                  </button>
-                )}
-              </div>
-
-              {/* Class Tabs */}
-              {(() => {
-                const allDecksList = Object.values(SLIDE_DECKS);
-                const c3Count = allDecksList.filter((d) => d.grade.includes("3") || d.grade.includes("৩")).length;
-                const c4Count = allDecksList.filter((d) => d.grade.includes("4") || d.grade.includes("৪")).length;
-                const c5Count = allDecksList.filter((d) => d.grade.includes("5") || d.grade.includes("৫")).length;
-                const toBn = (n: number) => n.toString().replace(/\d/g, (digit) => "০১২৩৪৫৬৭৮৯"[parseInt(digit, 10)]);
-
-                return (
-                  <SegmentedControl
-                    value={modalClassFilter}
-                    onChange={(val) => {
-                      setModalClassFilter(val);
-                      playChime("click");
-                    }}
-                    ariaLabel="শ্রেণি অনুযায়ী পাঠ ফিল্টার"
-                    roleMode="tablist"
-                    size="sm"
-                    options={[
-                      { value: "all", label: `সকল পাঠ (${toBn(allDecksList.length)})` },
-                      { value: "class3", label: `৩য় শ্রেণি (${toBn(c3Count)})` },
-                      { value: "class4", label: `৪র্থ শ্রেণি (${toBn(c4Count)})` },
-                      { value: "class5", label: `৫ম শ্রেণি (${toBn(c5Count)})` },
-                    ]}
-                  />
-                );
-              })()}
-            </div>
-
-            {/* Modal Decks Grid (One-Tap Lesson Tiles) */}
-            <div className="p-3 sm:p-5 overflow-y-auto flex-1 scrollbar-thin scrollbar-thumb-purple-200">
-              {(() => {
-                const allDecks = Object.values(SLIDE_DECKS);
-                const filtered = allDecks.filter((deck) => {
-                  // Class filter
-                  if (modalClassFilter === "class3" && !deck.grade.includes("3") && !deck.grade.includes("৩")) return false;
-                  if (modalClassFilter === "class4" && !deck.grade.includes("4") && !deck.grade.includes("৪")) return false;
-                  if (modalClassFilter === "class5" && !deck.grade.includes("5") && !deck.grade.includes("৫")) return false;
-
-                  // Search query
-                  if (modalSearchQuery.trim()) {
-                    const q = modalSearchQuery.toLowerCase();
-                    const matchId = deck.id.toLowerCase().includes(q);
-                    const matchGrade = deck.grade.toLowerCase().includes(q);
-                    const matchUnit = deck.unit.toLowerCase().includes(q);
-                    const matchLesson = deck.lesson.toLowerCase().includes(q);
-                    const matchTopic = deck.topic.toLowerCase().includes(q);
-                    const matchSubtitle = (deck.slides[0]?.subtitle || "").toLowerCase().includes(q);
-                    return matchId || matchGrade || matchUnit || matchLesson || matchTopic || matchSubtitle;
-                  }
-                  return true;
-                });
-
-                if (filtered.length === 0) {
-                  return (
-                    <div className="text-center py-12 text-slate-400 space-y-2">
-                      <p className="text-2xl">🔍</p>
-                      <p className="text-sm font-semibold">কোনো পাঠ পাওয়া যায়নি</p>
-                      <button
-                        type="button"
-                        onClick={() => { setModalSearchQuery(""); setModalClassFilter("all"); }}
-                        className="text-xs text-purple-600 hover:underline font-bold"
-                      >
-                        ফিল্টার রিসেট করুন
-                      </button>
-                    </div>
-                  );
-                }
-
-                return (
-                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 sm:gap-3">
-                    {filtered.map((deck) => {
-                      const isSelected = selectedDeckId === deck.id;
-                      return (
-                        <button
-                          key={deck.id}
-                          type="button"
-                          onClick={() => {
-                            stopAllSpeech();
-                            setSelectedDeckId(deck.id);
-                            setCurrentSlideIndex(0);
-                            setIsDeckSelectorOpen(false);
-                            setSortedItems({});
-                            setPunctuationAnswers({});
-                            playChime("fanfare");
-                          }}
-                          aria-pressed={isSelected}
-                          aria-label={`${deck.lesson} পাঠটি শুরু করুন`}
-                          className={`group p-3.5 sm:p-4 rounded-2xl border-2 transition-all flex flex-col items-center justify-between text-center min-h-[125px] sm:min-h-[136px] cursor-pointer touch-manipulation active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E] relative overflow-hidden ${
-                            isSelected
-                              ? "border-[#006A4E] bg-[#EEF8F3] shadow-sm"
-                              : "border-[#D5DCE4] bg-white hover:border-[#006A4E]/50 hover:bg-[#F8FAFC] shadow-2xs"
-                          }`}
-                        >
-                          <span className="h-11 sm:h-12 px-2.5 max-w-full rounded-2xl bg-[#EEF8F3] border border-[#CBE5D8] inline-flex items-center justify-center text-lg sm:text-xl leading-none whitespace-nowrap overflow-hidden shrink-0 tracking-tight">
-                            {deck.thumbnailEmoji || "📖"}
-                          </span>
-                          <span className="font-bold text-xs sm:text-sm text-slate-900 group-hover:text-[#00563F] transition-colors line-clamp-2 leading-snug mt-2">
-                            {deck.lesson}
-                          </span>
-                          {isSelected && (
-                            <span className="absolute top-2 right-2 w-5 h-5 rounded-full bg-[#006A4E] text-white flex items-center justify-center text-[10px] shadow-xs">
-                              ✓
-                            </span>
-                          )}
-                        </button>
-                      );
-                    })}
-                  </div>
-                );
-              })()}
-            </div>
-            
-            {/* Modal Footer */}
-            <div className="p-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500 shrink-0">
-              <span>যেকোনো পাঠে ক্লিক করলেই স্লাইড স্বয়ংক্রিয়ভাবে লোড হবে</span>
-              <Button
-                variant="secondary"
-                size="sm"
-                onClick={() => setIsDeckSelectorOpen(false)}
-              >
-                বন্ধ করুন
-              </Button>
-            </div>
-          </div>
-        </div>
+          onClose={() => setIsDeckSelectorOpen(false)}
+          playChime={playChime}
+        />
       )}
     </article>
   );

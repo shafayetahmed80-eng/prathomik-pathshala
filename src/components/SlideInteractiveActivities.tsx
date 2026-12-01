@@ -2,7 +2,7 @@
 
 import { CheckCircle2, HelpCircle, Sparkles, Volume2 } from "lucide-react";
 import confetti from "canvas-confetti";
-import type { SlideDebatePrompt, SlideDeck, SlideItem, SyllableWord } from "@/data/slidesData";
+import type { SlideDebatePrompt, SlideDeck, SlideItem, SyllableWord } from "@/data/slidesTypes";
 
 interface SlideInteractiveActivitiesProps {
   activeDeck: SlideDeck;

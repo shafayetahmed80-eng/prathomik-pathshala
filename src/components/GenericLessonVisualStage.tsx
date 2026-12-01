@@ -10,7 +10,7 @@ import {
   CheckCircle2, 
   HelpCircle 
 } from "lucide-react";
-import type { SlideItem, SlideDeck, SyllableWord } from "../data/slidesData";
+import type { SlideItem, SlideDeck, SyllableWord } from "@/data/slidesTypes";
 
 interface GenericLessonVisualStageProps {
   slideId: number;
