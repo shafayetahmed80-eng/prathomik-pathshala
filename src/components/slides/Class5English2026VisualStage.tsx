@@ -180,6 +180,75 @@ const U10_RHYME_PAIRS = [
   { w1: "green", w2: "again", stanza: "Stanza 3 (Near-rhyme)", bn: "সবুজ — আবার" },
 ];
 
+const U11_PREPOSITION_SCENES = [
+  { prep: "in front of", emoji: "🚙🏠", sentence: "The jeep is in front of the house.", bn: "জিপ গাড়িটি বাড়ির সামনে দাঁড়িয়ে আছে।" },
+  { prep: "opposite to", emoji: "🏫🌳", sentence: "The school is opposite to the park.", bn: "বিদ্যালয়টি পার্কের ঠিক বিপরীত পাশে অবস্থিত।" },
+  { prep: "next to", emoji: "🐄🛖", sentence: "The cow is next to the cow-shed.", bn: "গরুটি গোয়ালঘরের ঠিক পাশে দাঁড়িয়ে আছে।" },
+  { prep: "behind", emoji: "👧🌳", sentence: "The girl is behind the tree.", bn: "মেয়েটি গাছের পেছনে দাঁড়িয়ে আছে।" },
+  { prep: "outside", emoji: "🦋🪟", sentence: "The butterflies are outside the window.", bn: "প্রজাপতিগুলো জানালার বাইরে উড়ছে।" },
+];
+
+const U11_JENNY_MAP_STEPS = [
+  { step: 1, spot: "🚉 Start journey (Next to Train station)", dir: "Start next to the Train station and go straight ahead.", bn: "ট্রেন স্টেশনের পাশ থেকে সোজা সামনে এগিয়ে যাও।" },
+  { step: 2, spot: "🏦 Turn right at the Crossroads", dir: "Turn right onto the main road past the Bank and Post Office.", bn: "চৌরাস্তার মোড়ে ডানে ঘুরে ব্যাংক ও পোস্ট অফিসের পাশ দিয়ে এগিয়ে যাও।" },
+  { step: 3, spot: "🕌 Past Masjid, Library & School", dir: "Walk straight past the Masjid and Library on your left, opposite the School.", bn: "বাম পাশে মসজিদ ও লাইব্রেরি এবং ডান পাশে স্কুল অতিক্রম করো।" },
+  { step: 4, spot: "🏛️ English Language Club!", dir: "You will find the English Language Club on your left at the end of the road!", bn: "রাস্তার শেষে বাম পাশে ইংলিশ ল্যাঙ্গুয়েজ ক্লাব পৌঁছে গেছ!" },
+];
+
+const U12_TASTE_ITEMS = [
+  { food: "Singara (সিঙাড়া)", emoji: "🥟", taste: "spicy", sentence: "The singara tastes spicy.", bn: "সিঙাড়া খেতে ঝাল ও মসলাদার (spicy)।" },
+  { food: "Olive (জলপাই)", emoji: "🫒", taste: "sour", sentence: "Green olives taste sour.", bn: "কাঁচা জলপাই খেতে টক (sour)।" },
+  { food: "Ripe Mango (পাকা আম)", emoji: "🥭", taste: "sweet", sentence: "Ripe yellow mangoes taste sweet and delicious.", bn: "পাকা হলুদ আম খেতে মিষ্টি ও সুস্বাদু (sweet)।" },
+  { food: "Bitter Gourd (করলা)", emoji: "🥒", taste: "bitter", sentence: "Bitter gourd tastes bitter, but it keeps us healthy.", bn: "করলা খেতে তেতো (bitter), কিন্তু শরীরের জন্য খুব উপকারী।" },
+];
+
+const U12_MODAL_DRILLS = [
+  { prompt: "We ___ wash foods properly before cooking.", ans: "must", why: "রান্নার আগে খাবার ধোয়া স্বাস্থ্যরক্ষায় বাধ্যতামূলক (compulsory), তাই 'must'।" },
+  { prompt: "We ___ eat junk food because it can make us sick.", ans: "shouldn't", why: "ক্ষতিকর খাবার না খাওয়ার পরামর্শ দিতে 'shouldn't' বসে।" },
+  { prompt: "We ___ take plenty of fruits and vegetables for energy.", ans: "should", why: "সুস্থ অভ্যাসের পরামর্শ দিতে 'should' বসে।" },
+  { prompt: "We ___ always drink pure water.", ans: "must", why: "বিশুদ্ধ পানি পান করা অপরিহার্য, তাই 'must' বসে।" },
+];
+
+const U13_WORD_FACTORY = [
+  { root: "happy", built: ["unhappy (বিষণ্ন)", "happily (আনন্দে)", "happiness (সুখ)"], speak: "happy, unhappy, happily, happiness" },
+  { root: "magic", built: ["magical (জাদুকরী)", "magically (জাদুকরীভাবে)"], speak: "magic, magical, magically" },
+  { root: "agree", built: ["disagree (দ্বিমত করা)", "agreement (সম্মতি)", "disagreement (মতভেদ)"], speak: "agree, disagree, disagreement" },
+  { root: "create", built: ["recreate (পুনঃসৃষ্টি)", "creation (সৃষ্টি)", "creator (স্রষ্টা)"], speak: "create, recreate, creation" },
+  { root: "appear", built: ["disappear (অদৃশ্য হওয়া)", "reappear (পুনরায় দেখা দেওয়া)"], speak: "appear, disappear, reappear" },
+  { root: "act", built: ["react (প্রতিক্রিয়া জানানো)", "action (কাজ)", "actor (অভিনেতা)"], speak: "act, react, action, actor" },
+];
+
+const U14_DEVICES = [
+  { name: "Braille Book", emoji: "📖", use: "Helps people who cannot see read with their fingers.", bn: "দৃষ্টিপ্রতিবন্ধী মানুষেরা আঙুলের স্পর্শে ব্রেইল বই পড়েন।" },
+  { name: "10X Magnifying Glass", emoji: "🔍", use: "Makes tiny letters look big and clear for people with low vision.", bn: "ক্ষীণদৃষ্টির মানুষের জন্য ছোট লেখা বড় করে দেখায়।" },
+  { name: "Wheelchair", emoji: "♿", use: "Lipi uses a wheelchair to move to school and play chess!", bn: "লিপি হুইলচেয়ারে চলাফেরা করেই স্কুলের দাবা চ্যাম্পিয়ন হয়েছে!" },
+  { name: "Hearing Aid", emoji: "🦻", use: "Helps people who have trouble hearing listen clearly.", bn: "শ্রবণজনিত সমস্যায় স্পষ্টভাবে শব্দ শুনতে সাহায্য করে।" },
+];
+
+const U14_PROFESSIONS = [
+  { subj: "I", verb: "want to be", role: "a primary school teacher", bn: "আমি একজন প্রাথমিক বিদ্যালয়ের শিক্ষক হতে চাই।" },
+  { subj: "Lipi", verb: "wants to be", role: "a teacher like Ms. Anita", bn: "লিপি মিস অনীতার মতো একজন শিক্ষক হতে চায়।" },
+  { subj: "He", verb: "wants to be", role: "a doctor", bn: "সে একজন চিকিৎসক হতে চায়।" },
+  { subj: "She", verb: "wants to be", role: "a painter", bn: "সে একজন চিত্রশিল্পী হতে চায়।" },
+  { subj: "We", verb: "want to be", role: "helpful scientists", bn: "আমরা মানবকল্যাণে বিজ্ঞানী হতে চাই।" },
+];
+
+const U15_WITNESSES = [
+  { creature: "🕷️ The Spider", sight: "Petals drop from the rose", stanza: "Who saw the petals drop from the rose? I, said the spider, But nobody knows.", bn: "মাকড়সা নীরবে গোলাপের পাপড়ি ঝরা দেখেছে।" },
+  { creature: "🐟 The Fish", sight: "Sunset flash on a bird", stanza: "Who saw the sunset flash on a bird? I, said the fish, But nobody heard.", bn: "মাছ জলের নিচ থেকে পাখির গায়ে সূর্যাস্তের ঝিলিক দেখেছে।" },
+  { creature: "🕊️ The Sea Pigeon", sight: "Fog come over the sea", stanza: "Who saw the fog come over the sea? I, said the sea pigeon, Only me.", bn: "সামুদ্রিক পায়রা সমুদ্রের বুকে কুয়াশা নামতে দেখেছে।" },
+  { creature: "🦉 The Night Owl", sight: "First green light of the sun", stanza: "Who saw the first green light of the sun? I, said the night owl, The only one.", bn: "রাতের পেঁচা ভোরের প্রথম সবুজাভ সূর্যালোক দেখেছে।" },
+  { creature: "🦊 The Gray Fox", sight: "Moss creep over the stone", stanza: "Who saw the moss creep over the stone? I, said the gray fox, All alone.", bn: "ধূসর শিয়াল একাকী পাথরের ওপর শ্যাওলা জমতে দেখেছে।" },
+];
+
+const U15_RHYMES = [
+  { w1: "rose", w2: "knows", bn: "গোলাপ — জানে" },
+  { w1: "bird", w2: "heard", bn: "পাখি — শুনেছে" },
+  { w1: "sea", w2: "me", bn: "সমুদ্র — আমি" },
+  { w1: "sun", w2: "one", bn: "সূর্য — একজন" },
+  { w1: "stone", w2: "alone", bn: "পাথর — একাকী" },
+];
+
 export default function Class5English2026VisualStage({
   deckId,
   slideId,
@@ -246,6 +315,32 @@ export default function Class5English2026VisualStage({
   const [swingLevelIdx, setSwingLevelIdx] = useState<number>(0);
   const [rhymeIdx, setRhymeIdx] = useState<number>(0);
 
+  // Unit 11 states
+  const [u11Tab, setU11Tab] = useState<"requests" | "map" | null>(null);
+  const [u11PrepIdx, setU11PrepIdx] = useState<number>(0);
+  const [u11MapStep, setU11MapStep] = useState<number>(0);
+
+  // Unit 12 states
+  const [u12Tab, setU12Tab] = useState<"tastes" | "modals" | null>(null);
+  const [u12TasteIdx, setU12TasteIdx] = useState<number>(0);
+  const [u12ModalIdx, setU12ModalIdx] = useState<number>(0);
+  const [u12ModalPick, setU12ModalPick] = useState<string | null>(null);
+
+  // Unit 13 states
+  const [u13Tab, setU13Tab] = useState<"balance" | "affixes" | null>(null);
+  const [u13HealthyMode, setU13HealthyMode] = useState<boolean>(true);
+  const [u13RootIdx, setU13RootIdx] = useState<number>(0);
+
+  // Unit 14 states
+  const [u14Tab, setU14Tab] = useState<"lipi" | "professions" | null>(null);
+  const [u14DeviceIdx, setU14DeviceIdx] = useState<number>(2);
+  const [u14ProfIdx, setU14ProfIdx] = useState<number>(1);
+
+  // Unit 15 states
+  const [u15Tab, setU15Tab] = useState<"witnesses" | "rhymes" | null>(null);
+  const [u15WitnessIdx, setU15WitnessIdx] = useState<number>(0);
+  const [u15RhymeIdx, setU15RhymeIdx] = useState<number>(0);
+
   // Auto-default tab hints from slideId while keeping manual tab switching interactive
   const activeU1Tab = slideId === 5 || slideId === 6 ? (u1Tab === "library" ? "clap" : u1Tab) : slideId === 7 ? (u1Tab === "library" ? "intonation" : u1Tab) : u1Tab;
   const activeU2Tab = slideId >= 5 ? (u2Tab === "garden" ? "collective" : u2Tab) : u2Tab;
@@ -257,6 +352,11 @@ export default function Class5English2026VisualStage({
   const activeU8Tab = u8Tab ?? (slideId >= 6 ? "forms" : "clock");
   const activeU9Tab = u9Tab ?? (slideId >= 4 ? "pa" : "sports");
   const activeU10Tab = u10Tab ?? (slideId >= 5 ? "rhymes" : "swing");
+  const activeU11Tab = u11Tab ?? (slideId >= 7 ? "map" : "requests");
+  const activeU12Tab = u12Tab ?? (slideId >= 6 ? "modals" : "tastes");
+  const activeU13Tab = u13Tab ?? (slideId >= 4 ? "affixes" : "balance");
+  const activeU14Tab = u14Tab ?? (slideId >= 5 ? "professions" : "lipi");
+  const activeU15Tab = u15Tab ?? (slideId >= 4 ? "rhymes" : "witnesses");
 
   const activeClock = U8_CLOCK_PRESETS[clockIdx];
   const minuteAngle = activeClock.min * 6;
@@ -1806,6 +1906,648 @@ export default function Class5English2026VisualStage({
                   }
                   className="p-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white shrink-0"
                   title="ছন্দজোড়া উচ্চারণ শুনুন"
+                >
+                  <Volume2 className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* ============================================================
+          UNIT 11: MAKING REQUESTS
+      ============================================================ */}
+      {deckId === "c5-u11-making-requests" && (
+        <div className="flex-1 flex flex-col gap-3">
+          <div className="flex flex-wrap gap-1.5">
+            {[
+              { id: "requests", label: "🙏 অনুরোধ ও Prepositions (3.1–3.3)" },
+              { id: "map", label: "🗺️ জেনির ইংলিশ ক্লাব ম্যাপ (4.3)" },
+            ].map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => {
+                  setU11Tab(t.id as "requests" | "map");
+                  playChime("click");
+                }}
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${
+                  activeU11Tab === t.id
+                    ? "bg-sky-600 text-white"
+                    : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                }`}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+
+          {activeU11Tab === "requests" ? (
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+              <div className="flex flex-wrap gap-1.5">
+                {U11_PREPOSITION_SCENES.map((sc, idx) => (
+                  <button
+                    key={sc.prep}
+                    type="button"
+                    onClick={() => {
+                      setU11PrepIdx(idx);
+                      playChime("click");
+                      handleSpeak(sc.sentence);
+                    }}
+                    className={`px-2.5 py-1.5 rounded-xl text-xs font-bold ${
+                      u11PrepIdx === idx
+                        ? "bg-emerald-500 text-slate-950"
+                        : "bg-slate-900 border border-slate-800 text-slate-300"
+                    }`}
+                  >
+                    {sc.emoji} {sc.prep}
+                  </button>
+                ))}
+              </div>
+
+              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-bold text-sky-300">
+                    Preposition: &ldquo;{U11_PREPOSITION_SCENES[u11PrepIdx].prep}&rdquo; (Activity 3.3)
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => handleSpeak(U11_PREPOSITION_SCENES[u11PrepIdx].sentence)}
+                    className="p-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white"
+                    title="উচ্চারণ শুনুন"
+                  >
+                    <Volume2 className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+                <p className="text-xs sm:text-sm font-semibold text-white">
+                  {U11_PREPOSITION_SCENES[u11PrepIdx].sentence}
+                </p>
+                <p className="text-xs text-emerald-300">
+                  {U11_PREPOSITION_SCENES[u11PrepIdx].bn}
+                </p>
+              </div>
+            </div>
+          ) : (
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+              <div className="grid grid-cols-2 gap-2">
+                {U11_JENNY_MAP_STEPS.map((st, idx) => (
+                  <button
+                    key={st.step}
+                    type="button"
+                    onClick={() => {
+                      setU11MapStep(idx);
+                      playChime(idx === 3 ? "fanfare" : "click");
+                      handleSpeak(st.dir);
+                    }}
+                    className={`p-2 rounded-xl border text-left transition-all ${
+                      u11MapStep === idx
+                        ? "bg-sky-500/20 border-sky-400 text-white"
+                        : "bg-slate-900 border-slate-800 text-slate-300"
+                    }`}
+                  >
+                    <p className="text-[11px] font-bold">{st.spot}</p>
+                  </button>
+                ))}
+              </div>
+
+              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-amber-300">
+                    ধাপ {toBnDigits(U11_JENNY_MAP_STEPS[u11MapStep].step)}/৪ • Jenny&apos;s Route (Page 60)
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => handleSpeak(U11_JENNY_MAP_STEPS[u11MapStep].dir)}
+                    className="p-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white"
+                    title="পথনির্দেশনা শুনুন"
+                  >
+                    <Volume2 className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+                <p className="text-xs sm:text-sm font-semibold text-white">
+                  {U11_JENNY_MAP_STEPS[u11MapStep].dir}
+                </p>
+                <p className="text-xs text-emerald-300">
+                  {U11_JENNY_MAP_STEPS[u11MapStep].bn}
+                </p>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* ============================================================
+          UNIT 12: EATING HEALTHY
+      ============================================================ */}
+      {deckId === "c5-u12-eating-healthy" && (
+        <div className="flex-1 flex flex-col gap-3">
+          <div className="flex flex-wrap gap-1.5">
+            {[
+              { id: "tastes", label: "🥭 ৪ ধরনের স্বাদ ও Adjective (2.2)" },
+              { id: "modals", label: "✉️ Modal Verbs ও নুসাইরের চিঠি (3.3)" },
+            ].map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => {
+                  setU12Tab(t.id as "tastes" | "modals");
+                  playChime("click");
+                }}
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${
+                  activeU12Tab === t.id
+                    ? "bg-emerald-600 text-white"
+                    : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                }`}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+
+          {activeU12Tab === "tastes" ? (
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+              <div className="grid grid-cols-2 gap-2">
+                {U12_TASTE_ITEMS.map((item, idx) => (
+                  <button
+                    key={item.food}
+                    type="button"
+                    onClick={() => {
+                      setU12TasteIdx(idx);
+                      playChime("click");
+                      handleSpeak(item.sentence);
+                    }}
+                    className={`p-2.5 rounded-xl border text-left transition-all ${
+                      u12TasteIdx === idx
+                        ? "bg-emerald-500/20 border-emerald-400 text-white"
+                        : "bg-slate-900 border-slate-800 text-slate-300"
+                    }`}
+                  >
+                    <p className="text-xs font-bold">
+                      {item.emoji} {item.food}
+                    </p>
+                    <p className="text-[11px] text-amber-300 mt-0.5">Adjective: {item.taste}</p>
+                  </button>
+                ))}
+              </div>
+
+              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-emerald-300">
+                    {U12_TASTE_ITEMS[u12TasteIdx].emoji} {U12_TASTE_ITEMS[u12TasteIdx].food}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => handleSpeak(U12_TASTE_ITEMS[u12TasteIdx].sentence)}
+                    className="p-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white"
+                    title="বাক্যটি শুনুন"
+                  >
+                    <Volume2 className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+                <p className="text-xs sm:text-sm font-semibold text-white">
+                  {U12_TASTE_ITEMS[u12TasteIdx].sentence}
+                </p>
+                <p className="text-xs text-slate-300">{U12_TASTE_ITEMS[u12TasteIdx].bn}</p>
+              </div>
+            </div>
+          ) : (
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+              <div className="flex flex-wrap gap-1.5">
+                {U12_MODAL_DRILLS.map((_, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => {
+                      setU12ModalIdx(idx);
+                      setU12ModalPick(null);
+                      playChime("click");
+                    }}
+                    className={`px-2.5 py-1 rounded-lg text-xs font-bold ${
+                      u12ModalIdx === idx
+                        ? "bg-amber-400 text-slate-950"
+                        : "bg-slate-900 border border-slate-800 text-slate-300"
+                    }`}
+                  >
+                    বাক্য {toBnDigits(idx + 1)}
+                  </button>
+                ))}
+              </div>
+
+              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
+                <p className="text-xs sm:text-sm font-bold text-white">
+                  {U12_MODAL_DRILLS[u12ModalIdx].prompt}
+                </p>
+                <div className="flex gap-2">
+                  {["should", "shouldn't", "must"].map((m) => {
+                    const isCorrect = m === U12_MODAL_DRILLS[u12ModalIdx].ans;
+                    const picked = u12ModalPick === m;
+                    return (
+                      <button
+                        key={m}
+                        type="button"
+                        onClick={() => {
+                          setU12ModalPick(m);
+                          playChime(isCorrect ? "correct" : "click");
+                          if (isCorrect) {
+                            handleSpeak(
+                              U12_MODAL_DRILLS[u12ModalIdx].prompt.replace("___", m)
+                            );
+                          }
+                        }}
+                        className={`px-3 py-1.5 rounded-xl text-xs font-bold border ${
+                          picked
+                            ? isCorrect
+                              ? "bg-emerald-600 border-emerald-400 text-white"
+                              : "bg-rose-600 border-rose-400 text-white"
+                            : "bg-slate-950 border-slate-700 text-slate-200 hover:border-sky-400"
+                        }`}
+                      >
+                        {m}
+                      </button>
+                    );
+                  })}
+                </div>
+                {u12ModalPick && (
+                  <p className="text-xs text-emerald-300">
+                    💡 {U12_MODAL_DRILLS[u12ModalIdx].why}
+                  </p>
+                )}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* ============================================================
+          UNIT 13: QUALITY TIME TOGETHER
+      ============================================================ */}
+      {deckId === "c5-u13-quality-time-together" && (
+        <div className="flex-1 flex flex-col gap-3">
+          <div className="flex flex-wrap gap-1.5">
+            {[
+              { id: "balance", label: "👨‍👩‍👧‍👦 স্ক্রিন বনাম ফ্যামিলি টাইম (1.1)" },
+              { id: "affixes", label: "🧩 Prefix ও Suffix কারখানা (3.1)" },
+            ].map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => {
+                  setU13Tab(t.id as "balance" | "affixes");
+                  playChime("click");
+                }}
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${
+                  activeU13Tab === t.id
+                    ? "bg-teal-600 text-white"
+                    : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                }`}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+
+          {activeU13Tab === "balance" ? (
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setU13HealthyMode(false);
+                    playChime("click");
+                    handleSpeak("Using the tablet too much made Naima and Masuk tired and grumpy.");
+                  }}
+                  className={`flex-1 py-2 rounded-xl text-xs font-bold ${
+                    !u13HealthyMode
+                      ? "bg-rose-600 text-white"
+                      : "bg-slate-900 border border-slate-800 text-slate-300"
+                  }`}
+                >
+                  📱 অতিরিক্ত ট্যাবলেট আসক্তি
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setU13HealthyMode(true);
+                    playChime("correct");
+                    handleSpeak("Every weekend, the family sat together and shared funny stories. Their home became full of joy!");
+                  }}
+                  className={`flex-1 py-2 rounded-xl text-xs font-bold ${
+                    u13HealthyMode
+                      ? "bg-emerald-600 text-white"
+                      : "bg-slate-900 border border-slate-800 text-slate-300"
+                  }`}
+                >
+                  🏸 পারিবারিক আনন্দ ও খেলাধুলা
+                </button>
+              </div>
+
+              <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+                <p className="text-xs sm:text-sm font-bold text-white">
+                  {u13HealthyMode
+                    ? "🌟 Quality Time: Badminton, Football & Weekend Family Stories!"
+                    : "⚠️ Screen Addiction: Grumpy mood, rubbing eyes & sleepless nights!"}
+                </p>
+                <p className="text-xs text-emerald-300">
+                  {u13HealthyMode
+                    ? "নাইমা ও মাসুক মা-বাবার অনুমতি ছাড়া ট্যাবলেট না ধরার প্রতিজ্ঞা করল এবং বন্ধু রানার সাথে মাঠে খেলাধুলায় ফিরে এল।"
+                    : "ইতালি থেকে আসা কালো ট্যাবলেটে সারাক্ষণ ইউটিউব ও গেম খেলায় তাদের ঘুম, চোখ ও পড়াশোনার ক্ষতি হচ্ছিল।"}
+                </p>
+              </div>
+            </div>
+          ) : (
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+              <div className="flex flex-wrap gap-1.5">
+                {U13_WORD_FACTORY.map((item, idx) => (
+                  <button
+                    key={item.root}
+                    type="button"
+                    onClick={() => {
+                      setU13RootIdx(idx);
+                      playChime("click");
+                      handleSpeak(item.speak);
+                    }}
+                    className={`px-2.5 py-1.5 rounded-xl text-xs font-bold ${
+                      u13RootIdx === idx
+                        ? "bg-violet-500 text-white"
+                        : "bg-slate-900 border border-slate-800 text-slate-300"
+                    }`}
+                  >
+                    Root: {item.root}
+                  </button>
+                ))}
+              </div>
+
+              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-amber-300">
+                    মূল শব্দ: &ldquo;{U13_WORD_FACTORY[u13RootIdx].root}&rdquo; (Activity 3.1.1)
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => handleSpeak(U13_WORD_FACTORY[u13RootIdx].speak)}
+                    className="p-1.5 rounded-lg bg-violet-600 hover:bg-violet-500 text-white"
+                    title="শব্দগুলো শুনুন"
+                  >
+                    <Volume2 className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {U13_WORD_FACTORY[u13RootIdx].built.map((b) => (
+                    <span
+                      key={b}
+                      className="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800 text-xs font-semibold text-emerald-300"
+                    >
+                      {b}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* ============================================================
+          UNIT 14: THE CHAMPION GIRL
+      ============================================================ */}
+      {deckId === "c5-u14-the-champion-girl" && (
+        <div className="flex-1 flex flex-col gap-3">
+          <div className="flex flex-wrap gap-1.5">
+            {[
+              { id: "lipi", label: "♟️ সহায়ক উপকরণ ও চ্যাম্পিয়ন লিপি (1.2–1.3)" },
+              { id: "professions", label: "👩‍🏫 ভবিষ্যৎ পেশা: want / wants to be (3.1)" },
+            ].map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => {
+                  setU14Tab(t.id as "lipi" | "professions");
+                  playChime("click");
+                }}
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${
+                  activeU14Tab === t.id
+                    ? "bg-indigo-600 text-white"
+                    : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                }`}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+
+          {activeU14Tab === "lipi" ? (
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+              <div className="grid grid-cols-2 gap-2">
+                {U14_DEVICES.map((dev, idx) => (
+                  <button
+                    key={dev.name}
+                    type="button"
+                    onClick={() => {
+                      setU14DeviceIdx(idx);
+                      playChime("click");
+                      handleSpeak(dev.use);
+                    }}
+                    className={`p-2 rounded-xl border text-left transition-all ${
+                      u14DeviceIdx === idx
+                        ? "bg-indigo-500/25 border-indigo-400 text-white"
+                        : "bg-slate-900 border-slate-800 text-slate-300"
+                    }`}
+                  >
+                    <p className="text-xs font-bold">
+                      {dev.emoji} {dev.name}
+                    </p>
+                  </button>
+                ))}
+              </div>
+
+              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-amber-300">
+                    {U14_DEVICES[u14DeviceIdx].emoji} {U14_DEVICES[u14DeviceIdx].name}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => handleSpeak(U14_DEVICES[u14DeviceIdx].use)}
+                    className="p-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white"
+                    title="বর্ণনা শুনুন"
+                  >
+                    <Volume2 className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+                <p className="text-xs sm:text-sm font-semibold text-white">
+                  {U14_DEVICES[u14DeviceIdx].use}
+                </p>
+                <p className="text-xs text-emerald-300">{U14_DEVICES[u14DeviceIdx].bn}</p>
+              </div>
+            </div>
+          ) : (
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+              <div className="flex flex-wrap gap-1.5">
+                {U14_PROFESSIONS.map((pr, idx) => (
+                  <button
+                    key={pr.subj}
+                    type="button"
+                    onClick={() => {
+                      setU14ProfIdx(idx);
+                      playChime("click");
+                      handleSpeak(`${pr.subj} ${pr.verb} ${pr.role}.`);
+                    }}
+                    className={`px-2.5 py-1.5 rounded-xl text-xs font-bold ${
+                      u14ProfIdx === idx
+                        ? "bg-emerald-500 text-slate-950"
+                        : "bg-slate-900 border border-slate-800 text-slate-300"
+                    }`}
+                  >
+                    {pr.subj} → {pr.verb}
+                  </button>
+                ))}
+              </div>
+
+              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-sky-300">
+                    Future Profession Structure (Page 77)
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      handleSpeak(
+                        `${U14_PROFESSIONS[u14ProfIdx].subj} ${U14_PROFESSIONS[u14ProfIdx].verb} ${U14_PROFESSIONS[u14ProfIdx].role}.`
+                      )
+                    }
+                    className="p-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white"
+                    title="বাক্যটি শুনুন"
+                  >
+                    <Volume2 className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+                <p className="text-sm font-bold text-white">
+                  {U14_PROFESSIONS[u14ProfIdx].subj}{" "}
+                  <span className="text-amber-300 underline">
+                    {U14_PROFESSIONS[u14ProfIdx].verb}
+                  </span>{" "}
+                  {U14_PROFESSIONS[u14ProfIdx].role}.
+                </p>
+                <p className="text-xs text-emerald-300">{U14_PROFESSIONS[u14ProfIdx].bn}</p>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* ============================================================
+          UNIT 15: POEM: THE SECRET SONG
+      ============================================================ */}
+      {deckId === "c5-u15-poem-the-secret-song" && (
+        <div className="flex-1 flex flex-col gap-3">
+          <div className="flex flex-wrap gap-1.5">
+            {[
+              { id: "witnesses", label: "🦉 প্রকৃতির ৫ নীরব সাক্ষী (1.2)" },
+              { id: "rhymes", label: "🎵 ৫ জোড়া ছন্দমিল শব্দ (2.2)" },
+            ].map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => {
+                  setU15Tab(t.id as "witnesses" | "rhymes");
+                  playChime("click");
+                }}
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${
+                  activeU15Tab === t.id
+                    ? "bg-rose-600 text-white"
+                    : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                }`}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+
+          {activeU15Tab === "witnesses" ? (
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+              <div className="flex flex-wrap gap-1.5">
+                {U15_WITNESSES.map((w, idx) => (
+                  <button
+                    key={w.creature}
+                    type="button"
+                    onClick={() => {
+                      setU15WitnessIdx(idx);
+                      playChime("click");
+                      handleSpeak(w.stanza);
+                    }}
+                    className={`px-2.5 py-1.5 rounded-xl text-xs font-bold ${
+                      u15WitnessIdx === idx
+                        ? "bg-rose-500 text-white"
+                        : "bg-slate-900 border border-slate-800 text-slate-300"
+                    }`}
+                  >
+                    {w.creature}
+                  </button>
+                ))}
+              </div>
+
+              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-amber-300">
+                    {U15_WITNESSES[u15WitnessIdx].creature} → {U15_WITNESSES[u15WitnessIdx].sight}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => handleSpeak(U15_WITNESSES[u15WitnessIdx].stanza)}
+                    className="p-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white"
+                    title="স্তবকটি শুনুন"
+                  >
+                    <Volume2 className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+                <p className="text-xs sm:text-sm italic font-semibold text-white">
+                  &ldquo;{U15_WITNESSES[u15WitnessIdx].stanza}&rdquo;
+                </p>
+                <p className="text-xs text-emerald-300">{U15_WITNESSES[u15WitnessIdx].bn}</p>
+              </div>
+            </div>
+          ) : (
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+              <div className="grid grid-cols-3 gap-2">
+                {U15_RHYMES.map((pair, idx) => (
+                  <button
+                    key={pair.w1}
+                    type="button"
+                    onClick={() => {
+                      setU15RhymeIdx(idx);
+                      playChime("correct");
+                      handleSpeak(`${pair.w1}, ${pair.w2}`);
+                    }}
+                    className={`p-2 rounded-xl border text-center ${
+                      u15RhymeIdx === idx
+                        ? "bg-violet-500/25 border-violet-400 text-white"
+                        : "bg-slate-900 border-slate-800 text-slate-300"
+                    }`}
+                  >
+                    <p className="text-xs font-bold">
+                      {pair.w1} — {pair.w2}
+                    </p>
+                  </button>
+                ))}
+              </div>
+
+              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-between">
+                <div>
+                  <p className="text-sm font-bold text-white">
+                    {U15_RHYMES[u15RhymeIdx].w1} ↔ {U15_RHYMES[u15RhymeIdx].w2}
+                  </p>
+                  <p className="text-xs text-emerald-300">{U15_RHYMES[u15RhymeIdx].bn}</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    handleSpeak(
+                      `${U15_RHYMES[u15RhymeIdx].w1} rhymes with ${U15_RHYMES[u15RhymeIdx].w2}`
+                    )
+                  }
+                  className="p-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white"
+                  title="উচ্চারণ শুনুন"
                 >
                   <Volume2 className="w-4 h-4" />
                 </button>

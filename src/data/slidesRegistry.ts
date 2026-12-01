@@ -390,6 +390,66 @@ export const SLIDE_DECK_MANIFEST: SlideDeckManifestItem[] = [
     "firstSlideSubtitle": "রবার্ট লুই স্টিভেনসনের বিখ্যাত কিশোর কবিতা 'The Swing' (পৃষ্ঠা ৫২)"
   },
   {
+    "id": "c5-u11-making-requests",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "English for Today",
+    "unit": "Unit 11: Making Requests",
+    "lesson": "Activities 1.1–4.3: Polite Requests, Giving Directions & Prepositions",
+    "topic": "Salma & Mamun Dialogue, Can/Could/May I, Prepositions of Place & Jenny's Map (pp. 54–60)",
+    "category": "english",
+    "thumbnailEmoji": "🙏 🗺️ 🏛️",
+    "totalSlides": 9,
+    "firstSlideSubtitle": "শ্রেণিকক্ষে ভদ্রভাবে কোনো কিছু চাওয়া ও সাহায্য করার শিষ্টাচার (পৃষ্ঠা ৫৪)"
+  },
+  {
+    "id": "c5-u12-eating-healthy",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "English for Today",
+    "unit": "Unit 12: Eating Healthy",
+    "lesson": "Activities 1.1–4.1: Tiffin Choices, Adjectives, Adverbs & Modal Verbs",
+    "topic": "Shihab, Sarah & Mong's Tiffin, Taste Words, Adjectives, Adverbs, Should/Must & Letter (pp. 61–68)",
+    "category": "english",
+    "thumbnailEmoji": "🍌 🥗 💪",
+    "totalSlides": 9,
+    "firstSlideSubtitle": "মুদি দোকানের খাদ্যদ্রব্য চেনা ও স্বাস্থ্যকর টিফিনের গুরুত্ব (পৃষ্ঠা ৬১)"
+  },
+  {
+    "id": "c5-u13-quality-time-together",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "English for Today",
+    "unit": "Unit 13: Quality Time Together",
+    "lesson": "Activities 1.1–4.1: Naima & Masuk's Story, Screen Balance & Prefixes/Suffixes",
+    "topic": "Twins Naima & Masuk, Tablet Addiction, Family Time & Word Building with Prefixes/Suffixes (pp. 69–73)",
+    "category": "english",
+    "thumbnailEmoji": "👨‍👩‍👧‍👦 🏸 🔤",
+    "totalSlides": 8,
+    "firstSlideSubtitle": "যমজ ভাই-বোন নাইমা ও মাসুকের আনন্দময় পরিবার ও ইতালি থেকে আসা উপহার (পৃষ্ঠা ৬৯)"
+  },
+  {
+    "id": "c5-u14-the-champion-girl",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "English for Today",
+    "unit": "Unit 14: The Champion Girl",
+    "lesson": "Activities 1.2–4.2: Lipi's Chess Victory, Inclusivity & 'want to be...'",
+    "topic": "Assistive Devices, Lipi & Ms. Anita, School Chess Champion & Future Professions (pp. 74–78)",
+    "category": "english",
+    "thumbnailEmoji": "♟️ 🏅 👩‍🏫",
+    "totalSlides": 8,
+    "firstSlideSubtitle": "ব্রেইল বই, আতশ কাচ, হুইলচেয়ার ও হিয়ারিং এইড পরিচিতি (পৃষ্ঠা ৭৪)"
+  },
+  {
+    "id": "c5-u15-poem-the-secret-song",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "English for Today",
+    "unit": "Unit 15: Poem: The Secret Song",
+    "lesson": "Activities 1.1–4.2: Margaret Wise Brown's Poem, Rhymes & Nature Poster",
+    "topic": "Five Silent Witnesses of Nature, Rhyming Pairs, Sensory Table & School Nature Poster (pp. 79–81)",
+    "category": "english",
+    "thumbnailEmoji": "🌹 🦉 🦊",
+    "totalSlides": 8,
+    "firstSlideSubtitle": "মার্গারেট ওয়াইজ ব্রাউনের প্রকৃতিবিষয়ক রহস্যময় কবিতা 'The Secret Song' (পৃষ্ঠা ৭৯)"
+  },
+  {
     "id": "clever-crow",
     "grade": "Class 4 (৪র্থ শ্রেণি)",
     "subject": "English for Today",
@@ -709,18 +769,18 @@ export const SLIDE_DECK_MANIFEST_BY_ID: Record<string, SlideDeckManifestItem> = 
 
 export const LEGACY_SLIDE_DECK_REDIRECTS: Record<string, string> = {
   "sima-jessica": "c5-u1-at-the-library",
-  "saikats-family": "c5-u3-be-quiet-please",
-  "food-pyramid": "c5-u2-our-school-garden",
-  "doctors-advice": "c5-u3-be-quiet-please",
+  "saikats-family": "c5-u13-quality-time-together",
+  "food-pyramid": "c5-u12-eating-healthy",
+  "doctors-advice": "c5-u12-eating-healthy",
   "raju-occupations-c5": "raju-firefighter-c4",
   "kishoreganj-district": "c5-u4-my-home-district",
   "saint-martins-island": "c5-u7-the-sundarbans",
   "hare-and-tortoise": "c5-u1-at-the-library",
   "liberation-war-museum": "c5-u8-field-trip-to-remember",
-  "maria-life-is-beautiful": "c5-u5-student-council",
+  "maria-life-is-beautiful": "c5-u14-the-champion-girl",
 };
 
-type DeckChunkGroup = "early" | "bm35" | "sci35" | "c3u1" | "c3u7" | "c3a" | "c3b" | "c4" | "c5u1_10" | "c5u6_10";
+type DeckChunkGroup = "early" | "bm35" | "sci35" | "c3u1" | "c3u7" | "c3a" | "c3b" | "c4" | "c5u1_10" | "c5u6_10" | "c5u11_15";
 
 const DECK_TO_CHUNK: Record<string, DeckChunkGroup> = {
   "pp-bangla-swarabarna": "early",
@@ -755,6 +815,11 @@ const DECK_TO_CHUNK: Record<string, DeckChunkGroup> = {
   "c5-u8-field-trip-to-remember": "c5u6_10",
   "c5-u9-get-ready-to-listen": "c5u6_10",
   "c5-u10-poem-the-swing": "c5u6_10",
+  "c5-u11-making-requests": "c5u11_15",
+  "c5-u12-eating-healthy": "c5u11_15",
+  "c5-u13-quality-time-together": "c5u11_15",
+  "c5-u14-the-champion-girl": "c5u11_15",
+  "c5-u15-poem-the-secret-song": "c5u11_15",
   "clever-crow": "c4",
   "lion-and-mouse": "c4",
   "reshma-worker": "c4",
@@ -824,6 +889,9 @@ function fetchChunkGroup(group: DeckChunkGroup): Promise<Record<string, SlideDec
       break;
     case "c5u6_10":
       loaderPromise = import("./slidesClass5Unit6to10").then((m) => m.CLASS5_UNIT6_TO_10_DECKS);
+      break;
+    case "c5u11_15":
+      loaderPromise = import("./slidesClass5Unit11to15").then((m) => m.CLASS5_UNIT11_TO_15_DECKS);
       break;
   }
 
