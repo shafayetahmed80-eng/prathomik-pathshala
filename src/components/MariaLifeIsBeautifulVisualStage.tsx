@@ -104,7 +104,7 @@ export const MariaLifeIsBeautifulVisualStage: React.FC<MariaLifeIsBeautifulVisua
             <Heart className="w-5 h-5 text-rose-200" />
           </div>
           <div>
-            <h3 className="font-black text-white text-sm sm:text-base flex items-center gap-2">
+            <h3 className="font-bold text-white text-sm sm:text-base flex items-center gap-2">
               Life is Beautiful: Maria's Inspiring Story
               <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40">
                 Class 5 • Unit 20
@@ -297,7 +297,7 @@ export const MariaLifeIsBeautifulVisualStage: React.FC<MariaLifeIsBeautifulVisua
                         />
                       ))}
                     </div>
-                    <span className="font-black text-sm text-white">{item.letter}</span>
+                    <span className="font-bold text-sm text-white">{item.letter}</span>
                     <span className="text-[10px] text-amber-300">{item.bangla}</span>
                   </div>
                 ))}

@@ -101,8 +101,8 @@ export default function StoryVisualStage({
       {/* 🏷️ Top Scene Badge Bar */}
       <div className="absolute top-3 left-3 right-3 z-10 flex items-center justify-between pointer-events-none">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 backdrop-blur-xs border border-slate-200/80 shadow-2xs pointer-events-auto">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-          <span className="text-[11px] font-black text-slate-700">
+          <span className="w-2 h-2 rounded-full bg-emerald-500 " />
+          <span className="text-[11px] font-bold text-slate-700">
             {slideId === 3 && "☀️ গ্রীষ্মের সকাল: দুই ভালো বন্ধু"}
             {slideId === 4 && "🐜🌽 মেঠোপথ: পিঁপড়ার কাজ ও ঘাসফড়িংয়ের ডাক"}
             {slideId === 5 && "❄️ শীতের আগমন: অলসতা বনাম দূরদর্শিতার ফল"}
@@ -175,7 +175,7 @@ export default function StoryVisualStage({
                 className="cursor-pointer group"
                 transform="translate(670, 90)"
               >
-                <circle cx="0" cy="0" r="55" fill="#fde047" opacity="0.35" className="animate-pulse" />
+                <circle cx="0" cy="0" r="55" fill="#fde047" opacity="0.35" className="" />
                 <circle cx="0" cy="0" r="42" fill="#facc15" stroke="#eab308" strokeWidth="2.5" />
                 {/* Sun Rays */}
                 {Array.from({ length: 8 }).map((_, i) => {
@@ -278,7 +278,7 @@ export default function StoryVisualStage({
                 style={{ transition: "transform 0.2s" }}
               >
                 {/* Musical Notes Floating */}
-                <text x="110" y="20" fontSize="22" fill="#8b5cf6" className="animate-bounce">
+                <text x="110" y="20" fontSize="22" fill="#8b5cf6" className="">
                   🎵
                 </text>
                 <text x="30" y="10" fontSize="18" fill="#ec4899">
@@ -345,7 +345,7 @@ export default function StoryVisualStage({
 
               {/* Warm Summer Sun */}
               <circle cx="100" cy="80" r="45" fill="#facc15" stroke="#eab308" strokeWidth="2" />
-              <circle cx="100" cy="80" r="58" fill="#fde047" opacity="0.3" className="animate-pulse" />
+              <circle cx="100" cy="80" r="58" fill="#fde047" opacity="0.3" className="" />
 
               {/* Pathway Across Field */}
               <path
@@ -505,7 +505,7 @@ export default function StoryVisualStage({
                 />
 
                 {/* Warm Hearth / Glowing Lantern */}
-                <circle cx="70" cy="110" r="30" fill="#fef08a" opacity="0.4" className="animate-pulse" />
+                <circle cx="70" cy="110" r="30" fill="#fef08a" opacity="0.4" className="" />
                 <rect x="62" y="98" width="16" height="24" rx="4" fill="#f59e0b" stroke="#78350f" strokeWidth="1.5" />
                 <circle cx="70" cy="110" r="5" fill="#fef08a" />
                 <text x="70" y="92" fontSize="14" textAnchor="middle">

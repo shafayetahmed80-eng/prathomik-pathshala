@@ -78,7 +78,7 @@ export const SagarsWeekVisualStage: React.FC<SagarsWeekVisualStageProps> = ({
             <Calendar className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="font-black text-slate-900 text-sm sm:text-base flex items-center gap-2">
+            <h3 className="font-bold text-slate-900 text-sm sm:text-base flex items-center gap-2">
               Sagar's Weekly Routine
               <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 border border-indigo-200">
                 Class 4 • Unit 3 • Lesson 2
@@ -141,7 +141,7 @@ export const SagarsWeekVisualStage: React.FC<SagarsWeekVisualStageProps> = ({
  }`}
               >
                 <span className="text-xl">{a.icon}</span>
-                <span className="text-[10px] font-black truncate w-full mt-0.5">{a.time}</span>
+                <span className="text-[10px] font-bold truncate w-full mt-0.5">{a.time}</span>
                 <span className={`text-[9px] font-bold truncate w-full ${isSelected ? "text-indigo-100" : "text-indigo-700"}`}>
                   {a.title}
                 </span>
@@ -158,14 +158,14 @@ export const SagarsWeekVisualStage: React.FC<SagarsWeekVisualStageProps> = ({
                 <span className="text-4xl">{selectedAct.icon}</span>
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-0.5 rounded-full text-xs font-black bg-indigo-100 text-indigo-800 border border-indigo-200">
+                    <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800 border border-indigo-200">
                       {selectedAct.time}
                     </span>
                     <span className="text-xs font-bold text-slate-500 uppercase">
                       {selectedAct.type === "weekday" ? "স্কুলের দিন" : "সাপ্তাহিক ছুটি"}
                     </span>
                   </div>
-                  <h4 className="text-lg sm:text-xl font-black text-slate-900 mt-0.5 flex items-center gap-2">
+                  <h4 className="text-lg sm:text-xl font-bold text-slate-900 mt-0.5 flex items-center gap-2">
                     {selectedAct.title} ({selectedAct.bangla})
                     <button type="button"
                       onClick={() => handleSpeak(selectedAct.detailsEn)}
@@ -185,7 +185,7 @@ export const SagarsWeekVisualStage: React.FC<SagarsWeekVisualStageProps> = ({
 
             <div className="px-3.5 py-3 rounded-2xl bg-amber-50 border border-amber-200 text-center shrink-0">
               <span className="block text-[10px] font-bold text-amber-800 uppercase">মূল তাৎপর্য</span>
-              <span className="text-xs font-black text-amber-900 max-w-[130px] block leading-tight mt-1">
+              <span className="text-xs font-bold text-amber-900 max-w-[130px] block leading-tight mt-1">
                 {selectedAct.highlight}
               </span>
             </div>

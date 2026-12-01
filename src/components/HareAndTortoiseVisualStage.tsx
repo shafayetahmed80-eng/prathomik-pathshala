@@ -104,7 +104,7 @@ export const HareAndTortoiseVisualStage: React.FC<HareAndTortoiseVisualStageProp
             <Trophy className="w-5 h-5 text-amber-300" />
           </div>
           <div>
-            <h3 className="font-black text-white text-sm sm:text-base flex items-center gap-2">
+            <h3 className="font-bold text-white text-sm sm:text-base flex items-center gap-2">
               Story: The Hare and the Tortoise
               <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
                 Class 5 • Unit 14
@@ -305,7 +305,7 @@ export const HareAndTortoiseVisualStage: React.FC<HareAndTortoiseVisualStageProp
           <div className="space-y-3">
             <div className="bg-gradient-to-r from-amber-950/60 via-emerald-950/60 to-slate-900 p-4 rounded-xl border-2 border-amber-400/50 shadow-lg text-center">
               <span className="text-4xl block mb-2">🌟 🏆 🐢</span>
-              <h4 className="text-base sm:text-lg font-black text-amber-300 mb-1">
+              <h4 className="text-base sm:text-lg font-bold text-amber-300 mb-1">
                 "Slow and steady wins the race"
               </h4>
               <p className="text-xs sm:text-sm text-emerald-200 font-bold mb-2">

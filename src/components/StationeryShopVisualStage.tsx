@@ -99,7 +99,7 @@ export const StationeryShopVisualStage: React.FC<StationeryShopVisualStageProps>
             <Store className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="font-black text-slate-900 text-sm sm:text-base flex items-center gap-2">
+            <h3 className="font-bold text-slate-900 text-sm sm:text-base flex items-center gap-2">
               At the Stationery Shop
               <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
                 Class 4 • Unit 6
@@ -162,7 +162,7 @@ export const StationeryShopVisualStage: React.FC<StationeryShopVisualStageProps>
                 >
                   <div className="text-center">
                     <span className="text-3xl block mb-1">{item.emoji}</span>
-                    <h5 className="font-black text-xs text-slate-900 leading-tight">{item.name}</h5>
+                    <h5 className="font-bold text-xs text-slate-900 leading-tight">{item.name}</h5>
                     <span className="text-[11px] font-bold text-amber-700 block mt-0.5">৳ {item.price} টাকা</span>
                   </div>
 
@@ -173,7 +173,7 @@ export const StationeryShopVisualStage: React.FC<StationeryShopVisualStageProps>
                     >
                       <Minus className="w-3 h-3" />
                     </button>
-                    <span className="font-black text-xs text-slate-900">{item.count}</span>
+                    <span className="font-bold text-xs text-slate-900">{item.count}</span>
                     <button type="button"
                       onClick={() => updateCount(item.id, 1)}
                       className="w-6 h-6 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-800 flex items-center justify-center font-semibold text-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E]"
@@ -188,13 +188,13 @@ export const StationeryShopVisualStage: React.FC<StationeryShopVisualStageProps>
             {/* Shopping Bill & Checkout Banner */}
             <div className="bg-white rounded-2xl p-4 border-2 border-amber-200 shadow-md flex flex-col sm:flex-row items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-xl bg-amber-500 text-white flex items-center justify-center font-black text-xl shadow-md">
+                <div className="w-12 h-12 rounded-xl bg-amber-500 text-white flex items-center justify-center font-bold text-xl shadow-md">
                   ৳
                 </div>
                 <div>
                   <span className="text-[10px] font-bold text-slate-500 uppercase block">মোট কেনাকাটার বিল (Total Amount)</span>
                   <div className="flex items-baseline gap-2">
-                    <h4 className="text-2xl font-black text-slate-900">৳ {totalTaka} টাকা</h4>
+                    <h4 className="text-2xl font-bold text-slate-900">৳ {totalTaka} টাকা</h4>
                     <span className="text-xs text-slate-500 font-medium">({totalTaka} Taka)</span>
                   </div>
                 </div>
@@ -227,7 +227,7 @@ export const StationeryShopVisualStage: React.FC<StationeryShopVisualStageProps>
         {activeTab === "dialogue" && (
           <div className="bg-white rounded-2xl p-4 sm:p-5 border-2 border-amber-200 shadow-sm space-y-3">
             <div className="flex items-center justify-between">
-              <span className="px-3 py-1 rounded-full text-xs font-black bg-amber-100 text-amber-800 border border-amber-200">
+              <span className="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">
                 💬 Polite Customer & Shopkeeper Conversation
               </span>
               <button type="button"
@@ -272,31 +272,31 @@ export const StationeryShopVisualStage: React.FC<StationeryShopVisualStageProps>
         {activeTab === "cashier" && (
           <div className="bg-white rounded-2xl p-4 sm:p-5 border-2 border-amber-200 shadow-sm space-y-3">
             <div>
-              <span className="px-3 py-1 rounded-full text-xs font-black bg-emerald-100 text-emerald-800 border border-emerald-200 inline-block mb-1">
+              <span className="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200 inline-block mb-1">
                 💵 Bangladeshi Currency Breakdown
               </span>
-              <h4 className="text-base font-black text-slate-900">
+              <h4 className="text-base font-bold text-slate-900">
                 তানিয়ার বাবার মোট ৫৫ টাকার সঠিক নোট ও কয়েন বিন্যাস:
               </h4>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
               <div className="p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-300 flex items-center gap-3">
-                <div className="w-14 h-10 rounded-lg bg-emerald-600 text-white flex items-center justify-center font-black text-lg shadow-sm">
+                <div className="w-14 h-10 rounded-lg bg-emerald-600 text-white flex items-center justify-center font-bold text-lg shadow-sm">
                   ৳ ৫০
                 </div>
                 <div>
-                  <h5 className="font-black text-sm text-emerald-900">Fifty Taka Note (৫০ টাকার নোট)</h5>
+                  <h5 className="font-bold text-sm text-emerald-900">Fifty Taka Note (৫০ টাকার নোট)</h5>
                   <p className="text-xs text-emerald-700">খাতা (৩০ টাকা) + ২ পেন্সিল (২০ টাকা) = ৫০ টাকা</p>
                 </div>
               </div>
 
               <div className="p-4 rounded-2xl bg-amber-50 border-2 border-amber-300 flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-amber-500 text-white flex items-center justify-center font-black text-base shadow-sm">
+                <div className="w-10 h-10 rounded-full bg-amber-500 text-white flex items-center justify-center font-bold text-base shadow-sm">
                   ৳ ৫
                 </div>
                 <div>
-                  <h5 className="font-black text-sm text-amber-900">Five Taka Coin (৫ টাকার কয়েন)</h5>
+                  <h5 className="font-bold text-sm text-amber-900">Five Taka Coin (৫ টাকার কয়েন)</h5>
                   <p className="text-xs text-amber-700">১টি ইরেজার = ৫ টাকা</p>
                 </div>
               </div>

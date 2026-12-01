@@ -137,19 +137,19 @@ export default function PorshisSchoolVisualStage({
       {/* Top Banner / School Profile Header */}
       <div className="flex items-center justify-between pb-3 border-b border-emerald-200/70 gap-2 flex-wrap">
         <div className="flex items-center gap-2.5">
-          <div className="w-10 h-10 rounded-2xl bg-linear-to-tr from-emerald-600 to-teal-500 text-white flex items-center justify-center font-black text-xl shadow-md ring-2 ring-emerald-200 shrink-0">
+          <div className="w-10 h-10 rounded-2xl bg-linear-to-tr from-emerald-600 to-teal-500 text-white flex items-center justify-center font-bold text-xl shadow-md ring-2 ring-emerald-200 shrink-0">
             🏫
           </div>
           <div>
             <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
+              <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
                 Unit 5 • Lesson 1
               </span>
               <span className="text-[10px] font-bold text-teal-700 bg-teal-100/80 px-2 py-0.5 rounded-full">
                 Joypur GPS, Kushtia (কুষ্টিয়া)
               </span>
             </div>
-            <h3 className="font-black text-slate-800 text-sm sm:text-base leading-tight mt-0.5">
+            <h3 className="font-bold text-slate-800 text-sm sm:text-base leading-tight mt-0.5">
               Porshi's Joyful School Time (পড়শীর আনন্দময় বিদ্যালয়)
             </h3>
           </div>
@@ -211,7 +211,7 @@ export default function PorshisSchoolVisualStage({
             {/* Visual Assembly Ground */}
             <div className="relative rounded-2xl bg-linear-to-b from-sky-200 via-emerald-100 to-green-200 border-2 border-emerald-300 p-4 overflow-hidden shadow-md">
               {/* Sun & Clouds */}
-              <div className="absolute top-2 right-4 text-3xl animate-bounce duration-1000">☀️</div>
+              <div className="absolute top-2 right-4 text-3xl  duration-1000">☀️</div>
               <div className="absolute top-3 left-6 text-2xl opacity-75">☁️</div>
 
               {/* School Building Backdrop */}
@@ -221,7 +221,7 @@ export default function PorshisSchoolVisualStage({
                     🏛️ Joypur Govt Primary School Building
                   </span>
                 </div>
-                <div className="bg-emerald-700 text-white px-2.5 py-0.5 rounded-full text-[11px] font-black">
+                <div className="bg-emerald-700 text-white px-2.5 py-0.5 rounded-full text-[11px] font-bold">
                   Morning 9:00 AM
                 </div>
               </div>
@@ -246,7 +246,7 @@ export default function PorshisSchoolVisualStage({
                     {/* Bangladesh Flag */}
                     <div
                       className={`w-14 h-9 bg-emerald-700 rounded-sm border border-emerald-800 flex items-center justify-center shadow-md relative ${
-                        isAssembling ? "animate-pulse ring-2 ring-amber-400" : ""
+                        isAssembling ? " ring-2 ring-amber-400" : ""
                       }`}
                     >
                       <div className="w-5 h-5 rounded-full bg-rose-600 shadow-xs" />
@@ -306,7 +306,7 @@ export default function PorshisSchoolVisualStage({
 
               <div className="flex items-center gap-2">
                 <span className="text-xs font-bold text-slate-700">Assemblies Completed:</span>
-                <span className="px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 font-black text-xs">
+                <span className="px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 font-bold text-xs">
                   {assemblyCount} ★
                 </span>
               </div>
@@ -324,7 +324,7 @@ export default function PorshisSchoolVisualStage({
               <div className="flex items-center gap-2">
                 <span className="text-2xl">🧩</span>
                 <div>
-                  <h4 className="font-black text-slate-900 text-xs sm:text-sm">
+                  <h4 className="font-bold text-slate-900 text-xs sm:text-sm">
                     Classroom Group Activity: Rhyme & Word Puzzles
                   </h4>
                   <p className="text-[11px] text-slate-600">
@@ -355,7 +355,7 @@ export default function PorshisSchoolVisualStage({
                       {pair.solved ? "🌟" : "❓"}
                     </span>
                     <div>
-                      <div className="flex items-center gap-1.5 font-black text-slate-800 text-sm">
+                      <div className="flex items-center gap-1.5 font-bold text-slate-800 text-sm">
                         <span className="text-emerald-700">{pair.word1}</span>
                         <span className="text-slate-400">↔</span>
                         <span className="text-teal-700">{pair.word2}</span>
@@ -367,7 +367,7 @@ export default function PorshisSchoolVisualStage({
                   </div>
 
                   {pair.solved ? (
-                    <span className="px-2 py-0.5 rounded-lg bg-emerald-600 text-white text-[11px] font-black flex items-center gap-1">
+                    <span className="px-2 py-0.5 rounded-lg bg-emerald-600 text-white text-[11px] font-bold flex items-center gap-1">
                       <Check className="w-3 h-3" />
                       <span>Matched</span>
                     </span>
@@ -405,7 +405,7 @@ export default function PorshisSchoolVisualStage({
             {/* Visual Flower Garden in front of school */}
             <div className="relative rounded-2xl bg-linear-to-b from-sky-100 via-emerald-100 to-green-100 border-2 border-emerald-300 p-4 overflow-hidden shadow-md">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-black text-emerald-900 bg-white/80 px-2.5 py-0.5 rounded-xl border border-emerald-200 shadow-2xs">
+                <span className="text-xs font-bold text-emerald-900 bg-white/80 px-2.5 py-0.5 rounded-xl border border-emerald-200 shadow-2xs">
                   🌸 Flower Garden in Front of Joypur GPS
                 </span>
                 <span className="text-xs font-bold text-teal-800 bg-teal-100 px-2 py-0.5 rounded-full">
@@ -428,10 +428,10 @@ export default function PorshisSchoolVisualStage({
                     }`}
                   >
                     <span className="text-3xl mb-1">{flower.icon}</span>
-                    <span className="font-black text-slate-800 text-xs">{flower.name}</span>
+                    <span className="font-bold text-slate-800 text-xs">{flower.name}</span>
                     <span className="text-[10px] text-slate-600 font-medium">{flower.bangla}</span>
                     {waterCount > 0 && (
-                      <span className="mt-1 text-[9px] font-black text-emerald-700 bg-emerald-100 px-1.5 py-0.2 rounded-full">
+                      <span className="mt-1 text-[9px] font-bold text-emerald-700 bg-emerald-100 px-1.5 py-0.2 rounded-full">
                         Fresh & Blooming ✨
                       </span>
                     )}
@@ -442,8 +442,8 @@ export default function PorshisSchoolVisualStage({
               {isWatering && (
                 <div className="absolute inset-0 bg-sky-600/30 backdrop-blur-2xs flex items-center justify-center z-10 animate-fadeIn">
                   <div className="bg-white p-3 rounded-2xl shadow-xl flex items-center gap-2 border border-sky-300">
-                    <Droplets className="w-5 h-5 text-sky-500 animate-bounce" />
-                    <span className="font-black text-sky-900 text-xs sm:text-sm">
+                    <Droplets className="w-5 h-5 text-sky-500 " />
+                    <span className="font-bold text-sky-900 text-xs sm:text-sm">
                       Watering the Flower Garden with Porshi! 💧
                     </span>
                   </div>
@@ -474,7 +474,7 @@ export default function PorshisSchoolVisualStage({
 
               <div className="flex items-center gap-2">
                 <span className="text-xs font-bold text-slate-700">Garden Health:</span>
-                <span className="px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 font-black text-xs">
+                <span className="px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 font-bold text-xs">
                   {waterCount * 25}% Green 🌿
                 </span>
               </div>

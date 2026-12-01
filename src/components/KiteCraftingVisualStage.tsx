@@ -301,7 +301,7 @@ export default function KiteCraftingVisualStage({
               <circle cx="700" cy="80" r="45" fill="#facc15" />
 
               {/* Drifting Clouds */}
-              <g className="animate-pulse" opacity="0.85">
+              <g className="" opacity="0.85">
                 {/* Cloud 1 */}
                 <path
                   d="M 60,110 Q 75,80 110,85 Q 140,75 160,95 Q 190,95 195,120 Q 200,145 170,145 L 75,145 Q 50,140 60,110 Z"
@@ -336,7 +336,7 @@ export default function KiteCraftingVisualStage({
                 strokeDasharray="12,12"
                 fill="none"
                 opacity={windGustActive ? 0.9 : 0.4}
-                className={windGustActive ? "animate-pulse" : ""}
+                className={windGustActive ? "" : ""}
               >
                 <path d="M 20,240 C 150,220 280,260 420,230 C 560,200 680,240 780,220" />
                 <path d="M 80,160 C 220,140 340,180 500,150 C 620,130 710,160 780,140" />
@@ -746,9 +746,9 @@ export default function KiteCraftingVisualStage({
           <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 px-4 py-2.5 rounded-2xl bg-slate-900/95 text-white shadow-xl border border-sky-400 flex items-center gap-3 animate-scale-up">
             <span className="text-xl p-1.5 rounded-xl bg-white/10">{activeHotspot.icon}</span>
             <div>
-              <p className="text-sm font-black text-sky-300 flex items-center gap-1.5">
+              <p className="text-sm font-bold text-sky-300 flex items-center gap-1.5">
                 <span>{activeHotspot.name}</span>
-                <Volume2 className="w-3.5 h-3.5 text-sky-400 animate-pulse" />
+                <Volume2 className="w-3.5 h-3.5 text-sky-400 " />
               </p>
               <p className="text-xs text-slate-200 font-semibold">{activeHotspot.bangla}</p>
             </div>
@@ -759,7 +759,7 @@ export default function KiteCraftingVisualStage({
       {/* 🧭 Bottom Status Ribbon */}
       <div className="p-2 sm:p-2.5 bg-white/95 border-t border-slate-200/80 flex items-center justify-between gap-2 shrink-0">
         <div className="flex items-center gap-2 text-xs font-bold text-slate-700">
-          <span className="w-2 h-2 rounded-full bg-sky-500 animate-pulse" />
+          <span className="w-2 h-2 rounded-full bg-sky-500 " />
           <span>
             {isFlyingMode
               ? "💨 উড্ডয়ন মোড: বাতাস ও ঘুড়ির গতি পর্যবেক্ষণ করুন"

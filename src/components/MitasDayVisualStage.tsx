@@ -119,7 +119,7 @@ export const MitasDayVisualStage: React.FC<MitasDayVisualStageProps> = ({
             <AlarmClock className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="font-black text-slate-900 text-sm sm:text-base flex items-center gap-2">
+            <h3 className="font-bold text-slate-900 text-sm sm:text-base flex items-center gap-2">
               Mita's Daily Routine
               <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
                 Class 4 • Unit 2
@@ -188,7 +188,7 @@ export const MitasDayVisualStage: React.FC<MitasDayVisualStageProps> = ({
  }`}
                   >
                     <span className="text-xl">{evt.icon}</span>
-                    <span className="text-[11px] font-black truncate w-full mt-0.5">{evt.time}</span>
+                    <span className="text-[11px] font-bold truncate w-full mt-0.5">{evt.time}</span>
                     <span className={`text-[10px] font-bold truncate w-full ${isSelected ? "text-amber-100" : "text-amber-700"}`}>
                       {evt.label}
                     </span>
@@ -205,14 +205,14 @@ export const MitasDayVisualStage: React.FC<MitasDayVisualStageProps> = ({
                     <span className="text-4xl">{selectedEvent.icon}</span>
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="px-2.5 py-0.5 rounded-full text-xs font-black bg-amber-100 text-amber-800 border border-amber-200">
+                        <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">
                           {selectedEvent.time}
                         </span>
                         <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
                           {selectedEvent.phase}
                         </span>
                       </div>
-                      <h4 className="text-lg sm:text-xl font-black text-slate-900 mt-0.5 flex items-center gap-2">
+                      <h4 className="text-lg sm:text-xl font-bold text-slate-900 mt-0.5 flex items-center gap-2">
                         {selectedEvent.label} ({selectedEvent.bangla})
                         <button type="button"
                           onClick={() => handleSpeak(selectedEvent.actionEn)}
@@ -233,7 +233,7 @@ export const MitasDayVisualStage: React.FC<MitasDayVisualStageProps> = ({
                 {/* Clock indicator pill */}
                 <div className="px-4 py-3 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-500 text-white text-center shrink-0 shadow-md">
                   <Clock className="w-6 h-6 mx-auto mb-1" />
-                  <span className="text-lg font-black block">{selectedEvent.time}</span>
+                  <span className="text-lg font-bold block">{selectedEvent.time}</span>
                   <span className="text-[10px] font-bold text-amber-100 block">o'clock format</span>
                 </div>
               </div>
@@ -264,10 +264,10 @@ export const MitasDayVisualStage: React.FC<MitasDayVisualStageProps> = ({
         {activeTab === "clock" && (
           <div className="bg-white rounded-2xl p-4 sm:p-5 border-2 border-amber-200 shadow-sm space-y-4 text-center">
             <div className="max-w-md mx-auto">
-              <span className="px-3 py-1 rounded-full text-xs font-black bg-amber-100 text-amber-800 border border-amber-200 inline-block mb-1">
+              <span className="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200 inline-block mb-1">
                 ⏰ Tell the Time in English
               </span>
-              <h4 className="text-base sm:text-lg font-black text-slate-900">
+              <h4 className="text-base sm:text-lg font-bold text-slate-900">
                 নিচের যেকোনো সময়ে ক্লিক করে ঘড়ির কাঁটা ও মিতার কাজ দেখুন:
               </h4>
             </div>
@@ -276,10 +276,10 @@ export const MitasDayVisualStage: React.FC<MitasDayVisualStageProps> = ({
             <div className="flex items-center justify-center gap-6">
               <div className="w-36 h-36 rounded-full border-4 border-amber-500 bg-amber-50/50 relative shadow-inner flex items-center justify-center">
                 {/* 12, 3, 6, 9 Numbers */}
-                <span className="absolute top-1 font-black text-xs text-slate-700">12</span>
-                <span className="absolute right-2 font-black text-xs text-slate-700">3</span>
-                <span className="absolute bottom-1 font-black text-xs text-slate-700">6</span>
-                <span className="absolute left-2 font-black text-xs text-slate-700">9</span>
+                <span className="absolute top-1 font-bold text-xs text-slate-700">12</span>
+                <span className="absolute right-2 font-bold text-xs text-slate-700">3</span>
+                <span className="absolute bottom-1 font-bold text-xs text-slate-700">6</span>
+                <span className="absolute left-2 font-bold text-xs text-slate-700">9</span>
                 
                 {/* Center Pin */}
                 <div className="w-3 h-3 rounded-full bg-slate-900 z-10"></div>
@@ -309,7 +309,7 @@ export const MitasDayVisualStage: React.FC<MitasDayVisualStageProps> = ({
 
               {/* Time details */}
               <div className="text-left space-y-1">
-                <span className="text-2xl sm:text-3xl font-black text-amber-600">
+                <span className="text-2xl sm:text-3xl font-bold text-amber-600">
                   {clockHour}:00 {clockHour >= 6 && clockHour <= 9 ? "AM" : "PM"}
                 </span>
                 <span className="block text-xs font-bold text-slate-700">
@@ -346,10 +346,10 @@ export const MitasDayVisualStage: React.FC<MitasDayVisualStageProps> = ({
             <div className="bg-white rounded-2xl p-4 border-2 border-amber-200 shadow-sm text-center">
               {!gameCompleted ? (
                 <>
-                  <span className="px-3 py-1 rounded-full text-xs font-black bg-amber-100 text-amber-800 border border-amber-200 inline-block mb-1.5">
+                  <span className="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200 inline-block mb-1.5">
                     🎯 ধাপ {gameStep + 1} / {MITA_ROUTINE.length}: What happens next?
                   </span>
-                  <h4 className="text-base sm:text-lg font-black text-slate-900">
+                  <h4 className="text-base sm:text-lg font-bold text-slate-900">
                     What does Mita do at <strong className="text-amber-600 underline">{MITA_ROUTINE[gameStep].time}</strong>?
                   </h4>
                   <p className="text-xs text-slate-500 mt-0.5">
@@ -359,7 +359,7 @@ export const MitasDayVisualStage: React.FC<MitasDayVisualStageProps> = ({
               ) : (
                 <div className="py-2 space-y-2">
                   <span className="text-4xl">🎉</span>
-                  <h4 className="text-lg font-black text-emerald-800">
+                  <h4 className="text-lg font-bold text-emerald-800">
                     চমৎকার! তুমি মিতার পুরো দিনের রুটিন সঠিকভাবে মেলাতে পেরেছ!
                   </h4>
                   <p className="text-xs text-slate-600">
@@ -385,7 +385,7 @@ export const MitasDayVisualStage: React.FC<MitasDayVisualStageProps> = ({
                     className="p-3 rounded-xl bg-white border-2 border-amber-100 hover:border-amber-500 hover:bg-amber-50/80 transition-all text-center flex flex-col items-center shadow-2xs active:scale-95"
                   >
                     <span className="text-2xl">{evt.icon}</span>
-                    <span className="text-xs font-black text-slate-900 mt-1">{evt.label}</span>
+                    <span className="text-xs font-bold text-slate-900 mt-1">{evt.label}</span>
                     <span className="text-[10px] text-amber-700 font-bold">{evt.bangla}</span>
                   </button>
                 ))}

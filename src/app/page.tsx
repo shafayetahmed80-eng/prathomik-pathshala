@@ -65,6 +65,16 @@ const STUDENT_FEATURES: FeatureCardItem[] = [
     zone: "student",
   },
   {
+    id: "slides-student",
+    href: "/slides?mode=student",
+    label: "মাল্টিমিডিয়া পাঠ ও রিভিশন",
+    mobileLabel: "স্লাইড পাঠ",
+    icon: "📽️",
+    badge: "৫৮টি ইন্টারেক্টিভ পাঠ",
+    description: "সচিত্র মাল্টিমিডিয়া স্লাইড, শুদ্ধ উচ্চারণ, ফ্ল্যাশকার্ড ও কুইজে নিজে নিজে অনুশীলন",
+    zone: "student",
+  },
+  {
     id: "student-search",
     isSearch: true,
     label: "স্মার্ট সার্চ",
@@ -89,11 +99,11 @@ const TEACHER_FEATURES: FeatureCardItem[] = [
   },
   {
     id: "slides",
-    href: "/slides",
+    href: "/slides?mode=teacher",
     label: "মাল্টিমিডিয়া স্লাইড হাব",
     mobileLabel: "স্লাইড হাব",
     icon: "📽️",
-    badge: "ক্লাসরুম প্রেজেন্টেশন",
+    badge: "৫৮টি ক্লাসরুম ডেক",
     description: "ডিজিটাল বোর্ড স্লাইড, অ্যানিমেশন, টিম স্কোরবোর্ড ও শিক্ষক নোট",
     zone: "teacher",
   },
@@ -257,7 +267,7 @@ export default function HomePage() {
             >
               <span>
                 {role === "student"
-                  ? "🎈 শিক্ষার্থী মোড • ৫টি ইন্টারঅ্যাক্টিভ লার্নিং ফিচার"
+                  ? "🎈 শিক্ষার্থী মোড • ৬টি ইন্টারঅ্যাক্টিভ লার্নিং ফিচার"
                   : "👩‍🏫 শিক্ষক স্টুডিও • ৬টি প্রফেশনাল ক্লাসরুম ও এআই টুল"}
               </span>
             </div>
@@ -268,16 +278,12 @@ export default function HomePage() {
 
             <p className="text-xs sm:text-sm text-slate-600 max-w-2xl mx-auto leading-relaxed">
               {role === "student"
-                ? "যেকোনো ফিচার কার্ডে ক্লিক করে সরাসরি পাঠ্যবই পড়া, বর্ণমালা অনুশীলন, কুইজ বা ছড়া শোনা শুরু করো"
+                ? "যেকোনো ফিচার কার্ডে ক্লিক করে সরাসরি পাঠ্যবই পড়া, বর্ণমালা অনুশীলন, মাল্টিমিডিয়া পাঠ, কুইজ বা ছড়া শোনা শুরু করো"
                 : "যেকোনো টুলে ক্লিক করে সরাসরি প্রশ্নপত্র তৈরি, ক্লাসরুম স্লাইড, লেসন প্ল্যান, প্রত্যয়নপত্র বা শিক্ষক সহায়িকায় প্রবেশ করুন"}
             </p>
           </header>
 
-          <div
-            className={`grid grid-cols-3 sm:grid-cols-2 ${
-              role === "student" ? "lg:grid-cols-5" : "lg:grid-cols-3"
-            } gap-2.5 sm:gap-4`}
-          >
+          <div className="grid grid-cols-3 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4">
             {activeFeatures.map((item) => {
               const isStudent = item.zone === "student";
               const isActiveSearch = Boolean(item.isSearch && showSearch);

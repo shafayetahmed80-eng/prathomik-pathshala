@@ -1,4 +1,4 @@
-// File: C:\Projects\prathomik-pathshala\scratch\slides-p2-worktree\src\app\certificates\page.tsx
+// File: C:\Projects\prathomik-pathshala\scratch\slides-p3-worktree\src\app\certificates\page.tsx
 import * as entry from '../../../../src/app/certificates/page.js'
 import type { ResolvingMetadata, ResolvingViewport } from 'next/dist/lib/metadata/types/metadata-interface.js'
 

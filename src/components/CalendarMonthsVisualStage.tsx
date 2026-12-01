@@ -150,7 +150,7 @@ export const CalendarMonthsVisualStage: React.FC<CalendarMonthsVisualStageProps>
             <CalendarIcon className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="font-black text-slate-900 text-sm sm:text-base flex items-center gap-2">
+            <h3 className="font-bold text-slate-900 text-sm sm:text-base flex items-center gap-2">
               The Calendar & 12 Months
               <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 border border-indigo-200">
                 Unit 4 • Lesson 6
@@ -230,7 +230,7 @@ export const CalendarMonthsVisualStage: React.FC<CalendarMonthsVisualStageProps>
                     }`}
                   >
                     <span className="text-sm">{m.emoji}</span>
-                    <span className="text-xs font-black truncate w-full">{m.name.slice(0, 3)}</span>
+                    <span className="text-xs font-bold truncate w-full">{m.name.slice(0, 3)}</span>
                     <span className={`text-[10px] font-bold ${isSelected ? "text-indigo-200" : "text-indigo-600"}`}>
                       {m.ordinal}
                     </span>
@@ -246,7 +246,7 @@ export const CalendarMonthsVisualStage: React.FC<CalendarMonthsVisualStageProps>
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="text-3xl">{selectedMonth.emoji}</span>
                     <div>
-                      <h4 className="text-xl sm:text-2xl font-black text-slate-900 flex items-center gap-2">
+                      <h4 className="text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2">
                         {selectedMonth.name}
                         <span className="text-base font-bold text-slate-600">({selectedMonth.bangla})</span>
                         <button type="button"
@@ -258,7 +258,7 @@ export const CalendarMonthsVisualStage: React.FC<CalendarMonthsVisualStageProps>
                         </button>
                       </h4>
                       <p className="text-xs text-indigo-700 font-bold">
-                        Ordinal Position: <span className="underline decoration-indigo-400 font-black">{selectedMonth.ordinal} ({selectedMonth.ordinalWord})</span> month of the year
+                        Ordinal Position: <span className="underline decoration-indigo-400 font-bold">{selectedMonth.ordinal} ({selectedMonth.ordinalWord})</span> month of the year
                       </p>
                     </div>
                   </div>
@@ -267,11 +267,11 @@ export const CalendarMonthsVisualStage: React.FC<CalendarMonthsVisualStageProps>
                 <div className="flex items-center gap-2 shrink-0">
                   <div className="px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-center">
                     <span className="block text-[10px] font-bold text-amber-800 uppercase">মোট দিন</span>
-                    <span className="text-xl font-black text-amber-700">{selectedMonth.days} days</span>
+                    <span className="text-xl font-bold text-amber-700">{selectedMonth.days} days</span>
                   </div>
                   <div className="px-3 py-2 rounded-xl bg-blue-50 border border-blue-200 text-center">
                     <span className="block text-[10px] font-bold text-blue-800 uppercase">ঋতু</span>
-                    <span className="text-xs font-black text-blue-700">{selectedMonth.season}</span>
+                    <span className="text-xs font-bold text-blue-700">{selectedMonth.season}</span>
                   </div>
                 </div>
               </div>
@@ -301,10 +301,10 @@ export const CalendarMonthsVisualStage: React.FC<CalendarMonthsVisualStageProps>
         {activeTab === "ordinalGame" && (
           <div className="space-y-4">
             <div className="bg-white rounded-2xl p-4 border-2 border-indigo-200 shadow-sm text-center">
-              <span className="px-3 py-1 rounded-full text-xs font-black bg-indigo-100 text-indigo-800 border border-indigo-200 inline-block mb-2">
+              <span className="px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800 border border-indigo-200 inline-block mb-2">
                 🎯 প্রশ্ন: Find the Month!
               </span>
-              <h4 className="text-lg sm:text-xl font-black text-slate-900">
+              <h4 className="text-lg sm:text-xl font-bold text-slate-900">
                 Which month is the <span className="text-indigo-600 underline font-extrabold">{MONTHS.find(m => m.id === ordinalTarget)?.ordinalWord.toUpperCase()} ({MONTHS.find(m => m.id === ordinalTarget)?.ordinal})</span> month of the year?
               </h4>
               <p className="text-xs text-slate-500 mt-1">
@@ -312,7 +312,7 @@ export const CalendarMonthsVisualStage: React.FC<CalendarMonthsVisualStageProps>
               </p>
 
               {feedbackMsg && (
-                <div className="mt-2 text-sm font-bold animate-bounce text-indigo-700">
+                <div className="mt-2 text-sm font-bold  text-indigo-700">
                   {feedbackMsg}
                 </div>
               )}
@@ -327,7 +327,7 @@ export const CalendarMonthsVisualStage: React.FC<CalendarMonthsVisualStageProps>
                   className="p-2.5 rounded-xl bg-white border-2 border-indigo-100 hover:border-indigo-500 hover:bg-indigo-50/80 transition-all text-center group shadow-2xs active:scale-95 flex flex-col items-center"
                 >
                   <span className="text-lg group-hover:scale-110 transition-transform">{m.emoji}</span>
-                  <span className="text-xs font-black text-slate-900 mt-0.5">{m.name}</span>
+                  <span className="text-xs font-bold text-slate-900 mt-0.5">{m.name}</span>
                   <span className="text-[10px] font-bold text-indigo-600">{m.bangla}</span>
                 </button>
               ))}
@@ -352,7 +352,7 @@ export const CalendarMonthsVisualStage: React.FC<CalendarMonthsVisualStageProps>
           <div className="space-y-4">
             <div className="bg-white rounded-2xl p-3 sm:p-4 border-2 border-indigo-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
               <div>
-                <h4 className="font-black text-sm sm:text-base text-slate-900">
+                <h4 className="font-bold text-sm sm:text-base text-slate-900">
                   Knuckle Rule: কোন মাসে কত দিন?
                 </h4>
                 <p className="text-xs text-slate-600">
@@ -361,11 +361,11 @@ export const CalendarMonthsVisualStage: React.FC<CalendarMonthsVisualStageProps>
               </div>
 
               {monthToBucket ? (
-                <div className="flex items-center gap-3 bg-amber-50 px-4 py-2 rounded-xl border border-amber-300 animate-pulse">
+                <div className="flex items-center gap-3 bg-amber-50 px-4 py-2 rounded-xl border border-amber-300 ">
                   <span className="text-2xl">{monthToBucket.emoji}</span>
                   <div>
                     <span className="text-[10px] font-bold text-amber-800 uppercase block">বাছাই করুন</span>
-                    <span className="text-sm font-black text-amber-900">{monthToBucket.name} ({monthToBucket.bangla})</span>
+                    <span className="text-sm font-bold text-amber-900">{monthToBucket.name} ({monthToBucket.bangla})</span>
                   </div>
                 </div>
               ) : bucketCompleted ? (
@@ -390,14 +390,14 @@ export const CalendarMonthsVisualStage: React.FC<CalendarMonthsVisualStageProps>
                 <div>
                   <div className="flex items-center justify-center gap-1.5 mb-1">
                     <span className="text-base">📅</span>
-                    <h5 className="font-black text-sm text-emerald-900">৩১ দিনের মাস (৭টি)</h5>
+                    <h5 className="font-bold text-sm text-emerald-900">৩১ দিনের মাস (৭টি)</h5>
                   </div>
                   <span className="text-[10px] text-emerald-700 font-bold block mb-2">Jan, Mar, May, Jul, Aug, Oct, Dec</span>
                   <div className="flex flex-wrap gap-1 justify-center">
                     {sortedMonths["31"].map(id => {
                       const m = MONTHS.find(x => x.id === id);
                       return (
-                        <span key={id} className="px-2 py-0.5 rounded-md text-[10px] font-black bg-white text-emerald-800 border border-emerald-200 shadow-2xs">
+                        <span key={id} className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-white text-emerald-800 border border-emerald-200 shadow-2xs">
                           {m?.name.slice(0, 3)}
                         </span>
                       );
@@ -418,14 +418,14 @@ export const CalendarMonthsVisualStage: React.FC<CalendarMonthsVisualStageProps>
                 <div>
                   <div className="flex items-center justify-center gap-1.5 mb-1">
                     <span className="text-base">📆</span>
-                    <h5 className="font-black text-sm text-blue-900">৩০ দিনের মাস (৪টি)</h5>
+                    <h5 className="font-bold text-sm text-blue-900">৩০ দিনের মাস (৪টি)</h5>
                   </div>
                   <span className="text-[10px] text-blue-700 font-bold block mb-2">Apr, Jun, Sep, Nov</span>
                   <div className="flex flex-wrap gap-1 justify-center">
                     {sortedMonths["30"].map(id => {
                       const m = MONTHS.find(x => x.id === id);
                       return (
-                        <span key={id} className="px-2 py-0.5 rounded-md text-[10px] font-black bg-white text-blue-800 border border-blue-200 shadow-2xs">
+                        <span key={id} className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-white text-blue-800 border border-blue-200 shadow-2xs">
                           {m?.name.slice(0, 3)}
                         </span>
                       );
@@ -446,14 +446,14 @@ export const CalendarMonthsVisualStage: React.FC<CalendarMonthsVisualStageProps>
                 <div>
                   <div className="flex items-center justify-center gap-1.5 mb-1">
                     <span className="text-base">✨</span>
-                    <h5 className="font-black text-sm text-purple-900">২৮ দিনের বিশেষ মাস (১টি)</h5>
+                    <h5 className="font-bold text-sm text-purple-900">২৮ দিনের বিশেষ মাস (১টি)</h5>
                   </div>
                   <span className="text-[10px] text-purple-700 font-bold block mb-2">February (Leap year এ ২৯ দিন)</span>
                   <div className="flex flex-wrap gap-1 justify-center">
                     {sortedMonths["28"].map(id => {
                       const m = MONTHS.find(x => x.id === id);
                       return (
-                        <span key={id} className="px-2 py-0.5 rounded-md text-[10px] font-black bg-white text-purple-800 border border-purple-200 shadow-2xs">
+                        <span key={id} className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-white text-purple-800 border border-purple-200 shadow-2xs">
                           {m?.name.slice(0, 3)}
                         </span>
                       );
@@ -472,7 +472,7 @@ export const CalendarMonthsVisualStage: React.FC<CalendarMonthsVisualStageProps>
         {activeTab === "facts" && (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="bg-white rounded-2xl p-4 border-2 border-indigo-200 shadow-sm space-y-2">
-              <h4 className="font-black text-sm text-indigo-900 flex items-center gap-2">
+              <h4 className="font-bold text-sm text-indigo-900 flex items-center gap-2">
                 <Clock className="w-4 h-4 text-indigo-600" />
                 <span>মৌলিক সময় ও ক্যালেন্ডার তথ্য</span>
               </h4>
@@ -497,7 +497,7 @@ export const CalendarMonthsVisualStage: React.FC<CalendarMonthsVisualStageProps>
             </div>
 
             <div className="bg-white rounded-2xl p-4 border-2 border-indigo-200 shadow-sm space-y-2">
-              <h4 className="font-black text-sm text-indigo-900 flex items-center gap-2">
+              <h4 className="font-bold text-sm text-indigo-900 flex items-center gap-2">
                 <Compass className="w-4 h-4 text-indigo-600" />
                 <span>ক্যাপিটাল লেটার ব্যাকরণ নিয়ম</span>
               </h4>

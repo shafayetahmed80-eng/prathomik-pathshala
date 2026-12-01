@@ -76,7 +76,7 @@ export const CleverCrowVisualStage: React.FC<CleverCrowVisualStageProps> = ({
             <span className="text-xl">🐦‍⬛</span>
           </div>
           <div>
-            <h3 className="font-black text-white text-sm sm:text-base flex items-center gap-2">
+            <h3 className="font-bold text-white text-sm sm:text-base flex items-center gap-2">
               The Clever Crow
               <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40">
                 Class 4 • Unit 12
@@ -205,7 +205,7 @@ export const CleverCrowVisualStage: React.FC<CleverCrowVisualStageProps> = ({
               <div className="h-44 bg-gradient-to-b from-slate-950 to-sky-950 rounded-xl border border-sky-800/80 p-3 flex items-center justify-around relative overflow-hidden">
                 {/* Crow on Left */}
                 <div className="flex flex-col items-center">
-                  <div className={`text-6xl transition-transform ${waterAtBrim && !crowDrank ? "rotate-12 translate-x-3" : crowDrank ? "animate-bounce" : ""}`}>
+                  <div className={`text-6xl transition-transform ${waterAtBrim && !crowDrank ? "rotate-12 translate-x-3" : crowDrank ? "" : ""}`}>
                     {crowDrank ? "🎉🐦‍⬛" : "🐦‍⬛"}
                   </div>
                   <span className="text-[11px] font-bold text-amber-300 mt-1">
@@ -225,7 +225,7 @@ export const CleverCrowVisualStage: React.FC<CleverCrowVisualStageProps> = ({
                       className="w-full bg-gradient-to-t from-sky-600 to-cyan-400 rounded-b-2xl transition-all duration-500 relative flex items-start justify-center"
                       style={{ height: `${currentHeight}%` }}
                     >
-                      <span className="text-[10px] font-black text-white/90 drop-shadow-xs">
+                      <span className="text-[10px] font-bold text-white/90 drop-shadow-xs">
                         {currentHeight}%
                       </span>
                     </div>
@@ -233,7 +233,7 @@ export const CleverCrowVisualStage: React.FC<CleverCrowVisualStageProps> = ({
                     {/* Dropped Pebbles Accumulation */}
                     <div className="absolute bottom-1 left-0 right-0 flex justify-center gap-0.5 text-xs">
                       {Array.from({ length: pebblesDropped }).map((_, idx) => (
-                        <span key={idx} className="animate-bounce">🪨</span>
+                        <span key={idx} className="">🪨</span>
                       ))}
                     </div>
                   </div>
@@ -272,10 +272,10 @@ export const CleverCrowVisualStage: React.FC<CleverCrowVisualStageProps> = ({
           <div className="space-y-3.5">
             {/* Proverb Banner */}
             <div className="bg-gradient-to-r from-amber-900/40 via-sky-900/40 to-emerald-900/40 p-4 rounded-2xl border border-amber-500/50 text-center">
-              <span className="text-xs font-black uppercase tracking-widest text-amber-300 block mb-1">
+              <span className="text-xs font-bold uppercase tracking-widest text-amber-300 block mb-1">
                 Timeless English Proverb
               </span>
-              <h4 className="text-base sm:text-lg font-black text-white">
+              <h4 className="text-base sm:text-lg font-bold text-white">
                 "Where there is a will, there is a way."
               </h4>
               <p className="text-xs text-emerald-300 font-bold mt-1">

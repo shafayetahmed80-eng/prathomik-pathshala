@@ -106,7 +106,7 @@ export const SchoolLibraryCardVisualStage: React.FC<SchoolLibraryCardVisualStage
             <Library className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="font-black text-slate-900 text-sm sm:text-base flex items-center gap-2">
+            <h3 className="font-bold text-slate-900 text-sm sm:text-base flex items-center gap-2">
               Our School Library & Card
               <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
                 Unit 3 • Lesson 4
@@ -183,7 +183,7 @@ export const SchoolLibraryCardVisualStage: React.FC<SchoolLibraryCardVisualStage
                 <div className="flex items-center gap-2">
                   <span className="text-2xl">🏫</span>
                   <div>
-                    <h4 className="text-xs sm:text-sm font-black uppercase tracking-wider text-emerald-100">
+                    <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-emerald-100">
                       Ideal Model Primary School
                     </h4>
                     <p className="text-[10px] text-emerald-200">
@@ -191,7 +191,7 @@ export const SchoolLibraryCardVisualStage: React.FC<SchoolLibraryCardVisualStage
                     </p>
                   </div>
                 </div>
-                <span className="px-2 py-0.5 rounded-md text-[10px] font-black bg-emerald-500/40 border border-emerald-300 text-white">
+                <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/40 border border-emerald-300 text-white">
                   VALID 2026
                 </span>
               </div>
@@ -208,7 +208,7 @@ export const SchoolLibraryCardVisualStage: React.FC<SchoolLibraryCardVisualStage
                 <div className="space-y-1.5 flex-1 text-xs">
                   <div className="flex items-baseline justify-between gap-2 border-b border-white/10 pb-1">
                     <span className="text-emerald-200 text-[11px] font-semibold">Name:</span>
-                    <strong className="text-white font-black text-sm">{studentName}</strong>
+                    <strong className="text-white font-bold text-sm">{studentName}</strong>
                   </div>
                   <div className="grid grid-cols-2 gap-2 border-b border-white/10 pb-1">
                     <div>
@@ -217,7 +217,7 @@ export const SchoolLibraryCardVisualStage: React.FC<SchoolLibraryCardVisualStage
                     </div>
                     <div>
                       <span className="text-emerald-200 text-[10px] block">Roll No:</span>
-                      <strong className="text-amber-300 font-black">{studentRoll}</strong>
+                      <strong className="text-amber-300 font-bold">{studentRoll}</strong>
                     </div>
                   </div>
                   <div className="flex items-center justify-between text-[10px] text-emerald-200 pt-0.5">
@@ -269,13 +269,13 @@ export const SchoolLibraryCardVisualStage: React.FC<SchoolLibraryCardVisualStage
             <div className="bg-white rounded-2xl p-4 border-2 border-emerald-200 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-0.5 rounded-full text-xs font-black bg-emerald-100 text-emerald-800 border border-emerald-200">
+                  <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
                     Rule: One Book for 7 Days
                   </span>
                   <span className="text-xs text-slate-500 font-medium">একবারে ১টি গল্প বই ৭ দিনের জন্য</span>
                 </div>
                 {borrowedBook && (
-                  <h4 className="text-base font-black text-slate-900 flex items-center gap-2">
+                  <h4 className="text-base font-bold text-slate-900 flex items-center gap-2">
                     <span>ধার নেওয়া বই:</span>
                     <span className="text-emerald-700 underline">{borrowedBook.title} ({borrowedBook.banglaTitle})</span>
                   </h4>
@@ -318,7 +318,7 @@ export const SchoolLibraryCardVisualStage: React.FC<SchoolLibraryCardVisualStage
                           {b.category}
                         </span>
                       </div>
-                      <h5 className="font-black text-sm text-slate-900 leading-tight">{b.title}</h5>
+                      <h5 className="font-bold text-sm text-slate-900 leading-tight">{b.title}</h5>
                       <span className="text-xs text-emerald-700 font-bold block">{b.banglaTitle}</span>
                       <p className="text-[11px] text-slate-500 mt-1">লেখক: {b.author}</p>
                     </div>
@@ -355,7 +355,7 @@ export const SchoolLibraryCardVisualStage: React.FC<SchoolLibraryCardVisualStage
             {/* Silence Meter Simulator */}
             <div className="bg-white rounded-2xl p-4 border-2 border-emerald-200 shadow-sm space-y-3">
               <div className="flex items-center justify-between">
-                <h4 className="font-black text-sm text-slate-900 flex items-center gap-2">
+                <h4 className="font-bold text-sm text-slate-900 flex items-center gap-2">
                   <VolumeX className="w-4 h-4 text-emerald-600" />
                   <span>লাইব্রেরি নীরবতা মিটার (Silence Monitor)</span>
                 </h4>
@@ -411,7 +411,7 @@ export const SchoolLibraryCardVisualStage: React.FC<SchoolLibraryCardVisualStage
 
             {/* Library Dos and Don'ts */}
             <div className="bg-white rounded-2xl p-4 border-2 border-emerald-200 shadow-sm space-y-2">
-              <h4 className="font-black text-sm text-slate-900 flex items-center gap-2">
+              <h4 className="font-bold text-sm text-slate-900 flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-emerald-600" />
                 <span>লাইব্রেরির অবশ্য পালনীয় নিয়মাবলি</span>
               </h4>
@@ -442,7 +442,7 @@ export const SchoolLibraryCardVisualStage: React.FC<SchoolLibraryCardVisualStage
           <div className="space-y-3">
             <div className="bg-white rounded-2xl p-4 border-2 border-emerald-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
               <div>
-                <h4 className="font-black text-sm sm:text-base text-slate-900">
+                <h4 className="font-bold text-sm sm:text-base text-slate-900">
                   Book Care Inspector: বই যত্নের ৪টি গোল্ডেন রুল
                 </h4>
                 <p className="text-xs text-slate-600">

@@ -116,7 +116,7 @@ export const SimaJessicaVisualStage: React.FC<SimaJessicaVisualStageProps> = ({
             <Train className="w-5 h-5 text-blue-200" />
           </div>
           <div>
-            <h3 className="font-black text-white text-sm sm:text-base flex items-center gap-2">
+            <h3 className="font-bold text-white text-sm sm:text-base flex items-center gap-2">
               Sima and Jessica at Railway Station
               <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-400/40">
                 Class 5 • Unit 1
@@ -195,14 +195,14 @@ export const SimaJessicaVisualStage: React.FC<SimaJessicaVisualStageProps> = ({
                 {/* Sima */}
                 <div className={`flex flex-col items-center transition-all ${currentLine.speaker === "Sima" ? "scale-110 drop-shadow-[0_0_15px_rgba(59,130,246,0.6)]" : "opacity-70"}`}>
                   <div className="text-5xl">👧</div>
-                  <span className="text-xs font-black text-rose-300 mt-1">Sima</span>
+                  <span className="text-xs font-bold text-rose-300 mt-1">Sima</span>
                   <span className="text-[10px] text-slate-300">Going to Sylhet</span>
                 </div>
 
                 {/* Speech Bubble */}
                 <div className="bg-slate-900/95 px-4 py-3 rounded-2xl border-2 border-blue-400 max-w-[260px] text-center shadow-xl">
                   <div className="flex items-center justify-center gap-1.5 mb-1">
-                    <span className="text-xs font-black text-amber-300">{currentLine.speaker}:</span>
+                    <span className="text-xs font-bold text-amber-300">{currentLine.speaker}:</span>
                     <button type="button"
                       onClick={() => { playChime("pop"); handleSpeak(currentLine.text); }}
                       className="p-1 rounded bg-blue-500/20 hover:bg-blue-500 text-blue-200 hover:text-white"
@@ -221,7 +221,7 @@ export const SimaJessicaVisualStage: React.FC<SimaJessicaVisualStageProps> = ({
                 {/* Jessica */}
                 <div className={`flex flex-col items-center transition-all ${currentLine.speaker === "Jessica" ? "scale-110 drop-shadow-[0_0_15px_rgba(244,63,94,0.6)]" : "opacity-70"}`}>
                   <div className="text-5xl">👱‍♀️</div>
-                  <span className="text-xs font-black text-amber-300 mt-1">Jessica</span>
+                  <span className="text-xs font-bold text-amber-300 mt-1">Jessica</span>
                   <span className="text-[10px] text-slate-300">From United Kingdom</span>
                 </div>
               </div>
@@ -287,10 +287,10 @@ export const SimaJessicaVisualStage: React.FC<SimaJessicaVisualStageProps> = ({
                 {/* Departure Clock Center */}
                 <div className="flex flex-col items-center">
                   <div className="w-16 h-16 rounded-full border-4 border-amber-400 bg-black/60 flex flex-col items-center justify-center shadow-lg">
-                    <span className="text-xs font-black text-amber-300">10 min</span>
+                    <span className="text-xs font-bold text-amber-300">10 min</span>
                     <span className="text-[9px] text-slate-300 uppercase">Leaving</span>
                   </div>
-                  <span className={`text-[10px] font-black uppercase mt-1 ${trainBoarded ? "text-emerald-400" : "text-amber-300"}`}>
+                  <span className={`text-[10px] font-bold uppercase mt-1 ${trainBoarded ? "text-emerald-400" : "text-amber-300"}`}>
                     {trainBoarded ? "Train Departed! ✓" : "Waiting for Signal"}
                   </span>
                 </div>
@@ -314,7 +314,7 @@ export const SimaJessicaVisualStage: React.FC<SimaJessicaVisualStageProps> = ({
                 className="bg-slate-800/80 p-3 rounded-xl border border-slate-700 cursor-pointer hover:border-blue-400 transition-all"
               >
                 <span className="text-xs font-bold text-blue-300">1. Making Introduction</span>
-                <p className="text-xs text-white font-black mt-0.5">"May I introduce myself?"</p>
+                <p className="text-xs text-white font-bold mt-0.5">"May I introduce myself?"</p>
                 <p className="text-[11px] text-slate-300 mt-0.5">আমি কি নিজের পরিচয় দিতে পারি?</p>
               </div>
 
@@ -323,7 +323,7 @@ export const SimaJessicaVisualStage: React.FC<SimaJessicaVisualStageProps> = ({
                 className="bg-slate-800/80 p-3 rounded-xl border border-slate-700 cursor-pointer hover:border-emerald-400 transition-all"
               >
                 <span className="text-xs font-bold text-emerald-300">2. Wishing Safe Travel</span>
-                <p className="text-xs text-white font-black mt-0.5">"Have a good journey!"</p>
+                <p className="text-xs text-white font-bold mt-0.5">"Have a good journey!"</p>
                 <p className="text-[11px] text-slate-300 mt-0.5">তোমার যাত্রা শুভ হোক!</p>
               </div>
 
@@ -332,7 +332,7 @@ export const SimaJessicaVisualStage: React.FC<SimaJessicaVisualStageProps> = ({
                 className="bg-slate-800/80 p-3 rounded-xl border border-slate-700 cursor-pointer hover:border-amber-400 transition-all"
               >
                 <span className="text-xs font-bold text-amber-300">3. Wishing a Good Time</span>
-                <p className="text-xs text-white font-black mt-0.5">"Have a nice time in Sylhet!"</p>
+                <p className="text-xs text-white font-bold mt-0.5">"Have a nice time in Sylhet!"</p>
                 <p className="text-[11px] text-slate-300 mt-0.5">সিলেটে সুন্দর সময় কাটাও!</p>
               </div>
 
@@ -341,7 +341,7 @@ export const SimaJessicaVisualStage: React.FC<SimaJessicaVisualStageProps> = ({
                 className="bg-slate-800/80 p-3 rounded-xl border border-slate-700 cursor-pointer hover:border-rose-400 transition-all"
               >
                 <span className="text-xs font-bold text-rose-300">4. Polite Farewell</span>
-                <p className="text-xs text-white font-black mt-0.5">"Goodbye! Nice meeting you!"</p>
+                <p className="text-xs text-white font-bold mt-0.5">"Goodbye! Nice meeting you!"</p>
                 <p className="text-[11px] text-slate-300 mt-0.5">বিদায়! তোমার সাথে দেখা হয়ে ভালো লাগল!</p>
               </div>
             </div>

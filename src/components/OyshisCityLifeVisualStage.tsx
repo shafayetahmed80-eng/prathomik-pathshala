@@ -124,14 +124,14 @@ export default function OyshisCityLifeVisualStage({
           </span>
           <div>
             <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-100 text-emerald-900 border border-emerald-200">
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-900 border border-emerald-200">
                 Dhaka City
               </span>
               <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-100 text-sky-800">
                 6th Floor Apartment
               </span>
             </div>
-            <h3 className="text-xs sm:text-sm font-black text-slate-800">
+            <h3 className="text-xs sm:text-sm font-bold text-slate-800">
               Oyshi's City Life — Rooftop Garden & Mobile Library (ঐশীর ছাদবাগান)
             </h3>
           </div>
@@ -191,7 +191,7 @@ export default function OyshisCityLifeVisualStage({
       <div className="relative flex-1 min-h-[300px] w-full mt-2.5 rounded-2xl overflow-hidden border border-emerald-200/80 bg-linear-to-b from-sky-200 via-sky-100 to-emerald-100 select-none flex flex-col justify-between p-3">
         {/* Dhaka Skyline Backdrop */}
         <div className="absolute top-2.5 left-3 z-10 flex items-center gap-2">
-          <div className="px-3 py-1 rounded-xl bg-white/95 backdrop-blur-xs border border-sky-300 shadow-2xs text-[11px] font-black text-slate-800 flex items-center gap-1.5">
+          <div className="px-3 py-1 rounded-xl bg-white/95 backdrop-blur-xs border border-sky-300 shadow-2xs text-[11px] font-bold text-slate-800 flex items-center gap-1.5">
             <Sun className="w-3.5 h-3.5 text-amber-500 animate-spin" style={{ animationDuration: "12s" }} />
             <span>ঢাকা মহানগরী • ৬ষ্ঠ তলার অ্যাপার্টমেন্টের ছাদবাগান</span>
           </div>
@@ -231,7 +231,7 @@ export default function OyshisCityLifeVisualStage({
                 disabled={isWatering}
                 className="px-3.5 py-2 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-semibold text-xs shadow-md active:scale-95 transition-all flex items-center gap-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E]"
               >
-                <Droplets className={`w-4 h-4 fill-current ${isWatering ? "animate-bounce text-amber-300" : ""}`} />
+                <Droplets className={`w-4 h-4 fill-current ${isWatering ? " text-amber-300" : ""}`} />
                 <span>{isWatering ? "গাছে পানি দেওয়া হচ্ছে..." : "গাছে পানি দাও ➔"}</span>
               </button>
             </div>
@@ -251,14 +251,14 @@ export default function OyshisCityLifeVisualStage({
                   <span className="text-3xl sm:text-4xl filter drop-shadow-xs mb-1">
                     {plant.icon}
                   </span>
-                  <h5 className="font-black text-xs text-slate-800">{plant.name}</h5>
+                  <h5 className="font-bold text-xs text-slate-800">{plant.name}</h5>
                   <p className="text-[10px] text-emerald-800 font-bold">{plant.bangla}</p>
                   <div className="mt-1 flex items-center gap-1">
                     <span className="text-[9px] px-1.5 py-0.2 rounded-md bg-emerald-100 text-emerald-700 font-bold">
                       মাটির টব (Clay pot)
                     </span>
                     {plant.harvested && (
-                      <span className="text-[9px] px-1 rounded-md bg-amber-400 text-amber-950 font-black">
+                      <span className="text-[9px] px-1 rounded-md bg-amber-400 text-amber-950 font-bold">
                         তোলা হয়েছে!
                       </span>
                     )}
@@ -270,7 +270,7 @@ export default function OyshisCityLifeVisualStage({
             {/* Bottom Motto */}
             <div className="p-2.5 rounded-2xl bg-white/95 border border-emerald-200 shadow-xs flex items-center justify-between text-xs text-slate-700 font-medium">
               <span>"She and her father grow red tomatoes, green chilies, coriander and marigolds."</span>
-              <span className="text-emerald-800 font-black text-[11px] hidden sm:inline">
+              <span className="text-emerald-800 font-bold text-[11px] hidden sm:inline">
                 মাটির টবে তাজা ও সুস্বাদু সবজির ছাদবাগান 🌱
               </span>
             </div>
@@ -287,11 +287,11 @@ export default function OyshisCityLifeVisualStage({
               <div className="flex items-center gap-2">
                 <span className="text-xl">🚌</span>
                 <div>
-                  <h4 className="text-xs font-black">বিশ্বসাহিত্য কেন্দ্র ভ্রাম্যমাণ লাইব্রেরি (Mobile Library Bus)</h4>
+                  <h4 className="text-xs font-bold">বিশ্বসাহিত্য কেন্দ্র ভ্রাম্যমাণ লাইব্রেরি (Mobile Library Bus)</h4>
                   <p className="text-[10px] text-amber-200">"Every Friday afternoon, a colourful mobile library arrives."</p>
                 </div>
               </div>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-400 text-amber-950">
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-400 text-amber-950">
                 Friday Afternoon 📚
               </span>
             </div>
@@ -304,10 +304,10 @@ export default function OyshisCityLifeVisualStage({
                     {borrowedBook?.icon || "📖"}
                   </span>
                   <div>
-                    <span className="px-2 py-0.2 rounded-full text-[9px] font-black bg-amber-100 text-amber-900">
+                    <span className="px-2 py-0.2 rounded-full text-[9px] font-bold bg-amber-100 text-amber-900">
                       Borrowed Book (নেওয়া বই)
                     </span>
-                    <h5 className="font-black text-xs sm:text-sm text-slate-900 mt-0.5">
+                    <h5 className="font-bold text-xs sm:text-sm text-slate-900 mt-0.5">
                       {borrowedBook?.title}
                     </h5>
                     <p className="text-[10px] text-slate-600 font-bold">
@@ -334,7 +334,7 @@ export default function OyshisCityLifeVisualStage({
                     className="p-2 rounded-xl bg-white/90 border border-amber-300 hover:border-amber-500 cursor-pointer shadow-2xs text-center flex flex-col items-center justify-between"
                   >
                     <span className="text-2xl">{book.icon}</span>
-                    <span className="text-[10px] font-black text-slate-800 mt-1 line-clamp-1">{book.title}</span>
+                    <span className="text-[10px] font-bold text-slate-800 mt-1 line-clamp-1">{book.title}</span>
                     <span className="text-[9px] text-amber-800 font-bold">{book.type}</span>
                     <span className="mt-1 text-[9px] px-2 py-0.2 rounded-md bg-amber-500 text-white font-bold">
                       বই নাও ➔
@@ -361,7 +361,7 @@ export default function OyshisCityLifeVisualStage({
               <div className="flex items-center gap-2">
                 <span className="text-xl">🔍</span>
                 <div>
-                  <h4 className="text-xs font-black">নগরজীবন ও উদ্ভাবন ল্যাব (City Life & Innovation Explorer)</h4>
+                  <h4 className="text-xs font-bold">নগরজীবন ও উদ্ভাবন ল্যাব (City Life & Innovation Explorer)</h4>
                   <p className="text-[10px] text-purple-200">শহরের সীমাবদ্ধতার মাঝেও আনন্দ ও প্রকৃতির মেলবন্ধন</p>
                 </div>
               </div>
@@ -375,7 +375,7 @@ export default function OyshisCityLifeVisualStage({
               >
                 <div className="flex items-center gap-2">
                   <span className="text-2xl">🏢</span>
-                  <h5 className="font-black text-xs text-sky-950">৬ষ্ঠ তলার অ্যাপার্টমেন্ট (Apartment)</h5>
+                  <h5 className="font-bold text-xs text-sky-950">৬ষ্ঠ তলার অ্যাপার্টমেন্ট (Apartment)</h5>
                 </div>
                 <p className="text-[11px] text-slate-600 mt-1">
                   খোলা মাঠ না থাকলেও আধুনিক শহরের বহুতল ভবনে বসবাস করে ঐশী।
@@ -388,7 +388,7 @@ export default function OyshisCityLifeVisualStage({
               >
                 <div className="flex items-center gap-2">
                   <span className="text-2xl">🪴</span>
-                  <h5 className="font-black text-xs text-emerald-950">ছাদবাগান (Rooftop Garden)</h5>
+                  <h5 className="font-bold text-xs text-emerald-950">ছাদবাগান (Rooftop Garden)</h5>
                 </div>
                 <p className="text-[11px] text-slate-600 mt-1">
                   বাবার সাথে মাটির টবে তাজা টমেটো, মরিচ ও গাঁদা ফুল ফুটিয়ে ছাদকে সবুজ উদ্যানে রূপান্তর।
@@ -401,7 +401,7 @@ export default function OyshisCityLifeVisualStage({
               >
                 <div className="flex items-center gap-2">
                   <span className="text-2xl">🚌</span>
-                  <h5 className="font-black text-xs text-amber-950">ভ্রাম্যমাণ লাইব্রেরি (Mobile Library)</h5>
+                  <h5 className="font-bold text-xs text-amber-950">ভ্রাম্যমাণ লাইব্রেরি (Mobile Library)</h5>
                 </div>
                 <p className="text-[11px] text-slate-600 mt-1">
                   দরজার কাছেই জ্ঞানের জগৎ; প্রতি সপ্তাহে নতুন রূপকথা ও বিজ্ঞানের সচিত্র বই পড়ার সুযোগ।
@@ -414,7 +414,7 @@ export default function OyshisCityLifeVisualStage({
               >
                 <div className="flex items-center gap-2">
                   <span className="text-2xl">🌟</span>
-                  <h5 className="font-black text-xs text-purple-950">প্রফুল্ল নগরজীবন (Lively City Life)</h5>
+                  <h5 className="font-bold text-xs text-purple-950">প্রফুল্ল নগরজীবন (Lively City Life)</h5>
                 </div>
                 <p className="text-[11px] text-slate-600 mt-1">
                   প্রকৃতি ও বইয়ের সান্নিধ্যে আনন্দের সাথে শহর জীবন উপভোগ করার অনুপ্রেরণা।

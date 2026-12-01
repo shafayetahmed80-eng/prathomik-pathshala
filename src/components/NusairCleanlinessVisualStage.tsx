@@ -147,19 +147,19 @@ export default function NusairCleanlinessVisualStage({
       {/* Header Banner */}
       <div className="flex items-center justify-between pb-3 border-b border-teal-200/70 gap-2 flex-wrap">
         <div className="flex items-center gap-2.5">
-          <div className="w-10 h-10 rounded-2xl bg-linear-to-tr from-teal-600 to-cyan-500 text-white flex items-center justify-center font-black text-xl shadow-md ring-2 ring-teal-200 shrink-0">
+          <div className="w-10 h-10 rounded-2xl bg-linear-to-tr from-teal-600 to-cyan-500 text-white flex items-center justify-center font-bold text-xl shadow-md ring-2 ring-teal-200 shrink-0">
             🧼
           </div>
           <div>
             <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 border border-teal-200">
+              <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 border border-teal-200">
                 Unit 6 • Lesson 1
               </span>
               <span className="text-[10px] font-bold text-cyan-700 bg-cyan-100/80 px-2 py-0.5 rounded-full">
                 Class 3 English (pp. 83–86)
               </span>
             </div>
-            <h3 className="font-black text-slate-800 text-sm sm:text-base leading-tight mt-0.5">
+            <h3 className="font-bold text-slate-800 text-sm sm:text-base leading-tight mt-0.5">
               Nusair's Cleanliness & Daily Hygiene (নুসাইরের সুঅভ্যাস)
             </h3>
           </div>
@@ -225,7 +225,7 @@ export default function NusairCleanlinessVisualStage({
                   🛡️
                 </div>
                 <div>
-                  <h4 className="font-black text-sm">
+                  <h4 className="font-bold text-sm">
                     Healthy Hygiene Shield: {completedCount * 25}% Protected
                   </h4>
                   <p className="text-[11px] text-teal-100 font-medium">
@@ -260,7 +260,7 @@ export default function NusairCleanlinessVisualStage({
                     </span>
                     <div>
                       <div className="flex items-center gap-1.5">
-                        <h5 className="font-black text-slate-900 text-xs sm:text-sm">
+                        <h5 className="font-bold text-slate-900 text-xs sm:text-sm">
                           {habit.title}
                         </h5>
                         <span className="text-[9px] font-bold px-1.5 py-0.2 rounded-full bg-cyan-100 text-cyan-800">
@@ -310,7 +310,7 @@ export default function NusairCleanlinessVisualStage({
           <div className="space-y-3">
             {/* Visual Toothbrushing Mirror */}
             <div className="relative rounded-2xl bg-linear-to-b from-sky-100 via-cyan-100 to-teal-100 border-2 border-teal-300 p-4 overflow-hidden shadow-md text-center">
-              <span className="text-xs font-black text-teal-900 bg-white/80 px-2.5 py-0.5 rounded-xl border border-teal-200 shadow-2xs inline-block mb-2">
+              <span className="text-xs font-bold text-teal-900 bg-white/80 px-2.5 py-0.5 rounded-xl border border-teal-200 shadow-2xs inline-block mb-2">
                 🪥 Bathroom Mirror: Sparkling Clean Teeth Routine
               </span>
 
@@ -321,7 +321,7 @@ export default function NusairCleanlinessVisualStage({
                 </div>
                 <div
                   className={`w-32 h-10 rounded-2xl bg-white border-2 border-slate-300 flex items-center justify-center gap-1 shadow-inner relative ${
-                    isBrushingActive ? "animate-pulse ring-4 ring-cyan-300" : ""
+                    isBrushingActive ? " ring-4 ring-cyan-300" : ""
                   }`}
                 >
                   <span className="text-base">🦷</span>
@@ -369,7 +369,7 @@ export default function NusairCleanlinessVisualStage({
 
               <div className="flex items-center gap-2">
                 <span className="text-xs font-bold text-slate-700">Teeth Cleaned:</span>
-                <span className="px-2.5 py-0.5 rounded-lg bg-teal-100 text-teal-800 font-black text-xs">
+                <span className="px-2.5 py-0.5 rounded-lg bg-teal-100 text-teal-800 font-bold text-xs">
                   {brushingCount} Times ✨
                 </span>
               </div>
@@ -385,7 +385,7 @@ export default function NusairCleanlinessVisualStage({
             {/* Visual Wardrobe & Uniform */}
             <div className="relative rounded-2xl bg-linear-to-b from-blue-50 via-teal-50 to-cyan-50 border-2 border-teal-300 p-4 shadow-md">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-black text-teal-900 bg-white/80 px-2.5 py-0.5 rounded-xl border border-teal-200 shadow-2xs">
+                <span className="text-xs font-bold text-teal-900 bg-white/80 px-2.5 py-0.5 rounded-xl border border-teal-200 shadow-2xs">
                   👔 Nusair's School Uniform & Friday Grooming
                 </span>
                 <span className="text-xs font-bold text-cyan-800 bg-cyan-100 px-2 py-0.5 rounded-full">
@@ -398,28 +398,28 @@ export default function NusairCleanlinessVisualStage({
                 <div className="p-3 bg-white rounded-xl border border-teal-200 shadow-2xs flex items-center gap-3">
                   <span className="text-3xl">👔</span>
                   <div>
-                    <h5 className="font-black text-slate-900 text-xs sm:text-sm">Clean Ironed Shirt</h5>
+                    <h5 className="font-bold text-slate-900 text-xs sm:text-sm">Clean Ironed Shirt</h5>
                     <p className="text-[11px] text-slate-600">Always washed and neatly ironed before school.</p>
                   </div>
                 </div>
                 <div className="p-3 bg-white rounded-xl border border-teal-200 shadow-2xs flex items-center gap-3">
                   <span className="text-3xl">✂️</span>
                   <div>
-                    <h5 className="font-black text-slate-900 text-xs sm:text-sm">Friday Nail Trimming</h5>
+                    <h5 className="font-bold text-slate-900 text-xs sm:text-sm">Friday Nail Trimming</h5>
                     <p className="text-[11px] text-slate-600">Trims nails every Friday so dirt cannot enter mouth.</p>
                   </div>
                 </div>
                 <div className="p-3 bg-white rounded-xl border border-teal-200 shadow-2xs flex items-center gap-3">
                   <span className="text-3xl">🧼</span>
                   <div>
-                    <h5 className="font-black text-slate-900 text-xs sm:text-sm">Toilet Soap & Clean Water</h5>
+                    <h5 className="font-bold text-slate-900 text-xs sm:text-sm">Toilet Soap & Clean Water</h5>
                     <p className="text-[11px] text-slate-600">Takes a refreshing bath every day to remove germs.</p>
                   </div>
                 </div>
                 <div className="p-3 bg-white rounded-xl border border-teal-200 shadow-2xs flex items-center gap-3">
                   <span className="text-3xl">👞</span>
                   <div>
-                    <h5 className="font-black text-slate-900 text-xs sm:text-sm">Polished Clean Shoes</h5>
+                    <h5 className="font-bold text-slate-900 text-xs sm:text-sm">Polished Clean Shoes</h5>
                     <p className="text-[11px] text-slate-600">Clean socks and polished black shoes for class.</p>
                   </div>
                 </div>

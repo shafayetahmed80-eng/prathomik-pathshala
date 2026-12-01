@@ -74,7 +74,7 @@ export const LionAndMouseVisualStage: React.FC<LionAndMouseVisualStageProps> = (
             <span className="text-xl">🦁</span>
           </div>
           <div>
-            <h3 className="font-black text-white text-sm sm:text-base flex items-center gap-2">
+            <h3 className="font-bold text-white text-sm sm:text-base flex items-center gap-2">
               The Lion and the Mouse
               <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40">
                 Class 4 • Unit 12
@@ -171,7 +171,7 @@ export const LionAndMouseVisualStage: React.FC<LionAndMouseVisualStageProps> = (
 
                 {/* Tiny Mouse */}
                 <div className="flex flex-col items-center">
-                  <div className={`text-5xl transition-transform ${mouseTickled ? "animate-bounce" : ""}`}>
+                  <div className={`text-5xl transition-transform ${mouseTickled ? "" : ""}`}>
                     🐭
                   </div>
                   <span className="text-[11px] font-bold text-rose-300 mt-1">Tiny Mouse</span>
@@ -241,7 +241,7 @@ export const LionAndMouseVisualStage: React.FC<LionAndMouseVisualStageProps> = (
                         🦁
                       </span>
                     ) : (
-                      <span className="animate-bounce">👑🦁</span>
+                      <span className="">👑🦁</span>
                     )}
                     {!lionFreed && (
                       <span className="absolute inset-0 flex items-center justify-center text-4xl opacity-80 pointer-events-none">
@@ -259,11 +259,11 @@ export const LionAndMouseVisualStage: React.FC<LionAndMouseVisualStageProps> = (
 
                 {/* Sharp Teeth Mouse */}
                 <div className="flex flex-col items-center">
-                  <div className="text-5xl animate-pulse">
+                  <div className="text-5xl ">
                     🐭
                   </div>
                   <span className="text-[11px] font-bold text-amber-300 mt-1">Sharp Teeth</span>
-                  <span className="text-[10px] text-emerald-400 font-black">
+                  <span className="text-[10px] text-emerald-400 font-bold">
                     {4 - ropesCut > 0 ? `${4 - ropesCut} ropes left` : "All ropes chewed! ✓"}
                   </span>
                 </div>
@@ -291,7 +291,7 @@ export const LionAndMouseVisualStage: React.FC<LionAndMouseVisualStageProps> = (
               <div className="flex items-center gap-3">
                 <span className="text-5xl">🦁❤️🐭</span>
                 <div>
-                  <h4 className="text-sm font-black text-emerald-200">
+                  <h4 className="text-sm font-bold text-emerald-200">
                     Lifelong Friends (চিরদিনের অকৃত্রিম বন্ধু)
                   </h4>
                   <p className="text-xs text-slate-300 mt-0.5">
@@ -300,7 +300,7 @@ export const LionAndMouseVisualStage: React.FC<LionAndMouseVisualStageProps> = (
                 </div>
               </div>
 
-              <span className="text-xs font-black px-3 py-1.5 rounded-xl bg-emerald-600 text-white shadow-sm shrink-0">
+              <span className="text-xs font-bold px-3 py-1.5 rounded-xl bg-emerald-600 text-white shadow-sm shrink-0">
                 True Friendship
               </span>
             </div>

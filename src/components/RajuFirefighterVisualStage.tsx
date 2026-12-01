@@ -107,7 +107,7 @@ export const RajuFirefighterVisualStage: React.FC<RajuFirefighterVisualStageProp
             <Flame className="w-5 h-5 text-amber-200" />
           </div>
           <div>
-            <h3 className="font-black text-white text-sm sm:text-base flex items-center gap-2">
+            <h3 className="font-bold text-white text-sm sm:text-base flex items-center gap-2">
               Raju the Firefighter
               <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-red-500/20 text-red-300 border border-red-400/40">
                 Class 4 • Unit 8
@@ -161,7 +161,7 @@ export const RajuFirefighterVisualStage: React.FC<RajuFirefighterVisualStageProp
             <div className="space-y-2.5">
               <div className="bg-slate-800/80 p-3 rounded-xl border border-slate-700/80">
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="text-xs font-black px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/30">
+                  <span className="text-xs font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/30">
                     Class 5 Memory
                   </span>
                   <h4 className="text-xs font-bold text-slate-200">The Sudden School Fire</h4>
@@ -173,7 +173,7 @@ export const RajuFirefighterVisualStage: React.FC<RajuFirefighterVisualStageProp
 
               <div className="bg-slate-800/80 p-3 rounded-xl border border-slate-700/80">
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="text-xs font-black px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-400/30">
+                  <span className="text-xs font-bold px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-400/30">
                     After College
                   </span>
                   <h4 className="text-xs font-bold text-slate-200">Volunteer Firefighter</h4>
@@ -185,7 +185,7 @@ export const RajuFirefighterVisualStage: React.FC<RajuFirefighterVisualStageProp
 
               <div className="bg-slate-800/80 p-3 rounded-xl border border-slate-700/80">
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="text-xs font-black px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                  <span className="text-xs font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
                     Full-time Profession
                   </span>
                   <h4 className="text-xs font-bold text-slate-200">Full-time Firefighter & Teacher</h4>
@@ -201,7 +201,7 @@ export const RajuFirefighterVisualStage: React.FC<RajuFirefighterVisualStageProp
               <div className="w-20 h-20 rounded-full bg-gradient-to-tr from-red-600 to-amber-500 flex items-center justify-center text-4xl shadow-lg shadow-red-500/30 mb-2 border-2 border-amber-300">
                 👨‍🚒
               </div>
-              <h4 className="text-base font-black text-amber-200">Firefighter Raju</h4>
+              <h4 className="text-base font-bold text-amber-200">Firefighter Raju</h4>
               <p className="text-xs text-red-200 font-medium">Brave Firefighter & Safety Instructor</p>
               
               <div className="mt-3 flex flex-wrap gap-1.5 justify-center">
@@ -270,16 +270,16 @@ export const RajuFirefighterVisualStage: React.FC<RajuFirefighterVisualStageProp
                 {/* Center Fire / Extinguished Flame */}
                 <div className="flex flex-col items-center relative">
                   {!fireExtinguished ? (
-                    <div className="flex flex-col items-center animate-bounce">
+                    <div className="flex flex-col items-center ">
                       <div className="text-5xl drop-shadow-[0_0_15px_rgba(239,68,68,0.8)]">🔥</div>
-                      <span className="text-[10px] font-black uppercase text-red-400 tracking-wider mt-1">
+                      <span className="text-[10px] font-bold uppercase text-red-400 tracking-wider mt-1">
                         Active Fire!
                       </span>
                     </div>
                   ) : (
                     <div className="flex flex-col items-center">
                       <div className="text-5xl">💨✨</div>
-                      <span className="text-[10px] font-black uppercase text-emerald-400 tracking-wider mt-1 flex items-center gap-1">
+                      <span className="text-[10px] font-bold uppercase text-emerald-400 tracking-wider mt-1 flex items-center gap-1">
                         <CheckCircle2 className="w-3 h-3" />
                         Fire Extinguished!
                       </span>
@@ -295,7 +295,7 @@ export const RajuFirefighterVisualStage: React.FC<RajuFirefighterVisualStageProp
 
                 {/* Firefighter Raju & Truck */}
                 <div className="flex items-center gap-2">
-                  <div className="text-4xl animate-pulse">🚒</div>
+                  <div className="text-4xl ">🚒</div>
                   <div className="flex flex-col items-center">
                     <div className="text-4xl">👨‍🚒</div>
                     <span className="text-[10px] text-amber-300 font-bold mt-1">Raju with Hose</span>
@@ -339,7 +339,7 @@ export const RajuFirefighterVisualStage: React.FC<RajuFirefighterVisualStageProp
                   {equipmentInfo[selectedTool].icon}
                 </span>
                 <div>
-                  <h5 className="text-xs font-black text-amber-200">
+                  <h5 className="text-xs font-bold text-amber-200">
                     {equipmentInfo[selectedTool].name} ({equipmentInfo[selectedTool].bangla})
                   </h5>
                   <p className="text-[11px] text-slate-300">

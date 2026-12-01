@@ -60,7 +60,7 @@ export const DoctorsAdviceVisualStage: React.FC<DoctorsAdviceVisualStageProps> =
             <HeartPulse className="w-5 h-5 text-rose-200" />
           </div>
           <div>
-            <h3 className="font-black text-white text-sm sm:text-base flex items-center gap-2">
+            <h3 className="font-bold text-white text-sm sm:text-base flex items-center gap-2">
               Doctor's Advice for Sima
               <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/40">
                 Class 5 • Unit 8

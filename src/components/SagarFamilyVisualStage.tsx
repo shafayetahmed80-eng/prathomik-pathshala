@@ -157,7 +157,7 @@ export const SagarFamilyVisualStage: React.FC<SagarFamilyVisualStageProps> = ({
             <Users className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="font-black text-slate-900 text-sm sm:text-base flex items-center gap-2">
+            <h3 className="font-bold text-slate-900 text-sm sm:text-base flex items-center gap-2">
               Sagar and His Family
               <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
                 Class 4 • Unit 3
@@ -226,7 +226,7 @@ export const SagarFamilyVisualStage: React.FC<SagarFamilyVisualStageProps> = ({
                     }`}
                   >
                     <span className="text-2xl">{m.emoji}</span>
-                    <span className="text-xs font-black truncate w-full mt-1">{m.name}</span>
+                    <span className="text-xs font-bold truncate w-full mt-1">{m.name}</span>
                     <span className={`text-[10px] font-bold truncate w-full ${isSelected ? "text-emerald-100" : "text-emerald-700"}`}>
                       {m.banglaRelation}
                     </span>
@@ -243,14 +243,14 @@ export const SagarFamilyVisualStage: React.FC<SagarFamilyVisualStageProps> = ({
                     <span className="text-4xl">{selectedMember.emoji}</span>
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="px-2.5 py-0.5 rounded-full text-xs font-black bg-emerald-100 text-emerald-800 border border-emerald-200">
+                        <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
                           {selectedMember.relation}
                         </span>
                         <span className="text-xs font-bold text-slate-500">
                           {selectedMember.ageOrJob}
                         </span>
                       </div>
-                      <h4 className="text-lg sm:text-xl font-black text-slate-900 mt-0.5 flex items-center gap-2">
+                      <h4 className="text-lg sm:text-xl font-bold text-slate-900 mt-0.5 flex items-center gap-2">
                         {selectedMember.name} ({selectedMember.banglaRelation})
                         <button type="button"
                           onClick={() => handleSpeak(selectedMember.descriptionEn)}
@@ -270,7 +270,7 @@ export const SagarFamilyVisualStage: React.FC<SagarFamilyVisualStageProps> = ({
 
                 <div className="px-3.5 py-3 rounded-2xl bg-amber-50 border border-amber-200 text-center shrink-0">
                   <span className="block text-[10px] font-bold text-amber-800 uppercase">পারিবারিক দায়িত্ব</span>
-                  <span className="text-xs font-black text-amber-900 max-w-[130px] block leading-tight mt-1">
+                  <span className="text-xs font-bold text-amber-900 max-w-[130px] block leading-tight mt-1">
                     {selectedMember.hobbyOrSpecialty}
                   </span>
                 </div>
@@ -302,10 +302,10 @@ export const SagarFamilyVisualStage: React.FC<SagarFamilyVisualStageProps> = ({
           <div className="bg-white rounded-2xl p-4 sm:p-5 border-2 border-emerald-200 shadow-sm space-y-4">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
               <div>
-                <span className="px-3 py-1 rounded-full text-xs font-black bg-emerald-100 text-emerald-800 border border-emerald-200 inline-block mb-1">
+                <span className="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200 inline-block mb-1">
                   🍅🥒 Mother's Wonderful Vegetable Garden
                 </span>
-                <h4 className="text-base font-black text-slate-900">
+                <h4 className="text-base font-bold text-slate-900">
                   "She grows the best tomatoes and cucumbers in the neighborhood!"
                 </h4>
                 <p className="text-xs text-slate-600">
@@ -332,10 +332,10 @@ export const SagarFamilyVisualStage: React.FC<SagarFamilyVisualStageProps> = ({
             <div className="grid grid-cols-2 gap-4">
               {/* Tomato Plant */}
               <div className="p-4 rounded-2xl bg-rose-50 border-2 border-rose-200 text-center space-y-2">
-                <span className="text-5xl block animate-bounce">
+                <span className="text-5xl block ">
                   {isHarvestReady ? "🍅 🍅 🍅" : waterCount > 1 ? "🌿 🍅" : "🌱"}
                 </span>
-                <h5 className="font-black text-sm text-rose-900">Sweet Red Tomatoes (টমেটো)</h5>
+                <h5 className="font-bold text-sm text-rose-900">Sweet Red Tomatoes (টমেটো)</h5>
                 <span className="text-[11px] font-bold text-rose-700 block">
                   {isHarvestReady ? "পুষ্টিকর লাল টমেটো পেকেছে!" : "পানি পেয়ে চারাগাছ বড় হচ্ছে..."}
                 </span>
@@ -343,10 +343,10 @@ export const SagarFamilyVisualStage: React.FC<SagarFamilyVisualStageProps> = ({
 
               {/* Cucumber Plant */}
               <div className="p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-200 text-center space-y-2">
-                <span className="text-5xl block animate-bounce">
+                <span className="text-5xl block ">
                   {isHarvestReady ? "🥒 🥒 🥒" : waterCount > 1 ? "🌿 🥒" : "🌱"}
                 </span>
-                <h5 className="font-black text-sm text-emerald-900">Crispy Cucumbers (শসা)</h5>
+                <h5 className="font-bold text-sm text-emerald-900">Crispy Cucumbers (শসা)</h5>
                 <span className="text-[11px] font-bold text-emerald-700 block">
                   {isHarvestReady ? "টাটকা ও সুস্বাদু সবুজ শসা!" : "পানি পেয়ে ফুল ফুটছে..."}
                 </span>
@@ -359,10 +359,10 @@ export const SagarFamilyVisualStage: React.FC<SagarFamilyVisualStageProps> = ({
         {activeTab === "pithaKitchen" && (
           <div className="bg-white rounded-2xl p-4 sm:p-5 border-2 border-emerald-200 shadow-sm space-y-3">
             <div>
-              <span className="px-3 py-1 rounded-full text-xs font-black bg-purple-100 text-purple-800 border border-purple-200 inline-block mb-1">
+              <span className="px-3 py-1 rounded-full text-xs font-bold bg-purple-100 text-purple-800 border border-purple-200 inline-block mb-1">
                 🥧 Grandmother's Traditional Pithes
               </span>
-              <h4 className="text-base font-black text-slate-900">
+              <h4 className="text-base font-bold text-slate-900">
                 "She makes the best pithes in the world!"
               </h4>
               <p className="text-xs text-slate-600">
@@ -384,7 +384,7 @@ export const SagarFamilyVisualStage: React.FC<SagarFamilyVisualStageProps> = ({
                   }`}
                 >
                   <span className="text-3xl">{p.emoji}</span>
-                  <h5 className="font-black text-sm text-slate-900 mt-1">{p.name}</h5>
+                  <h5 className="font-bold text-sm text-slate-900 mt-1">{p.name}</h5>
                   <p className="text-xs text-slate-600 mt-0.5">{p.desc}</p>
                 </div>
               ))}

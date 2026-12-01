@@ -122,14 +122,14 @@ export default function HillFestivalVisualStage({
           </span>
           <div>
             <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-100 text-emerald-900 border border-emerald-200">
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-900 border border-emerald-200">
                 Bandarban Hill Tracts
               </span>
               <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">
                 3 Joyful Days
               </span>
             </div>
-            <h3 className="text-xs sm:text-sm font-black text-slate-800">
+            <h3 className="text-xs sm:text-sm font-bold text-slate-800">
               Enjoying a Hill Festival — Biju in Bandarban (বান্দরবানে বিজু উৎসব)
             </h3>
           </div>
@@ -217,7 +217,7 @@ export default function HillFestivalVisualStage({
 
         {/* Floating Sun at Dawn */}
         <div className="absolute top-2.5 left-3 z-10 flex items-center gap-2">
-          <div className="px-3 py-1 rounded-xl bg-white/95 backdrop-blur-xs border border-emerald-300 shadow-2xs text-[11px] font-black text-emerald-950 flex items-center gap-1.5">
+          <div className="px-3 py-1 rounded-xl bg-white/95 backdrop-blur-xs border border-emerald-300 shadow-2xs text-[11px] font-bold text-emerald-950 flex items-center gap-1.5">
             <Sun className="w-4 h-4 text-amber-500 fill-amber-400 animate-spin" style={{ animationDuration: "14s" }} />
             <span>ভোরের শান্ত আলো • সাংগু নদী ও বান্দরবানের সবুজ পাহাড়</span>
           </div>
@@ -252,7 +252,7 @@ export default function HillFestivalVisualStage({
 
               {/* Day 1 Motto Card */}
               <div className="max-w-[200px] p-2 rounded-xl bg-white/90 border border-rose-300 shadow-2xs text-right">
-                <p className="text-[10px] font-black text-rose-900">১ম দিন: ফুল বিজু</p>
+                <p className="text-[10px] font-bold text-rose-900">১ম দিন: ফুল বিজু</p>
                 <p className="text-[9px] text-slate-600">ভোরে বন থেকে ফুল এনে নদীর জলে ভাসিয়ে শান্তির প্রার্থনা।</p>
               </div>
             </div>
@@ -261,16 +261,16 @@ export default function HillFestivalVisualStage({
             <div className="relative w-full h-32 sm:h-40 rounded-2xl overflow-hidden mt-auto border-t-2 border-emerald-300 bg-linear-to-r from-sky-400 via-teal-300 to-sky-400 shadow-inner flex items-center">
               {/* Animated Wave Lines */}
               <div className="absolute inset-0 opacity-40 flex flex-col justify-around pointer-events-none">
-                <div className="w-full h-1 bg-white animate-pulse" />
-                <div className="w-full h-1 bg-white animate-pulse" style={{ animationDelay: "0.5s" }} />
-                <div className="w-full h-1 bg-white animate-pulse" style={{ animationDelay: "1s" }} />
+                <div className="w-full h-1 bg-white " />
+                <div className="w-full h-1 bg-white " style={{ animationDelay: "0.5s" }} />
+                <div className="w-full h-1 bg-white " style={{ animationDelay: "1s" }} />
               </div>
 
               {/* Floating Flowers Along River */}
               {floatingFlowers.map((flower) => (
                 <div
                   key={flower.id}
-                  className="absolute transition-all duration-700 ease-out flex flex-col items-center animate-bounce"
+                  className="absolute transition-all duration-700 ease-out flex flex-col items-center "
                   style={{
                     left: `${flower.x}%`,
                     top: "40%",
@@ -298,7 +298,7 @@ export default function HillFestivalVisualStage({
                   🌸
                 </span>
                 <div>
-                  <p className="text-xs font-black text-slate-800">
+                  <p className="text-xs font-bold text-slate-800">
                     "On the first day, children float wild flowers in the river."
                   </p>
                   <p className="text-[11px] text-slate-600">
@@ -328,11 +328,11 @@ export default function HillFestivalVisualStage({
               <div className="flex items-center gap-2">
                 <span className="text-xl">🍲</span>
                 <div>
-                  <h4 className="text-xs font-black">২য় দিন: মূল বিজু — ৩০ পদের পাঁচন রান্না (Mul Biju)</h4>
+                  <h4 className="text-xs font-bold">২য় দিন: মূল বিজু — ৩০ পদের পাঁচন রান্না (Mul Biju)</h4>
                   <p className="text-[10px] text-amber-200">"A delicious mixed vegetable dish called Pachan is cooked with more than thirty herbs."</p>
                 </div>
               </div>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-400 text-amber-950">
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-400 text-amber-950">
                 {Object.values(pachanIngredients).filter(Boolean).length} / 5 উপাদান যুক্ত
               </span>
             </div>
@@ -342,7 +342,7 @@ export default function HillFestivalVisualStage({
               {/* Giant Traditional Cooking Pot */}
               <div className="relative flex flex-col items-center">
                 {/* Steam Rising Animation */}
-                <div className="flex items-center gap-2 text-lg animate-pulse mb-1">
+                <div className="flex items-center gap-2 text-lg  mb-1">
                   <span>♨️</span>
                   <span>♨️</span>
                   <span>♨️</span>
@@ -350,7 +350,7 @@ export default function HillFestivalVisualStage({
 
                 <div className="w-36 h-28 sm:w-44 sm:h-32 rounded-b-full bg-linear-to-b from-stone-700 to-stone-900 border-4 border-amber-800 shadow-lg flex items-center justify-center relative">
                   <div className="w-28 h-8 rounded-full bg-amber-600/70 border border-amber-300 absolute -top-4 flex items-center justify-center">
-                    <span className="text-[11px] font-black text-white drop-shadow-sm">
+                    <span className="text-[11px] font-bold text-white drop-shadow-sm">
                       সুস্বাদু পাঁচন (Pachan)
                     </span>
                   </div>
@@ -390,7 +390,7 @@ export default function HillFestivalVisualStage({
                       {isAdded ? (
                         <Check className="w-3.5 h-3.5 text-emerald-700" />
                       ) : (
-                        <span className="text-[10px] text-amber-700 font-black">+ দিন</span>
+                        <span className="text-[10px] text-amber-700 font-bold">+ দিন</span>
                       )}
                     </button>
                   );
@@ -415,11 +415,11 @@ export default function HillFestivalVisualStage({
               <div className="flex items-center gap-2">
                 <span className="text-xl">🕊️</span>
                 <div>
-                  <h4 className="text-xs font-black">৩য় দিন: গোজ্যাপোজ্যা — বিশ্রাম ও গুরুজনদের আশীর্বাদ (Gajjya Pajjya)</h4>
+                  <h4 className="text-xs font-bold">৩য় দিন: গোজ্যাপোজ্যা — বিশ্রাম ও গুরুজনদের আশীর্বাদ (Gajjya Pajjya)</h4>
                   <p className="text-[10px] text-indigo-200">"The third day is a peaceful day of rest and visiting elders for blessings."</p>
                 </div>
               </div>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-indigo-300 text-indigo-950">
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-300 text-indigo-950">
                 Peace & Blessings 🌸
               </span>
             </div>
@@ -428,7 +428,7 @@ export default function HillFestivalVisualStage({
             <div className="flex-1 flex flex-col items-center justify-center p-3 relative">
               {/* Grandfather's Blessing Bubble */}
               <div className={`max-w-md p-3.5 rounded-2xl bg-white border-2 border-indigo-300 shadow-md text-center transition-all ${hasReceivedBlessing ? "scale-105 ring-4 ring-amber-300" : ""}`}>
-                <p className="text-xs sm:text-sm font-black text-indigo-950 leading-relaxed">
+                <p className="text-xs sm:text-sm font-bold text-indigo-950 leading-relaxed">
                   "May your new year be peaceful, sweet and joyful.<br />
                   Stay united, love nature, and respect everyone!" ✨
                 </p>
@@ -446,7 +446,7 @@ export default function HillFestivalVisualStage({
 
                 <div className="flex flex-col items-center">
                   <span className="text-4xl sm:text-5xl">👴🪷</span>
-                  <span className="text-[11px] font-black px-2 py-0.2 rounded-full bg-indigo-600 text-white">
+                  <span className="text-[11px] font-bold px-2 py-0.2 rounded-full bg-indigo-600 text-white">
                     Elder (দাদু)
                   </span>
                 </div>
@@ -485,7 +485,7 @@ export default function HillFestivalVisualStage({
               <div className="flex items-center gap-2">
                 <span className="text-xl">🏔️</span>
                 <div>
-                  <h4 className="text-xs font-black">বান্দরবান সংস্কৃতি ল্যাব (Hill Festival Cultural Explorer)</h4>
+                  <h4 className="text-xs font-bold">বান্দরবান সংস্কৃতি ল্যাব (Hill Festival Cultural Explorer)</h4>
                   <p className="text-[10px] text-teal-200">বিজু উৎসবের ঐতিহ্য ও সম্প্রীতির উপাদানগুলো জানুন</p>
                 </div>
               </div>
@@ -500,7 +500,7 @@ export default function HillFestivalVisualStage({
               >
                 <div className="flex items-center gap-2">
                   <span className="text-2xl">🌸</span>
-                  <h5 className="font-black text-xs text-rose-950">ফুল বিজু (Phool Biju)</h5>
+                  <h5 className="font-bold text-xs text-rose-950">ফুল বিজু (Phool Biju)</h5>
                 </div>
                 <p className="text-[11px] text-slate-600 mt-1">
                   বাংলা বছরের শেষ দুই দিন আগে ভোরে ফুল সংগ্রহ করে নদীর জলে ভাসিয়ে বিগত বছরের গ্লানি মুছে ফেলার রীতি।
@@ -514,7 +514,7 @@ export default function HillFestivalVisualStage({
               >
                 <div className="flex items-center gap-2">
                   <span className="text-2xl">🍲</span>
-                  <h5 className="font-black text-xs text-amber-950">মূল বিজু ও পাঁচন (Mul Biju)</h5>
+                  <h5 className="font-bold text-xs text-amber-950">মূল বিজু ও পাঁচন (Mul Biju)</h5>
                 </div>
                 <p className="text-[11px] text-slate-600 mt-1">
                   উৎসবের প্রধান দিন। ঘরে ঘরে নানা পদের পাহাড়ি শাকসবজি দিয়ে রান্না পাঁচন সবার সাথে ভাগ করে খাওয়া হয়।
@@ -528,7 +528,7 @@ export default function HillFestivalVisualStage({
               >
                 <div className="flex items-center gap-2">
                   <span className="text-2xl">🕊️</span>
-                  <h5 className="font-black text-xs text-indigo-950">গোজ্যাপোজ্যা (Gajjya Pajjya)</h5>
+                  <h5 className="font-bold text-xs text-indigo-950">গোজ্যাপোজ্যা (Gajjya Pajjya)</h5>
                 </div>
                 <p className="text-[11px] text-slate-600 mt-1">
                   নতুন বছরের প্রথম দিন। দিনটি কাটানো হয় শান্তিতে, ঘরে বিশ্রাম নিয়ে এবং বয়োজ্যেষ্ঠদের সম্মান জানিয়ে।
@@ -542,7 +542,7 @@ export default function HillFestivalVisualStage({
               >
                 <div className="flex items-center gap-2">
                   <span className="text-2xl">🏔️</span>
-                  <h5 className="font-black text-xs text-teal-950">বান্দরবানের সম্প্রীতি (Cultural Unity)</h5>
+                  <h5 className="font-bold text-xs text-teal-950">বান্দরবানের সম্প্রীতি (Cultural Unity)</h5>
                 </div>
                 <p className="text-[11px] text-slate-600 mt-1">
                   পাহাড়, নদী ও নানা জাতিগোষ্ঠীর বর্ণাঢ্য মিলনমেলা যা আমাদের দেশের সাংস্কৃতিক বৈচিত্র্য ও ভালোবাসার প্রতীক।
