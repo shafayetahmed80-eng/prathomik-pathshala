@@ -47,6 +47,7 @@ import { Button, IconButton, SegmentedControl, AudioButton } from "@/components/
 import { toBnDigits } from "@/utils/bnDigits";
 import SlideInteractiveActivities from "./SlideInteractiveActivities";
 import SlideVisualStageHost, { DynamicActivityColoringCanvas } from "./slides/SlideVisualStageHost";
+import type { ModalClassFilter, ModalSubjectFilter } from "./slides/SlideLessonSelectorModal";
 import {
   SlideSentencePuzzleModal,
   SlideSyllableInspectorModal,
@@ -102,7 +103,8 @@ export default function MultimediaSlideDeck() {
   const [isBanglaSpeaking, setIsBanglaSpeaking] = useState<boolean>(false);
 
   // Lesson Picker Filter & Search State
-  const [modalClassFilter, setModalClassFilter] = useState<"all" | "class3" | "class4" | "class5">("all");
+  const [modalClassFilter, setModalClassFilter] = useState<ModalClassFilter>("all");
+  const [modalSubjectFilter, setModalSubjectFilter] = useState<ModalSubjectFilter>("all");
   const [modalSearchQuery, setModalSearchQuery] = useState<string>("");
 
   // Active word in Syllable Phonics Inspector modal
@@ -1240,7 +1242,11 @@ export default function MultimediaSlideDeck() {
 
     try {
       const recognition = new SpeechRecognition();
-      recognition.lang = accentMode === "bd" ? "en-IN" : "en-US";
+      recognition.lang = /[\u0980-\u09FF]/.test(targetSentence)
+        ? "bn-BD"
+        : accentMode === "bd"
+          ? "en-IN"
+          : "en-US";
       recognition.interimResults = false;
       recognition.maxAlternatives = 1;
       speechRecognitionRef.current = recognition;
@@ -1438,6 +1444,15 @@ export default function MultimediaSlideDeck() {
     ).values()
   );
 
+  const readingSectionLabel =
+    activeDeck.category === "math"
+      ? "গাণিতিক ধারণা ও সমাধান"
+      : activeDeck.category === "science"
+        ? "বৈজ্ঞানিক পর্যবেক্ষণ ও পাঠ"
+        : activeDeck.category === "bangla"
+          ? "পাঠ্যবইয়ের অংশ ও আবৃত্তি"
+          : "গল্প পাঠ";
+
   // Reusable Story Reading & Roleplay Dialogue Arena Renderer (Option ক: Sub-tabbed Architecture)
   const renderStoryContent = () => {
     const hasDialogue = Boolean(currentSlide.content.dialogue && currentSlide.content.dialogue.length > 0);
@@ -1465,7 +1480,7 @@ export default function MultimediaSlideDeck() {
                 roleMode="tablist"
                 size="sm"
                 options={[
-                  { value: "reading", label: "📖 গল্প পাঠ", icon: <BookOpen className="w-3.5 h-3.5" /> },
+                  { value: "reading", label: `📖 ${readingSectionLabel}`, icon: <BookOpen className="w-3.5 h-3.5" /> },
                   { value: "roleplay", label: "🎭 রোলপ্লে সংলাপ", icon: <Sparkles className="w-3.5 h-3.5" /> },
                 ]}
               />
@@ -1516,7 +1531,7 @@ export default function MultimediaSlideDeck() {
             <div className="flex items-center gap-2 min-w-0">
               <span className="flex items-center gap-1.5 font-bold text-[#0F172A] shrink-0">
                 <BookOpen className="w-4 h-4 text-[#006A4E]" />
-                <span>গল্প পাঠ</span>
+                <span>{readingSectionLabel}</span>
               </span>
               <span className="text-[11px] font-semibold text-slate-400 hidden 2xl:inline-flex items-center gap-1 truncate">
                 <Volume2 className="w-3.5 h-3.5 text-[#006A4E] shrink-0" />
@@ -2800,8 +2815,10 @@ export default function MultimediaSlideDeck() {
         <DynamicSlideLessonSelectorModal
           selectedDeckId={selectedDeckId}
           modalClassFilter={modalClassFilter}
+          modalSubjectFilter={modalSubjectFilter}
           modalSearchQuery={modalSearchQuery}
           onClassFilterChange={setModalClassFilter}
+          onSubjectFilterChange={setModalSubjectFilter}
           onSearchQueryChange={setModalSearchQuery}
           onSelectDeck={(deckId) => {
             stopAllSpeech();

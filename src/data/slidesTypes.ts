@@ -86,6 +86,8 @@ export interface SlideItem {
   quickTeachingSteps?: string[];
 }
 
+export type SlideSubjectCategory = "english" | "bangla" | "math" | "science";
+
 export interface SlideDeck {
   id: string;
   grade: string;
@@ -93,7 +95,7 @@ export interface SlideDeck {
   unit: string;
   lesson: string;
   topic: string;
-  category: "english" | "bangla" | "math";
+  category: SlideSubjectCategory;
   thumbnailEmoji: string;
   totalSlides: number;
   slides: SlideItem[];
@@ -120,7 +122,7 @@ export interface SlideDeckManifestItem {
   unit: string;
   lesson: string;
   topic: string;
-  category: "english" | "bangla" | "math";
+  category: SlideSubjectCategory;
   thumbnailEmoji: string;
   totalSlides: number;
   firstSlideSubtitle: string;

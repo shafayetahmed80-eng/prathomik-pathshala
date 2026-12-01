@@ -292,6 +292,8 @@ export function SlideSyllableInspectorModal({
   handleSpeak,
   playChime,
 }: SlideSyllableInspectorModalProps) {
+  const isBnWord = /[\u0980-\u09FF]/.test(inspectedWord.word);
+
   return (
     <div
       role="dialog"
@@ -329,7 +331,9 @@ export function SlideSyllableInspectorModal({
 
         <div className="p-4 rounded-2xl bg-purple-50 border border-purple-200 space-y-2 text-center">
           <p className="text-xs font-bold text-purple-900 uppercase">
-            সিলেবল ভাঙন (ক্লিক করে হাততালি ড্রিল করো):
+            {isBnWord
+              ? "ধ্বনি ও মূল অংশ (ক্লিক করে শুনুন):"
+              : "সিলেবল ভাঙন (ক্লিক করে হাততালি ড্রিল করো):"}
           </p>
           <div className="flex items-center justify-center gap-2 flex-wrap">
             {inspectedWord.syllables.map((syl, sIdx) => (
@@ -351,13 +355,15 @@ export function SlideSyllableInspectorModal({
         </div>
 
         <div className="space-y-1">
-          <strong className="text-xs uppercase text-slate-500 block">বাংলা অর্থ:</strong>
+          <strong className="text-xs uppercase text-slate-500 block">
+            {isBnWord ? "সহজ অর্থ ও ধারণা:" : "বাংলা অর্থ:"}
+          </strong>
           <p className="text-base font-bold text-slate-800">{inspectedWord.meaning}</p>
         </div>
 
         <div className="space-y-1">
           <strong className="text-xs uppercase text-slate-500 block">
-            বাক্যে প্রয়োগ (Example Sentence):
+            {isBnWord ? "বাক্যে ও বাস্তবে প্রয়োগ:" : "বাক্যে প্রয়োগ (Example Sentence):"}
           </strong>
           <p className="text-sm font-semibold text-slate-700 italic bg-slate-50 p-3 rounded-xl border border-slate-200">
             &quot;{inspectedWord.example}&quot;
@@ -366,7 +372,7 @@ export function SlideSyllableInspectorModal({
 
         <div className="pt-3 border-t border-slate-100 space-y-2.5">
           <div className="flex items-center justify-between gap-2 flex-wrap">
-            <span className="text-xs text-slate-500 font-bold">সিলেবল শোনার গতি:</span>
+            <span className="text-xs text-slate-500 font-bold">শোনার গতি:</span>
             <SegmentedControl
               value={String(speechSpeed) as "0.25" | "0.5" | "0.7" | "0.85"}
               onChange={(val) =>
@@ -384,28 +390,40 @@ export function SlideSyllableInspectorModal({
             />
           </div>
 
-          <div className="flex items-center gap-2 w-full">
+          {isBnWord ? (
             <Button
               variant="primary"
               size="md"
               leftIcon={<Volume2 className="w-4 h-4" />}
-              onClick={() => handleSpeak(inspectedWord.word, "bd")}
-              title="সহজ ও স্পষ্ট বাংলাদেশি ক্লাসরুম উচ্চারণ"
-              className="flex-1"
+              onClick={() => handleSpeak(inspectedWord.word)}
+              className="w-full"
             >
-              🇧🇩 দেশীয় উচ্চারণ
+              🇧🇩 শুদ্ধ বাংলা উচ্চারণ শুনুন
             </Button>
-            <Button
-              variant="secondary"
-              size="md"
-              leftIcon={<Volume2 className="w-4 h-4 text-[#006A4E]" />}
-              onClick={() => handleSpeak(inspectedWord.word, "intl")}
-              title="আন্তর্জাতিক ব্রিটিশ/আমেরিকান এক্সেন্ট"
-              className="flex-1"
-            >
-              🌐 আন্তর্জাতিক এক্সেন্ট
-            </Button>
-          </div>
+          ) : (
+            <div className="flex items-center gap-2 w-full">
+              <Button
+                variant="primary"
+                size="md"
+                leftIcon={<Volume2 className="w-4 h-4" />}
+                onClick={() => handleSpeak(inspectedWord.word, "bd")}
+                title="সহজ ও স্পষ্ট বাংলাদেশি ক্লাসরুম উচ্চারণ"
+                className="flex-1"
+              >
+                🇧🇩 দেশীয় উচ্চারণ
+              </Button>
+              <Button
+                variant="secondary"
+                size="md"
+                leftIcon={<Volume2 className="w-4 h-4 text-[#006A4E]" />}
+                onClick={() => handleSpeak(inspectedWord.word, "intl")}
+                title="আন্তর্জাতিক ব্রিটিশ/আমেরিকান এক্সেন্ট"
+                className="flex-1"
+              >
+                🌐 আন্তর্জাতিক এক্সেন্ট
+              </Button>
+            </div>
+          )}
         </div>
       </div>
     </div>
