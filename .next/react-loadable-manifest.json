@@ -181,6 +181,12 @@
       "static/chunks/1965.f9f0fabb3676f991.js"
     ]
   },
+  "components\\slides\\SlideVisualStageHost.tsx -> ./Class4Math2026VisualStage": {
+    "id": 9625,
+    "files": [
+      "static/chunks/9625.78c96721bee6f404.js"
+    ]
+  },
   "components\\slides\\SlideVisualStageHost.tsx -> ./Class5English2026VisualStage": {
     "id": 5172,
     "files": [
@@ -215,6 +221,18 @@
     "id": 1290,
     "files": [
       "static/chunks/1290.d059595a8610f6aa.js"
+    ]
+  },
+  "data\\slidesRegistry.ts -> ./slidesClass4MathCh1to6": {
+    "id": 2281,
+    "files": [
+      "static/chunks/2281.a09c30d37da2396b.js"
+    ]
+  },
+  "data\\slidesRegistry.ts -> ./slidesClass4MathCh7to11": {
+    "id": 4101,
+    "files": [
+      "static/chunks/4101.bce4a3a954f5e29e.js"
     ]
   },
   "data\\slidesRegistry.ts -> ./slidesClass4Unit13to18": {

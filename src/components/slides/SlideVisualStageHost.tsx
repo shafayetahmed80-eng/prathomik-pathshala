@@ -80,6 +80,11 @@ const DynamicMathManipulativeVisualStage = dynamic<DomainVisualStageProps>(
   { loading: () => <VisualStageFallback /> }
 );
 
+const DynamicClass4Math2026VisualStage = dynamic<DomainVisualStageProps>(
+  () => import("./Class4Math2026VisualStage"),
+  { loading: () => <VisualStageFallback /> }
+);
+
 const DynamicScienceLabVisualStage = dynamic<DomainVisualStageProps>(
   () => import("./ScienceLabVisualStage"),
   { loading: () => <VisualStageFallback /> }
@@ -216,6 +221,20 @@ export default function SlideVisualStageHost({
   if (activeDeck.category === "bangla") {
     return (
       <DynamicBanglaSahityaVisualStage
+        deckId={deckId}
+        slideId={currentSlide.id}
+        currentSlide={currentSlide}
+        deck={activeDeck}
+        playChime={playChime}
+        handleSpeak={handleSpeak}
+        isFullTheater={isFullTheater}
+      />
+    );
+  }
+
+  if (deckId.startsWith("c4-math-")) {
+    return (
+      <DynamicClass4Math2026VisualStage
         deckId={deckId}
         slideId={currentSlide.id}
         currentSlide={currentSlide}

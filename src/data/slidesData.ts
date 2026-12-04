@@ -58,6 +58,21 @@ import {
   C4_U18_CARING_FOR_OTHERS_DECK,
 } from "./slidesClass4Unit13to18";
 import {
+  C4_MATH_CH1_DECK,
+  C4_MATH_CH2_DECK,
+  C4_MATH_CH3_DECK,
+  C4_MATH_CH4_DECK,
+  C4_MATH_CH5_DECK,
+  C4_MATH_CH6_DECK,
+} from "./slidesClass4MathCh1to6";
+import {
+  C4_MATH_CH7_DECK,
+  C4_MATH_CH8_DECK,
+  C4_MATH_CH9_DECK,
+  C4_MATH_CH10_DECK,
+  C4_MATH_CH11_DECK,
+} from "./slidesClass4MathCh7to11";
+import {
   PP_BANGLA_SWARABARNA_DECK,
   PP_MATH_NUMBERS_SHAPES_DECK,
   C1_BANGLA_ATA_GACHE_DECK,
@@ -149,6 +164,17 @@ export {
   C4_U16_TALKING_NEPALESE_BOY_DECK,
   C4_U17_LAND_OF_MOUNTAINS_DECK,
   C4_U18_CARING_FOR_OTHERS_DECK,
+  C4_MATH_CH1_DECK,
+  C4_MATH_CH2_DECK,
+  C4_MATH_CH3_DECK,
+  C4_MATH_CH4_DECK,
+  C4_MATH_CH5_DECK,
+  C4_MATH_CH6_DECK,
+  C4_MATH_CH7_DECK,
+  C4_MATH_CH8_DECK,
+  C4_MATH_CH9_DECK,
+  C4_MATH_CH10_DECK,
+  C4_MATH_CH11_DECK,
   C5_U1_AT_THE_LIBRARY_DECK,
   C5_U2_OUR_SCHOOL_GARDEN_DECK,
   C5_U3_BE_QUIET_PLEASE_DECK,
@@ -200,6 +226,18 @@ export const SLIDE_DECKS: Record<string, SlideDeck> = {
   "c3-science-plants-and-parts": C3_SCIENCE_PLANTS_DECK,
   "c4-bangla-rupmoy-bangladesh": C4_BANGLA_RUPMOY_BANGLADESH_DECK,
   "c4-science-states-of-matter": C4_SCIENCE_MATTER_DECK,
+  // --- Class 4 Mathematics (NCTB 2026 All 11 Chapters) ---
+  "c4-math-ch1-numbers-place-value": C4_MATH_CH1_DECK,
+  "c4-math-ch2-addition-subtraction": C4_MATH_CH2_DECK,
+  "c4-math-ch3-multiplication": C4_MATH_CH3_DECK,
+  "c4-math-ch4-division": C4_MATH_CH4_DECK,
+  "c4-math-ch5-mathematical-sentences": C4_MATH_CH5_DECK,
+  "c4-math-ch6-multiples-factors": C4_MATH_CH6_DECK,
+  "c4-math-ch7-common-fractions": C4_MATH_CH7_DECK,
+  "c4-math-ch8-decimal-fractions": C4_MATH_CH8_DECK,
+  "c4-math-ch9-measurement": C4_MATH_CH9_DECK,
+  "c4-math-ch10-geometry": C4_MATH_CH10_DECK,
+  "c4-math-ch11-data-collection": C4_MATH_CH11_DECK,
   "c5-math-common-fractions": C5_MATH_COMMON_FRACTIONS_DECK,
   "c5-science-environment-water-cycle": C5_SCIENCE_ECOSYSTEM_DECK,
   // --- Class 3 English: Unit 1 (Lessons 1-9) — 100% Verbatim NCTB 2026 ---

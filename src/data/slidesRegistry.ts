@@ -114,6 +114,138 @@ export const SLIDE_DECK_MANIFEST: SlideDeckManifestItem[] = [
     "firstSlideSubtitle": "নদী, মাঠ, পাহাড় ও ছয় ঋতুর অপরূপ লীলাভূমি"
   },
   {
+    "id": "c4-math-ch1-numbers-place-value",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "প্রাথমিক গণিত",
+    "unit": "অধ্যায় ১: সংখ্যা ও স্থানীয় মান (পৃষ্ঠা ১–২২)",
+    "lesson": "অধ্যায় ১: সংখ্যা ও স্থানীয় মান — লক্ষ-নিযুত-কোটি ও প্যাটার্ন",
+    "topic": "বড় সংখ্যার স্থানীয় মান, কমা বসানো, মিলিয়ন রীতি, < > = এবং সংখ্যার প্যাটার্ন (পৃষ্ঠা ১–২২)",
+    "category": "math",
+    "thumbnailEmoji": "🔢 🏛️ ✨",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "১০ হাজারের পর কীভাবে অযুত, লক্ষ, নিযুত ও কোটি গঠিত হয় (পৃষ্ঠা ১–১০)"
+  },
+  {
+    "id": "c4-math-ch2-addition-subtraction",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "প্রাথমিক গণিত",
+    "unit": "অধ্যায় ২: যোগ ও বিয়োগ (পৃষ্ঠা ২৩–৪০)",
+    "lesson": "অধ্যায় ২: যোগ ও বিয়োগ — পাঁচ-ছয় অঙ্ক ও ডাকের অঙ্ক",
+    "topic": "উপর-নিচে ও পাশাপাশি যোগ-বিয়োগ, খালি ঘর, বয়সের অঙ্ক, লাভ-ক্ষতি ও প্যাটার্ন (পৃষ্ঠা ২৩–৪০)",
+    "category": "math",
+    "thumbnailEmoji": "➕ ➖ 💰",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "৫, ৬ ও ৭ অঙ্কের একাধিক সংখ্যা সঠিকভাবে কলাম সাজিয়ে হিসাব করা (পৃষ্ঠা ২৩–৩৮)"
+  },
+  {
+    "id": "c4-math-ch3-multiplication",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "প্রাথমিক গণিত",
+    "unit": "অধ্যায় ৩: গুণ (পৃষ্ঠা ৪১–৪৮)",
+    "lesson": "অধ্যায় ৩: গুণ — তিন-চার অঙ্ক ও সহজ পদ্ধতি",
+    "topic": "৯৯৯ ও ১০০ দিয়ে সহজ পদ্ধতিতে গুণ, খালি ঘর পূরণ, ১ রিম = ৫০০ তা ও গল্প তৈরি (পৃষ্ঠা ৪১–৪৮)",
+    "category": "math",
+    "thumbnailEmoji": "✖️ ⚡ 📄",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "স্থান পরিবর্তন করলেও গুণফল একই থাকে ও শূন্যের দ্রুত গুণ (পৃষ্ঠা ৪১–৪৭)"
+  },
+  {
+    "id": "c4-math-ch4-division",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "প্রাথমিক গণিত",
+    "unit": "অধ্যায় ৪: ভাগ (পৃষ্ঠা ৪৯–৬৬)",
+    "lesson": "অধ্যায় ৪: ভাগ — ভাজ্য-ভাজক ও বিভাজ্যতা যাচাই",
+    "topic": "ভাজ্য = ভাজক × ভাগফল + ভাগশেষ, সঠিক কি না যাচাই, একক নিয়ম ও ভাগের গল্প (পৃষ্ঠা ৪৯–৬৬)",
+    "category": "math",
+    "thumbnailEmoji": "➗ 📏 ✅",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "`৮৪৯ ÷ ৬` করলে কেন ভাগশেষ থাকে এবং কীভাবে তা বুঝব (পৃষ্ঠা ৪৯–৬৪)"
+  },
+  {
+    "id": "c4-math-ch5-mathematical-sentences",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "প্রাথমিক গণিত",
+    "unit": "অধ্যায় ৫: গাণিতিক বাক্য (পৃষ্ঠা ৬৭–৮০)",
+    "lesson": "অধ্যায় ৫: গাণিতিক বাক্য — হিসাবের ক্রম ও খোলা বাক্য",
+    "topic": "BODMAS ক্রম, বন্ধনীর ব্যবহার, খোলা বাক্যে অজানা সংখ্যা এবং মিশ্র সমস্যার গাণিতিক বাক্য (পৃ. ৬৭–৮০)",
+    "category": "math",
+    "thumbnailEmoji": "🧮 🔗 ⚖️",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "যোগ-বিয়োগের আগে গুণ-ভাগ ও সবার আগে বন্ধনী `()` `{}`-এর কাজ (পৃষ্ঠা ৬৭–৭৯)"
+  },
+  {
+    "id": "c4-math-ch6-multiples-factors",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "প্রাথমিক গণিত",
+    "unit": "অধ্যায় ৬: গুণিতক ও গুণনীয়ক (পৃষ্ঠা ৮১–৯৬)",
+    "lesson": "অধ্যায় ৬: গুণিতক ও গুণনীয়ক — মৌলিক, গ.সা.গু. ও ল.সা.গু.",
+    "topic": "গুণিতক vs গুণনীয়ক, মৌলিক গুণনীয়কে বিশ্লেষণ, ২-৫-১০ বিভাজ্যতা ও চকোলেট বণ্টন (পৃ. ৮১–৯৬)",
+    "category": "math",
+    "thumbnailEmoji": "🌿 💎 🍫",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "নামতার ঘরের অসীম গুণিতক বনাম নিঃশেষে বিভাজক সীমিত গুণনীয়ক (পৃষ্ঠা ৮১–৯৬)"
+  },
+  {
+    "id": "c4-math-ch7-common-fractions",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "প্রাথমিক গণিত",
+    "unit": "অধ্যায় ৭: সাধারণ ভগ্নাংশ (পৃষ্ঠা ৯৭–১১০)",
+    "lesson": "অধ্যায় ৭: সাধারণ ভগ্নাংশ — প্রকৃত-অপ্রকৃত ও যোগ-বিয়োগ",
+    "topic": "ভগ্নাংশের প্রকারভেদ, সমতুল ভগ্নাংশ, তুলনা ও সমহর ভগ্নাংশের যোগ-বিয়োগ (পৃষ্ঠা ৯৭–১১০)",
+    "category": "math",
+    "thumbnailEmoji": "🍰 ➗ 🧮",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "লব ও হরের সম্পর্কের মাধ্যমে ভগ্নাংশের শ্রেণিবিভাগ (পৃষ্ঠা ৯৭–১০২)"
+  },
+  {
+    "id": "c4-math-ch8-decimal-fractions",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "প্রাথমিক গণিত",
+    "unit": "অধ্যায় ৮: দশমিক ভগ্নাংশ (পৃষ্ঠা ১১১–১২০)",
+    "lesson": "অধ্যায় ৮: দশমিক ভগ্নাংশ — দশমাংশ (০.১) ও যোগ-বিয়োগ",
+    "topic": "০.১ এককের ধারণা, ভগ্নাংশ-দশমিক সম্পর্ক, ছোট-বড় তুলনা ও যোগ-বিয়োগ (পৃষ্ঠা ১১১–১২০)",
+    "category": "math",
+    "thumbnailEmoji": "🔘 🔟 📊",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "১/১০ অংশ কীভাবে দশমিক বিন্দুর সাহায্যে ০.১ লেখা হয় (পৃষ্ঠা ১১১–১১৪)"
+  },
+  {
+    "id": "c4-math-ch9-measurement",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "প্রাথমিক গণিত",
+    "unit": "অধ্যায় ৯: পরিমাপ (পৃষ্ঠা ১২১–১৪২)",
+    "lesson": "অধ্যায় ৯: পরিমাপ — একক রূপান্তর, সময় ও পরিসীমা-ক্ষেত্রফল",
+    "topic": "কিমি-মি-সেমি-মিমি, কেজি-গ্রাম, লিটার-মিলি, বছর-মাস, সময় ও আয়ত-বর্গের ক্ষেত্রফল (পৃষ্ঠা ১২১–১৪২)",
+    "category": "math",
+    "thumbnailEmoji": "📏 ⚖️ ⏱️",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "মেট্রিক একক ও সময়ের রূপান্তর সূত্র (পৃষ্ঠা ১২১–১৩০)"
+  },
+  {
+    "id": "c4-math-ch10-geometry",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "প্রাথমিক গণিত",
+    "unit": "অধ্যায় ১০: জ্যামিতি (পৃষ্ঠা ১৪৩–১৬৮)",
+    "lesson": "অধ্যায় ১০: জ্যামিতি — লম্ব, সমান্তরাল, কোণ, ত্রিভুজ ও চতুর্ভুজ",
+    "topic": "চাঁদা ও ত্রিকোণী সেটের ব্যবহার, সূক্ষ্ম-সম-স্থূল-সরল কোণ, বাহু ও কোণভেদে ত্রিভুজ এবং বর্গ-আয়ত (পৃষ্ঠা ১৪৩–১৬৮)",
+    "category": "math",
+    "thumbnailEmoji": "📐 🔺 🟦",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "জ্যামিতিক মৌলিক চিত্র ও ত্রিকোণী সেটের ব্যবহার (পৃষ্ঠা ১৪৩–১৫০)"
+  },
+  {
+    "id": "c4-math-ch11-data-collection",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "প্রাথমিক গণিত",
+    "unit": "অধ্যায় ১১: উপাত্ত সংগ্রহ ও বিন্যস্তকরণ (পৃষ্ঠা ১৬৯–১৭৬)",
+    "lesson": "অধ্যায় ১১: উপাত্ত সংগ্রহ ও বিন্যস্তকরণ — ট্যালি ও স্তম্ভলেখ",
+    "topic": "উপাত্ত বিন্যস্তকরণ, ৫-এর ট্যালি গুচ্ছ, বইয়ের পছন্দ সারণি ও ক্রিকেট ওভারের স্তম্ভলেখ (পৃষ্ঠা ১৬৯–১৭৬)",
+    "category": "math",
+    "thumbnailEmoji": "📊 📈 🎯",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "এলোমেলো তথ্যকে ট্যালি চিহ্ন ও সারণিতে সাজানো (পৃষ্ঠা ১৬৯–১৭২)"
+  },
+  {
     "id": "c4-science-states-of-matter",
     "grade": "Class 4 (৪র্থ শ্রেণি)",
     "subject": "প্রাথমিক বিজ্ঞান",
@@ -946,7 +1078,7 @@ export const LEGACY_SLIDE_DECK_REDIRECTS: Record<string, string> = {
   "clever-crow": "c4-u18-caring-for-others",
 };
 
-type DeckChunkGroup = "early" | "bm35" | "sci35" | "c3u1" | "c3u7" | "c3a" | "c3b" | "c4u1_6" | "c4u7_12" | "c4u13_18" | "c5u1_10" | "c5u6_10" | "c5u11_15" | "c5u16_20";
+type DeckChunkGroup = "early" | "bm35" | "sci35" | "c3u1" | "c3u7" | "c3a" | "c3b" | "c4m1_6" | "c4m7_11" | "c4u1_6" | "c4u7_12" | "c4u13_18" | "c5u1_10" | "c5u6_10" | "c5u11_15" | "c5u16_20";
 
 const DECK_TO_CHUNK: Record<string, DeckChunkGroup> = {
   "pp-bangla-swarabarna": "early",
@@ -958,6 +1090,17 @@ const DECK_TO_CHUNK: Record<string, DeckChunkGroup> = {
   "c3-math-numbers-addition": "bm35",
   "c3-science-plants-and-parts": "sci35",
   "c4-bangla-rupmoy-bangladesh": "bm35",
+  "c4-math-ch1-numbers-place-value": "c4m1_6",
+  "c4-math-ch2-addition-subtraction": "c4m1_6",
+  "c4-math-ch3-multiplication": "c4m1_6",
+  "c4-math-ch4-division": "c4m1_6",
+  "c4-math-ch5-mathematical-sentences": "c4m1_6",
+  "c4-math-ch6-multiples-factors": "c4m1_6",
+  "c4-math-ch7-common-fractions": "c4m7_11",
+  "c4-math-ch8-decimal-fractions": "c4m7_11",
+  "c4-math-ch9-measurement": "c4m7_11",
+  "c4-math-ch10-geometry": "c4m7_11",
+  "c4-math-ch11-data-collection": "c4m7_11",
   "c4-science-states-of-matter": "sci35",
   "c5-math-common-fractions": "bm35",
   "c5-science-environment-water-cycle": "sci35",
@@ -1059,6 +1202,12 @@ function fetchChunkGroup(group: DeckChunkGroup): Promise<Record<string, SlideDec
       break;
     case "c3b":
       loaderPromise = import("./slidesClass3PartB").then((m) => m.CLASS3_PART_B_DECKS);
+      break;
+    case "c4m1_6":
+      loaderPromise = import("./slidesClass4MathCh1to6").then((m) => m.CLASS4_MATH_CH1_TO_6_DECKS);
+      break;
+    case "c4m7_11":
+      loaderPromise = import("./slidesClass4MathCh7to11").then((m) => m.CLASS4_MATH_CH7_TO_11_DECKS);
       break;
     case "c4u1_6":
       loaderPromise = import("./slidesClass4Unit1to6").then((m) => m.CLASS4_UNIT1_TO_6_DECKS);
