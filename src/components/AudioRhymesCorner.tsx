@@ -21,7 +21,9 @@ import {
   X,
   ChevronLeft,
   ChevronRight,
-  Sliders
+  Sliders,
+  ExternalLink,
+  Video
 } from "lucide-react";
 import confetti from "canvas-confetti";
 import { RHYMES_STORIES_DATA, AudioRhymeStory } from "@/data/rhymesData";
@@ -271,6 +273,16 @@ export default function AudioRhymesCorner() {
   const activeQueuePosRef = useRef<number>(0);
   const settingsDirtyRef = useRef<boolean>(false);
   const pausedBetweenNextLineRef = useRef<number | null>(null);
+  const youtubeIframeRef = useRef<HTMLIFrameElement | null>(null);
+
+  const pauseYouTubePlayer = () => {
+    try {
+      youtubeIframeRef.current?.contentWindow?.postMessage(
+        JSON.stringify({ event: "command", func: "pauseVideo", args: [] }),
+        "*"
+      );
+    } catch {}
+  };
 
   const selectedItemRef = useRef<AudioRhymeStory>(selectedItem);
   const selectedMoodRef = useRef<BgmMood>(selectedMood);
@@ -280,6 +292,7 @@ export default function AudioRhymesCorner() {
   const isBgmEnabledRef = useRef<boolean>(isBgmEnabled);
   const isRepeatModeRef = useRef<boolean>(isRepeatMode);
   const isPlayingRef = useRef<boolean>(isPlaying);
+  const isPausedRef = useRef<boolean>(isPaused);
 
   selectedItemRef.current = selectedItem;
   selectedMoodRef.current = selectedMood;
@@ -289,6 +302,7 @@ export default function AudioRhymesCorner() {
   isBgmEnabledRef.current = isBgmEnabled;
   isRepeatModeRef.current = isRepeatMode;
   isPlayingRef.current = isPlaying;
+  isPausedRef.current = isPaused;
 
   // Stop playback and reset transient states
   const stopAudio = () => {
@@ -503,10 +517,38 @@ export default function AudioRhymesCorner() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Automatically pause TTS recitation if the embedded YouTube player begins playing
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const onMessage = (event: MessageEvent) => {
+      if (
+        event.origin !== "https://www.youtube.com" &&
+        event.origin !== "https://www.youtube-nocookie.com"
+      ) {
+        return;
+      }
+      try {
+        const parsed =
+          typeof event.data === "string" ? JSON.parse(event.data) : event.data;
+        const playerState =
+          parsed?.event === "onStateChange"
+            ? parsed?.info
+            : parsed?.info?.playerState;
+        if (playerState === 1 && (isPlayingRef.current || isPausedRef.current)) {
+          stopAudio();
+        }
+      } catch {}
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const handlePreviewPersona = (personaId: string) => {
     const p = VOICE_PERSONAS.find((item) => item.id === personaId);
     if (!p) return;
     unlockMobileAudio({ primeSilent: true });
+    pauseYouTubePlayer();
     stopAudio();
     setPreviewingPersona(personaId);
     safeSpeak(p.sampleText, {
@@ -821,6 +863,7 @@ export default function AudioRhymesCorner() {
 
   const startRecitationFromLine = (startLineIdx: number) => {
     if (typeof window === "undefined") return;
+    pauseYouTubePlayer();
     const item = selectedItemRef.current;
 
     if (startLineIdx >= item.lines.length) {
@@ -912,6 +955,7 @@ export default function AudioRhymesCorner() {
   const startRecording = async () => {
     try {
       setRecorderError(null);
+      pauseYouTubePlayer();
       stopAudio();
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       audioChunksRef.current = [];
@@ -1476,6 +1520,68 @@ export default function AudioRhymesCorner() {
             রচয়িতা: {selectedItem.author}
           </p>
         </div>
+
+        {/* 🎬 Official YouTube Reference Track (for National Anthem / Original Vocal Tracks) */}
+        {selectedItem.youtubeVideoId && (
+          <div className="rounded-2xl bg-white border border-[#CBE5D8] p-3 sm:p-4 shadow-xs space-y-2.5 text-left relative z-10">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="w-7 h-7 rounded-xl bg-[#EEF8F3] text-[#006A4E] border border-[#CBE5D8] flex items-center justify-center shrink-0">
+                  <Video className="w-4 h-4" />
+                </span>
+                <div className="min-w-0">
+                  <div className="text-xs sm:text-sm font-bold text-slate-900 truncate">
+                    {selectedItem.youtubeTitle || "মূল সুরে গান (YouTube প্লেয়ার)"}
+                  </div>
+                  {selectedItem.youtubeChannel && (
+                    <div className="text-[11px] text-slate-500 truncate">
+                      সূত্র: {selectedItem.youtubeChannel}
+                    </div>
+                  )}
+                </div>
+              </div>
+              <a
+                href={`https://youtu.be/${selectedItem.youtubeVideoId}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#EEF8F3] text-[#00563F] border border-[#CBE5D8] hover:bg-[#006A4E] hover:text-white transition-colors shrink-0"
+              >
+                <span>YouTube-এ দেখুন</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
+            </div>
+
+            <div
+              onPointerDown={() => {
+                if (isPlayingRef.current || isPaused) stopAudio();
+              }}
+              className="aspect-video w-full rounded-xl overflow-hidden bg-slate-900 border border-slate-200"
+            >
+              <iframe
+                ref={youtubeIframeRef}
+                key={selectedItem.youtubeVideoId}
+                src={`https://www.youtube-nocookie.com/embed/${selectedItem.youtubeVideoId}?rel=0&modestbranding=1&playsinline=1&enablejsapi=1`}
+                title={selectedItem.youtubeTitle || selectedItem.title}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+                onLoad={() => {
+                  try {
+                    youtubeIframeRef.current?.contentWindow?.postMessage(
+                      JSON.stringify({ event: "listening" }),
+                      "*"
+                    );
+                  } catch {}
+                }}
+                className="w-full h-full border-0"
+              />
+            </div>
+
+            <p className="text-[11px] text-slate-500 text-center">
+              উপরের প্লেয়ারে শুদ্ধসুরে মূল জাতীয় সংগীত শুনুন অথবা নিচের লাইনে ট্যাপ করে আবৃত্তি ও বাউন্সিং-বল উচ্চারণ অনুশীলন করুন।
+            </p>
+          </div>
+        )}
 
         {/* 🌟 Feature 1: Bouncing Ball Word-by-Word Karaoke Lines Display */}
         <div 

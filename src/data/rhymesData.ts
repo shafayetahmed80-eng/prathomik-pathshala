@@ -10,6 +10,9 @@ export interface AudioRhymeStory {
   lines: string[];
   moralOrTheme: string;
   language: "bn-BD" | "en-US";
+  youtubeVideoId?: string;
+  youtubeTitle?: string;
+  youtubeChannel?: string;
 }
 
 export const RHYMES_STORIES_DATA: AudioRhymeStory[] = [
@@ -23,6 +26,9 @@ export const RHYMES_STORIES_DATA: AudioRhymeStory[] = [
     "icon": "🇧🇩",
     "themeColor": "from-emerald-600 to-green-700",
     "language": "bn-BD",
+    "youtubeVideoId": "ZjAEe3GSV34",
+    "youtubeTitle": "শুদ্ধসুরে জাতীয় সংগীত (মূল গান)",
+    "youtubeChannel": "Abdus Salam Official",
     "lines": [
       "আমার সোনার বাংলা, আমি তোমায় ভালোবাসি।",
       "চিরদিন তোমার আকাশ, তোমার বাতাস, আমার প্রাণে বাজায় বাঁশি॥",
