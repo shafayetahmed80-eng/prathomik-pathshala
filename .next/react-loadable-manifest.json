@@ -13,9 +13,7 @@
   },
   "components\\ActivityAColoringCanvas.tsx -> canvas-confetti": {
     "id": 3855,
-    "files": [
-      "static/chunks/3855-57e16b0d5e97827c.js"
-    ]
+    "files": []
   },
   "components\\MultimediaSlideDeck.tsx -> ./slides/SlideLessonSelectorModal": {
     "id": 5924,
@@ -26,7 +24,7 @@
   "components\\MultimediaSlideDeck.tsx -> ./slides/SlideSmartMarkerOverlay": {
     "id": 8745,
     "files": [
-      "static/chunks/8745.4b6fce77be1c05d9.js"
+      "static/chunks/8745.9211af776604175d.js"
     ]
   },
   "components\\MultimediaSlideDeck.tsx -> ./slides/SlideWorksheetModal": {
@@ -43,44 +41,35 @@
   },
   "components\\MultimediaSlideDeck.tsx -> canvas-confetti": {
     "id": 3855,
-    "files": [
-      "static/chunks/3855-57e16b0d5e97827c.js"
-    ]
+    "files": []
   },
   "components\\SlideInteractiveActivities.tsx -> canvas-confetti": {
     "id": 3855,
-    "files": [
-      "static/chunks/3855-57e16b0d5e97827c.js"
-    ]
+    "files": []
   },
   "components\\slides\\SlideDialogs.tsx -> canvas-confetti": {
     "id": 3855,
-    "files": [
-      "static/chunks/3855-57e16b0d5e97827c.js"
-    ]
+    "files": []
   },
   "components\\slides\\SlideSmartMarkerOverlay.tsx -> canvas-confetti": {
     "id": 3855,
-    "files": [
-      "static/chunks/3855-57e16b0d5e97827c.js"
-    ]
+    "files": []
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ../ActivityAColoringCanvas": {
     "id": 5897,
     "files": [
-      "static/chunks/5897.7a75dfe1b0b735c6.js"
+      "static/chunks/5897.dcc379d1b2b55145.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ../CalendarMonthsVisualStage": {
     "id": 1883,
     "files": [
-      "static/chunks/4264.d6f2b74de47d6911.js"
+      "static/chunks/4264.503e5a01a1bb81d0.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ../FazleAnitaBreakfastVisualStage": {
     "id": 2327,
     "files": [
-      "static/chunks/3855-57e16b0d5e97827c.js",
       "static/chunks/2327.b5639e81f32f0928.js"
     ]
   },
@@ -99,15 +88,13 @@
   "components\\slides\\SlideVisualStageHost.tsx -> ../HillFestivalVisualStage": {
     "id": 959,
     "files": [
-      "static/chunks/3855-57e16b0d5e97827c.js",
-      "static/chunks/959.138956d27dccc1a9.js"
+      "static/chunks/959.8f2e9dff144c244a.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ../InclusiveEducationVisualStage": {
     "id": 6148,
     "files": [
-      "static/chunks/3855-57e16b0d5e97827c.js",
-      "static/chunks/6148.7db56411faa79866.js"
+      "static/chunks/6148.492e62cf7326cabb.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ../IntroducingJerinVisualStage": {
@@ -125,49 +112,43 @@
   "components\\slides\\SlideVisualStageHost.tsx -> ../NusairCleanlinessVisualStage": {
     "id": 49,
     "files": [
-      "static/chunks/3855-57e16b0d5e97827c.js",
       "static/chunks/49.e60bb33d5a1e2c1f.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ../OsmansVillageLifeVisualStage": {
     "id": 1835,
     "files": [
-      "static/chunks/3855-57e16b0d5e97827c.js",
-      "static/chunks/1835.e79898ff6e484768.js"
+      "static/chunks/1835.8a0144b3d59a9933.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ../OyshisCityLifeVisualStage": {
     "id": 9594,
     "files": [
-      "static/chunks/3855-57e16b0d5e97827c.js",
-      "static/chunks/9594.ea096a3727648cad.js"
+      "static/chunks/9594.c79bd2f59bffbd33.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ../PorshisSchoolVisualStage": {
     "id": 8602,
     "files": [
-      "static/chunks/3855-57e16b0d5e97827c.js",
       "static/chunks/8602.651d27bcc025dcee.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ../SabihasFamilyVisualStage": {
-    "id": 6659,
+    "id": 1746,
     "files": [
-      "static/chunks/3855-57e16b0d5e97827c.js",
-      "static/chunks/6659.a9c539e9598a2115.js"
+      "static/chunks/1746.1d3a260d405157b7.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ../SaveWaterVisualStage": {
     "id": 1599,
     "files": [
-      "static/chunks/3855-57e16b0d5e97827c.js",
-      "static/chunks/1599.ff30fa22b399971b.js"
+      "static/chunks/1599.a1aa5cb960b03c8a.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ../SchoolLibraryCardVisualStage": {
-    "id": 9834,
+    "id": 4452,
     "files": [
-      "static/chunks/9834.ae59ff22d9be7da9.js"
+      "static/chunks/2071.9969776394d0ca2d.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ../StoryVisualStage": {
@@ -179,14 +160,12 @@
   "components\\slides\\SlideVisualStageHost.tsx -> ../SunilRahatFriendshipVisualStage": {
     "id": 2145,
     "files": [
-      "static/chunks/3855-57e16b0d5e97827c.js",
       "static/chunks/2145.2a5d534c1567b21f.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ../WaterPollutionVisualStage": {
     "id": 8191,
     "files": [
-      "static/chunks/3855-57e16b0d5e97827c.js",
       "static/chunks/8191.70840e6f58ef1527.js"
     ]
   },

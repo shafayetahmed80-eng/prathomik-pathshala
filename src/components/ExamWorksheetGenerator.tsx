@@ -177,8 +177,8 @@ export default function ExamWorksheetGenerator() {
     setActiveExam(generated);
     showToast(
       preset === "nctb_summative" 
-        ? `এনসিটিবি ২০২৬ সরকারি কাঠামো (${isClass1Or2 ? "৫০ নম্বর" : "৭০ নম্বর"}) প্রস্তুত`
-        : `${preset === "class_test" ? "ক্লাস টেস্ট" : preset === "quiz" ? "কুইজ" : preset === "annual" ? "বার্ষিক পরীক্ষা" : "কাস্টম কাঠামো"} প্রস্তুত করা হয়েছে`
+        ? `🏛️ এনসিটিবি ২০২৬ সরকারি কাঠামো (${isClass1Or2 ? "৫০ নম্বর" : "৭০ নম্বর"}) প্রস্তুত!`
+        : `⏱️ ${preset === "class_test" ? "ক্লাস টেস্ট" : preset === "quiz" ? "কুইজ" : preset === "annual" ? "বার্ষিক পরীক্ষা" : "কাস্টম ব্লুপ্রিন্ট"} প্রস্তুত করা হয়েছে!`
     );
   };
 
@@ -186,7 +186,7 @@ export default function ExamWorksheetGenerator() {
   const handleGenerateWithBlueprint = () => {
     const generated = buildDynamicExamFromPool(selectedClassId, selectedSubjectKey, blueprint, selectedChapterIds, selectedLessonIds, seenConfig);
     setActiveExam(generated);
-    showToast("নির্বাচিত কাঠামো অনুযায়ী প্রশ্নপত্র তৈরি করা হয়েছে");
+    showToast("🎯 আপনার কাস্টম ব্লুপ্রিন্ট অনুযায়ী প্রশ্নপত্র তৈরি করা হয়েছে!");
   };
 
   // Reload data when class or subject changes
@@ -264,7 +264,7 @@ export default function ExamWorksheetGenerator() {
   const handleResetToDefault = () => {
     const generated = buildDynamicExamFromPool(selectedClassId, selectedSubjectKey, blueprint, selectedChapterIds, selectedLessonIds, seenConfig);
     setActiveExam(generated);
-    showToast("বর্তমান কাঠামো অনুযায়ী নতুন প্রশ্ন সেট সাজানো হয়েছে");
+    showToast("বর্তমান কাঠামো অনুযায়ী নতুন প্রশ্ন সেট সাজানো হয়েছে!");
   };
 
   // AI Exam Generated Handler
@@ -277,7 +277,7 @@ export default function ExamWorksheetGenerator() {
     setBlueprint(newBp);
     setSeenConfig(newSeen);
     setSelectedPreset("custom");
-    showToast(notice || "নতুন প্রশ্নপত্র প্রস্তুত করা হয়েছে");
+    showToast(notice || "✨ এআই দ্বারা সম্পূর্ণ নতুন প্রশ্নপত্র সফলভাবে প্রস্তুত করা হয়েছে!");
   };
 
   // Toast Helper
@@ -946,12 +946,12 @@ ${questionsText.trim()}
                 {hasAnswerRendered && (
                   <div className={`text-xs text-emerald-800 ${ansPrintBlock} font-medium mt-2 bg-emerald-50/60 p-2.5 rounded border border-emerald-200 space-y-0.5`}>
                     {(p.title || p.poet) && (
-                      <div className="font-bold text-emerald-900 pb-1 border-b border-emerald-200/70 mb-1">
+                      <div className="not-italic font-bold text-emerald-900 pb-1 border-b border-emerald-200/70 mb-1">
                         {p.title && <p>{isEnglish ? "Poem Title: " : "কবিতার নাম: "}{p.title}</p>}
                         {p.poet && <p>{isEnglish ? "Poet: " : "কবি: "}{p.poet}</p>}
                       </div>
                     )}
-                    <div>
+                    <div className="italic">
                       {p.lines.map((l, li) => (
                         <p key={li}>{l}</p>
                       ))}
@@ -967,273 +967,299 @@ ${questionsText.trim()}
   };
 
   return (
-    <article
+    <article 
       id="exam-paper-container"
       aria-labelledby="exam-maker-heading"
-      className="space-y-4 print:space-y-0 w-full"
+      className="bg-white rounded-3xl p-4 sm:p-8 lg:p-10 border border-slate-200 shadow-xl space-y-6 sm:space-y-8 print:p-0 print:border-none print:shadow-none w-full"
     >
-      {/* Screen-reader heading preserved without duplicating SiteHeader */}
-      <h2 id="exam-maker-heading" className="sr-only">
-        প্রশ্নপত্র ও ওয়ার্কশিট স্টুডিও
-      </h2>
-
-      {/* Toast Notification */}
+      {/* Toast Notification (positioned cleanly above sticky footer action bar) */}
       {toastMessage && (
-        <div className="print:hidden fixed bottom-6 right-4 md:right-6 z-50 flex items-center gap-2 bg-[var(--pp-ink)] text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-md border border-white/10 animate-in fade-in slide-in-from-bottom-2 duration-150">
-          <CheckCircle2 className="w-4 h-4 text-[#4CC38A] shrink-0" />
+        <div className="print:hidden fixed bottom-20 right-4 md:right-6 z-50 flex items-center gap-2 bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-2xl shadow-2xl border border-slate-700 animate-in fade-in slide-in-from-bottom-3 duration-300">
+          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
           <span>{toastMessage}</span>
         </div>
       )}
 
-      {/* Unified Studio Setup & Authoring Card */}
-      <section
-        aria-label="প্রশ্নপত্র তৈরি ও কাস্টমাইজেশন কন্ট্রোল"
-        className="bg-[var(--pp-surface)] rounded-2xl p-4 sm:p-5 border border-[var(--pp-border)] shadow-[0_1px_2px_rgba(0,0,0,0.04)] space-y-4 print:hidden"
-      >
-        {/* Top Studio Toolbar: Segmented Layout Controls + Authoring Actions */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-[var(--pp-border)] text-xs">
-          <div className="flex items-center gap-2 flex-wrap">
-            <SegmentedControl
-              value={paperMode}
-              onChange={setPaperMode}
-              ariaLabel="কাগজের ধরন নির্বাচন"
-              roleMode="radiogroup"
-              size="sm"
-              options={[
-                {
-                  value: "exam",
-                  label: "প্রশ্নপত্র",
-                  icon: <FileText className="w-3.5 h-3.5 stroke-[1.5]" />,
-                },
-                {
-                  value: "worksheet",
-                  label: "ওয়ার্কশিট",
-                  icon: <Pencil className="w-3.5 h-3.5 stroke-[1.5]" />,
-                },
-              ]}
-            />
-
-            <SegmentedControl
-              value={String(columnLayout) as "1" | "2"}
-              onChange={(val) => setColumnLayout(val === "2" ? 2 : 1)}
-              ariaLabel="কলাম লেআউট"
-              roleMode="radiogroup"
-              size="sm"
-              options={[
-                { value: "1", label: "১ কলাম" },
-                {
-                  value: "2",
-                  label: "২ কলাম",
-                  icon: <Columns2 className="w-3.5 h-3.5 stroke-[1.5]" />,
-                },
-              ]}
-            />
-
-            <SegmentedControl
-              value={fontSize}
-              onChange={setFontSize}
-              ariaLabel="ফন্টের আকার"
-              roleMode="radiogroup"
-              size="sm"
-              options={[
-                { value: "compact", label: "ছোট" },
-                { value: "normal", label: "মাঝারি" },
-                { value: "large", label: "বড়" },
-              ]}
-            />
+      {/* Top Header Banner */}
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-200 print:hidden">
+        <div className="flex items-center gap-3">
+          <div 
+            aria-hidden="true" 
+            className="w-12 h-12 rounded-2xl bg-[#0F172A] flex items-center justify-center text-white text-2xl shadow-xs shrink-0"
+          >
+            📝
           </div>
-
-          <div className="flex items-center gap-1.5 flex-wrap">
-            <Button
-              variant="tonal"
-              size="sm"
-              leftIcon={<Sparkles className="w-3.5 h-3.5 stroke-[1.5]" />}
-              onClick={() => setIsAiModalOpen(true)}
-            >
-              এআই জেনারেটর
-            </Button>
-
-            <Button
-              variant={isEditMode ? "primary" : "secondary"}
-              size="sm"
-              leftIcon={<Pencil className="w-3.5 h-3.5 stroke-[1.5]" />}
-              onClick={() => setIsEditMode(!isEditMode)}
-              aria-pressed={isEditMode}
-            >
-              {isEditMode ? "সম্পাদনা সম্পন্ন" : "সম্পাদনা"}
-            </Button>
-
-            <Button
-              variant={copied ? "tonal" : "secondary"}
-              size="sm"
-              state={copied ? "success" : "idle"}
-              successLabel="কপি হয়েছে"
-              leftIcon={<Copy className="w-3.5 h-3.5 stroke-[1.5]" />}
-              onClick={handleCopy}
-            >
-              কপি
-            </Button>
-
-            <Button
-              variant="secondary"
-              size="sm"
-              leftIcon={<Save className="w-3.5 h-3.5 stroke-[1.5]" />}
-              onClick={handleSaveDraft}
-              title="প্রশ্নপত্রটি ব্রাউজারে সংরক্ষণ করুন"
-            >
-              সেভ
-            </Button>
-
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={handleLoadDraft}
-              title="পূর্বে সংরক্ষিত ড্রাফট খুলুন"
-            >
-              লোড
-            </Button>
-
-            <Button
-              variant="danger-tonal"
-              size="sm"
-              leftIcon={<RotateCcw className="w-3.5 h-3.5 stroke-[1.5]" />}
-              onClick={handleResetToDefault}
-              title="এনসিটিবি মূল প্রশ্নে ফিরে যান"
-            >
-              রিসেট
-            </Button>
+          <div>
+            <div className="flex items-center gap-2 flex-wrap">
+              <h2 id="exam-maker-heading" className="text-xl sm:text-2xl font-bold text-slate-900">
+                স্মার্ট প্রশ্নপত্র ও ওয়ার্কশিট স্টুডিও
+              </h2>
+              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#EEF8F3] text-[#00563F] border border-[#CBE5D8] whitespace-nowrap shrink-0">
+                ডায়নামিক V2
+              </span>
+            </div>
+            <p className="text-xs text-slate-500 mt-0.5">
+              এনসিটিবি প্রাথমিক শিক্ষাক্রমের আলোকে কাস্টমাইজেবল প্রশ্নপত্র ও হাতে লেখার ওয়ার্কশিট বিল্ডার
+            </p>
           </div>
         </div>
 
-        {/* 6-Field Setup Row (even xl:grid-cols-6 so select boxes stay single-line) */}
-        <form
-          onSubmit={(e) => e.preventDefault()}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 items-end gap-3 text-xs font-medium text-[var(--pp-muted)]"
-          aria-label="প্রশ্নপত্র কাস্টমাইজেশন ফর্ম"
-        >
-          <div>
-            <label htmlFor="class-select" className="block mb-1.5 text-[var(--pp-text)] font-medium">
-              শ্রেণি
-            </label>
-            <select
-              id="class-select"
-              value={selectedClassId}
-              onChange={(e) => handleClassChange(e.target.value)}
-              className="w-full h-10 px-3 py-2 rounded-xl border border-[var(--pp-border-strong)] bg-[var(--pp-surface)] text-sm sm:text-xs font-medium text-[var(--pp-text)] focus:outline-none focus:ring-2 focus:ring-[#006A4E]"
-            >
-              <option value="pre-primary">প্রাক-প্রাথমিক (৪+ ও ৫+)</option>
-              <option value="class-1">১ম শ্রেণি</option>
-              <option value="class-2">২য় শ্রেণি</option>
-              <option value="class-3">৩য় শ্রেণি</option>
-              <option value="class-4">৪র্থ শ্রেণি</option>
-              <option value="class-5">৫ম শ্রেণি</option>
-            </select>
-          </div>
+        {/* Primary Authoring Controls (Answer Key & Print live in the footer bar) */}
+        <div className="flex items-center gap-2 self-start lg:self-auto flex-wrap">
+          <Button
+            variant="tonal"
+            size="sm"
+            leftIcon={<Sparkles className="w-3.5 h-3.5 text-[#006A4E]" />}
+            onClick={() => setIsAiModalOpen(true)}
+          >
+            এআই জেনারেটর
+          </Button>
 
-          <div>
-            <label htmlFor="subject-select-exam" className="block mb-1.5 text-[var(--pp-text)] font-medium">
-              বিষয়
-            </label>
-            <select
-              id="subject-select-exam"
-              value={selectedSubjectKey}
-              onChange={(e) => handleSubjectChange(e.target.value)}
-              className="w-full h-10 px-3 py-2 rounded-xl border border-[var(--pp-border-strong)] bg-[var(--pp-surface)] text-sm sm:text-xs font-medium text-[var(--pp-text)] focus:outline-none focus:ring-2 focus:ring-[#006A4E]"
-            >
-              {availableSubjects.map((sub) => (
-                <option key={sub.key} value={sub.key}>
-                  {sub.name}
-                </option>
-              ))}
-            </select>
-          </div>
+          <Button
+            variant={isEditMode ? "primary" : "secondary"}
+            size="sm"
+            leftIcon={<Pencil className="w-3.5 h-3.5" />}
+            onClick={() => setIsEditMode(!isEditMode)}
+            aria-pressed={isEditMode}
+          >
+            {isEditMode ? "✓ সম্পাদনা সম্পন্ন" : "সম্পাদনা মোড"}
+          </Button>
 
-          <div>
-            <ChapterMultiSelect
-              chapters={currentChapters}
-              selectedIds={selectedChapterIds}
-              selectedLessonIds={selectedLessonIds}
-              onChange={(chIds, lIds) => {
-                setSelectedChapterIds(chIds);
-                setSelectedLessonIds(lIds);
-                const generated = buildDynamicExamFromPool(selectedClassId, selectedSubjectKey, blueprint, chIds, lIds, seenConfig);
-                setActiveExam(generated);
-                showToast(`নির্বাচিত ${unitLabel} অনুযায়ী প্রশ্নপত্র হালনাগাদ হয়েছে`);
-              }}
-              unitLabel={unitLabel}
-            />
-          </div>
+          <Button
+            variant={copied ? "tonal" : "secondary"}
+            size="sm"
+            state={copied ? "success" : "idle"}
+            successLabel="কপি হয়েছে!"
+            leftIcon={<Copy className="w-3.5 h-3.5" />}
+            onClick={handleCopy}
+          >
+            কপি
+          </Button>
+        </div>
+      </div>
 
-          <div>
-            <label htmlFor="exam-type-select" className="block mb-1.5 text-[var(--pp-text)] font-medium">
-              মূল্যায়নের ধরন
-            </label>
-            <select
-              id="exam-type-select"
-              value={examType}
-              onChange={(e) => {
-                const val = e.target.value;
-                setExamType(val);
-                if ((val.includes("ক্লাস টেস্ট") || val.includes("Class Test")) && selectedPreset !== "class_test") {
-                  handleApplyPreset("class_test");
-                } else if ((val.includes("ওয়ার্কশিট") || val.includes("Worksheet") || val.includes("অনুশীলন")) && selectedPreset !== "quiz") {
-                  handleApplyPreset("quiz");
-                } else if ((val.includes("বার্ষিক") || val.includes("Annual")) && selectedPreset !== "annual") {
-                  handleApplyPreset("annual");
-                } else if ((val.includes("প্রান্তিক") || val.includes("Terminal") || val.includes("অর্ধবার্ষিক") || val.includes("Half-Yearly")) && selectedPreset !== "nctb_summative" && selectedPreset !== "custom") {
-                  handleApplyPreset("nctb_summative");
-                }
-              }}
-              className="w-full h-10 px-3 py-2 rounded-xl border border-[var(--pp-border-strong)] bg-[var(--pp-surface)] text-sm sm:text-xs font-medium text-[var(--pp-text)] focus:outline-none focus:ring-2 focus:ring-[#006A4E]"
-            >
-              {!(selectedSubjectKey === "english" ? EXAM_TYPE_OPTIONS_ENGLISH : EXAM_TYPE_OPTIONS_BANGLA).includes(examType as (typeof EXAM_TYPE_OPTIONS_BANGLA)[number] & (typeof EXAM_TYPE_OPTIONS_ENGLISH)[number]) && (
-                <option value={examType}>{examType}</option>
-              )}
-              {(selectedSubjectKey === "english" ? EXAM_TYPE_OPTIONS_ENGLISH : EXAM_TYPE_OPTIONS_BANGLA).map((opt) => (
-                <option key={opt} value={opt}>
-                  {opt}
-                </option>
-              ))}
-            </select>
-          </div>
+      {/* 🛠️ Dynamic Studio Toolbar (Mode, Layout, Storage) */}
+      <section 
+        aria-label="লেআউট ও স্টুডিও কন্ট্রোল" 
+        className="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-2xl bg-[#F8FAFC] border border-slate-200 print:hidden text-xs"
+      >
+        <div className="flex items-center gap-2.5 flex-wrap">
+          {/* Mode Switch: Exam vs Worksheet */}
+          <SegmentedControl
+            value={paperMode}
+            onChange={setPaperMode}
+            ariaLabel="কাগজের ধরন নির্বাচন"
+            roleMode="radiogroup"
+            size="sm"
+            options={[
+              {
+                value: "exam",
+                label: "পরীক্ষার প্রশ্নপত্র",
+                shortLabel: "প্রশ্নপত্র",
+                icon: <FileText className="w-3.5 h-3.5" />,
+              },
+              {
+                value: "worksheet",
+                label: "ওয়ার্কশিট (রুলটানা)",
+                shortLabel: "ওয়ার্কশিট",
+                icon: <Pencil className="w-3.5 h-3.5" />,
+              },
+            ]}
+          />
 
-          <div>
-            <label htmlFor="time-input" className="block mb-1.5 text-[var(--pp-text)] font-medium">
-              নির্ধারিত সময়
-            </label>
-            <select
-              id="time-input"
-              value={examTime}
-              onChange={(e) => setExamTime(e.target.value)}
-              className="w-full h-10 px-3 py-2 rounded-xl border border-[var(--pp-border-strong)] bg-[var(--pp-surface)] text-sm sm:text-xs font-medium text-[var(--pp-text)] focus:outline-none focus:ring-2 focus:ring-[#006A4E]"
-            >
-              {!EXAM_TIME_OPTIONS.includes(examTime as (typeof EXAM_TIME_OPTIONS)[number]) && (
-                <option value={examTime}>{examTime}</option>
-              )}
-              {EXAM_TIME_OPTIONS.map((opt) => (
-                <option key={opt} value={opt}>
-                  {opt}
-                </option>
-              ))}
-            </select>
-          </div>
+          {/* Column Switch */}
+          <SegmentedControl
+            value={String(columnLayout) as "1" | "2"}
+            onChange={(val) => setColumnLayout(val === "2" ? 2 : 1)}
+            ariaLabel="কলাম লেআউট"
+            roleMode="radiogroup"
+            size="sm"
+            options={[
+              { value: "1", label: "১ কলাম" },
+              {
+                value: "2",
+                label: "২ কলাম (সাশ্রয়ী)",
+                shortLabel: "২ কলাম",
+                icon: <Columns2 className="w-3.5 h-3.5" />,
+              },
+            ]}
+          />
 
-          <div>
-            <label htmlFor="school-input" className="block mb-1.5 text-[var(--pp-text)] font-medium">
-              বিদ্যালয়ের নাম
-            </label>
-            <input
-              id="school-input"
-              type="text"
-              value={schoolName}
-              onChange={(e) => setSchoolName(e.target.value)}
-              className="w-full h-10 px-3 py-2 rounded-xl border border-[var(--pp-border-strong)] bg-[var(--pp-surface)] text-sm sm:text-xs font-medium text-[var(--pp-text)] focus:outline-none focus:ring-2 focus:ring-[#006A4E]"
-            />
-          </div>
-        </form>
+          {/* Font Size Adjuster */}
+          <SegmentedControl
+            value={fontSize}
+            onChange={setFontSize}
+            ariaLabel="ফন্টের আকার"
+            roleMode="radiogroup"
+            size="sm"
+            options={[
+              { value: "compact", label: "ফন্ট: ছোট", shortLabel: "ছোট" },
+              { value: "normal", label: "মাঝারি" },
+              { value: "large", label: "বড়" },
+            ]}
+          />
+        </div>
+
+        {/* Draft Storage & Reset Controls */}
+        <div className="flex items-center gap-2 flex-wrap">
+          <Button
+            variant="secondary"
+            size="sm"
+            leftIcon={<Save className="w-3.5 h-3.5" />}
+            onClick={handleSaveDraft}
+            title="প্রশ্নপত্রটি ব্রাউজারের লোকাল স্টোরেজে সংরক্ষণ করুন"
+          >
+            ড্রাফট সেভ
+          </Button>
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={handleLoadDraft}
+            title="পূর্বে সংরক্ষিত ড্রাফট ফিরিয়ে আনুন"
+          >
+            লোড
+          </Button>
+          <Button
+            variant="danger-tonal"
+            size="sm"
+            leftIcon={<RotateCcw className="w-3.5 h-3.5" />}
+            onClick={handleResetToDefault}
+            title="এনসিটিবি মূল ডিফল্ট প্রশ্নে ফিরিয়ে নিন"
+          >
+            রিসেট
+          </Button>
+        </div>
       </section>
 
-      {/* Collapsible Question Blueprint & Marks Configurator (collapsed by default) */}
+      {/* 🎯 প্রাথমিক নির্বাচন ও তথ্য ফর্ম (শ্রেণি, বিষয়, অধ্যায়, মূল্যায়ন ও প্রতিষ্ঠান) */}
+      <form 
+        onSubmit={(e) => e.preventDefault()}
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-7 items-end gap-3.5 p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 print:hidden text-xs font-semibold text-slate-700 shadow-xs"
+        aria-label="প্রশ্নপত্র কাস্টমাইজেশন ফর্ম"
+      >
+        <div>
+          <label htmlFor="class-select" className="block mb-1.5 text-slate-800 font-bold">
+            শ্রেণি
+          </label>
+          <select
+            id="class-select"
+            value={selectedClassId}
+            onChange={(e) => handleClassChange(e.target.value)}
+            className="w-full h-10 px-3 py-2 rounded-xl border border-slate-300 bg-white text-base sm:text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
+          >
+            <option value="pre-primary">প্রাক-প্রাথমিক (৪+ ও ৫+)</option>
+            <option value="class-1">১ম শ্রেণি</option>
+            <option value="class-2">২য় শ্রেণি</option>
+            <option value="class-3">৩য় শ্রেণি</option>
+            <option value="class-4">৪র্থ শ্রেণি</option>
+            <option value="class-5">৫ম শ্রেণি</option>
+          </select>
+        </div>
+
+        <div>
+          <label htmlFor="subject-select-exam" className="block mb-1.5 text-slate-800 font-bold">
+            বিষয়
+          </label>
+          <select
+            id="subject-select-exam"
+            value={selectedSubjectKey}
+            onChange={(e) => handleSubjectChange(e.target.value)}
+            className="w-full h-10 px-3 py-2 rounded-xl border border-slate-300 bg-white text-base sm:text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
+          >
+            {availableSubjects.map((sub) => (
+              <option key={sub.key} value={sub.key}>
+                {sub.name}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        {/* 📚 Multi-Chapter / Unit & Lesson Selector */}
+        <div>
+          <ChapterMultiSelect
+            chapters={currentChapters}
+            selectedIds={selectedChapterIds}
+            selectedLessonIds={selectedLessonIds}
+            onChange={(chIds, lIds) => {
+              setSelectedChapterIds(chIds);
+              setSelectedLessonIds(lIds);
+              const generated = buildDynamicExamFromPool(selectedClassId, selectedSubjectKey, blueprint, chIds, lIds, seenConfig);
+              setActiveExam(generated);
+              showToast(`নির্বাচিত ${unitLabel} ও Lesson অনুযায়ী প্রশ্ন সাজানো হয়েছে!`);
+            }}
+            unitLabel={unitLabel}
+          />
+        </div>
+
+        <div>
+          <label htmlFor="exam-type-select" className="block mb-1.5 text-slate-800 font-bold">
+            মূল্যায়নের ধরন
+          </label>
+          <select
+            id="exam-type-select"
+            value={examType}
+            onChange={(e) => {
+              const val = e.target.value;
+              setExamType(val);
+              if ((val.includes("ক্লাস টেস্ট") || val.includes("Class Test")) && selectedPreset !== "class_test") {
+                handleApplyPreset("class_test");
+              } else if ((val.includes("ওয়ার্কশিট") || val.includes("Worksheet") || val.includes("অনুশীলন")) && selectedPreset !== "quiz") {
+                handleApplyPreset("quiz");
+              } else if ((val.includes("বার্ষিক") || val.includes("Annual")) && selectedPreset !== "annual") {
+                handleApplyPreset("annual");
+              } else if ((val.includes("প্রান্তিক") || val.includes("Terminal") || val.includes("অর্ধবার্ষিক") || val.includes("Half-Yearly")) && selectedPreset !== "nctb_summative" && selectedPreset !== "custom") {
+                handleApplyPreset("nctb_summative");
+              }
+            }}
+            className="w-full h-10 px-3 py-2 rounded-xl border border-slate-300 bg-white text-base sm:text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
+          >
+            {!(selectedSubjectKey === "english" ? EXAM_TYPE_OPTIONS_ENGLISH : EXAM_TYPE_OPTIONS_BANGLA).includes(examType as (typeof EXAM_TYPE_OPTIONS_BANGLA)[number] & (typeof EXAM_TYPE_OPTIONS_ENGLISH)[number]) && (
+              <option value={examType}>{examType}</option>
+            )}
+            {(selectedSubjectKey === "english" ? EXAM_TYPE_OPTIONS_ENGLISH : EXAM_TYPE_OPTIONS_BANGLA).map((opt) => (
+              <option key={opt} value={opt}>
+                {opt}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div>
+          <label htmlFor="time-input" className="block mb-1.5 text-slate-800 font-bold">
+            নির্ধারিত সময়
+          </label>
+          <select
+            id="time-input"
+            value={examTime}
+            onChange={(e) => setExamTime(e.target.value)}
+            className="w-full h-10 px-3 py-2 rounded-xl border border-slate-300 bg-white text-base sm:text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
+          >
+            {!EXAM_TIME_OPTIONS.includes(examTime as (typeof EXAM_TIME_OPTIONS)[number]) && (
+              <option value={examTime}>{examTime}</option>
+            )}
+            {EXAM_TIME_OPTIONS.map((opt) => (
+              <option key={opt} value={opt}>
+                {opt}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div className="xl:col-span-2">
+          <label htmlFor="school-input" className="block mb-1.5 text-slate-800 font-bold">
+            বিদ্যালয়ের নাম
+          </label>
+          <input
+            id="school-input"
+            type="text"
+            value={schoolName}
+            onChange={(e) => setSchoolName(e.target.value)}
+            className="w-full h-10 px-3 py-2 rounded-xl border border-slate-300 bg-white text-base sm:text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
+          />
+        </div>
+      </form>
+
+      {/* 🎛️ ডাইনামিক প্রশ্ন কাঠামো ও নম্বর বিন্যাস কন্ট্রোলার প্যানেল */}
       <ExamBlueprintPanel
         blueprint={blueprint}
         onChange={(updated) => {
@@ -1254,96 +1280,37 @@ ${questionsText.trim()}
         }}
       />
 
-      {/* Docked Paper Action Strip (directly above the A4 sheet — zero content overlap) */}
-      <nav
-        aria-label="প্রশ্নপত্র উত্তরমালা ও প্রিন্ট কন্ট্রোল"
-        className="rounded-xl bg-[var(--pp-surface)] border border-[var(--pp-border)] px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 print:hidden"
-      >
-        <div className="flex items-center justify-between sm:justify-start gap-2.5 flex-wrap">
-          <Button
-            variant={showAnswerKey ? "tonal" : "secondary"}
-            size="sm"
-            leftIcon={showAnswerKey ? <EyeOff className="w-4 h-4 stroke-[1.5]" /> : <Eye className="w-4 h-4 stroke-[1.5]" />}
-            onClick={() => setShowAnswerKey(!showAnswerKey)}
-            aria-label={showAnswerKey ? "উত্তরমালা লুকান" : "উত্তরমালা দেখুন"}
-            aria-pressed={showAnswerKey}
-          >
-            {showAnswerKey ? "উত্তরমালা লুকান" : "উত্তরমালা"}
-          </Button>
-
-          <div
-            data-testid="footer-selected-marks"
-            aria-live="polite"
-            className="text-xs font-medium text-[var(--pp-on-tint)] bg-[var(--pp-tint-50)] px-3 py-1.5 rounded-lg flex items-center gap-1.5 whitespace-nowrap tabular-nums"
-            title="বর্তমানে প্রস্তুতকৃত প্রশ্নপত্র ও নির্বাচিত কাঠামোর নম্বর"
-          >
-            <span className="hidden sm:inline">
-              {calculatedTotalMarks === blueprintTotalMarks ? "নির্বাচিত:" : "মূলপত্র:"}
-            </span>
-            <strong className="font-semibold">{toBnDigits(calculatedTotalMarks)} নম্বর</strong>
-            <span>
-              ({toBnDigits(calculatedTotalQuestions)}টি প্রশ্ন{calculatedTotalMarks !== blueprintTotalMarks ? ` / লক্ষ্য ${toBnDigits(blueprintTotalMarks)}` : ""})
-            </span>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-2 w-full sm:w-auto sm:ml-auto">
-          <Button
-            variant="secondary"
-            size="sm"
-            onClick={() => handlePrint(true)}
-            title="উত্তরমালাসহ শিক্ষকের সমাধান কপি প্রিন্ট করুন"
-            aria-label="উত্তরমালাসহ প্রিন্ট"
-            className="flex-1 sm:flex-initial whitespace-nowrap"
-          >
-            উত্তরমালাসহ প্রিন্ট
-          </Button>
-
-          <Button
-            variant="primary"
-            size="sm"
-            leftIcon={<Printer className="w-4 h-4 stroke-[1.5]" />}
-            onClick={() => handlePrint(false)}
-            title="শিক্ষার্থীদের জন্য প্রশ্নপত্র প্রিন্ট বা PDF করুন"
-            aria-label="প্রশ্নপত্র প্রিন্ট বা PDF হিসেবে সংরক্ষণ"
-            className="flex-1 sm:flex-initial whitespace-nowrap"
-          >
-            প্রিন্ট / PDF
-          </Button>
-        </div>
-      </nav>
-
-      {/* Print-Ready Question Paper Sheet (A4 Responsive) */}
-      <section
+      {/* 📄 Print-Ready Question Paper Sheet (A4 Responsive) */}
+      <section 
         id="printable-exam-sheet"
         aria-label="প্রস্তুতকৃত পরীক্ষার প্রশ্নপত্র ও ওয়ার্কশিট"
         data-paper-card="true"
-        className={`max-w-4xl mx-auto p-6 sm:p-10 rounded-xl bg-white border border-black/12 text-slate-900 shadow-[0_1px_2px_rgba(0,0,0,0.05)] print:p-0 print:border-none print:shadow-none print:max-w-none font-sans transition-colors ${fontSizeClasses}`}
+        className={`max-w-4xl mx-auto p-6 sm:p-12 rounded-2xl bg-white border border-slate-300 text-slate-900 shadow-sm print:p-0 print:border-none print:shadow-none print:max-w-none font-sans transition-colors ${fontSizeClasses}`}
       >
         {/* Institutional Exam Header */}
         <header className="header text-center pb-4 border-b-2 border-slate-900 space-y-1.5">
-          <h2 className="text-2xl sm:text-[26px] font-bold text-slate-900">{schoolName}</h2>
-          <p className="text-base sm:text-lg font-semibold text-slate-800">{examType}</p>
-          <div className="flex items-center justify-center gap-2 sm:gap-5 text-xs sm:text-sm font-medium text-slate-700 pt-1 flex-wrap tabular-nums">
+          <h2 className="text-2xl sm:text-3xl font-black tracking-tight">{schoolName}</h2>
+          <p className="text-base sm:text-lg font-bold text-slate-800">{examType}</p>
+          <div className="flex items-center justify-center gap-2 sm:gap-6 text-xs sm:text-sm font-semibold text-slate-700 pt-1 flex-wrap">
             <span>{isEnglish ? "Class:" : "শ্রেণি:"} <strong>{classLabelText}</strong></span>
-            <span aria-hidden="true">·</span>
+            <span aria-hidden="true">•</span>
             <span>{isEnglish ? "Subject:" : "বিষয়:"} <strong>{selectedSubjectName}</strong></span>
-            <span aria-hidden="true">·</span>
-            <span>{unitLabel}: <strong>{selectedChapterIds.length === 0 || selectedChapterIds.length === currentChapters.length ? (isEnglish ? "All Units" : "সম্পূর্ণ বই") : selectedLessonIds.length > 0 ? (isEnglish ? `${selectedChapterIds.length} Unit(s) (${selectedLessonIds.length} Lesson(s))` : `${fmtNum(selectedChapterIds.length)}টি ${unitLabel} (${fmtNum(selectedLessonIds.length)}টি পাঠ)`) : (isEnglish ? `${selectedChapterIds.length} Unit(s)` : `${fmtNum(selectedChapterIds.length)}টি ${unitLabel}`)}</strong></span>
-            <span aria-hidden="true">·</span>
+            <span aria-hidden="true">•</span>
+            <span>{unitLabel}: <strong>{selectedChapterIds.length === 0 || selectedChapterIds.length === currentChapters.length ? (isEnglish ? "All Units" : "সম্পূর্ণ বই") : selectedLessonIds.length > 0 ? (isEnglish ? `${selectedChapterIds.length} Unit(s) (${selectedLessonIds.length} Lesson(s))` : `${fmtNum(selectedChapterIds.length)}টি ${unitLabel} (${fmtNum(selectedLessonIds.length)}টি Lesson)`) : (isEnglish ? `${selectedChapterIds.length} Unit(s)` : `${fmtNum(selectedChapterIds.length)}টি ${unitLabel}`)}</strong></span>
+            <span aria-hidden="true">•</span>
             <span>{isEnglish ? "Time:" : "সময়:"} <strong>{formatExamTimeForPaper(examTime)}</strong></span>
-            <span aria-hidden="true">·</span>
+            <span aria-hidden="true">•</span>
             <span>{isEnglish ? "Full Marks:" : "পূর্ণমান:"} <strong>{fmtNum(calculatedTotalMarks)}</strong></span>
             {selectedPreset === "nctb_summative" && (
-              <span className="text-[11px] text-[#00563F] font-medium bg-[#EDF6F1] rounded px-2 py-0.5 print:hidden">
-                {isClass1Or2 ? "এনসিটিবি ২০২৬: ১ম ও ২য় শ্রেণিতে ১০০% ধারাবাহিক মূল্যায়ন" : "এনসিটিবি ২০২৬ কাঠামো"}
+              <span className="text-[10px] text-emerald-800 font-bold bg-emerald-50 border border-emerald-300 rounded-md px-2 py-0.5 print:hidden">
+                {isClass1Or2 ? "✓ এনসিটিবি ২০২৬ সরকারি নিয়ম: ১ম ও ২য় শ্রেণিতে ১০০% ধারাবাহিক শিখন মূল্যায়ন" : "✓ এনসিটিবি ২০২৬ সরকারি কাঠামো"}
               </span>
             )}
           </div>
         </header>
 
         {/* Student Info Box */}
-        <div className="grid grid-cols-1 sm:grid-cols-4 gap-2.5 py-3 border-b border-slate-300 text-xs text-slate-800 font-medium">
+        <div className="grid grid-cols-1 sm:grid-cols-4 gap-2.5 py-3 border-b border-slate-300 text-xs text-slate-700 font-medium">
           <div className="sm:col-span-2 border-b sm:border-b-0 sm:border-r border-slate-200 pb-2 sm:pb-0 flex items-center gap-1.5 min-w-0">
             <span className="shrink-0 font-bold">{isEnglish ? "Student Name:" : "শিক্ষার্থীর নাম:"}</span>
             <span className="border-b border-dotted border-slate-400 flex-1 min-w-[70px] h-3"></span>
@@ -1361,7 +1328,7 @@ ${questionsText.trim()}
         </div>
 
         {/* General Instructions */}
-        <div className="pt-2.5 pb-2 text-xs text-slate-700 text-center font-medium">
+        <div className="pt-2.5 pb-2 text-[11px] sm:text-xs text-slate-600 text-center font-medium">
           {paperMode === "worksheet" 
             ? (isEnglish 
                 ? "[ Instructions: Write your answers directly on the question sheet in the spaces provided. ]"
@@ -1382,14 +1349,14 @@ ${questionsText.trim()}
               {/* Part A Header */}
               <div className="flex items-center justify-between border-b-2 border-slate-900 pb-2">
                 <div className="flex items-center gap-2">
-                  <span className="bg-slate-900 text-white text-xs font-bold px-2.5 py-1 rounded">
+                  <span className="bg-slate-900 text-white text-xs font-black px-2.5 py-1 rounded">
                     PART - A
                   </span>
-                  <h3 id="sec-seen-part-a" className="font-bold text-sm sm:text-base text-slate-900">
+                  <h3 id="sec-seen-part-a" className="font-black text-sm sm:text-base text-slate-900 tracking-wide uppercase">
                     {isEnglish ? "SEEN COMPREHENSION" : "SEEN COMPREHENSION (পাঠ্যাংশ ভিত্তিক মূল্যায়ন)"}
                   </h3>
                 </div>
-                <span className="text-xs font-bold bg-white border border-slate-300 px-2.5 py-1 rounded">
+                <span className="text-xs font-black bg-white border border-slate-300 px-2.5 py-1 rounded shadow-2xs">
                   {isEnglish ? `Full Marks: ${fmtNum(seenTotalMarks)}` : `পূর্ণমান: ${seenTotalMarks}`}
                 </span>
               </div>
@@ -1397,7 +1364,7 @@ ${questionsText.trim()}
               {/* Passage Presentation Card */}
               <div className="p-4 sm:p-5 rounded-xl border border-amber-300/80 bg-amber-50/50 text-slate-900 space-y-2 break-inside-avoid">
                 <div className="border-b border-amber-200/70 pb-1.5">
-                  <span className="font-serif text-xs font-bold text-slate-800">
+                  <span className="italic font-serif text-xs font-bold text-slate-700">
                     Read the text carefully and answer questions 1, 2, 3 and 4:
                   </span>
                 </div>
@@ -1566,10 +1533,10 @@ ${questionsText.trim()}
           {seenPassage && (
             <div className="flex items-center justify-between border-b-2 border-slate-900 pb-2 mb-6 break-inside-avoid">
               <div className="flex items-center gap-2">
-                <span className="bg-slate-900 text-white text-xs font-bold px-2.5 py-1 rounded">
+                <span className="bg-slate-900 text-white text-xs font-black px-2.5 py-1 rounded">
                   PART - B
                 </span>
-                <h3 className="font-bold text-sm sm:text-base text-slate-900">
+                <h3 className="font-black text-sm sm:text-base text-slate-900 tracking-wide uppercase">
                   {isEnglish ? "GRAMMAR, VOCABULARY & WRITING" : "GRAMMAR, VOCABULARY & WRITING (ভাষাগত দক্ষতা ও অন্যান্য)"}
                 </h3>
               </div>
@@ -1967,7 +1934,7 @@ ${questionsText.trim()}
               )}
               {hasAnswerRendered && (
                 <div className={`mt-2 p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 ${ansPrintBlock}`}>
-                  <p className="font-bold mb-1">{isEnglish ? "Matching Answer Key:" : "মিলকরণের সঠিক উত্তর:"}</p>
+                  <p className="font-bold mb-1">💡 {isEnglish ? "Matching Answer Key:" : "মিলকরণের সঠিক উত্তর:"}</p>
                   <div className="flex flex-wrap gap-2">
                     {getFormattedMatchingAnswers().map((ans, aIdx) => (
                       <span key={aIdx} className="bg-white px-2 py-0.5 rounded border border-emerald-200 font-semibold">
@@ -2265,7 +2232,7 @@ ${questionsText.trim()}
                     {/* Answer Key Display */}
                     {hasAnswerRendered && (
                       <p className={`text-xs text-emerald-800 ${ansPrintBlock} bg-emerald-50 p-2 rounded-md font-medium leading-relaxed`}>
-                        {isEnglish ? "Sample Answer: " : "নমুনা উত্তর: "}{q.answer}
+                        💡 {isEnglish ? "Sample Answer: " : "নমুনা উত্তর: "}{q.answer}
                       </p>
                     )}
                   </li>
@@ -2349,12 +2316,12 @@ ${questionsText.trim()}
                     {/* Dotted Answer Lines or Drawing Frame in Worksheet Mode */}
                     {paperMode === "worksheet" && (
                       (b.question.includes("আঁকো") || b.question.includes("ছবি") || b.question.includes("চিত্র") || b.question.includes("Draw") || b.question.includes("Color") || selectedClassId === "pre-primary") ? (
-                        <div className="w-full h-36 border-2 border-dashed border-slate-300 rounded-xl bg-white flex flex-col items-center justify-center text-xs text-slate-500 gap-1 my-2 break-inside-avoid">
-                          <span className="font-semibold text-slate-600">{isEnglish ? "Drawing & Coloring Box" : "এখানে ছবি অঙ্কন ও রঙ করার ফাঁকা জায়গা"}</span>
+                        <div className="w-full h-36 border-2 border-dashed border-slate-300 rounded-xl bg-white flex flex-col items-center justify-center text-xs text-slate-400 gap-1 my-2 break-inside-avoid">
+                          <span className="font-semibold text-slate-500">🎨 {isEnglish ? "Drawing & Coloring Box" : "এখানে ছবি অঙ্কন ও রঙ করার ফাঁকা জায়গা"}</span>
                         </div>
                       ) : (
                         <div className="space-y-2 mt-2 pt-1 break-inside-avoid">
-                          <div className="border-b border-dashed border-slate-400 h-5 w-full flex items-center text-[10px] text-slate-500 pl-1">
+                          <div className="border-b border-dashed border-slate-400 h-5 w-full flex items-center text-[10px] text-slate-400 pl-1">
                             {isEnglish ? "Answer / Writing: " : "সমাধান / উত্তর: "}
                           </div>
                           <div className="border-b border-dashed border-slate-400 h-5 w-full"></div>
@@ -2367,7 +2334,7 @@ ${questionsText.trim()}
                     {/* Answer Key Display */}
                     {hasAnswerRendered && (
                       <p className={`text-xs text-emerald-800 ${ansPrintBlock} bg-emerald-50 p-2.5 rounded-md font-medium leading-relaxed whitespace-pre-line`}>
-                        {isEnglish ? "Detailed Answer: " : "বিস্তারিত নমুনা উত্তর: "}{b.answer}
+                        💡 {isEnglish ? "Detailed Answer: " : "বিস্তারিত নমুনা উত্তর: "}{b.answer}
                       </p>
                     )}
                   </li>
@@ -2546,7 +2513,7 @@ ${questionsText.trim()}
               </div>
               {activeExam.dialogue.map((d, idx) => (
                 <div key={d.id || idx} className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2 break-inside-avoid">
-                  {d.context && <p className="text-xs text-slate-600 font-medium mb-1">({d.context})</p>}
+                  {d.context && <p className="text-xs text-slate-500 italic mb-1">({d.context})</p>}
                   <div className="space-y-1.5 pl-2 border-l-2 border-sky-400">
                     {d.conversation.map((line, li) => (
                       <p key={li} className="text-xs sm:text-sm font-medium">
@@ -2582,7 +2549,7 @@ ${questionsText.trim()}
               </div>
               {activeExam.formFillup.map((f, idx) => (
                 <div key={f.id || idx} className="p-4 rounded-xl border-2 border-slate-300 bg-white max-w-md mx-auto space-y-3 break-inside-avoid">
-                  <h5 className="font-bold text-sm text-center border-b pb-2 text-slate-800">{f.formTitle}</h5>
+                  <h5 className="font-black text-sm text-center border-b pb-2 text-slate-800">{f.formTitle}</h5>
                   <div className="space-y-2.5 text-xs sm:text-sm">
                     {f.fields.map((field, fi) => (
                       <div key={fi} className="flex items-center gap-2">
@@ -2618,7 +2585,7 @@ ${questionsText.trim()}
                     {paperMode === "worksheet" ? (
                       <div className="w-20 h-7 border border-slate-300 rounded bg-white"></div>
                     ) : null}
-                    {hasAnswerRendered && <span className={`text-xs font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded ${ansPrintInlineBlock}`}>{mm.answer}</span>}
+                    {hasAnswerRendered && <span className={`text-xs font-black text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded ${ansPrintInlineBlock}`}>{mm.answer}</span>}
                   </div>
                 ))}
               </div>
@@ -2638,7 +2605,7 @@ ${questionsText.trim()}
                 {activeExam.relationSymbols.map((rs, idx) => (
                   <div key={rs.id || idx} className="p-2.5 rounded-lg border border-slate-200 bg-slate-50/50 flex items-center justify-center gap-2 break-inside-avoid">
                     <span className="font-bold text-sm text-slate-800">({fmtNum(idx + 1)}) {rs.left}</span>
-                    <div className="w-8 h-8 rounded border-2 border-slate-400 bg-white flex items-center justify-center font-bold text-emerald-700">
+                    <div className="w-8 h-8 rounded border-2 border-slate-400 bg-white flex items-center justify-center font-black text-emerald-700">
                       <span className={ansPrintInline}>{hasAnswerRendered ? rs.correctSymbol : ""}</span>
                     </div>
                     <span className="font-bold text-sm text-slate-800">{rs.right}</span>
@@ -2874,8 +2841,8 @@ ${questionsText.trim()}
           )}
         </div>
 
-        {/* Paper Footer for Print */}
-        <footer className="mt-4 pt-2 border-t border-slate-300 text-[11px] text-slate-600 flex justify-between items-center print:mt-3 print:pt-1.5 print:flex">
+        {/* Paper Footer for Print (Minimal) */}
+        <footer className="mt-4 pt-2 border-t border-slate-200 text-[10px] text-slate-400 flex justify-between items-center print:mt-3 print:pt-1.5 print:flex">
           <span>{isEnglish ? "Prathomik Pathshala" : "প্রাথমিক পাঠশালা"}</span>
           <span>
             {paperMode === "worksheet"
@@ -2898,26 +2865,43 @@ ${questionsText.trim()}
         onExamGenerated={handleAiExamGenerated}
       />
 
-      {/* Bottom Action Bar (static below the paper — never overlaps exam lines while reading or scrolling) */}
+      {/* Sticky Footer Action Bar (Live Marks, Answer Key & Print Controls for Desktop + Mobile) */}
       <nav
-        aria-label="প্রশ্নপত্রের নিচের প্রিন্ট কন্ট্রোল"
-        className="max-w-4xl mx-auto rounded-xl bg-[var(--pp-surface)] border border-[var(--pp-border)] px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 print:hidden"
+        aria-label="প্রশ্নপত্র উত্তরমালা ও প্রিন্ট ফুটার কন্ট্রোল"
+        className="sticky bottom-3 z-40 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/90 p-2.5 sm:p-3 px-3 sm:px-4 flex flex-col sm:flex-row sm:items-center justify-between shadow-2xl gap-2 print:hidden"
       >
         <div className="flex items-center justify-between sm:justify-start gap-2 w-full sm:w-auto">
-          <Button
-            variant={showAnswerKey ? "tonal" : "secondary"}
-            size="sm"
-            leftIcon={showAnswerKey ? <EyeOff className="w-4 h-4 stroke-[1.5]" /> : <Eye className="w-4 h-4 stroke-[1.5]" />}
-            onClick={() => setShowAnswerKey(!showAnswerKey)}
-            aria-label={showAnswerKey ? "উত্তরমালা লুকান" : "উত্তরমালা দেখুন"}
-            aria-pressed={showAnswerKey}
-          >
-            {showAnswerKey ? "উত্তরমালা লুকান" : "উত্তরমালা"}
-          </Button>
+          <div className="flex items-center gap-2 flex-wrap">
+            <Button
+              variant={showAnswerKey ? "tonal" : "secondary"}
+              size="sm"
+              leftIcon={showAnswerKey ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+              onClick={() => setShowAnswerKey(!showAnswerKey)}
+              aria-label={showAnswerKey ? "উত্তরমালা লুকান" : "উত্তরমালা দেখুন"}
+              aria-pressed={showAnswerKey}
+            >
+              {showAnswerKey ? "উত্তরমালা লুকান" : "উত্তরমালা"}
+            </Button>
+
+            <div
+              data-testid="footer-selected-marks"
+              aria-live="polite"
+              className="px-2.5 py-1.5 rounded-xl bg-[#EEF8F3] border border-[#CBE5D8] text-[#00563F] text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap"
+              title="বর্তমানে প্রস্তুতকৃত প্রশ্নপত্র ও নির্বাচিত কাঠামোর নম্বর"
+            >
+              <span className="hidden sm:inline text-[#006A4E]">
+                {calculatedTotalMarks === blueprintTotalMarks ? "নির্বাচিত:" : "মূলপত্র:"}
+              </span>
+              <strong className="font-bold">{toBnDigits(calculatedTotalMarks)} নম্বর</strong>
+              <span className="text-[11px] text-[#006A4E] font-medium">
+                ({toBnDigits(calculatedTotalQuestions)}টি প্রশ্ন{calculatedTotalMarks !== blueprintTotalMarks ? ` / লক্ষ্য ${toBnDigits(blueprintTotalMarks)}` : ""})
+              </span>
+            </div>
+          </div>
 
           <span className="sm:hidden shrink-0">
             <IconButton
-              icon={<ArrowUp className="w-4 h-4 stroke-[1.5]" />}
+              icon={<ArrowUp className="w-4 h-4" />}
               ariaLabel="পৃষ্ঠার শুরুতে স্ক্রোল করুন"
               variant="secondary"
               size="sm"
@@ -2936,15 +2920,15 @@ ${questionsText.trim()}
             aria-label="উত্তরমালাসহ প্রিন্ট"
             className="flex-1 sm:flex-initial whitespace-nowrap"
           >
-            উত্তরমালাসহ প্রিন্ট
+            + উত্তরমালাসহ প্রিন্ট
           </Button>
 
           <Button
-            variant="primary"
+            variant="ink"
             size="sm"
-            leftIcon={<Printer className="w-4 h-4 stroke-[1.5]" />}
+            leftIcon={<Printer className="w-4 h-4" />}
             onClick={() => handlePrint(false)}
-            title="শিক্ষার্থীদের জন্য প্রশ্নপত্র প্রিন্ট বা PDF করুন"
+            title="শিক্ষার্থীদের জন্য পরিষ্কার প্রশ্নপত্র প্রিন্ট বা PDF করুন"
             aria-label="প্রশ্নপত্র প্রিন্ট বা PDF হিসেবে সংরক্ষণ"
             className="flex-1 sm:flex-initial whitespace-nowrap"
           >
@@ -2953,7 +2937,7 @@ ${questionsText.trim()}
 
           <span className="hidden sm:inline-flex shrink-0">
             <IconButton
-              icon={<ArrowUp className="w-4 h-4 stroke-[1.5]" />}
+              icon={<ArrowUp className="w-4 h-4" />}
               ariaLabel="পৃষ্ঠার শুরুতে স্ক্রোল করুন"
               variant="secondary"
               size="sm"

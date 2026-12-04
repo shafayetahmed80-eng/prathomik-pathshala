@@ -4,7 +4,6 @@ import { useState, useRef, useEffect } from "react";
 import { ChevronDown, Check, Minus, BookOpen, ListChecks, Layers, RotateCcw } from "lucide-react";
 import { ChapterTopic } from "@/data/curriculumTopics";
 import { Button } from "@/components/ui";
-import { toBnDigits } from "@/utils/bnDigits";
 
 export interface ChapterMultiSelectProps {
   chapters: ChapterTopic[];
@@ -30,9 +29,8 @@ export default function ChapterMultiSelect({
   const containerRef = useRef<HTMLDivElement>(null);
 
   const uLabel = unitLabel || "অধ্যায়";
-  const subUnitLabel = uLabel === "Unit" ? "Lesson" : "পাঠ";
-  const displayLabel = label ?? `${uLabel} ও ${subUnitLabel}`;
-  const displayPlaceholder = placeholder ?? `${uLabel} বাছাই করুন`;
+  const displayLabel = label ?? `${uLabel} ও Lesson নির্বাচন`;
+  const displayPlaceholder = placeholder ?? `${uLabel} ও Lesson বেছে নিন`;
 
   // Close when clicked outside
   useEffect(() => {
@@ -210,33 +208,33 @@ export default function ChapterMultiSelect({
   let triggerText: string;
   let triggerTitle: string;
   if (isAllSelected) {
-    triggerText = `সকল ${uLabel}${hasAnyLessons ? ` ও ${subUnitLabel}` : ""}`;
-    triggerTitle = `সকল ${uLabel}${hasAnyLessons ? ` ও ${subUnitLabel}` : ""} (${toBnDigits(chapters.length)}টি ${uLabel}${hasAnyLessons ? `, ${toBnDigits(allLessonIds.length)}টি ${subUnitLabel}` : ""})`;
+    triggerText = `সকল ${uLabel}${hasAnyLessons ? " ও Lesson" : ""}`;
+    triggerTitle = `সকল ${uLabel} ও Lesson (${chapters.length}টি ${uLabel}${hasAnyLessons ? `, ${allLessonIds.length}টি Lesson` : ""})`;
   } else if (isNoneSelected) {
     triggerText = `কোনো ${uLabel} নির্বাচিত নয়`;
-    triggerTitle = `কোনো ${uLabel} বা ${subUnitLabel} নির্বাচিত নয়`;
+    triggerTitle = `কোনো ${uLabel} বা Lesson নির্বাচিত নয়`;
   } else {
     const activeChCount = effectiveChapterIds.length;
     const activeLCount = effectiveLessonIds.length;
     triggerText = hasAnyLessons
-      ? `${toBnDigits(activeChCount)}টি ${uLabel} (${toBnDigits(activeLCount)} ${subUnitLabel})`
-      : `${toBnDigits(activeChCount)}টি ${uLabel} নির্বাচিত`;
+      ? `${activeChCount}টি ${uLabel} (${activeLCount} পাঠ)`
+      : `${activeChCount}টি ${uLabel} নির্বাচিত`;
     triggerTitle = hasAnyLessons
-      ? `${toBnDigits(activeChCount)}টি ${uLabel} (${toBnDigits(activeLCount)}টি ${subUnitLabel} নির্বাচিত)`
-      : `${toBnDigits(activeChCount)}টি ${uLabel} নির্বাচিত`;
+      ? `${activeChCount}টি ${uLabel} (${activeLCount}টি Lesson নির্বাচিত)`
+      : `${activeChCount}টি ${uLabel} নির্বাচিত`;
   }
 
   return (
     <div className="relative w-full" ref={containerRef}>
       {displayLabel && (
-        <label className="block mb-1.5 text-[var(--pp-text)] font-medium text-xs flex items-center justify-between gap-2">
+        <label className="block mb-1.5 text-slate-800 font-bold text-xs flex items-center justify-between">
           <span className="flex items-center gap-1.5">
-            <Layers className="w-3.5 h-3.5 stroke-[1.5] text-[#006A4E]" />
+            <Layers className="w-3.5 h-3.5 text-sky-600" />
             <span>{displayLabel}</span>
           </span>
           {!isAllSelected && (
-            <span className="text-[11px] font-medium text-[var(--pp-on-tint)]">
-              {isNoneSelected ? "নির্বাচিত নয়" : "ফিল্টার সক্রিয়"}
+            <span className="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+              {isNoneSelected ? "কোনোটি নির্বাচিত নয়" : "কাস্টম ফিল্টার সক্রিয়"}
             </span>
           )}
         </label>
@@ -248,30 +246,31 @@ export default function ChapterMultiSelect({
         onClick={() => setIsOpen(!isOpen)}
         aria-expanded={isOpen}
         title={triggerTitle}
-        className="w-full h-10 px-3 py-2 rounded-xl border border-[var(--pp-border-strong)] bg-[var(--pp-surface)] text-sm sm:text-xs font-medium text-[var(--pp-text)] flex items-center justify-between gap-2 hover:border-[#006A4E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E] transition-colors duration-150 cursor-pointer touch-manipulation"
+        className="w-full min-h-[40px] px-3 py-2 rounded-[12px] border border-[#D5DCE4] bg-white text-base sm:text-xs font-semibold text-[#0F172A] flex items-center justify-between gap-2 hover:border-[#94A3B8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E] transition-colors cursor-pointer touch-manipulation"
       >
         <div className="flex items-center gap-2 min-w-0 truncate">
-          <BookOpen className="w-4 h-4 stroke-[1.5] text-[#006A4E] shrink-0" />
+          <BookOpen className="w-4 h-4 text-[#006A4E] shrink-0" />
           <span className="truncate">{chapters.length === 0 ? displayPlaceholder : triggerText}</span>
         </div>
-        <ChevronDown className={`w-4 h-4 stroke-[1.5] text-[var(--pp-subtle)] shrink-0 transition-transform duration-150 ${isOpen ? "rotate-180" : ""}`} />
+        <ChevronDown className={`w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`} />
       </button>
 
       {/* Hierarchical Popover Menu */}
       {isOpen && (
         <div
           data-floating-menu="true"
-          className="absolute left-0 right-0 top-full mt-1.5 z-50 bg-[var(--pp-surface)] rounded-2xl shadow-lg border border-[var(--pp-border)] p-3 text-xs text-[var(--pp-text)] space-y-2.5 animate-in fade-in zoom-in-95 duration-150 min-w-[320px] max-w-[460px]"
+          className="absolute left-0 right-0 top-full mt-1.5 z-50 bg-white rounded-2xl shadow-2xl border border-slate-200 p-3 text-xs text-slate-800 space-y-2.5 animate-in fade-in zoom-in-95 duration-150 min-w-[320px] max-w-[460px]"
         >
+          
           {/* Global Quick Action Bar */}
-          <div className="flex items-center justify-between gap-2 pb-2 border-b border-[var(--pp-border)] px-0.5">
+          <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-100 px-0.5">
             <div>
-              <span className="text-xs font-semibold text-[var(--pp-text)] tabular-nums">
-                মোট {toBnDigits(chapters.length)}টি {uLabel}
+              <span className="text-[11px] font-bold text-slate-700">
+                মোট {chapters.length}টি {uLabel}
               </span>
               {hasAnyLessons && (
-                <span className="text-[11px] text-[var(--pp-muted)] ml-1 tabular-nums">
-                  ({toBnDigits(allLessonIds.length)}টি {subUnitLabel})
+                <span className="text-[10px] text-slate-500 ml-1">
+                  ({allLessonIds.length}টি Lesson)
                 </span>
               )}
             </div>
@@ -281,14 +280,15 @@ export default function ChapterMultiSelect({
                 size="sm"
                 onClick={handleSelectAll}
               >
-                সকল {uLabel}
+                সকল {uLabel} ও Lesson
               </Button>
               <Button
                 variant={isNoneSelected ? "danger-tonal" : "ghost"}
                 size="sm"
                 onClick={handleClearAll}
-                leftIcon={<RotateCcw className="w-3.5 h-3.5 stroke-[1.5]" />}
+                leftIcon={<RotateCcw className="w-3.5 h-3.5" />}
                 title="সব নির্বাচন বাতিল করুন"
+                className={!isNoneSelected ? "hover:bg-[#FEF2F1] hover:text-[#A1271F]" : undefined}
               >
                 সব বাতিল
               </Button>
@@ -323,10 +323,10 @@ export default function ChapterMultiSelect({
                 return (
                   <div
                     key={ch.id}
-                    className={`rounded-xl border transition-colors duration-150 ${
+                    className={`rounded-xl border transition-all ${
                       isUnitChecked || isUnitPartial
-                        ? "bg-[var(--pp-tint-50)] border-[#006A4E]/35"
-                        : "bg-[var(--background)] border-[var(--pp-border)] hover:border-[var(--pp-border-strong)]"
+                        ? "bg-[#EEF8F3]/70 border-[#006A4E]/40"
+                        : "bg-slate-50/60 border-slate-200 hover:border-slate-300"
                     }`}
                   >
                     {/* Unit Header Row */}
@@ -392,35 +392,35 @@ export default function ChapterMultiSelect({
                         >
                           <ListChecks className="w-3.5 h-3.5 text-[#006A4E]" />
                           <span>
-                            {selectedLessonsCount > 0 ? `${toBnDigits(selectedLessonsCount)}/${toBnDigits(chLessons.length)}` : `${toBnDigits(chLessons.length)}টি`}
+                            {selectedLessonsCount > 0 ? `${selectedLessonsCount}/${chLessons.length}` : `${chLessons.length}টি`}
                           </span>
-                          <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-150 ${isExpanded ? "rotate-180" : ""}`} />
+                          <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isExpanded ? "rotate-180" : ""}`} />
                         </button>
                       )}
                     </div>
 
                     {/* Accordion Drawer: Individual Lessons */}
                     {hasLessons && isExpanded && (
-                      <div className="px-2.5 pb-2.5 pt-1 border-t border-[var(--pp-border)] bg-[var(--pp-surface)] rounded-b-xl space-y-1.5 animate-in fade-in duration-150">
+                      <div className="px-2.5 pb-2.5 pt-1 border-t border-[#CBE5D8] bg-white/95 rounded-b-xl space-y-1.5 animate-in fade-in duration-150">
                         {/* Unit-Level Action Bar */}
-                        <div className="flex items-center justify-between gap-1.5 pb-1 border-b border-[var(--pp-border)] text-[11px]">
-                          <span className="font-medium text-[var(--pp-muted)] tabular-nums">
-                            {subUnitLabel} নির্বাচন ({toBnDigits(selectedLessonsCount)}/{toBnDigits(chLessons.length)})
+                        <div className="flex items-center justify-between gap-1.5 pb-1 border-b border-slate-100 text-[10px]">
+                          <span className="font-semibold text-slate-500">
+                            লেসন নির্বাচন ({selectedLessonsCount}/{chLessons.length}):
                           </span>
                           <div className="flex items-center gap-1">
                             <Button
                               variant="tonal"
                               size="sm"
                               onClick={() => handleSelectAllInUnit(ch)}
-                              className="h-7 min-h-[28px] px-2 text-[11px] rounded-lg"
+                              className="h-7 min-h-[28px] px-2 text-[10px] rounded-lg"
                             >
-                              সকল {subUnitLabel}
+                              সব লেসন
                             </Button>
                             <Button
                               variant="ghost"
                               size="sm"
                               onClick={() => handleClearUnit(ch)}
-                              className="h-7 min-h-[28px] px-2 text-[11px] rounded-lg hover:bg-[#FEF2F2] hover:text-[#B91C1C]"
+                              className="h-7 min-h-[28px] px-2 text-[10px] rounded-lg hover:bg-[#FEF2F1] hover:text-[#A1271F]"
                             >
                               বাদ দিন
                             </Button>
@@ -481,16 +481,16 @@ export default function ChapterMultiSelect({
           </div>
 
           {/* Popover Footer Done Button */}
-          <div className="pt-2 border-t border-[var(--pp-border)] flex items-center justify-between gap-2">
-            <span className="text-[11px] text-[var(--pp-muted)] font-medium truncate max-w-[260px] tabular-nums">
-              {isAllSelected
-                ? `সকল ${uLabel} ও ${subUnitLabel} থেকে প্রশ্ন তৈরি হবে`
+          <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+            <span className="text-[10px] text-slate-600 font-medium truncate max-w-[260px]">
+              {isAllSelected 
+                ? `সবগুলো ${uLabel} ও Lesson থেকে প্রশ্ন তৈরি হবে` 
                 : isNoneSelected
-                ? "কোনোটি নির্বাচিত নয়"
-                : `${toBnDigits(effectiveChapterIds.length)}টি ${uLabel}-এর ${toBnDigits(effectiveLessonIds.length)}টি ${subUnitLabel} নির্বাচিত`}
+                ? `কোনোটি নির্বাচিত নয়`
+                : `${effectiveChapterIds.length}টি ${uLabel}-এর ${effectiveLessonIds.length}টি Lesson নির্বাচিত`}
             </span>
             <Button
-              variant="primary"
+              variant="ink"
               size="sm"
               onClick={() => setIsOpen(false)}
             >

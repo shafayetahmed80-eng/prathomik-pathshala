@@ -6,13 +6,13 @@ import SiteFooter from "@/components/SiteFooter";
 
 export default function ExamsPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--background)] text-[var(--pp-text)] w-full overflow-x-clip">
+    <div className="min-h-screen flex flex-col bg-gradient-to-b from-sky-50 via-white to-emerald-50/30 text-slate-900 w-full overflow-x-clip">
       <SiteHeader
-        pageTitle="প্রশ্নপত্র ও ওয়ার্কশিট স্টুডিও"
-        pageSubtitle="এনসিটিবি ২০২৬ শিক্ষাক্রম অনুযায়ী প্রশ্নপত্র তৈরি ও প্রিন্ট"
+        pageTitle="স্মার্ট প্রশ্নপত্র ও ওয়ার্কশিট মেকার"
+        pageSubtitle="এনসিটিবি ২০২৬ প্রাথমিক শিক্ষাক্রম অনুযায়ী কাস্টম প্রশ্নপত্র"
       />
 
-      <main className="flex-1 max-w-7xl mx-auto w-full px-3 sm:px-6 lg:px-8 py-5 sm:py-6 print:p-0 print:m-0 print:max-w-none">
+      <main className="flex-1 max-w-7xl mx-auto w-full px-3 sm:px-6 lg:px-8 py-6 sm:py-8 print:p-0 print:m-0 print:max-w-none">
         <ExamWorksheetGenerator />
       </main>
 
