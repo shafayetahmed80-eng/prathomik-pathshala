@@ -85,6 +85,11 @@ const DynamicScienceLabVisualStage = dynamic<DomainVisualStageProps>(
   { loading: () => <VisualStageFallback /> }
 );
 
+const DynamicClass4English2026VisualStage = dynamic<DomainVisualStageProps>(
+  () => import("./Class4English2026VisualStage"),
+  { loading: () => <VisualStageFallback /> }
+);
+
 const DynamicClass5English2026VisualStage = dynamic<DomainVisualStageProps>(
   () => import("./Class5English2026VisualStage"),
   { loading: () => <VisualStageFallback /> }
@@ -105,36 +110,6 @@ const DECK_VISUAL_STAGE_REGISTRY: Record<string, ComponentType<StandardVisualSta
   "save-water": SaveWaterStage,
   "uses-of-water": SaveWaterStage,
   "hill-festival": dynamic<StandardVisualStageProps>(() => import("../HillFestivalVisualStage"), {
-    loading: () => <VisualStageFallback />,
-  }),
-  "mitas-day": dynamic<StandardVisualStageProps>(() => import("../MitasDayVisualStage"), {
-    loading: () => <VisualStageFallback />,
-  }),
-  "sagar-family": dynamic<StandardVisualStageProps>(() => import("../SagarFamilyVisualStage"), {
-    loading: () => <VisualStageFallback />,
-  }),
-  "sagar-week": dynamic<StandardVisualStageProps>(() => import("../SagarsWeekVisualStage"), {
-    loading: () => <VisualStageFallback />,
-  }),
-  "stationery-shop": dynamic<StandardVisualStageProps>(() => import("../StationeryShopVisualStage"), {
-    loading: () => <VisualStageFallback />,
-  }),
-  "traffic-safety": dynamic<StandardVisualStageProps>(() => import("../TrafficSafetyVisualStage"), {
-    loading: () => <VisualStageFallback />,
-  }),
-  "raju-firefighter-c4": dynamic<StandardVisualStageProps>(() => import("../RajuFirefighterVisualStage"), {
-    loading: () => <VisualStageFallback />,
-  }),
-  "sreemangal-tea": dynamic<StandardVisualStageProps>(() => import("../SreemangalTeaVisualStage"), {
-    loading: () => <VisualStageFallback />,
-  }),
-  "reshma-worker": dynamic<StandardVisualStageProps>(() => import("../ReshmaGarmentsWorkerVisualStage"), {
-    loading: () => <VisualStageFallback />,
-  }),
-  "lion-and-mouse": dynamic<StandardVisualStageProps>(() => import("../LionAndMouseVisualStage"), {
-    loading: () => <VisualStageFallback />,
-  }),
-  "clever-crow": dynamic<StandardVisualStageProps>(() => import("../CleverCrowVisualStage"), {
     loading: () => <VisualStageFallback />,
   }),
   "introducing-jerin": dynamic<StandardVisualStageProps>(() => import("../IntroducingJerinVisualStage"), {
@@ -203,6 +178,20 @@ export default function SlideVisualStageHost({
     return (
       <SpecificStage
         slideId={currentSlide.id}
+        playChime={playChime}
+        handleSpeak={handleSpeak}
+        isFullTheater={isFullTheater}
+      />
+    );
+  }
+
+  if (deckId.startsWith("c4-u")) {
+    return (
+      <DynamicClass4English2026VisualStage
+        deckId={deckId}
+        slideId={currentSlide.id}
+        currentSlide={currentSlide}
+        deck={activeDeck}
         playChime={playChime}
         handleSpeak={handleSpeak}
         isFullTheater={isFullTheater}

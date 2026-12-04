@@ -510,124 +510,220 @@ export const SLIDE_DECK_MANIFEST: SlideDeckManifestItem[] = [
     "firstSlideSubtitle": "৬টি ধারাবাহিক ছবি দেখে তৃষ্ণার্ত কাক ও কলসির গল্প তৈরি (পৃষ্ঠা ১০৬–১০৭)"
   },
   {
-    "id": "clever-crow",
+    "id": "c4-u1-introducing-one-another",
     "grade": "Class 4 (৪র্থ শ্রেণি)",
     "subject": "English for Today",
-    "unit": "Unit 12: Fables and Stories",
-    "lesson": "Lesson 2: Story: The Clever Crow",
-    "topic": "The Clever Crow: Water Displacement, Problem Solving & Determination (pp. 68–71)",
+    "unit": "Unit 1: Introducing One Another",
+    "lesson": "Activities 1.1–3.1: Self & Peer Introduction, Time-of-Day Greetings",
+    "topic": "Nasima Begum, Shuvo & Fariha, Greetings by Time of Day (pp. 1–3)",
     "category": "english",
-    "thumbnailEmoji": "🐦‍⬛ 🏺 🪨",
+    "thumbnailEmoji": "👋 🪁 🏫",
     "totalSlides": 8,
-    "firstSlideSubtitle": "বুদ্ধিমান কাকের বিজ্ঞানসম্মত কৌশল ও সমস্যা সমাধান (Orientation & Science Fable)"
+    "firstSlideSubtitle": "চতুর্থ শ্রেণির প্রথম দিনে শিক্ষক ও সহপাঠীদের সাথে শুভেচ্ছা বিনিময় ও পরিচিতি (পৃষ্ঠা ১)"
   },
   {
-    "id": "lion-and-mouse",
+    "id": "c4-u2-have-a-great-day",
     "grade": "Class 4 (৪র্থ শ্রেণি)",
     "subject": "English for Today",
-    "unit": "Unit 12: Fables and Stories",
-    "lesson": "Lesson 1: Story: The Lion and the Mouse",
-    "topic": "The Lion and the Mouse: Kindness, Gratitude & Lifelong Friendship (pp. 64–67)",
+    "unit": "Unit 2: Have a Great Day",
+    "lesson": "Activities 1.1–3.1: Good Morning Song & Polite Closing Wishes",
+    "topic": "Good Morning Song, Warm Replies & Closing Expressions (pp. 4–5)",
     "category": "english",
-    "thumbnailEmoji": "🦁 🐭 🌿",
-    "totalSlides": 8,
-    "firstSlideSubtitle": "সিংহ ও ইঁদুরের বিখ্যাত শিক্ষণীয় উপকথা (Orientation & Storytelling)"
+    "thumbnailEmoji": "☀️ 🎶 🌟",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "আনন্দময় গানের মাধ্যমে সকালের শুভেচ্ছা ও বিদায়ের শুভকামনা (পৃষ্ঠা ৪)"
   },
   {
-    "id": "reshma-worker",
+    "id": "c4-u3-my-school-assembly",
     "grade": "Class 4 (৪র্থ শ্রেণি)",
     "subject": "English for Today",
-    "unit": "Unit 11: Working People (Reshma the Garments Worker)",
-    "lesson": "Lesson 1: Reshma's Story",
-    "topic": "Reshma: The Garments Worker, Family Support & Dignity of Labor (pp. 58–61)",
+    "unit": "Unit 3: My School Assembly",
+    "lesson": "Activities 1.1–3.1: Razib's Daily Assembly & Prepositions (at, in)",
+    "topic": "Azimia Govt. Primary School, 4 Assembly Activities, Prepositions 'at' & 'in' (pp. 6–8)",
     "category": "english",
-    "thumbnailEmoji": "👩‍🏭 🧵 👕",
+    "thumbnailEmoji": "🇧🇩 🏫 🫡",
     "totalSlides": 8,
-    "firstSlideSubtitle": "কঠোর পরিশ্রমী রেশমা ও তার অনুপ্রেরণামূলক জীবনের গল্প (Orientation & Pre-reading)"
+    "firstSlideSubtitle": "প্রতিদিনের প্রাত্যহিক সমাবেশ (Assembly)-এর গুরুত্ব ও শৃঙ্খলাবোধ (পৃষ্ঠা ৬)"
   },
   {
-    "id": "sreemangal-tea",
+    "id": "c4-u4-enjoying-annual-sports",
     "grade": "Class 4 (৪র্থ শ্রেণি)",
     "subject": "English for Today",
-    "unit": "Unit 10: Sreemangal - The Land of Tea",
-    "lesson": "Lesson 1: Sreemangal - The Land of Tea",
-    "topic": "Sreemangal: The Tea Capital of Bangladesh, Lawachara Rainforest & Tea Culture (pp. 52–55)",
+    "unit": "Unit 4: Enjoying Annual Sports",
+    "lesson": "Activities 1.1–3.1: Rahat & Ripa Dialogue, Short Forms of Verbs",
+    "topic": "Annual Sports Events, Contractions (I'm, What's, How're, How's) & Wishes (pp. 9–11)",
     "category": "english",
-    "thumbnailEmoji": "🍃 ☕ 🐒",
+    "thumbnailEmoji": "🏃‍♂️ 🏅 🪢",
     "totalSlides": 8,
-    "firstSlideSubtitle": "বাংলাদেশের চায়ের রাজধানী শ্রীমঙ্গলে স্বাগতম (Orientation & Geography)"
+    "firstSlideSubtitle": "বার্ষিক ক্রীড়া প্রতিযোগিতার আনন্দ ও খেলার ইভেন্টসমূহ (পৃষ্ঠা ৯)"
   },
   {
-    "id": "raju-firefighter-c4",
+    "id": "c4-u5-the-little-doctor",
     "grade": "Class 4 (৪র্থ শ্রেণি)",
     "subject": "English for Today",
-    "unit": "Unit 8: A Fire and a Firefighter (Raju)",
-    "lesson": "Lesson 2: Raju the Firefighter",
-    "topic": "Raju the Firefighter: Bravery, Volunteering & Fire Safety (pp. 42–45)",
+    "unit": "Unit 5: The Little Doctor",
+    "lesson": "Activities 1.1–3.2: Aliya's Duties, Oral Saline Recipe, Articles & Can/Could",
+    "topic": "Aliya the Little Doctor, Making Oral Saline, Articles (a/an/the) & Polite Requests (pp. 12–17)",
     "category": "english",
-    "thumbnailEmoji": "👨‍🚒 🚒 🔥",
+    "thumbnailEmoji": "🩺 💧 🧂",
     "totalSlides": 8,
-    "firstSlideSubtitle": "সাহসী রাজু ও ফায়ার সার্ভিস কর্মীদের গল্প (Orientation & Pre-reading)"
+    "firstSlideSubtitle": "বিদ্যালয়ের খুদে ডাক্তার দলের দায়িত্ব ও প্রাথমিক স্বাস্থ্যসেবা (পৃষ্ঠা ১২)"
   },
   {
-    "id": "traffic-safety",
+    "id": "c4-u6-sounds-and-numbers",
     "grade": "Class 4 (৪র্থ শ্রেণি)",
     "subject": "English for Today",
-    "unit": "Unit 7: Traffic Rules and Safety",
-    "lesson": "Lesson 1: Traffic lights & signals",
-    "topic": "Traffic Lights, Pedestrian Safety & Road Rules (pp. 36–39)",
+    "unit": "Unit 6: Sounds and Numbers",
+    "lesson": "Activities 1.1–5.9: Two-Syllable Stress, Riad's Story & Numbers 101–1000 / Ordinals",
+    "topic": "First-Syllable Stress, Riad the Jute Factory Worker, Cardinals 101–1000 & Ordinals 11th–30th (pp. 18–21)",
     "category": "english",
-    "thumbnailEmoji": "🚦 🛑 🚸",
+    "thumbnailEmoji": "🔊 💯 🏆",
     "totalSlides": 8,
-    "firstSlideSubtitle": "শহরের ট্রাফিক বাতি ও সড়ক নিরাপত্তার প্রাথমিক ধারণা (Orientation)"
+    "firstSlideSubtitle": "দুই সিলেবলের শব্দে ঝোঁক (Stress) এবং বড় ও ক্রমবাচক সংখ্যা (পৃষ্ঠা ১৮)"
   },
   {
-    "id": "mitas-day",
+    "id": "c4-u7-telling-the-time",
     "grade": "Class 4 (৪র্থ শ্রেণি)",
     "subject": "English for Today",
-    "unit": "Unit 2: From Morning Till Night (Mita's Day)",
-    "lesson": "Lesson 1: Mita's Day (A, B, C)",
-    "topic": "Mita's Daily Routine, Clock Times & Healthy Habits (pp. 6–9)",
+    "unit": "Unit 7: Telling the Time",
+    "lesson": "Activities 1.1–4.3: Mitu & Jerin Dialogue, a.m./p.m., Analog & Digital Clocks",
+    "topic": "Bangla & Art Classes, Friday Cleanliness Campaign, a.m. vs p.m., o'clock & half past (pp. 22–26)",
     "category": "english",
-    "thumbnailEmoji": "⏰ 🎒 👵",
+    "thumbnailEmoji": "🕰️ ⏰ 📅",
     "totalSlides": 8,
-    "firstSlideSubtitle": "সকাল থেকে রাত: মিতার সুশৃঙ্খল দিনলিপি ও সময়জ্ঞান (Orientation)"
+    "firstSlideSubtitle": "প্রতিদিনের কাজের সঠিক সময় বলা ও দৈনন্দিন রুটিন সাজানো (পৃষ্ঠা ২২)"
   },
   {
-    "id": "sagar-family",
+    "id": "c4-u8-my-family",
     "grade": "Class 4 (৪র্থ শ্রেণি)",
     "subject": "English for Today",
-    "unit": "Unit 3: Family (Sagar and His Family)",
-    "lesson": "Lesson 1: Sagar and His Family (A, B, C)",
-    "topic": "Sagar and His Family, Occupations & Wonderful Garden (pp. 12–15)",
+    "unit": "Unit 8: My Family",
+    "lesson": "Activities 1.1–5.2: Rahat's Family, Nouns, Personal Pronouns & 'Happy Family' Rhyme",
+    "topic": "Rangpur Family Details, 5 Noun Groups, Subject/Object Pronouns & Happy Family Rhyme (pp. 27–33)",
     "category": "english",
-    "thumbnailEmoji": "👨‍👩‍👧‍👦 🪴 🥧",
+    "thumbnailEmoji": "👨‍👩‍👧‍👦 🏡 💛",
     "totalSlides": 8,
-    "firstSlideSubtitle": "সাগরের আন্তরিক পরিবার ও পারস্পরিক সহযোগিতা (Warm-up & Orientation)"
+    "firstSlideSubtitle": "পরিবার ও পরিবারের প্রিয় সদস্যদের সম্পর্ক পরিচিতি (পৃষ্ঠা ২৭–২৮)"
   },
   {
-    "id": "sagar-week",
+    "id": "c4-u9-gardening",
     "grade": "Class 4 (৪র্থ শ্রেণি)",
     "subject": "English for Today",
-    "unit": "Unit 3: Family (Sagar and His Family)",
-    "lesson": "Lesson 2: Sagar's Week",
-    "topic": "Sagar's Weekly Routine, Weekdays vs Weekends & Favourite Subject (pp. 16–18)",
+    "unit": "Unit 9: Gardening",
+    "lesson": "Activities 1.1–4.1: Rina's Garden, Countable/Uncountable Nouns, Opposites & Simple Past",
+    "topic": "Spade, Cow Dung, Nursery, Singular/Plural, Antonyms & Regular/Irregular Past Verbs (pp. 34–40)",
     "category": "english",
-    "thumbnailEmoji": "🗓️ 🤲 🪁",
+    "thumbnailEmoji": "🌱 🍅 🦋",
     "totalSlides": 8,
-    "firstSlideSubtitle": "কাজের দিন ও ছুটির দিনের ভারসাম্যপূর্ণ রুটিন (Warm-up & Orientation)"
+    "firstSlideSubtitle": "বাগান তৈরির উপকরণ চেনা ও পরিবেশ সবুজ রাখার আনন্দ (পৃষ্ঠা ৩৪–৩৫)"
   },
   {
-    "id": "stationery-shop",
+    "id": "c4-u10-letter-to-a-friend",
     "grade": "Class 4 (৪র্থ শ্রেণি)",
     "subject": "English for Today",
-    "unit": "Unit 6: At the Shop and Healthy Food",
-    "lesson": "Lesson 1: At the stationery shop",
-    "topic": "At the Stationery Shop, Buying School Supplies & Currency (pp. 30–33)",
+    "unit": "Unit 10: A Letter to a Friend",
+    "lesson": "Activities 1.1–4.2: Mamun's Letter to Hasib, 8 Parts of an Informal Letter & Envelope",
+    "topic": "44 Aftabnagar Dhaka to Ramgarh Khagrachari, 8 Letter Parts, Reply Writing & Stamp/Envelope (pp. 41–45)",
     "category": "english",
-    "thumbnailEmoji": "🏪 ✏️ 💵",
+    "thumbnailEmoji": "✉️ 📮 🥒",
     "totalSlides": 8,
-    "firstSlideSubtitle": "দোকানে কেনাকাটা, ভদ্র সম্ভাষণ ও হিসাবনিকাশ (Orientation)"
+    "firstSlideSubtitle": "চিঠি যোগাযোগের মাধ্যম ও ব্যক্তিগত পত্র লেখার আনন্দ (পৃষ্ঠা ৪১)"
+  },
+  {
+    "id": "c4-u11-a-holiday-trip",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "English for Today",
+    "unit": "Unit 11: A Holiday Trip",
+    "lesson": "Activities 1.1–4.2: Tarek's Gazipur Safari Park Letter, Present Perfect & Trip Plan Organiser",
+    "topic": "Bangladeshi Tourist Spots, Safari Park Visit, Present Perfect (have/has + V3) & Visit Plan (pp. 46–50)",
+    "category": "english",
+    "thumbnailEmoji": "🦁 🐘 🚐",
+    "totalSlides": 8,
+    "firstSlideSubtitle": "বাংলাদেশের ঐতিহাসিক ও দর্শনীয় স্থানসমূহ ভ্রমণের আনন্দ (পৃষ্ঠা ৪৬)"
+  },
+  {
+    "id": "c4-u12-making-friends",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "English for Today",
+    "unit": "Unit 12: Making Friends",
+    "lesson": "Activities 1.1–4.1: Welcoming Biplob, Anika & Nipa Dialogue, 7 Expression Categories",
+    "topic": "Playground Friendship (Rubel, Rajib & Biplob), Football Invite (Anika & Nipa) & Useful Phrases (pp. 51–56)",
+    "category": "english",
+    "thumbnailEmoji": "🤝 ⚽ 😊",
+    "totalSlides": 8,
+    "firstSlideSubtitle": "নতুন বন্ধুকে আপন করে নেওয়া এবং একজন ভালো বন্ধুর গুণাবলি (পৃষ্ঠা ৫১)"
+  },
+  {
+    "id": "c4-u13-planning-book-fair",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "English for Today",
+    "unit": "Unit 13: Planning to Visit the Book Fair",
+    "lesson": "Activities 1.1–5.3: Joseph, Rajib, Taposi & Biplob's Plan, Sequence Words & Forms",
+    "topic": "Book Fair Plan, Sequence Words (First, Next, Then, After that, Finally) & Club Forms (pp. 57–63)",
+    "category": "english",
+    "thumbnailEmoji": "📚 🎪 📋",
+    "totalSlides": 8,
+    "firstSlideSubtitle": "বইমেলায় যাওয়ার পূর্বপরিকল্পনা ও ধাপ সাজানোর দক্ষতা (পৃষ্ঠা ৫৭)"
+  },
+  {
+    "id": "c4-u14-tears-of-the-earth",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "English for Today",
+    "unit": "Unit 14: Poem: Tears of the Earth",
+    "lesson": "Activities 1.1–4.3: Verbatim 12-Line Poem by Abdullah Al-Mamun, Rhyming Words & Earth Heroes",
+    "topic": "Tears of the Earth Poem, Nature & Pollution Imagery, Rhyming Pairs & Happy/Sad Earth Poster (pp. 64–66)",
+    "category": "english",
+    "thumbnailEmoji": "🌍 💧 🌱",
+    "totalSlides": 8,
+    "firstSlideSubtitle": "প্রকৃতি ও পরিবেশ পর্যবেক্ষণ এবং পৃথিবীর কান্নার কারণ অনুসন্ধান (পৃষ্ঠা ৬৪)"
+  },
+  {
+    "id": "c4-u15-environment-pollution",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "English for Today",
+    "unit": "Unit 15: Environment Pollution",
+    "lesson": "Activities 1.1–4.2: Nusair & Samin Along Buriganga, 4 Pollutions & Present Continuous",
+    "topic": "Armanitola Govt. Primary School, Water/Air/Sound/Soil Pollution & Present Continuous (pp. 67–70)",
+    "category": "english",
+    "thumbnailEmoji": "🏭 🌊 📢",
+    "totalSlides": 8,
+    "firstSlideSubtitle": "ছবির মাধ্যমে পানি, বায়ু, শব্দ ও মাটি দূষণ চেনা (পৃষ্ঠা ৬৭)"
+  },
+  {
+    "id": "c4-u16-talking-nepalese-boy",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "English for Today",
+    "unit": "Unit 16: Talking with a Nepalese Boy",
+    "lesson": "Activities 1.1–4.2: Zarin & Biraj Thapa Dialogue, Adjectives & Yes/No + Wh-Questions",
+    "topic": "Nepal (1,310 Mountains, Mt. Everest, Kathmandu, Dashain Festival), Adjectives & Question Formation (pp. 71–76)",
+    "category": "english",
+    "thumbnailEmoji": "🇳🇵 🏔️ 🗣️",
+    "totalSlides": 8,
+    "firstSlideSubtitle": "প্রতিবেশী দেশ নেপাল ভ্রমণ ও হিমালয়ের মানুষের সাথে পরিচয় (পৃষ্ঠা ৭১)"
+  },
+  {
+    "id": "c4-u17-land-of-mountains",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "English for Today",
+    "unit": "Unit 17: The Land of Mountains",
+    "lesson": "Activities 1.1–4.2: Nepal Wonders, Hillary & Tenzing (1953), Capitalisation & Bangladesh Spots",
+    "topic": "Everest/Annapurna/Manaslu/Daulagiri, Phewa Lake Pokhara, Chitwan, Capitalisation & Ahsan Manzil/Cox's Bazar (pp. 77–81)",
+    "category": "english",
+    "thumbnailEmoji": "⛰️ 🚤 🐅",
+    "totalSlides": 8,
+    "firstSlideSubtitle": "পর্বতের দেশ নেপালের প্রাকৃতিক বৈচিত্র্য — পর্বত, হ্রদ ও অভয়ারণ্য (পৃষ্ঠা ৭৭)"
+  },
+  {
+    "id": "c4-u18-caring-for-others",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "English for Today",
+    "unit": "Unit 18: Caring for Others",
+    "lesson": "Activities 1.1–4.1: Abid & Neelima, Story 'Kindness Shines' & Past Continuous Tense",
+    "topic": "Helping Needy People, Silver/Gold/Diamond Jar Story & Past Continuous (was/were + Verb-ing) (pp. 82–91)",
+    "category": "english",
+    "thumbnailEmoji": "💎 🏺 ❤️",
+    "totalSlides": 8,
+    "firstSlideSubtitle": "মানবতার দেয়াল ও অভাবী মানুষের পাশে দাঁড়ানোর সহানুভূতি (পৃষ্ঠা ৮২–৮৪)"
   },
   {
     "id": "sabiha-family",
@@ -832,15 +928,25 @@ export const LEGACY_SLIDE_DECK_REDIRECTS: Record<string, string> = {
   "saikats-family": "c5-u13-quality-time-together",
   "food-pyramid": "c5-u12-eating-healthy",
   "doctors-advice": "c5-u12-eating-healthy",
-  "raju-occupations-c5": "raju-firefighter-c4",
+  "raju-occupations-c5": "c4-u5-the-little-doctor",
   "kishoreganj-district": "c5-u4-my-home-district",
   "saint-martins-island": "c5-u7-the-sundarbans",
   "hare-and-tortoise": "c5-u19-the-wind-and-the-sun",
   "liberation-war-museum": "c5-u8-field-trip-to-remember",
   "maria-life-is-beautiful": "c5-u14-the-champion-girl",
+  "mitas-day": "c4-u7-telling-the-time",
+  "sagar-family": "c4-u8-my-family",
+  "sagar-week": "c4-u7-telling-the-time",
+  "stationery-shop": "c4-u13-planning-book-fair",
+  "traffic-safety": "c4-u15-environment-pollution",
+  "raju-firefighter-c4": "c4-u5-the-little-doctor",
+  "sreemangal-tea": "c4-u11-a-holiday-trip",
+  "reshma-worker": "c4-u6-sounds-and-numbers",
+  "lion-and-mouse": "c4-u18-caring-for-others",
+  "clever-crow": "c4-u18-caring-for-others",
 };
 
-type DeckChunkGroup = "early" | "bm35" | "sci35" | "c3u1" | "c3u7" | "c3a" | "c3b" | "c4" | "c5u1_10" | "c5u6_10" | "c5u11_15" | "c5u16_20";
+type DeckChunkGroup = "early" | "bm35" | "sci35" | "c3u1" | "c3u7" | "c3a" | "c3b" | "c4u1_6" | "c4u7_12" | "c4u13_18" | "c5u1_10" | "c5u6_10" | "c5u11_15" | "c5u16_20";
 
 const DECK_TO_CHUNK: Record<string, DeckChunkGroup> = {
   "pp-bangla-swarabarna": "early",
@@ -885,16 +991,24 @@ const DECK_TO_CHUNK: Record<string, DeckChunkGroup> = {
   "c5-u18-nakshi-kantha": "c5u16_20",
   "c5-u19-the-wind-and-the-sun": "c5u16_20",
   "c5-u20-writing-a-story": "c5u16_20",
-  "clever-crow": "c4",
-  "lion-and-mouse": "c4",
-  "reshma-worker": "c4",
-  "sreemangal-tea": "c4",
-  "raju-firefighter-c4": "c4",
-  "traffic-safety": "c4",
-  "mitas-day": "c4",
-  "sagar-family": "c4",
-  "sagar-week": "c4",
-  "stationery-shop": "c4",
+  "c4-u1-introducing-one-another": "c4u1_6",
+  "c4-u2-have-a-great-day": "c4u1_6",
+  "c4-u3-my-school-assembly": "c4u1_6",
+  "c4-u4-enjoying-annual-sports": "c4u1_6",
+  "c4-u5-the-little-doctor": "c4u1_6",
+  "c4-u6-sounds-and-numbers": "c4u1_6",
+  "c4-u7-telling-the-time": "c4u7_12",
+  "c4-u8-my-family": "c4u7_12",
+  "c4-u9-gardening": "c4u7_12",
+  "c4-u10-letter-to-a-friend": "c4u7_12",
+  "c4-u11-a-holiday-trip": "c4u7_12",
+  "c4-u12-making-friends": "c4u7_12",
+  "c4-u13-planning-book-fair": "c4u13_18",
+  "c4-u14-tears-of-the-earth": "c4u13_18",
+  "c4-u15-environment-pollution": "c4u13_18",
+  "c4-u16-talking-nepalese-boy": "c4u13_18",
+  "c4-u17-land-of-mountains": "c4u13_18",
+  "c4-u18-caring-for-others": "c4u13_18",
   "sabiha-family": "c3a",
   "sunil-rahat-friends": "c3b",
   "school-library-card": "c3b",
@@ -946,8 +1060,14 @@ function fetchChunkGroup(group: DeckChunkGroup): Promise<Record<string, SlideDec
     case "c3b":
       loaderPromise = import("./slidesClass3PartB").then((m) => m.CLASS3_PART_B_DECKS);
       break;
-    case "c4":
-      loaderPromise = import("./slidesClass4").then((m) => m.CLASS4_DECKS);
+    case "c4u1_6":
+      loaderPromise = import("./slidesClass4Unit1to6").then((m) => m.CLASS4_UNIT1_TO_6_DECKS);
+      break;
+    case "c4u7_12":
+      loaderPromise = import("./slidesClass4Unit7to12").then((m) => m.CLASS4_UNIT7_TO_12_DECKS);
+      break;
+    case "c4u13_18":
+      loaderPromise = import("./slidesClass4Unit13to18").then((m) => m.CLASS4_UNIT13_TO_18_DECKS);
       break;
     case "c5u1_10":
       loaderPromise = import("./slidesClass5Unit1to10").then((m) => m.CLASS5_UNIT1_TO_10_DECKS);
