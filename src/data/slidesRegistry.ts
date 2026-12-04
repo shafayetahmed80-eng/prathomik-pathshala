@@ -258,16 +258,124 @@ export const SLIDE_DECK_MANIFEST: SlideDeckManifestItem[] = [
     "firstSlideSubtitle": "বই, চেয়ার, পানি ও বাতাস — সবই পদার্থ দিয়ে তৈরি"
   },
   {
-    "id": "c5-math-common-fractions",
+    "id": "c5-math-ch1-multiplication-division",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "প্রাথমিক গণিত",
+    "unit": "অধ্যায় ১: গুণ ও ভাগ (পৃষ্ঠা ১–১৬)",
+    "lesson": "অধ্যায় ১: গুণ ও ভাগ — সহজ পদ্ধতি ও চার প্রক্রিয়া",
+    "topic": "তিন-চার অঙ্কের গুণ-ভাগ, সহজ পদ্ধতি (৯৯৯, ১০০১, ১০০) ও চার প্রক্রিয়ার ডাকের অঙ্ক (পৃষ্ঠা ১–১৬)",
+    "category": "math",
+    "thumbnailEmoji": "✖️ ➗ 💰",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "বড় গুণ দ্রুত ও নির্ভুলভাবে করার বণ্টন কৌশল (পৃষ্ঠা ১–৬)"
+  },
+  {
+    "id": "c5-math-ch2-mathematical-sentences",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "প্রাথমিক গণিত",
+    "unit": "অধ্যায় ২: গাণিতিক বাক্য (পৃষ্ঠা ১৭–৩০)",
+    "lesson": "অধ্যায় ২: গাণিতিক বাক্য — বন্ধনী, খোলা বাক্য ও ঐকিক নিয়ম",
+    "topic": "প্রথম-দ্বিতীয়-তৃতীয় বন্ধনী () {} [], অক্ষর প্রতীক (ক, খ) এবং ঐকিক নিয়মের সমস্যা (পৃষ্ঠা ১৭–৩০)",
+    "category": "math",
+    "thumbnailEmoji": "🧮 🔤 ⚖️",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "ক, খ ইত্যাদি অক্ষর প্রতীক ব্যবহার করে অজানা সংখ্যা নির্ণয় (পৃষ্ঠা ১৭–২১)"
+  },
+  {
+    "id": "c5-math-ch3-multiples-factors",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "প্রাথমিক গণিত",
+    "unit": "অধ্যায় ৩: গুণিতক ও গুণনীয়ক (পৃষ্ঠা ৩১–৪৮)",
+    "lesson": "অধ্যায় ৩: গুণিতক ও গুণনীয়ক — মৌলিক উৎপাদক, ল.সা.গু. ও গ.সা.গু.",
+    "topic": "সহমৌলিক সংখ্যা, ৩ ও ৪ দ্বারা বিভাজ্যতা, ইউক্লিডীয়/মৌলিক উৎপাদক ল.সা.গু.–গ.সা.গু. ও প্রয়োগ (পৃষ্ঠা ৩১–৪৮)",
+    "category": "math",
+    "thumbnailEmoji": "🌿 🔗 🏆",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "গুণিতক-গুণনীয়ক সম্পর্ক ও দ্রুত বিভাজ্যতা পরীক্ষা (পৃষ্ঠা ৩১–৩৭)"
+  },
+  {
+    "id": "c5-math-ch4-common-fractions",
     "grade": "Class 5 (৫ম শ্রেণি)",
     "subject": "প্রাথমিক গণিত",
     "unit": "অধ্যায় ৪: সাধারণ ভগ্নাংশ (পৃষ্ঠা ৪৯–৬২)",
-    "lesson": "পাঠ ১: প্রকৃত, অপ্রকৃত ও মিশ্র ভগ্নাংশ এবং সমহর যোগ",
-    "topic": "এনসিটিবি ৫ম শ্রেণি প্রাথমিক গণিত — লব-হর, ভগ্নাংশের প্রকারভেদ ও যোগ-বিয়োগ",
+    "lesson": "অধ্যায় ৪: সাধারণ ভগ্নাংশ — যোগ-বিয়োগ, গুণ-ভাগ ও বিপরীত ভগ্নাংশ",
+    "topic": "মিশ্র-অপ্রকৃত রূপান্তর, সমহর যোগ-বিয়োগ, বিপরীত ভগ্নাংশ, ভগ্নাংশের গুণ-ভাগ এবং হাবিব-সবুজের সমস্যা (পৃষ্ঠা ৪৯–৬২)",
     "category": "math",
-    "thumbnailEmoji": "🍕",
-    "totalSlides": 8,
-    "firstSlideSubtitle": "একটি রুটি বা পিৎজা সমান ভাগে ভাগ করলে প্রতিটি অংশ কত?"
+    "thumbnailEmoji": "🍰 ✖️ ➗",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "প্রকৃত, অপ্রকৃত, মিশ্র ও ১-এর সমান ভগ্নাংশ (পৃষ্ঠা ৪৯–৫৩)"
+  },
+  {
+    "id": "c5-math-ch5-decimal-fractions",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "প্রাথমিক গণিত",
+    "unit": "অধ্যায় ৫: দশমিক ভগ্নাংশ (পৃষ্ঠা ৬৩–৯০)",
+    "lesson": "অধ্যায় ৫: দশমিক ভগ্নাংশ — দশমিকের গুণ-ভাগ, ১০/১০০ ও ক্ষেত্রফল",
+    "topic": "দশমাংশ-শতাংশ-সহস্রাংশ, ১০/০.১ দ্বারা গুণ-ভাগ, দশমিক রূপান্তর এবং আয়ত-গতি সমস্যার সমাধান (পৃষ্ঠা ৬৩–৯০)",
+    "category": "math",
+    "thumbnailEmoji": "🔘 🚗 ⚡",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "কতটি ০.১, ০.০১ ও ০.০০১ দিয়ে দশমিক সংখ্যা গঠিত হয় (পৃষ্ঠা ৬৩–৭০)"
+  },
+  {
+    "id": "c5-math-ch6-percentage",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "প্রাথমিক গণিত",
+    "unit": "অধ্যায় ৬: শতকরা (পৃষ্ঠা ৯১–১০৪)",
+    "lesson": "অধ্যায় ৬: শতকরা — লাভ-ক্ষতি, ছাড় ও সরল মুনাফা হিসাব",
+    "topic": "শতকরা ও ভগ্নাংশ-দশমিক সম্পর্ক, তুলনা, শতকরা লাভ-ক্ষতি-ছাড় এবং ব্যাংক সরল মুনাফা (পৃষ্ঠা ৯১–১০৪)",
+    "category": "math",
+    "thumbnailEmoji": "💯 💰 📈",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "প্রতি ১০০ ভাগের অংশ এবং ভগ্নাংশ-দশমিক-শতকরার সেতু (পৃষ্ঠা ৯১–৯৫)"
+  },
+  {
+    "id": "c5-math-ch7-average",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "প্রাথমিক গণিত",
+    "unit": "অধ্যায় ৭: গড় (পৃষ্ঠা ১০৫–১১৪)",
+    "lesson": "অধ্যায় ৭: গড় — রাশির সমষ্টি, ইনিংস, বয়স ও তুলনা",
+    "topic": "গড় ও সমষ্টির সূত্র, বাদ দেওয়া ও নতুন যোগ করা সংখ্যা, ক্রিকেট ইনিংস এবং বয়স-উচ্চতা সমস্যা (পৃষ্ঠা ১০৫–১১৪)",
+    "category": "math",
+    "thumbnailEmoji": "⚖️ 📊 🏏",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "উঁচু-নিচু সংখ্যাগুলোকে সমান ভাগে বণ্টন করে মধ্যমান পাওয়া (পৃষ্ঠা ১০৫–১০৮)"
+  },
+  {
+    "id": "c5-math-ch8-measurement",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "প্রাথমিক গণিত",
+    "unit": "অধ্যায় ৮: পরিমাপ (পৃষ্ঠা ১১৫–১৪৮)",
+    "lesson": "অধ্যায় ৮: পরিমাপ — ক্ষেত্রফল (ত্রিভুজ-সামান্তরিক), এয়র-হেক্টর ও সময়",
+    "topic": "ডেকা-হেক্টো-কিলো একক, এয়র-হেক্টর-ঘনমিটার, ত্রিভুজ ও সামান্তরিকের ক্ষেত্রফল, ২৪-ঘণ্টা সময় ও অধিবর্ষ (পৃষ্ঠা ১১৫–১৪৮)",
+    "category": "math",
+    "thumbnailEmoji": "📐 ⏳ 📅",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "ডেকামিটার-ডেকাগ্রাম-মেট্রিক টন ও ১ ঘনমিটার = ১০০০ লিটার (পৃষ্ঠা ১১৫–১২৫)"
+  },
+  {
+    "id": "c5-math-ch9-geometry",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "প্রাথমিক গণিত",
+    "unit": "অধ্যায় ৯: জ্যামিতি (পৃষ্ঠা ১৪৯–১৭০)",
+    "lesson": "অধ্যায় ৯: জ্যামিতি — সামান্তরিক, রম্বস, ট্রাপিজিয়াম ও বৃত্ত",
+    "topic": "চতুর্ভুজের শ্রেণিবিভাগ, কর্ণের ধর্ম, বৃত্তের ব্যাস-ব্যাসার্ধ-বৃহত্তম জ্যা এবং ঘনবস্তুর ৩D-দৃশ্য (পৃষ্ঠা ১৪৯–১৭০)",
+    "category": "math",
+    "thumbnailEmoji": "💠 ⭕ 🧊",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "বাহু ও কোণের বৈশিষ্ট্য অনুযায়ী চতুর্ভুজের শ্রেণিবিভাগ (পৃষ্ঠা ১৪৯–১৫৮)"
+  },
+  {
+    "id": "c5-math-ch10-data-arrangement",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "প্রাথমিক গণিত",
+    "unit": "অধ্যায় ১০: উপাত্ত বিন্যস্তকরণ (পৃষ্ঠা ১৭১–১৮০)",
+    "lesson": "অধ্যায় ১০: উপাত্ত বিন্যস্তকরণ — শ্রেণিব্যবধান, আয়তলেখ ও পাই চার্ট",
+    "topic": "অবিন্যস্ত-বিন্যস্ত উপাত্ত, শ্রেণি ব্যবধান সারণি, আয়তলেখ, রেখাচিত্র ও শতকরা পাই চার্ট (পৃষ্ঠা ১৭১–১৮০)",
+    "category": "math",
+    "thumbnailEmoji": "📊 🥧 📈",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "১০ শ্রেণি ব্যবধানে (১০–১৯, ২০–২৯...) ট্যালি ও গণসংখ্যা বিন্যাস (পৃষ্ঠা ১৭১–১৭৪)"
   },
   {
     "id": "c5-science-environment-water-cycle",
@@ -1076,9 +1184,10 @@ export const LEGACY_SLIDE_DECK_REDIRECTS: Record<string, string> = {
   "reshma-worker": "c4-u6-sounds-and-numbers",
   "lion-and-mouse": "c4-u18-caring-for-others",
   "clever-crow": "c4-u18-caring-for-others",
+  "c5-math-common-fractions": "c5-math-ch4-common-fractions",
 };
 
-type DeckChunkGroup = "early" | "bm35" | "sci35" | "c3u1" | "c3u7" | "c3a" | "c3b" | "c4m1_6" | "c4m7_11" | "c4u1_6" | "c4u7_12" | "c4u13_18" | "c5u1_10" | "c5u6_10" | "c5u11_15" | "c5u16_20";
+type DeckChunkGroup = "early" | "bm35" | "sci35" | "c3u1" | "c3u7" | "c3a" | "c3b" | "c4m1_6" | "c4m7_11" | "c5m1_5" | "c5m6_10" | "c4u1_6" | "c4u7_12" | "c4u13_18" | "c5u1_10" | "c5u6_10" | "c5u11_15" | "c5u16_20";
 
 const DECK_TO_CHUNK: Record<string, DeckChunkGroup> = {
   "pp-bangla-swarabarna": "early",
@@ -1102,7 +1211,16 @@ const DECK_TO_CHUNK: Record<string, DeckChunkGroup> = {
   "c4-math-ch10-geometry": "c4m7_11",
   "c4-math-ch11-data-collection": "c4m7_11",
   "c4-science-states-of-matter": "sci35",
-  "c5-math-common-fractions": "bm35",
+  "c5-math-ch1-multiplication-division": "c5m1_5",
+  "c5-math-ch2-mathematical-sentences": "c5m1_5",
+  "c5-math-ch3-multiples-factors": "c5m1_5",
+  "c5-math-ch4-common-fractions": "c5m1_5",
+  "c5-math-ch5-decimal-fractions": "c5m1_5",
+  "c5-math-ch6-percentage": "c5m6_10",
+  "c5-math-ch7-average": "c5m6_10",
+  "c5-math-ch8-measurement": "c5m6_10",
+  "c5-math-ch9-geometry": "c5m6_10",
+  "c5-math-ch10-data-arrangement": "c5m6_10",
   "c5-science-environment-water-cycle": "sci35",
   "hello-greetings": "c3u1",
   "talking-about-myself": "c3u1",
@@ -1208,6 +1326,12 @@ function fetchChunkGroup(group: DeckChunkGroup): Promise<Record<string, SlideDec
       break;
     case "c4m7_11":
       loaderPromise = import("./slidesClass4MathCh7to11").then((m) => m.CLASS4_MATH_CH7_TO_11_DECKS);
+      break;
+    case "c5m1_5":
+      loaderPromise = import("./slidesClass5MathCh1to5").then((m) => m.CLASS5_MATH_CH1_TO_5_DECKS);
+      break;
+    case "c5m6_10":
+      loaderPromise = import("./slidesClass5MathCh6to10").then((m) => m.CLASS5_MATH_CH6_TO_10_DECKS);
       break;
     case "c4u1_6":
       loaderPromise = import("./slidesClass4Unit1to6").then((m) => m.CLASS4_UNIT1_TO_6_DECKS);

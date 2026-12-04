@@ -73,6 +73,20 @@ import {
   C4_MATH_CH11_DECK,
 } from "./slidesClass4MathCh7to11";
 import {
+  C5_MATH_CH1_DECK,
+  C5_MATH_CH2_DECK,
+  C5_MATH_CH3_DECK,
+  C5_MATH_CH4_DECK,
+  C5_MATH_CH5_DECK,
+} from "./slidesClass5MathCh1to5";
+import {
+  C5_MATH_CH6_DECK,
+  C5_MATH_CH7_DECK,
+  C5_MATH_CH8_DECK,
+  C5_MATH_CH9_DECK,
+  C5_MATH_CH10_DECK,
+} from "./slidesClass5MathCh6to10";
+import {
   PP_BANGLA_SWARABARNA_DECK,
   PP_MATH_NUMBERS_SHAPES_DECK,
   C1_BANGLA_ATA_GACHE_DECK,
@@ -175,6 +189,16 @@ export {
   C4_MATH_CH9_DECK,
   C4_MATH_CH10_DECK,
   C4_MATH_CH11_DECK,
+  C5_MATH_CH1_DECK,
+  C5_MATH_CH2_DECK,
+  C5_MATH_CH3_DECK,
+  C5_MATH_CH4_DECK,
+  C5_MATH_CH5_DECK,
+  C5_MATH_CH6_DECK,
+  C5_MATH_CH7_DECK,
+  C5_MATH_CH8_DECK,
+  C5_MATH_CH9_DECK,
+  C5_MATH_CH10_DECK,
   C5_U1_AT_THE_LIBRARY_DECK,
   C5_U2_OUR_SCHOOL_GARDEN_DECK,
   C5_U3_BE_QUIET_PLEASE_DECK,
@@ -238,7 +262,17 @@ export const SLIDE_DECKS: Record<string, SlideDeck> = {
   "c4-math-ch9-measurement": C4_MATH_CH9_DECK,
   "c4-math-ch10-geometry": C4_MATH_CH10_DECK,
   "c4-math-ch11-data-collection": C4_MATH_CH11_DECK,
-  "c5-math-common-fractions": C5_MATH_COMMON_FRACTIONS_DECK,
+  // --- Class 5 Mathematics (NCTB 2026 All 10 Chapters) ---
+  "c5-math-ch1-multiplication-division": C5_MATH_CH1_DECK,
+  "c5-math-ch2-mathematical-sentences": C5_MATH_CH2_DECK,
+  "c5-math-ch3-multiples-factors": C5_MATH_CH3_DECK,
+  "c5-math-ch4-common-fractions": C5_MATH_CH4_DECK,
+  "c5-math-ch5-decimal-fractions": C5_MATH_CH5_DECK,
+  "c5-math-ch6-percentage": C5_MATH_CH6_DECK,
+  "c5-math-ch7-average": C5_MATH_CH7_DECK,
+  "c5-math-ch8-measurement": C5_MATH_CH8_DECK,
+  "c5-math-ch9-geometry": C5_MATH_CH9_DECK,
+  "c5-math-ch10-data-arrangement": C5_MATH_CH10_DECK,
   "c5-science-environment-water-cycle": C5_SCIENCE_ECOSYSTEM_DECK,
   // --- Class 3 English: Unit 1 (Lessons 1-9) — 100% Verbatim NCTB 2026 ---
   "hello-greetings": HELLO_GREETINGS_SLIDE_DECK,
