@@ -19,23 +19,23 @@
 }
 
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
-  --font-active: 'Anek Bangla', 'Hind Siliguri', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --background: #F7F4EE;
+  --foreground: #1F1B16;
+  --font-active: 'Hind Siliguri', 'Anek Bangla', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-scale: 100%;
 
-  /* Soft-Solid 2.0 Button Design Tokens */
+  /* Primary School Ink & Book-Paper Tokens */
   --pp-brand: #006A4E;
-  --pp-brand-hover: #005C44;
-  --pp-brand-pressed: #004D39;
-  --pp-tint-50: #EEF8F3;
-  --pp-tint-100: #DDF1E7;
-  --pp-tint-200: #CBEADB;
+  --pp-brand-hover: #005841;
+  --pp-brand-pressed: #004734;
+  --pp-tint-50: #EDF6F1;
+  --pp-tint-100: #DCEDE4;
+  --pp-tint-200: #C8E2D5;
   --pp-on-tint: #00563F;
 
-  --pp-ink: #0F172A;
-  --pp-ink-hover: #1E293B;
-  --pp-ink-pressed: #020617;
+  --pp-ink: #1F1B16;
+  --pp-ink-hover: #2E2922;
+  --pp-ink-pressed: #120F0C;
 
   --pp-marigold: #FFB020;
   --pp-marigold-hover: #FFBC3D;
@@ -46,35 +46,36 @@
   --pp-play-green-hover: #08704A;
   --pp-play-green-lip: #065236;
 
-  --pp-danger: #C0362C;
-  --pp-danger-hover: #A92E25;
-  --pp-danger-pressed: #8F241D;
-  --pp-danger-tonal-bg: #FEF2F1;
-  --pp-danger-tonal-hover: #FCE4E2;
-  --pp-danger-tonal-pressed: #F9D1CE;
-  --pp-danger-tonal-text: #A1271F;
+  --pp-danger: #DC2626;
+  --pp-danger-hover: #B91C1C;
+  --pp-danger-pressed: #991B1B;
+  --pp-danger-tonal-bg: #FEF2F2;
+  --pp-danger-tonal-hover: #FEE2E2;
+  --pp-danger-tonal-pressed: #FECACA;
+  --pp-danger-tonal-text: #B91C1C;
 
-  --pp-surface: #FFFFFF;
-  --pp-surface-hover: #F8FAFC;
-  --pp-surface-pressed: #F1F5F9;
-  --pp-border: #D5DCE4;
-  --pp-border-strong: #C3CCD7;
-  --pp-text: #0F172A;
-  --pp-text-ghost: #334155;
-  --pp-muted: #475569;
-  --pp-disabled-bg: #E9EEF3;
-  --pp-disabled-text: #94A3B8;
+  --pp-surface: #FDFBF7;
+  --pp-surface-hover: #F7F4EE;
+  --pp-surface-pressed: #EFE9DF;
+  --pp-border: rgba(31, 27, 22, 0.10);
+  --pp-border-strong: rgba(31, 27, 22, 0.20);
+  --pp-text: #1F1B16;
+  --pp-text-ghost: #433C33;
+  --pp-muted: #5E554A;
+  --pp-subtle: #7B7266;
+  --pp-disabled-bg: #EFE9DF;
+  --pp-disabled-text: #7B7266;
   --pp-focus-ring: #006A4E;
 
-  /* Motion Curves & Durations */
+  /* Single Ease-Out Motion Scale */
   --pp-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --pp-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --pp-ease-thumb: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --pp-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --pp-ease-thumb: cubic-bezier(0.22, 1, 0.36, 1);
   --pp-t-press: 90ms;
   --pp-t-fast: 120ms;
   --pp-t-base: 180ms;
-  --pp-t-release: 220ms;
-  --pp-t-morph: 280ms;
+  --pp-t-release: 180ms;
+  --pp-t-morph: 220ms;
 }
 
 @theme inline {
@@ -202,10 +203,28 @@ html.paper-mode .scroll-fade-edge-r {
   touch-action: manipulation;
 }
 
+/* =====================================================================
+   থিম ১: ডিফল্ট সানলিট পেপার (উষ্ণ বইয়ের পাতার ক্যানভাস ও স্পষ্ট হায়ারলাইন)
+   ===================================================================== */
+html:not(.paper-mode):not(.glass-light-mode):not(.glass-dark-mode) .min-h-screen:not([data-paper-card="true"]) {
+  background-color: #F7F4EE;
+  background-image: none;
+  color: #1F1B16;
+}
+
 /* 📜 ক্লাসিক পেপার মোড (সুপারিশ ক - হাইব্রিড ওয়ার্ম বেইজ ও আইভরি ডিজাইন) */
 html.paper-mode {
   --background: #f8f6f0;
   --foreground: #2f240e;
+  --pp-surface: #f4eee1;
+  --pp-surface-hover: #ece1ce;
+  --pp-surface-pressed: #e5d8c0;
+  --pp-border: #dbd0bc;
+  --pp-border-strong: #c7bca7;
+  --pp-text: #2f240e;
+  --pp-text-ghost: #4a3b22;
+  --pp-muted: #6a5c41;
+  --pp-subtle: #7c6d51;
 }
 
 html.paper-mode body {
@@ -297,45 +316,48 @@ html.paper-mode footer[data-site-footer="true"] .text-slate-400 {
 }
 
 /* =====================================================================
-   🪟 থিম ৩: ফ্রস্টেড স্টুডিও মিস্ট (হালকা গ্লাস থিম)
-   ইমেজের কুল সিলভার-সেইজ কাঁচ (#C6D0CF / #D5E1E4), ওক (#90613B) ও সায়ান (#53A2C9) থেকে অনুপ্রাণিত
+   থিম ৩: স্টুডিও মিস্ট (স্লেট-নিউট্রাল সলিড সারফেস — রেডিয়াল ব্লব ও ব্লারহীন)
    ===================================================================== */
 html.glass-light-mode {
-  --background: #d8e3e5;
-  --foreground: #0f172a;
+  --background: #F4F5F4;
+  --foreground: #171717;
+  --pp-surface: #FFFFFF;
+  --pp-surface-hover: #F7F8F7;
+  --pp-surface-pressed: #ECEEED;
+  --pp-border: rgba(23, 23, 23, 0.09);
+  --pp-border-strong: rgba(23, 23, 23, 0.18);
+  --pp-text: #171717;
+  --pp-text-ghost: #3F3F46;
+  --pp-muted: #525252;
+  --pp-subtle: #737373;
 }
 
 html.glass-light-mode body {
-  background-color: #d8e3e5 !important;
-  background-image:
-    radial-gradient(1000px 440px at 50% -6%, rgba(255, 255, 255, 0.72), transparent 64%),
-    radial-gradient(860px 400px at 12% 32%, rgba(83, 162, 201, 0.14), transparent 60%),
-    radial-gradient(920px 440px at 88% 95%, rgba(198, 152, 92, 0.16), transparent 64%),
-    linear-gradient(155deg, #d7e3e5 0%, #c8d5d6 48%, #e1e8e6 100%) !important;
-  background-attachment: fixed !important;
-  color: #0f172a !important;
+  background-color: #F4F5F4 !important;
+  background-image: none !important;
+  color: #171717 !important;
 }
 
 html.glass-light-mode .min-h-screen:not([data-paper-card="true"]) {
   background: transparent !important;
   background-image: none !important;
-  color: #0f172a !important;
+  color: #171717 !important;
 }
 
 html.glass-light-mode header[data-site-header="true"] {
-  background-color: rgba(235, 242, 244, 0.80) !important;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-color: rgba(144, 97, 59, 0.22) !important;
-  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.78), 0 6px 20px -12px rgba(27, 44, 50, 0.14) !important;
+  background-color: rgba(255, 255, 255, 0.96) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-color: rgba(23, 23, 23, 0.08) !important;
+  box-shadow: none !important;
 }
 
 html.glass-light-mode footer[data-site-footer="true"] {
-  background-color: rgba(218, 229, 232, 0.88) !important;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-color: rgba(144, 97, 59, 0.26) !important;
-  color: #0f172a !important;
+  background-color: #FFFFFF !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-color: rgba(23, 23, 23, 0.08) !important;
+  color: #171717 !important;
 }
 
 html.glass-light-mode .bg-white,
@@ -356,13 +378,13 @@ html.glass-light-mode .bg-\[\#F8FAFC\]\/60,
 html.glass-light-mode .bg-\[\#FFFFFF\],
 html.glass-light-mode [data-paper-card="true"],
 html.glass-light-mode [data-paper-inner="true"] {
-  background-color: rgba(245, 249, 250, 0.84) !important;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 10px 28px -12px rgba(27, 44, 50, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  background-color: #FFFFFF !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
-/* Elevate any card hosting an open floating popover above subsequent sibling backdrop-filter stacking contexts */
+/* Elevate any card hosting an open floating popover above sibling stacking contexts */
 .bg-white:has([data-floating-menu="true"]),
 .bg-slate-50:has([data-floating-menu="true"]),
 [data-paper-card="true"]:has([data-floating-menu="true"]),
@@ -371,27 +393,28 @@ html.glass-light-mode [data-paper-inner="true"] {
   z-index: 30 !important;
 }
 
-/* High-opacity floating dropdowns, popovers & modal dialogs in Light & Dark Glass (zero text bleed-through) */
+/* High-opacity floating dropdowns, popovers & modal dialogs in Light & Dark modes */
 html.glass-light-mode [data-floating-menu="true"],
 html.glass-light-mode .absolute.z-50.bg-white,
 html.glass-light-mode [role="dialog"] > .bg-white {
-  background-color: #f7fbfc !important;
+  background-color: #FFFFFF !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  border-color: rgba(100, 126, 138, 0.42) !important;
-  box-shadow: 0 22px 44px -12px rgba(15, 23, 42, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.98) !important;
+  border-color: rgba(23, 23, 23, 0.12) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08) !important;
 }
 
 html.glass-dark-mode [data-floating-menu="true"],
 html.glass-dark-mode .absolute.z-50.bg-white,
 html.glass-dark-mode [role="dialog"] > .bg-white {
-  background-color: #18282e !important;
+  background-color: #1C1F21 !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  border-color: rgba(198, 208, 207, 0.34) !important;
+  border-color: rgba(237, 237, 237, 0.12) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.36) !important;
 }
 
-/* Neutral borders in Light Glass (leaves active semantic green/amber/crimson borders intact!) */
+/* Neutral borders in Mist mode */
 html.glass-light-mode .border-slate-100,
 html.glass-light-mode .border-slate-200,
 html.glass-light-mode .border-slate-200\/60,
@@ -401,7 +424,7 @@ html.glass-light-mode .border-slate-300,
 html.glass-light-mode .border-\[\#D5DCE4\],
 html.glass-light-mode .border-\[\#E2E8F0\],
 html.glass-light-mode .border-\[\#C3CCD7\] {
-  border-color: rgba(100, 126, 138, 0.28) !important;
+  border-color: rgba(23, 23, 23, 0.09) !important;
 }
 
 html.glass-light-mode .bg-slate-100,
@@ -412,8 +435,8 @@ html.glass-light-mode .bg-slate-200\/60,
 html.glass-light-mode .bg-slate-200\/80,
 html.glass-light-mode .bg-gray-100,
 html.glass-light-mode .bg-\[\#F1F5F9\] {
-  background-color: rgba(203, 217, 221, 0.76) !important;
-  border-color: rgba(100, 126, 138, 0.32) !important;
+  background-color: #ECEFED !important;
+  border-color: rgba(23, 23, 23, 0.09) !important;
 }
 
 /* Soft-Solid 2.0 Tinted Surfaces & Active Highlights in Light Glass (distinct against #f5f9fa glass) */
@@ -480,20 +503,16 @@ html.glass-light-mode [role="radiogroup"] .bg-white {
   border-color: rgba(83, 162, 201, 0.45) !important;
 }
 
-/* Theme Switcher Active Pill Clarity in Light Glass */
+/* Theme Switcher Active Pill Clarity in Mist Mode */
 html.glass-light-mode [data-theme-switcher="true"] {
-  background-color: rgba(255, 255, 255, 0.92) !important;
-  border-color: rgba(100, 126, 138, 0.32) !important;
+  background-color: #FFFFFF !important;
+  border-color: rgba(23, 23, 23, 0.10) !important;
 }
 html.glass-light-mode [data-theme-switcher="true"] [data-theme-option="glass-light"][aria-checked="true"] {
-  background-color: #0369a1 !important;
-  color: #ffffff !important;
-  border-color: #0284c7 !important;
-  box-shadow: 0 2px 6px rgba(3, 105, 161, 0.28) !important;
-}
-
-html.glass-light-mode h1 .bg-clip-text {
-  background-image: linear-gradient(90deg, #0c4a6e 0%, #0e7490 50%, #905a04 100%) !important;
+  background-color: #006A4E !important;
+  color: #FFFFFF !important;
+  border-color: #006A4E !important;
+  box-shadow: none !important;
 }
 
 html.glass-light-mode input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
@@ -577,85 +596,92 @@ html.glass-light-mode #printable-exam-sheet .bg-\[\#FEF2F1\] {
 }
 
 /* =====================================================================
-   🌌 থিম ৪: মিডনাইট ফ্রস্টেড স্টুডিও (ডার্ক গ্লাস থিম)
-   ইমেজের স্লেট-টিল কাঁচ (#1B2C32 / #24363C), সিলভার (#F1F5F9), গোল্ড (#D0B679) ও সায়ান (#63B3ED)
+   থিম ৪: ডার্ক স্টুডিও (সলিড গাঢ় গ্রাফাইট র‍্যাম্প — রেডিয়াল ব্লব ও ব্লারহীন)
    ===================================================================== */
 html.glass-dark-mode {
-  --background: #18272c;
-  --foreground: #f1f5f9;
+  --background: #141415;
+  --foreground: #EDEDED;
+  --pp-surface: #19191B;
+  --pp-surface-hover: #232325;
+  --pp-surface-pressed: #2B2B2E;
+  --pp-border: rgba(237, 237, 237, 0.08);
+  --pp-border-strong: rgba(237, 237, 237, 0.16);
+  --pp-text: #EDEDED;
+  --pp-text-ghost: #A1A1A6;
+  --pp-muted: #A1A1A6;
+  --pp-subtle: #85858B;
+  --pp-tint-50: rgba(16, 185, 129, 0.16);
+  --pp-tint-100: rgba(16, 185, 129, 0.24);
+  --pp-tint-200: rgba(16, 185, 129, 0.30);
+  --pp-on-tint: #6EE7B7;
   color-scheme: dark;
 }
 
 html.glass-dark-mode body {
-  background-color: #18272c !important;
-  background-image:
-    radial-gradient(1100px 440px at 50% -6%, rgba(198, 208, 207, 0.14), transparent 62%),
-    radial-gradient(880px 420px at 14% 36%, rgba(83, 162, 201, 0.15), transparent 60%),
-    radial-gradient(920px 460px at 86% 96%, rgba(198, 152, 92, 0.13), transparent 64%),
-    linear-gradient(155deg, #1b2c32 0%, #23373e 48%, #162328 100%) !important;
-  background-attachment: fixed !important;
-  color: #f1f5f9 !important;
+  background-color: #141415 !important;
+  background-image: none !important;
+  color: #EDEDED !important;
 }
 
 html.glass-dark-mode .min-h-screen {
   background: transparent !important;
   background-image: none !important;
-  color: #f1f5f9 !important;
+  color: #EDEDED !important;
 }
 
 html.glass-dark-mode header[data-site-header="true"] {
-  background-color: rgba(20, 34, 40, 0.94) !important;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-color: rgba(198, 208, 207, 0.24) !important;
-  box-shadow: inset 0 -1px 0 rgba(208, 182, 121, 0.20), 0 8px 24px -12px rgba(0, 0, 0, 0.55) !important;
+  background-color: #0F0F10 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-color: rgba(237, 237, 237, 0.08) !important;
+  box-shadow: none !important;
 }
 
 html.glass-dark-mode header[data-site-header="true"] h1 {
-  color: #f8fafc !important;
+  color: #EDEDED !important;
 }
 
 html.glass-dark-mode header[data-site-header="true"] p {
-  color: #cbd5e1 !important;
+  color: #A1A1A6 !important;
 }
 
 html.glass-dark-mode header[data-site-header="true"] nav a:not(.text-white) {
-  color: #e2e8f0 !important;
+  color: #D4D4D8 !important;
 }
 
 html.glass-dark-mode header[data-site-header="true"] nav a:not(.text-white):hover {
-  color: #ffffff !important;
-  background-color: rgba(49, 77, 87, 0.92) !important;
+  color: #FFFFFF !important;
+  background-color: #232325 !important;
 }
 
 html.glass-dark-mode header[data-site-header="true"] nav a.bg-\[\#0F172A\] {
-  background-color: #0369a1 !important;
-  color: #ffffff !important;
-  box-shadow: 0 2px 8px rgba(3, 105, 161, 0.45) !important;
+  background-color: #006A4E !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
 }
 
 html.glass-dark-mode footer[data-site-footer="true"] {
-  background-color: rgba(19, 32, 38, 0.96) !important;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-color: rgba(198, 152, 92, 0.30) !important;
-  color: #e2e8f0 !important;
+  background-color: #0F0F10 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-color: rgba(237, 237, 237, 0.08) !important;
+  color: #D4D4D8 !important;
 }
 
 html.glass-dark-mode footer[data-site-footer="true"] .text-slate-900 {
-  color: #f8fafc !important;
+  color: #EDEDED !important;
 }
 
 html.glass-dark-mode footer[data-site-footer="true"] .text-slate-600,
 html.glass-dark-mode footer[data-site-footer="true"] .text-slate-500 {
-  color: #cbd5e1 !important;
+  color: #A1A1A6 !important;
 }
 
 html.glass-dark-mode footer[data-site-footer="true"] .text-slate-400 {
-  color: #94a3b8 !important;
+  color: #8E8E93 !important;
 }
 
-/* Primary elevated glass cards & modals */
+/* Primary elevated surfaces */
 html.glass-dark-mode .bg-white,
 html.glass-dark-mode .bg-white\/95,
 html.glass-dark-mode .bg-white\/90,
@@ -674,12 +700,12 @@ html.glass-dark-mode .bg-\[\#F8FAFC\]\/60,
 html.glass-dark-mode .bg-\[\#FFFFFF\],
 html.glass-dark-mode [data-paper-card="true"],
 html.glass-dark-mode [data-paper-inner="true"] {
-  background-color: rgba(34, 54, 61, 0.84) !important;
+  background-color: #19191B !important;
   background-image: none !important;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-color: rgba(198, 208, 207, 0.22) !important;
-  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-color: rgba(237, 237, 237, 0.08) !important;
+  box-shadow: none !important;
 }
 
 /* Neutralize light pastel gradients in modals, drawers, arcade headers & info panels under Dark Glass */
@@ -949,14 +975,7 @@ html.glass-dark-mode h3,
 html.glass-dark-mode .text-slate-900,
 html.glass-dark-mode .text-slate-950,
 html.glass-dark-mode .text-gray-900 {
-  color: #f1f5f9 !important;
-}
-
-html.glass-dark-mode h1 .bg-clip-text {
-  background-image: linear-gradient(90deg, #e7d199 0%, #f1f5f9 52%, #63b3ed 100%) !important;
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
-  color: transparent !important;
+  color: #EDEDED !important;
 }
 
 html.glass-dark-mode .text-slate-800,
@@ -1216,13 +1235,14 @@ html.glass-dark-mode [data-theme-switcher="true"] [data-theme-option="paper"][ar
   color: #2f240e !important;
 }
 html.glass-dark-mode [data-theme-switcher="true"] [data-theme-option="glass-dark"][aria-checked="true"] {
-  background-color: #2c434b !important;
-  color: #d0b679 !important;
-  border-color: rgba(99, 179, 237, 0.7) !important;
+  background-color: #006A4E !important;
+  color: #FFFFFF !important;
+  border-color: #006A4E !important;
 }
 
-/* Protect A4 Printable Mockup Sheets (Exam Papers, Worksheets, Lesson Plans & Certificates stay paper-white on screen) */
+/* Protect A4 Printable Mockup Sheets & Landing Specimens (stay paper-white on screen across Dark Mode) */
 html.glass-dark-mode #printable-exam-sheet,
+html.glass-dark-mode [data-specimen-sheet="true"],
 html.glass-dark-mode .worksheet-print-area,
 html.glass-dark-mode .certificate-print-area,
 html.glass-dark-mode .lesson-plan-print-area {
@@ -1232,6 +1252,34 @@ html.glass-dark-mode .lesson-plan-print-area {
   border-color: #cbd5e1 !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
+}
+
+html.glass-dark-mode [data-specimen-sheet="true"] p,
+html.glass-dark-mode [data-specimen-sheet="true"] span:not(.text-\[\#00563F\]):not(.text-\[\#006A4E\]):not(.text-\[\#475569\]) {
+  color: #111827 !important;
+}
+
+html.glass-dark-mode [data-specimen-sheet="true"] .text-\[\#334155\] {
+  color: #334155 !important;
+}
+
+html.glass-dark-mode [data-specimen-sheet="true"] .text-\[\#475569\] {
+  color: #475569 !important;
+}
+
+html.glass-dark-mode [data-specimen-sheet="true"] .bg-slate-50\/70 {
+  background-color: #f8fafc !important;
+  color: #334155 !important;
+}
+
+html.glass-dark-mode [data-specimen-sheet="true"] .bg-\[\#EDF6F1\] {
+  background-color: #edf6f1 !important;
+  color: #00563f !important;
+}
+
+html.glass-dark-mode [data-specimen-sheet="true"] .text-\[\#00563F\],
+html.glass-dark-mode [data-specimen-sheet="true"] .text-\[\#006A4E\] {
+  color: #00563f !important;
 }
 
 html.glass-dark-mode .certificate-print-area.cert-print-area {
@@ -1561,17 +1609,15 @@ html.glass-dark-mode .lesson-plan-print-area .text-amber-600 {
   background-color: var(--pp-brand);
   color: #ffffff;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.12),
-    0 1px 2px rgba(0, 40, 28, 0.20),
-    0 4px 12px -4px rgba(0, 106, 78, 0.35);
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 1px 2px rgba(0, 0, 0, 0.08);
 }
 
 .pp-btn--primary:not(:disabled):active {
   background-color: var(--pp-brand-pressed);
-  transform: translateY(0) scale(0.98);
+  transform: scale(0.98);
   transition-duration: var(--pp-t-press);
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.18);
+  box-shadow: none;
 }
 
 /* Ink Primary (Teacher Zone) */
@@ -1579,17 +1625,15 @@ html.glass-dark-mode .lesson-plan-print-area .text-amber-600 {
   background-color: var(--pp-ink);
   color: #ffffff;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.20),
-    0 1px 2px rgba(15, 23, 42, 0.22),
-    0 4px 12px -4px rgba(15, 23, 42, 0.32);
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 1px 2px rgba(0, 0, 0, 0.08);
 }
 
 .pp-btn--ink:not(:disabled):active {
   background-color: var(--pp-ink-pressed);
-  transform: translateY(0) scale(0.98);
+  transform: scale(0.98);
   transition-duration: var(--pp-t-press);
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.26);
+  box-shadow: none;
 }
 
 /* Secondary */
@@ -1597,7 +1641,7 @@ html.glass-dark-mode .lesson-plan-print-area .text-amber-600 {
   background-color: var(--pp-surface);
   color: var(--pp-text);
   border-color: var(--pp-border);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 }
 
 .pp-btn--secondary:not(:disabled):active {
@@ -1605,7 +1649,7 @@ html.glass-dark-mode .lesson-plan-print-area .text-amber-600 {
   border-color: var(--pp-border-strong);
   transform: scale(0.98);
   transition-duration: var(--pp-t-press);
-  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.08);
+  box-shadow: none;
 }
 
 /* Tonal */
@@ -1719,21 +1763,9 @@ html.glass-dark-mode .lesson-plan-print-area .text-amber-600 {
   }
   .pp-btn--primary:not(:disabled):not([data-state="loading"]):hover {
     background-color: var(--pp-brand-hover);
-    transform: translateY(-1px);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.18),
-      inset 0 -1px 0 rgba(0, 0, 0, 0.12),
-      0 2px 4px rgba(0, 40, 28, 0.22),
-      0 8px 20px -6px rgba(0, 106, 78, 0.45);
   }
   .pp-btn--ink:not(:disabled):not([data-state="loading"]):hover {
     background-color: var(--pp-ink-hover);
-    transform: translateY(-1px);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.16),
-      inset 0 -1px 0 rgba(0, 0, 0, 0.20),
-      0 2px 4px rgba(15, 23, 42, 0.24),
-      0 8px 20px -6px rgba(15, 23, 42, 0.38);
   }
   .pp-btn--secondary:not(:disabled):hover {
     background-color: var(--pp-surface-hover);
@@ -1743,16 +1775,10 @@ html.glass-dark-mode .lesson-plan-print-area .text-amber-600 {
     background-color: var(--pp-tint-100);
   }
   .pp-btn--ghost:not(:disabled):hover {
-    background-color: rgba(15, 23, 42, 0.05);
+    background-color: rgba(31, 27, 22, 0.06);
   }
   .pp-btn--danger:not(:disabled):not([data-state="loading"]):hover {
     background-color: var(--pp-danger-hover);
-    transform: translateY(-1px);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.18),
-      inset 0 -1px 0 rgba(0, 0, 0, 0.14),
-      0 2px 4px rgba(143, 36, 29, 0.24),
-      0 8px 20px -6px rgba(192, 54, 44, 0.40);
   }
   .pp-btn--danger-tonal:not(:disabled):hover {
     background-color: var(--pp-danger-tonal-hover);
@@ -1967,79 +1993,98 @@ html.glass-dark-mode .lesson-plan-print-area .text-amber-600 {
   100% { transform: scale(1); }
 }
 
-/* Soft-Solid 2.0 Theme Overrides (Glass Light, Glass Dark & Classic Paper) */
+@keyframes pp-fade-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pp-enter {
+  animation: pp-fade-rise 320ms var(--pp-ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-enter {
+    animation: none !important;
+  }
+}
+
+/* Soft-Solid 2.0 Theme Overrides */
 html.glass-light-mode {
-  --pp-disabled-bg: rgba(188, 203, 208, 0.72);
-  --pp-disabled-text: #475569;
+  --pp-disabled-bg: #E4E7E5;
+  --pp-disabled-text: #737373;
 }
 
 html.glass-light-mode .pp-btn--secondary {
-  background-color: rgba(255, 255, 255, 0.90) !important;
-  border-color: rgba(100, 126, 138, 0.34) !important;
-  color: #0f172a !important;
+  background-color: #FFFFFF !important;
+  border-color: rgba(23, 23, 23, 0.10) !important;
+  color: #171717 !important;
 }
 
 html.glass-light-mode .pp-btn--tonal {
-  background-color: rgba(16, 185, 129, 0.16) !important;
-  color: #00563f !important;
-  border-color: rgba(0, 106, 78, 0.30) !important;
+  background-color: #EDF6F1 !important;
+  color: #00563F !important;
+  border-color: rgba(0, 106, 78, 0.20) !important;
 }
 
 html.glass-light-mode .pp-btn--ghost {
-  color: #1e293b !important;
+  color: #3F3F46 !important;
 }
 
 html.glass-light-mode .pp-seg {
-  background-color: rgba(196, 211, 216, 0.78) !important;
-  border-color: rgba(100, 126, 138, 0.30) !important;
+  background-color: #E8ECEA !important;
+  border-color: rgba(23, 23, 23, 0.08) !important;
 }
 
 html.glass-light-mode .pp-seg-thumb {
-  background-color: #ffffff !important;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(83, 162, 201, 0.35) !important;
+  background-color: #FFFFFF !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06) !important;
 }
 
 html.glass-light-mode .pp-seg-item {
-  color: #334155 !important;
+  color: #525252 !important;
 }
 
 html.glass-light-mode .pp-seg-item[aria-selected="true"],
 html.glass-light-mode .pp-seg-item[aria-checked="true"] {
-  color: #0f172a !important;
+  color: #171717 !important;
 }
 
 html.glass-light-mode .pp-audio-btn {
-  background-color: rgba(16, 185, 129, 0.16) !important;
-  color: #00563f !important;
+  background-color: #EDF6F1 !important;
+  color: #00563F !important;
 }
 
 html.glass-dark-mode {
   --pp-focus-ring: #6EE7B7;
-  --pp-disabled-bg: rgba(255, 255, 255, 0.06);
-  --pp-disabled-text: #7C93A1;
+  --pp-disabled-bg: #232325;
+  --pp-disabled-text: #85858B;
 }
 
 html.glass-dark-mode .pp-btn--primary,
 html.glass-dark-mode .pp-btn--ink {
-  background-color: #047857 !important;
-  color: #ffffff !important;
-  border-color: rgba(52, 211, 153, 0.45) !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    0 4px 12px -4px rgba(4, 120, 87, 0.50);
+  background-color: #006A4E !important;
+  color: #FFFFFF !important;
+  border-color: transparent !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 html.glass-dark-mode .pp-btn--primary:hover:not(:disabled),
 html.glass-dark-mode .pp-btn--ink:hover:not(:disabled) {
-  background-color: #059669 !important;
-  color: #ffffff !important;
+  background-color: #007D5C !important;
+  color: #FFFFFF !important;
 }
 
 html.glass-dark-mode .pp-btn--secondary {
-  background-color: rgba(255, 255, 255, 0.09) !important;
-  border-color: rgba(226, 232, 240, 0.24) !important;
-  color: #f8fafc !important;
-  backdrop-filter: blur(8px);
+  background-color: #232325 !important;
+  border-color: rgba(237, 237, 237, 0.10) !important;
+  color: #EDEDED !important;
+  backdrop-filter: none;
 }
 
 html.glass-dark-mode .pp-btn--tonal {
@@ -2077,13 +2122,13 @@ html.glass-dark-mode .pp-btn--danger-tonal {
 }
 
 html.glass-dark-mode .pp-seg {
-  background-color: rgba(15, 23, 42, 0.72) !important;
-  border-color: rgba(198, 208, 207, 0.18) !important;
+  background-color: #0F0F10 !important;
+  border-color: rgba(237, 237, 237, 0.08) !important;
 }
 
 html.glass-dark-mode .pp-seg-thumb {
-  background-color: rgba(48, 76, 86, 0.96) !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.32) !important;
+  background-color: #232325 !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.24) !important;
 }
 
 html.glass-dark-mode .pp-seg-item {

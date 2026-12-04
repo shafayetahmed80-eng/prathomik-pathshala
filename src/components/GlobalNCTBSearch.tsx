@@ -1,11 +1,11 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { 
-  Search, 
-  X, 
-  ChevronRight, 
-  Tag
+import {
+  Search,
+  X,
+  ChevronRight,
+  BookOpen,
 } from "lucide-react";
 import { NCTB_SEARCH_INDEX } from "@/data/searchIndex";
 import { Button, IconButton, SegmentedControl } from "@/components/ui";
@@ -21,6 +21,7 @@ interface GlobalNCTBSearchProps {
     subject: string;
     icon: string;
   }) => void;
+  onClose?: () => void;
 }
 
 const GRADE_FILTERS = [
@@ -39,21 +40,24 @@ const SUBJECT_FILTERS = [
   "English",
   "গণিত",
   "বিজ্ঞান",
-  "সমাজ"
+  "সমাজ",
 ];
 
 const SUGGESTED_TAGS = [
-  "The Ant and the Grasshopper",
   "পাখিদের কথা",
   "লসাগু",
-  "শতকড়া",
+  "শতকরা",
   "সালোকসংশ্লেষণ",
-  "মুজিবনগর সরকার",
   "যোগের ধারণা",
-  "স্বরবর্ণ"
+  "স্বরবর্ণ",
+  "The Ant and the Grasshopper",
 ];
 
-export default function GlobalNCTBSearch({ mode = "teacher", onOpenBook }: GlobalNCTBSearchProps) {
+export default function GlobalNCTBSearch({
+  mode = "teacher",
+  onOpenBook,
+  onClose,
+}: GlobalNCTBSearchProps) {
   const [searchTerm, setSearchTerm] = useState<string>("");
   const [selectedGrade, setSelectedGrade] = useState<string>("all");
   const [selectedSubject, setSelectedSubject] = useState<string>("সকল বিষয়");
@@ -102,91 +106,99 @@ export default function GlobalNCTBSearch({ mode = "teacher", onOpenBook }: Globa
   };
 
   return (
-    <article 
+    <article
       aria-labelledby="global-search-heading"
-      className="bg-white rounded-3xl p-4 sm:p-8 lg:p-10 border border-slate-200 shadow-xl space-y-6 sm:space-y-8 w-full"
+      className="bg-[var(--pp-surface)] rounded-2xl p-4 sm:p-6 border border-[var(--pp-border)] shadow-[0_1px_2px_rgba(0,0,0,0.05)] space-y-5 w-full"
     >
-      {/* 🌟 Top Header */}
-      <header className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-slate-200 gap-4">
+      {/* Top Header */}
+      <header className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[var(--pp-border)] gap-3">
         <div className="flex items-center gap-3">
-          <div 
-            aria-hidden="true" 
-            className="w-12 h-12 rounded-2xl bg-[#006A4E] flex items-center justify-center text-white text-2xl shadow-xs shrink-0"
+          <div
+            aria-hidden="true"
+            className="w-9 h-9 rounded-lg bg-[var(--pp-tint-50)] text-[var(--pp-on-tint)] flex items-center justify-center shrink-0"
           >
-            🔍
+            <Search className="w-4 h-4 stroke-[1.5]" />
           </div>
           <div>
-            <h3 id="global-search-heading" className="text-xl sm:text-2xl font-bold text-slate-900">
-              স্মার্ট এনসিটিবি পাঠ্যক্রম সার্চ ও ইনডেক্সিং
+            <h3 id="global-search-heading" className="text-base sm:text-lg font-semibold text-[var(--pp-text)]">
+              পাঠ্যবই ও বিষয় অনুসন্ধান
             </h3>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-[var(--pp-muted)] mt-0.5">
               {mode === "student"
-                ? "৪৬টি সরকারি পাঠ্যবইয়ের যেকোনো অধ্যায়, কবিতা, ব্যাকরণ বা বিষয় এক ক্লিকে খুঁজো"
-                : "৯২টি সরকারি পাঠ্যবই ও শিক্ষক সহায়িকার যেকোনো অধ্যায়, কবিতা, ব্যাকরণ বা বিষয় এক ক্লিকে খুঁজুন"}
+                ? "৪৬টি সরকারি পাঠ্যবইয়ের অধ্যায়, কবিতা বা বিষয় খুঁজো"
+                : "৯২টি সরকারি বই ও শিক্ষক সহায়িকার অধ্যায় বা বিষয় খুঁজুন"}
             </p>
           </div>
         </div>
 
-        {/* Found Results Count Pill */}
         <div className="flex items-center gap-2 self-start sm:self-auto">
-          <span className="px-3.5 py-1.5 rounded-xl bg-[#EEF8F3] border border-[#CBE5D8] text-[#00563F] text-xs sm:text-sm font-semibold whitespace-nowrap">
-            {toBnDigits(filteredResults.length)}টি ফলাফল পাওয়া গেছে
+          <span className="px-2.5 py-1 rounded-lg bg-[var(--pp-tint-50)] text-[var(--pp-on-tint)] text-xs font-medium whitespace-nowrap tabular-nums">
+            {toBnDigits(filteredResults.length)}টি ফলাফল
           </span>
+          {onClose && (
+            <Button
+              variant="ghost"
+              size="sm"
+              leftIcon={<X className="w-4 h-4 stroke-[1.5]" />}
+              onClick={onClose}
+            >
+              বন্ধ করুন
+            </Button>
+          )}
         </div>
       </header>
 
-      {/* 🔎 Semantic Search Bar Input */}
-      <form 
+      {/* Search Bar Input */}
+      <form
         onSubmit={(e) => e.preventDefault()}
         role="search"
         aria-label="এনসিটিবি পাঠ্যক্রম অনুসন্ধান ফর্ম"
-        className="relative w-full max-w-3xl mx-auto"
+        className="relative w-full"
       >
         <div className="relative flex items-center">
-          <Search className="w-5 h-5 text-slate-400 absolute left-4 pointer-events-none" aria-hidden="true" />
+          <Search className="w-4 h-4 stroke-[1.5] text-[var(--pp-subtle)] absolute left-3.5 pointer-events-none" aria-hidden="true" />
           <input
             id="nctb-search-input"
             type="search"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            placeholder="যেকোনো বিষয় লিখুন (যেমন: লসাগু, পাখির নাম, Grasshopper)..."
-            className="w-full pl-12 pr-12 py-3.5 sm:py-4 rounded-2xl border-2 border-[#D5DCE4] bg-[#F8FAFC] hover:bg-white focus:bg-white text-slate-900 text-sm sm:text-base font-medium placeholder:text-slate-400 focus:outline-none focus:border-[#006A4E] focus:ring-4 focus:ring-[#006A4E]/10 transition-all"
+            placeholder="বিষয় বা অধ্যায়ের নাম লিখুন (যেমন: লসাগু, পাখিদের কথা)"
+            className="w-full h-11 pl-10 pr-10 rounded-xl border border-[var(--pp-border-strong)] bg-[var(--background)] focus:bg-[var(--pp-surface)] text-[var(--pp-text)] text-sm font-medium placeholder:text-[var(--pp-subtle)] focus:outline-none focus:border-[#006A4E] transition-colors duration-150"
             aria-label="এনসিটিবি পাঠ্যক্রম অনুসন্ধান ইনপুট"
           />
           {searchTerm && (
             <IconButton
-              icon={<X className="w-4 h-4" />}
+              icon={<X className="w-4 h-4 stroke-[1.5]" />}
               ariaLabel="অনুসন্ধান টেক্সট মুছে ফেলুন"
               variant="ghost"
               size="sm"
               showTooltip={false}
               onClick={() => setSearchTerm("")}
-              className="absolute right-2 rounded-full"
+              className="absolute right-1.5"
             />
           )}
         </div>
       </form>
 
-      {/* 🏷️ Suggested Keywords & Trending Tags */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-1 text-xs no-scrollbar" role="region" aria-label="জনপ্রিয় অনুসন্ধান ট্যাগ">
-        <span className="text-slate-500 font-semibold shrink-0 flex items-center gap-1">
-          <Tag className="w-3.5 h-3.5 text-[#006A4E]" aria-hidden="true" />
-          <span>পরামর্শ:</span>
+      {/* Suggested Terms */}
+      <div className="flex items-center gap-2 overflow-x-auto pb-1 text-xs no-scrollbar" role="region" aria-label="প্রচলিত বিষয়">
+        <span className="text-[var(--pp-muted)] font-medium shrink-0">
+          দ্রুত খুঁজুন:
         </span>
         {SUGGESTED_TAGS.map((tag) => (
           <button
             key={tag}
             type="button"
             onClick={() => handleTagClick(tag)}
-            className="px-3 py-1.5 rounded-full bg-[#F8FAFC] border border-[#D5DCE4] hover:bg-[#EEF8F3] hover:text-[#00563F] hover:border-[#CBE5D8] text-slate-700 font-medium shrink-0 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E]"
+            className="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--pp-border)] hover:bg-[var(--pp-tint-50)] hover:text-[var(--pp-on-tint)] hover:border-[#006A4E]/35 text-[var(--pp-muted)] font-medium shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E]"
           >
             {tag}
           </button>
         ))}
       </div>
 
-      {/* 🎛️ Dual Filter Bar: Grade & Subject (Soft-Solid 2.0 Segmented Controls) */}
-      <div className="space-y-3 pt-2">
+      {/* Dual Filter Bar: Grade & Subject */}
+      <div className="flex flex-wrap items-center gap-3 pt-1">
         <SegmentedControl
           value={selectedGrade}
           onChange={setSelectedGrade}
@@ -212,52 +224,47 @@ export default function GlobalNCTBSearch({ mode = "teacher", onOpenBook }: Globa
         />
       </div>
 
-      {/* 📋 Search Results Cards Grid */}
-      <section aria-label="অনুসন্ধানের ফলাফল তালিকা" className="space-y-4 pt-2">
+      {/* Search Results Cards Grid */}
+      <section aria-label="অনুসন্ধানের ফলাফল তালিকা" className="space-y-4 pt-1">
         {filteredResults.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
             {filteredResults.map((item) => (
               <article
                 key={item.id}
-                className="group p-5 rounded-2xl border border-slate-200 hover:border-[#006A4E]/50 bg-[#F8FAFC]/60 hover:bg-[#EEF8F3]/30 transition-all flex flex-col justify-between"
+                className="group p-4 rounded-xl border border-[var(--pp-border)] hover:border-[var(--pp-border-strong)] bg-[var(--background)] hover:bg-[var(--pp-surface)] transition-colors duration-150 flex flex-col justify-between gap-3"
               >
-                <div className="space-y-3">
-                  <header className="flex items-center justify-between">
-                    <span className="text-2xl sm:text-3xl p-2 bg-white rounded-xl shadow-xs border border-slate-100" aria-hidden="true">
-                      {item.icon}
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="w-8 h-8 rounded-lg bg-[var(--pp-surface-pressed)] text-[var(--pp-muted)] flex items-center justify-center shrink-0">
+                      <BookOpen className="w-4 h-4 stroke-[1.5]" aria-hidden="true" />
                     </span>
-                    <div className="flex items-center gap-1.5">
-                      <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-200/80 text-slate-800">
-                        {item.gradeName}
-                      </span>
-                      <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#EEF8F3] text-[#00563F] border border-[#CBE5D8]">
-                        {item.subject}
-                      </span>
-                    </div>
-                  </header>
+                    <span className="text-xs font-medium text-[var(--pp-muted)] tabular-nums">
+                      {item.gradeName} · {item.subject}
+                    </span>
+                  </div>
 
                   <div>
-                    <h4 className="font-bold text-slate-900 text-base group-hover:text-[#00563F] transition-colors leading-snug">
+                    <h4 className="font-semibold text-[var(--pp-text)] text-sm sm:text-[15px] group-hover:text-[var(--pp-on-tint)] transition-colors duration-150 leading-snug">
                       {item.title}
                     </h4>
-                    <p className="text-xs text-[#006A4E] font-semibold mt-1">
+                    <p className="text-xs text-[var(--pp-on-tint)] font-medium mt-1">
                       অধ্যায়: {item.chapterName}
                     </p>
-                    <p className="text-xs text-slate-500 mt-1.5 leading-relaxed">
+                    <p className="text-xs text-[var(--pp-muted)] mt-1 leading-relaxed">
                       {item.snippet}
                     </p>
                   </div>
                 </div>
 
-                <footer className="pt-4 mt-4 border-t border-slate-200/60 flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-slate-500 truncate max-w-[170px] sm:max-w-[220px]">
+                <footer className="pt-3 border-t border-[var(--pp-border)] flex items-center justify-between gap-2">
+                  <span className="text-xs font-medium text-[var(--pp-muted)] truncate max-w-[170px] sm:max-w-[210px]">
                     {item.bookName}
                   </span>
 
                   <Button
-                    variant="tonal"
+                    variant="secondary"
                     size="sm"
-                    rightIcon={<ChevronRight className="w-3.5 h-3.5 pp-arrow" />}
+                    rightIcon={<ChevronRight className="w-3.5 h-3.5 stroke-[1.5]" />}
                     onClick={() => {
                       onOpenBook({
                         name: item.bookName,
@@ -265,11 +272,11 @@ export default function GlobalNCTBSearch({ mode = "teacher", onOpenBook }: Globa
                         classNameTitle: item.gradeName,
                         type: item.type,
                         subject: item.subject,
-                        icon: item.icon
+                        icon: item.icon,
                       });
                     }}
                   >
-                    বইটি পড়ুন
+                    বই পড়ুন
                   </Button>
                 </footer>
               </article>
@@ -277,16 +284,18 @@ export default function GlobalNCTBSearch({ mode = "teacher", onOpenBook }: Globa
           </div>
         ) : (
           /* Empty Search Fallback */
-          <div className="py-12 text-center space-y-4 max-w-md mx-auto">
-            <div className="text-5xl" aria-hidden="true">🔍</div>
+          <div className="py-10 text-center space-y-3 max-w-md mx-auto">
+            <div className="w-11 h-11 rounded-xl bg-[var(--pp-surface-pressed)] text-[var(--pp-muted)] mx-auto flex items-center justify-center" aria-hidden="true">
+              <Search className="w-5 h-5 stroke-[1.5]" />
+            </div>
             <div className="space-y-1">
-              <h4 className="text-lg font-bold text-slate-800">কোনো ফলাফল পাওয়া যায়নি!</h4>
-              <p className="text-xs text-slate-500 leading-relaxed">
-                &quot;{searchTerm}&quot; দিয়ে কোনো বিষয় পাওয়া যায়নি। বানান পরীক্ষা করুন অথবা ফিল্টার পরিবর্তন করে পুনরায় চেষ্টা করুন।
+              <h4 className="text-base font-semibold text-[var(--pp-text)]">কোনো ফলাফল পাওয়া যায়নি</h4>
+              <p className="text-xs text-[var(--pp-muted)] leading-relaxed">
+                &ldquo;{searchTerm}&rdquo; দিয়ে কোনো বিষয় পাওয়া যায়নি। বানান যাচাই করুন অথবা ফিল্টার বদলে আবার খুঁজুন।
               </p>
             </div>
             <Button
-              variant="primary"
+              variant="secondary"
               size="sm"
               onClick={clearSearch}
             >

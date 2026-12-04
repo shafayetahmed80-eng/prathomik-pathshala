@@ -12,12 +12,37 @@ interface BrandHomeLinkProps {
 
 const VARIANT_CLASSES: Record<NonNullable<BrandHomeLinkProps["variant"]>, string> = {
   header:
-    "group flex items-center gap-2 sm:gap-3 min-w-0 rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-600 transition-transform active:scale-[0.98] cursor-pointer",
+    "group flex items-center gap-2.5 min-w-0 rounded-lg py-1 pr-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E] transition-opacity duration-150 hover:opacity-90 cursor-pointer",
   compact:
-    "group items-center gap-2 px-2.5 py-1 rounded-xl hover:bg-slate-100/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 transition-all active:scale-95 shrink-0",
+    "group inline-flex items-center gap-2 px-2 py-1 rounded-lg hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E] transition-colors duration-150 shrink-0 cursor-pointer",
   footer:
-    "group flex items-center gap-3 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-600 transition-transform active:scale-[0.98]",
+    "group inline-flex items-center gap-2.5 rounded-lg py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E] transition-opacity duration-150 hover:opacity-90 cursor-pointer",
 };
+
+/** Flat single-ink open book seal in primary school green (#006A4E). */
+function BrandMark({ size = 32 }: { size?: number }) {
+  return (
+    <span
+      aria-hidden="true"
+      style={{ width: size, height: size }}
+      className="rounded-lg bg-[#006A4E] text-white inline-flex items-center justify-center shrink-0"
+    >
+      <svg
+        width={Math.round(size * 0.56)}
+        height={Math.round(size * 0.56)}
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v16H4.5A2.5 2.5 0 0 0 2 21V5.5Z" />
+        <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13v16h6.5a2.5 2.5 0 0 1 2.5 2V5.5Z" />
+      </svg>
+    </span>
+  );
+}
 
 /**
  * Clickable brand emblem that navigates to `/` with a clean full page refresh,
@@ -58,28 +83,23 @@ export default function BrandHomeLink({
       href="/"
       onClick={handleHomeRefresh}
       aria-label="প্রাথমিক পাঠশালা — হোম পেজ রিফ্রেশ করুন"
-      title="হোম পেজে ফিরে যান ও রিফ্রেশ করুন"
+      title="হোম পেজে ফিরে যান"
       className={`${VARIANT_CLASSES[variant]} ${className}`.trim()}
     >
       {variant === "footer" && (
         <>
-          <span
-            className="text-2xl transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-6"
-            aria-hidden="true"
-          >
-            🎈
-          </span>
-          <div>
+          <BrandMark size={30} />
+          <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <span className="font-bold text-slate-900 text-sm group-hover:text-emerald-700 transition-colors">
+              <span className="font-semibold text-[var(--pp-text)] text-sm leading-none">
                 প্রাথমিক পাঠশালা
               </span>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
-                NCTB ২০২৬
+              <span className="text-xs font-medium text-[var(--pp-muted)] leading-none">
+                · এনসিটিবি ২০২৬
               </span>
             </div>
-            <p className="text-xs text-slate-500">
-              বাংলাদেশের প্রাথমিক শিক্ষার আধুনিক প্ল্যাটফর্ম
+            <p className="text-xs text-[var(--pp-muted)] mt-1">
+              প্রাক-প্রাথমিক থেকে ৫ম শ্রেণির পাঠ্যবই ও শ্রেণিকক্ষ সহায়িকা
             </p>
           </div>
         </>
@@ -87,13 +107,8 @@ export default function BrandHomeLink({
 
       {variant === "compact" && (
         <>
-          <span
-            aria-hidden="true"
-            className="w-7 h-7 rounded-lg bg-gradient-to-tr from-amber-500 to-rose-500 flex items-center justify-center text-white text-sm shadow-xs shadow-amber-500/20 transition-transform duration-200 group-hover:scale-105 group-hover:-rotate-3"
-          >
-            🎈
-          </span>
-          <span data-brand-title="true" className="text-sm font-black bg-gradient-to-r from-emerald-600 via-teal-600 to-sky-600 bg-clip-text text-transparent">
+          <BrandMark size={28} />
+          <span data-brand-title="true" className="text-sm font-semibold text-[var(--pp-text)] whitespace-nowrap">
             প্রাথমিক পাঠশালা
           </span>
         </>
@@ -101,18 +116,13 @@ export default function BrandHomeLink({
 
       {variant === "header" && (
         <>
-          <div
-            aria-hidden="true"
-            className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-gradient-to-tr from-amber-500 to-rose-500 flex items-center justify-center text-white text-lg sm:text-2xl shadow-md shadow-amber-500/20 shrink-0 transition-transform duration-200 group-hover:scale-105 group-hover:-rotate-3"
-          >
-            🎈
-          </div>
+          <BrandMark size={34} />
           <div className="min-w-0">
-            <span data-brand-title="true" className="text-base sm:text-2xl font-black bg-gradient-to-r from-emerald-600 via-teal-600 to-sky-600 bg-clip-text text-transparent whitespace-nowrap block">
+            <span data-brand-title="true" className="text-base sm:text-[18px] font-semibold text-[var(--pp-text)] whitespace-nowrap block leading-none">
               প্রাথমিক পাঠশালা
             </span>
-            <span className="hidden sm:inline-block text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 group-hover:bg-emerald-200/80 transition-colors">
-              স্মার্ট এডুকেশন
+            <span className="hidden sm:block text-[11px] font-normal text-[var(--pp-muted)] mt-1 leading-none">
+              প্রাক-প্রাথমিক–৫ম শ্রেণি · এনসিটিবি ২০২৬
             </span>
           </div>
         </>

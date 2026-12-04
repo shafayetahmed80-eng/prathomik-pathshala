@@ -8,13 +8,14 @@ import {
   Menu,
   X,
   ArrowLeft,
+  Home,
   BookOpen,
-  Sparkles,
-  Presentation,
-  FileQuestion,
+  PenTool,
+  Monitor,
+  FileText,
   Award,
-  Lightbulb,
-  HelpCircle,
+  BookMarked,
+  CheckCircle2,
   Music,
   ChevronRight,
 } from "lucide-react";
@@ -26,18 +27,9 @@ export interface NavItem {
   href: string;
   label: string;
   shortLabel: string;
-  icon: string;
-  lucideIcon?: React.ElementType;
-  badge?: string;
+  lucideIcon: React.ElementType;
   category: "student" | "teacher";
   description: string;
-  accent: {
-    activeBg: string;
-    activeText: string;
-    hoverText: string;
-    pillBg: string;
-    pillText: string;
-  };
 }
 
 export const MAIN_NAV_ITEMS: NavItem[] = [
@@ -45,130 +37,65 @@ export const MAIN_NAV_ITEMS: NavItem[] = [
     href: "/books",
     label: "পাঠ্যবই",
     shortLabel: "পাঠ্যবই",
-    icon: "📚",
     lucideIcon: BookOpen,
     category: "student",
-    description: "প্রাক-প্রাথমিক থেকে ৫ম শ্রেণির সকল বোর্ড বই ও শিক্ষক সহায়িকা",
-    accent: {
-      activeBg: "bg-emerald-600 text-white shadow-xs",
-      activeText: "text-emerald-700",
-      hoverText: "hover:text-emerald-700",
-      pillBg: "bg-emerald-100",
-      pillText: "text-emerald-800",
-    },
+    description: "প্রাক-প্রাথমিক থেকে ৫ম শ্রেণির সকল সরকারি বোর্ড বই ও শিক্ষক সহায়িকা",
   },
   {
     href: "/bornomala",
     label: "বর্ণমালা",
     shortLabel: "বর্ণমালা",
-    icon: "🔤",
-    lucideIcon: Sparkles,
+    lucideIcon: PenTool,
     category: "student",
-    description: "ডিজিটাল বর্ণমালা ও হাতেখড়ি ল্যাব, ট্রেসিং ক্যানভাস ও আর্কেড গেমস",
-    accent: {
-      activeBg: "bg-pink-600 text-white shadow-xs",
-      activeText: "text-pink-700",
-      hoverText: "hover:text-pink-700",
-      pillBg: "bg-pink-100",
-      pillText: "text-pink-800",
-    },
-  },
-  {
-    href: "/slides",
-    label: "স্লাইড হাব",
-    shortLabel: "স্লাইড হাব",
-    icon: "🖥️",
-    lucideIcon: Presentation,
-    category: "teacher",
-    description: "মাল্টিমিডিয়া ক্লাসরুম স্লাইড, সাউন্ড এফেক্ট ও অডিও আবৃত্তি",
-    accent: {
-      activeBg: "bg-purple-600 text-white shadow-xs",
-      activeText: "text-purple-700",
-      hoverText: "hover:text-purple-700",
-      pillBg: "bg-purple-100",
-      pillText: "text-purple-800",
-    },
-  },
-  {
-    href: "/exams",
-    label: "প্রশ্নপত্র মেকার",
-    shortLabel: "প্রশ্নপত্র",
-    icon: "📝",
-    lucideIcon: FileQuestion,
-    category: "teacher",
-    description: "এনসিটিবি ২০২৬ সিলেবাস অনুযায়ী স্বয়ংক্রিয় পরীক্ষার প্রশ্নপত্র ও ওয়ার্কশিট",
-    accent: {
-      activeBg: "bg-sky-600 text-white shadow-xs",
-      activeText: "text-sky-700",
-      hoverText: "hover:text-sky-700",
-      pillBg: "bg-sky-100",
-      pillText: "text-sky-800",
-    },
-  },
-  {
-    href: "/certificates",
-    label: "প্রত্যয়নপত্র",
-    shortLabel: "প্রত্যয়নপত্র",
-    icon: "📜",
-    lucideIcon: Award,
-    category: "teacher",
-    description: "৫টি সরকারি ফরম্যাটে প্রত্যয়নপত্র ও সনদপত্র তৈরি, প্রিন্ট ও আসল কপি",
-    accent: {
-      activeBg: "bg-amber-600 text-white shadow-xs",
-      activeText: "text-amber-800",
-      hoverText: "hover:text-amber-700",
-      pillBg: "bg-amber-100",
-      pillText: "text-amber-800",
-    },
-  },
-  {
-    href: "/lesson-planner",
-    label: "লেসন প্ল্যানার",
-    shortLabel: "প্ল্যানার",
-    icon: "💡",
-    lucideIcon: Lightbulb,
-    badge: "নতুন",
-    category: "teacher",
-    description: "এনসিটিবি ২০২৬ স্মার্ট এআই পাঠ পরিকল্পনা ও শিক্ষক ডায়েরি",
-    accent: {
-      activeBg: "bg-indigo-600 text-white shadow-xs",
-      activeText: "text-indigo-700",
-      hoverText: "hover:text-indigo-700",
-      pillBg: "bg-indigo-100",
-      pillText: "text-indigo-800",
-    },
+    description: "বাংলা ও ইংরেজি বর্ণ লেখা, উচ্চারণ অনুশীলন ও যুক্তবর্ণ চর্চা",
   },
   {
     href: "/quiz",
     label: "কুইজ",
     shortLabel: "কুইজ",
-    icon: "🎯",
-    lucideIcon: HelpCircle,
+    lucideIcon: CheckCircle2,
     category: "student",
-    description: "আনন্দ কুইজ হাব, জ্ঞান অন্বেষণ ও ব্রেন বুস্টার গেমস",
-    accent: {
-      activeBg: "bg-teal-600 text-white shadow-xs",
-      activeText: "text-teal-700",
-      hoverText: "hover:text-teal-700",
-      pillBg: "bg-teal-100",
-      pillText: "text-teal-800",
-    },
+    description: "শ্রেণি ও অধ্যায়ভিত্তিক MCQ অনুশীলন এবং তাৎক্ষণিক ব্যাখ্যা",
   },
   {
     href: "/rhymes",
     label: "ছড়া ও গল্প",
     shortLabel: "ছড়া ও গল্প",
-    icon: "🎵",
     lucideIcon: Music,
     category: "student",
-    description: "গল্প ও ছড়ার অডিও কর্নার, কারাওকে ও আবৃত্তি",
-    accent: {
-      activeBg: "bg-rose-600 text-white shadow-xs",
-      activeText: "text-rose-700",
-      hoverText: "hover:text-rose-700",
-      pillBg: "bg-rose-100",
-      pillText: "text-rose-800",
-    },
+    description: "পাঠ্যবইয়ের ছড়া-কবিতার অডিও আবৃত্তি ও গল্প শোনার কর্নার",
+  },
+  {
+    href: "/exams",
+    label: "প্রশ্নপত্র",
+    shortLabel: "প্রশ্নপত্র",
+    lucideIcon: FileText,
+    category: "teacher",
+    description: "এনসিটিবি ২০২৬ কাঠামো অনুযায়ী A4 প্রশ্নপত্র ও ওয়ার্কশিট তৈরি",
+  },
+  {
+    href: "/slides",
+    label: "স্লাইড",
+    shortLabel: "স্লাইড",
+    lucideIcon: Monitor,
+    category: "teacher",
+    description: "শ্রেণিকক্ষের পাঠ উপস্থাপনার জন্য মাল্টিমিডিয়া স্লাইড ও বোর্ড টুলস",
+  },
+  {
+    href: "/lesson-planner",
+    label: "পাঠ পরিকল্পনা",
+    shortLabel: "পরিকল্পনা",
+    lucideIcon: BookMarked,
+    category: "teacher",
+    description: "শিখনফল, উপকরণ ও মূল্যায়নসহ দৈনিক পাঠ পরিকল্পনা তৈরি",
+  },
+  {
+    href: "/certificates",
+    label: "প্রত্যয়নপত্র",
+    shortLabel: "প্রত্যয়নপত্র",
+    lucideIcon: Award,
+    category: "teacher",
+    description: "৫টি সরকারি ফরম্যাটে প্রত্যয়নপত্র, ছাড়পত্র ও সনদপত্র মুদ্রণ",
   },
 ];
 
@@ -227,12 +154,12 @@ export default function SiteHeader({
 
   return (
     <>
-      <header data-site-header="true" className="sticky top-0 z-40 backdrop-blur-md bg-white/95 border-b border-sky-100/90 shadow-2xs print:hidden transition-colors w-full max-w-full overflow-hidden">
-      <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-6 h-16 sm:h-18 flex items-center justify-between gap-2 w-full max-w-full">
+      <header data-site-header="true" className="sticky top-0 z-40 bg-[var(--pp-surface)] border-b border-[var(--pp-border)] print:hidden w-full max-w-full overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 w-full max-w-full">
         {/* Left Section: Brand & Optional Subpage Title / Back Button */}
-        <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
+        <div className="flex items-center gap-3 min-w-0">
           {shouldShowBack ? (
-            <div className="flex items-center gap-2 min-w-0 flex-1">
+            <div className="flex items-center gap-3 min-w-0">
               <Link
                 href="/"
                 className={getButtonClasses({
@@ -243,17 +170,17 @@ export default function SiteHeader({
                 title="হোম পেজে ফিরে যান"
                 aria-label="হোম পেজে ফিরে যান"
               >
-                <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
-                <span className="hidden sm:inline xl:hidden">হোমে ফিরুন</span>
+                <ArrowLeft className="w-4 h-4 stroke-[1.5]" aria-hidden="true" />
+                <span className="hidden sm:inline xl:hidden">হোম</span>
               </Link>
-              <div className="h-5 w-px bg-slate-200 hidden sm:block shrink-0" />
+              <div className="h-5 w-px bg-[var(--pp-border)] hidden sm:block shrink-0" />
               {pageTitle ? (
-                <div className="min-w-0 flex-1">
-                  <h1 className="text-xs sm:text-sm lg:text-[15px] font-bold text-slate-900 leading-tight truncate">
+                <div className="min-w-0">
+                  <h1 className="text-sm sm:text-[15px] font-semibold text-[var(--pp-text)] leading-tight truncate">
                     {pageTitle}
                   </h1>
                   {pageSubtitle && (
-                    <p className="text-[10px] text-slate-500 hidden sm:block truncate">
+                    <p className="text-xs text-[var(--pp-muted)] hidden sm:block truncate mt-0.5">
                       {pageSubtitle}
                     </p>
                   )}
@@ -270,90 +197,74 @@ export default function SiteHeader({
         {/* Center / Desktop Navigation Links (Visible on >= 1280px) */}
         <nav
           aria-label="প্রধান লিঙ্কসমূহ"
-          className="hidden xl:flex items-center gap-0.5 text-xs font-semibold text-slate-700 bg-slate-100/90 p-1 rounded-full border border-slate-200/80 shrink-0"
+          className="hidden xl:flex items-center gap-1 text-[13px] font-medium shrink-0"
         >
           {MAIN_NAV_ITEMS.map((item) => {
             const isActive = pathname === item.href;
-            const activeClass =
-              item.category === "teacher"
-                ? "bg-[#0F172A] text-white shadow-xs"
-                : "bg-[#006A4E] text-white shadow-xs";
+            const Icon = item.lucideIcon;
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`relative px-2.5 py-1.5 rounded-full transition-colors duration-150 flex items-center gap-1 whitespace-nowrap touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E] ${
+                aria-current={isActive ? "page" : undefined}
+                className={`px-2.5 h-9 rounded-lg transition-colors duration-150 inline-flex items-center gap-1.5 whitespace-nowrap touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E] ${
                   isActive
-                    ? activeClass
-                    : "hover:bg-white text-slate-700 hover:text-slate-950"
+                    ? "bg-[var(--pp-tint-50)] text-[var(--pp-on-tint)] font-semibold"
+                    : "text-[var(--pp-muted)] hover:bg-[var(--pp-surface-pressed)] hover:text-[var(--pp-text)]"
                 }`}
               >
-                <span>{item.icon}</span>
-                <span className="pt-[1px]">{item.label}</span>
-                {item.badge && !isActive && (
-                  <span className="text-[9px] px-1.5 py-0.5 rounded-full font-semibold bg-[#EEF8F3] text-[#00563F] border border-[#CBEADB] leading-none">
-                    {item.badge}
-                  </span>
-                )}
+                <Icon
+                  className={`w-4 h-4 stroke-[1.5] shrink-0 ${
+                    isActive ? "text-[var(--pp-on-tint)]" : "text-[var(--pp-subtle)]"
+                  }`}
+                  aria-hidden="true"
+                />
+                <span>{item.shortLabel}</span>
               </Link>
             );
           })}
         </nav>
 
-        {/* Right Section: Compact Custom Actions, Install Button & Mobile Hamburger Toggle */}
-        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        {/* Right Section: Custom Actions, Install Button & Mobile Hamburger Toggle */}
+        <div className="flex items-center gap-2 shrink-0">
           {rightActions}
           <InstallAppButton variant="compact" />
 
-          {/* Mobile & Tablet Hamburger Button (hidden on xl where full desktop nav is visible) */}
+          {/* Mobile & Tablet Hamburger Button */}
           <div className="xl:hidden">
             <IconButton
-              icon={<Menu className="w-5 h-5" />}
+              icon={<Menu className="w-5 h-5 stroke-[1.5]" />}
               ariaLabel="প্রধান নেভিগেশন মেনু খুলুন"
               showTooltip={false}
               variant="secondary"
               size="md"
               onClick={() => setDrawerOpen(true)}
               aria-expanded={drawerOpen}
-              title="সকল মডিউল ও মেনু দেখুন"
+              title="সকল মডিউল দেখুন"
             />
           </div>
         </div>
       </div>
     </header>
 
-    {/* ========================================================
-        📱 SLIDE-OVER MOBILE & TABLET NAVIGATION DRAWER
-        Rendered via React Portal directly into document.body to
-        prevent CSS backdrop-filter containing-block clipping.
-        ======================================================== */}
+    {/* SLIDE-OVER MOBILE & TABLET NAVIGATION DRAWER */}
     {mounted && drawerOpen && typeof document !== "undefined" && createPortal(
       <div
         role="dialog"
         aria-modal="true"
         aria-label="প্রধান নেভিগেশন মেনু"
-        className="fixed inset-0 z-50 flex justify-end bg-slate-950/45 backdrop-blur-xs animate-fade-in"
+        className="fixed inset-0 z-50 flex justify-end bg-black/40 animate-fade-in"
         onClick={(e) => {
           if (e.target === e.currentTarget) setDrawerOpen(false);
         }}
       >
-          <div className="w-full max-w-sm sm:max-w-md h-full bg-white shadow-2xl flex flex-col border-l border-slate-200 animate-slide-left overflow-hidden">
+          <div className="w-full max-w-sm sm:max-w-md h-full bg-[var(--pp-surface)] shadow-lg flex flex-col border-l border-[var(--pp-border)] animate-slide-left overflow-hidden">
             {/* Drawer Top Header */}
-            <div className="p-4 sm:p-5 border-b border-slate-200 flex items-center justify-between bg-[#F8FAFC]">
-              <div className="flex items-center gap-2">
-                <span className="text-2xl" aria-hidden="true">🎈</span>
-                <div>
-                  <span className="text-sm font-black text-slate-900 block">
-                    প্রাথমিক পাঠশালা
-                  </span>
-                  <span className="text-[11px] font-semibold text-emerald-700">
-                    NCTB ২০২৬ ডিজিটাল কারিকুলাম
-                  </span>
-                </div>
-              </div>
+            <div className="px-5 py-4 border-b border-[var(--pp-border)] flex items-center justify-between bg-[var(--background)]">
+              <BrandHomeLink variant="compact" />
 
               <IconButton
-                icon={<X className="w-5 h-5" />}
+                icon={<X className="w-5 h-5 stroke-[1.5]" />}
                 ariaLabel="মেনু বন্ধ করুন"
                 showTooltip={false}
                 variant="ghost"
@@ -363,110 +274,115 @@ export default function SiteHeader({
             </div>
 
             {/* Quick Home Jump */}
-            <div className="p-3 border-b border-slate-100 bg-slate-50/60">
+            <div className="p-4 border-b border-[var(--pp-border)]">
               <Link
                 href="/"
                 onClick={() => setDrawerOpen(false)}
-                className={`flex items-center justify-between p-3 min-h-[48px] rounded-[12px] transition-colors touch-manipulation ${
+                className={`flex items-center justify-between px-3 h-11 rounded-lg transition-colors duration-150 touch-manipulation ${
                   isHomePage
-                    ? "bg-[#006A4E] text-white font-semibold shadow-xs"
-                    : "hover:bg-white text-slate-700 font-semibold"
+                    ? "bg-[var(--pp-tint-50)] text-[var(--pp-on-tint)] font-semibold"
+                    : "hover:bg-[var(--pp-surface-pressed)] text-[var(--pp-text)] font-medium"
                 }`}
               >
                 <div className="flex items-center gap-2.5">
-                  <span className="p-1.5 rounded-lg bg-white/20 text-sm">🏠</span>
+                  <Home
+                    className={`w-4 h-4 stroke-[1.5] ${
+                      isHomePage ? "text-[var(--pp-on-tint)]" : "text-[var(--pp-muted)]"
+                    }`}
+                    aria-hidden="true"
+                  />
                   <span className="text-sm">হোম পেজে যান</span>
                 </div>
-                <ChevronRight className="w-4 h-4 opacity-70" />
+                <ChevronRight className="w-4 h-4 stroke-[1.5] text-[var(--pp-subtle)]" aria-hidden="true" />
               </Link>
             </div>
 
             {/* Drawer Navigation List */}
-            <div className="flex-1 overflow-y-auto p-4 space-y-5">
-              {/* Student Corner Category */}
+            <div className="flex-1 overflow-y-auto p-4 space-y-6">
+              {/* Student Section */}
               <div className="space-y-2">
-                <span className="text-[11px] font-black uppercase tracking-wider text-slate-600 flex items-center gap-1.5 px-2">
-                  <span>🎈</span>
-                  <span>শিক্ষার্থী কর্নার (Student Corner)</span>
+                <span className="text-xs font-medium text-[var(--pp-muted)] block px-2">
+                  শিক্ষার্থী কর্নার
                 </span>
                 <div className="grid grid-cols-1 gap-1.5">
                   {MAIN_NAV_ITEMS.filter((i) => i.category === "student").map((item) => {
                     const isActive = pathname === item.href;
+                    const Icon = item.lucideIcon;
                     return (
                       <Link
                         key={item.href}
                         href={item.href}
                         onClick={() => setDrawerOpen(false)}
-                        className={`p-3 min-h-[52px] rounded-2xl flex items-center justify-between transition-all border touch-manipulation cursor-pointer ${
+                        className={`px-3 py-2 min-h-[44px] rounded-xl flex items-center justify-between transition-colors duration-150 border touch-manipulation cursor-pointer ${
                           isActive
-                            ? `${item.accent.pillBg} border-slate-300 font-black shadow-xs`
-                            : "bg-slate-50/70 hover:bg-slate-100 border-slate-200/80 font-semibold text-slate-800"
+                            ? "bg-[var(--pp-tint-50)] border-[#006A4E]/35 text-[var(--pp-on-tint)] font-semibold"
+                            : "bg-[var(--pp-surface)] hover:bg-[var(--pp-surface-hover)] border-[var(--pp-border)] font-medium text-[var(--pp-text)]"
                         }`}
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          <span className="text-2xl p-1.5 rounded-xl bg-white shadow-2xs border border-slate-100 shrink-0">
-                            {item.icon}
+                          <span
+                            aria-hidden="true"
+                            className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
+                              isActive
+                                ? "bg-[#006A4E] text-white"
+                                : "bg-[var(--pp-surface-pressed)] text-[var(--pp-muted)]"
+                            }`}
+                          >
+                            <Icon className="w-4 h-4 stroke-[1.5]" />
                           </span>
                           <div className="min-w-0">
-                            <div className="flex items-center gap-2">
-                              <span className="text-sm truncate">{item.label}</span>
-                              {item.badge && (
-                                <span className="text-[10px] px-1.5 py-0.2 rounded-full font-bold bg-rose-500 text-white">
-                                  {item.badge}
-                                </span>
-                              )}
-                            </div>
-                            <p className="text-[11px] text-slate-500 font-normal truncate mt-0.5">
+                            <span className="text-sm block truncate">{item.label}</span>
+                            <p className="text-xs text-[var(--pp-muted)] font-normal truncate">
                               {item.description}
                             </p>
                           </div>
                         </div>
-                        <ChevronRight className="w-4 h-4 text-slate-400 shrink-0 ml-2" />
+                        <ChevronRight className="w-4 h-4 stroke-[1.5] text-[var(--pp-subtle)] shrink-0 ml-2" aria-hidden="true" />
                       </Link>
                     );
                   })}
                 </div>
               </div>
 
-              {/* Teacher Professional Studio Category */}
+              {/* Teacher Studio Section */}
               <div className="space-y-2">
-                <span className="text-[11px] font-black uppercase tracking-wider text-slate-600 flex items-center gap-1.5 px-2">
-                  <span>💼</span>
-                  <span>শিক্ষক স্টুডিও (Teacher Studio)</span>
+                <span className="text-xs font-medium text-[var(--pp-muted)] block px-2">
+                  শিক্ষক কর্মশালা
                 </span>
                 <div className="grid grid-cols-1 gap-1.5">
                   {MAIN_NAV_ITEMS.filter((i) => i.category === "teacher").map((item) => {
                     const isActive = pathname === item.href;
+                    const Icon = item.lucideIcon;
                     return (
                       <Link
                         key={item.href}
                         href={item.href}
                         onClick={() => setDrawerOpen(false)}
-                        className={`p-3 min-h-[52px] rounded-2xl flex items-center justify-between transition-all border touch-manipulation cursor-pointer ${
+                        className={`px-3 py-2 min-h-[44px] rounded-xl flex items-center justify-between transition-colors duration-150 border touch-manipulation cursor-pointer ${
                           isActive
-                            ? `${item.accent.pillBg} border-slate-300 font-black shadow-xs`
-                            : "bg-slate-50/70 hover:bg-slate-100 border-slate-200/80 font-semibold text-slate-800"
+                            ? "bg-[var(--pp-tint-50)] border-[#006A4E]/35 text-[var(--pp-on-tint)] font-semibold"
+                            : "bg-[var(--pp-surface)] hover:bg-[var(--pp-surface-hover)] border-[var(--pp-border)] font-medium text-[var(--pp-text)]"
                         }`}
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          <span className="text-2xl p-1.5 rounded-xl bg-white shadow-2xs border border-slate-100 shrink-0">
-                            {item.icon}
+                          <span
+                            aria-hidden="true"
+                            className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
+                              isActive
+                                ? "bg-[#006A4E] text-white"
+                                : "bg-[var(--pp-surface-pressed)] text-[var(--pp-muted)]"
+                            }`}
+                          >
+                            <Icon className="w-4 h-4 stroke-[1.5]" />
                           </span>
                           <div className="min-w-0">
-                            <div className="flex items-center gap-2">
-                              <span className="text-sm truncate">{item.label}</span>
-                              {item.badge && (
-                                <span className="text-[10px] px-1.5 py-0.2 rounded-full font-bold bg-rose-500 text-white">
-                                  {item.badge}
-                                </span>
-                              )}
-                            </div>
-                            <p className="text-[11px] text-slate-500 font-normal truncate mt-0.5">
+                            <span className="text-sm block truncate">{item.label}</span>
+                            <p className="text-xs text-[var(--pp-muted)] font-normal truncate">
                               {item.description}
                             </p>
                           </div>
                         </div>
-                        <ChevronRight className="w-4 h-4 text-slate-400 shrink-0 ml-2" />
+                        <ChevronRight className="w-4 h-4 stroke-[1.5] text-[var(--pp-subtle)] shrink-0 ml-2" aria-hidden="true" />
                       </Link>
                     );
                   })}
@@ -475,7 +391,7 @@ export default function SiteHeader({
             </div>
 
             {/* Drawer Bottom Footer */}
-            <div className="p-4 border-t border-slate-100 bg-slate-50/80 flex flex-col sm:flex-row items-center justify-between gap-2.5">
+            <div className="p-4 border-t border-[var(--pp-border)] bg-[var(--background)] flex flex-col sm:flex-row items-center justify-between gap-2.5">
               <InstallAppButton variant="footer" className="w-full justify-center h-11 text-sm" />
               <Button
                 variant="ghost"

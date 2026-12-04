@@ -53,7 +53,7 @@ export default function InstallAppButton({
       const outcome = await promptNativePwaInstall();
       if (outcome === "accepted") {
         playSuccessChime();
-        showToast("🎉 প্রাথমিক পাঠশালা অ্যাপটি সফলভাবে ইনস্টল হয়েছে!");
+        showToast("প্রাথমিক পাঠশালা অ্যাপটি সফলভাবে ইনস্টল হয়েছে");
       }
       return;
     }
@@ -66,14 +66,14 @@ export default function InstallAppButton({
     if (variant === "footer") {
       return (
         <Button
-          variant="primary"
+          variant="secondary"
           size="sm"
           onClick={handleInstallClick}
-          leftIcon={<Download className="w-3.5 h-3.5" />}
+          leftIcon={<Download className="w-3.5 h-3.5 stroke-[1.5]" />}
           className={className}
           title="মোবাইল বা ডেস্কটপে অ্যাপ হিসেবে ইনস্টল করুন"
         >
-          <span>অ্যাপ ইনস্টল করুন</span>
+          <span>অ্যাপ ইনস্টল</span>
         </Button>
       );
     }
@@ -81,14 +81,14 @@ export default function InstallAppButton({
     if (variant === "hero") {
       return (
         <Button
-          variant="tonal"
+          variant="secondary"
           size="sm"
           onClick={handleInstallClick}
-          leftIcon={<Download className="w-3.5 h-3.5" />}
-          className={`rounded-full ${className}`.trim()}
+          leftIcon={<Download className="w-3.5 h-3.5 stroke-[1.5]" />}
+          className={className}
           title="মোবাইল বা কম্পিউটারে অ্যাপ হিসেবে ইনস্টল করুন"
         >
-          <span>অ্যাপ হিসেবে ইনস্টল করুন</span>
+          <span>অ্যাপ ইনস্টল করুন</span>
         </Button>
       );
     }
@@ -96,30 +96,30 @@ export default function InstallAppButton({
     if (variant === "compact") {
       return (
         <Button
-          variant="primary"
+          variant="secondary"
           size="sm"
           onClick={handleInstallClick}
-          leftIcon={<Download className="w-3.5 h-3.5" />}
+          leftIcon={<Download className="w-4 h-4 sm:w-3.5 sm:h-3.5 stroke-[1.5]" />}
           aria-label="অ্যাপ ইনস্টল করুন"
           title="অ্যাপ হিসেবে ইনস্টল করুন"
-          className={`px-2.5 sm:px-3.5 shrink-0 ${className}`.trim()}
+          className={`!w-11 !h-11 sm:!w-auto sm:!h-9 px-0 sm:px-3 shrink-0 ${className}`.trim()}
         >
-          <span className="hidden sm:inline">অ্যাপ ইনস্টল</span>
+          <span className="hidden sm:inline">অ্যাপ</span>
         </Button>
       );
     }
 
     return (
       <Button
-        variant="primary"
+        variant="secondary"
         size="sm"
         onClick={handleInstallClick}
-        leftIcon={<Download className="w-4 h-4 sm:w-3.5 sm:h-3.5" />}
+        leftIcon={<Download className="w-4 h-4 sm:w-3.5 sm:h-3.5 stroke-[1.5]" />}
         aria-label="অ্যাপ ইনস্টল করুন"
         title="অ্যাপ হিসেবে ইনস্টল করুন"
-        className={`w-9 sm:w-auto px-0 sm:px-3.5 shrink-0 ${className}`.trim()}
+        className={`w-10 h-10 sm:w-auto sm:h-9 px-0 sm:px-3 shrink-0 ${className}`.trim()}
       >
-        <span className="hidden sm:inline">অ্যাপ ইনস্টল</span>
+        <span className="hidden sm:inline">অ্যাপ</span>
       </Button>
     );
   })();
@@ -131,8 +131,8 @@ export default function InstallAppButton({
       {toastMessage &&
         typeof document !== "undefined" &&
         createPortal(
-          <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-bold shadow-2xl border border-emerald-500/40 animate-in fade-in slide-in-from-bottom-3 duration-200">
-            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" />
+          <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[#1F1B16] text-white text-xs sm:text-sm font-medium shadow-md border border-white/10 animate-in fade-in slide-in-from-bottom-2 duration-150">
+            <CheckCircle2 className="w-4 h-4 text-[#4CC38A] shrink-0" aria-hidden="true" />
             <span>{toastMessage}</span>
           </div>,
           document.body
@@ -142,38 +142,38 @@ export default function InstallAppButton({
         typeof document !== "undefined" &&
         createPortal(
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-in fade-in duration-200"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 animate-in fade-in duration-150"
             role="dialog"
             aria-modal="true"
             aria-labelledby="pwa-install-guide-title"
             onClick={() => setGuideOpen(false)}
           >
             <div
-              className="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden animate-in zoom-in-95 duration-200"
+              className="bg-[var(--pp-surface)] rounded-2xl max-w-md w-full shadow-lg border border-[var(--pp-border)] overflow-hidden animate-in zoom-in-95 duration-150"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Modal Header */}
-              <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200 bg-[#F8FAFC]">
+              <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--pp-border)] bg-[var(--background)]">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-amber-500 to-rose-500 flex items-center justify-center text-white text-xl shadow-sm shrink-0">
-                    🎈
+                  <div className="w-9 h-9 rounded-lg bg-[#006A4E] flex items-center justify-center text-white shrink-0">
+                    <Smartphone className="w-4 h-4 stroke-[1.5]" aria-hidden="true" />
                   </div>
                   <div>
                     <h3
                       id="pwa-install-guide-title"
-                      className="text-base font-black text-slate-900"
+                      className="text-base font-semibold text-[var(--pp-text)]"
                     >
                       প্রাথমিক পাঠশালা অ্যাপ ইনস্টল
                     </h3>
-                    <p className="text-xs text-slate-600">
+                    <p className="text-xs text-[var(--pp-muted)]">
                       {isIOS
-                        ? "আইফোন / আইপ্যাডে (Safari) হোমস্ক্রিনে যুক্ত করুন"
-                        : "আপনার ডিভাইসে শর্টকাট অ্যাপ হিসেবে সেভ করুন"}
+                        ? "আইফোন বা আইপ্যাডে (Safari) হোমস্ক্রিনে যুক্ত করুন"
+                        : "আপনার ডিভাইসে ওয়েব অ্যাপ হিসেবে সংরক্ষণ করুন"}
                     </p>
                   </div>
                 </div>
                 <IconButton
-                  icon={<X className="w-5 h-5" />}
+                  icon={<X className="w-5 h-5 stroke-[1.5]" />}
                   ariaLabel="নির্দেশনা বন্ধ করুন"
                   showTooltip={false}
                   variant="ghost"
@@ -183,94 +183,78 @@ export default function InstallAppButton({
               </div>
 
               {/* Modal Body */}
-              <div className="p-5 space-y-4 text-sm text-slate-700">
+              <div className="p-5 space-y-4 text-sm text-[var(--pp-text)]">
                 {isIOS ? (
                   <ol className="space-y-3">
-                    <li className="flex items-start gap-3 p-3 rounded-2xl bg-sky-50/70 border border-sky-100">
-                      <span className="w-6 h-6 rounded-full bg-sky-600 text-white text-xs font-black flex items-center justify-center shrink-0 mt-0.5">
+                    <li className="flex items-start gap-3 p-3 rounded-xl bg-[var(--background)] border border-[var(--pp-border)]">
+                      <span className="w-6 h-6 rounded-md bg-[#006A4E] text-white text-xs font-semibold flex items-center justify-center shrink-0 mt-0.5 tabular-nums">
                         ১
                       </span>
                       <div>
-                        <p className="font-bold text-slate-900 flex items-center gap-1.5 flex-wrap">
-                          <span>Safari ব্রাউজারের Share</span>
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white border border-sky-200 text-sky-700 text-xs">
-                            <Share className="w-3.5 h-3.5" aria-hidden="true" />
+                        <p className="font-medium text-[var(--pp-text)] flex items-center gap-1.5 flex-wrap">
+                          <span>Safari ব্রাউজারের</span>
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[var(--pp-surface)] border border-[var(--pp-border)] text-[var(--pp-text)] text-xs">
+                            <Share className="w-3.5 h-3.5 stroke-[1.5]" aria-hidden="true" />
                             <span>Share</span>
                           </span>
-                          <span>আইকনে ট্যাপ করুন।</span>
+                          <span>বোতামে ট্যাপ করুন</span>
                         </p>
-                        <p className="text-xs text-slate-500 mt-0.5">
-                          (স্ক্রিনের নিচে মাঝখানে অথবা উপরে ডানদিকে পাবেন)
+                        <p className="text-xs text-[var(--pp-muted)] mt-0.5">
+                          পর্দার নিচে মাঝখানে অথবা ওপরে ডানদিকে পাবেন
                         </p>
                       </div>
                     </li>
 
-                    <li className="flex items-start gap-3 p-3 rounded-2xl bg-emerald-50/70 border border-emerald-100">
-                      <span className="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-black flex items-center justify-center shrink-0 mt-0.5">
+                    <li className="flex items-start gap-3 p-3 rounded-xl bg-[var(--background)] border border-[var(--pp-border)]">
+                      <span className="w-6 h-6 rounded-md bg-[#006A4E] text-white text-xs font-semibold flex items-center justify-center shrink-0 mt-0.5 tabular-nums">
                         ২
                       </span>
                       <div>
-                        <p className="font-bold text-slate-900 flex items-center gap-1.5 flex-wrap">
+                        <p className="font-medium text-[var(--pp-text)] flex items-center gap-1.5 flex-wrap">
                           <span>তালিকা থেকে</span>
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white border border-emerald-200 text-emerald-700 text-xs">
-                            <PlusSquare className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[var(--pp-surface)] border border-[var(--pp-border)] text-[var(--pp-text)] text-xs">
+                            <PlusSquare className="w-3.5 h-3.5 stroke-[1.5]" aria-hidden="true" />
                             <span>Add to Home Screen</span>
                           </span>
-                          <span>নির্বাচন করুন।</span>
+                          <span>বাছাই করুন</span>
                         </p>
                       </div>
                     </li>
 
-                    <li className="flex items-start gap-3 p-3 rounded-2xl bg-amber-50/70 border border-amber-100">
-                      <span className="w-6 h-6 rounded-full bg-amber-600 text-white text-xs font-black flex items-center justify-center shrink-0 mt-0.5">
+                    <li className="flex items-start gap-3 p-3 rounded-xl bg-[var(--background)] border border-[var(--pp-border)]">
+                      <span className="w-6 h-6 rounded-md bg-[#006A4E] text-white text-xs font-semibold flex items-center justify-center shrink-0 mt-0.5 tabular-nums">
                         ৩
                       </span>
                       <div>
-                        <p className="font-bold text-slate-900">
-                          উপরে ডানে <span className="text-emerald-700">&ldquo;Add&rdquo;</span> চাপুন!
+                        <p className="font-medium text-[var(--pp-text)]">
+                          ওপরে ডানে <span className="text-[var(--pp-on-tint)] font-semibold">Add</span> চাপুন
                         </p>
-                        <p className="text-xs text-slate-500 mt-0.5">
-                          সাথে সাথে আইফোনের হোমস্ক্রিনে 🎈 প্রাথমিক পাঠশালা অ্যাপটি যুক্ত হয়ে যাবে।
+                        <p className="text-xs text-[var(--pp-muted)] mt-0.5">
+                          হোমস্ক্রিনে প্রাথমিক পাঠশালা শর্টকাট যুক্ত হবে
                         </p>
                       </div>
                     </li>
                   </ol>
                 ) : (
                   <div className="space-y-3">
-                    <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-100">
+                    <div className="flex items-start gap-3 p-3.5 rounded-xl bg-[var(--background)] border border-[var(--pp-border)]">
                       <Smartphone
-                        className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"
+                        className="w-5 h-5 text-[var(--pp-on-tint)] stroke-[1.5] shrink-0 mt-0.5"
                         aria-hidden="true"
                       />
                       <div className="space-y-1.5 text-xs sm:text-sm">
-                        <p className="font-bold text-slate-900">
-                          অ্যাপ হিসেবে ইনস্টল করার সহজ নিয়ম:
+                        <p className="font-semibold text-[var(--pp-text)]">
+                          অ্যাপ হিসেবে ইনস্টল করার নিয়ম:
                         </p>
-                        <ul className="list-disc pl-4 space-y-1 text-slate-600 text-xs leading-relaxed">
+                        <ul className="list-disc pl-4 space-y-1 text-[var(--pp-muted)] text-xs leading-relaxed">
                           <li>
-                            <strong>Android (Chrome):</strong> উপরের ডানদিকে{" "}
-                            <span className="font-semibold text-slate-800">⋮ মেনু</span> →{" "}
-                            <span className="font-semibold text-emerald-700">
-                              &ldquo;Install app&rdquo;
-                            </span>{" "}
-                            বা{" "}
-                            <span className="font-semibold text-emerald-700">
-                              &ldquo;Add to Home screen&rdquo;
-                            </span>{" "}
-                            ট্যাপ করুন।
+                            <strong>Android (Chrome):</strong> ওপরের ডানদিকে মেনু থেকে Install app বা Add to Home screen ট্যাপ করুন
                           </li>
                           <li>
-                            <strong>iPhone / iPad (Safari):</strong>{" "}
-                            <span className="font-semibold text-sky-700">Share (⎋)</span> →{" "}
-                            <span className="font-semibold text-emerald-700">
-                              &ldquo;Add to Home Screen&rdquo;
-                            </span>{" "}
-                            চাপুন।
+                            <strong>iPhone বা iPad (Safari):</strong> Share বোতাম থেকে Add to Home Screen চাপুন
                           </li>
                           <li>
-                            <strong>কম্পিউটার (Chrome / Edge):</strong> অ্যাড্রেস বারের ডানদিকের{" "}
-                            <span className="font-semibold text-emerald-700">Install (⊕)</span>{" "}
-                            আইকনে ক্লিক করুন (সাধারণ উইন্ডোতে খুলুন, Incognito নয়)।
+                            <strong>কম্পিউটার (Chrome বা Edge):</strong> অ্যাড্রেস বারের ডানদিকের Install আইকনে ক্লিক করুন
                           </li>
                         </ul>
                       </div>
@@ -280,7 +264,7 @@ export default function InstallAppButton({
               </div>
 
               {/* Modal Footer */}
-              <div className="px-5 py-3.5 border-t border-slate-200 bg-slate-50 flex justify-end">
+              <div className="px-5 py-3.5 border-t border-[var(--pp-border)] bg-[var(--background)] flex justify-end">
                 <Button
                   variant="primary"
                   size="sm"

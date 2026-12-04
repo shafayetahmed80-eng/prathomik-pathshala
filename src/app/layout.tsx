@@ -4,7 +4,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "প্রাথমিক পাঠশালা | Prathomik Pathshala",
-  description: "বাংলাদেশের প্রাক-প্রাথমিক থেকে ৫ম শ্রেণির শিক্ষার্থী ও শিক্ষকদের জন্য আধুনিক, ইন্টারঅ্যাক্টিভ ও আনন্দময় শিক্ষামূলক প্ল্যাটফর্ম।",
+  description: "বাংলাদেশের প্রাক-প্রাথমিক থেকে ৫ম শ্রেণির শিক্ষার্থী ও শিক্ষকদের জন্য এনসিটিবি পাঠ্যবই, বর্ণমালা অনুশীলন ও প্রশ্নপত্র তৈরির ওয়ার্কস্পেস।",
   applicationName: "প্রাথমিক পাঠশালা",
   appleWebApp: {
     capable: true,
@@ -24,7 +24,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#059669",
+  themeColor: "#006A4E",
 };
 
 export default function RootLayout({
@@ -33,7 +33,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="bn" className="scroll-smooth glass-light-mode" suppressHydrationWarning>
+    <html lang="bn" className="scroll-smooth" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -47,13 +47,13 @@ export default function RootLayout({
               try {
                 var t = localStorage.getItem('pp_theme_mode');
                 if (!t && localStorage.getItem('pp_paper_mode') === 'true') t = 'paper';
-                if (!t) t = 'glass-light';
+                if (!t) t = 'default';
                 var root = document.documentElement;
                 root.classList.remove('paper-mode', 'glass-light-mode', 'glass-dark-mode');
                 if (t === 'paper') root.classList.add('paper-mode');
                 else if (t === 'glass-light') root.classList.add('glass-light-mode');
                 else if (t === 'glass-dark') root.classList.add('glass-dark-mode');
-                var f = localStorage.getItem('pp_active_font_id') || 'anek-bangla';
+                var f = localStorage.getItem('pp_active_font_id') || 'hind-siliguri';
                 var s = localStorage.getItem('pp_active_font_size_id');
                 var fontMap = {
                   'hind-siliguri': "'Hind Siliguri', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
@@ -76,7 +76,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen bg-slate-50 text-slate-800 antialiased" suppressHydrationWarning>
+      <body className="min-h-screen bg-[#F7F4EE] text-[#1F1B16] antialiased" suppressHydrationWarning>
         <PwaBootstrap />
         {children}
       </body>
