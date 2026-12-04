@@ -10,7 +10,7 @@ import {
   CheckCircle2, 
   HelpCircle 
 } from "lucide-react";
-import type { SlideItem, SlideDeck, SyllableWord } from "../data/slidesData";
+import type { SlideItem, SlideDeck, SyllableWord } from "@/data/slidesTypes";
 
 interface GenericLessonVisualStageProps {
   slideId: number;
@@ -72,16 +72,16 @@ export default function GenericLessonVisualStage({
         <div className="flex items-center gap-2">
           <span className="text-2xl sm:text-3xl p-1.5 rounded-2xl bg-white shadow-2xs border border-purple-100">{deck.thumbnailEmoji || "📚"}</span>
           <div>
-            <span className="text-[10px] sm:text-xs font-black tracking-wide text-purple-700 uppercase">
+            <span className="text-[10px] sm:text-xs font-bold tracking-wide text-purple-700 uppercase">
               {deck.grade} • {deck.unit}
             </span>
-            <h4 className="text-xs sm:text-sm font-black text-slate-900 leading-snug line-clamp-1">
+            <h4 className="text-xs sm:text-sm font-bold text-slate-900 leading-snug line-clamp-1">
               {currentSlide.title}
             </h4>
           </div>
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="px-2.5 py-1 rounded-xl bg-purple-600 text-white font-black text-[11px] shadow-2xs">
+          <span className="px-2.5 py-1 rounded-xl bg-purple-600 text-white font-bold text-[11px] shadow-2xs">
             স্লাইড {slideId} / {deck.totalSlides || 8}
           </span>
         </div>
@@ -126,10 +126,10 @@ export default function GenericLessonVisualStage({
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between gap-1">
-                        <span className={`text-[11px] font-black uppercase ${isActive ? "text-purple-200" : "text-purple-700"}`}>
+                        <span className={`text-[11px] font-bold uppercase ${isActive ? "text-purple-200" : "text-purple-700"}`}>
                           {dlg.speaker}
                         </span>
-                        <Volume2 className={`w-3.5 h-3.5 shrink-0 ${isActive ? "text-amber-300 animate-pulse" : "text-slate-400 group-hover:text-purple-600"}`} />
+                        <Volume2 className={`w-3.5 h-3.5 shrink-0 ${isActive ? "text-amber-300 " : "text-slate-400 group-hover:text-purple-600"}`} />
                       </div>
                       <p className={`text-xs sm:text-sm font-bold mt-0.5 leading-snug ${isActive ? "text-white" : "text-slate-900"}`}>
                         &ldquo;{dlg.text}&rdquo;
@@ -168,7 +168,7 @@ export default function GenericLessonVisualStage({
                       <Volume2 className={`w-3.5 h-3.5 ${isSelected ? "text-amber-300" : "text-emerald-500"}`} />
                     </div>
                     <div className="mt-1.5">
-                      <span className={`font-black text-sm block tracking-wide ${isSelected ? "text-white" : "text-slate-900"}`}>
+                      <span className={`font-bold text-sm block tracking-wide ${isSelected ? "text-white" : "text-slate-900"}`}>
                         {v.word}
                       </span>
                       <span className={`text-[10px] font-mono block ${isSelected ? "text-emerald-100" : "text-slate-500"}`}>
@@ -200,7 +200,7 @@ export default function GenericLessonVisualStage({
               )}
             </div>
 
-            <h4 className="text-sm sm:text-base font-black text-slate-900 leading-snug">
+            <h4 className="text-sm sm:text-base font-bold text-slate-900 leading-snug">
               {currentSlide.content.quiz!.question}
             </h4>
 
@@ -211,7 +211,7 @@ export default function GenericLessonVisualStage({
                 let btnStyle = "bg-slate-50 hover:bg-purple-50 text-slate-800 border-slate-200 hover:border-purple-300";
                 if (quizSubmitted) {
                   if (isCorrect) {
-                    btnStyle = "bg-emerald-500 text-white border-emerald-600 shadow-xs font-black";
+                    btnStyle = "bg-emerald-500 text-white border-emerald-600 shadow-xs font-bold";
                   } else if (isSelected) {
                     btnStyle = "bg-rose-500 text-white border-rose-600";
                   }
@@ -235,7 +235,7 @@ export default function GenericLessonVisualStage({
               <div className="flex items-center gap-2">
                 <span className="p-2 rounded-xl bg-purple-100 text-purple-700 text-lg">🎯</span>
                 <div>
-                  <h4 className="font-black text-sm sm:text-base text-slate-900">
+                  <h4 className="font-bold text-sm sm:text-base text-slate-900">
                     আজকের পাঠের মূল শিখনফল (Learning Outcomes)
                   </h4>
                   <p className="text-xs text-slate-500 font-medium">এনসিটিবি ২০২৬ পাঠ্যবই অনুযায়ী শ্রেণিভিত্তিক দক্ষতা</p>
@@ -269,7 +269,7 @@ export default function GenericLessonVisualStage({
                 📄
               </span>
               <div>
-                <h5 className="font-black text-xs sm:text-sm text-white">
+                <h5 className="font-bold text-xs sm:text-sm text-white">
                   ক্লাসরুম প্র্যাকটিস ওয়ার্কশিট (২০ নম্বর)
                 </h5>
                 <p className="text-[11px] text-purple-100">

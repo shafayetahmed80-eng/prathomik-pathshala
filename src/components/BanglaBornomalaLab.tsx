@@ -21,7 +21,13 @@ import {
   Gamepad2,
   Eye,
   EyeOff,
-  Sparkle
+  Sparkle,
+  Shuffle,
+  Dices,
+  RefreshCw,
+  ListOrdered,
+  ChevronLeft,
+  ChevronRight
 } from "lucide-react";
 import { 
   VOWELS_DATA, 
@@ -49,6 +55,11 @@ import {
   playStarDing, 
   playDrawingScratch 
 } from "@/utils/bornomalaAudio";
+import {
+  shuffleOrder,
+  pickRandomItem,
+  applyShuffledIdOrder,
+} from "@/utils/bornomalaOrder";
 import BornomalaWorksheetModal from "./BornomalaWorksheetModal";
 import BornomalaCertificateModal from "./BornomalaCertificateModal";
 import BornomalaMiniGame from "./BornomalaMiniGame";
@@ -223,6 +234,83 @@ function computeCanvasTextLayout(
   };
 }
 
+type OrderMode = "sequential" | "shuffled";
+
+interface FilterQueryParams {
+  languageMode: LanguageMode;
+  activeTab: ActiveTab;
+  englishTab: EnglishTab;
+  selectedMatraFilter: "all" | MatraType;
+  englishAnatomyFilter: EnglishAnatomyFilter;
+  numberRangeFilter: NumberRangeFilter;
+}
+
+function getCategorySourceList(
+  languageMode: LanguageMode,
+  englishTab: EnglishTab,
+  activeTab: ActiveTab
+): (BornomalaItem | EnglishAlphabetItem)[] {
+  if (languageMode === "english") {
+    switch (englishTab) {
+      case "all": return ENGLISH_ALPHABET_DATA;
+      case "vowels": return ENGLISH_VOWELS;
+      case "consonants": return ENGLISH_CONSONANTS;
+      case "numbers": return ENGLISH_NUMBERS_DATA;
+      default: return ENGLISH_ALPHABET_DATA;
+    }
+  }
+  switch (activeTab) {
+    case "vowels": return VOWELS_DATA;
+    case "consonants": return CONSONANTS_DATA;
+    case "karchinho": return KAR_DATA;
+    case "juktoborno": return JUKTOBORNO_DATA;
+    case "numbers": return NUMBERS_DATA;
+    default: return VOWELS_DATA;
+  }
+}
+
+function matchesNumberRangeFilter(
+  count: number | undefined,
+  rangeFilter: NumberRangeFilter
+): boolean {
+  if (rangeFilter === "all" || typeof count !== "number") return true;
+  if (rangeFilter === "0-20") return count <= 20;
+  if (rangeFilter === "21-40") return count >= 21 && count <= 40;
+  if (rangeFilter === "41-60") return count >= 41 && count <= 60;
+  if (rangeFilter === "61-80") return count >= 61 && count <= 80;
+  if (rangeFilter === "81-100") return count >= 81 && count <= 100;
+  return true;
+}
+
+function computeFilteredBornomalaList({
+  languageMode,
+  activeTab,
+  englishTab,
+  selectedMatraFilter,
+  englishAnatomyFilter,
+  numberRangeFilter,
+}: FilterQueryParams): (BornomalaItem | EnglishAlphabetItem)[] {
+  const raw = getCategorySourceList(languageMode, englishTab, activeTab);
+  return raw.filter((item) => {
+    if (languageMode === "english") {
+      if (englishTab === "numbers") {
+        return matchesNumberRangeFilter(item.count, numberRangeFilter);
+      }
+      if (englishAnatomyFilter !== "all" && "anatomy" in item) {
+        return item.anatomy === englishAnatomyFilter;
+      }
+      return true;
+    }
+    if (activeTab === "numbers") {
+      return matchesNumberRangeFilter(item.count, numberRangeFilter);
+    }
+    if ((activeTab === "vowels" || activeTab === "consonants") && selectedMatraFilter !== "all") {
+      return item.matra === selectedMatraFilter;
+    }
+    return true;
+  });
+}
+
 export default function BanglaBornomalaLab() {
   // Language Mode state: বাংলা 🇧🇩 vs English 🇬🇧
   const [languageMode, setLanguageMode] = useState<LanguageMode>("bangla");
@@ -238,6 +326,10 @@ export default function BanglaBornomalaLab() {
 
   // Number Decade Range Filter (0-100)
   const [numberRangeFilter, setNumberRangeFilter] = useState<NumberRangeFilter>("all");
+
+  // Letter Ordering Mode (Sequential vs Shuffled)
+  const [orderMode, setOrderMode] = useState<OrderMode>("sequential");
+  const [shuffledIds, setShuffledIds] = useState<string[]>([]);
 
   // Active item (can be Bangla or English)
   const [selectedItem, setSelectedItem] = useState<BornomalaItem | EnglishAlphabetItem>(VOWELS_DATA[0]);
@@ -273,6 +365,7 @@ export default function BanglaBornomalaLab() {
   const recordedAudioPlayerRef = useRef<HTMLAudioElement | null>(null);
   const discardRecordingRef = useRef<boolean>(false);
   const isUnmountedRef = useRef<boolean>(false);
+  const itemButtonRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
   // Gamification & Accuracy
   const stars = useSyncExternalStore(
@@ -291,54 +384,24 @@ export default function BanglaBornomalaLab() {
   const hasAwardedCurrentAttemptRef = useRef<boolean>(false);
   const hasCelebratedCurrentRef = useRef<boolean>(false);
 
-  // Filter current list based on Tab and Matra / English Filter
-  const getTabList = useCallback((): (BornomalaItem | EnglishAlphabetItem)[] => {
-    if (languageMode === "english") {
-      switch (englishTab) {
-        case "all": return ENGLISH_ALPHABET_DATA;
-        case "vowels": return ENGLISH_VOWELS;
-        case "consonants": return ENGLISH_CONSONANTS;
-        case "numbers": return ENGLISH_NUMBERS_DATA;
-        default: return ENGLISH_ALPHABET_DATA;
-      }
-    }
-    switch (activeTab) {
-      case "vowels": return VOWELS_DATA;
-      case "consonants": return CONSONANTS_DATA;
-      case "karchinho": return KAR_DATA;
-      case "juktoborno": return JUKTOBORNO_DATA;
-      case "numbers": return NUMBERS_DATA;
-      default: return VOWELS_DATA;
-    }
-  }, [languageMode, englishTab, activeTab]);
-
-  const rawList = getTabList();
-  const filteredList = rawList.filter((item) => {
-    if (languageMode === "english") {
-      if (englishTab === "numbers" && numberRangeFilter !== "all" && typeof item.count === "number") {
-        if (numberRangeFilter === "0-20") return item.count <= 20;
-        if (numberRangeFilter === "21-40") return item.count >= 21 && item.count <= 40;
-        if (numberRangeFilter === "41-60") return item.count >= 41 && item.count <= 60;
-        if (numberRangeFilter === "61-80") return item.count >= 61 && item.count <= 80;
-        if (numberRangeFilter === "81-100") return item.count >= 81 && item.count <= 100;
-      }
-      if (englishTab !== "numbers" && englishAnatomyFilter !== "all" && "anatomy" in item) {
-        return item.anatomy === englishAnatomyFilter;
-      }
-      return true;
-    }
-    if (activeTab === "numbers" && numberRangeFilter !== "all" && typeof item.count === "number") {
-      if (numberRangeFilter === "0-20") return item.count <= 20;
-      if (numberRangeFilter === "21-40") return item.count >= 21 && item.count <= 40;
-      if (numberRangeFilter === "41-60") return item.count >= 41 && item.count <= 60;
-      if (numberRangeFilter === "61-80") return item.count >= 61 && item.count <= 80;
-      if (numberRangeFilter === "81-100") return item.count >= 81 && item.count <= 100;
-    }
-    if ((activeTab === "vowels" || activeTab === "consonants") && selectedMatraFilter !== "all") {
-      return item.matra === selectedMatraFilter;
-    }
-    return true;
+  const filteredList = computeFilteredBornomalaList({
+    languageMode,
+    activeTab,
+    englishTab,
+    selectedMatraFilter,
+    englishAnatomyFilter,
+    numberRangeFilter,
   });
+
+  const displayedList =
+    orderMode === "shuffled"
+      ? applyShuffledIdOrder(filteredList, shuffledIds)
+      : filteredList;
+
+  const currentDisplayedIndex = Math.max(
+    0,
+    displayedList.findIndex((item) => item.id === selectedItem.id)
+  );
 
   const isEnglish = languageMode === "english";
   const englishItem = isEnglish && "upperChar" in selectedItem ? (selectedItem as EnglishAlphabetItem) : null;
@@ -624,52 +687,148 @@ export default function BanglaBornomalaLab() {
     setSelectedItem(nextItem);
   };
 
+  // Helper to distinguish English alphabet item
+  const isEnglishItem = (item: BornomalaItem | EnglishAlphabetItem): item is EnglishAlphabetItem => {
+    return languageMode === "english" || ("upperChar" in item) || ("phonicsTtsPrompt" in item);
+  };
+
+  const scrollItemIntoView = useCallback((itemId: string) => {
+    const btn = itemButtonRefs.current[itemId];
+    if (btn && typeof btn.scrollIntoView === "function") {
+      btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    }
+  }, []);
+
+  const syncNextListState = (
+    nextParams: FilterQueryParams,
+    options?: { resetSelection?: boolean }
+  ) => {
+    const nextList = computeFilteredBornomalaList(nextParams);
+    if (nextList.length === 0) return;
+
+    let orderedNextList = nextList;
+    if (orderMode === "shuffled") {
+      orderedNextList = shuffleOrder(nextList);
+      setShuffledIds(orderedNextList.map((item) => item.id));
+    }
+
+    const keepCurrent =
+      !options?.resetSelection &&
+      orderedNextList.some((item) => item.id === selectedItem.id);
+
+    const targetItem = keepCurrent ? selectedItem : orderedNextList[0];
+    if (!keepCurrent) {
+      selectItem(targetItem);
+    }
+    requestAnimationFrame(() => scrollItemIntoView(targetItem.id));
+  };
+
   const applyEnglishAnatomyFilter = (nextFilter: EnglishAnatomyFilter) => {
     setEnglishAnatomyFilter(nextFilter);
-    const nextList = rawList.filter((item) => {
-      if (englishTab !== "numbers" && nextFilter !== "all" && "anatomy" in item) {
-        return item.anatomy === nextFilter;
-      }
-      return true;
+    syncNextListState({
+      languageMode,
+      activeTab,
+      englishTab,
+      selectedMatraFilter,
+      englishAnatomyFilter: nextFilter,
+      numberRangeFilter,
     });
-    if (nextList.length > 0 && !nextList.some((item) => item.id === selectedItem.id)) {
-      selectItem(nextList[0]);
-    }
   };
 
   const applyBanglaMatraFilter = (nextFilter: "all" | MatraType) => {
     setSelectedMatraFilter(nextFilter);
-    const nextList = rawList.filter((item) => {
-      if ((activeTab === "vowels" || activeTab === "consonants") && nextFilter !== "all") {
-        return item.matra === nextFilter;
-      }
-      return true;
+    syncNextListState({
+      languageMode,
+      activeTab,
+      englishTab,
+      selectedMatraFilter: nextFilter,
+      englishAnatomyFilter,
+      numberRangeFilter,
     });
-    if (nextList.length > 0 && !nextList.some((item) => item.id === selectedItem.id)) {
-      selectItem(nextList[0]);
-    }
   };
 
   const applyNumberRangeFilter = (nextFilter: NumberRangeFilter) => {
     setNumberRangeFilter(nextFilter);
-    const nextList = rawList.filter((item) => {
-      if (nextFilter !== "all" && typeof item.count === "number") {
-        if (nextFilter === "0-20") return item.count <= 20;
-        if (nextFilter === "21-40") return item.count >= 21 && item.count <= 40;
-        if (nextFilter === "41-60") return item.count >= 41 && item.count <= 60;
-        if (nextFilter === "61-80") return item.count >= 61 && item.count <= 80;
-        if (nextFilter === "81-100") return item.count >= 81 && item.count <= 100;
-      }
-      return true;
+    syncNextListState({
+      languageMode,
+      activeTab,
+      englishTab,
+      selectedMatraFilter,
+      englishAnatomyFilter,
+      numberRangeFilter: nextFilter,
     });
-    if (nextList.length > 0 && !nextList.some((item) => item.id === selectedItem.id)) {
-      selectItem(nextList[0]);
+  };
+
+  const selectAndSpeakItem = (item: BornomalaItem | EnglishAlphabetItem) => {
+    selectItem(item);
+    requestAnimationFrame(() => scrollItemIntoView(item.id));
+    if (isEnglishItem(item)) {
+      handleSpeak(item.type === "number" ? item.name : `Letter ${item.upperChar}`);
+    } else {
+      handleSpeak(item.pureSound || item.name);
     }
   };
 
-  // Helper to distinguish English alphabet item
-  const isEnglishItem = (item: BornomalaItem | EnglishAlphabetItem): item is EnglishAlphabetItem => {
-    return languageMode === "english" || ("upperChar" in item) || ("phonicsTtsPrompt" in item);
+  const handleOrderModeChange = (nextOrder: OrderMode) => {
+    if (nextOrder === orderMode) return;
+    playPopSound();
+
+    if (nextOrder === "shuffled") {
+      const nextShuffled = shuffleOrder(filteredList);
+      setShuffledIds(nextShuffled.map((item) => item.id));
+      setOrderMode("shuffled");
+      if (nextShuffled.length > 0) {
+        selectItem(nextShuffled[0]);
+        requestAnimationFrame(() => scrollItemIntoView(nextShuffled[0].id));
+      }
+      return;
+    }
+
+    setOrderMode("sequential");
+    const stillVisible = filteredList.some((item) => item.id === selectedItem.id);
+    if (stillVisible) {
+      requestAnimationFrame(() => scrollItemIntoView(selectedItem.id));
+    } else if (filteredList.length > 0) {
+      selectItem(filteredList[0]);
+      requestAnimationFrame(() => scrollItemIntoView(filteredList[0].id));
+    }
+  };
+
+  const handleReshuffleList = () => {
+    if (filteredList.length <= 1) return;
+    playPopSound();
+    const nextShuffled = shuffleOrder(filteredList);
+    if (nextShuffled.length > 1 && nextShuffled[0].id === selectedItem.id) {
+      const swap = nextShuffled[0];
+      nextShuffled[0] = nextShuffled[1];
+      nextShuffled[1] = swap;
+    }
+    setShuffledIds(nextShuffled.map((item) => item.id));
+    setOrderMode("shuffled");
+    if (nextShuffled[0]) {
+      selectItem(nextShuffled[0]);
+      requestAnimationFrame(() => scrollItemIntoView(nextShuffled[0].id));
+    }
+  };
+
+  const handleRandomPick = () => {
+    if (displayedList.length === 0) return;
+    playPopSound();
+    const picked = pickRandomItem(displayedList, selectedItem.id);
+    if (picked) {
+      selectAndSpeakItem(picked);
+    }
+  };
+
+  const handleStepSelection = (delta: -1 | 1) => {
+    if (displayedList.length === 0) return;
+    playPopSound();
+    const nextIdx =
+      (currentDisplayedIndex + delta + displayedList.length) % displayedList.length;
+    const nextItem = displayedList[nextIdx];
+    if (nextItem) {
+      selectAndSpeakItem(nextItem);
+    }
   };
 
   // Audio Playback with Selected Teacher Voice (Adaptive for Bangla and English)
@@ -1210,14 +1369,35 @@ export default function BanglaBornomalaLab() {
                 playPopSound();
                 stopSpeech();
                 setLanguageMode(nextLang);
+                setSelectedMatraFilter("all");
+                setEnglishAnatomyFilter("all");
+                setNumberRangeFilter("all");
                 if (nextLang === "bangla") {
-                  setSelectedMatraFilter("all");
-                  selectItem(VOWELS_DATA[0]);
                   setActiveTab("vowels");
+                  syncNextListState(
+                    {
+                      languageMode: "bangla",
+                      activeTab: "vowels",
+                      englishTab,
+                      selectedMatraFilter: "all",
+                      englishAnatomyFilter: "all",
+                      numberRangeFilter: "all",
+                    },
+                    { resetSelection: true }
+                  );
                 } else {
-                  setEnglishAnatomyFilter("all");
-                  selectItem(ENGLISH_ALPHABET_DATA[0]);
                   setEnglishTab("all");
+                  syncNextListState(
+                    {
+                      languageMode: "english",
+                      activeTab,
+                      englishTab: "all",
+                      selectedMatraFilter: "all",
+                      englishAnatomyFilter: "all",
+                      numberRangeFilter: "all",
+                    },
+                    { resetSelection: true }
+                  );
                 }
               }}
               ariaLabel="ভাষা নির্বাচন"
@@ -1339,10 +1519,18 @@ export default function BanglaBornomalaLab() {
                     playPopSound();
                     setEnglishTab(tab);
                     setEnglishAnatomyFilter("all");
-                    if (tab === "all") selectItem(ENGLISH_ALPHABET_DATA[0]);
-                    else if (tab === "vowels") selectItem(ENGLISH_VOWELS[0]);
-                    else if (tab === "consonants") selectItem(ENGLISH_CONSONANTS[0]);
-                    else selectItem(ENGLISH_NUMBERS_DATA[0]);
+                    setNumberRangeFilter("all");
+                    syncNextListState(
+                      {
+                        languageMode: "english",
+                        activeTab,
+                        englishTab: tab,
+                        selectedMatraFilter,
+                        englishAnatomyFilter: "all",
+                        numberRangeFilter: "all",
+                      },
+                      { resetSelection: true }
+                    );
                   }}
                   ariaLabel="English alphabet category selection"
                   roleMode="tablist"
@@ -1452,19 +1640,19 @@ export default function BanglaBornomalaLab() {
                   onChange={(tab) => {
                     playPopSound();
                     setActiveTab(tab);
-                    if (tab === "vowels") {
-                      selectItem(VOWELS_DATA[0]);
-                      setSelectedMatraFilter("all");
-                    } else if (tab === "consonants") {
-                      selectItem(CONSONANTS_DATA[0]);
-                      setSelectedMatraFilter("all");
-                    } else if (tab === "karchinho") {
-                      selectItem(KAR_DATA[0]);
-                    } else if (tab === "juktoborno") {
-                      selectItem(JUKTOBORNO_DATA[0]);
-                    } else {
-                      selectItem(NUMBERS_DATA[0]);
-                    }
+                    setSelectedMatraFilter("all");
+                    setNumberRangeFilter("all");
+                    syncNextListState(
+                      {
+                        languageMode: "bangla",
+                        activeTab: tab,
+                        englishTab,
+                        selectedMatraFilter: "all",
+                        englishAnatomyFilter,
+                        numberRangeFilter: "all",
+                      },
+                      { resetSelection: true }
+                    );
                   }}
                   ariaLabel="বর্ণমালা শ্রেণি নির্বাচন"
                   roleMode="tablist"
@@ -1547,13 +1735,88 @@ export default function BanglaBornomalaLab() {
             )}
           </div>
 
+          {/* 🔀 Order Controls (Sequential / Shuffled), Random Pick & Stepper */}
+          {filteredList.length > 1 && (
+            <div className="flex flex-wrap items-center justify-between gap-2.5 px-3 py-2 rounded-2xl bg-[#F8FAFC] border border-slate-200/90">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-[11px] font-bold text-slate-500 hidden sm:inline">
+                  {isEnglish ? "Order:" : "বর্ণক্রম:"}
+                </span>
+                <SegmentedControl
+                  value={orderMode}
+                  onChange={handleOrderModeChange}
+                  ariaLabel={isEnglish ? "Letter display order" : "বর্ণ দেখানোর ক্রম নির্বাচন"}
+                  roleMode="radiogroup"
+                  size="sm"
+                  options={[
+                    {
+                      value: "sequential",
+                      label: isEnglish ? "In Order" : "ক্রমানুসার",
+                      icon: <ListOrdered className="w-3.5 h-3.5" />,
+                    },
+                    {
+                      value: "shuffled",
+                      label: isEnglish ? "Shuffled" : "এলোমেলো",
+                      icon: <Shuffle className="w-3.5 h-3.5" />,
+                    },
+                  ]}
+                />
+                {orderMode === "shuffled" && (
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    leftIcon={<RefreshCw className="w-3.5 h-3.5" />}
+                    onClick={handleReshuffleList}
+                    title={isEnglish ? "Shuffle again in a new random order" : "নতুন করে আবার এলোমেলো সাজাও"}
+                  >
+                    {isEnglish ? "Reshuffle" : "আবার শাফল"}
+                  </Button>
+                )}
+              </div>
+
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <Button
+                  variant="tonal"
+                  size="sm"
+                  leftIcon={<Dices className="w-4 h-4" />}
+                  onClick={handleRandomPick}
+                  title={isEnglish ? "Pick a random letter or number" : "বর্তমান তালিকা থেকে এলোমেলো একটি বেছে নাও"}
+                >
+                  {isEnglish ? "Random Pick" : "র‍্যান্ডম বাছাই"}
+                </Button>
+
+                <div className="flex items-center gap-0.5 bg-white border border-slate-200 rounded-xl p-0.5 shadow-2xs">
+                  <IconButton
+                    icon={<ChevronLeft className="w-4 h-4" />}
+                    ariaLabel={isEnglish ? "Previous item" : "আগেরটি"}
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => handleStepSelection(-1)}
+                  />
+                  <span className="text-xs font-bold text-slate-700 px-1.5 min-w-[44px] text-center tabular-nums">
+                    {isEnglish
+                      ? `${Math.max(1, currentDisplayedIndex + 1)}/${displayedList.length}`
+                      : `${toBnDigits(Math.max(1, currentDisplayedIndex + 1))}/${toBnDigits(displayedList.length)}`}
+                  </span>
+                  <IconButton
+                    icon={<ChevronRight className="w-4 h-4" />}
+                    ariaLabel={isEnglish ? "Next item" : "পরেরটি"}
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => handleStepSelection(1)}
+                  />
+                </div>
+              </div>
+            </div>
+          )}
+
           {/* 🔤 Interactive Letter Selection Scroll Grid */}
           <div 
             role="region" 
             aria-label={isEnglish ? "English letter list" : "বর্ণ তালিকা"}
             className="flex items-center gap-2.5 overflow-x-auto pb-3 pt-1 no-scrollbar"
           >
-            {filteredList.length === 0 ? (
+            {displayedList.length === 0 ? (
               <div className="w-full p-4 rounded-2xl border border-amber-200 bg-amber-50/70 flex flex-wrap items-center justify-between gap-3">
                 <span className="text-xs sm:text-sm font-bold text-amber-900">
                   {isEnglish
@@ -1568,13 +1831,21 @@ export default function BanglaBornomalaLab() {
                     setEnglishAnatomyFilter("all");
                     setSelectedMatraFilter("all");
                     setNumberRangeFilter("all");
+                    syncNextListState({
+                      languageMode,
+                      activeTab,
+                      englishTab,
+                      selectedMatraFilter: "all",
+                      englishAnatomyFilter: "all",
+                      numberRangeFilter: "all",
+                    });
                   }}
                 >
                   সব বর্ণ দেখাও
                 </Button>
               </div>
             ) : (
-              filteredList.map((item) => {
+              displayedList.map((item) => {
                 const isSelected = selectedItem.id === item.id;
                 const displayGlyph = isEnglish && "upperChar" in item
                   ? (item.type === "number" ? item.char : englishCase === "lower" ? item.lowerChar : englishCase === "pair" ? item.displayPair : item.upperChar)
@@ -1583,15 +1854,13 @@ export default function BanglaBornomalaLab() {
                 return (
                   <button
                     key={item.id}
+                    ref={(el) => {
+                      itemButtonRefs.current[item.id] = el;
+                    }}
                     type="button"
                     onClick={() => {
                       playPopSound();
-                      selectItem(item);
-                      if (isEnglish && "upperChar" in item) {
-                        handleSpeak(item.type === "number" ? item.name : `Letter ${item.upperChar}`);
-                      } else {
-                        handleSpeak(item.pureSound || item.name);
-                      }
+                      selectAndSpeakItem(item);
                     }}
                     aria-pressed={isSelected}
                     className={`min-w-[64px] sm:min-w-[74px] h-18 sm:h-20 rounded-[14px] border-2 flex flex-col items-center justify-center gap-0.5 shrink-0 transition-all cursor-pointer touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E] ${
@@ -2126,6 +2395,7 @@ export default function BanglaBornomalaLab() {
       <BornomalaFlashcardModal
         key={flashcardSessionKey}
         items={filteredList}
+        initialShuffledItems={orderMode === "shuffled" ? displayedList : undefined}
         isOpen={isFlashcardOpen}
         onClose={() => setIsFlashcardOpen(false)}
         languageMode={languageMode}

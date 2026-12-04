@@ -600,9 +600,9 @@ export default function IntroducingJerinVisualStage({
           <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 px-4 py-2.5 rounded-2xl bg-slate-900/95 text-white shadow-xl border border-sky-400 flex items-center gap-3 animate-scale-up">
             <span className="text-xl p-1.5 rounded-xl bg-white/10">{activeHotspot.icon}</span>
             <div>
-              <p className="text-sm font-black text-sky-300 flex items-center gap-1.5">
+              <p className="text-sm font-bold text-sky-300 flex items-center gap-1.5">
                 <span>{activeHotspot.name}</span>
-                <Volume2 className="w-3.5 h-3.5 text-sky-400 animate-pulse" />
+                <Volume2 className="w-3.5 h-3.5 text-sky-400 " />
               </p>
               <p className="text-xs text-slate-200 font-semibold">{activeHotspot.bangla}</p>
             </div>
@@ -613,7 +613,7 @@ export default function IntroducingJerinVisualStage({
       {/* 🧭 Bottom Status Ribbon */}
       <div className="p-2 sm:p-2.5 bg-white/95 border-t border-slate-200/80 flex items-center justify-between gap-2 shrink-0">
         <div className="flex items-center gap-2 text-xs font-bold text-slate-700">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+          <span className="w-2 h-2 rounded-full bg-emerald-500 " />
           <span>
             {viewMode === "campus"
               ? "🏫 মোহনপুর সরকারি প্রাথমিক বিদ্যালয় ও জেরিনের সুখী পরিবার"

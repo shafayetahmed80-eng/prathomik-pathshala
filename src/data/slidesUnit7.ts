@@ -1,4 +1,4 @@
-import type { SlideDeck } from "./slidesData";
+import type { SlideDeck } from "./slidesTypes";
 
 // =========================================================================
 // DECK: CLASS 3 ENGLISH - UNIT 7 LESSON 2: USES OF WATER (NCTB 2026 VERBATIM)
@@ -507,4 +507,8 @@ export const USES_OF_WATER_SLIDE_DECK: SlideDeck = {
       }
     ]
   }
+};
+
+export const CLASS3_UNIT7_DECKS: Record<string, SlideDeck> = {
+  "uses-of-water": USES_OF_WATER_SLIDE_DECK,
 };

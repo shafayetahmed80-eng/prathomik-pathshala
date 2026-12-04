@@ -86,19 +86,19 @@ export default function SunilRahatFriendshipVisualStage({
       {/* Header Banner */}
       <div className="flex items-center justify-between pb-3 border-b border-emerald-200/70 gap-2 flex-wrap">
         <div className="flex items-center gap-2.5">
-          <div className="w-10 h-10 rounded-2xl bg-linear-to-tr from-emerald-600 to-teal-500 text-white flex items-center justify-center font-black text-xl shadow-md ring-2 ring-emerald-200 shrink-0">
+          <div className="w-10 h-10 rounded-2xl bg-linear-to-tr from-emerald-600 to-teal-500 text-white flex items-center justify-center font-bold text-xl shadow-md ring-2 ring-emerald-200 shrink-0">
             🤝
           </div>
           <div>
             <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
+              <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
                 Unit 2 • Lesson 5
               </span>
               <span className="text-[10px] font-bold text-teal-700 bg-teal-100/80 px-2 py-0.5 rounded-full">
                 Best Friends & Classmates (pp. 31–34)
               </span>
             </div>
-            <h3 className="font-black text-slate-800 text-sm sm:text-base leading-tight mt-0.5">
+            <h3 className="font-bold text-slate-800 text-sm sm:text-base leading-tight mt-0.5">
               My Friend — Sunil & Rahat (সুনীল ও রাহাতের বন্ধুত্ব)
             </h3>
           </div>
@@ -160,7 +160,7 @@ export default function SunilRahatFriendshipVisualStage({
             {/* Visual Banyan Tree Setting */}
             <div className="relative rounded-2xl bg-linear-to-b from-emerald-100 via-teal-100 to-green-200 border-2 border-emerald-300 p-4 shadow-md text-center overflow-hidden">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-black text-emerald-950 bg-white/80 px-2.5 py-0.5 rounded-xl border border-emerald-200 shadow-2xs">
+                <span className="text-xs font-bold text-emerald-950 bg-white/80 px-2.5 py-0.5 rounded-xl border border-emerald-200 shadow-2xs">
                   🌳 Under the Big Banyan Tree
                 </span>
                 <span className="text-xs font-bold text-teal-800 bg-teal-100 px-2 py-0.5 rounded-full">
@@ -173,7 +173,7 @@ export default function SunilRahatFriendshipVisualStage({
                 {/* Sunil Left */}
                 <div className="flex flex-col items-center">
                   <span className="text-4xl mb-1">👦</span>
-                  <span className="font-black text-xs text-slate-800">Sunil</span>
+                  <span className="font-bold text-xs text-slate-800">Sunil</span>
                   <span className="text-[10px] text-emerald-800 bg-white/80 px-2 py-0.5 rounded-full mt-1">
                     Homemade Parata 🫓
                   </span>
@@ -186,7 +186,7 @@ export default function SunilRahatFriendshipVisualStage({
                   }`}
                 >
                   <span className="text-3xl mb-1">🍱 🍎 🥪</span>
-                  <span className="text-[11px] font-black text-emerald-900">
+                  <span className="text-[11px] font-bold text-emerald-900">
                     {tiffinShared ? "Tiffin Shared with Joy! ❤️" : "Click to Share Tiffin"}
                   </span>
                 </div>
@@ -194,7 +194,7 @@ export default function SunilRahatFriendshipVisualStage({
                 {/* Rahat Right */}
                 <div className="flex flex-col items-center">
                   <span className="text-4xl mb-1">👦</span>
-                  <span className="font-black text-xs text-slate-800">Rahat</span>
+                  <span className="font-bold text-xs text-slate-800">Rahat</span>
                   <span className="text-[10px] text-teal-800 bg-white/80 px-2 py-0.5 rounded-full mt-1">
                     Sweet Mangoes 🥭
                   </span>
@@ -226,7 +226,7 @@ export default function SunilRahatFriendshipVisualStage({
 
               <div className="text-xs font-bold text-slate-700">
                 <span>Friendship Moments: </span>
-                <span className="font-black text-emerald-800">{tiffinCount} Times ★</span>
+                <span className="font-bold text-emerald-800">{tiffinCount} Times ★</span>
               </div>
             </div>
           </div>
@@ -242,7 +242,7 @@ export default function SunilRahatFriendshipVisualStage({
               <div className="p-3 bg-white rounded-2xl border-2 border-indigo-200 shadow-sm flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-xs font-black text-indigo-900 flex items-center gap-1">
+                    <span className="text-xs font-bold text-indigo-900 flex items-center gap-1">
                       <Palette className="w-3.5 h-3.5 text-indigo-600" />
                       <span>Sunil's Hobby: Drawing</span>
                     </span>
@@ -273,7 +273,7 @@ export default function SunilRahatFriendshipVisualStage({
               <div className="p-3 bg-white rounded-2xl border-2 border-amber-200 shadow-sm flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-xs font-black text-amber-900 flex items-center gap-1">
+                    <span className="text-xs font-bold text-amber-900 flex items-center gap-1">
                       <BookOpen className="w-3.5 h-3.5 text-amber-600" />
                       <span>Rahat's Hobby: Reading</span>
                     </span>
@@ -310,7 +310,7 @@ export default function SunilRahatFriendshipVisualStage({
           <div className="space-y-3">
             {/* Visual Football Ground */}
             <div className="relative rounded-2xl bg-linear-to-b from-sky-100 via-emerald-100 to-green-200 border-2 border-emerald-300 p-4 shadow-md text-center">
-              <span className="text-xs font-black text-emerald-950 bg-white/80 px-2.5 py-0.5 rounded-xl border border-emerald-200 shadow-2xs inline-block mb-2">
+              <span className="text-xs font-bold text-emerald-950 bg-white/80 px-2.5 py-0.5 rounded-xl border border-emerald-200 shadow-2xs inline-block mb-2">
                 ⚽ School Ground: Afternoon Football Match
               </span>
 
@@ -318,20 +318,20 @@ export default function SunilRahatFriendshipVisualStage({
               <div className="my-2 p-3 bg-white/80 rounded-2xl border border-emerald-300 flex items-center justify-around">
                 <div className="text-center">
                   <span className="text-3xl block">👦</span>
-                  <span className="text-[10px] font-black text-slate-700">Sunil</span>
+                  <span className="text-[10px] font-bold text-slate-700">Sunil</span>
                 </div>
                 <div className={`text-4xl transition-all duration-300 ${isKicking ? "scale-150 rotate-45" : ""}`}>
                   ⚽
                 </div>
                 <div className="text-center">
                   <span className="text-3xl block">👦</span>
-                  <span className="text-[10px] font-black text-slate-700">Rahat</span>
+                  <span className="text-[10px] font-bold text-slate-700">Rahat</span>
                 </div>
                 <div className="text-3xl">🥅</div>
               </div>
 
               {isKicking && (
-                <div className="mt-1 bg-emerald-800 text-white p-1.5 rounded-xl text-center text-xs font-black animate-pulse">
+                <div className="mt-1 bg-emerald-800 text-white p-1.5 rounded-xl text-center text-xs font-bold ">
                   ⚡ "Great pass by Sunil, and a fantastic goal by Rahat!"
                 </div>
               )}
@@ -352,7 +352,7 @@ export default function SunilRahatFriendshipVisualStage({
 
               <div className="flex items-center gap-2">
                 <span className="text-xs font-bold text-slate-700">Goals Scored:</span>
-                <span className="px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 font-black text-xs">
+                <span className="px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 font-bold text-xs">
                   {goalsScored} Goals 🏆
                 </span>
               </div>

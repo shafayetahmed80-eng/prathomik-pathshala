@@ -17,9 +17,10 @@ import {
   MoveHorizontal,
   Square,
 } from "lucide-react";
-import type { PDFDocumentProxy, RenderTask } from "pdfjs-dist";
+import type { PDFDocumentProxy, PDFPageProxy, RenderTask } from "pdfjs-dist";
 import { safeSpeak, stopSpeech } from "@/utils/mobileSpeech";
 import { Button, IconButton, getButtonClasses } from "@/components/ui";
+import { openFastPdfDocument, PdfFetchError } from "@/utils/pdfClient";
 
 interface BookReaderModalProps {
   isOpen: boolean;
@@ -40,6 +41,61 @@ type DocLoadState =
 const MIN_ZOOM = 0.5;
 const MAX_ZOOM = 2.5;
 const ZOOM_STEP = 0.25;
+const MAX_CACHED_CANVAS_PAGES = 6;
+
+interface PageRenderGeometry {
+  cssWidth: number;
+  cssHeight: number;
+  canvasWidth: number;
+  canvasHeight: number;
+  renderScale: number;
+}
+
+function computePageGeometry(
+  page: PDFPageProxy,
+  viewportSize: { width: number; height: number },
+  fitMode: "width" | "page",
+  zoom: number,
+  isFullscreen: boolean
+): PageRenderGeometry {
+  const baseViewport = page.getViewport({ scale: 1 });
+  const isCompact = typeof window !== "undefined" && window.innerWidth < 640;
+  const horizontalPadding = isCompact ? 16 : 32;
+  const verticalPadding = isCompact ? 16 : 28;
+  const availWidth = Math.max(260, viewportSize.width - horizontalPadding);
+  const availHeight = Math.max(260, viewportSize.height - verticalPadding);
+
+  const widthScale = availWidth / baseViewport.width;
+  const heightScale = availHeight / baseViewport.height;
+  const fitScale =
+    fitMode === "page"
+      ? Math.min(widthScale, heightScale)
+      : Math.min(widthScale, (isFullscreen ? 1120 : 960) / baseViewport.width);
+
+  const cssScale = fitScale * zoom;
+  const cssWidth = Math.max(1, Math.floor(baseViewport.width * cssScale));
+  const cssHeight = Math.max(1, Math.floor(baseViewport.height * cssScale));
+
+  const rawDpr = typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1;
+  let renderScale = cssScale * Math.min(rawDpr, 1.5);
+
+  // Cap backing canvas pixels so main-thread rasterization stays crisp yet fast on laptop & mobile
+  const maxPixels = zoom > 1.25 ? 3_200_000 : 1_850_000;
+  const estViewport = page.getViewport({ scale: renderScale });
+  const estArea = estViewport.width * estViewport.height;
+  if (estArea > maxPixels && estArea > 0) {
+    renderScale *= Math.sqrt(maxPixels / estArea);
+  }
+
+  const finalViewport = page.getViewport({ scale: renderScale });
+  return {
+    cssWidth,
+    cssHeight,
+    canvasWidth: Math.max(1, Math.floor(finalViewport.width)),
+    canvasHeight: Math.max(1, Math.floor(finalViewport.height)),
+    renderScale,
+  };
+}
 
 export default function BookReaderModal({
   isOpen,
@@ -74,6 +130,22 @@ export default function BookReaderModal({
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const renderTaskRef = useRef<RenderTask | null>(null);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const pageCanvasCacheRef = useRef<Map<string, HTMLCanvasElement>>(new Map());
+  const inFlightPreRenderRef = useRef<{
+    doc: PDFDocumentProxy;
+    cacheKey: string;
+    canvas: HTMLCanvasElement;
+    task: RenderTask;
+    promise: Promise<HTMLCanvasElement | null>;
+  } | null>(null);
+  const lastPaintedGeometryRef = useRef<{
+    doc: PDFDocumentProxy;
+    page: number;
+    canvasWidth: number;
+    canvasHeight: number;
+    cssWidth: number;
+    cssHeight: number;
+  } | null>(null);
 
   const pdfUrl = `/api/pdf?class=${encodeURIComponent(classId)}&type=${encodeURIComponent(type)}&file=${encodeURIComponent(bookName)}`;
   const downloadUrl = `${pdfUrl}&download=1`;
@@ -104,11 +176,11 @@ export default function BookReaderModal({
     setPageSelection({ key: requestKey, page: clamped });
     setPageInputDraft(null);
     if (viewportRef.current) {
-      viewportRef.current.scrollTo({ top: 0, behavior: "smooth" });
+      viewportRef.current.scrollTo({ top: 0, behavior: "auto" });
     }
   };
 
-  // Load PDF document via PDF.js (local collection, direct R2 CORS, or automatic Range proxy)
+  // Load PDF document via prewarmed PDF.js worker + single-request 512 KB linearized Range transport
   useEffect(() => {
     if (!isOpen) return;
 
@@ -116,68 +188,17 @@ export default function BookReaderModal({
     const controller = new AbortController();
     let loadedDoc: PDFDocumentProxy | null = null;
     let activeLoadingTask: { destroy: () => Promise<void> } | null = null;
+    const pageCache = pageCanvasCacheRef.current;
 
     document.body.style.overflow = "hidden";
 
     const loadBook = async () => {
       try {
-        const headRes = await fetch(pdfUrl, {
-          method: "HEAD",
+        const { doc, loadingTask } = await openFastPdfDocument(pdfUrl, {
           signal: controller.signal,
+          forceFresh: retryToken > 0,
         });
-
-        if (cancelled) return;
-
-        if (!headRes.ok) {
-          setDocState({
-            key: requestKey,
-            status: "error",
-            errorCode: headRes.headers.get("x-pdf-error-code") || "UNAVAILABLE",
-          });
-          return;
-        }
-
-        const rawLen = Number(
-          headRes.headers.get("x-pdf-size") || headRes.headers.get("content-length") || "0"
-        );
-        const knownLength = Number.isFinite(rawLen) && rawLen > 0 ? rawLen : undefined;
-        const pdfSource = headRes.headers.get("x-pdf-source");
-
-        const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
-        if (cancelled) return;
-
-        pdfjs.GlobalWorkerOptions.workerSrc = "/pdfjs/pdf.worker.min.mjs";
-
-        const openDocument = async (sourceUrl: string) => {
-          const loadingTask = pdfjs.getDocument({
-            url: sourceUrl,
-            cMapUrl: "/pdfjs/cmaps/",
-            cMapPacked: true,
-            standardFontDataUrl: "/pdfjs/standard_fonts/",
-            rangeChunkSize: 262144,
-            disableAutoFetch: true,
-            ...(knownLength ? { length: knownLength, disableStream: true } : {}),
-          });
-          activeLoadingTask = loadingTask;
-          return loadingTask.promise;
-        };
-
-        let doc: PDFDocumentProxy;
-        try {
-          doc = await openDocument(pdfUrl);
-        } catch (directErr) {
-          if (cancelled) return;
-          if (pdfSource === "cloudflare-r2") {
-            setDocState({
-              key: requestKey,
-              status: "loading",
-              note: "মোবাইল রিডার সংযোগ প্রস্তুত হচ্ছে...",
-            });
-            doc = await openDocument(`${pdfUrl}&proxy=1`);
-          } else {
-            throw directErr;
-          }
-        }
+        activeLoadingTask = loadingTask;
 
         if (cancelled) {
           doc.destroy().catch(() => {});
@@ -194,10 +215,11 @@ export default function BookReaderModal({
       } catch (err: unknown) {
         if (cancelled) return;
         if (err instanceof DOMException && err.name === "AbortError") return;
+        const code = err instanceof PdfFetchError ? err.code || "UNAVAILABLE" : "LOAD_FAILED";
         setDocState({
           key: requestKey,
           status: "error",
-          errorCode: "LOAD_FAILED",
+          errorCode: code,
         });
       }
     };
@@ -209,10 +231,22 @@ export default function BookReaderModal({
       controller.abort();
       document.body.style.overflow = "";
       stopSpeech();
+      lastPaintedGeometryRef.current = null;
+      if (inFlightPreRenderRef.current) {
+        try {
+          inFlightPreRenderRef.current.task.cancel();
+        } catch {}
+        inFlightPreRenderRef.current = null;
+      }
+      for (const cachedCanvas of pageCache.values()) {
+        cachedCanvas.width = 0;
+        cachedCanvas.height = 0;
+      }
+      pageCache.clear();
       activeLoadingTask?.destroy().catch(() => {});
       loadedDoc?.destroy().catch(() => {});
     };
-  }, [isOpen, pdfUrl, requestKey]);
+  }, [isOpen, pdfUrl, requestKey, retryToken]);
 
   // Measure viewport dimensions cleanly (adapts to laptop/mobile resize & fullscreen toggle)
   useEffect(() => {
@@ -283,14 +317,140 @@ export default function BookReaderModal({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen, onClose, numPages, currentPage, requestKey]);
 
-  // Render active PDF page into HiDPI canvas
+  // Render active PDF page into cached HiDPI canvas + idle-prerender adjacent pages
   useEffect(() => {
     if (!isOpen || !activeDoc || viewportSize.width <= 0 || viewportSize.height <= 0) return;
 
     let renderCancelled = false;
+    let preRenderTimer: ReturnType<typeof setTimeout> | null = null;
     const startTimer = setTimeout(() => {
       if (!renderCancelled) setIsPageRendering(true);
     }, 120);
+
+    const storeCachedCanvas = (cacheKey: string, sourceCanvas: HTMLCanvasElement) => {
+      const cache = pageCanvasCacheRef.current;
+      if (cache.has(cacheKey)) {
+        cache.delete(cacheKey);
+      } else {
+        while (cache.size >= MAX_CACHED_CANVAS_PAGES) {
+          const oldestKey = cache.keys().next().value;
+          if (oldestKey === undefined) break;
+          const oldestCanvas = cache.get(oldestKey);
+          if (oldestCanvas) {
+            oldestCanvas.width = 0;
+            oldestCanvas.height = 0;
+          }
+          cache.delete(oldestKey);
+        }
+      }
+      cache.set(cacheKey, sourceCanvas);
+    };
+
+    const preRenderNextPage = async () => {
+      const targetPage = currentPage + 1;
+      if (targetPage > activeDoc.numPages || renderCancelled) return;
+      try {
+        const adjPage = await activeDoc.getPage(targetPage);
+        if (renderCancelled) return;
+
+        const geom = computePageGeometry(adjPage, viewportSize, fitMode, zoom, isFullscreen);
+        const adjKey = `${targetPage}::${geom.canvasWidth}x${geom.canvasHeight}`;
+        if (
+          pageCanvasCacheRef.current.has(adjKey) ||
+          inFlightPreRenderRef.current?.cacheKey === adjKey
+        ) {
+          return;
+        }
+
+        const offscreen = document.createElement("canvas");
+        offscreen.width = geom.canvasWidth;
+        offscreen.height = geom.canvasHeight;
+        const offCtx = offscreen.getContext("2d", { alpha: false });
+        if (!offCtx) return;
+
+        offCtx.fillStyle = "#ffffff";
+        offCtx.fillRect(0, 0, geom.canvasWidth, geom.canvasHeight);
+
+        const adjViewport = adjPage.getViewport({ scale: geom.renderScale });
+        const task = adjPage.render({
+          canvasContext: offCtx,
+          viewport: adjViewport,
+        });
+
+        const promise = (async (): Promise<HTMLCanvasElement | null> => {
+          try {
+            await task.promise;
+            storeCachedCanvas(adjKey, offscreen);
+            return offscreen;
+          } catch {
+            offscreen.width = 0;
+            offscreen.height = 0;
+            return null;
+          } finally {
+            if (inFlightPreRenderRef.current?.task === task) {
+              inFlightPreRenderRef.current = null;
+            }
+          }
+        })();
+
+        inFlightPreRenderRef.current = {
+          doc: activeDoc,
+          cacheKey: adjKey,
+          canvas: offscreen,
+          task,
+          promise,
+        };
+        await promise;
+      } catch {
+        // Ignore pre-render failures cleanly
+      }
+    };
+
+    const paintFromBitmap = (
+      canvas: HTMLCanvasElement,
+      ctx: CanvasRenderingContext2D,
+      bitmap: HTMLCanvasElement,
+      cacheKey: string,
+      geom: PageRenderGeometry
+    ) => {
+      if (canvas.width !== geom.canvasWidth) canvas.width = geom.canvasWidth;
+      if (canvas.height !== geom.canvasHeight) canvas.height = geom.canvasHeight;
+      canvas.style.width = `${geom.cssWidth}px`;
+      canvas.style.height = `${geom.cssHeight}px`;
+
+      ctx.drawImage(bitmap, 0, 0);
+
+      // Promote to MRU position
+      pageCanvasCacheRef.current.delete(cacheKey);
+      pageCanvasCacheRef.current.set(cacheKey, bitmap);
+      lastPaintedGeometryRef.current = {
+        doc: activeDoc,
+        page: currentPage,
+        canvasWidth: geom.canvasWidth,
+        canvasHeight: geom.canvasHeight,
+        cssWidth: geom.cssWidth,
+        cssHeight: geom.cssHeight,
+      };
+
+      clearTimeout(startTimer);
+      setIsPageRendering(false);
+      setRenderedPageKey(currentRenderId);
+
+      preRenderTimer = setTimeout(() => {
+        if (!renderCancelled) preRenderNextPage().catch(() => {});
+      }, 150);
+    };
+
+    const cancelMismatchedPreRender = (targetKey?: string) => {
+      const inflight = inFlightPreRenderRef.current;
+      if (!inflight) return;
+      if (!targetKey || inflight.doc !== activeDoc || inflight.cacheKey !== targetKey) {
+        try {
+          inflight.task.cancel();
+        } catch {}
+        inFlightPreRenderRef.current = null;
+      }
+    };
 
     const renderPage = async () => {
       try {
@@ -309,27 +469,59 @@ export default function BookReaderModal({
         const ctx = canvas.getContext("2d", { alpha: false });
         if (!ctx) return;
 
-        const baseViewport = page.getViewport({ scale: 1 });
-        const horizontalPadding = window.innerWidth < 640 ? 16 : 32;
-        const verticalPadding = window.innerWidth < 640 ? 16 : 28;
-        const availWidth = Math.max(260, viewportSize.width - horizontalPadding);
-        const availHeight = Math.max(260, viewportSize.height - verticalPadding);
+        const geom = computePageGeometry(page, viewportSize, fitMode, zoom, isFullscreen);
+        const cacheKey = `${currentPage}::${geom.canvasWidth}x${geom.canvasHeight}`;
 
-        const widthScale = availWidth / baseViewport.width;
-        const heightScale = availHeight / baseViewport.height;
-        const fitScale =
-          fitMode === "page"
-            ? Math.min(widthScale, heightScale)
-            : Math.min(widthScale, (isFullscreen ? 1120 : 960) / baseViewport.width);
+        // Skip redundant re-paint if viewport height changed without altering target pixel dimensions
+        const lastPainted = lastPaintedGeometryRef.current;
+        if (
+          lastPainted &&
+          lastPainted.doc === activeDoc &&
+          lastPainted.page === currentPage &&
+          lastPainted.canvasWidth === geom.canvasWidth &&
+          lastPainted.canvasHeight === geom.canvasHeight &&
+          lastPainted.cssWidth === geom.cssWidth &&
+          lastPainted.cssHeight === geom.cssHeight
+        ) {
+          clearTimeout(startTimer);
+          setIsPageRendering(false);
+          setRenderedPageKey(currentRenderId);
+          return;
+        }
 
-        const cssScale = fitScale * zoom;
-        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-        const renderViewport = page.getViewport({ scale: cssScale * dpr });
+        const cachedCanvas = pageCanvasCacheRef.current.get(cacheKey);
+        if (
+          cachedCanvas &&
+          cachedCanvas.width === geom.canvasWidth &&
+          cachedCanvas.height === geom.canvasHeight
+        ) {
+          cancelMismatchedPreRender();
+          paintFromBitmap(canvas, ctx, cachedCanvas, cacheKey, geom);
+          return;
+        }
 
-        canvas.width = Math.max(1, Math.floor(renderViewport.width));
-        canvas.height = Math.max(1, Math.floor(renderViewport.height));
-        canvas.style.width = `${Math.floor(baseViewport.width * cssScale)}px`;
-        canvas.style.height = `${Math.floor(baseViewport.height * cssScale)}px`;
+        // If background pre-render is already painting this exact page/size, reuse it instead of canceling!
+        const inflight = inFlightPreRenderRef.current;
+        if (inflight && inflight.doc === activeDoc && inflight.cacheKey === cacheKey) {
+          const completed = await inflight.promise;
+          if (renderCancelled) return;
+          if (
+            completed &&
+            completed.width === geom.canvasWidth &&
+            completed.height === geom.canvasHeight
+          ) {
+            paintFromBitmap(canvas, ctx, completed, cacheKey, geom);
+            return;
+          }
+        } else {
+          cancelMismatchedPreRender(cacheKey);
+        }
+
+        const renderViewport = page.getViewport({ scale: geom.renderScale });
+        canvas.width = geom.canvasWidth;
+        canvas.height = geom.canvasHeight;
+        canvas.style.width = `${geom.cssWidth}px`;
+        canvas.style.height = `${geom.cssHeight}px`;
 
         ctx.fillStyle = "#ffffff";
         ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -340,16 +532,38 @@ export default function BookReaderModal({
         });
         renderTaskRef.current = task;
         await task.promise;
+        if (renderTaskRef.current === task) {
+          renderTaskRef.current = null;
+        }
 
         if (renderCancelled) return;
+
+        // Snapshot into LRU offscreen bitmap cache so back/forth page flips are instant
+        const snapshot = document.createElement("canvas");
+        snapshot.width = geom.canvasWidth;
+        snapshot.height = geom.canvasHeight;
+        const snapCtx = snapshot.getContext("2d", { alpha: false });
+        if (snapCtx) {
+          snapCtx.drawImage(canvas, 0, 0);
+          storeCachedCanvas(cacheKey, snapshot);
+        }
+
+        lastPaintedGeometryRef.current = {
+          doc: activeDoc,
+          page: currentPage,
+          canvasWidth: geom.canvasWidth,
+          canvasHeight: geom.canvasHeight,
+          cssWidth: geom.cssWidth,
+          cssHeight: geom.cssHeight,
+        };
+
         clearTimeout(startTimer);
         setIsPageRendering(false);
         setRenderedPageKey(currentRenderId);
 
-        // Silently warm next page in background for zero-lag page flipping
-        if (currentPage < activeDoc.numPages) {
-          activeDoc.getPage(currentPage + 1).catch(() => {});
-        }
+        preRenderTimer = setTimeout(() => {
+          if (!renderCancelled) preRenderNextPage().catch(() => {});
+        }, 150);
       } catch (err: unknown) {
         clearTimeout(startTimer);
         if (renderCancelled) return;
@@ -364,6 +578,7 @@ export default function BookReaderModal({
     return () => {
       renderCancelled = true;
       clearTimeout(startTimer);
+      if (preRenderTimer) clearTimeout(preRenderTimer);
       if (renderTaskRef.current) {
         try {
           renderTaskRef.current.cancel();
@@ -533,6 +748,7 @@ export default function BookReaderModal({
               }
             }
           }}
+          style={{ scrollbarGutter: "stable" }}
           className="relative flex-1 min-h-0 bg-slate-200/80 overflow-auto p-2 sm:p-3 touch-pan-x touch-pan-y w-full"
         >
           {hasError ? (

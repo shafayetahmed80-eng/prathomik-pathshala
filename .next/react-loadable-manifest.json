@@ -2,20 +2,349 @@
   "..\\node_modules\\next\\dist\\client\\index.js -> ../pages/_app": {
     "id": 9585,
     "files": [
-      "static/chunks/966.2d9bb0e8fc4025c2.js"
+      "static/chunks/1966.d10b448f42cccd98.js"
     ]
   },
   "..\\node_modules\\next\\dist\\client\\index.js -> ../pages/_error": {
     "id": 3899,
     "files": [
-      "static/chunks/899.5ce6b3cbad015b59.js"
+      "static/chunks/3899.55a0943bf5e7fec7.js"
     ]
   },
-  "components\\BookReaderModal.tsx -> pdfjs-dist/legacy/build/pdf.mjs": {
+  "components\\ActivityAColoringCanvas.tsx -> canvas-confetti": {
+    "id": 3855,
+    "files": [
+      "static/chunks/3855-57e16b0d5e97827c.js"
+    ]
+  },
+  "components\\MultimediaSlideDeck.tsx -> ./slides/SlideLessonSelectorModal": {
+    "id": 5924,
+    "files": [
+      "static/chunks/5924.794ece0737ff20bb.js"
+    ]
+  },
+  "components\\MultimediaSlideDeck.tsx -> ./slides/SlideSmartMarkerOverlay": {
+    "id": 8745,
+    "files": [
+      "static/chunks/8745.4b6fce77be1c05d9.js"
+    ]
+  },
+  "components\\MultimediaSlideDeck.tsx -> ./slides/SlideWorksheetModal": {
+    "id": 725,
+    "files": [
+      "static/chunks/725.30a9805c7c3a0543.js"
+    ]
+  },
+  "components\\MultimediaSlideDeck.tsx -> ./slides/slideOfflineHtmlExport": {
+    "id": 5812,
+    "files": [
+      "static/chunks/5812.f29978f96be8a089.js"
+    ]
+  },
+  "components\\MultimediaSlideDeck.tsx -> canvas-confetti": {
+    "id": 3855,
+    "files": [
+      "static/chunks/3855-57e16b0d5e97827c.js"
+    ]
+  },
+  "components\\SlideInteractiveActivities.tsx -> canvas-confetti": {
+    "id": 3855,
+    "files": [
+      "static/chunks/3855-57e16b0d5e97827c.js"
+    ]
+  },
+  "components\\slides\\SlideDialogs.tsx -> canvas-confetti": {
+    "id": 3855,
+    "files": [
+      "static/chunks/3855-57e16b0d5e97827c.js"
+    ]
+  },
+  "components\\slides\\SlideSmartMarkerOverlay.tsx -> canvas-confetti": {
+    "id": 3855,
+    "files": [
+      "static/chunks/3855-57e16b0d5e97827c.js"
+    ]
+  },
+  "components\\slides\\SlideVisualStageHost.tsx -> ../ActivityAColoringCanvas": {
+    "id": 5897,
+    "files": [
+      "static/chunks/5897.7a75dfe1b0b735c6.js"
+    ]
+  },
+  "components\\slides\\SlideVisualStageHost.tsx -> ../CalendarMonthsVisualStage": {
+    "id": 1883,
+    "files": [
+      "static/chunks/4264.d6f2b74de47d6911.js"
+    ]
+  },
+  "components\\slides\\SlideVisualStageHost.tsx -> ../FazleAnitaBreakfastVisualStage": {
+    "id": 2327,
+    "files": [
+      "static/chunks/3855-57e16b0d5e97827c.js",
+      "static/chunks/2327.b5639e81f32f0928.js"
+    ]
+  },
+  "components\\slides\\SlideVisualStageHost.tsx -> ../GenericLessonVisualStage": {
+    "id": 6377,
+    "files": [
+      "static/chunks/6377.d9a5faed6ad986e4.js"
+    ]
+  },
+  "components\\slides\\SlideVisualStageHost.tsx -> ../HandwashingVisualStage": {
+    "id": 2802,
+    "files": [
+      "static/chunks/2802.2ad81ecbda16701e.js"
+    ]
+  },
+  "components\\slides\\SlideVisualStageHost.tsx -> ../HillFestivalVisualStage": {
+    "id": 959,
+    "files": [
+      "static/chunks/3855-57e16b0d5e97827c.js",
+      "static/chunks/959.138956d27dccc1a9.js"
+    ]
+  },
+  "components\\slides\\SlideVisualStageHost.tsx -> ../InclusiveEducationVisualStage": {
+    "id": 6148,
+    "files": [
+      "static/chunks/3855-57e16b0d5e97827c.js",
+      "static/chunks/6148.7db56411faa79866.js"
+    ]
+  },
+  "components\\slides\\SlideVisualStageHost.tsx -> ../IntroducingJerinVisualStage": {
+    "id": 3963,
+    "files": [
+      "static/chunks/3963.c0ad509c7f6a6376.js"
+    ]
+  },
+  "components\\slides\\SlideVisualStageHost.tsx -> ../KiteCraftingVisualStage": {
+    "id": 8497,
+    "files": [
+      "static/chunks/8497.dad72c06cfb5104b.js"
+    ]
+  },
+  "components\\slides\\SlideVisualStageHost.tsx -> ../NusairCleanlinessVisualStage": {
+    "id": 49,
+    "files": [
+      "static/chunks/3855-57e16b0d5e97827c.js",
+      "static/chunks/49.e60bb33d5a1e2c1f.js"
+    ]
+  },
+  "components\\slides\\SlideVisualStageHost.tsx -> ../OsmansVillageLifeVisualStage": {
+    "id": 1835,
+    "files": [
+      "static/chunks/3855-57e16b0d5e97827c.js",
+      "static/chunks/1835.e79898ff6e484768.js"
+    ]
+  },
+  "components\\slides\\SlideVisualStageHost.tsx -> ../OyshisCityLifeVisualStage": {
+    "id": 9594,
+    "files": [
+      "static/chunks/3855-57e16b0d5e97827c.js",
+      "static/chunks/9594.ea096a3727648cad.js"
+    ]
+  },
+  "components\\slides\\SlideVisualStageHost.tsx -> ../PorshisSchoolVisualStage": {
+    "id": 8602,
+    "files": [
+      "static/chunks/3855-57e16b0d5e97827c.js",
+      "static/chunks/8602.651d27bcc025dcee.js"
+    ]
+  },
+  "components\\slides\\SlideVisualStageHost.tsx -> ../SabihasFamilyVisualStage": {
+    "id": 6659,
+    "files": [
+      "static/chunks/3855-57e16b0d5e97827c.js",
+      "static/chunks/6659.a9c539e9598a2115.js"
+    ]
+  },
+  "components\\slides\\SlideVisualStageHost.tsx -> ../SaveWaterVisualStage": {
+    "id": 1599,
+    "files": [
+      "static/chunks/3855-57e16b0d5e97827c.js",
+      "static/chunks/1599.ff30fa22b399971b.js"
+    ]
+  },
+  "components\\slides\\SlideVisualStageHost.tsx -> ../SchoolLibraryCardVisualStage": {
+    "id": 9834,
+    "files": [
+      "static/chunks/9834.ae59ff22d9be7da9.js"
+    ]
+  },
+  "components\\slides\\SlideVisualStageHost.tsx -> ../StoryVisualStage": {
+    "id": 4037,
+    "files": [
+      "static/chunks/4037.2b35177252d8fafa.js"
+    ]
+  },
+  "components\\slides\\SlideVisualStageHost.tsx -> ../SunilRahatFriendshipVisualStage": {
+    "id": 2145,
+    "files": [
+      "static/chunks/3855-57e16b0d5e97827c.js",
+      "static/chunks/2145.2a5d534c1567b21f.js"
+    ]
+  },
+  "components\\slides\\SlideVisualStageHost.tsx -> ../WaterPollutionVisualStage": {
+    "id": 8191,
+    "files": [
+      "static/chunks/3855-57e16b0d5e97827c.js",
+      "static/chunks/8191.70840e6f58ef1527.js"
+    ]
+  },
+  "components\\slides\\SlideVisualStageHost.tsx -> ./BanglaSahityaVisualStage": {
+    "id": 1857,
+    "files": [
+      "static/chunks/1857.31d6339e654f1d4e.js"
+    ]
+  },
+  "components\\slides\\SlideVisualStageHost.tsx -> ./Class4English2026VisualStage": {
+    "id": 9483,
+    "files": [
+      "static/chunks/9483.641502f7524d124d.js"
+    ]
+  },
+  "components\\slides\\SlideVisualStageHost.tsx -> ./Class4Math2026VisualStage": {
+    "id": 2271,
+    "files": [
+      "static/chunks/2271.a0d863f593b449b2.js"
+    ]
+  },
+  "components\\slides\\SlideVisualStageHost.tsx -> ./Class5English2026VisualStage": {
+    "id": 5834,
+    "files": [
+      "static/chunks/5834.100099ef884e117d.js"
+    ]
+  },
+  "components\\slides\\SlideVisualStageHost.tsx -> ./Class5Math2026VisualStage": {
+    "id": 7764,
+    "files": [
+      "static/chunks/7764.6be634d4b35f82eb.js"
+    ]
+  },
+  "components\\slides\\SlideVisualStageHost.tsx -> ./MathManipulativeVisualStage": {
+    "id": 1096,
+    "files": [
+      "static/chunks/1096.e69edf6c42f2d0b4.js"
+    ]
+  },
+  "components\\slides\\SlideVisualStageHost.tsx -> ./ScienceLabVisualStage": {
+    "id": 7238,
+    "files": [
+      "static/chunks/7238.980fde7861dc9419.js"
+    ]
+  },
+  "data\\slidesRegistry.ts -> ./slidesBanglaMath3to5": {
+    "id": 7618,
+    "files": [
+      "static/chunks/7618.4914b055cb61d2f3.js"
+    ]
+  },
+  "data\\slidesRegistry.ts -> ./slidesClass3PartA": {
+    "id": 8205,
+    "files": [
+      "static/chunks/8205.fc484ff1f7ceed92.js"
+    ]
+  },
+  "data\\slidesRegistry.ts -> ./slidesClass3PartB": {
+    "id": 492,
+    "files": [
+      "static/chunks/492.24b8c439610e2841.js"
+    ]
+  },
+  "data\\slidesRegistry.ts -> ./slidesClass4MathCh1to6": {
+    "id": 4143,
+    "files": [
+      "static/chunks/4143.b301d5c333187018.js"
+    ]
+  },
+  "data\\slidesRegistry.ts -> ./slidesClass4MathCh7to11": {
+    "id": 1959,
+    "files": [
+      "static/chunks/1959.a70786e245fd609f.js"
+    ]
+  },
+  "data\\slidesRegistry.ts -> ./slidesClass4Unit13to18": {
+    "id": 540,
+    "files": [
+      "static/chunks/540.9c296aa9ba42d536.js"
+    ]
+  },
+  "data\\slidesRegistry.ts -> ./slidesClass4Unit1to6": {
+    "id": 9604,
+    "files": [
+      "static/chunks/9604.d2d6f50d4ec537ab.js"
+    ]
+  },
+  "data\\slidesRegistry.ts -> ./slidesClass4Unit7to12": {
+    "id": 795,
+    "files": [
+      "static/chunks/795.6e83baa9f2caffd2.js"
+    ]
+  },
+  "data\\slidesRegistry.ts -> ./slidesClass5MathCh1to5": {
+    "id": 2109,
+    "files": [
+      "static/chunks/2109.1577cfde19f33b40.js"
+    ]
+  },
+  "data\\slidesRegistry.ts -> ./slidesClass5MathCh6to10": {
+    "id": 4322,
+    "files": [
+      "static/chunks/4322.0c357bc65f4eb638.js"
+    ]
+  },
+  "data\\slidesRegistry.ts -> ./slidesClass5Unit11to15": {
+    "id": 98,
+    "files": [
+      "static/chunks/98.f679e4d69fcac67c.js"
+    ]
+  },
+  "data\\slidesRegistry.ts -> ./slidesClass5Unit16to20": {
+    "id": 2871,
+    "files": [
+      "static/chunks/2871.bb00cb749b04171b.js"
+    ]
+  },
+  "data\\slidesRegistry.ts -> ./slidesClass5Unit1to10": {
+    "id": 7662,
+    "files": [
+      "static/chunks/7662.e0f0d0b83cf829c0.js"
+    ]
+  },
+  "data\\slidesRegistry.ts -> ./slidesClass5Unit6to10": {
+    "id": 6151,
+    "files": [
+      "static/chunks/6151.073f2936af6c0af6.js"
+    ]
+  },
+  "data\\slidesRegistry.ts -> ./slidesEarlyGrades": {
+    "id": 7697,
+    "files": [
+      "static/chunks/7697.69f70634706429b8.js"
+    ]
+  },
+  "data\\slidesRegistry.ts -> ./slidesScience3to5": {
+    "id": 9279,
+    "files": [
+      "static/chunks/9279.1bd9604565d6b7fc.js"
+    ]
+  },
+  "data\\slidesRegistry.ts -> ./slidesUnit1": {
+    "id": 8455,
+    "files": [
+      "static/chunks/8455.479cf0ba778f08ea.js"
+    ]
+  },
+  "data\\slidesRegistry.ts -> ./slidesUnit7": {
+    "id": 4121,
+    "files": [
+      "static/chunks/4121.c053c94eaa4d87c7.js"
+    ]
+  },
+  "utils\\pdfClient.ts -> pdfjs-dist/legacy/build/pdf.mjs": {
     "id": 2810,
     "files": [
-      "static/chunks/51fb665c.134c28f6ce8fb479.js",
-      "static/chunks/304.c7afbd69696629b8.js"
+      "static/chunks/51fb665c.83fd6b16182f005c.js",
+      "static/chunks/9304.fbf97a2e4eac9565.js"
     ]
   }
 }

@@ -168,14 +168,14 @@ export default function SaveWaterVisualStage({
           </span>
           <div>
             <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-sky-100 text-sky-900 border border-sky-200">
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-100 text-sky-900 border border-sky-200">
                 Unit 7 • Lesson 3
               </span>
               <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyan-100 text-cyan-800">
                 Water is Life
               </span>
             </div>
-            <h3 className="text-xs sm:text-sm font-black text-slate-800">
+            <h3 className="text-xs sm:text-sm font-bold text-slate-800">
               Save Our Water — Preventing Wastage (পানির অপচয় রোধ)
             </h3>
           </div>
@@ -235,10 +235,10 @@ export default function SaveWaterVisualStage({
       <div className="relative flex-1 min-h-[300px] w-full mt-2.5 rounded-2xl overflow-hidden border border-sky-200/80 bg-linear-to-b from-sky-100 via-sky-50 to-blue-100 select-none flex flex-col justify-between p-3">
         {/* Real-time Water Saved Live Badge */}
         <div className="absolute top-2.5 left-3 z-10 flex items-center gap-2">
-          <div className="px-3 py-1 rounded-xl bg-white/95 backdrop-blur-xs border border-sky-300 shadow-2xs text-[11px] font-black text-sky-900 flex items-center gap-1.5">
-            <Droplets className="w-4 h-4 text-sky-600 fill-sky-500 animate-bounce" />
+          <div className="px-3 py-1 rounded-xl bg-white/95 backdrop-blur-xs border border-sky-300 shadow-2xs text-[11px] font-bold text-sky-900 flex items-center gap-1.5">
+            <Droplets className="w-4 h-4 text-sky-600 fill-sky-500 " />
             <span>মোট অপচয় রোধ:</span>
-            <span className="px-1.5 py-0.2 rounded-md bg-sky-500 text-white font-black text-xs">
+            <span className="px-1.5 py-0.2 rounded-md bg-sky-500 text-white font-bold text-xs">
               {savedLiters} লিটার 💧
             </span>
           </div>
@@ -253,7 +253,7 @@ export default function SaveWaterVisualStage({
             <div className="relative flex-1 flex flex-col items-center justify-center">
               {/* Leaky Pipe alert if leaking */}
               {isLeaking && (
-                <div className="mb-2 px-3 py-1 rounded-xl bg-amber-500 text-white text-[11px] font-black animate-pulse flex items-center gap-1.5 shadow-sm">
+                <div className="mb-2 px-3 py-1 rounded-xl bg-amber-500 text-white text-[11px] font-bold  flex items-center gap-1.5 shadow-sm">
                   <AlertTriangle className="w-3.5 h-3.5" />
                   <span>সতর্কতা: পাইপে ফুটো হয়ে পানি পড়ছে! (Leaky pipe wasting water!)</span>
                 </div>
@@ -267,7 +267,7 @@ export default function SaveWaterVisualStage({
                   {isLeaking && (
                     <div className="absolute top-8 -right-3 flex flex-col items-center">
                       <span className="text-[10px] font-bold text-amber-700 bg-white/80 px-1 rounded-xs">ফুটো!</span>
-                      <span className="text-sm text-sky-500 animate-bounce">💧</span>
+                      <span className="text-sm text-sky-500 ">💧</span>
                     </div>
                   )}
                 </div>
@@ -285,7 +285,7 @@ export default function SaveWaterVisualStage({
                     }`}
                     title={isTapOpen ? "কলটি শক্ত করে বন্ধ করুন" : "কলটি চালু করুন"}
                   >
-                    <span className="text-xs font-black">⚙️</span>
+                    <span className="text-xs font-bold">⚙️</span>
                   </button>
                 </div>
 
@@ -293,7 +293,7 @@ export default function SaveWaterVisualStage({
                 <div className="w-8 h-4 bg-slate-500 border-2 border-slate-700 rounded-b-md relative -mt-2">
                   {/* Flowing Water Animation */}
                   {isTapOpen && (
-                    <div className="absolute top-4 left-1/2 -translate-x-1/2 w-4 h-24 bg-linear-to-b from-sky-400 via-sky-300 to-transparent opacity-85 animate-pulse rounded-full flex flex-col items-center justify-between">
+                    <div className="absolute top-4 left-1/2 -translate-x-1/2 w-4 h-24 bg-linear-to-b from-sky-400 via-sky-300 to-transparent opacity-85  rounded-full flex flex-col items-center justify-between">
                       <span className="text-xs text-white">💧</span>
                       <span className="text-xs text-white">💧</span>
                       <span className="text-xs text-white">💧</span>
@@ -301,7 +301,7 @@ export default function SaveWaterVisualStage({
                   )}
                   {/* Dripping single drop if closed but not tightly */}
                   {!isTapOpen && isLeaking && (
-                    <div className="absolute top-4 left-1/2 -translate-x-1/2 text-sm text-sky-500 animate-bounce">
+                    <div className="absolute top-4 left-1/2 -translate-x-1/2 text-sm text-sky-500 ">
                       💧
                     </div>
                   )}
@@ -309,7 +309,7 @@ export default function SaveWaterVisualStage({
 
                 {/* Basin / Bucket Bottom */}
                 <div className="w-48 h-12 bg-linear-to-b from-slate-100 to-slate-200 border-2 border-slate-400 rounded-b-3xl mt-20 shadow-inner relative flex items-center justify-center">
-                  <span className="text-[10px] font-black text-slate-500 uppercase tracking-wider">
+                  <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
                     {isTapOpen ? "পানি অপচয় হচ্ছে... ⚠️" : "কল শক্ত করে বন্ধ আছে ✅"}
                   </span>
                 </div>
@@ -323,7 +323,7 @@ export default function SaveWaterVisualStage({
                   🚰
                 </span>
                 <div>
-                  <p className="text-xs font-black text-slate-800">
+                  <p className="text-xs font-bold text-slate-800">
                     "Always turn off the water tap tightly."
                   </p>
                   <p className="text-[11px] text-slate-600">
@@ -379,11 +379,11 @@ export default function SaveWaterVisualStage({
               <div className="flex items-center gap-2">
                 <span className="text-xl">🌾</span>
                 <div>
-                  <h4 className="text-xs font-black">আমাদের জীবনে পানির ৫টি প্রধান ব্যবহার (Uses of Water)</h4>
+                  <h4 className="text-xs font-bold">আমাদের জীবনে পানির ৫টি প্রধান ব্যবহার (Uses of Water)</h4>
                   <p className="text-[10px] text-sky-200">"We need clean water for drinking, cooking, bathing, washing and growing crops."</p>
                 </div>
               </div>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-cyan-300 text-cyan-950">
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyan-300 text-cyan-950">
                 Water is Life 💧
               </span>
             </div>
@@ -408,7 +408,7 @@ export default function SaveWaterVisualStage({
                   >
                     <span className="text-3xl mb-1">{station.icon}</span>
                     <div>
-                      <h5 className="font-black text-xs text-slate-800">{station.name}</h5>
+                      <h5 className="font-bold text-xs text-slate-800">{station.name}</h5>
                       <p className="text-[10px] text-sky-800 font-bold">{station.bangla}</p>
                     </div>
                     <span className="mt-1 px-1.5 py-0.2 rounded-md bg-sky-100 text-sky-700 text-[9px] font-bold">
@@ -427,7 +427,7 @@ export default function SaveWaterVisualStage({
                 </span>
                 <div>
                   <div className="flex items-center gap-2">
-                    <h4 className="font-black text-xs text-sky-950">{currentStation.name}</h4>
+                    <h4 className="font-bold text-xs text-sky-950">{currentStation.name}</h4>
                     <span className="text-[10px] font-bold text-sky-700">({currentStation.bangla})</span>
                   </div>
                   <p className="text-[11px] text-slate-700 mt-0.5 leading-relaxed font-medium">
@@ -457,11 +457,11 @@ export default function SaveWaterVisualStage({
               <div className="flex items-center gap-1.5">
                 <span className="text-xl">🕵️‍♂️</span>
                 <div>
-                  <h4 className="text-xs font-black">ওয়াটার ডিটেকটিভ: অপচয় শনাক্ত ও বন্ধ করো!</h4>
+                  <h4 className="text-xs font-bold">ওয়াটার ডিটেকটিভ: অপচয় শনাক্ত ও বন্ধ করো!</h4>
                   <p className="text-[10px] text-emerald-200">লাল সতর্কবাণী চিহ্নিত ৩টি অপচয়ের স্থানে ক্লিক করে বন্ধ করুন</p>
                 </div>
               </div>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-400 text-emerald-950">
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-400 text-emerald-950">
                 {Object.values(fixedSpots).filter(Boolean).length} / 3 মেরামত সম্পন্ন
               </span>
             </div>
@@ -482,13 +482,13 @@ export default function SaveWaterVisualStage({
                   {fixedSpots.brushing_tap ? (
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 fill-emerald-100" />
                   ) : (
-                    <span className="px-1.5 py-0.5 rounded-md bg-amber-500 text-white text-[9px] font-black animate-pulse">
+                    <span className="px-1.5 py-0.5 rounded-md bg-amber-500 text-white text-[9px] font-bold ">
                       অপচয় হচ্ছে!
                     </span>
                   )}
                 </div>
                 <div className="my-1.5">
-                  <h5 className="font-black text-xs text-slate-800">১. ব্রাশ করার সময় কল খোলা</h5>
+                  <h5 className="font-bold text-xs text-slate-800">১. ব্রাশ করার সময় কল খোলা</h5>
                   <p className="text-[10px] text-slate-600 leading-snug">
                     দাঁত মাজার সময় কল অনর্থক ছেড়ে রাখা পানির বড় অপচয়।
                   </p>
@@ -519,13 +519,13 @@ export default function SaveWaterVisualStage({
                   {fixedSpots.leaky_pipe ? (
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 fill-emerald-100" />
                   ) : (
-                    <span className="px-1.5 py-0.5 rounded-md bg-amber-500 text-white text-[9px] font-black animate-pulse">
+                    <span className="px-1.5 py-0.5 rounded-md bg-amber-500 text-white text-[9px] font-bold ">
                       ফুটো পাইপ!
                     </span>
                   )}
                 </div>
                 <div className="my-1.5">
-                  <h5 className="font-black text-xs text-slate-800">২. ফুটো পাইপ দিয়ে ফোঁটা পড়া</h5>
+                  <h5 className="font-bold text-xs text-slate-800">২. ফুটো পাইপ দিয়ে ফোঁটা পড়া</h5>
                   <p className="text-[10px] text-slate-600 leading-snug">
                     "If you notice any leaky pipe, inform adults immediately."
                   </p>
@@ -556,13 +556,13 @@ export default function SaveWaterVisualStage({
                   {fixedSpots.overflowing_bucket ? (
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 fill-emerald-100" />
                   ) : (
-                    <span className="px-1.5 py-0.5 rounded-md bg-amber-500 text-white text-[9px] font-black animate-pulse">
+                    <span className="px-1.5 py-0.5 rounded-md bg-amber-500 text-white text-[9px] font-bold ">
                       বালতি উপচে পড়ছে!
                     </span>
                   )}
                 </div>
                 <div className="my-1.5">
-                  <h5 className="font-black text-xs text-slate-800">৩. বালতি ভরে মেঝেতে পানি পড়া</h5>
+                  <h5 className="font-bold text-xs text-slate-800">৩. বালতি ভরে মেঝেতে পানি পড়া</h5>
                   <p className="text-[10px] text-slate-600 leading-snug">
                     বালতি পূর্ণ হলে সাথে সাথে কল বন্ধ করে পানি অপচয় রোধ করতে হবে।
                   </p>

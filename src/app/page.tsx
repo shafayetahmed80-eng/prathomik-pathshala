@@ -68,6 +68,22 @@ const STUDENT_MODULES: DirectoryItem[] = [
     description: "পাঠ্যবইয়ের ছড়া-কবিতা শুনে শুনে কারাওকে পদ্ধতিতে আবৃত্তি শেখো",
     icon: Music,
   },
+  {
+    id: "slides-student",
+    href: "/slides?mode=student",
+    label: "মাল্টিমিডিয়া পাঠ",
+    meta: "৯৬টি পাঠ",
+    description: "সচিত্র স্লাইড, শুদ্ধ উচ্চারণ, ফ্ল্যাশকার্ড ও অনুশীলন পাতা",
+    icon: Monitor,
+  },
+  {
+    id: "student-search",
+    isSearch: true,
+    label: "পাঠ্যবই অনুসন্ধান",
+    meta: "দ্রুত সূচিপত্র",
+    description: "যেকোনো শ্রেণির বই, অধ্যায় বা কবিতা লিখে দ্রুত খুঁজে বের করো",
+    icon: Search,
+  },
 ];
 
 const TEACHER_MODULES: DirectoryItem[] = [
@@ -81,10 +97,10 @@ const TEACHER_MODULES: DirectoryItem[] = [
   },
   {
     id: "slides",
-    href: "/slides",
+    href: "/slides?mode=teacher",
     label: "মাল্টিমিডিয়া স্লাইড",
-    meta: "শ্রেণি উপস্থাপনা",
-    description: "ডিজিটাল বোর্ডে পাঠ উপস্থাপনার জন্য স্লাইড ও পাঠভিত্তিক ভিজ্যুয়াল",
+    meta: "৯৬টি ক্লাসরুম ডেক",
+    description: "ডিজিটাল বোর্ডে পাঠ উপস্থাপনার জন্য স্লাইড, অডিও ও শিক্ষক নোট",
     icon: Monitor,
   },
   {
@@ -446,12 +462,8 @@ export default function HomePage() {
               </div>
             )}
 
-            {/* Symmetric Module Rows (4 cols for Student, 3x2 for Teacher) */}
-            <div
-              className={`grid grid-cols-1 sm:grid-cols-2 ${
-                role === "student" ? "lg:grid-cols-4" : "lg:grid-cols-3"
-              } gap-3 sm:gap-4`}
-            >
+            {/* Symmetric 3x2 Module Directory (6 Student & 6 Teacher Modules) */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
               {activeModules.map((item) => {
                 const Icon = item.icon;
                 const isActiveSearch = Boolean(item.isSearch && showSearch);

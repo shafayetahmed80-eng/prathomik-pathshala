@@ -356,7 +356,7 @@ export default function HandwashingVisualStage({
             {/* Step Motion Cue Arrows & Callout */}
             <g transform="translate(145, 80)">
               {activeStep === 2 && (
-                <g className="animate-pulse">
+                <g>
                   <path d="M -30,0 L 30,0 M 15,-10 L 30,0 L 15,10 M -15,-10 L -30,0 L -15,10" stroke="#0284c7" strokeWidth="3.5" strokeLinecap="round" fill="none" />
                   <rect x="-70" y="25" width="140" height="22" rx="11" fill="#ffffff" stroke="#0284c7" strokeWidth="1.5" />
                   <text x="0" y="40" fill="#0369a1" fontSize="10" fontWeight="bold" textAnchor="middle">
@@ -365,7 +365,7 @@ export default function HandwashingVisualStage({
                 </g>
               )}
               {activeStep === 3 && (
-                <g className="animate-pulse">
+                <g>
                   <path d="M 0,-30 L 0,30 M -10,15 L 0,30 L 10,15 M -10,-15 L 0,-30 L 10,-15" stroke="#7c3aed" strokeWidth="3.5" strokeLinecap="round" fill="none" />
                   <rect x="-70" y="40" width="140" height="22" rx="11" fill="#ffffff" stroke="#7c3aed" strokeWidth="1.5" />
                   <text x="0" y="55" fill="#6d28d9" fontSize="10" fontWeight="bold" textAnchor="middle">
@@ -374,7 +374,7 @@ export default function HandwashingVisualStage({
                 </g>
               )}
               {activeStep === 4 && (
-                <g className="animate-pulse">
+                <g>
                   <rect x="-80" y="-35" width="160" height="22" rx="11" fill="#ffffff" stroke="#059669" strokeWidth="1.5" />
                   <text x="0" y="-20" fill="#047857" fontSize="10" fontWeight="bold" textAnchor="middle">
                     ৪র্থ ধাপ: আঙুলের ফাঁক 🖐️
@@ -382,7 +382,7 @@ export default function HandwashingVisualStage({
                 </g>
               )}
               {activeStep === 5 && (
-                <g className="animate-pulse">
+                <g>
                   <circle cx="-50" cy="20" r="16" fill="none" stroke="#d97706" strokeWidth="3" strokeDasharray="6,4" />
                   <circle cx="50" cy="20" r="16" fill="none" stroke="#d97706" strokeWidth="3" strokeDasharray="6,4" />
                   <rect x="-80" y="45" width="160" height="22" rx="11" fill="#ffffff" stroke="#d97706" strokeWidth="1.5" />
@@ -392,7 +392,7 @@ export default function HandwashingVisualStage({
                 </g>
               )}
               {activeStep === 6 && (
-                <g className="animate-pulse">
+                <g>
                   {/* Clean sparkles */}
                   <g fill="#f59e0b">
                     <polygon points="0,-40 5,-30 15,-28 7,-20 9,-10 0,-16 -9,-10 -7,-20 -15,-28 -5,-30" transform="translate(-60, 0) scale(0.6)" />
@@ -408,7 +408,7 @@ export default function HandwashingVisualStage({
 
             {/* Germs (Visible on Slide 1 or Step 1, dying as soap spreads) */}
             {(slideId === 1 || germsAlive) && (
-              <g id="germMonsters" className="animate-bounce">
+              <g id="germMonsters" className="">
                 {/* Germ 1 */}
                 <g transform="translate(50, 40)">
                   <circle cx="0" cy="0" r="10" fill="#15803d" />
@@ -472,9 +472,9 @@ export default function HandwashingVisualStage({
           <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 px-4 py-2.5 rounded-2xl bg-slate-900/95 text-white shadow-xl border border-teal-400 flex items-center gap-3 animate-scale-up">
             <span className="text-xl p-1.5 rounded-xl bg-white/10">{activeHotspot.icon}</span>
             <div>
-              <p className="text-sm font-black text-teal-300 flex items-center gap-1.5">
+              <p className="text-sm font-bold text-teal-300 flex items-center gap-1.5">
                 <span>{activeHotspot.name}</span>
-                <Volume2 className="w-3.5 h-3.5 text-teal-400 animate-pulse" />
+                <Volume2 className="w-3.5 h-3.5 text-teal-400 " />
               </p>
               <p className="text-xs text-slate-200 font-semibold">{activeHotspot.bangla}</p>
             </div>
@@ -485,7 +485,7 @@ export default function HandwashingVisualStage({
       {/* 🧭 Bottom Status Ribbon */}
       <div className="p-2 sm:p-2.5 bg-white/95 border-t border-slate-200/80 flex items-center justify-between gap-2 shrink-0">
         <div className="flex items-center gap-2 text-xs font-bold text-slate-700">
-          <span className="w-2 h-2 rounded-full bg-teal-500 animate-pulse" />
+          <span className="w-2 h-2 rounded-full bg-teal-500 " />
           <span>
             {stepDescriptions[activeStep]?.title}: {stepDescriptions[activeStep]?.bangla}
           </span>

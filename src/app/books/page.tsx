@@ -8,6 +8,11 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { SegmentedControl } from "@/components/ui";
 import { toBnDigits } from "@/utils/bnDigits";
+import {
+  buildPdfApiUrl,
+  prefetchPdfInitialChunk,
+  prewarmPdfEngine,
+} from "@/utils/pdfClient";
 
 export default function BooksPage() {
   const [selectedClassId, setSelectedClassId] = useState<string>("class-1");
@@ -37,7 +42,18 @@ export default function BooksPage() {
         setActiveTab("textbooks");
       }
     });
+
+    const warmTimer = setTimeout(() => {
+      prewarmPdfEngine();
+    }, 150);
+
+    return () => clearTimeout(warmTimer);
   }, []);
+
+  const prefetchBook = (type: "textbook" | "teachers_guide", bookName: string) => {
+    const url = buildPdfApiUrl(currentClass.id, type, bookName);
+    prefetchPdfInitialChunk(url).catch(() => {});
+  };
   const [readerBook, setReaderBook] = useState<{
     name: string;
     classId: string;
@@ -159,6 +175,9 @@ export default function BooksPage() {
                 <button
                   key={book.id}
                   type="button"
+                  onMouseEnter={() => prefetchBook("textbook", book.name)}
+                  onFocus={() => prefetchBook("textbook", book.name)}
+                  onTouchStart={() => prefetchBook("textbook", book.name)}
                   onClick={() => setReaderBook({
                     name: book.name,
                     classId: currentClass.id,
@@ -183,6 +202,9 @@ export default function BooksPage() {
                 <button
                   key={tg.id}
                   type="button"
+                  onMouseEnter={() => prefetchBook("teachers_guide", tg.name)}
+                  onFocus={() => prefetchBook("teachers_guide", tg.name)}
+                  onTouchStart={() => prefetchBook("teachers_guide", tg.name)}
                   onClick={() => setReaderBook({
                     name: tg.name,
                     classId: currentClass.id,
