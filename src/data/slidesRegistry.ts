@@ -378,6 +378,282 @@ export const SLIDE_DECK_MANIFEST: SlideDeckManifestItem[] = [
     "firstSlideSubtitle": "১০ শ্রেণি ব্যবধানে (১০–১৯, ২০–২৯...) ট্যালি ও গণসংখ্যা বিন্যাস (পৃষ্ঠা ১৭১–১৭৪)"
   },
   {
+    "id": "c5-bangla-l01-boichitromoy-bangladesh",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ১: বৈচিত্র্যময় বাংলাদেশ (পৃষ্ঠা ১–৫)",
+    "lesson": "পাঠ ১: বৈচিত্র্যময় বাংলাদেশ",
+    "topic": "প্রাকৃতিক রূপ, নানা পেশাজীবী, ক্ষুদ্র নৃ-গোষ্ঠী ও ধর্মীয় সম্প্রীতি (পৃষ্ঠা ১–৫)",
+    "category": "bangla",
+    "thumbnailEmoji": "🇧🇩 🌾 🤝",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "প্রকৃতি, পেশা, ভাষা ও নানা নৃ-গোষ্ঠীর সম্প্রীতির বন্ধনে গড়া আমাদের দেশ"
+  },
+  {
+    "id": "c5-bangla-l02-titumir",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ২: তিতুমীর (পৃষ্ঠা ৬–১৮)",
+    "lesson": "পাঠ ২: তিতুমীর",
+    "topic": "শহিদ মীর নিসার আলী তিতুমীর, নারিকেলবাড়িয়ার বাঁশের কেল্লা ও ১৮৩১-এর আত্মত্যাগ (পৃষ্ঠা ৬–১৮)",
+    "category": "bangla",
+    "thumbnailEmoji": "⚔️ 🎋 🛡️",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "ব্রিটিশবিরোধী আন্দোলনের প্রথম দিকের অকুতোভয় শহিদ মীর নিসার আলী তিতুমীর"
+  },
+  {
+    "id": "c5-bangla-l03-durer-palla",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ৩: দূরের পাল্লা (পৃষ্ঠা ১৯–২৩)",
+    "lesson": "পাঠ ৩: দূরের পাল্লা (সত্যেন্দ্রনাথ দত্ত)",
+    "topic": "নদীমাতৃক প্রকৃতি, ছিপখান নৌকা, তিনজন মাল্লা ও ছন্দের জাদুকরের কবিতা (পৃষ্ঠা ১৯–২৩)",
+    "category": "bangla",
+    "thumbnailEmoji": "⛵ 🦆 💚",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "ছন্দের জাদুকর সত্যেন্দ্রনাথ দত্তের চমৎকার ছন্দময় নৌ-ভ্রমণের কবিতা"
+  },
+  {
+    "id": "c5-bangla-l04-potro-likhi",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ৪: পত্র লিখি (পৃষ্ঠা ২৪–২৭)",
+    "lesson": "পাঠ ৪: পত্র লিখি",
+    "topic": "ব্যক্তিগত চিঠির ৬টি অংশ, সম্ভাষণ, প্রেরক-প্রাপক এবং খামের ওপর ডাকটিকিট ও ঠিকানা (পৃষ্ঠা ২৪–২৭)",
+    "category": "bangla",
+    "thumbnailEmoji": "✉️ 📮 🖊️",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "শুদ্ধ নিয়মে বন্ধুকে বা গুরুজনকে ব্যক্তিগত চিঠি লেখা ও খাম সাজানোর কৌশল"
+  },
+  {
+    "id": "c5-bangla-l05-thik-ache",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ৫: ঠিক আছে (পৃষ্ঠা ২৮–৩১)",
+    "lesson": "পাঠ ৫: ঠিক আছে (সুকুমার বড়ুয়া)",
+    "topic": "ছড়াকার সুকুমার বড়ুয়ার হাস্যরসাত্মক ছড়া, সহনশীল মেহমান ও কৌতুকবোধ (পৃষ্ঠা ২৮–৩১)",
+    "category": "bangla",
+    "thumbnailEmoji": "😄 🍵 ☂️",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "অপ্রতুল খাবার আর নানা অসুবিধার মধ্যেও হাসিমুখে মানিয়ে নেওয়া এক রসিক মেহমানের ছড়া"
+  },
+  {
+    "id": "c5-bangla-l06-sukhu-ar-dukhu",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ৬: সুখু আর দুখু (পৃষ্ঠা ৩২–৩৭)",
+    "lesson": "পাঠ ৬: সুখু আর দুখু",
+    "topic": "দক্ষিণারঞ্জন মিত্র মজুমদারের লোককথা, পরোপকার ও নম্রতার সুফল বনাম লোভের কুফল (পৃষ্ঠা ৩২–৩৭)",
+    "category": "bangla",
+    "thumbnailEmoji": "🌕 🍌 🐎",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "তাঁতির দুই মেয়ে সুখু ও দুখুর গল্প — পরোপকার ও নির্লোভ স্বভাবের অনন্য পুরস্কার"
+  },
+  {
+    "id": "c5-bangla-l07-cyclone",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ৭: সাইক্লোন (পৃষ্ঠা ৩৮–৪১)",
+    "lesson": "পাঠ ৭: সাইক্লোন (শামসুর রাহমান)",
+    "topic": "প্রলয়ঙ্করী ঘূর্ণিঝড়ের ছন্দময় চিত্র, দুর্যোগ ও সতর্কতা (পৃষ্ঠা ৩৮–৪১)",
+    "category": "bangla",
+    "thumbnailEmoji": "🌀 🌬️ 🌊",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "কবি শামসুর রাহমানের কবিতায় ভয়ংকর ঘূর্ণিঝড় ও জলোচ্ছ্বাসের জীবন্ত ছবি"
+  },
+  {
+    "id": "c5-bangla-l08-royal-bengal-tiger",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ৮: রয়েল বেঙ্গল টাইগার (পৃষ্ঠা ৪২–৪৬)",
+    "lesson": "পাঠ ৮: রয়েল বেঙ্গল টাইগার",
+    "topic": "সুন্দরবনের জাতীয় পশুর গঠন, ওজন, খাদ্যাভ্যাস ও বিপন্ন বাঘ সংরক্ষণ (পৃষ্ঠা ৪২–৪৬)",
+    "category": "bangla",
+    "thumbnailEmoji": "🐯 🌴 🛡️",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "বাংলাদেশের জাতীয় পশু ও সুন্দরবনের অতন্দ্র প্রহরী রয়েল বেঙ্গল টাইগারের জীবন"
+  },
+  {
+    "id": "c5-bangla-l09-tuktuk-o-chiku",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ৯: টুকটুক ও চিকু (পৃষ্ঠা ৪৭–৫২)",
+    "lesson": "পাঠ ৯: টুকটুক ও চিকু",
+    "topic": "আহত বিড়ালছানা চিকুকে সেবা-যত্ন, রাতুল-নীলার চড়ুইভাতি ও ‘প্রাণীদের বন্ধু’ ক্লাব (পৃষ্ঠা ৪৭–৫২)",
+    "category": "bangla",
+    "thumbnailEmoji": "🐱 ❤️ 🍲",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "পশুপাখির প্রতি দয়া, সেবা ও ভালোবাসার এক হৃদয়ছোঁয়া গল্প"
+  },
+  {
+    "id": "c5-bangla-l10-rakhal-chele",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ১০: রাখাল ছেলে (পৃষ্ঠা ৫৩–৫৬)",
+    "lesson": "পাঠ ১০: রাখাল ছেলে (জসীমউদ্দীন)",
+    "topic": "পল্লীকবি জসীমউদ্দীনের কবিতা, গ্রামবাংলার রূপ ও রাখালের মায়ের প্রতি ভালোবাসা (পৃষ্ঠা ৫৩–৫৬)",
+    "category": "bangla",
+    "thumbnailEmoji": "🌾 🐄 🏡",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "পল্লীকবি জসীমউদ্দীনের কলমে বাংলার চিরায়ত গ্রাম, রাখাল ছেলে ও মায়ের স্নেহ"
+  },
+  {
+    "id": "c5-bangla-l11-kutir-shilpo",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ১১: কুটির শিল্প (পৃষ্ঠা ৫৭–৬২)",
+    "lesson": "পাঠ ১১: কুটির শিল্প",
+    "topic": "মৃৎশিল্প, টেরাকোটা, নকশিকাঁথা, শীতলপাটি, তাঁত ও গ্রামীণ অর্থনীতি (পৃষ্ঠা ৫৭–৬২)",
+    "category": "bangla",
+    "thumbnailEmoji": "🏺 🧵 🧺",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "বাংলার ঘরে ঘরে অল্প পুঁজিতে হাতের শ্রমে তৈরি চিরায়ত শিল্প ও কারিগরের কথা"
+  },
+  {
+    "id": "c5-bangla-l12-shishyer-sadhona",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ১২: শিষ্যের সাধনা (পৃষ্ঠা ৬৩–৬৮)",
+    "lesson": "পাঠ ১২: শিষ্যের সাধনা",
+    "topic": "গুরু দ্রোণ ও একলব্যের একাগ্র নিষ্ঠা, মাটির মূর্তি ও নিবিড় অনুশীলনে শ্রেষ্ঠত্ব অর্জন (পৃষ্ঠা ৬৩–৬৮)",
+    "category": "bangla",
+    "thumbnailEmoji": "🏹 🎯 🧘",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "অদম্য ইচ্ছাশক্তি, গুরুভক্তি আর নিয়মিত অনুশীলনের মাধ্যমে সেরা তিরন্দাজ হওয়ার গল্প"
+  },
+  {
+    "id": "c5-bangla-l13-pakhir-moto",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ১৩: পাখির মতো (পৃষ্ঠা ৬৯–৭৩)",
+    "lesson": "পাঠ ১৩: পাখির মতো (আল মাহমুদ)",
+    "topic": "কর্ণফুলীর তীর, কাঁঠালচাঁপা-বকুলের শাখা ও শিশুমনের মুক্ত প্রকৃতির আকুলতা (পৃষ্ঠা ৬৯–৭৩)",
+    "category": "bangla",
+    "thumbnailEmoji": "🐦 🌼 🌙",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "আম্মা-আব্বার পড়ার শাসন পেরিয়ে নদীর কূল ও পাখির মতো মুক্ত হয়ে ওঠার আকুলতা"
+  },
+  {
+    "id": "c5-bangla-l14-kupokat",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ১৪: কুপোকাত (পৃষ্ঠা ৭৪–৮৩)",
+    "lesson": "পাঠ ১৪: কুপোকাত (মুনীর চৌধুরী)",
+    "topic": "মুনীর চৌধুরীর হাস্যরসাত্মক নাটিকা, চতুর খরগোশ, সভাপতি মোষ ও বাঘের পরাজয় (পৃষ্ঠা ৭৪–৮৩)",
+    "category": "bangla",
+    "thumbnailEmoji": "🐇 🐅 🎭",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "গায়ের জোর নয়—উপস্থিত বুদ্ধির কৌশলে ছোটো খরগোশের হাতে অহংকারী বাঘের পরাজয়!"
+  },
+  {
+    "id": "c5-bangla-l15-sonkolpo",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ১৫: সংকল্প (পৃষ্ঠা ৮৪–৮৯)",
+    "lesson": "পাঠ ১৫: সংকল্প (কাজী নজরুল ইসলাম)",
+    "topic": "জাতীয় কবি কাজী নজরুল ইসলামের উদ্দীপনামূলক কবিতা — বিশ্বজগৎ দেখার অদম্য প্রতিজ্ঞা (পৃষ্ঠা ৮৪–৮৯)",
+    "category": "bangla",
+    "thumbnailEmoji": "🌍 🚀 🌊",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "বদ্ধ ঘর ছেড়ে আকাশ, পাতাল, সিন্ধু ও সমগ্র বিশ্বজগৎ জয় করার অদম্য সংকল্প"
+  },
+  {
+    "id": "c5-bangla-l16-smoronio-jara-boronio-jara",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ১৬: স্মরণীয় যাঁরা বরণীয় যাঁরা (পৃষ্ঠা ৯০–৯৭)",
+    "lesson": "পাঠ ১৬: স্মরণীয় যাঁরা বরণীয় যাঁরা",
+    "topic": "১৯৭১-এর ২৫শে মার্চ ও ১৪ই ডিসেম্বর শহিদ বুদ্ধিজীবীদের আত্মদান এবং জাতির কৃতজ্ঞতা (পৃষ্ঠা ৯০–৯৭)",
+    "category": "bangla",
+    "thumbnailEmoji": "🕯️ 🇧🇩 💐",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "১৯৭১-এর মুক্তিযুদ্ধে আত্মদানকারী দেশের শ্রেষ্ঠ সন্তান শহিদ বুদ্ধিজীবীদের অমর গাথা"
+  },
+  {
+    "id": "c5-bangla-l17-matir-niche-purano-nogor",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ১৭: মাটির নিচে পুরানো নগর (পৃষ্ঠা ৯৮–১০১)",
+    "lesson": "পাঠ ১৭: মাটির নিচে পুরানো নগর",
+    "topic": "নরসিংদীর উয়ারী-বটেশ্বর আড়াই হাজার বছরের প্রাচীন প্রত্নতাত্ত্বিক নগর সভ্যতা (পৃষ্ঠা ৯৮–১০১)",
+    "category": "bangla",
+    "thumbnailEmoji": "🏺 🪙 🏰",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "নরসিংদীর শিবপুর ও বেলাব উপজেলায় মাটির নিচে আবিষ্কৃত আড়াই হাজার বছরের প্রাচীন দুর্গনগরী!"
+  },
+  {
+    "id": "c5-bangla-l18-ichamoti",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ১৮: ইছামতী (পৃষ্ঠা ১০২–১০৬)",
+    "lesson": "পাঠ ১৮: ইছামতী (রবীন্দ্রনাথ ঠাকুর)",
+    "topic": "বিশ্বকবি রবীন্দ্রনাথ ঠাকুরের কবিতা — দখিন ধারে সূর্য, নাইতে আসা মানুষ ও পল্লিপ্রকৃতি (পৃষ্ঠা ১০২–১০৬)",
+    "category": "bangla",
+    "thumbnailEmoji": "🏞️ ☀️ 🐃",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "বিশ্বকবি রবীন্দ্রনাথ ঠাকুরের কল্পনায় শান্ত ইছামতী নদী ও তার দুই পারের গ্রাম্য জীবন"
+  },
+  {
+    "id": "c5-bangla-l19-bhashar-khela",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ১৯: ভাষার খেলা (পৃষ্ঠা ১০৭–১১১)",
+    "lesson": "পাঠ ১৯: ভাষার খেলা",
+    "topic": "একবচন-বহুবচন, যুক্তবর্ণ বিশ্লেষণ, অন্ত্যমিল, যতিচিহ্ন ও শব্দ-ধাঁধা (পৃষ্ঠা ১০৭–১১১)",
+    "category": "bangla",
+    "thumbnailEmoji": "🧩 🔤 🎲",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "খেলার ছলে একবচন-বহুবচন, কারচিহ্ন-ফলাচিহ্ন, শব্দ-ধাঁধা ও অন্ত্যমিল শেখা"
+  },
+  {
+    "id": "c5-bangla-l20-shikkhagurur-morjada",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ২০: শিক্ষাগুরুর মর্যাদা (পৃষ্ঠা ১১২–১১৮)",
+    "lesson": "পাঠ ২০: শিক্ষাগুরুর মর্যাদা (কাজী কাদের নেওয়াজ)",
+    "topic": "বাদশাহ আলমগীর, শাহজাদা ও দিল্লির মৌলভী শিক্ষকের প্রতি অপরিসীম শ্রদ্ধাবোধ (পৃষ্ঠা ১১২–১১৮)",
+    "category": "bangla",
+    "thumbnailEmoji": "👑 📚 🙏",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "রাষ্ট্রের শাসক হয়েও শিক্ষাগুরুকে সর্বোচ্চ সম্মান ও আদব-কায়দা শেখানোর উজ্জ্বল দৃষ্টান্ত"
+  },
+  {
+    "id": "c5-bangla-l21-biday-hojjer-bhashon",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ২১: বিদায় হজের ভাষণ (পৃষ্ঠা ১১৯–১২৩)",
+    "lesson": "পাঠ ২১: বিদায় হজের ভাষণ",
+    "topic": "১০ম হিজরিতে আরাফাতের ময়দানে সমতা, মানবতা, আমানত ও ন্যায়ের ঐতিহাসিক সনদ (পৃষ্ঠা ১১৯–১২৩)",
+    "category": "bangla",
+    "thumbnailEmoji": "🕋 ⚖️ 🤝",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "মানবজাতির সাম্য, ভ্রাতৃত্ব, আমানত রক্ষা ও নারীর মর্যাদার চিরন্তন ঘোষণাপত্র"
+  },
+  {
+    "id": "c5-bangla-l22-amra-tomader-bhulbo-na",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ২২: আমরা তোমাদের ভুলব না (পৃষ্ঠা ১২৪–১২৯)",
+    "lesson": "পাঠ ২২: আমরা তোমাদের ভুলব না",
+    "topic": "ব্রিটিশবিরোধী বিপ্লব, ১৯৫২, ১৯৬৯, ১৯৭১, ১৯৯০ ও ২০২৪-এর গণ-অভ্যুত্থানের বীর শহিদদের ইতিহাস (পৃষ্ঠা ১২৪–১২৯)",
+    "category": "bangla",
+    "thumbnailEmoji": "🇧🇩 🕊️ 🕯️",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "তিতুমীর-প্রীতিলতা, বায়ান্ন, উনসত্তর, একাত্তর, নব্বই থেকে চব্বিশের শহিদদের প্রতি শ্রদ্ধাঞ্জলি"
+  },
+  {
+    "id": "c5-bangla-l23-poster-likhi-placard-likhi",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ২৩: পোস্টার লিখি, প্ল্যাকার্ড লিখি (পৃষ্ঠা ১৩০–১৩৬)",
+    "lesson": "পাঠ ২৩: পোস্টার লিখি, প্ল্যাকার্ড লিখি",
+    "topic": "মিতু-তালিব, জামসেদ স্যার, গাছ ও পাখি রক্ষা এবং সচেতনতামূলক পোস্টার-প্ল্যাকার্ড রচনা (পৃষ্ঠা ১৩০–১৩৬)",
+    "category": "bangla",
+    "thumbnailEmoji": "🪧 🌳 🐦",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "রাস্তার কাটা গাছ ও পাখির বাসা দেখে সচেতনতা জাগাতে পোস্টার ও প্ল্যাকার্ড তৈরির কৌশল"
+  },
+  {
     "id": "c5-science-environment-water-cycle",
     "grade": "Class 5 (৫ম শ্রেণি)",
     "subject": "প্রাথমিক বিজ্ঞান",
@@ -1187,7 +1463,7 @@ export const LEGACY_SLIDE_DECK_REDIRECTS: Record<string, string> = {
   "c5-math-common-fractions": "c5-math-ch4-common-fractions",
 };
 
-type DeckChunkGroup = "early" | "bm35" | "sci35" | "c3u1" | "c3u7" | "c3a" | "c3b" | "c4m1_6" | "c4m7_11" | "c5m1_5" | "c5m6_10" | "c4u1_6" | "c4u7_12" | "c4u13_18" | "c5u1_10" | "c5u6_10" | "c5u11_15" | "c5u16_20";
+type DeckChunkGroup = "early" | "bm35" | "sci35" | "c3u1" | "c3u7" | "c3a" | "c3b" | "c4m1_6" | "c4m7_11" | "c5m1_5" | "c5m6_10" | "c5b1_6" | "c5b7_12" | "c5b13_18" | "c5b19_23" | "c4u1_6" | "c4u7_12" | "c4u13_18" | "c5u1_10" | "c5u6_10" | "c5u11_15" | "c5u16_20";
 
 const DECK_TO_CHUNK: Record<string, DeckChunkGroup> = {
   "pp-bangla-swarabarna": "early",
@@ -1221,6 +1497,29 @@ const DECK_TO_CHUNK: Record<string, DeckChunkGroup> = {
   "c5-math-ch8-measurement": "c5m6_10",
   "c5-math-ch9-geometry": "c5m6_10",
   "c5-math-ch10-data-arrangement": "c5m6_10",
+  "c5-bangla-l01-boichitromoy-bangladesh": "c5b1_6",
+  "c5-bangla-l02-titumir": "c5b1_6",
+  "c5-bangla-l03-durer-palla": "c5b1_6",
+  "c5-bangla-l04-potro-likhi": "c5b1_6",
+  "c5-bangla-l05-thik-ache": "c5b1_6",
+  "c5-bangla-l06-sukhu-ar-dukhu": "c5b1_6",
+  "c5-bangla-l07-cyclone": "c5b7_12",
+  "c5-bangla-l08-royal-bengal-tiger": "c5b7_12",
+  "c5-bangla-l09-tuktuk-o-chiku": "c5b7_12",
+  "c5-bangla-l10-rakhal-chele": "c5b7_12",
+  "c5-bangla-l11-kutir-shilpo": "c5b7_12",
+  "c5-bangla-l12-shishyer-sadhona": "c5b7_12",
+  "c5-bangla-l13-pakhir-moto": "c5b13_18",
+  "c5-bangla-l14-kupokat": "c5b13_18",
+  "c5-bangla-l15-sonkolpo": "c5b13_18",
+  "c5-bangla-l16-smoronio-jara-boronio-jara": "c5b13_18",
+  "c5-bangla-l17-matir-niche-purano-nogor": "c5b13_18",
+  "c5-bangla-l18-ichamoti": "c5b13_18",
+  "c5-bangla-l19-bhashar-khela": "c5b19_23",
+  "c5-bangla-l20-shikkhagurur-morjada": "c5b19_23",
+  "c5-bangla-l21-biday-hojjer-bhashon": "c5b19_23",
+  "c5-bangla-l22-amra-tomader-bhulbo-na": "c5b19_23",
+  "c5-bangla-l23-poster-likhi-placard-likhi": "c5b19_23",
   "c5-science-environment-water-cycle": "sci35",
   "hello-greetings": "c3u1",
   "talking-about-myself": "c3u1",
@@ -1353,6 +1652,18 @@ function fetchChunkGroup(group: DeckChunkGroup): Promise<Record<string, SlideDec
       break;
     case "c5u16_20":
       loaderPromise = import("./slidesClass5Unit16to20").then((m) => m.CLASS5_UNIT16_TO_20_DECKS);
+      break;
+    case "c5b1_6":
+      loaderPromise = import("./slidesClass5BanglaL1to6").then((m) => m.CLASS5_BANGLA_L1_TO_6_DECKS);
+      break;
+    case "c5b7_12":
+      loaderPromise = import("./slidesClass5BanglaL7to12").then((m) => m.CLASS5_BANGLA_L7_TO_12_DECKS);
+      break;
+    case "c5b13_18":
+      loaderPromise = import("./slidesClass5BanglaL13to18").then((m) => m.CLASS5_BANGLA_L13_TO_18_DECKS);
+      break;
+    case "c5b19_23":
+      loaderPromise = import("./slidesClass5BanglaL19to23").then((m) => m.CLASS5_BANGLA_L19_TO_23_DECKS);
       break;
   }
 
