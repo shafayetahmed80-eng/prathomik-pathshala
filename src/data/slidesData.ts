@@ -136,6 +136,23 @@ import {
   C5_SCIENCE_ECOSYSTEM_DECK,
 } from "./slidesScience3to5";
 import {
+  C5_SCIENCE_CH1_DECK,
+  C5_SCIENCE_CH2_DECK,
+  C5_SCIENCE_CH3_DECK,
+  C5_SCIENCE_CH4_DECK,
+  C5_SCIENCE_CH5_DECK,
+  C5_SCIENCE_CH6_DECK,
+} from "./slidesClass5ScienceCh1to6";
+import {
+  C5_SCIENCE_CH7_DECK,
+  C5_SCIENCE_CH8_DECK,
+  C5_SCIENCE_CH9_DECK,
+  C5_SCIENCE_CH10_DECK,
+  C5_SCIENCE_CH11_DECK,
+  C5_SCIENCE_CH12_DECK,
+  C5_SCIENCE_CH13_DECK,
+} from "./slidesClass5ScienceCh7to13";
+import {
   C5_U1_AT_THE_LIBRARY_DECK,
   C5_U2_OUR_SCHOOL_GARDEN_DECK,
   C5_U3_BE_QUIET_PLEASE_DECK,
@@ -285,6 +302,19 @@ export {
   C3_SCIENCE_PLANTS_DECK,
   C4_SCIENCE_MATTER_DECK,
   C5_SCIENCE_ECOSYSTEM_DECK,
+  C5_SCIENCE_CH1_DECK,
+  C5_SCIENCE_CH2_DECK,
+  C5_SCIENCE_CH3_DECK,
+  C5_SCIENCE_CH4_DECK,
+  C5_SCIENCE_CH5_DECK,
+  C5_SCIENCE_CH6_DECK,
+  C5_SCIENCE_CH7_DECK,
+  C5_SCIENCE_CH8_DECK,
+  C5_SCIENCE_CH9_DECK,
+  C5_SCIENCE_CH10_DECK,
+  C5_SCIENCE_CH11_DECK,
+  C5_SCIENCE_CH12_DECK,
+  C5_SCIENCE_CH13_DECK,
 };
 
 // =========================================================================
@@ -327,7 +357,20 @@ export const SLIDE_DECKS: Record<string, SlideDeck> = {
   "c5-math-ch8-measurement": C5_MATH_CH8_DECK,
   "c5-math-ch9-geometry": C5_MATH_CH9_DECK,
   "c5-math-ch10-data-arrangement": C5_MATH_CH10_DECK,
-  "c5-science-environment-water-cycle": C5_SCIENCE_ECOSYSTEM_DECK,
+  // --- Class 5 Science (NCTB 2026 All 13 Chapters) ---
+  "c5-science-ch1-jiber-abashsthol": C5_SCIENCE_CH1_DECK,
+  "c5-science-ch2-jib-o-poribesher-nirbhorshilota": C5_SCIENCE_CH2_DECK,
+  "c5-science-ch3-khadya": C5_SCIENCE_CH3_DECK,
+  "c5-science-ch4-boyoshondhikal": C5_SCIENCE_CH4_DECK,
+  "c5-science-ch5-podarther-gothon": C5_SCIENCE_CH5_DECK,
+  "c5-science-ch6-shoktir-rupantor": C5_SCIENCE_CH6_DECK,
+  "c5-science-ch7-boler-dharona": C5_SCIENCE_CH7_DECK,
+  "c5-science-ch8-bhumirup": C5_SCIENCE_CH8_DECK,
+  "c5-science-ch9-poribesh-songrokkhon": C5_SCIENCE_CH9_DECK,
+  "c5-science-ch10-prithibir-goti": C5_SCIENCE_CH10_DECK,
+  "c5-science-ch11-jolobayu-poriborton": C5_SCIENCE_CH11_DECK,
+  "c5-science-ch12-amader-jibone-projukti": C5_SCIENCE_CH12_DECK,
+  "c5-science-ch13-ict-samashya-samadhan": C5_SCIENCE_CH13_DECK,
   // --- Class 3 English: Unit 1 (Lessons 1-9) — 100% Verbatim NCTB 2026 ---
   "hello-greetings": HELLO_GREETINGS_SLIDE_DECK,
   "talking-about-myself": TALKING_ABOUT_MYSELF_SLIDE_DECK,

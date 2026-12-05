@@ -654,16 +654,160 @@ export const SLIDE_DECK_MANIFEST: SlideDeckManifestItem[] = [
     "firstSlideSubtitle": "রাস্তার কাটা গাছ ও পাখির বাসা দেখে সচেতনতা জাগাতে পোস্টার ও প্ল্যাকার্ড তৈরির কৌশল"
   },
   {
-    "id": "c5-science-environment-water-cycle",
+    "id": "c5-science-ch1-jiber-abashsthol",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "প্রাথমিক বিজ্ঞান",
+    "unit": "অধ্যায় ১: জীবের আবাসস্থল (পৃষ্ঠা ১–১০)",
+    "lesson": "অধ্যায় ১: জীবের আবাসস্থল",
+    "topic": "জলজ, মরুভূমি, মেরু, ছায়াযুক্ত স্থান ও সুন্দরবনের উদ্ভিদ-প্রাণী এবং অভিযোজন (পৃষ্ঠা ১–১০)",
+    "category": "science",
+    "thumbnailEmoji": "🪷 🐪 🐻‍❄️",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "পুকুর, মরুভূমি, বরফের মেরু ও সুন্দরবনে উদ্ভিদ ও প্রাণী কীভাবে খাপ খাইয়ে টিকে থাকে?"
+  },
+  {
+    "id": "c5-science-ch2-jib-o-poribesher-nirbhorshilota",
     "grade": "Class 5 (৫ম শ্রেণি)",
     "subject": "প্রাথমিক বিজ্ঞান",
     "unit": "অধ্যায় ২: জীব ও পরিবেশের পারস্পরিক নির্ভরশীলতা (পৃষ্ঠা ১১–২১)",
-    "lesson": "পাঠ ১–২: খাদ্যশৃঙ্খল, খাদ্যজাল ও উদ্ভিদ-প্রাণীর নির্ভরশীলতা",
-    "topic": "এনসিটিবি ৫ম শ্রেণি প্রাথমিক বিজ্ঞান — সূর্য, উৎপাদক, খাদক, খাদ্যশৃঙ্খল ও অক্সিজেন-কার্বন ডাইঅক্সাইড চক্র",
+    "lesson": "অধ্যায় ২: জীব ও পরিবেশের পারস্পরিক নির্ভরশীলতা",
+    "topic": "সকল শক্তির উৎস সূর্য, উৎপাদক-খাদক, খাদ্যশৃঙ্খল, খাদ্যজাল, গ্যাস বিনিময় ও বীজের বিস্তরণ (পৃষ্ঠা ১১–২১)",
     "category": "science",
-    "thumbnailEmoji": "🌍",
-    "totalSlides": 8,
-    "firstSlideSubtitle": "পরিবেশে উদ্ভিদ ও প্রাণী কীভাবে একে অপরের ওপর নির্ভরশীল?"
+    "thumbnailEmoji": "☀️ 🌱 🦅",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "সূর্য থেকে শুরু করে সবুজ উদ্ভিদ ও প্রাণীরা কীভাবে খাদ্যশৃঙ্খল ও গ্যাস বিনিময়ে যুক্ত?"
+  },
+  {
+    "id": "c5-science-ch3-khadya",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "প্রাথমিক বিজ্ঞান",
+    "unit": "অধ্যায় ৩: খাদ্য (পৃষ্ঠা ২২–৩০)",
+    "lesson": "অধ্যায় ৩: খাদ্য",
+    "topic": "পুষ্টি উপাদান, সুষম খাদ্য, কিউরিং-ফ্রিজিং-শুকানো খাদ্য সংরক্ষণ এবং অনিয়মিত খাদ্যাভ্যাসের ক্ষতি (পৃষ্ঠা ২২–৩০)",
+    "category": "science",
+    "thumbnailEmoji": "🥗 🍋 🧂",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "শর্করা, আমিষ, ভিটামিন-সি, সুষম খাদ্য ও লবণ দিয়ে কিউরিংসহ খাদ্য সংরক্ষণের কৌশল"
+  },
+  {
+    "id": "c5-science-ch4-boyoshondhikal",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "প্রাথমিক বিজ্ঞান",
+    "unit": "অধ্যায় ৪: বয়ঃসন্ধিকাল (পৃষ্ঠা ৩১–৩৯)",
+    "lesson": "অধ্যায় ৪: বয়ঃসন্ধিকাল",
+    "topic": "কৈশোর ও বয়ঃসন্ধিকালের স্বাভাবিক পরিবর্তন, ব্যক্তিগত পরিচ্ছন্নতা এবং অভিভাবকের পরামর্শ (পৃষ্ঠা ৩১–৩৯)",
+    "category": "science",
+    "thumbnailEmoji": "🌱 🧼 💬",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "শৈশব থেকে কৈশোরে বেড়ে ওঠার স্বাভাবিক পরিবর্তন, পরিচ্ছন্নতা ও সচেতনতা"
+  },
+  {
+    "id": "c5-science-ch5-podarther-gothon",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "প্রাথমিক বিজ্ঞান",
+    "unit": "অধ্যায় ৫: পদার্থের গঠন (পৃষ্ঠা ৪০–৪৭)",
+    "lesson": "অধ্যায় ৫: পদার্থের গঠন",
+    "topic": "পরমাণু ও অণু, কঠিন-তরল-বায়বীয় অবস্থায় অণুর বিন্যাস, শরবত থেকে চিনি পৃথক ও পুনর্ব্যবহার (পৃষ্ঠা ৪০–৪৭)",
+    "category": "science",
+    "thumbnailEmoji": "⚛️ 🧊 💧",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "সব পদার্থ কীভাবে ক্ষুদ্র পরমাণু ও অণু দিয়ে গঠিত এবং তিন অবস্থায় অণুগুলো কেমন থাকে?"
+  },
+  {
+    "id": "c5-science-ch6-shoktir-rupantor",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "প্রাথমিক বিজ্ঞান",
+    "unit": "অধ্যায় ৬: শক্তির রূপান্তর (পৃষ্ঠা ৪৮–৬০)",
+    "lesson": "অধ্যায় ৬: শক্তির রূপান্তর",
+    "topic": "যান্ত্রিক শক্তি, রাসায়নিক ও বায়ুশক্তি, শক্তির রূপান্তর এবং পরিবহণ-পরিচলন-বিকিরণ প্রক্রিয়ায় তাপ সঞ্চালন (পৃষ্ঠা ৪৮–৬০)",
+    "category": "science",
+    "thumbnailEmoji": "⚡ 🔥 🌬️",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "শক্তি কী, যান্ত্রিক-রাসায়নিক-বায়ুশক্তি ও কঠিন-তরল-শূন্য মাধ্যমে তাপ চলার ৩ পদ্ধতি"
+  },
+  {
+    "id": "c5-science-ch7-boler-dharona",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "প্রাথমিক বিজ্ঞান",
+    "unit": "অধ্যায় ৭: বলের ধারণা (পৃষ্ঠা ৬১–৭১)",
+    "lesson": "অধ্যায় ৭: বলের ধারণা",
+    "topic": "টান ও ধাক্কা বল, গতির পরিবর্তন, ঘর্ষণ বল, অভিকর্ষ বল এবং লিভার ও কপিকল সরল যন্ত্র (পৃষ্ঠা ৬১–৭১)",
+    "category": "science",
+    "thumbnailEmoji": "🧲 🛞 ⚖️",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "টান ও ধাক্কা বল কীভাবে বস্তুর গতি বদলায়, ঘর্ষণ কোথায় কাজে লাগে এবং লিভার-কপিকল কী?"
+  },
+  {
+    "id": "c5-science-ch8-bhumirup",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "প্রাথমিক বিজ্ঞান",
+    "unit": "অধ্যায় ৮: ভূমিরূপ (পৃষ্ঠা ৭২–৮৪)",
+    "lesson": "অধ্যায় ৮: ভূমিরূপ",
+    "topic": "সমভূমি-মালভূমি-পাহাড়, ভূমিরূপ পরিবর্তনের প্রাকৃতিক ও মানবসৃষ্ট কারণ এবং ভূমির সুরক্ষা (পৃষ্ঠা ৭২–৮৪)",
+    "category": "science",
+    "thumbnailEmoji": "🏔️ 🌾 🌋",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "পৃথিবীর সমভূমি, মালভূমি ও পাহাড় কীভাবে গঠিত এবং প্রাকৃতিক ও মানবসৃষ্ট পরিবর্তনে কী ক্ষতি হয়?"
+  },
+  {
+    "id": "c5-science-ch9-poribesh-songrokkhon",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "প্রাথমিক বিজ্ঞান",
+    "unit": "অধ্যায় ৯: পরিবেশ সংরক্ষণ (পৃষ্ঠা ৮৫–৯০)",
+    "lesson": "অধ্যায় ৯: পরিবেশ সংরক্ষণ",
+    "topic": "বায়ু-মাটি-পানি দূষণের কারণ, বনায়ন এবং ৩-আর (3R: কমানো, পুনর্ব্যবহার, পুনঃপ্রক্রিয়াকরণ) নীতি (পৃষ্ঠা ৮৫–৯০)",
+    "category": "science",
+    "thumbnailEmoji": "♻️ 🌍 🌳",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "পলিথিন-ধোঁয়া-শিল্পবর্জ্যে কীভাবে পরিবেশ দূষিত হয় এবং ৩-আর (3R) নীতিতে কীভাবে রক্ষা করব?"
+  },
+  {
+    "id": "c5-science-ch10-prithibir-goti",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "প্রাথমিক বিজ্ঞান",
+    "unit": "অধ্যায় ১০: পৃথিবীর গতি (পৃষ্ঠা ৯১–১০১)",
+    "lesson": "অধ্যায় ১০: পৃথিবীর গতি",
+    "topic": "সৌরজগতের কেন্দ্রে সূর্য, আহ্নিক গতি (২৪ ঘণ্টা ও দিন-রাত) এবং বার্ষিক গতি (৩৬৫ দিন ৬ ঘণ্টা ও ঋতু পরিবর্তন) (পৃষ্ঠা ৯১–১০১)",
+    "category": "science",
+    "thumbnailEmoji": "🌍 🌞 🍂",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "পৃথিবী কীভাবে নিজ অক্ষে ও সূর্যের চারপাশে ঘুরে দিন-রাত এবং বাংলাদেশের ৬ ঋতু সৃষ্টি করে?"
+  },
+  {
+    "id": "c5-science-ch11-jolobayu-poriborton",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "প্রাথমিক বিজ্ঞান",
+    "unit": "অধ্যায় ১১: জলবায়ু পরিবর্তন (পৃষ্ঠা ১০২–১১৭)",
+    "lesson": "অধ্যায় ১১: জলবায়ু পরিবর্তন",
+    "topic": "বঙ্গোপসাগর, বায়ুর আর্দ্রতা ও উচ্চতাভেদে তাপমাত্রা, মৌসুমি বায়ু এবং উত্তরাঞ্চলের খরা-দক্ষিণাঞ্চলের ঘূর্ণিঝড় (পৃষ্ঠা ১০২–১১৭)",
+    "category": "science",
+    "thumbnailEmoji": "🌀 🌡️ 🏜️",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "বাংলাদেশের ভৌগোলিক অবস্থান, জলবায়ুর উপাদান এবং জলবায়ু পরিবর্তনের আঞ্চলিক ঝুঁকি"
+  },
+  {
+    "id": "c5-science-ch12-amader-jibone-projukti",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "প্রাথমিক বিজ্ঞান",
+    "unit": "অধ্যায় ১২: আমাদের জীবনে প্রযুক্তি (পৃষ্ঠা ১১৮–১২৮)",
+    "lesson": "অধ্যায় ১২: আমাদের জীবনে প্রযুক্তি",
+    "topic": "কম্পিউটারের ৪ ইউনিট, রেডিও-হোয়াটসঅ্যাপ, অ্যানিমেশন ও VR এবং ড্রোন, রোবট ও কৃষিতে কৃত্রিম বুদ্ধিমত্তা (AI) (পৃষ্ঠা ১১৮–১২৮)",
+    "category": "science",
+    "thumbnailEmoji": "💻 🚁 🤖",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "কম্পিউটারের ৪ অংশ থেকে শুরু করে ড্রোন, রোবট, অ্যানিমেশন, VR এবং কৃষিতে AI-এর চমক!"
+  },
+  {
+    "id": "c5-science-ch13-ict-samashya-samadhan",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "প্রাথমিক বিজ্ঞান",
+    "unit": "অধ্যায় ১৩: সমস্যা সমাধানে তথ্য ও যোগাযোগ প্রযুক্তি (পৃষ্ঠা ১২৯–১৫৫)",
+    "lesson": "অধ্যায় ১৩: সমস্যা সমাধানে তথ্য ও যোগাযোগ প্রযুক্তি",
+    "topic": "স্ক্র্যাচ ব্লক-কোড, বিজ্ঞান-প্রযুক্তির সম্পর্ক, দূরবীক্ষণ-বাষ্পীয় ইঞ্জিন, রাষ্ট্রীয় জরুরি সেবা (৯৯৯, ১৬১৬৩, ১৬২৬৩, ৩৩৩) ও নিরাপদ ব্যবহার (পৃষ্ঠা ১২৯–১৫৫)",
+    "category": "science",
+    "thumbnailEmoji": "🧩 ☎️ 🔭",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "ব্লক-কোডে গাণিতিক সমস্যা সমাধান, বিজ্ঞান ও প্রযুক্তির সম্পর্ক, সরকারি হেল্পলাইন ও নিরাপদ ডিজিটাল অভ্যাস"
   },
   {
     "id": "hello-greetings",
@@ -1461,9 +1605,10 @@ export const LEGACY_SLIDE_DECK_REDIRECTS: Record<string, string> = {
   "lion-and-mouse": "c4-u18-caring-for-others",
   "clever-crow": "c4-u18-caring-for-others",
   "c5-math-common-fractions": "c5-math-ch4-common-fractions",
+  "c5-science-environment-water-cycle": "c5-science-ch2-jib-o-poribesher-nirbhorshilota",
 };
 
-type DeckChunkGroup = "early" | "bm35" | "sci35" | "c3u1" | "c3u7" | "c3a" | "c3b" | "c4m1_6" | "c4m7_11" | "c5m1_5" | "c5m6_10" | "c5b1_6" | "c5b7_12" | "c5b13_18" | "c5b19_23" | "c4u1_6" | "c4u7_12" | "c4u13_18" | "c5u1_10" | "c5u6_10" | "c5u11_15" | "c5u16_20";
+type DeckChunkGroup = "early" | "bm35" | "sci35" | "c3u1" | "c3u7" | "c3a" | "c3b" | "c4m1_6" | "c4m7_11" | "c5m1_5" | "c5m6_10" | "c5b1_6" | "c5b7_12" | "c5b13_18" | "c5b19_23" | "c5s1_6" | "c5s7_13" | "c4u1_6" | "c4u7_12" | "c4u13_18" | "c5u1_10" | "c5u6_10" | "c5u11_15" | "c5u16_20";
 
 const DECK_TO_CHUNK: Record<string, DeckChunkGroup> = {
   "pp-bangla-swarabarna": "early",
@@ -1520,7 +1665,19 @@ const DECK_TO_CHUNK: Record<string, DeckChunkGroup> = {
   "c5-bangla-l21-biday-hojjer-bhashon": "c5b19_23",
   "c5-bangla-l22-amra-tomader-bhulbo-na": "c5b19_23",
   "c5-bangla-l23-poster-likhi-placard-likhi": "c5b19_23",
-  "c5-science-environment-water-cycle": "sci35",
+  "c5-science-ch1-jiber-abashsthol": "c5s1_6",
+  "c5-science-ch2-jib-o-poribesher-nirbhorshilota": "c5s1_6",
+  "c5-science-ch3-khadya": "c5s1_6",
+  "c5-science-ch4-boyoshondhikal": "c5s1_6",
+  "c5-science-ch5-podarther-gothon": "c5s1_6",
+  "c5-science-ch6-shoktir-rupantor": "c5s1_6",
+  "c5-science-ch7-boler-dharona": "c5s7_13",
+  "c5-science-ch8-bhumirup": "c5s7_13",
+  "c5-science-ch9-poribesh-songrokkhon": "c5s7_13",
+  "c5-science-ch10-prithibir-goti": "c5s7_13",
+  "c5-science-ch11-jolobayu-poriborton": "c5s7_13",
+  "c5-science-ch12-amader-jibone-projukti": "c5s7_13",
+  "c5-science-ch13-ict-samashya-samadhan": "c5s7_13",
   "hello-greetings": "c3u1",
   "talking-about-myself": "c3u1",
   "classroom-greetings": "c3u1",
@@ -1664,6 +1821,12 @@ function fetchChunkGroup(group: DeckChunkGroup): Promise<Record<string, SlideDec
       break;
     case "c5b19_23":
       loaderPromise = import("./slidesClass5BanglaL19to23").then((m) => m.CLASS5_BANGLA_L19_TO_23_DECKS);
+      break;
+    case "c5s1_6":
+      loaderPromise = import("./slidesClass5ScienceCh1to6").then((m) => m.CLASS5_SCIENCE_CH1_TO_6_DECKS);
+      break;
+    case "c5s7_13":
+      loaderPromise = import("./slidesClass5ScienceCh7to13").then((m) => m.CLASS5_SCIENCE_CH7_TO_13_DECKS);
       break;
   }
 

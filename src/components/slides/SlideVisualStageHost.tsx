@@ -100,6 +100,11 @@ const DynamicScienceLabVisualStage = dynamic<DomainVisualStageProps>(
   { loading: () => <VisualStageFallback /> }
 );
 
+const DynamicClass5Science2026VisualStage = dynamic<DomainVisualStageProps>(
+  () => import("./Class5Science2026VisualStage"),
+  { loading: () => <VisualStageFallback /> }
+);
+
 const DynamicClass4English2026VisualStage = dynamic<DomainVisualStageProps>(
   () => import("./Class4English2026VisualStage"),
   { loading: () => <VisualStageFallback /> }
@@ -287,6 +292,20 @@ export default function SlideVisualStageHost({
   if (activeDeck.category === "math") {
     return (
       <DynamicMathManipulativeVisualStage
+        deckId={deckId}
+        slideId={currentSlide.id}
+        currentSlide={currentSlide}
+        deck={activeDeck}
+        playChime={playChime}
+        handleSpeak={handleSpeak}
+        isFullTheater={isFullTheater}
+      />
+    );
+  }
+
+  if (deckId.startsWith("c5-science-")) {
+    return (
+      <DynamicClass5Science2026VisualStage
         deckId={deckId}
         slideId={currentSlide.id}
         currentSlide={currentSlide}
