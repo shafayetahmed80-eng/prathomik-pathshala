@@ -125,6 +125,11 @@ const DynamicClass5Bgs2026VisualStage = dynamic<DomainVisualStageProps>(
   { loading: () => <VisualStageFallback /> }
 );
 
+const DynamicClass4Religion2026VisualStage = dynamic<DomainVisualStageProps>(
+  () => import("./Class4Religion2026VisualStage"),
+  { loading: () => <VisualStageFallback /> }
+);
+
 const DynamicClass5Religion2026VisualStage = dynamic<DomainVisualStageProps>(
   () => import("./Class5Religion2026VisualStage"),
   { loading: () => <VisualStageFallback /> }
@@ -390,6 +395,26 @@ export default function SlideVisualStageHost({
   if (deckId.startsWith("c5-bgs-")) {
     return (
       <DynamicClass5Bgs2026VisualStage
+        key={deckId}
+        deckId={deckId}
+        slideId={currentSlide.id}
+        currentSlide={currentSlide}
+        deck={activeDeck}
+        playChime={playChime}
+        handleSpeak={handleSpeak}
+        isFullTheater={isFullTheater}
+      />
+    );
+  }
+
+  if (
+    deckId.startsWith("c4-isl-") ||
+    deckId.startsWith("c4-hin-") ||
+    deckId.startsWith("c4-bud-") ||
+    deckId.startsWith("c4-chr-")
+  ) {
+    return (
+      <DynamicClass4Religion2026VisualStage
         key={deckId}
         deckId={deckId}
         slideId={currentSlide.id}

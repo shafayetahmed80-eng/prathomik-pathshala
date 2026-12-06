@@ -199,6 +199,12 @@
       "static/chunks/9625.ab5356100e7de0f5.js"
     ]
   },
+  "components\\slides\\SlideVisualStageHost.tsx -> ./Class4Religion2026VisualStage": {
+    "id": 80816,
+    "files": [
+      "static/chunks/816.4194c54923f7cf21.js"
+    ]
+  },
   "components\\slides\\SlideVisualStageHost.tsx -> ./Class4Science2026VisualStage": {
     "id": 34699,
     "files": [
@@ -305,6 +311,30 @@
     "id": 12325,
     "files": [
       "static/chunks/2325.f08f47be9fa5bb51.js"
+    ]
+  },
+  "data\\slidesRegistry.ts -> ./slidesClass4Buddhist": {
+    "id": 65241,
+    "files": [
+      "static/chunks/5241.cad57667664516c1.js"
+    ]
+  },
+  "data\\slidesRegistry.ts -> ./slidesClass4Christian": {
+    "id": 44623,
+    "files": [
+      "static/chunks/4623.868da67ee6a940e4.js"
+    ]
+  },
+  "data\\slidesRegistry.ts -> ./slidesClass4Hindu": {
+    "id": 81228,
+    "files": [
+      "static/chunks/1228.c696f24647c86472.js"
+    ]
+  },
+  "data\\slidesRegistry.ts -> ./slidesClass4Islamic": {
+    "id": 96074,
+    "files": [
+      "static/chunks/6074.89e56584e09a4aa4.js"
     ]
   },
   "data\\slidesRegistry.ts -> ./slidesClass4MathCh1to6": {
