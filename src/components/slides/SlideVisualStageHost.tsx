@@ -115,6 +115,11 @@ const DynamicScienceLabVisualStage = dynamic<DomainVisualStageProps>(
   { loading: () => <VisualStageFallback /> }
 );
 
+const DynamicClass3Science2026VisualStage = dynamic<DomainVisualStageProps>(
+  () => import("./Class3Science2026VisualStage"),
+  { loading: () => <VisualStageFallback /> }
+);
+
 const DynamicClass4Science2026VisualStage = dynamic<DomainVisualStageProps>(
   () => import("./Class4Science2026VisualStage"),
   { loading: () => <VisualStageFallback /> }
@@ -122,6 +127,11 @@ const DynamicClass4Science2026VisualStage = dynamic<DomainVisualStageProps>(
 
 const DynamicClass5Science2026VisualStage = dynamic<DomainVisualStageProps>(
   () => import("./Class5Science2026VisualStage"),
+  { loading: () => <VisualStageFallback /> }
+);
+
+const DynamicClass3Bgs2026VisualStage = dynamic<DomainVisualStageProps>(
+  () => import("./Class3Bgs2026VisualStage"),
   { loading: () => <VisualStageFallback /> }
 );
 
@@ -388,6 +398,21 @@ export default function SlideVisualStageHost({
     );
   }
 
+  if (deckId.startsWith("c3-science-")) {
+    return (
+      <DynamicClass3Science2026VisualStage
+        key={deckId}
+        deckId={deckId}
+        slideId={currentSlide.id}
+        currentSlide={currentSlide}
+        deck={activeDeck}
+        playChime={playChime}
+        handleSpeak={handleSpeak}
+        isFullTheater={isFullTheater}
+      />
+    );
+  }
+
   if (deckId.startsWith("c4-science-")) {
     return (
       <DynamicClass4Science2026VisualStage
@@ -406,6 +431,21 @@ export default function SlideVisualStageHost({
   if (deckId.startsWith("c5-science-")) {
     return (
       <DynamicClass5Science2026VisualStage
+        deckId={deckId}
+        slideId={currentSlide.id}
+        currentSlide={currentSlide}
+        deck={activeDeck}
+        playChime={playChime}
+        handleSpeak={handleSpeak}
+        isFullTheater={isFullTheater}
+      />
+    );
+  }
+
+  if (deckId.startsWith("c3-bgs-")) {
+    return (
+      <DynamicClass3Bgs2026VisualStage
+        key={deckId}
         deckId={deckId}
         slideId={currentSlide.id}
         currentSlide={currentSlide}

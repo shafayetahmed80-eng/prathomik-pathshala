@@ -582,16 +582,280 @@ export const SLIDE_DECK_MANIFEST: SlideDeckManifestItem[] = [
     "firstSlideSubtitle": "শিশুপার্কের রাইড গণনায় ট্যালি চিহ্ন ও ১টি প্রতীক = ৪, ৫, ১০ বা ২০ ধরে চিত্রলেখ পড়া এবং আঁকা"
   },
   {
-    "id": "c3-science-plants-and-parts",
-    "grade": "Class 3 (৩য় শ্রেণি)",
+    "id": "c3-science-ch1-udbhid-porichiti",
+    "grade": "Class 3 (৩য় শ্রেণি)",
     "subject": "প্রাথমিক বিজ্ঞান",
     "unit": "অধ্যায় ১: উদ্ভিদ পরিচিতি (পৃষ্ঠা ১–১০)",
-    "lesson": "পাঠ ১–২: উদ্ভিদের বিভিন্ন অংশ এবং শ্রেণিবিভাগ",
-    "topic": "এনসিটিবি ৩য় শ্রেণি প্রাথমিক বিজ্ঞান — মূল, কাণ্ড, পাতা, সপুষ্পক-অপুষ্পক ও বিরুৎ-গুল্ম-বৃক্ষ",
+    "lesson": "অধ্যায় ১: উদ্ভিদ পরিচিতি",
+    "topic": "উদ্ভিদের ৫টি অংশ, পানি পরিবহন, বিরুৎ-গুল্ম-বৃক্ষ এবং সপুষ্পক ও অপুষ্পক উদ্ভিদ (পৃষ্ঠা ১–১০)",
     "category": "science",
-    "thumbnailEmoji": "🌿",
+    "thumbnailEmoji": "🌱 🌸 🌳",
     "totalSlides": 7,
-    "firstSlideSubtitle": "আম, জবা, ধান ও মরিচ গাছ পর্যবেক্ষণ করি"
+    "firstSlideSubtitle": "উদ্ভিদের বিভিন্ন অংশ চেনা, পানি পরিবহন পর্যবেক্ষণ এবং কাণ্ড ও ফুলের ভিত্তিতে উদ্ভিদের শ্রেণিবিভাগ"
+  },
+  {
+    "id": "c3-science-ch2-prani-porichiti",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "প্রাথমিক বিজ্ঞান",
+    "unit": "অধ্যায় ২: প্রাণী পরিচিতি (পৃষ্ঠা ১১–২২)",
+    "lesson": "অধ্যায় ২: প্রাণী পরিচিতি",
+    "topic": "মেরুদণ্ডী ও অমেরুদণ্ডী প্রাণী, ৫টি মেরুদণ্ডী দল এবং কীটপতঙ্গ বনাম মাকড়সা (পৃষ্ঠা ১১–২২)",
+    "category": "science",
+    "thumbnailEmoji": "🐟 🐸 🦋",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "মেরুদণ্ডের উপস্থিতি অনুযায়ী প্রাণীর ভাগ, ৫টি মেরুদণ্ডী দল এবং পোকামাকড়ের দেহগঠন"
+  },
+  {
+    "id": "c3-science-ch3-susasthyer-jonno-khadya",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "প্রাথমিক বিজ্ঞান",
+    "unit": "অধ্যায় ৩: সুস্বাস্থ্যের জন্য খাদ্য (পৃষ্ঠা ২৩–৩৮)",
+    "lesson": "অধ্যায় ৩: সুস্বাস্থ্যের জন্য খাদ্য",
+    "topic": "উদ্ভিজ্জ ও প্রাণিজ খাদ্য, মৌসুমি ফল-সবজি, সুষম খাদ্য ও নিরাপদ পানীয় (পৃষ্ঠা ২৩–৩৮)",
+    "category": "science",
+    "thumbnailEmoji": "🥗 🥭 🥛",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "খাদ্যের উৎস, গ্রীষ্ম-শীত-বারোমাসি ফল ও সবজি, পুষ্টি উপাদান এবং নিরাপদ খাদ্য-পানীয়"
+  },
+  {
+    "id": "c3-science-ch4-podartho",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "প্রাথমিক বিজ্ঞান",
+    "unit": "অধ্যায় ৪: পদার্থ (পৃষ্ঠা ৩৯–৫৮)",
+    "lesson": "অধ্যায় ৪: পদার্থ",
+    "topic": "পদার্থের ওজন ও আয়তন, ৪টি আকৃতি, কঠিন-তরল-বায়বীয়, পানির ৩ অবস্থা এবং চুম্বক (পৃষ্ঠা ৩৯–৫৮)",
+    "category": "science",
+    "thumbnailEmoji": "🧊 💧 🧲",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "পদার্থের বৈশিষ্ট্য, জ্যামিতিক আকৃতি, অবস্থার পরিবর্তন এবং চুম্বকের মেরু ধর্ম"
+  },
+  {
+    "id": "c3-science-ch5-shokti",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "প্রাথমিক বিজ্ঞান",
+    "unit": "অধ্যায় ৫: শক্তি (পৃষ্ঠা ৫৯–৬৮)",
+    "lesson": "অধ্যায় ৫: শক্তি",
+    "topic": "শক্তির চার রূপ (আলোক, বিদ্যুৎ, তাপ, শব্দ) এবং শক্তির যথাযথ ব্যবহার ও অপচয় রোধ (পৃষ্ঠা ৫৯–৬৮)",
+    "category": "science",
+    "thumbnailEmoji": "💡 ⚡ 🔥",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "আমাদের কাজ করার সামর্থ্য, শক্তির বিভিন্ন রূপ ও পরিবেশ বাঁচাতে শক্তি সাশ্রয়ের উপায়"
+  },
+  {
+    "id": "c3-science-ch6-bostur-upor-boler-probhab",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "প্রাথমিক বিজ্ঞান",
+    "unit": "অধ্যায় ৬: বস্তুর উপর বলের প্রভাব (পৃষ্ঠা ৬৯–৭৯)",
+    "lesson": "অধ্যায় ৬: বস্তুর উপর বলের প্রভাব",
+    "topic": "ধাক্কা ও টান, বস্তুর গতি-আকৃতি-আয়তন পরিবর্তন এবং স্পর্শ ও অস্পর্শ বল (পৃষ্ঠা ৬৯–৭৯)",
+    "category": "science",
+    "thumbnailEmoji": "⚽ 💉 🧲",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "বস্তু নড়ানো-থামানো, কাদামাটি-রাবার-সিরিঞ্জে চাপ এবং স্পর্শ ও অস্পর্শ বলের পার্থক্য"
+  },
+  {
+    "id": "c3-science-ch7-pani",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "প্রাথমিক বিজ্ঞান",
+    "unit": "অধ্যায় ৭: পানি (পৃষ্ঠা ৮০–৯৪)",
+    "lesson": "অধ্যায় ৭: পানি",
+    "topic": "পানির প্রাকৃতিক ও মানুষের তৈরি উৎস, নিরাপদ ও অনিরাপদ পানি, শরীরের ৬০–৭০% পানি এবং অপচয় রোধ (পৃষ্ঠা ৮০–৯৪)",
+    "category": "science",
+    "thumbnailEmoji": "💧 🚰 🌧️",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "পৃথিবীতে পানির অবস্থান, পানির উৎস ও মান যাচাই এবং প্রতিদিনের জীবনে পানি সাশ্রয়ের কৌশল"
+  },
+  {
+    "id": "c3-science-ch8-mati",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "প্রাথমিক বিজ্ঞান",
+    "unit": "অধ্যায় ৮: মাটি (পৃষ্ঠা ৯৫–১১০)",
+    "lesson": "অধ্যায় ৮: মাটি",
+    "topic": "মাটির উপাদান (বোতল পরীক্ষা ও হিউমাস), বেলে-দোআঁশ-এঁটেল মাটির বৈশিষ্ট্য, ফানেল পরীক্ষা ও মাটির ব্যবহার (পৃষ্ঠা ৯৫–১১০)",
+    "category": "science",
+    "thumbnailEmoji": "🪨 🌾 🏺",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "মাটির ভেতরের উপাদান শনাক্ত, ৩ ধরনের মাটির কণা ও পানি ধারণক্ষমতা এবং মাটিভেদে ফসল"
+  },
+  {
+    "id": "c3-science-ch9-jiboner-jonno-surjo",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "প্রাথমিক বিজ্ঞান",
+    "unit": "অধ্যায় ৯: জীবনের জন্য সূর্য (পৃষ্ঠা ১১১–১২১)",
+    "lesson": "অধ্যায় ৯: জীবনের জন্য সূর্য",
+    "topic": "আতশি কাচে তাপ ও সৌরশক্তি, আলো-ছায়া ও সূর্যঘড়ি (সকাল ৯টা–দুপুর ১২টা–বিকাল ৪টা) এবং পৃথিবীর ঘূর্ণন (পৃষ্ঠা ১১১–১২১)",
+    "category": "science",
+    "thumbnailEmoji": "☀️ 🔍 🕰️",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "তাপ ও আলোর প্রধান উৎস সূর্য, সৌর প্যানেল, ছায়ার দৈর্ঘ্যের পরিবর্তন এবং সূর্যঘড়ির ব্যবহার"
+  },
+  {
+    "id": "c3-science-ch10-projuktir-shonge-porichoy",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "প্রাথমিক বিজ্ঞান",
+    "unit": "অধ্যায় ১০: প্রযুক্তির সঙ্গে পরিচয় (পৃষ্ঠা ১২২–১৩২)",
+    "lesson": "অধ্যায় ১০: প্রযুক্তির সঙ্গে পরিচয়",
+    "topic": "গৃহস্থালি, শিক্ষা, চিকিৎসা, কৃষি ও যাতায়াত প্রযুক্তি, চাকার বিবর্তন এবং নিরাপদ ব্যবহার (পৃষ্ঠা ১২২–১৩২)",
+    "category": "science",
+    "thumbnailEmoji": "🚜 🩺 🚀",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "প্রাচীন ও আধুনিক প্রযুক্তির তুলনা, চারটি ক্ষেত্রে প্রযুক্তির অবদান ও নিরাপদ ব্যবহার"
+  },
+  {
+    "id": "c3-science-ch11-tottho-o-jogajog",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "প্রাথমিক বিজ্ঞান",
+    "unit": "অধ্যায় ১১: তথ্য ও যোগাযোগ (পৃষ্ঠা ১৩৩–১৪৪)",
+    "lesson": "অধ্যায় ১১: তথ্য ও যোগাযোগ",
+    "topic": "তথ্যের উৎস, প্রাচীন ও আধুনিক যোগাযোগ মাধ্যম, ৫ মিটার সুতার টেলিফোন, রাস্তা পারের ৪ ধাপ ও গণিত খেলা (পৃষ্ঠা ১৩৩–১৪৪)",
+    "category": "science",
+    "thumbnailEmoji": "📡 ☎️ 🚦",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "তথ্য সংগ্রহ ও আদান-প্রদান, সুতার টেলিফোন পরীক্ষা, ক্রমিক নির্দেশনা কোডিং ও নিরাপদ ইন্টারনেট ব্যবহার"
+  },
+  {
+    "id": "c3-bgs-ch1-amader-poribesh",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "বাংলাদেশ ও বিশ্বপরিচয়",
+    "unit": "অধ্যায় ১: আমাদের পরিবেশ (পৃষ্ঠা ১–১১)",
+    "lesson": "অধ্যায় ১: আমাদের পরিবেশ",
+    "topic": "প্রাকৃতিক ও সামাজিক পরিবেশের উপাদান, ছয় ঋতুর ফল-ফসল, অতিবৃষ্টি-অনাবৃষ্টি এবং পরিবেশ সংরক্ষণ (পৃষ্ঠা ১–১১)",
+    "category": "bgs",
+    "thumbnailEmoji": "🌳 🏡 🌸",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "আমাদের চারপাশের প্রাকৃতিক ও সামাজিক পরিবেশ চেনা, ঋতুর বৈচিত্র্য ও পরিবেশ রক্ষার করণীয়"
+  },
+  {
+    "id": "c3-bgs-ch2-amra-shobai-manush",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "বাংলাদেশ ও বিশ্বপরিচয়",
+    "unit": "অধ্যায় ২: আমরা সবাই মানুষ (পৃষ্ঠা ১২–২০)",
+    "lesson": "অধ্যায় ২: আমরা সবাই মানুষ",
+    "topic": "বৈচিত্র্যে ঐক্য (চাকমা-মারমা-ত্রিপুরা-গারো-সাঁওতাল ও ৪ ধর্ম), বিশেষ চাহিদাসম্পন্ন সহপাঠী এবং ছেলে-মেয়ে সমতা (পরিবার-১ বনাম পরিবার-২) (পৃষ্ঠা ১২–২০)",
+    "category": "bgs",
+    "thumbnailEmoji": "🤝 👨‍👩‍👧‍👦 🌈",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "বিভিন্ন নৃ-গোষ্ঠী ও ধর্মের মানুষের প্রতি শ্রদ্ধা, বিশেষ চাহিদাসম্পন্ন বন্ধুর পাশে থাকা ও পরিবারে সমতা"
+  },
+  {
+    "id": "c3-bgs-ch3-amader-itihas",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "বাংলাদেশ ও বিশ্বপরিচয়",
+    "unit": "অধ্যায় ৩: আমাদের ইতিহাস (পৃষ্ঠা ২১–৩৪)",
+    "lesson": "অধ্যায় ৩: আমাদের ইতিহাস",
+    "topic": "১৯৫২ ভাষা আন্দোলন ও চার ভাষাশহিদ জীবনী, শহিদ মিনার, ১৯৯৯ আন্তর্জাতিক মাতৃভাষা দিবস এবং ১৯৭১ মুক্তিযুদ্ধ (পৃষ্ঠা ২১–৩৪)",
+    "category": "bgs",
+    "thumbnailEmoji": "🕊️ 🇧🇩 🏛️",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "১৯৪৭–১৯৫২ থেকে ১৯৭১ সালের মহান মুক্তিযুদ্ধ ও স্বাধীনতা অর্জনের গৌরবময় ইতিহাস"
+  },
+  {
+    "id": "c3-bgs-ch4-amader-songskriti",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "বাংলাদেশ ও বিশ্বপরিচয়",
+    "unit": "অধ্যায় ৪: আমাদের সংস্কৃতি (পৃষ্ঠা ৩৫–৪১)",
+    "lesson": "অধ্যায় ৪: আমাদের সংস্কৃতি",
+    "topic": "বাংলা ভাষার ৫ম অবস্থান, ঐতিহ্যবাহী খাবার-পিঠা, বাঙালি ও নৃ-গোষ্ঠীর পোশাক, লোকসংগীত, নৃত্য এবং উৎসবসমূহ (পৃষ্ঠা ৩৫–৪১)",
+    "category": "bgs",
+    "thumbnailEmoji": "🎭 🥟 🥁",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "আমাদের ভাষা, খাবার, পোশাক, গান-নাচ ও বৈচিত্র্যময় উৎসবের সমৃদ্ধ সাংস্কৃতিক পরিচয়"
+  },
+  {
+    "id": "c3-bgs-ch5-mohadesh-o-mohasagor",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "বাংলাদেশ ও বিশ্বপরিচয়",
+    "unit": "অধ্যায় ৫: মহাদেশ ও মহাসাগর (পৃষ্ঠা ৪২–৫২)",
+    "lesson": "অধ্যায় ৫: মহাদেশ ও মহাসাগর",
+    "topic": "পৃথিবীর ১ ভাগ স্থল ও ৩ ভাগ জল, ৭ মহাদেশের ছোট-বড়ো ক্রম, ৫ মহাসাগর এবং এশিয়ায় বাংলাদেশের অবস্থান (পৃষ্ঠা ৪২–৫২)",
+    "category": "bgs",
+    "thumbnailEmoji": "🌍 🗺️ 🌊",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "পৃথিবীর ৭ মহাদেশ ও ৫ মহাসাগরের বৈশিষ্ট্য এবং এশিয়ার মানচিত্রে বাংলাদেশ চেনা"
+  },
+  {
+    "id": "c3-bgs-ch6-poribar-o-biddaloye-shishur-bhumika",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "বাংলাদেশ ও বিশ্বপরিচয়",
+    "unit": "অধ্যায় ৬: পরিবার ও বিদ্যালয়ে শিশুর ভূমিকা (পৃষ্ঠা ৫৩–৬১)",
+    "lesson": "অধ্যায় ৬: পরিবার ও বিদ্যালয়ে শিশুর ভূমিকা",
+    "topic": "যৌথ পরিবারে ছোট-বড়ো-প্রবীণদের সেবা, নিরাপত্তা ঝুঁকি, জরুরি হেল্পলাইন ৯৯৯ ও ১০৯৮ এবং বাড়ি-বিদ্যালয়ের পরিচ্ছন্নতা (পৃষ্ঠা ৫৩–৬১)",
+    "category": "bgs",
+    "thumbnailEmoji": "🏡 🚨 🧹",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "পরিবারে সবার দায়িত্ব, বয়স্কদের যত্ন, জরুরি সেবাদানকারী সংস্থা ও বিদ্যালয় সুন্দর রাখার উপায়"
+  },
+  {
+    "id": "c3-bgs-ch7-shishu-odhikar-o-nirapotta",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "বাংলাদেশ ও বিশ্বপরিচয়",
+    "unit": "অধ্যায় ৭: শিশু অধিকার ও নিরাপত্তা (পৃষ্ঠা ৬২–৭১)",
+    "lesson": "অধ্যায় ৭: শিশু অধিকার ও নিরাপত্তা",
+    "topic": "ইহান ও নুসাফার গল্প, ৯টি শিশু অধিকার, কমিউনিটি ক্লিনিক-পুলিশ, অপরিচিতের খাবার বর্জন ও নিরাপদ পথচলা (পৃষ্ঠা ৬২–৭১)",
+    "category": "bgs",
+    "thumbnailEmoji": "🧒 🛡️ 🚸",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "শিশুর জন্ম নিবন্ধন, শিক্ষা, চিকিৎসা, নিরাপত্তা ও সড়কে নিরাপদ চলাচলের নিয়ম"
+  },
+  {
+    "id": "c3-bgs-ch8-noitik-o-manobik-gun",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "বাংলাদেশ ও বিশ্বপরিচয়",
+    "unit": "অধ্যায় ৮: নৈতিক ও মানবিক গুণ (পৃষ্ঠা ৭২–৭৭)",
+    "lesson": "অধ্যায় ৮: নৈতিক ও মানবিক গুণ",
+    "topic": "ন্যায় ও অন্যায় কাজের পার্থক্য (রাজু-রিদিষা-নাজিফা বনাম আরিশা-সাজু-ইশান), সাজু-নায়রা বনাম রাজু-নুহা সংলাপ ও প্রতিদিন চর্চার গুণাবলি (পৃষ্ঠা ৭২–৭৭)",
+    "category": "bgs",
+    "thumbnailEmoji": "💎 🌱 🤝",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "সত্যবাদিতা, সততা, সহানুভূতি, সহযোগিতা ও প্রতিদিনের ভালো কাজের চর্চা"
+  },
+  {
+    "id": "c3-bgs-ch9-amader-desh",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "বাংলাদেশ ও বিশ্বপরিচয়",
+    "unit": "অধ্যায় ৯: আমাদের দেশ (পৃষ্ঠা ৭৮–৮৯)",
+    "lesson": "অধ্যায় ৯: আমাদের দেশ",
+    "topic": "৮ বিভাগ ও ৬৪ জেলা, পঞ্চগড়-টেকনাফ সীমানা, কৃষি ও শিল্প সম্পদ (পোশাক), ১৬ কোটি ৫১ লক্ষ জনসংখ্যা (৮ম) এবং সাইফুল-মেহেদী মানবসম্পদ (পৃষ্ঠা ৭৮–৮৯)",
+    "category": "bgs",
+    "thumbnailEmoji": "🇧🇩 🌾 🏭",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "বাংলাদেশের মানচিত্র ও প্রশাসনিক বিভাগ, অর্থকরী ফসল-শিল্প এবং জনসংখ্যাকে মানবসম্পদে রূপান্তর"
+  },
+  {
+    "id": "c3-bgs-ch10-bibhinno-pesha",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "বাংলাদেশ ও বিশ্বপরিচয়",
+    "unit": "অধ্যায় ১০: বিভিন্ন পেশা (পৃষ্ঠা ৯০–৯৯)",
+    "lesson": "অধ্যায় ১০: বিভিন্ন পেশা",
+    "topic": "সমাজের তিন শ্রেণির পেশা — উৎপাদনকারী (কৃষক-জেলে-খামারি), নির্মাতা (কাঠমিস্ত্রি-কুমোর-তাঁতি-দর্জি-কামার) এবং সেবাদানকারী (শিক্ষক-ডাক্তার-দমকল কর্মী) ও পেশার মর্যাদা (পৃষ্ঠা ৯০–৯৯)",
+    "category": "bgs",
+    "thumbnailEmoji": "👨‍🌾 🧑‍🏫 👩‍⚕️",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "মানুষের জীবিকা নির্বাহের নানা পেশা, সমাজে সব পেশার প্রয়োজনীয়তা ও শ্রমের প্রতি সম্মান"
+  },
+  {
+    "id": "c3-bgs-ch11-takar-byabohar",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "বাংলাদেশ ও বিশ্বপরিচয়",
+    "unit": "অধ্যায় ১১: টাকার ব্যবহার (পৃষ্ঠা ১০০–১০৪)",
+    "lesson": "অধ্যায় ১১: টাকার ব্যবহার",
+    "topic": "বিনিময়ের মাধ্যম টাকা, আয়-ব্যয়-সঞ্চয়, মাটির ব্যাংক-কাঠের বাক্সে রাজু-অভি-আরিশা-নুহার সঞ্চয় ও অপচয় বর্জন (পৃষ্ঠা ১০০–১০৪)",
+    "category": "bgs",
+    "thumbnailEmoji": "💵 🏺 📒",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "আমাদের প্রয়োজনীয় জিনিস কেনায় টাকার ভূমিকা, সঞ্চয়ের অভ্যাস ও মিতব্যয়িতা"
+  },
+  {
+    "id": "c3-bgs-ch12-joruri-poristhiti-mokabila",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "বাংলাদেশ ও বিশ্বপরিচয়",
+    "unit": "অধ্যায় ১২: জরুরি পরিস্থিতি মোকাবিলা (পৃষ্ঠা ১০৫–১১১)",
+    "lesson": "অধ্যায় ১২: জরুরি পরিস্থিতি মোকাবিলা",
+    "topic": "অগ্নিকাণ্ড (কারণ ও গড়াগড়ি-৯৯৯), বন্যার গল্প (মমিনের স্কুল তিনতলায় আশ্রয় ও ডায়রিয়া-স্যালাইন) এবং ভূমিকম্পের ৩০–৪০ সেকেন্ডের নিরাপত্তা (পৃষ্ঠা ১০৫–১১১)",
+    "category": "bgs",
+    "thumbnailEmoji": "🔥 🌊 🏚️",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "অগ্নিকাণ্ড, বন্যা ও ভূমিকম্পের মতো প্রাকৃতিক ও মানবসৃষ্ট দুর্যোগে শান্ত থেকে জীবন বাঁচানোর কৌশল"
   },
   {
     "id": "c4-bangla-l1-rupmoy-bangladesh",
@@ -3325,9 +3589,10 @@ export const LEGACY_SLIDE_DECK_REDIRECTS: Record<string, string> = {
   "c4-bangla-rupmoy-bangladesh": "c4-bangla-l1-rupmoy-bangladesh",
   "c4-science-states-of-matter": "c4-science-ch4-podartho",
   "c3-math-numbers-addition": "c3-math-ch1-numbers",
+  "c3-science-plants-and-parts": "c3-science-ch1-udbhid-porichiti",
 };
 
-type DeckChunkGroup = "early" | "bm35" | "sci35" | "c3u1" | "c3u7" | "c3a" | "c3b" | "c3b1_8" | "c3b9_16" | "c3b17_23" | "c3b24_29" | "c3m1_7" | "c3m8_13" | "c4m1_6" | "c4m7_11" | "c4b1_6" | "c4b7_12" | "c4b13_18" | "c4b19_23" | "c4s1_6" | "c4s7_11" | "c4bgs1_7" | "c4bgs8_14" | "c4isl" | "c4hin" | "c4bud" | "c4chr" | "c5m1_5" | "c5m6_10" | "c5b1_6" | "c5b7_12" | "c5b13_18" | "c5b19_23" | "c5s1_6" | "c5s7_13" | "c5bgs1_8" | "c5bgs9_16" | "c5isl" | "c5hin" | "c5bud" | "c5chr" | "c4u1_6" | "c4u7_12" | "c4u13_18" | "c5u1_10" | "c5u6_10" | "c5u11_15" | "c5u16_20";
+type DeckChunkGroup = "early" | "bm35" | "sci35" | "c3u1" | "c3u7" | "c3a" | "c3b" | "c3b1_8" | "c3b9_16" | "c3b17_23" | "c3b24_29" | "c3m1_7" | "c3m8_13" | "c3s1_6" | "c3s7_11" | "c3bgs1_6" | "c3bgs7_12" | "c4m1_6" | "c4m7_11" | "c4b1_6" | "c4b7_12" | "c4b13_18" | "c4b19_23" | "c4s1_6" | "c4s7_11" | "c4bgs1_7" | "c4bgs8_14" | "c4isl" | "c4hin" | "c4bud" | "c4chr" | "c5m1_5" | "c5m6_10" | "c5b1_6" | "c5b7_12" | "c5b13_18" | "c5b19_23" | "c5s1_6" | "c5s7_13" | "c5bgs1_8" | "c5bgs9_16" | "c5isl" | "c5hin" | "c5bud" | "c5chr" | "c4u1_6" | "c4u7_12" | "c4u13_18" | "c5u1_10" | "c5u6_10" | "c5u11_15" | "c5u16_20";
 
 const DECK_TO_CHUNK: Record<string, DeckChunkGroup> = {
   "pp-bangla-swarabarna": "early",
@@ -3378,7 +3643,29 @@ const DECK_TO_CHUNK: Record<string, DeckChunkGroup> = {
   "c3-math-ch11-measurement": "c3m8_13",
   "c3-math-ch12-geometry": "c3m8_13",
   "c3-math-ch13-data": "c3m8_13",
-  "c3-science-plants-and-parts": "sci35",
+  "c3-science-ch1-udbhid-porichiti": "c3s1_6",
+  "c3-science-ch2-prani-porichiti": "c3s1_6",
+  "c3-science-ch3-susasthyer-jonno-khadya": "c3s1_6",
+  "c3-science-ch4-podartho": "c3s1_6",
+  "c3-science-ch5-shokti": "c3s1_6",
+  "c3-science-ch6-bostur-upor-boler-probhab": "c3s1_6",
+  "c3-science-ch7-pani": "c3s7_11",
+  "c3-science-ch8-mati": "c3s7_11",
+  "c3-science-ch9-jiboner-jonno-surjo": "c3s7_11",
+  "c3-science-ch10-projuktir-shonge-porichoy": "c3s7_11",
+  "c3-science-ch11-tottho-o-jogajog": "c3s7_11",
+  "c3-bgs-ch1-amader-poribesh": "c3bgs1_6",
+  "c3-bgs-ch2-amra-shobai-manush": "c3bgs1_6",
+  "c3-bgs-ch3-amader-itihas": "c3bgs1_6",
+  "c3-bgs-ch4-amader-songskriti": "c3bgs1_6",
+  "c3-bgs-ch5-mohadesh-o-mohasagor": "c3bgs1_6",
+  "c3-bgs-ch6-poribar-o-biddaloye-shishur-bhumika": "c3bgs1_6",
+  "c3-bgs-ch7-shishu-odhikar-o-nirapotta": "c3bgs7_12",
+  "c3-bgs-ch8-noitik-o-manobik-gun": "c3bgs7_12",
+  "c3-bgs-ch9-amader-desh": "c3bgs7_12",
+  "c3-bgs-ch10-bibhinno-pesha": "c3bgs7_12",
+  "c3-bgs-ch11-takar-byabohar": "c3bgs7_12",
+  "c3-bgs-ch12-joruri-poristhiti-mokabila": "c3bgs7_12",
   "c4-bangla-l1-rupmoy-bangladesh": "c4b1_6",
   "c4-bangla-l2-kemon-borai": "c4b1_6",
   "c4-bangla-l3-shuvechha-janai": "c4b1_6",
@@ -3656,6 +3943,18 @@ function fetchChunkGroup(group: DeckChunkGroup): Promise<Record<string, SlideDec
       break;
     case "c3m8_13":
       loaderPromise = import("./slidesClass3MathCh8to13").then((m) => m.CLASS3_MATH_CH8_TO_13_DECKS);
+      break;
+    case "c3s1_6":
+      loaderPromise = import("./slidesClass3ScienceCh1to6").then((m) => m.CLASS3_SCIENCE_CH1_TO_6_DECKS);
+      break;
+    case "c3s7_11":
+      loaderPromise = import("./slidesClass3ScienceCh7to11").then((m) => m.CLASS3_SCIENCE_CH7_TO_11_DECKS);
+      break;
+    case "c3bgs1_6":
+      loaderPromise = import("./slidesClass3BgsCh1to6").then((m) => m.CLASS3_BGS_CH1_TO_6_DECKS);
+      break;
+    case "c3bgs7_12":
+      loaderPromise = import("./slidesClass3BgsCh7to12").then((m) => m.CLASS3_BGS_CH7_TO_12_DECKS);
       break;
     case "c4m1_6":
       loaderPromise = import("./slidesClass4MathCh1to6").then((m) => m.CLASS4_MATH_CH1_TO_6_DECKS);
