@@ -1472,9 +1472,11 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
       ? "গাণিতিক ধারণা ও সমাধান"
       : activeDeck.category === "science"
         ? "বৈজ্ঞানিক পর্যবেক্ষণ ও পাঠ"
-        : activeDeck.category === "bangla"
-          ? "পাঠ্যবইয়ের অংশ ও আবৃত্তি"
-          : "গল্প পাঠ";
+        : activeDeck.category === "bgs"
+          ? "সামাজিক ও ঐতিহাসিক পাঠ"
+          : activeDeck.category === "bangla"
+            ? "পাঠ্যবইয়ের অংশ ও আবৃত্তি"
+            : "গল্প পাঠ";
 
   // Reusable Story Reading & Roleplay Dialogue Arena Renderer (Option ক: Sub-tabbed Architecture)
   const renderStoryContent = () => {

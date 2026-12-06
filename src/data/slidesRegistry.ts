@@ -810,6 +810,198 @@ export const SLIDE_DECK_MANIFEST: SlideDeckManifestItem[] = [
     "firstSlideSubtitle": "ব্লক-কোডে গাণিতিক সমস্যা সমাধান, বিজ্ঞান ও প্রযুক্তির সম্পর্ক, সরকারি হেল্পলাইন ও নিরাপদ ডিজিটাল অভ্যাস"
   },
   {
+    "id": "c5-bgs-ch1-jolobayu-poriborton",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "বাংলাদেশ ও বিশ্বপরিচয়",
+    "unit": "অধ্যায় ১: জলবায়ু পরিবর্তন (পৃষ্ঠা ০১–০৮)",
+    "lesson": "অধ্যায় ১: জলবায়ু পরিবর্তন",
+    "topic": "আবহাওয়া বনাম জলবায়ু, জীবাশ্ম জ্বালানি, গ্রিনহাউস প্রভাব, সমুদ্রপৃষ্ঠের উচ্চতা বৃদ্ধি ও সংরক্ষণ (পৃষ্ঠা ০১–০৮)",
+    "category": "bgs",
+    "thumbnailEmoji": "🌍 🌡️ 🌱",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "পৃথিবীর তাপমাত্রা কেন ধীরে ধীরে বাড়ছে এবং বাংলাদেশের কৃষিজমি ও উপকূলে এর প্রভাব কী?"
+  },
+  {
+    "id": "c5-bgs-ch2-amra-manush",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "বাংলাদেশ ও বিশ্বপরিচয়",
+    "unit": "অধ্যায় ২: আমরা মানুষ (পৃষ্ঠা ০৯–১৮)",
+    "lesson": "অধ্যায় ২: আমরা মানুষ",
+    "topic": "বিশেষ চাহিদাসম্পন্ন মানুষ, অটিস্টিক শিশু এবং ছেলেমেয়ের সমতাভিত্তিক শিখন পরিবেশ (পৃষ্ঠা ০৯–১৮)",
+    "category": "bgs",
+    "thumbnailEmoji": "🤝 👧👦 ♿",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "বিশেষ চাহিদাসম্পন্ন মানুষের প্রতি আমাদের সংবেদনশীল আচরণ এবং বৈষম্যহীন সমতাভিত্তিক শ্রেণিকক্ষ"
+  },
+  {
+    "id": "c5-bgs-ch3-khudro-nrigoshthi",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "বাংলাদেশ ও বিশ্বপরিচয়",
+    "unit": "অধ্যায় ৩: বাংলাদেশের ক্ষুদ্র নৃগোষ্ঠী (পৃষ্ঠা ১৯–৩১)",
+    "lesson": "অধ্যায় ৩: বাংলাদেশের ক্ষুদ্র নৃগোষ্ঠী",
+    "topic": "গারো, খাসি, ওঁরাও, ম্রো ও সাঁওতাল নৃগোষ্ঠীর সমাজব্যবস্থা, ভাষা, পোশাক ও ঐতিহ্যবাহী উৎসব (পৃষ্ঠা ১৯–৩১)",
+    "category": "bgs",
+    "thumbnailEmoji": "🥁 🏡 🌾",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "গারো-খাসি ও ওঁরাও-ম্রো-সাঁওতাল জনগোষ্ঠীর ভাষা, মাতৃতান্ত্রিক-পিতৃতান্ত্রিক সমাজ ও উৎসবের বৈচিত্র্য"
+  },
+  {
+    "id": "c5-bgs-ch4-amader-smoronio-neta",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "বাংলাদেশ ও বিশ্বপরিচয়",
+    "unit": "অধ্যায় ৪: আমাদের স্মরণীয় নেতা (পৃষ্ঠা ৩২–৪০)",
+    "lesson": "অধ্যায় ৪: আমাদের স্মরণীয় নেতা",
+    "topic": "শেরে বাংলা এ কে ফজলুল হক, মওলানা আব্দুল হামিদ খান ভাসানী, হোসেন শহীদ সোহরাওয়ার্দী ও শেখ মুজিবুর রহমান (পৃষ্ঠা ৩২–৪০)",
+    "category": "bgs",
+    "thumbnailEmoji": "🎖️ 🏛️ 📜",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "কৃষক-শ্রমিকের মুক্তি, গণতন্ত্রের অধিকার ও বাংলাদেশের স্বাধীনতা আন্দোলনে চার মহান নেতার অবদান"
+  },
+  {
+    "id": "c5-bgs-ch5-amader-muktijuddho",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "বাংলাদেশ ও বিশ্বপরিচয়",
+    "unit": "অধ্যায় ৫: আমাদের মুক্তিযুদ্ধ (পৃষ্ঠা ৪১–৬০)",
+    "lesson": "অধ্যায় ৫: আমাদের মুক্তিযুদ্ধ",
+    "topic": "স্বাধীনতা ঘোষণা, মুজিবনগর সরকার (১০ ও ১৭ এপ্রিল), ১১টি সেক্টর, অপারেশন জ্যাকপট, সাধারণ মানুষ ও ১৬ ডিসেম্বর বিজয় (পৃষ্ঠা ৪১–৬০)",
+    "category": "bgs",
+    "thumbnailEmoji": "🇧🇩 🎖️ ✊",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "পাকিস্তানি শাসনের সূচনায় ভাষা-আঘাত থেকে শুরু করে ১৯৭১-এর মুজিবনগর সরকার, ১১ সেক্টর ও ১৬ ডিসেম্বর বিজয়"
+  },
+  {
+    "id": "c5-bgs-ch6-oitihashik-sthan-o-nidorshon",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "বাংলাদেশ ও বিশ্বপরিচয়",
+    "unit": "অধ্যায় ৬: বাংলাদেশের ঐতিহাসিক স্থান ও নিদর্শন (পৃষ্ঠা ৬১–৭৬)",
+    "lesson": "অধ্যায় ৬: বাংলাদেশের ঐতিহাসিক স্থান ও নিদর্শন",
+    "topic": "মহাস্থানগড়, উয়ারী-বটেশ্বর, পাহাড়পুর, ময়নামতি, পানামনগর, লালবাগ কেল্লা ও প্রত্নসম্পদ সংরক্ষণ (পৃষ্ঠা ৬১–৭৬)",
+    "category": "bgs",
+    "thumbnailEmoji": "🏛️ 🪙 🏰",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "প্রাচীন বাংলার নগর, বৌদ্ধ বিহার, সমুদ্র বাণিজ্য ও সুলতানি-মোগল স্থাপত্য নিদর্শনের ভ্রমণ"
+  },
+  {
+    "id": "c5-bgs-ch7-dakkhin-eshiar-sangskritik-boichitro",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "বাংলাদেশ ও বিশ্বপরিচয়",
+    "unit": "অধ্যায় ৭: দক্ষিণ এশিয়ার সাংস্কৃতিক বৈচিত্র্য (পৃষ্ঠা ৭৭–৮৬)",
+    "lesson": "অধ্যায় ৭: দক্ষিণ এশিয়ার সাংস্কৃতিক বৈচিত্র্য",
+    "topic": "দক্ষিণ এশিয়ার ৮টি দেশ (বাংলাদেশ, ভারত, পাকিস্তান, নেপাল, ভুটান, শ্রীলঙ্কা, মালদ্বীপ ও আফগানিস্তান)-এর ভাষা, খাবার ও উৎসব (পৃষ্ঠা ৭৭–৮৬)",
+    "category": "bgs",
+    "thumbnailEmoji": "🌏 🍛 🎏",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "আমাদের প্রতিবেশী দেশসহ দক্ষিণ এশিয়ার ৮টি দেশের ভাষা, প্রচলিত খাবার, পোশাক ও উৎসবের মেলবন্ধন"
+  },
+  {
+    "id": "c5-bgs-ch8-ancholik-o-antoriatik-songstha",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "বাংলাদেশ ও বিশ্বপরিচয়",
+    "unit": "অধ্যায় ৮: আঞ্চলিক ও আন্তর্জাতিক সংস্থা (পৃষ্ঠা ৮৭–৯৩)",
+    "lesson": "অধ্যায় ৮: আঞ্চলিক ও আন্তর্জাতিক সংস্থা",
+    "topic": "সার্ক (SAARC), ওআইসি (OIC) এবং জাতিসংঘ (UN)-এর সদরদপ্তর, লক্ষ্য ও বাংলাদেশের সদস্যপদ (পৃষ্ঠা ৮৭–৯৩)",
+    "category": "bgs",
+    "thumbnailEmoji": "🌐 🕊️ 🏛️",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "বিশ্ব পরিবারের সদস্য হিসেবে সার্ক, ওআইসি ও জাতিসংঘে বাংলাদেশের সক্রিয় ভূমিকা"
+  },
+  {
+    "id": "c5-bgs-ch9-odhikar-o-kortobbo",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "বাংলাদেশ ও বিশ্বপরিচয়",
+    "unit": "অধ্যায় ৯: রাষ্ট্র এবং সমাজে আমার অধিকার ও কর্তব্য (পৃষ্ঠা ৯৪–১০৯)",
+    "lesson": "অধ্যায় ৯: রাষ্ট্র এবং সমাজে আমার অধিকার ও কর্তব্য",
+    "topic": "নাগরিক অধিকার ও রাজনৈতিক-সামাজিক অধিকার, ভোটাধিকার (১৮ বছর) এবং বাল্যবিবাহ, বুলিং ও মোবাইল আসক্তি প্রতিরোধ (পৃষ্ঠা ৯৪–১০৯)",
+    "category": "bgs",
+    "thumbnailEmoji": "⚖️ 🗳️ 🛡️",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "রাষ্ট্রে আমাদের রাজনৈতিক ও সামাজিক অধিকার, ১৮ বছর বয়সে ভোটাধিকার এবং বাল্যবিবাহ-বুলিং প্রতিরোধ"
+  },
+  {
+    "id": "c5-bgs-ch10-noitik-o-samajik-achoron",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "বাংলাদেশ ও বিশ্বপরিচয়",
+    "unit": "অধ্যায় ১০: নৈতিক ও সামাজিক আচরণ (পৃষ্ঠা ১১০–১১৪)",
+    "lesson": "অধ্যায় ১০: নৈতিক ও সামাজিক আচরণ",
+    "topic": "পরমতসহিষ্ণুতা ও গণতান্ত্রিক আচরণ এবং বিদ্যালয়-পরিবারে সবার মতামতে সিদ্ধান্ত গ্রহণ (পৃষ্ঠা ১১০–১১৪)",
+    "category": "bgs",
+    "thumbnailEmoji": "🗣️ 🗳️ 🕊️",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "অন্যের মতামতকে শ্রদ্ধা ও গুরুত্ব দিয়ে কীভাবে শ্রেণিকক্ষ ও জীবনে গণতান্ত্রিক চর্চা করব?"
+  },
+  {
+    "id": "c5-bgs-ch11-bangladesher-jogajog-manchitro",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "বাংলাদেশ ও বিশ্বপরিচয়",
+    "unit": "অধ্যায় ১১: বাংলাদেশের যোগাযোগ মানচিত্র (পৃষ্ঠা ১১৫–১২৫)",
+    "lesson": "অধ্যায় ১১: বাংলাদেশের যোগাযোগ মানচিত্র",
+    "topic": "সড়কপথ, রেলপথ, নৌপথ ও আকাশপথের যোগাযোগ মানচিত্র, বন্দরসমূহ এবং জিপিএস (GPS)-এর ব্যবহার (পৃষ্ঠা ১১৫–১২৫)",
+    "category": "bgs",
+    "thumbnailEmoji": "🛣️ 🚆 🚢",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "বাংলাদেশের ৪ ধরনের যোগাযোগ পথ, অভ্যন্তরীণ-আন্তর্জাতিক বিমানবন্দর ও আধুনিক জিপিএস মানচিত্র"
+  },
+  {
+    "id": "c5-bgs-ch12-bonobhumi-o-porjoton",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "বাংলাদেশ ও বিশ্বপরিচয়",
+    "unit": "অধ্যায় ১২: বাংলাদেশের বনভূমি ও প্রাকৃতিক পর্যটন স্থান (পৃষ্ঠা ১২৬–১৩২)",
+    "lesson": "অধ্যায় ১২: বাংলাদেশের বনভূমি ও প্রাকৃতিক পর্যটন স্থান",
+    "topic": "ক্রান্তীয় চিরসবুজ, পাতাঝরা (শালবন), ম্যানগ্রোভ (সুন্দরবন) ও রাতারগুল জলাবন এবং কুয়াকাটা-কক্সবাজার-জাফলং (পৃষ্ঠা ১২৬–১৩২)",
+    "category": "bgs",
+    "thumbnailEmoji": "🌴 🌅 🏞️",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "বাংলাদেশের ৪ ধরনের বনভূমি ও একই জায়গা থেকে সূর্যোদয়-সূর্যাস্ত দেখার অপূর্ব পর্যটন কেন্দ্রসমূহ"
+  },
+  {
+    "id": "c5-bgs-ch13-prakritik-sompod",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "বাংলাদেশ ও বিশ্বপরিচয়",
+    "unit": "অধ্যায় ১৩: বাংলাদেশের প্রাকৃতিক সম্পদ (পৃষ্ঠা ১৩৩–১৪০)",
+    "lesson": "অধ্যায় ১৩: বাংলাদেশের প্রাকৃতিক সম্পদ",
+    "topic": "খনিজ সম্পদ (গ্যাস, কয়লা), বনজ (মোম, মধু, সুন্দরী), পানি ও সমুদ্র সম্পদ এবং অপচয় রোধ (পৃষ্ঠা ১৩৩–১৪০)",
+    "category": "bgs",
+    "thumbnailEmoji": "💎 🌳 🌊",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "আমাদের মাটির নিচে ও সমুদ্র-বনভূমিতে থাকা খনিজ, বনজ, পানি ও সামুদ্রিক সম্পদের পরিচয় ও মিতব্যয়িতা"
+  },
+  {
+    "id": "c5-bgs-ch14-jonoshongkha-o-jonoshompod",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "বাংলাদেশ ও বিশ্বপরিচয়",
+    "unit": "অধ্যায় ১৪: বাংলাদেশের জনসংখ্যা ও জনসম্পদ (পৃষ্ঠা ১৪১–১৪৭)",
+    "lesson": "অধ্যায় ১৪: বাংলাদেশের জনসংখ্যা ও জনসম্পদ",
+    "topic": "জনসংখ্যাকে জনসম্পদে রূপান্তর, সাধারণ-কারিগরি-বৃত্তিমূলক-কৃষি ও স্বাস্থ্য শিক্ষা এবং বিনিয়োগ-বৈদেশিক মুদ্রা (পৃষ্ঠা ১৪১–১৪৭)",
+    "category": "bgs",
+    "thumbnailEmoji": "🧑‍🔧 🎓 💼",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "অধিক জনসংখ্যা বোঝা নয়—সঠিক শিক্ষা ও কারিগরি প্রশিক্ষণে কীভাবে দেশের অমূল্য জনসম্পদ গড়ে ওঠে!"
+  },
+  {
+    "id": "c5-bgs-ch15-byaktigoto-budget-o-bank",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "বাংলাদেশ ও বিশ্বপরিচয়",
+    "unit": "অধ্যায় ১৫: ব্যক্তিগত বাজেট ও ব্যাংক (পৃষ্ঠা ১৪৮–১৫৩)",
+    "lesson": "অধ্যায় ১৫: ব্যক্তিগত বাজেট ও ব্যাংক",
+    "topic": "আয়-ব্যয়ের লিখিত পরিকল্পনা (বাজেট), উদ্বৃত্ত সঞ্চয় ও সুবিধা, এবং ব্যাংকে জমা স্লিপ, চেক, মূলধন ও মুনাফা (পৃষ্ঠা ১৪৮–১৫৩)",
+    "category": "bgs",
+    "thumbnailEmoji": "💰 🏦 📝",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "ছোটো থেকেই হিসাব করে খরচ, উদ্বৃত্ত টাকা সঞ্চয় এবং ব্যাংকের মাধ্যমে নিরাপদ আর্থিক লেনদেন শেখা"
+  },
+  {
+    "id": "c5-bgs-ch16-joruri-poristhiti",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "বাংলাদেশ ও বিশ্বপরিচয়",
+    "unit": "অধ্যায় ১৬: জরুরি পরিস্থিতি (পৃষ্ঠা ১৫৪–১৫৯)",
+    "lesson": "অধ্যায় ১৬: জরুরি পরিস্থিতি",
+    "topic": "জলোচ্ছ্বাস ও বজ্রপাতের কারণ-ক্ষয়ক্ষতি, দুর্যোগ প্রস্তুতি ও পাকা ঘরের আশ্রয় এবং জরুরি সেবা নম্বর (৯৯৯, ১০৯০, ১৬১৬৩) (পৃষ্ঠা ১৫৪–১৫৯)",
+    "category": "bgs",
+    "thumbnailEmoji": "⛈️ 🌊 ☎️",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "জলোচ্ছ্বাস ও বজ্রপাতের মতো জরুরি দুর্যোগের আগে, চলাকালীন ও পরে জীবন বাঁচানোর সঠিক নিয়ম"
+  },
+  {
     "id": "hello-greetings",
     "grade": "Class 3 (৩য় শ্রেণি)",
     "subject": "English for Today",
@@ -1608,7 +1800,7 @@ export const LEGACY_SLIDE_DECK_REDIRECTS: Record<string, string> = {
   "c5-science-environment-water-cycle": "c5-science-ch2-jib-o-poribesher-nirbhorshilota",
 };
 
-type DeckChunkGroup = "early" | "bm35" | "sci35" | "c3u1" | "c3u7" | "c3a" | "c3b" | "c4m1_6" | "c4m7_11" | "c5m1_5" | "c5m6_10" | "c5b1_6" | "c5b7_12" | "c5b13_18" | "c5b19_23" | "c5s1_6" | "c5s7_13" | "c4u1_6" | "c4u7_12" | "c4u13_18" | "c5u1_10" | "c5u6_10" | "c5u11_15" | "c5u16_20";
+type DeckChunkGroup = "early" | "bm35" | "sci35" | "c3u1" | "c3u7" | "c3a" | "c3b" | "c4m1_6" | "c4m7_11" | "c5m1_5" | "c5m6_10" | "c5b1_6" | "c5b7_12" | "c5b13_18" | "c5b19_23" | "c5s1_6" | "c5s7_13" | "c5bgs1_8" | "c5bgs9_16" | "c4u1_6" | "c4u7_12" | "c4u13_18" | "c5u1_10" | "c5u6_10" | "c5u11_15" | "c5u16_20";
 
 const DECK_TO_CHUNK: Record<string, DeckChunkGroup> = {
   "pp-bangla-swarabarna": "early",
@@ -1678,6 +1870,22 @@ const DECK_TO_CHUNK: Record<string, DeckChunkGroup> = {
   "c5-science-ch11-jolobayu-poriborton": "c5s7_13",
   "c5-science-ch12-amader-jibone-projukti": "c5s7_13",
   "c5-science-ch13-ict-samashya-samadhan": "c5s7_13",
+  "c5-bgs-ch1-jolobayu-poriborton": "c5bgs1_8",
+  "c5-bgs-ch2-amra-manush": "c5bgs1_8",
+  "c5-bgs-ch3-khudro-nrigoshthi": "c5bgs1_8",
+  "c5-bgs-ch4-amader-smoronio-neta": "c5bgs1_8",
+  "c5-bgs-ch5-amader-muktijuddho": "c5bgs1_8",
+  "c5-bgs-ch6-oitihashik-sthan-o-nidorshon": "c5bgs1_8",
+  "c5-bgs-ch7-dakkhin-eshiar-sangskritik-boichitro": "c5bgs1_8",
+  "c5-bgs-ch8-ancholik-o-antoriatik-songstha": "c5bgs1_8",
+  "c5-bgs-ch9-odhikar-o-kortobbo": "c5bgs9_16",
+  "c5-bgs-ch10-noitik-o-samajik-achoron": "c5bgs9_16",
+  "c5-bgs-ch11-bangladesher-jogajog-manchitro": "c5bgs9_16",
+  "c5-bgs-ch12-bonobhumi-o-porjoton": "c5bgs9_16",
+  "c5-bgs-ch13-prakritik-sompod": "c5bgs9_16",
+  "c5-bgs-ch14-jonoshongkha-o-jonoshompod": "c5bgs9_16",
+  "c5-bgs-ch15-byaktigoto-budget-o-bank": "c5bgs9_16",
+  "c5-bgs-ch16-joruri-poristhiti": "c5bgs9_16",
   "hello-greetings": "c3u1",
   "talking-about-myself": "c3u1",
   "classroom-greetings": "c3u1",
@@ -1827,6 +2035,12 @@ function fetchChunkGroup(group: DeckChunkGroup): Promise<Record<string, SlideDec
       break;
     case "c5s7_13":
       loaderPromise = import("./slidesClass5ScienceCh7to13").then((m) => m.CLASS5_SCIENCE_CH7_TO_13_DECKS);
+      break;
+    case "c5bgs1_8":
+      loaderPromise = import("./slidesClass5BgsCh1to8").then((m) => m.CLASS5_BGS_CH1_TO_8_DECKS);
+      break;
+    case "c5bgs9_16":
+      loaderPromise = import("./slidesClass5BgsCh9to16").then((m) => m.CLASS5_BGS_CH9_TO_16_DECKS);
       break;
   }
 

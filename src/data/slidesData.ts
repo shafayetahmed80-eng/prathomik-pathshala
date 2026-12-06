@@ -153,6 +153,26 @@ import {
   C5_SCIENCE_CH13_DECK,
 } from "./slidesClass5ScienceCh7to13";
 import {
+  C5_BGS_CH1_DECK,
+  C5_BGS_CH2_DECK,
+  C5_BGS_CH3_DECK,
+  C5_BGS_CH4_DECK,
+  C5_BGS_CH5_DECK,
+  C5_BGS_CH6_DECK,
+  C5_BGS_CH7_DECK,
+  C5_BGS_CH8_DECK,
+} from "./slidesClass5BgsCh1to8";
+import {
+  C5_BGS_CH9_DECK,
+  C5_BGS_CH10_DECK,
+  C5_BGS_CH11_DECK,
+  C5_BGS_CH12_DECK,
+  C5_BGS_CH13_DECK,
+  C5_BGS_CH14_DECK,
+  C5_BGS_CH15_DECK,
+  C5_BGS_CH16_DECK,
+} from "./slidesClass5BgsCh9to16";
+import {
   C5_U1_AT_THE_LIBRARY_DECK,
   C5_U2_OUR_SCHOOL_GARDEN_DECK,
   C5_U3_BE_QUIET_PLEASE_DECK,
@@ -315,6 +335,22 @@ export {
   C5_SCIENCE_CH11_DECK,
   C5_SCIENCE_CH12_DECK,
   C5_SCIENCE_CH13_DECK,
+  C5_BGS_CH1_DECK,
+  C5_BGS_CH2_DECK,
+  C5_BGS_CH3_DECK,
+  C5_BGS_CH4_DECK,
+  C5_BGS_CH5_DECK,
+  C5_BGS_CH6_DECK,
+  C5_BGS_CH7_DECK,
+  C5_BGS_CH8_DECK,
+  C5_BGS_CH9_DECK,
+  C5_BGS_CH10_DECK,
+  C5_BGS_CH11_DECK,
+  C5_BGS_CH12_DECK,
+  C5_BGS_CH13_DECK,
+  C5_BGS_CH14_DECK,
+  C5_BGS_CH15_DECK,
+  C5_BGS_CH16_DECK,
 };
 
 // =========================================================================
@@ -371,6 +407,23 @@ export const SLIDE_DECKS: Record<string, SlideDeck> = {
   "c5-science-ch11-jolobayu-poriborton": C5_SCIENCE_CH11_DECK,
   "c5-science-ch12-amader-jibone-projukti": C5_SCIENCE_CH12_DECK,
   "c5-science-ch13-ict-samashya-samadhan": C5_SCIENCE_CH13_DECK,
+  // --- Class 5 Bangladesh & Global Studies (Ch 1-16) — NCTB 2026 ---
+  "c5-bgs-ch1-jolobayu-poriborton": C5_BGS_CH1_DECK,
+  "c5-bgs-ch2-amra-manush": C5_BGS_CH2_DECK,
+  "c5-bgs-ch3-khudro-nrigoshthi": C5_BGS_CH3_DECK,
+  "c5-bgs-ch4-amader-smoronio-neta": C5_BGS_CH4_DECK,
+  "c5-bgs-ch5-amader-muktijuddho": C5_BGS_CH5_DECK,
+  "c5-bgs-ch6-oitihashik-sthan-o-nidorshon": C5_BGS_CH6_DECK,
+  "c5-bgs-ch7-dakkhin-eshiar-sangskritik-boichitro": C5_BGS_CH7_DECK,
+  "c5-bgs-ch8-ancholik-o-antoriatik-songstha": C5_BGS_CH8_DECK,
+  "c5-bgs-ch9-odhikar-o-kortobbo": C5_BGS_CH9_DECK,
+  "c5-bgs-ch10-noitik-o-samajik-achoron": C5_BGS_CH10_DECK,
+  "c5-bgs-ch11-bangladesher-jogajog-manchitro": C5_BGS_CH11_DECK,
+  "c5-bgs-ch12-bonobhumi-o-porjoton": C5_BGS_CH12_DECK,
+  "c5-bgs-ch13-prakritik-sompod": C5_BGS_CH13_DECK,
+  "c5-bgs-ch14-jonoshongkha-o-jonoshompod": C5_BGS_CH14_DECK,
+  "c5-bgs-ch15-byaktigoto-budget-o-bank": C5_BGS_CH15_DECK,
+  "c5-bgs-ch16-joruri-poristhiti": C5_BGS_CH16_DECK,
   // --- Class 3 English: Unit 1 (Lessons 1-9) — 100% Verbatim NCTB 2026 ---
   "hello-greetings": HELLO_GREETINGS_SLIDE_DECK,
   "talking-about-myself": TALKING_ABOUT_MYSELF_SLIDE_DECK,

@@ -18,7 +18,7 @@
   "components\\MultimediaSlideDeck.tsx -> ./slides/SlideLessonSelectorModal": {
     "id": 92242,
     "files": [
-      "static/chunks/2242.e8e81285120fcd63.js"
+      "static/chunks/2242.4dcf9af2c5e40ca4.js"
     ]
   },
   "components\\MultimediaSlideDeck.tsx -> ./slides/SlideSmartMarkerOverlay": {
@@ -193,6 +193,12 @@
       "static/chunks/1129.396db91350ae8a8c.js"
     ]
   },
+  "components\\slides\\SlideVisualStageHost.tsx -> ./Class5Bgs2026VisualStage": {
+    "id": 75565,
+    "files": [
+      "static/chunks/5565.39de162e4e93e01d.js"
+    ]
+  },
   "components\\slides\\SlideVisualStageHost.tsx -> ./Class5English2026VisualStage": {
     "id": 45172,
     "files": [
@@ -293,6 +299,18 @@
     "id": 94237,
     "files": [
       "static/chunks/4237.9835dbe5b9fed072.js"
+    ]
+  },
+  "data\\slidesRegistry.ts -> ./slidesClass5BgsCh1to8": {
+    "id": 57724,
+    "files": [
+      "static/chunks/7724.627a188c38bec64c.js"
+    ]
+  },
+  "data\\slidesRegistry.ts -> ./slidesClass5BgsCh9to16": {
+    "id": 4163,
+    "files": [
+      "static/chunks/4163.c8e6947a94446164.js"
     ]
   },
   "data\\slidesRegistry.ts -> ./slidesClass5MathCh1to5": {

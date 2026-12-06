@@ -74,6 +74,7 @@ const SUBJECT_FILTER_DEFS: Array<{
   { value: "english", label: "ইংরেজি", icon: "🔤" },
   { value: "math", label: "গণিত", icon: "🔢" },
   { value: "science", label: "বিজ্ঞান", icon: "🔬" },
+  { value: "bgs", label: "বিশ্বপরিচয়", icon: "🌏" },
 ];
 
 function getSubjectBadgeMeta(category: SlideSubjectCategory): {
@@ -95,6 +96,11 @@ function getSubjectBadgeMeta(category: SlideSubjectCategory): {
       return {
         label: "বিজ্ঞান",
         className: "bg-sky-50 text-sky-800 border-sky-200",
+      };
+    case "bgs":
+      return {
+        label: "বিশ্বপরিচয়",
+        className: "bg-teal-50 text-teal-800 border-teal-200",
       };
     default:
       return {
@@ -181,7 +187,7 @@ export default function SlideLessonSelectorModal({
                 মাল্টিমিডিয়া পাঠ ও অধ্যায় নির্বাচন (Lesson Hub)
               </h3>
               <p className="text-xs text-slate-600 font-medium">
-                প্রাক-প্রাথমিক থেকে ৫ম শ্রেণি • বাংলা, ইংরেজি, গণিত ও বিজ্ঞান ({toBnDigits(SLIDE_DECK_MANIFEST.length)}টি পাঠ)
+                প্রাক-প্রাথমিক থেকে ৫ম শ্রেণি • বাংলা, ইংরেজি, গণিত, বিজ্ঞান ও বিশ্বপরিচয় ({toBnDigits(SLIDE_DECK_MANIFEST.length)}টি পাঠ)
               </p>
             </div>
           </div>
