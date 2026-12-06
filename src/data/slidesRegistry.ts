@@ -30,28 +30,400 @@ export const SLIDE_DECK_MANIFEST: SlideDeckManifestItem[] = [
     "firstSlideSubtitle": "চারপাশের জিনিস দেখে গোল, তিনকোনা, চারকোনা ও সংখ্যা চিনি"
   },
   {
-    "id": "c1-bangla-ata-gache-tota",
+    "id": "c1-bangla-l1-4-porichoy-sohopathi",
     "grade": "Class 1 (১ম শ্রেণি)",
     "subject": "আমার বাংলা বই",
-    "unit": "পাঠ ৮–৯: ছড়া ও নীতিকথা",
-    "lesson": "পাঠ ৮: আতা গাছে তোতা পাখি (ছড়া ও শব্দ শেখা)",
-    "topic": "এনসিটিবি ১ম শ্রেণি আমার বাংলা বই — ছন্দের আনন্দে ছড়া ও সত্যবাদিতা",
+    "unit": "পাঠ ১–৪",
+    "lesson": "পাঠ ১–৪: আমার পরিচয়, রং করি, বিদ্যালয় ও সহপাঠীরা",
+    "topic": "নিজের পরিচয়, জাতীয় পতাকা ও শাপলা রং, খুশি আপা ও সহপাঠী পরিচিতি (পৃ. ১–৭)",
+    "category": "bangla",
+    "thumbnailEmoji": "🏫",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "প্রথম শ্রেণির নতুন বই, শাপলা-পতাকা রং ও সহপাঠী তুলি-রাফি-মিলি-অভির কথা"
+  },
+  {
+    "id": "c1-bangla-l5-7-akaanki-o-kaj",
+    "grade": "Class 1 (১ম শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ৫–৭",
+    "lesson": "পাঠ ৫–৭: আঁকাআঁকি ও আমরা কী কী করি",
+    "topic": "নানা আকার রং করা, ভালো অভ্যাস (গোল কথাবার্তা) ও সোজা-বাঁকা রেখা টানা (পৃ. ৮–১১)",
+    "category": "bangla",
+    "thumbnailEmoji": "🖍️",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "বেলুন-ফুল-সূর্য রং করা, রোজ দাঁত মাজা থেকে খেলনা গোছানো এবং হাত ঘোরানোর অনুশীলন"
+  },
+  {
+    "id": "c1-bangla-l8-9-chhora-o-bagh-rakhal",
+    "grade": "Class 1 (১ম শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ৮–৯",
+    "lesson": "পাঠ ৮–৯: আতা গাছে তোতা পাখি ও বাঘ ও রাখাল",
+    "topic": "লোকছড়া 'আতা গাছে তোতা পাখি' আবৃত্তি ও 'বাঘ ও রাখাল' গল্পের সত্যবাদিতার শিক্ষা (পৃ. ১২–১৪)",
     "category": "bangla",
     "thumbnailEmoji": "🦜",
     "totalSlides": 7,
-    "firstSlideSubtitle": "গ্রামবাংলার চিরচেনা ছড়া ও পাখির গল্প"
+    "firstSlideSubtitle": "ছন্দের আনন্দে লোকছড়া আবৃত্তি এবং মিথ্যা না বলার চিরচেনা গল্প"
   },
   {
-    "id": "c1-english-greetings-alphabet",
+    "id": "c1-bangla-l10-16-swarabarna",
+    "grade": "Class 1 (১ম শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ১০–১৬",
+    "lesson": "পাঠ ১০–১৬: স্বরবর্ণ (অ থেকে ঔ)",
+    "topic": "অ-ঔ পর্যন্ত ১১টি স্বরবর্ণ ও ছবির শব্দ: অশোক, আম, ইট, ঈগল, উট, ঊর্মি, ঋতু, একতারা, ঐরাবত, ওলকপি, ঔষধ (পৃ. ১৫–২৯)",
+    "category": "bangla",
+    "thumbnailEmoji": "অ",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "ছন্দের তালে ১১টি স্বরবর্ণ চেনা, শব্দ পড়া ও ক্রমানুসারে লেখা"
+  },
+  {
+    "id": "c1-bangla-l17-18-itol-bitol-karchihno",
+    "grade": "Class 1 (১ম শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ১৭–১৮",
+    "lesson": "পাঠ ১৭–১৮: ইতল বিতল (সুফিয়া কামাল) ও কারচিহ্ন দেখি",
+    "topic": "সুফিয়া কামালের ছড়া 'ইতল বিতল' এবং স্বরবর্ণের ১০টি কারচিহ্ন (া থেকে ৌ) (পৃ. ৩০–৩১)",
+    "category": "bangla",
+    "thumbnailEmoji": "🍄",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "ব্যাঙের ছাতা ও ডোবার মজার ছড়া এবং ১০টি স্বরবর্ণের সংক্ষিপ্ত চিহ্ন বা কার"
+  },
+  {
+    "id": "c1-bangla-l19-20-ka-to-nyo",
+    "grade": "Class 1 (১ম শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ১৯–২০",
+    "lesson": "পাঠ ১৯–২০: ব্যঞ্জনবর্ণ ক–ঙ ও চ–ঞ",
+    "topic": "ক–ঞ পর্যন্ত ১০টি ব্যঞ্জনবর্ণ ও ছবি-বাক্য: কল, খই, গম, ঘর, লাঙল, ব্যাঙ, চক, ছন, জগ, ঝড়, মিঞা (পৃ. ৩২–৩৫)",
+    "category": "bangla",
+    "thumbnailEmoji": "🐸",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "প্রথম দুটি বর্গের ১০টি ব্যঞ্জনবর্ণ (ক–ঙ ও চ–ঞ) ও প্রাত্যহিক জীবনের শব্দ"
+  },
+  {
+    "id": "c1-bangla-l21-22-aa-i-ii-kar",
+    "grade": "Class 1 (১ম শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ২১–২২",
+    "lesson": "পাঠ ২১–২২: আ-কার (া), ই-কার (ি) ও ঈ-কার (ী)",
+    "topic": "কারচিহ্ন যোগে শব্দ গঠন — কাক, কাগজ, ঘি, কীট (পৃ. ৩৬–৩৭)",
+    "category": "bangla",
+    "thumbnailEmoji": "🦚",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "ব্যঞ্জনবর্ণের সাথে আ-কার, ই-কার ও ঈ-কার বসিয়ে নতুন শব্দ ও ছবির পড়া"
+  },
+  {
+    "id": "c1-bangla-l23-25-ta-to-na-train",
+    "grade": "Class 1 (১ম শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ২৩–২৫",
+    "lesson": "পাঠ ২৩–২৫: ট–ণ, ত–ন ও 'ট্রেন' (শামসুর রাহমান)",
+    "topic": "ব্যঞ্জনবর্ণ ট–ণ (টব–হরিণ), ত–ন (তবলা–নল) এবং শামসুর রাহমানের কবিতা 'ট্রেন' (পৃ. ৩৮–৪৩)",
+    "category": "bangla",
+    "thumbnailEmoji": "🚂",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "মোর্ধন্য ও দন্ত্য ১০টি ব্যঞ্জনবর্ণ এবং ছন্দময় 'ট্রেন' কবিতা"
+  },
+  {
+    "id": "c1-bangla-l26-29-pa-to-ma-karchihno",
+    "grade": "Class 1 (১ম শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ২৬–২৯",
+    "lesson": "পাঠ ২৬–২৯: প–ম এবং উ-ঊ-ঋ-এ-ঐ কারচিহ্ন",
+    "topic": "প ফ ব ভ ম বর্ণমালা ও পাঁচটি কারচিহ্ন (ু, ূ, ৃ, ে, ৈ) — ঘুম, কূপ, ঘৃত, তৃণ, মেঘ, বৈঠা (পৃ. ৪৪–৪৮)",
+    "category": "bangla",
+    "thumbnailEmoji": "⛵",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "প থেকে ম বর্ণমালা এবং উ, ঊ, ঋ, এ, ঐ কারচিহ্নে শব্দ গঠন"
+  },
+  {
+    "id": "c1-bangla-l30-35-ya-to-chandrabindu",
+    "grade": "Class 1 (১ম শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ৩০–৩৫",
+    "lesson": "পাঠ ৩০–৩৫: য–ঁ, ও-ঔ কার ও শব্দ বানানো",
+    "topic": "য র ল, ও-ঔ কার (চোখ-নৌকা), শ ষ স হ, ড় ঢ় য় ৎ, ং ঃ ঁ ও ছবি দেখে শব্দ বানানো (পৃ. ৪৯–৫৫)",
+    "category": "bangla",
+    "thumbnailEmoji": "🌙",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "য থেকে চন্দ্রবিন্দু (ঁ) পর্যন্ত বাকি ব্যঞ্জনবর্ণ এবং বর্ণ জোড়া দিয়ে শব্দ বানানোর খেলা"
+  },
+  {
+    "id": "c1-bangla-l36-39-pori-o-byanjanbarna",
+    "grade": "Class 1 (১ম শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ৩৬–৩৯",
+    "lesson": "পাঠ ৩৬–৩৯: এসো পড়ি ও লিখি এবং পূর্ণ ব্যঞ্জনবর্ণ",
+    "topic": "কারচিহ্ন যুক্ত সহজ বাক্য পড়া ও লেখা এবং ক থেকে ঁ পর্যন্ত ৩৯টি ব্যঞ্জনবর্ণের পূর্ণ ছক (পৃ. ৫৬–৬১)",
+    "category": "bangla",
+    "thumbnailEmoji": "📖",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "প্রথম পূর্ণাঙ্গ বাক্য রিডিং অনুশীলন ও ৩৯টি ব্যঞ্জনবর্ণের পূর্ণ ছক আয়ত্ত করা"
+  },
+  {
+    "id": "c1-bangla-l40-41-mamar-bari-tulir-ghor",
+    "grade": "Class 1 (১ম শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ৪০–৪১",
+    "lesson": "পাঠ ৪০–৪১: মামার বাড়ি (জসীমউদ্‌দীন) ও তুলির ঘর",
+    "topic": "পল্লিকবি জসীমউদ্‌দীনের ছড়া 'মামার বাড়ি' এবং তুলির ঘরের ১০টি আসবাবপত্র ও জিনিস চেনা (পৃ. ৬২–৬৪)",
+    "category": "bangla",
+    "thumbnailEmoji": "🥭",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "ঝড়ের দিনে মামার দেশে আম কুড়ানোর ছন্দ এবং তুলির ঘরের আসবাবপত্র পর্যবেক্ষণ"
+  },
+  {
+    "id": "c1-bangla-l42-43-bhor-holo",
+    "grade": "Class 1 (১ম শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ৪২–৪৩",
+    "lesson": "পাঠ ৪২–৪৩: ভোর হলো (নজরুল) ও সকালের পাঠ",
+    "topic": "কাজী নজরুল ইসলামের ছড়া 'ভোর হলো' এবং ভোরের ভালো অভ্যাস: হাত-মুখ ধোয়া, মুড়ি খাওয়া, পড়া ও স্কুলে যাওয়া (পৃ. ৬৫–৬৭)",
+    "category": "bangla",
+    "thumbnailEmoji": "🌅",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "জাতীয় কবির জাগরণী ছড়া 'ভোর হলো' এবং আলসে না হয়ে রোজ সকালের কাজের তালিকা"
+  },
+  {
+    "id": "c1-bangla-l44-45-jete-jete-sat-din",
+    "grade": "Class 1 (১ম শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ৪৪–৪৫",
+    "lesson": "পাঠ ৪৪–৪৫: যেতে যেতে পড়ি ও সাত দিনের কথা",
+    "topic": "পথে সাইনবোর্ড ও নোটিশ পড়া (পাঠ ৪৪) এবং সপ্তাহের ৭ দিন ও প্রথম ৫টি যুক্তবর্ণ (পৃ. ৬৮–৭১)",
+    "category": "bangla",
+    "thumbnailEmoji": "📅",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "রাস্তাঘাটের সাইনবোর্ড পড়ার মজা, ৭ দিনের নাম এবং ১ম শ্রেণির প্রথম ৫টি যুক্তবর্ণ"
+  },
+  {
+    "id": "c1-bangla-l46-47-pimpra-payra-ajker-din",
+    "grade": "Class 1 (১ম শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ৪৬–৪৭",
+    "lesson": "পাঠ ৪৬–৪৭: পিঁপড়া ও পায়রার গল্প ও আজকের দিন",
+    "topic": "বন্ধুত্ব ও কৃতজ্ঞতার গল্প 'পিঁপড়া ও পায়রা' এবং আবহাওয়া ও মিলকরণ অনুশীলন (পৃ. ৭২–৭৪)",
+    "category": "bangla",
+    "thumbnailEmoji": "🕊️",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "উপকারের প্রতিদান দেওয়ার মর্মস্পর্শী গল্প এবং রোদ-মেঘ-ঝড়-শীত আবহাওয়া চেনা"
+  },
+  {
+    "id": "c1-bangla-l48-49-chhuti-amader-desh",
+    "grade": "Class 1 (১ম শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ৪৮–৪৯",
+    "lesson": "পাঠ ৪৮–৪৯: ছুটি (রবীন্দ্রনাথ) ও আমাদের দেশ",
+    "topic": "রবীন্দ্রনাথ ঠাকুরের কবিতা 'ছুটি' এবং আমাদের প্রিয় বাংলাদেশ (দোয়েল, নদী-নৌকা, ৬ রং ও 'ন্দ' যুক্তবর্ণ) (পৃ. ৭৫–৭৮)",
+    "category": "bangla",
+    "thumbnailEmoji": "🇧🇩",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "মেঘের কোলে রোদ হাসার আনন্দ এবং আমাদের দেশের প্রকৃতি ও জাতীয় পাখি দোয়েলের কথা"
+  },
+  {
+    "id": "c1-bangla-l50-51-macher-raja-sonkhya",
+    "grade": "Class 1 (১ম শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ৫০–৫১",
+    "lesson": "পাঠ ৫০–৫১: মাছের রাজা ইলিশ ও সংখ্যা শিখি",
+    "topic": "জাতীয় মাছ ইলিশের কথা (পৃ. ৭৯) এবং ১–২০ সংখ্যা, বাংলা ১২ মাস, ৪টিতে হালি, ৭ বীরশ্রেষ্ঠ ও ১১ জনে দল (পৃ. ৮০–৮১)",
+    "category": "bangla",
+    "thumbnailEmoji": "🐟",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "রুপালি ইলিশ মাছের জীবনযাত্রা, ১ থেকে ২০ কথায় পড়া এবং বাংলাদেশের ১২ মাসের নাম"
+  },
+  {
+    "id": "c1-bangla-l52-54-muktijuddho-khela-thikana",
+    "grade": "Class 1 (১ম শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ৫২–৫৪",
+    "lesson": "পাঠ ৫২–৫৪: মুক্তিযুদ্ধ, শব্দ খেলা ও আমার ঠিকানা",
+    "topic": "১৯৭১ মুক্তিযুদ্ধের ইতিহাস (২৫ মার্চ, ২৬ মার্চ, ১৬ ডিসেম্বর + ৫ যুক্তবর্ণ), বর্ণ-খেলা (অভি-তুলি-রাফি-মিলি) ও আমার ঠিকানা (পৃ. ৮২–৮৬)",
+    "category": "bangla",
+    "thumbnailEmoji": "🕊️",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "১৯৭১ সালের মহান মুক্তিযুদ্ধ, শেষ বর্ণ দিয়ে শব্দ তৈরির খেলা ও নিজের পূর্ণ ঠিকানা লেখা"
+  },
+  {
+    "id": "c1-u1-greetings-farewells",
     "grade": "Class 1 (১ম শ্রেণি)",
     "subject": "English for Today",
-    "unit": "Unit 1–2: Greetings & Alphabet Fun",
-    "lesson": "Lesson 1: Good Morning & Letters Aa–Dd",
-    "topic": "NCTB Class 1 English for Today (pp. 2–18) — Greetings & Phonics Aa–Dd",
+    "unit": "Unit 1",
+    "lesson": "Unit 1 (L1–6): Greetings & Farewells",
+    "topic": "Good Morning, How Are You, Goodbye & Rhyme 'Two Little Blackbirds' (pp. 2–10)",
+    "category": "english",
+    "thumbnailEmoji": "👋",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "সকালের অভিবাদন, কুশল বিনিময়, বিদায় জানানো এবং 'Two Little Blackbirds' ছড়া"
+  },
+  {
+    "id": "c1-u2-alphabet-and-numbers",
+    "grade": "Class 1 (১ম শ্রেণি)",
+    "subject": "English for Today",
+    "unit": "Unit 2",
+    "lesson": "Unit 2 (L1–21): Alphabet (aA–zZ) & Numbers 1–10",
+    "topic": "The Alphabet Song, All 26 Letters aA–zZ, Numbers 1–10 & Counting Rhymes (pp. 12–64)",
     "category": "english",
     "thumbnailEmoji": "🔤",
     "totalSlides": 7,
-    "firstSlideSubtitle": "সকালের শুভেচ্ছা ও ইংরেজি ক্লাসে স্বাগতম"
+    "firstSlideSubtitle": "ইংরেজি ২৬টি বর্ণ (aA থেকে zZ), ১ থেকে ১০ সংখ্যা গণনা এবং ৪টি জনপ্রিয় ছড়া"
+  },
+  {
+    "id": "c1-u3-classroom-instructions",
+    "grade": "Class 1 (১ম শ্রেণি)",
+    "subject": "English for Today",
+    "unit": "Unit 3",
+    "lesson": "Unit 3 (L1–3): Classroom Instructions & Body Parts",
+    "topic": "Polite Classroom Commands (Mouri & Kazi), Simon Says, Body Parts & 'Head, Shoulders, Knees and Toes' (pp. 65–73)",
+    "category": "english",
+    "thumbnailEmoji": "🪑",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "শ্রেণিকক্ষের ইংরেজি নির্দেশ (Sit down / Stand up / Open your book), শরীরের অঙ্গ ও গান"
+  },
+  {
+    "id": "c1-u4-questions-and-answers",
+    "grade": "Class 1 (১ম শ্রেণি)",
+    "subject": "English for Today",
+    "unit": "Unit 4",
+    "lesson": "Unit 4 (L1–6): Questions & Answers (What's This?)",
+    "topic": "Self-Introduction (Nue Ching & Nafis) and 'What's this?' in Village, City, Home & Classroom (pp. 75–85)",
+    "category": "english",
+    "thumbnailEmoji": "❓",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "নিজের নাম বলা ('What's your name?') এবং গ্রাম, শহর, বাড়ি ও শ্রেণিকক্ষের জিনিস চিনে 'What's this?' উত্তর দেওয়া"
+  },
+  {
+    "id": "c1-u5-rhymes-and-sounds",
+    "grade": "Class 1 (১ম শ্রেণি)",
+    "subject": "English for Today",
+    "unit": "Unit 5",
+    "lesson": "Unit 5 (L1–3): Animal Sounds, Homes & Family Tree",
+    "topic": "Animal Sounds (Woof, Meow, Quack, Cluck, Squeak, Moo), 'Where Do You Live?' & Family Tree (pp. 86–93)",
+    "category": "english",
+    "thumbnailEmoji": "🐾",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "প্রাণীদের ডাক, পশু-পাখির থাকার জায়গা ('Where Do You Live?') এবং পরিবারের ৬ সদস্য ('Who is this?')"
+  },
+  {
+    "id": "c1-math-ch1-2-compare-count",
+    "grade": "Class 1 (১ম শ্রেণি)",
+    "subject": "প্রাথমিক গণিত",
+    "unit": "অধ্যায় ১–২",
+    "lesson": "অধ্যায় ১–২: তুলনা করি ও গণনা করি",
+    "topic": "কম-বেশি, ছোটো-বড়ো, খাটো-লম্বা, কাছে-দূরে, হালকা-ভারি তুলনা এবং ১–১০ বস্তু গণনা (পৃ. ১–৮)",
+    "category": "math",
+    "thumbnailEmoji": "⚖️",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "সংখ্যা শেখার আগে মজার ছবি দেখে কম-বেশি, ছোটো-বড়ো, কাছে-দূরে ও হালকা-ভারি চেনা এবং দাগ টেনে গণনা"
+  },
+  {
+    "id": "c1-math-ch3-numbers-0-10",
+    "grade": "Class 1 (১ম শ্রেণি)",
+    "subject": "প্রাথমিক গণিত",
+    "unit": "অধ্যায় ৩",
+    "lesson": "অধ্যায় ৩: সংখ্যা (০ থেকে ১০) ও ক্রম",
+    "topic": "১ থেকে ১০ পড়া ও লেখা, শূন্যের ধারণা (০), ১০-এর গঠন (১ দশ), সংখ্যার তুলনা ও ছোটো-বড়ো ক্রম (পৃ. ৯–২৮)",
+    "category": "math",
+    "thumbnailEmoji": "0️⃣",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "১ থেকে ১০ পর্যন্ত অঙ্ক চেনা, শূন্য (০) অর্থ কিছু না থাকা, ১০-এর দল ও ছোটো থেকে বড়ো সাজানো"
+  },
+  {
+    "id": "c1-math-ch4-addition-concept",
+    "grade": "Class 1 (১ম শ্রেণি)",
+    "subject": "প্রাথমিক গণিত",
+    "unit": "অধ্যায় ৪",
+    "lesson": "অধ্যায় ৪: যোগের ধারণা (যোগফল ও '০'-এর যোগ)",
+    "topic": "যোগ চিহ্ন (+) ও সমান (=), রাতুল ৩ + মিতু ২ = ৫ ফুল, পার্কে ৫+২=৭, ০-এর যোগ ২+০=২ এবং ১০-এর যোগ কার্ড (পৃ. ২৯–৪২)",
+    "category": "math",
+    "thumbnailEmoji": "➕",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "দুটি দল একত্র করলে বা আরও এলে সংখ্যা বাড়ে — '+' চিহ্ন, শূন্যের যোগ এবং ১ থেকে ১০ যোগফল"
+  },
+  {
+    "id": "c1-math-ch5-subtraction-concept",
+    "grade": "Class 1 (১ম শ্রেণি)",
+    "subject": "প্রাথমিক গণিত",
+    "unit": "অধ্যায় ৫",
+    "lesson": "অধ্যায় ৫: বিয়োগের ধারণা (পার্থক্য ও ০-এর বিয়োগ)",
+    "topic": "বিয়োগ চিহ্ন (−), দিয়ার ৬−২=৪ আপেল, রাফি-তুলি ও রিমি-রাজুর পার্থক্য, ০-এর বিয়োগ (৪−৪=০, ৪−০=৪) ও রুমার ৮−৩=৫ (পৃ. ৪৩–৫৩)",
+    "category": "math",
+    "thumbnailEmoji": "➖",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "বাদ দেওয়া, উড়ে বা চলে যাওয়া এবং দুটি দলের মধ্যে কার কয়টি বেশি বা কম (পার্থক্য) বের করা"
+  },
+  {
+    "id": "c1-math-ch6-numbers-11-20",
+    "grade": "Class 1 (১ম শ্রেণি)",
+    "subject": "প্রাথমিক গণিত",
+    "unit": "অধ্যায় ৬",
+    "lesson": "অধ্যায় ৬: সংখ্যা ১১ থেকে ২০ (দশের দল)",
+    "topic": "১০-এর গুচ্ছ ও এককের সাহায্যে ১১ (এগারো) থেকে ২০ (বিশ) গণনা, অঙ্কে ও কথায় পড়া-লেখা (পৃ. ৫৪–৫৭)",
+    "category": "math",
+    "thumbnailEmoji": "🔟",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "প্রথমে ১০টি একসাথে একটি গুচ্ছ বানিয়ে বাকি এককগুলো গুনে ১১ থেকে ২০ পর্যন্ত সংখ্যা চেনা"
+  },
+  {
+    "id": "c1-math-ch7-8-add-sub-11-20",
+    "grade": "Class 1 (১ম শ্রেণি)",
+    "subject": "প্রাথমিক গণিত",
+    "unit": "অধ্যায় ৭–৮",
+    "lesson": "অধ্যায় ৭–৮: যোগ ও বিয়োগ (১১ থেকে ২০)",
+    "topic": "১০-এর দল বানিয়ে ৯+৪=১৩ (তুলি ও রাফির কৌশল), ১২+৪=১৬, বিয়োগ ১৪−৪=১০, ১৭−১০=৭, ১৩−৯=৪ এবং কারিম-রাজু-মিলির অঙ্ক (পৃ. ৫৮–৬৮)",
+    "category": "math",
+    "thumbnailEmoji": "🧮",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "প্রথমে ১০-এর দল পূর্ণ করে বড় যোগ (৯+৪=১৩) এবং ১০-এর দল ভেঙে সহজ বিয়োগ (১৩−৯=৪)"
+  },
+  {
+    "id": "c1-math-ch9-11-place-value-40",
+    "grade": "Class 1 (১ম শ্রেণি)",
+    "subject": "প্রাথমিক গণিত",
+    "unit": "অধ্যায় ৯–১১",
+    "lesson": "অধ্যায় ৯–১১: সংখ্যা ২১–৪০, স্থানীয় মান ও সংখ্যারেখা",
+    "topic": "২১ (একুশ) থেকে ৪০ (চল্লিশ), দশক ও এককের স্থানীয় মান (২ দশ ৪ = ২৪, ৩ দশ = ৩০), সংখ্যার তুলনা ও নিজে করি (পৃ. ৬৯–৮১)",
+    "category": "math",
+    "thumbnailEmoji": "🧱",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "একুশ থেকে চল্লিশ গণনা, দশক ও এককের ঘর বুঝে স্থানীয় মান চেনা এবং সংখ্যারেখায় বেশি-কম হিসাব"
+  },
+  {
+    "id": "c1-math-ch12-13-geometry-patterns",
+    "grade": "Class 1 (১ম শ্রেণি)",
+    "subject": "প্রাথমিক গণিত",
+    "unit": "অধ্যায় ১২–১৩",
+    "lesson": "অধ্যায় ১২–১৩: জ্যামিতি (৩ আকৃতি) ও প্যাটার্ন",
+    "topic": "গোল, তিনকোনা ও চারকোনা আকৃতি (কাকতাড়ুয়া, পতাকা ও মাছ তৈরি) এবং ছবি ও সংখ্যার প্যাটার্ন (□△□△, ২ পাতা ১ ফুল, ৫-৬-৫-৬, জেব্রা ক্রসিং) (পৃ. ৮২–৯১)",
+    "category": "math",
+    "thumbnailEmoji": "🔺",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "চারপাশের বস্তুতে গোল, তিনকোনা ও চারকোনা আকৃতি খোঁজা এবং ছন্দময় ছবি-সংখ্যার প্যাটার্ন সম্পন্ন করা"
+  },
+  {
+    "id": "c1-math-ch14-16-hundred-add-sub",
+    "grade": "Class 1 (১ম শ্রেণি)",
+    "subject": "প্রাথমিক গণিত",
+    "unit": "অধ্যায় ১৪–১৬",
+    "lesson": "অধ্যায় ১৪–১৬: সংখ্যা ৪১–১০০, যোগ ও বিয়োগ",
+    "topic": "৪১ (একচল্লিশ) থেকে ১০০ (একশত), দুই অঙ্কের যোগ (৩০+২০=৫০, ৪১+১৬=৫৭, ২৩+৫=২৮) এবং বিয়োগ (২৫−১২=১৩, ৩৪−১৪=২০, ৪৮−২৫=২৩, ৭৫−৫৩=২২, ৭৯−৪৪=৩৫) (পৃ. ৯২–১০৪)",
+    "category": "math",
+    "thumbnailEmoji": "💯",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "একশত (১০০) পর্যন্ত গণনা এবং দশক ও এককের ছকে বড় দুই অঙ্কের যোগ ও বিয়োগ"
+  },
+  {
+    "id": "c1-math-ch17-18-currency-review",
+    "grade": "Class 1 (১ম শ্রেণি)",
+    "subject": "প্রাথমিক গণিত",
+    "unit": "অধ্যায় ১৭–১৮",
+    "lesson": "অধ্যায় ১৭–১৮: বাংলাদেশি মুদ্রা ও নিজে করি",
+    "topic": "১, ২ ও ৫ টাকার কয়েন; ১, ২, ৫, ১০, ২০, ৫০ ও ১০০ টাকার নোট (৫০+১০=৬০ টাকা খেলার দাম ও বিনিময়) এবং পূর্ণাঙ্গ মূল্যায়ন (পৃ. ১০৫–১১৪)",
+    "category": "math",
+    "thumbnailEmoji": "🪙",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "বাংলাদেশি কয়েন ও কাগজের নোট চেনা, টাকা বিনিময় এবং ১ম শ্রেণির পুরো বইয়ের নিজে করি চর্চা"
   },
   {
     "id": "c2-bangla-l1-amar-porichoy",
@@ -4600,15 +4972,48 @@ export const LEGACY_SLIDE_DECK_REDIRECTS: Record<string, string> = {
   "c3-science-plants-and-parts": "c3-science-ch1-udbhid-porichiti",
   "c2-bangla-amar-porichoy-school": "c2-bangla-l1-amar-porichoy",
   "c2-math-place-value-addition": "c2-math-ch1-numbers-place-value",
+  "c1-bangla-ata-gache-tota": "c1-bangla-l8-9-chhora-o-bagh-rakhal",
+  "c1-english-greetings-alphabet": "c1-u1-greetings-farewells",
 };
 
-type DeckChunkGroup = "early" | "c2b1_8" | "c2b9_15" | "c2b16_22" | "c2b23_29" | "c2e1_5" | "c2e6_10" | "c2m1_7" | "bm35" | "sci35" | "c3u1" | "c3u7" | "c3a" | "c3b" | "c3b1_8" | "c3b9_16" | "c3b17_23" | "c3b24_29" | "c3m1_7" | "c3m8_13" | "c3s1_6" | "c3s7_11" | "c3bgs1_6" | "c3bgs7_12" | "c3isl" | "c3hin" | "c3bud" | "c3chr" | "c3enga" | "c3engb" | "c4m1_6" | "c4m7_11" | "c4b1_6" | "c4b7_12" | "c4b13_18" | "c4b19_23" | "c4s1_6" | "c4s7_11" | "c4bgs1_7" | "c4bgs8_14" | "c4isl" | "c4hin" | "c4bud" | "c4chr" | "c5m1_5" | "c5m6_10" | "c5b1_6" | "c5b7_12" | "c5b13_18" | "c5b19_23" | "c5s1_6" | "c5s7_13" | "c5bgs1_8" | "c5bgs9_16" | "c5isl" | "c5hin" | "c5bud" | "c5chr" | "c4u1_6" | "c4u7_12" | "c4u13_18" | "c5u1_10" | "c5u6_10" | "c5u11_15" | "c5u16_20";
+type DeckChunkGroup = "early" | "c1b1_9" | "c1b10_18" | "c1e1_5" | "c1m1_10" | "c2b1_8" | "c2b9_15" | "c2b16_22" | "c2b23_29" | "c2e1_5" | "c2e6_10" | "c2m1_7" | "bm35" | "sci35" | "c3u1" | "c3u7" | "c3a" | "c3b" | "c3b1_8" | "c3b9_16" | "c3b17_23" | "c3b24_29" | "c3m1_7" | "c3m8_13" | "c3s1_6" | "c3s7_11" | "c3bgs1_6" | "c3bgs7_12" | "c3isl" | "c3hin" | "c3bud" | "c3chr" | "c3enga" | "c3engb" | "c4m1_6" | "c4m7_11" | "c4b1_6" | "c4b7_12" | "c4b13_18" | "c4b19_23" | "c4s1_6" | "c4s7_11" | "c4bgs1_7" | "c4bgs8_14" | "c4isl" | "c4hin" | "c4bud" | "c4chr" | "c5m1_5" | "c5m6_10" | "c5b1_6" | "c5b7_12" | "c5b13_18" | "c5b19_23" | "c5s1_6" | "c5s7_13" | "c5bgs1_8" | "c5bgs9_16" | "c5isl" | "c5hin" | "c5bud" | "c5chr" | "c4u1_6" | "c4u7_12" | "c4u13_18" | "c5u1_10" | "c5u6_10" | "c5u11_15" | "c5u16_20";
 
 const DECK_TO_CHUNK: Record<string, DeckChunkGroup> = {
   "pp-bangla-swarabarna": "early",
   "pp-math-numbers-shapes": "early",
-  "c1-bangla-ata-gache-tota": "early",
-  "c1-english-greetings-alphabet": "early",
+  "c1-bangla-l1-4-porichoy-sohopathi": "c1b1_9",
+  "c1-bangla-l5-7-akaanki-o-kaj": "c1b1_9",
+  "c1-bangla-l8-9-chhora-o-bagh-rakhal": "c1b1_9",
+  "c1-bangla-l10-16-swarabarna": "c1b1_9",
+  "c1-bangla-l17-18-itol-bitol-karchihno": "c1b1_9",
+  "c1-bangla-l19-20-ka-to-nyo": "c1b1_9",
+  "c1-bangla-l21-22-aa-i-ii-kar": "c1b1_9",
+  "c1-bangla-l23-25-ta-to-na-train": "c1b1_9",
+  "c1-bangla-l26-29-pa-to-ma-karchihno": "c1b1_9",
+  "c1-bangla-l30-35-ya-to-chandrabindu": "c1b10_18",
+  "c1-bangla-l36-39-pori-o-byanjanbarna": "c1b10_18",
+  "c1-bangla-l40-41-mamar-bari-tulir-ghor": "c1b10_18",
+  "c1-bangla-l42-43-bhor-holo": "c1b10_18",
+  "c1-bangla-l44-45-jete-jete-sat-din": "c1b10_18",
+  "c1-bangla-l46-47-pimpra-payra-ajker-din": "c1b10_18",
+  "c1-bangla-l48-49-chhuti-amader-desh": "c1b10_18",
+  "c1-bangla-l50-51-macher-raja-sonkhya": "c1b10_18",
+  "c1-bangla-l52-54-muktijuddho-khela-thikana": "c1b10_18",
+  "c1-u1-greetings-farewells": "c1e1_5",
+  "c1-u2-alphabet-and-numbers": "c1e1_5",
+  "c1-u3-classroom-instructions": "c1e1_5",
+  "c1-u4-questions-and-answers": "c1e1_5",
+  "c1-u5-rhymes-and-sounds": "c1e1_5",
+  "c1-math-ch1-2-compare-count": "c1m1_10",
+  "c1-math-ch3-numbers-0-10": "c1m1_10",
+  "c1-math-ch4-addition-concept": "c1m1_10",
+  "c1-math-ch5-subtraction-concept": "c1m1_10",
+  "c1-math-ch6-numbers-11-20": "c1m1_10",
+  "c1-math-ch7-8-add-sub-11-20": "c1m1_10",
+  "c1-math-ch9-11-place-value-40": "c1m1_10",
+  "c1-math-ch12-13-geometry-patterns": "c1m1_10",
+  "c1-math-ch14-16-hundred-add-sub": "c1m1_10",
+  "c1-math-ch17-18-currency-review": "c1m1_10",
   "c2-bangla-l1-amar-porichoy": "c2b1_8",
   "c2-bangla-l2-skule-kemon-lagchhe": "c2b1_8",
   "c2-bangla-l3-amar-bari-amar-kaj": "c2b1_8",
@@ -5001,6 +5406,18 @@ function fetchChunkGroup(group: DeckChunkGroup): Promise<Record<string, SlideDec
   switch (group) {
     case "early":
       loaderPromise = import("./slidesEarlyGrades").then((m) => m.EARLY_GRADES_DECKS);
+      break;
+    case "c1b1_9":
+      loaderPromise = import("./slidesClass1BanglaL1to9").then((m) => m.CLASS1_BANGLA_L1_TO_9_DECKS);
+      break;
+    case "c1b10_18":
+      loaderPromise = import("./slidesClass1BanglaL10to18").then((m) => m.CLASS1_BANGLA_L10_TO_18_DECKS);
+      break;
+    case "c1e1_5":
+      loaderPromise = import("./slidesClass1EnglishU1to5").then((m) => m.CLASS1_ENGLISH_U1_TO_5_DECKS);
+      break;
+    case "c1m1_10":
+      loaderPromise = import("./slidesClass1MathCh1to18").then((m) => m.CLASS1_MATH_CH1_TO_18_DECKS);
       break;
     case "c2b1_8":
       loaderPromise = import("./slidesClass2BanglaL1to8").then((m) => m.CLASS2_BANGLA_L1_TO_8_DECKS);
