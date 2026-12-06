@@ -51,8 +51,8 @@ function ScienceTabStrip<T extends string>({
             onClick={() => onSelect(t.id)}
             className={`h-8 px-3 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
               isActive
-                ? "bg-[#242428] border-[#06b6d4]/70 text-[#67e8f9]"
-                : "bg-[#1b1b1d] border-white/[0.06] text-[#a1a1a6] hover:bg-[#222225] hover:text-[#ededed]"
+                ? "bg-[var(--vs-tint)] border-[#06b6d4]/70 text-teal-800"
+                : "bg-white/95 shadow-2xs border-[var(--vs-border)] text-slate-600 hover:bg-slate-100 hover:text-slate-900"
             }`}
           >
             {t.label}
@@ -127,15 +127,15 @@ function Ch1PlantLab({
       />
 
       {tab === "peperomia" && (
-        <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-3">
+        <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-3">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <Sprout className="w-4 h-4 text-[#06b6d4]" strokeWidth={1.5} />
-              <span className="text-xs font-medium text-[#ededed]">
+              <span className="text-xs font-medium text-slate-900">
                 লাল রঙের পানি পরিবহন পর্যবেক্ষণ (পৃষ্ঠা ৩)
               </span>
             </div>
-            <span className="text-xs tabular-nums px-2 py-0.5 rounded bg-[#242428] text-[#67e8f9] border border-white/[0.08]">
+            <span className="text-xs tabular-nums px-2 py-0.5 rounded bg-[var(--vs-tint)] text-teal-800 border border-[var(--vs-border)]">
               {activeHour.label}
             </span>
           </div>
@@ -151,8 +151,8 @@ function Ch1PlantLab({
                 }}
                 className={`h-8 rounded-lg text-xs tabular-nums border transition-colors cursor-pointer ${
                   hourStep === idx
-                    ? "bg-[#242428] border-[#06b6d4] text-[#67e8f9]"
-                    : "bg-[#141415] border-white/[0.06] text-[#a1a1a6] hover:text-[#ededed]"
+                    ? "bg-[var(--vs-tint)] border-[#06b6d4] text-teal-800"
+                    : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-600 hover:text-slate-900"
                 }`}
               >
                 {s.label}
@@ -160,7 +160,7 @@ function Ch1PlantLab({
             ))}
           </div>
 
-          <div className="bg-[#141415] border border-white/[0.06] rounded-lg p-3 flex items-center gap-4">
+          <div className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg p-3 flex items-center gap-4">
             <svg viewBox="0 0 80 100" className="w-20 h-24 shrink-0">
               <rect
                 x="22"
@@ -216,16 +216,16 @@ function Ch1PlantLab({
               />
             </svg>
             <div className="space-y-1.5 flex-1">
-              <div className="text-xs font-medium text-[#67e8f9] tabular-nums">
+              <div className="text-xs font-medium text-teal-800 tabular-nums">
                 পানি উত্তোলন মাত্রা: {toBnDigits(activeHour.stemPct)}%
               </div>
-              <p className="text-xs text-[#a1a1a6] leading-relaxed">
+              <p className="text-xs text-slate-600 leading-relaxed">
                 {activeHour.note}
               </p>
               <button
                 type="button"
                 onClick={() => handleSpeak(activeHour.note)}
-                className="inline-flex items-center gap-1.5 text-[11px] text-[#67e8f9] hover:text-[#ededed] cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-[11px] text-teal-800 hover:text-slate-900 cursor-pointer"
               >
                 <Volume2 className="w-3.5 h-3.5" strokeWidth={1.5} />
                 পর্যবেক্ষণ শুনুন
@@ -236,7 +236,7 @@ function Ch1PlantLab({
       )}
 
       {tab === "groups" && (
-        <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-3">
+        <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-3">
           <div className="grid grid-cols-3 gap-2">
             {plantGroups.map((g, i) => (
               <button
@@ -248,8 +248,8 @@ function Ch1PlantLab({
                 }}
                 className={`h-9 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
                   plantGroup === i
-                    ? "bg-[#242428] border-[#06b6d4] text-[#67e8f9]"
-                    : "bg-[#141415] border-white/[0.06] text-[#a1a1a6] hover:text-[#ededed]"
+                    ? "bg-[var(--vs-tint)] border-[#06b6d4] text-teal-800"
+                    : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-600 hover:text-slate-900"
                 }`}
               >
                 {g.name}
@@ -257,33 +257,33 @@ function Ch1PlantLab({
             ))}
           </div>
 
-          <div className="bg-[#141415] border border-white/[0.06] rounded-lg p-3 space-y-2">
+          <div className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg p-3 space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-sm font-medium text-[#ededed]">
+              <span className="text-sm font-medium text-slate-900">
                 {activeGroup.name} উদ্ভিদ
               </span>
               <Trees className="w-4 h-4 text-[#06b6d4]" strokeWidth={1.5} />
             </div>
             <div className="grid grid-cols-2 gap-2 text-xs">
-              <div className="bg-[#1b1b1d] border border-white/[0.06] rounded-lg p-2">
+              <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-lg p-2">
                 <div className="text-[#85858b] mb-0.5">কাণ্ডের প্রকৃতি</div>
-                <div className="text-[#ededed]">{activeGroup.stem}</div>
+                <div className="text-slate-900">{activeGroup.stem}</div>
               </div>
-              <div className="bg-[#1b1b1d] border border-white/[0.06] rounded-lg p-2">
+              <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-lg p-2">
                 <div className="text-[#85858b] mb-0.5">মূলের গভীরতা</div>
-                <div className="text-[#ededed]">{activeGroup.root}</div>
+                <div className="text-slate-900">{activeGroup.root}</div>
               </div>
             </div>
-            <div className="bg-[#1b1b1d] border border-white/[0.06] rounded-lg p-2 text-xs">
+            <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-lg p-2 text-xs">
               <span className="text-[#85858b]">উদাহরণ: </span>
-              <span className="text-[#67e8f9]">{activeGroup.examples}</span>
+              <span className="text-teal-800">{activeGroup.examples}</span>
             </div>
           </div>
         </div>
       )}
 
       {tab === "flower" && (
-        <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-3">
+        <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-3">
           <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
@@ -293,8 +293,8 @@ function Ch1PlantLab({
               }}
               className={`h-9 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
                 flowerMode === "flowering"
-                  ? "bg-[#242428] border-[#06b6d4] text-[#67e8f9]"
-                  : "bg-[#141415] border-white/[0.06] text-[#a1a1a6]"
+                  ? "bg-[var(--vs-tint)] border-[#06b6d4] text-teal-800"
+                  : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-600"
               }`}
             >
               সপুষ্পক (প্রায় ৯০%)
@@ -307,16 +307,16 @@ function Ch1PlantLab({
               }}
               className={`h-9 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
                 flowerMode === "nonflowering"
-                  ? "bg-[#242428] border-[#06b6d4] text-[#67e8f9]"
-                  : "bg-[#141415] border-white/[0.06] text-[#a1a1a6]"
+                  ? "bg-[var(--vs-tint)] border-[#06b6d4] text-teal-800"
+                  : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-600"
               }`}
             >
               অপুষ্পক (ফুল হয় না)
             </button>
           </div>
 
-          <div className="bg-[#141415] border border-white/[0.06] rounded-lg p-3 space-y-2 text-xs">
-            <div className="flex items-center gap-2 text-[#67e8f9] font-medium">
+          <div className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg p-3 space-y-2 text-xs">
+            <div className="flex items-center gap-2 text-teal-800 font-medium">
               <Leaf className="w-4 h-4 text-[#06b6d4]" strokeWidth={1.5} />
               <span>
                 {flowerMode === "flowering"
@@ -324,7 +324,7 @@ function Ch1PlantLab({
                   : "অপুষ্পক উদ্ভিদ (ছায়াযুক্ত ও স্যাঁতসেঁতে স্থান)"}
               </span>
             </div>
-            <p className="text-[#a1a1a6] leading-relaxed">
+            <p className="text-slate-600 leading-relaxed">
               {flowerMode === "flowering"
                 ? "এদের ফুল ও ফল হয় এবং বীজের মাধ্যমে বংশবিস্তার ঘটে। উদাহরণ: আম, গোলাপ, শাপলা ও ধান।"
                 : "এদের ফুল বা ফল হয় না। সাধারণত ছায়াযুক্ত ও স্যাঁতসেঁতে জায়গায় জন্মে। উদাহরণ: ঢেঁকিশাক (ফার্ন) ও মস।"}
@@ -375,7 +375,7 @@ function Ch2AnimalLab({
       />
 
       {tab === "groups" && (
-        <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-3">
+        <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-3">
           <div className="flex flex-wrap gap-1.5">
             {vertGroups.map((v, idx) => (
               <button
@@ -387,8 +387,8 @@ function Ch2AnimalLab({
                 }}
                 className={`h-8 px-2.5 rounded-lg text-xs border transition-colors cursor-pointer ${
                   groupIdx === idx
-                    ? "bg-[#242428] border-[#06b6d4] text-[#67e8f9]"
-                    : "bg-[#141415] border-white/[0.06] text-[#a1a1a6]"
+                    ? "bg-[var(--vs-tint)] border-[#06b6d4] text-teal-800"
+                    : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-600"
                 }`}
               >
                 {v.name}
@@ -396,24 +396,24 @@ function Ch2AnimalLab({
             ))}
           </div>
 
-          <div className="bg-[#141415] border border-white/[0.06] rounded-lg p-3 space-y-2">
+          <div className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg p-3 space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-sm font-medium text-[#ededed]">
+              <span className="text-sm font-medium text-slate-900">
                 {activeVert.name} শ্রেণি
               </span>
               <Fish className="w-4 h-4 text-[#06b6d4]" strokeWidth={1.5} />
             </div>
             <div className="grid grid-cols-2 gap-2 text-xs">
-              <div className="bg-[#1b1b1d] border border-white/[0.06] rounded-lg p-2">
+              <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-lg p-2">
                 <div className="text-[#85858b]">ত্বক বা আবরণ</div>
-                <div className="text-[#ededed]">{activeVert.body}</div>
+                <div className="text-slate-900">{activeVert.body}</div>
               </div>
-              <div className="bg-[#1b1b1d] border border-white/[0.06] rounded-lg p-2">
+              <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-lg p-2">
                 <div className="text-[#85858b]">শ্বাস গ্রহণের অঙ্গ</div>
-                <div className="text-[#ededed]">{activeVert.breath}</div>
+                <div className="text-slate-900">{activeVert.breath}</div>
               </div>
             </div>
-            <div className="text-xs text-[#67e8f9] bg-[#1b1b1d] border border-white/[0.06] rounded-lg p-2">
+            <div className="text-xs text-teal-800 bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-lg p-2">
               উদাহরণ: {activeVert.ex}
             </div>
           </div>
@@ -422,22 +422,22 @@ function Ch2AnimalLab({
 
       {tab === "spine" && (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-2">
-            <div className="text-xs font-medium text-[#67e8f9]">
+          <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-2">
+            <div className="text-xs font-medium text-teal-800">
               মেরুদণ্ডী প্রাণী (কঙ্কাল ও মেরুদণ্ড আছে)
             </div>
-            <ul className="text-xs text-[#a1a1a6] space-y-1">
+            <ul className="text-xs text-slate-600 space-y-1">
               <li>• মানুষ, বাঘ ও গরু (স্তন্যপায়ী)</li>
               <li>• সাপ ও কুমির (সরীসৃপ)</li>
               <li>• মোরগ, পাখি ও রুই মাছ</li>
               <li>• ব্যাঙ (উভচর প্রাণী)</li>
             </ul>
           </div>
-          <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-2">
-            <div className="text-xs font-medium text-[#ededed]">
+          <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-2">
+            <div className="text-xs font-medium text-slate-900">
               অমেরুদণ্ডী প্রাণী (মেরুদণ্ড নেই)
             </div>
-            <ul className="text-xs text-[#a1a1a6] space-y-1">
+            <ul className="text-xs text-slate-600 space-y-1">
               <li>• কেঁচো ও শামুক (নরম দেহ / খোলস)</li>
               <li>• চিংড়ি, কাঁকড়া ও অক্টোপাস</li>
               <li>• প্রজাপতি, মৌমাছি ও ঘাসফড়িং</li>
@@ -448,7 +448,7 @@ function Ch2AnimalLab({
       )}
 
       {tab === "insect" && (
-        <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-3">
+        <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-3">
           <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
@@ -459,8 +459,8 @@ function Ch2AnimalLab({
               }}
               className={`h-9 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
                 insectChoice === "butterfly"
-                  ? "bg-[#242428] border-[#06b6d4] text-[#67e8f9]"
-                  : "bg-[#141415] border-white/[0.06] text-[#a1a1a6]"
+                  ? "bg-[var(--vs-tint)] border-[#06b6d4] text-teal-800"
+                  : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-600"
               }`}
             >
               প্রজাপতি (কীটপতঙ্গ)
@@ -474,26 +474,26 @@ function Ch2AnimalLab({
               }}
               className={`h-9 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
                 insectChoice === "spider"
-                  ? "bg-[#242428] border-[#06b6d4] text-[#67e8f9]"
-                  : "bg-[#141415] border-white/[0.06] text-[#a1a1a6]"
+                  ? "bg-[var(--vs-tint)] border-[#06b6d4] text-teal-800"
+                  : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-600"
               }`}
             >
               মাকড়সা (কীটপতঙ্গ নয়)
             </button>
           </div>
 
-          <div className="bg-[#141415] border border-white/[0.06] rounded-lg p-3 space-y-2 text-xs">
+          <div className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg p-3 space-y-2 text-xs">
             <div className="flex items-center justify-between">
-              <span className="font-medium text-[#ededed]">
+              <span className="font-medium text-slate-900">
                 {insectChoice === "butterfly"
                   ? "কীটপতঙ্গের দেহগঠন (মস্তক, বক্ষ ও উদর)"
                   : "মাকড়সা কেন কীটপতঙ্গ নয়"}
               </span>
-              <span className="tabular-nums text-[#67e8f9]">
+              <span className="tabular-nums text-teal-800">
                 পা: {insectChoice === "butterfly" ? "৬টি (৩ জোড়া)" : "৮টি (৪ জোড়া)"}
               </span>
             </div>
-            <p className="text-[#a1a1a6] leading-relaxed">
+            <p className="text-slate-600 leading-relaxed">
               {insectChoice === "butterfly"
                 ? "প্রজাপতি বা মৌমাছির দেহ ৩টি অংশে (মস্তক, বক্ষ, উদর) ভাগ করা, ৬টি পা ও মাথায় ১ জোড়া অ্যান্টেনা বা শুঙ্গ থাকে।"
                 : "মাকড়সার ৮টি পা থাকে এবং অ্যান্টেনা (শুঙ্গ) বা ডানা থাকে না; তাই মাকড়সা কীটপতঙ্গ নয়।"}
@@ -556,7 +556,7 @@ function Ch3FoodLab({
       />
 
       {tab === "season" && (
-        <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-2.5">
+        <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-2.5">
           <div className="grid grid-cols-3 gap-2">
             {[
               { id: "summer", label: "গ্রীষ্মকালীন" },
@@ -572,8 +572,8 @@ function Ch3FoodLab({
                 }}
                 className={`h-8 rounded-lg text-xs border transition-colors cursor-pointer ${
                   season === s.id
-                    ? "bg-[#242428] border-[#06b6d4] text-[#67e8f9]"
-                    : "bg-[#141415] border-white/[0.06] text-[#a1a1a6]"
+                    ? "bg-[var(--vs-tint)] border-[#06b6d4] text-teal-800"
+                    : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-600"
                 }`}
               >
                 {s.label}
@@ -582,15 +582,15 @@ function Ch3FoodLab({
           </div>
 
           <div className="space-y-2 text-xs">
-            <div className="bg-[#141415] border border-white/[0.06] rounded-lg p-2.5">
-              <div className="text-[#67e8f9] font-medium mb-1">ফল</div>
-              <div className="text-[#ededed] leading-relaxed">
+            <div className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg p-2.5">
+              <div className="text-teal-800 font-medium mb-1">ফল</div>
+              <div className="text-slate-900 leading-relaxed">
                 {seasonalData[season].fruits}
               </div>
             </div>
-            <div className="bg-[#141415] border border-white/[0.06] rounded-lg p-2.5">
-              <div className="text-[#67e8f9] font-medium mb-1">সবজি</div>
-              <div className="text-[#ededed] leading-relaxed">
+            <div className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg p-2.5">
+              <div className="text-teal-800 font-medium mb-1">সবজি</div>
+              <div className="text-slate-900 leading-relaxed">
                 {seasonalData[season].vegs}
               </div>
             </div>
@@ -599,7 +599,7 @@ function Ch3FoodLab({
       )}
 
       {tab === "plate" && (
-        <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-2.5">
+        <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-2.5">
           <div className="flex flex-wrap gap-1.5">
             {nutrients.map((n, idx) => (
               <button
@@ -611,8 +611,8 @@ function Ch3FoodLab({
                 }}
                 className={`h-8 px-2.5 rounded-lg text-xs border transition-colors cursor-pointer ${
                   nutrientIdx === idx
-                    ? "bg-[#242428] border-[#06b6d4] text-[#67e8f9]"
-                    : "bg-[#141415] border-white/[0.06] text-[#a1a1a6]"
+                    ? "bg-[var(--vs-tint)] border-[#06b6d4] text-teal-800"
+                    : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-600"
                 }`}
               >
                 {n.name}
@@ -620,34 +620,34 @@ function Ch3FoodLab({
             ))}
           </div>
 
-          <div className="bg-[#141415] border border-white/[0.06] rounded-lg p-3 space-y-1.5 text-xs">
-            <div className="flex items-center gap-2 text-[#ededed] font-medium">
+          <div className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg p-3 space-y-1.5 text-xs">
+            <div className="flex items-center gap-2 text-slate-900 font-medium">
               <Utensils className="w-4 h-4 text-[#06b6d4]" strokeWidth={1.5} />
               <span>{activeNutrient.name}</span>
             </div>
-            <div className="text-[#a1a1a6]">উৎস: {activeNutrient.src}</div>
-            <div className="text-[#67e8f9]">কাজ: {activeNutrient.role}</div>
+            <div className="text-slate-600">উৎস: {activeNutrient.src}</div>
+            <div className="text-teal-800">কাজ: {activeNutrient.role}</div>
           </div>
         </div>
       )}
 
       {tab === "safety" && (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-          <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-1.5">
-            <div className="flex items-center gap-1.5 text-[#67e8f9] font-medium">
+          <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-1.5">
+            <div className="flex items-center gap-1.5 text-teal-800 font-medium">
               <CheckCircle2 className="w-4 h-4" strokeWidth={1.5} />
               <span>নিরাপদ খাবার ও পানীয়</span>
             </div>
-            <p className="text-[#a1a1a6] leading-relaxed">
+            <p className="text-slate-600 leading-relaxed">
               টাটকা ডাবের পানি, ঘরের তৈরি লেবুর শরবত, ধোয়া ফল এবং আটা থেকে তৈরি পরিষ্কার ঘরের খাবার স্বাস্থ্যকর।
             </p>
           </div>
-          <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-1.5">
+          <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-1.5">
             <div className="flex items-center gap-1.5 text-[#f59e0b] font-medium">
               <AlertTriangle className="w-4 h-4" strokeWidth={1.5} />
               <span>বর্জনীয় ও রোগের ঝুঁকি</span>
             </div>
-            <p className="text-[#a1a1a6] leading-relaxed">
+            <p className="text-slate-600 leading-relaxed">
               রাস্তার খোলা আখের রস, মাছি বসা শরবত ও অতিরিক্ত লবণ-চর্বিযুক্ত চিপস খেলে কলেরা, আমাশয় ও জন্ডিস হতে পারে।
             </p>
           </div>
@@ -705,7 +705,7 @@ function Ch4MatterLab({
       />
 
       {tab === "states" && (
-        <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-2.5">
+        <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-2.5">
           <div className="grid grid-cols-3 gap-2">
             {[
               { id: "solid", label: "কঠিন (বরফ)" },
@@ -721,8 +721,8 @@ function Ch4MatterLab({
                 }}
                 className={`h-8 rounded-lg text-xs border transition-colors cursor-pointer ${
                   stateKey === st.id
-                    ? "bg-[#242428] border-[#06b6d4] text-[#67e8f9]"
-                    : "bg-[#141415] border-white/[0.06] text-[#a1a1a6]"
+                    ? "bg-[var(--vs-tint)] border-[#06b6d4] text-teal-800"
+                    : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-600"
                 }`}
               >
                 {st.label}
@@ -730,15 +730,15 @@ function Ch4MatterLab({
             ))}
           </div>
 
-          <div className="bg-[#141415] border border-white/[0.06] rounded-lg p-3 space-y-1.5 text-xs">
-            <div className="font-medium text-[#67e8f9]">
+          <div className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg p-3 space-y-1.5 text-xs">
+            <div className="font-medium text-teal-800">
               {states[stateKey].title}
             </div>
-            <p className="text-[#ededed] leading-relaxed">
+            <p className="text-slate-900 leading-relaxed">
               {states[stateKey].props}
             </p>
             <p className="text-[#85858b]">{states[stateKey].waterLoc}</p>
-            <div className="pt-1 border-t border-white/[0.06] text-[#a1a1a6]">
+            <div className="pt-1 border-t border-[var(--vs-border)] text-slate-600">
               ৪ আকৃতি: ঘনাকার (রুবিক'স কিউব), গোলীয় (ফুটবল), বেলনাকার (ক্যান) ও শঙ্কু (আইসক্রিম কোণ)।
             </div>
           </div>
@@ -746,7 +746,7 @@ function Ch4MatterLab({
       )}
 
       {tab === "volume" && (
-        <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-2.5">
+        <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-2.5">
           <div className="grid grid-cols-3 gap-1.5">
             {["পাথর ছাড়া", "ছোট পাথর", "বড়ো পাথর"].map((label, idx) => (
               <button
@@ -758,8 +758,8 @@ function Ch4MatterLab({
                 }}
                 className={`h-8 rounded-lg text-xs border transition-colors cursor-pointer ${
                   stoneSize === idx
-                    ? "bg-[#242428] border-[#06b6d4] text-[#67e8f9]"
-                    : "bg-[#141415] border-white/[0.06] text-[#a1a1a6]"
+                    ? "bg-[var(--vs-tint)] border-[#06b6d4] text-teal-800"
+                    : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-600"
                 }`}
               >
                 {label}
@@ -767,7 +767,7 @@ function Ch4MatterLab({
             ))}
           </div>
 
-          <div className="bg-[#141415] border border-white/[0.06] rounded-lg p-3 flex items-center gap-4 text-xs">
+          <div className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg p-3 flex items-center gap-4 text-xs">
             <svg viewBox="0 0 70 90" className="w-16 h-20 shrink-0">
               <rect
                 x="15"
@@ -793,16 +793,16 @@ function Ch4MatterLab({
                   cx="35"
                   cy="70"
                   r={stoneSize === 1 ? "6" : "10"}
-                  fill="#a1a1a6"
+                  fill="#64748B"
                 />
               )}
             </svg>
             <div className="space-y-1">
-              <div className="text-[#67e8f9] font-medium tabular-nums">
+              <div className="text-teal-800 font-medium tabular-nums">
                 পানির উচ্চতা: {toBnDigits(waterLevels[stoneSize])} মিলি দাগ
               </div>
-              <div className="text-[#ededed]">{stoneLabels[stoneSize]}</div>
-              <p className="text-[#a1a1a6]">
+              <div className="text-slate-900">{stoneLabels[stoneSize]}</div>
+              <p className="text-slate-600">
                 পাথর জায়গা দখল করে তাই পানির স্তর উপরে ওঠে — এটাই পদার্থের আয়তন।
               </p>
             </div>
@@ -811,7 +811,7 @@ function Ch4MatterLab({
       )}
 
       {tab === "magnet" && (
-        <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-2.5 text-xs">
+        <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-2.5 text-xs">
           <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
@@ -821,8 +821,8 @@ function Ch4MatterLab({
               }}
               className={`h-8 rounded-lg border transition-colors cursor-pointer ${
                 poleAlign === "attract"
-                  ? "bg-[#242428] border-[#06b6d4] text-[#67e8f9]"
-                  : "bg-[#141415] border-white/[0.06] text-[#a1a1a6]"
+                  ? "bg-[var(--vs-tint)] border-[#06b6d4] text-teal-800"
+                  : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-600"
               }`}
             >
               বিপরীত মেরু (উত্তর ↔ দক্ষিণ)
@@ -835,33 +835,33 @@ function Ch4MatterLab({
               }}
               className={`h-8 rounded-lg border transition-colors cursor-pointer ${
                 poleAlign === "repel"
-                  ? "bg-[#242428] border-[#06b6d4] text-[#67e8f9]"
-                  : "bg-[#141415] border-white/[0.06] text-[#a1a1a6]"
+                  ? "bg-[var(--vs-tint)] border-[#06b6d4] text-teal-800"
+                  : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-600"
               }`}
             >
               সমমেরু (উত্তর ↔ উত্তর)
             </button>
           </div>
 
-          <div className="bg-[#141415] border border-white/[0.06] rounded-lg p-3 space-y-2">
+          <div className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg p-3 space-y-2">
             <div className="flex items-center justify-center gap-3 py-1">
-              <div className="flex border border-white/[0.15] rounded overflow-hidden">
-                <span className="px-2.5 py-1 bg-[#06b6d4]/30 text-[#ededed]">দক্ষিণ</span>
-                <span className="px-2.5 py-1 bg-[#ef4444]/30 text-[#ededed]">উত্তর</span>
+              <div className="flex border border-slate-200 rounded overflow-hidden">
+                <span className="px-2.5 py-1 bg-[#06b6d4]/30 text-slate-900">দক্ষিণ</span>
+                <span className="px-2.5 py-1 bg-[#ef4444]/30 text-slate-900">উত্তর</span>
               </div>
-              <span className="text-[#67e8f9] font-medium">
+              <span className="text-teal-800 font-medium">
                 {poleAlign === "attract" ? "আকর্ষণ (টানে)" : "বিকর্ষণ (দূরে ঠেলে)"}
               </span>
-              <div className="flex border border-white/[0.15] rounded overflow-hidden">
-                <span className="px-2.5 py-1 bg-[#06b6d4]/30 text-[#ededed]">
+              <div className="flex border border-slate-200 rounded overflow-hidden">
+                <span className="px-2.5 py-1 bg-[#06b6d4]/30 text-slate-900">
                   {poleAlign === "attract" ? "দক্ষিণ" : "উত্তর"}
                 </span>
-                <span className="px-2.5 py-1 bg-[#ef4444]/30 text-[#ededed]">
+                <span className="px-2.5 py-1 bg-[#ef4444]/30 text-slate-900">
                   {poleAlign === "attract" ? "উত্তর" : "দক্ষিণ"}
                 </span>
               </div>
             </div>
-            <div className="flex items-center gap-1.5 text-[#a1a1a6]">
+            <div className="flex items-center gap-1.5 text-slate-600">
               <Magnet className="w-3.5 h-3.5 text-[#06b6d4]" strokeWidth={1.5} />
               <span>
                 ৬ আকৃতি: দণ্ড, অশ্বখুর, ইউ, সিলিন্ডার, রিং, বোতাম। ঝুলন্ত চুম্বক উত্তর-দক্ষিণ মুখ করে থাকে।
@@ -916,7 +916,7 @@ function Ch5EnergyLab({
       />
 
       {tab === "forms" && (
-        <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-2.5">
+        <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-2.5">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
             {forms.map((f, idx) => (
               <button
@@ -928,20 +928,20 @@ function Ch5EnergyLab({
                 }}
                 className={`h-8 px-2 rounded-lg text-xs border transition-colors cursor-pointer ${
                   formIdx === idx
-                    ? "bg-[#242428] border-[#06b6d4] text-[#67e8f9]"
-                    : "bg-[#141415] border-white/[0.06] text-[#a1a1a6]"
+                    ? "bg-[var(--vs-tint)] border-[#06b6d4] text-teal-800"
+                    : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-600"
                 }`}
               >
                 {f.name}
               </button>
             ))}
           </div>
-          <div className="bg-[#141415] border border-white/[0.06] rounded-lg p-3 space-y-2 text-xs">
-            <div className="flex items-center gap-2 text-[#67e8f9] font-medium">
+          <div className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg p-3 space-y-2 text-xs">
+            <div className="flex items-center gap-2 text-teal-800 font-medium">
               <ActiveIcon className="w-4 h-4 text-[#06b6d4]" strokeWidth={1.5} />
               <span>{forms[formIdx].name}</span>
             </div>
-            <p className="text-[#ededed] leading-relaxed">{forms[formIdx].ex}</p>
+            <p className="text-slate-900 leading-relaxed">{forms[formIdx].ex}</p>
             <p className="text-[#85858b]">
               তেল, গ্যাস ও কয়লার মজুদ সসীম — অপ্রয়োজনীয় ব্যবহার কমানো জরুরি।
             </p>
@@ -950,10 +950,10 @@ function Ch5EnergyLab({
       )}
 
       {tab === "saver" && (
-        <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-2.5 text-xs">
+        <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-2.5 text-xs">
           <div className="flex items-center justify-between">
-            <span className="text-[#ededed] font-medium">শক্তি সাশ্রয় অভ্যাস বাছাই</span>
-            <span className="tabular-nums text-[#67e8f9]">
+            <span className="text-slate-900 font-medium">শক্তি সাশ্রয় অভ্যাস বাছাই</span>
+            <span className="tabular-nums text-teal-800">
               সক্রিয় অভ্যাস: {toBnDigits(savedCount)} / ৪
             </span>
           </div>
@@ -968,8 +968,8 @@ function Ch5EnergyLab({
                 }}
                 className={`w-full text-left px-3 py-2 rounded-lg border flex items-center justify-between transition-colors cursor-pointer ${
                   checks[idx]
-                    ? "bg-[#242428] border-[#06b6d4]/70 text-[#ededed]"
-                    : "bg-[#141415] border-white/[0.06] text-[#85858b]"
+                    ? "bg-[var(--vs-tint)] border-[#06b6d4]/70 text-slate-900"
+                    : "bg-[#F8FAFC] border-[var(--vs-border)] text-[#85858b]"
                 }`}
               >
                 <span>{label}</span>
@@ -1013,9 +1013,9 @@ function Ch6ForceLab({
       />
 
       {tab === "syringe" && (
-        <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-3 text-xs">
+        <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-3 text-xs">
           <div className="flex items-center justify-between">
-            <span className="text-[#ededed] font-medium">
+            <span className="text-slate-900 font-medium">
               পিস্টনে চাপ দিয়ে বাতাসের আয়তন পরিবর্তন
             </span>
             <button
@@ -1024,23 +1024,23 @@ function Ch6ForceLab({
                 setCompressed((prev) => !prev);
                 playChime("click");
               }}
-              className="h-8 px-3 rounded-lg bg-[#242428] border border-[#06b6d4] text-[#67e8f9] cursor-pointer transition-colors"
+              className="h-8 px-3 rounded-lg bg-[var(--vs-tint)] border border-[#06b6d4] text-teal-800 cursor-pointer transition-colors"
             >
               {compressed ? "পিস্টন ছেড়ে দাও" : "মুখ বন্ধ করে চাপ দাও"}
             </button>
           </div>
 
-          <div className="bg-[#141415] border border-white/[0.06] rounded-lg p-3 space-y-2">
-            <div className="relative h-10 bg-[#1b1b1d] border border-white/[0.12] rounded-lg overflow-hidden flex items-center">
+          <div className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg p-3 space-y-2">
+            <div className="relative h-10 bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-lg overflow-hidden flex items-center">
               <div
-                className="h-full bg-[#06b6d4]/25 border-r-2 border-[#06b6d4] transition-[width] duration-300 flex items-center justify-center text-[#67e8f9] tabular-nums"
+                className="h-full bg-[#06b6d4]/25 border-r-2 border-[#06b6d4] transition-[width] duration-300 flex items-center justify-center text-teal-800 tabular-nums"
                 style={{ width: compressed ? "38%" : "78%" }}
               >
                 {compressed ? "আয়তন কমেছে (সংকুচিত)" : "স্বাভাবিক বায়ু আয়তন"}
               </div>
               <div className="px-2 text-[11px] text-[#85858b]">পিস্টন ও আঙুলে মুখ বন্ধ</div>
             </div>
-            <p className="text-[#a1a1a6] leading-relaxed">
+            <p className="text-slate-600 leading-relaxed">
               সুঁইহীন প্লাস্টিক সিরিঞ্জের মুখ চেপে ধরে পিস্টন চাপলে বাতাসের আয়তন কমে, ছাড়লে পিস্টন আবার উঠে আসে। সসের বোতল, সাইকেলের পাম্প ও এলপিজি সিলিন্ডারেও এটি কাজ করে।
             </p>
           </div>
@@ -1049,21 +1049,21 @@ function Ch6ForceLab({
 
       {tab === "types" && (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-          <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-1.5">
-            <div className="flex items-center gap-1.5 text-[#67e8f9] font-medium">
+          <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-1.5">
+            <div className="flex items-center gap-1.5 text-teal-800 font-medium">
               <Hand className="w-4 h-4" strokeWidth={1.5} />
               <span>স্পর্শ বল (সরাসরি ছুঁয়ে)</span>
             </div>
-            <p className="text-[#a1a1a6] leading-relaxed">
+            <p className="text-slate-600 leading-relaxed">
               ফুটবলে লাথি, ক্রিকেট ব্যাটে আঘাত, কলমে লেখা এবং মার্বেল থামানো ঘর্ষণ বল — সবই স্পর্শ বল।
             </p>
           </div>
-          <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-1.5">
-            <div className="flex items-center gap-1.5 text-[#ededed] font-medium">
+          <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-1.5">
+            <div className="flex items-center gap-1.5 text-slate-900 font-medium">
               <Magnet className="w-4 h-4 text-[#06b6d4]" strokeWidth={1.5} />
               <span>অস্পর্শ বল (দূর থেকে)</span>
             </div>
-            <p className="text-[#a1a1a6] leading-relaxed">
+            <p className="text-slate-600 leading-relaxed">
               চুম্বকের চৌম্বক বল ও গাছ থেকে পাকা ফল মাটিতে পড়া পৃথিবীর মহাকর্ষ বল দূর থেকেই ক্রিয়া করে।
             </p>
           </div>
@@ -1071,19 +1071,19 @@ function Ch6ForceLab({
       )}
 
       {tab === "effects" && (
-        <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-2 text-xs">
-          <div className="text-[#67e8f9] font-medium">ধাক্কা বা টানের ৪ প্রধান প্রভাব</div>
-          <div className="grid grid-cols-2 gap-2 text-[#ededed]">
-            <div className="bg-[#141415] border border-white/[0.06] rounded-lg p-2">
+        <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-2 text-xs">
+          <div className="text-teal-800 font-medium">ধাক্কা বা টানের ৪ প্রধান প্রভাব</div>
+          <div className="grid grid-cols-2 gap-2 text-slate-900">
+            <div className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg p-2">
               ১. স্থির মার্বেলে টোকা দিলে সচল হয় ও হাত রাখলে থামে
             </div>
-            <div className="bg-[#141415] border border-white/[0.06] rounded-lg p-2">
+            <div className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg p-2">
               ২. চলন্ত বস্তুর দিক ও বেগ পরিবর্তন করে
             </div>
-            <div className="bg-[#141415] border border-white/[0.06] rounded-lg p-2">
+            <div className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg p-2">
               ৩. কাদামাটি, রাবার ব্যান্ড, স্কেল ও কাগজের আকৃতি বদলায়
             </div>
-            <div className="bg-[#141415] border border-white/[0.06] rounded-lg p-2">
+            <div className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg p-2">
               ৪. কামার হাতুড়িতে পিটিয়ে লোহার আকৃতি গঠন করেন
             </div>
           </div>
@@ -1105,9 +1105,9 @@ function Ch7WaterLab({
   return (
     <div className="flex-1 flex flex-col justify-between gap-3 text-xs">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-        <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-2">
+        <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-2">
           <div className="flex items-center justify-between">
-            <span className="font-medium text-[#ededed]">নলকূপ নিরাপত্তা যাচাই</span>
+            <span className="font-medium text-slate-900">নলকূপ নিরাপত্তা যাচাই</span>
             <Droplets className="w-4 h-4 text-[#06b6d4]" strokeWidth={1.5} />
           </div>
           <div className="grid grid-cols-2 gap-1.5">
@@ -1119,8 +1119,8 @@ function Ch7WaterLab({
               }}
               className={`h-8 rounded-lg border cursor-pointer transition-colors ${
                 tubewell === "green"
-                  ? "bg-[#242428] border-[#10b981] text-[#34d399]"
-                  : "bg-[#141415] border-white/[0.06] text-[#a1a1a6]"
+                  ? "bg-[var(--vs-tint)] border-[#10b981] text-[#34d399]"
+                  : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-600"
               }`}
             >
               সবুজ নলকূপ
@@ -1133,24 +1133,24 @@ function Ch7WaterLab({
               }}
               className={`h-8 rounded-lg border cursor-pointer transition-colors ${
                 tubewell === "red"
-                  ? "bg-[#242428] border-[#ef4444] text-[#f87171]"
-                  : "bg-[#141415] border-white/[0.06] text-[#a1a1a6]"
+                  ? "bg-[var(--vs-tint)] border-[#ef4444] text-[#f87171]"
+                  : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-600"
               }`}
             >
               লাল নলকূপ
             </button>
           </div>
-          <p className="text-[#a1a1a6] leading-relaxed">
+          <p className="text-slate-600 leading-relaxed">
             {tubewell === "green"
               ? "সবুজ চিহ্নিত নলকূপ আর্সেনিকমুক্ত ও নিরাপদ; ফোটানো পানি ও বোতলজাত পানিও পানযোগ্য।"
               : "লাল চিহ্নিত নলকূপে আর্সেনিক আছে এবং পুকুর-নদীর দূষিত পানিতে ডায়রিয়া-কলেরা ছড়ায় — পান করা যাবে না।"}
           </p>
         </div>
 
-        <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-2">
+        <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-2">
           <div className="flex items-center justify-between">
-            <span className="font-medium text-[#ededed]">শরীরে ৬০–৭০% পানি</span>
-            <span className="tabular-nums text-[#67e8f9]">
+            <span className="font-medium text-slate-900">শরীরে ৬০–৭০% পানি</span>
+            <span className="tabular-nums text-teal-800">
               আজ পান: {toBnDigits(glasses)} গ্লাস
             </span>
           </div>
@@ -1165,23 +1165,23 @@ function Ch7WaterLab({
                 }}
                 className={`flex-1 h-8 rounded-lg border tabular-nums cursor-pointer transition-colors ${
                   glasses === g
-                    ? "bg-[#242428] border-[#06b6d4] text-[#67e8f9]"
-                    : "bg-[#141415] border-white/[0.06] text-[#a1a1a6]"
+                    ? "bg-[var(--vs-tint)] border-[#06b6d4] text-teal-800"
+                    : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-600"
                 }`}
               >
                 {toBnDigits(g)}
               </button>
             ))}
           </div>
-          <p className="text-[#a1a1a6] leading-relaxed">
+          <p className="text-slate-600 leading-relaxed">
             প্রতিদিন কমপক্ষে ৫–৬ গ্লাস নিরাপদ পানি পান করা দরকার। বালতিতে থালা ধুয়ে ও কল বন্ধ রেখে পানির অপচয় রোধ হয়।
           </p>
         </div>
       </div>
 
-      <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-2.5 flex flex-wrap gap-2 justify-between items-center text-[#a1a1a6]">
+      <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-2.5 flex flex-wrap gap-2 justify-between items-center text-slate-600">
         <span>প্রাকৃতিক উৎস: বৃষ্টি (বিশুদ্ধ), নদী, খাল-বিল, হাওড়, হ্রদ, সাগর</span>
-        <span className="text-[#67e8f9]">মানুষের তৈরি: পুকুর, কুয়া, নলকূপ, কল</span>
+        <span className="text-teal-800">মানুষের তৈরি: পুকুর, কুয়া, নলকূপ, কল</span>
       </div>
     </div>
   );
@@ -1240,7 +1240,7 @@ function Ch8SoilLab({
       />
 
       {tab === "funnel" && (
-        <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-2.5">
+        <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-2.5">
           <div className="grid grid-cols-3 gap-2">
             {soils.map((s, idx) => (
               <button
@@ -1252,8 +1252,8 @@ function Ch8SoilLab({
                 }}
                 className={`h-8 rounded-lg border cursor-pointer transition-colors ${
                   soilIdx === idx
-                    ? "bg-[#242428] border-[#06b6d4] text-[#67e8f9]"
-                    : "bg-[#141415] border-white/[0.06] text-[#a1a1a6]"
+                    ? "bg-[var(--vs-tint)] border-[#06b6d4] text-teal-800"
+                    : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-600"
                 }`}
               >
                 {s.name}
@@ -1261,33 +1261,33 @@ function Ch8SoilLab({
             ))}
           </div>
 
-          <div className="bg-[#141415] border border-white/[0.06] rounded-lg p-3 grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
+          <div className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg p-3 grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
             <div className="space-y-1">
               <div className="text-[#85858b]">গ্লাসে নেমে আসা পানি</div>
-              <div className="h-3 bg-[#1b1b1d] border border-white/[0.08] rounded overflow-hidden">
+              <div className="h-3 bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded overflow-hidden">
                 <div
                   className="h-full bg-[#06b6d4]"
                   style={{ width: `${activeSoil.drainPct}%` }}
                 />
               </div>
-              <div className="tabular-nums text-[#67e8f9]">
+              <div className="tabular-nums text-teal-800">
                 প্রায় {toBnDigits(activeSoil.drainPct)}% নিচে জমে
               </div>
             </div>
             <div className="sm:col-span-2 space-y-1">
-              <div className="text-[#ededed] font-medium">
+              <div className="text-slate-900 font-medium">
                 {activeSoil.name} ({activeSoil.color})
               </div>
-              <div className="text-[#a1a1a6]">{activeSoil.grain} — {activeSoil.hold}</div>
-              <div className="text-[#67e8f9]">প্রধান ফসল: {activeSoil.crops}</div>
+              <div className="text-slate-600">{activeSoil.grain} — {activeSoil.hold}</div>
+              <div className="text-teal-800">প্রধান ফসল: {activeSoil.crops}</div>
             </div>
           </div>
         </div>
       )}
 
       {tab === "bottle" && (
-        <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-1.5">
-          <div className="flex items-center gap-2 text-[#67e8f9] font-medium mb-1">
+        <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-1.5">
+          <div className="flex items-center gap-2 text-teal-800 font-medium mb-1">
             <Layers className="w-4 h-4" strokeWidth={1.5} />
             <span>কাচের বোতলে মাটি ও পানি ঝাঁকালে ৪ স্তর</span>
           </div>
@@ -1299,10 +1299,10 @@ function Ch8SoilLab({
           ].map((row) => (
             <div
               key={row.layer}
-              className="bg-[#141415] border border-white/[0.06] rounded-lg px-3 py-1.5 flex justify-between gap-2"
+              className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg px-3 py-1.5 flex justify-between gap-2"
             >
-              <span className="text-[#67e8f9]">{row.layer}</span>
-              <span className="text-[#ededed]">{row.name}</span>
+              <span className="text-teal-800">{row.layer}</span>
+              <span className="text-slate-900">{row.name}</span>
             </div>
           ))}
         </div>
@@ -1354,15 +1354,15 @@ function Ch9SunLab({
 
   return (
     <div className="flex-1 flex flex-col justify-between gap-3 text-xs">
-      <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-2.5">
+      <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-2.5">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Sun className="w-4 h-4 text-[#06b6d4]" strokeWidth={1.5} />
-            <span className="font-medium text-[#ededed]">
+            <span className="font-medium text-slate-900">
               সূর্যঘড়ি (প্লেট ও স্ট্র) ছায়া পরিমাপ
             </span>
           </div>
-          <span className="tabular-nums text-[#67e8f9]">{activeTime.time}</span>
+          <span className="tabular-nums text-teal-800">{activeTime.time}</span>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
@@ -1376,8 +1376,8 @@ function Ch9SunLab({
               }}
               className={`h-8 rounded-lg border tabular-nums cursor-pointer transition-colors ${
                 timeIdx === idx
-                  ? "bg-[#242428] border-[#06b6d4] text-[#67e8f9]"
-                  : "bg-[#141415] border-white/[0.06] text-[#a1a1a6]"
+                  ? "bg-[var(--vs-tint)] border-[#06b6d4] text-teal-800"
+                  : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-600"
               }`}
             >
               {t.time}
@@ -1385,12 +1385,12 @@ function Ch9SunLab({
           ))}
         </div>
 
-        <div className="bg-[#141415] border border-white/[0.06] rounded-lg p-3 space-y-2">
+        <div className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg p-3 space-y-2">
           <div className="flex items-center justify-between">
-            <span className="text-[#a1a1a6]">ছায়ার দিক ও আকার:</span>
-            <span className="text-[#67e8f9] font-medium">{activeTime.dir}</span>
+            <span className="text-slate-600">ছায়ার দিক ও আকার:</span>
+            <span className="text-teal-800 font-medium">{activeTime.dir}</span>
           </div>
-          <div className="h-2.5 bg-[#1b1b1d] border border-white/[0.08] rounded overflow-hidden">
+          <div className="h-2.5 bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded overflow-hidden">
             <div
               className="h-full bg-[#06b6d4]"
               style={{ width: `${activeTime.len}%` }}
@@ -1456,8 +1456,8 @@ function Ch10TechLab({
             }}
             className={`h-8 px-2 rounded-lg border cursor-pointer transition-colors ${
               sector === idx
-                ? "bg-[#242428] border-[#06b6d4] text-[#67e8f9]"
-                : "bg-[#1b1b1d] border-white/[0.06] text-[#a1a1a6]"
+                ? "bg-[var(--vs-tint)] border-[#06b6d4] text-teal-800"
+                : "bg-white/95 shadow-2xs border-[var(--vs-border)] text-slate-600"
             }`}
           >
             {s.name}
@@ -1465,22 +1465,22 @@ function Ch10TechLab({
         ))}
       </div>
 
-      <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-2.5">
-        <div className="flex items-center gap-2 text-[#ededed] font-medium">
+      <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-2.5">
+        <div className="flex items-center gap-2 text-slate-900 font-medium">
           <Icon className="w-4 h-4 text-[#06b6d4]" strokeWidth={1.5} />
           <span>{active.name}</span>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          <div className="bg-[#141415] border border-white/[0.06] rounded-lg p-2.5">
+          <div className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg p-2.5">
             <div className="text-[#85858b] mb-0.5">প্রাচীন প্রযুক্তি</div>
-            <div className="text-[#ededed]">{active.old}</div>
+            <div className="text-slate-900">{active.old}</div>
           </div>
-          <div className="bg-[#141415] border border-white/[0.06] rounded-lg p-2.5">
-            <div className="text-[#67e8f9] mb-0.5">আধুনিক প্রযুক্তি</div>
-            <div className="text-[#ededed]">{active.modern}</div>
+          <div className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg p-2.5">
+            <div className="text-teal-800 mb-0.5">আধুনিক প্রযুক্তি</div>
+            <div className="text-slate-900">{active.modern}</div>
           </div>
         </div>
-        <div className="flex items-center gap-1.5 text-[#a1a1a6]">
+        <div className="flex items-center gap-1.5 text-slate-600">
           <Shield className="w-3.5 h-3.5 text-[#06b6d4]" strokeWidth={1.5} />
           <span>সতর্কতা: কলম-কাঁচি দিয়ে খোঁচা নয়; কম্পিউটারের কাছে খাবার-পানি নয় ও চোখে বিরতি।</span>
         </div>
@@ -1522,16 +1522,16 @@ function Ch11InfoLab({
       />
 
       {tab === "coding" && (
-        <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-2">
+        <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-2">
           <div className="flex items-center justify-between">
-            <span className="font-medium text-[#ededed]">ক্রমিক নির্দেশনা (কোডিং) ধাপ</span>
+            <span className="font-medium text-slate-900">ক্রমিক নির্দেশনা (কোডিং) ধাপ</span>
             <button
               type="button"
               onClick={() => {
                 setRoadStep((prev) => (prev + 1) % steps.length);
                 playChime("click");
               }}
-              className="h-7 px-2.5 rounded-lg bg-[#242428] border border-[#06b6d4] text-[#67e8f9] cursor-pointer"
+              className="h-7 px-2.5 rounded-lg bg-[var(--vs-tint)] border border-[#06b6d4] text-teal-800 cursor-pointer"
             >
               পরবর্তী ধাপ
             </button>
@@ -1546,10 +1546,10 @@ function Ch11InfoLab({
                 }}
                 className={`px-3 py-1.5 rounded-lg border cursor-pointer transition-colors ${
                   roadStep === idx
-                    ? "bg-[#242428] border-[#06b6d4] text-[#67e8f9]"
+                    ? "bg-[var(--vs-tint)] border-[#06b6d4] text-teal-800"
                     : idx < roadStep
-                    ? "bg-[#141415] border-[#10b981]/40 text-[#a1a1a6]"
-                    : "bg-[#141415] border-white/[0.06] text-[#85858b]"
+                    ? "bg-[#F8FAFC] border-[#10b981]/40 text-slate-600"
+                    : "bg-[#F8FAFC] border-[var(--vs-border)] text-[#85858b]"
                 }`}
               >
                 {st}
@@ -1560,9 +1560,9 @@ function Ch11InfoLab({
       )}
 
       {tab === "phone" && (
-        <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-2.5">
+        <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-2.5">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-[#ededed] font-medium">
+            <div className="flex items-center gap-2 text-slate-900 font-medium">
               <Phone className="w-4 h-4 text-[#06b6d4]" strokeWidth={1.5} />
               <span>দুটি কাগজের কাপ ও ৫ মিটার সুতা</span>
             </div>
@@ -1572,16 +1572,16 @@ function Ch11InfoLab({
                 setTautString((p) => !p);
                 playChime(tautString ? "click" : "correct");
               }}
-              className="h-7 px-2.5 rounded-lg bg-[#242428] border border-[#06b6d4] text-[#67e8f9] cursor-pointer"
+              className="h-7 px-2.5 rounded-lg bg-[var(--vs-tint)] border border-[#06b6d4] text-teal-800 cursor-pointer"
             >
               {tautString ? "সুতা ঢিলা করো" : "সুতা টানটান করো"}
             </button>
           </div>
-          <div className="bg-[#141415] border border-white/[0.06] rounded-lg p-3">
-            <div className="text-[#67e8f9] font-medium mb-1">
+          <div className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg p-3">
+            <div className="text-teal-800 font-medium mb-1">
               অবস্থা: {tautString ? "টানটান সুতা — কথা স্পষ্ট শোনা যাচ্ছে" : "ঢিলা সুতা — শব্দ স্পষ্ট পৌঁছায় না"}
             </div>
-            <p className="text-[#a1a1a6]">
+            <p className="text-slate-600">
               প্রাচীন মাধ্যম (ছবি আঁকা, কবুতর, ধোঁয়ার সংকেত, ঢোল) → আধুনিক মাধ্যম (চিঠি, টেলিফোন, মোবাইল, ই-মেইল, ইন্টারনেট)।
             </p>
           </div>
@@ -1589,22 +1589,22 @@ function Ch11InfoLab({
       )}
 
       {tab === "game" && (
-        <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-2">
-          <div className="flex items-center gap-2 text-[#67e8f9] font-medium">
+        <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-2">
+          <div className="flex items-center gap-2 text-teal-800 font-medium">
             <Radio className="w-4 h-4" strokeWidth={1.5} />
             <span>নোয়াদিয়া সরকারি প্রাথমিক বিদ্যালয় — বল সংগ্রহ খেলা</span>
           </div>
           <div className="grid grid-cols-2 gap-2 tabular-nums">
-            <div className="bg-[#141415] border border-white/[0.06] rounded-lg p-2.5">
+            <div className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg p-2.5">
               <div className="text-[#85858b]">ধাপ ১ হিসাব</div>
-              <div className="text-[#ededed] text-sm font-medium mt-0.5">১২ ÷ ৪ = ৩টি বল</div>
+              <div className="text-slate-900 text-sm font-medium mt-0.5">১২ ÷ ৪ = ৩টি বল</div>
             </div>
-            <div className="bg-[#141415] border border-white/[0.06] rounded-lg p-2.5">
+            <div className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg p-2.5">
               <div className="text-[#85858b]">ধাপ ২ হিসাব</div>
-              <div className="text-[#67e8f9] text-sm font-medium mt-0.5">৩ × ৩ + ২ = ১১টি বল</div>
+              <div className="text-teal-800 text-sm font-medium mt-0.5">৩ × ৩ + ২ = ১১টি বল</div>
             </div>
           </div>
-          <p className="text-[#a1a1a6]">
+          <p className="text-slate-600">
             তথ্যের সত্যতা যাচাই করতে এবং অভিভাবক ও শিক্ষকের নির্দেশনা মেনে ইন্টারনেট ব্যবহার করতে হয়।
           </p>
         </div>
@@ -1663,17 +1663,17 @@ export default function Class3Science2026VisualStage({
   return (
     <div
       key={resetKey}
-      className={`w-full bg-[#141415] border border-white/[0.08] rounded-2xl p-4 flex flex-col justify-between gap-3 ${
+      className={`w-full vs-storybook-canvas border border-[var(--vs-border)] rounded-2xl p-4 flex flex-col justify-between gap-3 ${
         isFullTheater ? "min-h-[380px]" : "min-h-[340px]"
       }`}
     >
-      <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-white/[0.08]">
+      <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[var(--vs-border)]">
         <div className="flex items-center gap-2 min-w-0">
-          <div className="w-7 h-7 rounded-lg bg-[#242428] border border-white/[0.08] flex items-center justify-center shrink-0">
+          <div className="w-7 h-7 rounded-lg bg-[var(--vs-tint)] border border-[var(--vs-border)] flex items-center justify-center shrink-0">
             <Sliders className="w-4 h-4 text-[#06b6d4]" strokeWidth={1.5} />
           </div>
           <div className="min-w-0">
-            <div className="text-xs font-medium text-[#ededed] truncate">
+            <div className="text-xs font-medium text-slate-900 truncate">
               {deck.lesson} — বিজ্ঞান অনুসন্ধান ল্যাব
             </div>
             <div className="text-[11px] text-[#85858b] tabular-nums">
@@ -1689,7 +1689,7 @@ export default function Class3Science2026VisualStage({
             playChime("click");
           }}
           title="রিসেট করো"
-          className="h-7 px-2.5 rounded-lg bg-[#1b1b1d] border border-white/[0.08] text-[11px] text-[#a1a1a6] hover:text-[#ededed] hover:bg-[#242428] flex items-center gap-1 transition-colors cursor-pointer shrink-0"
+          className="h-7 px-2.5 rounded-lg bg-white/95 shadow-2xs border border-[var(--vs-border)] text-[11px] text-slate-600 hover:text-slate-900 hover:bg-[var(--vs-tint)] flex items-center gap-1 transition-colors cursor-pointer shrink-0"
         >
           <RotateCcw className="w-3.5 h-3.5" strokeWidth={1.5} />
           <span>রিসেট</span>
@@ -1698,9 +1698,9 @@ export default function Class3Science2026VisualStage({
 
       {renderChapterLab()}
 
-      <div className="pt-2 border-t border-white/[0.06] flex items-center justify-between text-[11px] text-[#85858b]">
+      <div className="pt-2 border-t border-[var(--vs-border)] flex items-center justify-between text-[11px] text-[#85858b]">
         <span>NCTB ২০২৬ প্রাথমিক বিজ্ঞান স্টুডিও</span>
-        <span className="flex items-center gap-1 text-[#67e8f9]">
+        <span className="flex items-center gap-1 text-teal-800">
           <Gauge className="w-3.5 h-3.5 text-[#06b6d4]" strokeWidth={1.5} />
           রেজা ও হিয়া অনুসন্ধান বেঞ্চ
         </span>

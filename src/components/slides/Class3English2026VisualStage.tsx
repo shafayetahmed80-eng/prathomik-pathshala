@@ -112,7 +112,7 @@ function PhonicsContrastLab({
   return (
     <div className="flex-1 flex flex-col justify-between gap-2.5 text-xs">
       {/* Contrast Mode Toggle */}
-      <div className="grid grid-cols-3 gap-1.5 bg-[#1b1b1d] border border-white/[0.06] rounded-xl p-1">
+      <div className="grid grid-cols-3 gap-1.5 bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-1">
         {(
           [
             { id: "both", label: "Side-by-Side Pairs" },
@@ -129,8 +129,8 @@ function PhonicsContrastLab({
             }}
             className={`h-7 rounded-lg text-[11px] font-medium transition-colors cursor-pointer ${
               activeSide === m.id
-                ? "bg-[#242428] border border-[#38bdf8] text-[#7dd3fc]"
-                : "border border-transparent text-[#a1a1a6] hover:text-[#ededed]"
+                ? "bg-[var(--vs-tint)] border border-[#38bdf8] text-[#7dd3fc]"
+                : "border border-transparent text-slate-600 hover:text-slate-900"
             }`}
           >
             {m.label}
@@ -159,11 +159,11 @@ function PhonicsContrastLab({
               }}
               className={`p-2 rounded-xl border text-left transition-colors cursor-pointer ${
                 isSel
-                  ? "bg-[#242428] border-[#38bdf8]"
-                  : "bg-[#1b1b1d] border-white/[0.08] hover:border-white/[0.16]"
+                  ? "bg-[var(--vs-tint)] border-[#38bdf8]"
+                  : "bg-white/95 shadow-2xs border-[var(--vs-border)] hover:border-slate-200"
               }`}
             >
-              <div className="flex items-center justify-between gap-1 text-xs font-medium text-[#ededed]">
+              <div className="flex items-center justify-between gap-1 text-xs font-medium text-slate-900">
                 {activeSide !== "right" && <span>{row.shortWord}</span>}
                 {activeSide === "both" && (
                   <span className="text-[#85858b] text-[10px]">vs</span>
@@ -183,15 +183,15 @@ function PhonicsContrastLab({
       </div>
 
       {/* Spotlight Pair & Pronunciation */}
-      <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-2">
+      <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-2">
         <div className="grid grid-cols-2 gap-2">
           <button
             type="button"
             onClick={() => handleSpeak(activeRow.shortWord)}
-            className="p-2 rounded-lg bg-[#141415] border border-white/[0.06] hover:border-[#38bdf8]/60 text-left flex items-center justify-between transition-colors cursor-pointer"
+            className="p-2 rounded-lg bg-[#F8FAFC] border border-[var(--vs-border)] hover:border-[#38bdf8]/60 text-left flex items-center justify-between transition-colors cursor-pointer"
           >
             <div>
-              <div className="text-sm font-medium text-[#ededed]">
+              <div className="text-sm font-medium text-slate-900">
                 {activeRow.shortWord}
               </div>
               <div className="text-[11px] text-[#85858b]">
@@ -204,7 +204,7 @@ function PhonicsContrastLab({
           <button
             type="button"
             onClick={() => handleSpeak(activeRow.longWord)}
-            className="p-2 rounded-lg bg-[#141415] border border-white/[0.06] hover:border-[#38bdf8]/60 text-left flex items-center justify-between transition-colors cursor-pointer"
+            className="p-2 rounded-lg bg-[#F8FAFC] border border-[var(--vs-border)] hover:border-[#38bdf8]/60 text-left flex items-center justify-between transition-colors cursor-pointer"
           >
             <div>
               <div className="text-sm font-medium text-[#7dd3fc]">
@@ -218,12 +218,12 @@ function PhonicsContrastLab({
           </button>
         </div>
 
-        <div className="bg-[#141415] border border-white/[0.06] rounded-lg px-2.5 py-1.5 flex items-center justify-between gap-2 text-[11px] text-[#a1a1a6]">
+        <div className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg px-2.5 py-1.5 flex items-center justify-between gap-2 text-[11px] text-slate-600">
           <span className="truncate">{cfg.tip}</span>
           <button
             type="button"
             onClick={() => handleSpeak(cfg.extraSentence)}
-            className="shrink-0 text-[#7dd3fc] hover:text-[#ededed] flex items-center gap-1 cursor-pointer"
+            className="shrink-0 text-[#7dd3fc] hover:text-slate-900 flex items-center gap-1 cursor-pointer"
           >
             <Volume2 className="w-3.5 h-3.5" strokeWidth={1.5} />
             <span>Sentence</span>
@@ -302,7 +302,7 @@ function NumbersStudioLab({
     <div className="flex-1 flex flex-col justify-between gap-2.5 text-xs">
       {/* Top Filter Row */}
       <div className="flex flex-wrap items-center justify-between gap-1.5">
-        <div className="flex items-center gap-1 bg-[#1b1b1d] border border-white/[0.06] rounded-lg p-0.5">
+        <div className="flex items-center gap-1 bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-lg p-0.5">
           {(["all", "even", "odd"] as const).map((p) => (
             <button
               key={p}
@@ -314,8 +314,8 @@ function NumbersStudioLab({
               }}
               className={`h-6 px-2 rounded-md text-[11px] font-medium transition-colors cursor-pointer ${
                 !showTeenTy && parityFilter === p
-                  ? "bg-[#242428] border border-[#38bdf8] text-[#7dd3fc]"
-                  : "border border-transparent text-[#a1a1a6]"
+                  ? "bg-[var(--vs-tint)] border border-[#38bdf8] text-[#7dd3fc]"
+                  : "border border-transparent text-slate-600"
               }`}
             >
               {p === "all" ? `All (${range.min}-${range.max})` : p === "even" ? "Even (জোড়)" : "Odd (বিজোড়)"}
@@ -332,8 +332,8 @@ function NumbersStudioLab({
             }}
             className={`h-7 px-2.5 rounded-lg border text-[11px] font-medium transition-colors cursor-pointer ${
               showTeenTy
-                ? "bg-[#242428] border-[#38bdf8] text-[#7dd3fc]"
-                : "bg-[#1b1b1d] border-white/[0.08] text-[#a1a1a6]"
+                ? "bg-[var(--vs-tint)] border-[#38bdf8] text-[#7dd3fc]"
+                : "bg-white/95 shadow-2xs border-[var(--vs-border)] text-slate-600"
             }`}
           >
             -teen vs -ty Explorer
@@ -351,9 +351,9 @@ function NumbersStudioLab({
                 playChime("click");
                 handleSpeak(`${pair.teen}, ${pair.teenWord}. ${pair.ty}, ${pair.tyWord.replace(" (no u)", "")}`);
               }}
-              className="p-2 rounded-xl bg-[#1b1b1d] border border-white/[0.08] hover:border-[#38bdf8] text-left transition-colors cursor-pointer"
+              className="p-2 rounded-xl bg-white/95 shadow-2xs border border-[var(--vs-border)] hover:border-[#38bdf8] text-left transition-colors cursor-pointer"
             >
-              <div className="text-xs font-medium text-[#ededed] tabular-nums">
+              <div className="text-xs font-medium text-slate-900 tabular-nums">
                 {pair.teen} / <span className="text-[#7dd3fc]">{pair.ty}</span>
               </div>
               <div className="text-[10px] text-[#85858b] mt-0.5 truncate">
@@ -377,8 +377,8 @@ function NumbersStudioLab({
                 }}
                 className={`h-9 rounded-xl border font-medium tabular-nums transition-colors cursor-pointer ${
                   selectedNum === n
-                    ? "bg-[#242428] border-[#38bdf8] text-[#7dd3fc]"
-                    : "bg-[#1b1b1d] border-white/[0.08] text-[#ededed] hover:border-white/[0.2]"
+                    ? "bg-[var(--vs-tint)] border-[#38bdf8] text-[#7dd3fc]"
+                    : "bg-white/95 shadow-2xs border-[var(--vs-border)] text-slate-900 hover:border-white/[0.2]"
                 }`}
               >
                 {n}
@@ -387,11 +387,11 @@ function NumbersStudioLab({
           </div>
 
           {/* Place-Value & Neighbor Card */}
-          <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-2">
+          <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-2">
             <div className="flex items-center justify-between gap-2">
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="text-lg font-semibold text-[#ededed] tabular-nums">
+                  <span className="text-lg font-semibold text-slate-900 tabular-nums">
                     {selectedNum}
                   </span>
                   <span className="text-xs font-medium text-[#7dd3fc]">
@@ -413,7 +413,7 @@ function NumbersStudioLab({
                     playChime("click");
                     handleSpeak(`${prev}. ${numberToEnglishWord(prev)}`);
                   }}
-                  className="h-7 px-2 rounded-lg bg-[#141415] border border-white/[0.08] text-[11px] text-[#a1a1a6] hover:text-[#ededed] tabular-nums cursor-pointer"
+                  className="h-7 px-2 rounded-lg bg-[#F8FAFC] border border-[var(--vs-border)] text-[11px] text-slate-600 hover:text-slate-900 tabular-nums cursor-pointer"
                 >
                   Prev ({selectedNum - 1})
                 </button>
@@ -425,14 +425,14 @@ function NumbersStudioLab({
                     playChime("click");
                     handleSpeak(`${next}. ${numberToEnglishWord(next)}`);
                   }}
-                  className="h-7 px-2 rounded-lg bg-[#141415] border border-white/[0.08] text-[11px] text-[#a1a1a6] hover:text-[#ededed] tabular-nums cursor-pointer"
+                  className="h-7 px-2 rounded-lg bg-[#F8FAFC] border border-[var(--vs-border)] text-[11px] text-slate-600 hover:text-slate-900 tabular-nums cursor-pointer"
                 >
                   Next ({Math.min(100, selectedNum + 1)})
                 </button>
               </div>
             </div>
 
-            <div className="bg-[#141415] border border-white/[0.06] rounded-lg px-2.5 py-1.5 text-[11px] text-[#a1a1a6]">
+            <div className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg px-2.5 py-1.5 text-[11px] text-slate-600">
               {range.note}
             </div>
           </div>
@@ -481,15 +481,15 @@ function RainbowLab({
             }}
             className={`p-1.5 rounded-xl border flex flex-col items-center gap-1 transition-colors cursor-pointer ${
               selectedIdx === idx
-                ? "bg-[#242428] border-[#38bdf8]"
-                : "bg-[#1b1b1d] border-white/[0.08] hover:border-white/[0.2]"
+                ? "bg-[var(--vs-tint)] border-[#38bdf8]"
+                : "bg-white/95 shadow-2xs border-[var(--vs-border)] hover:border-white/[0.2]"
             }`}
           >
             <span
               className="w-5 h-5 rounded-full border border-white/20"
               style={{ backgroundColor: c.hex }}
             />
-            <span className="text-[10px] font-medium text-[#ededed] truncate max-w-full">
+            <span className="text-[10px] font-medium text-slate-900 truncate max-w-full">
               {c.name}
             </span>
           </button>
@@ -497,31 +497,31 @@ function RainbowLab({
       </div>
 
       {/* Selected Colour Inspector */}
-      <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-2">
+      <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-2">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <span
               className="w-4 h-4 rounded-md shrink-0"
               style={{ backgroundColor: active.hex }}
             />
-            <span className="text-sm font-medium text-[#ededed]">
+            <span className="text-sm font-medium text-slate-900">
               {active.name} ({active.bn})
             </span>
           </div>
           <button
             type="button"
             onClick={() => handleSpeak("Red and yellow and indigo and green, violet and orange and blue. I can sing a rainbow.")}
-            className="h-7 px-2.5 rounded-lg bg-[#242428] border border-white/[0.08] text-[11px] text-[#7dd3fc] flex items-center gap-1 cursor-pointer"
+            className="h-7 px-2.5 rounded-lg bg-[var(--vs-tint)] border border-[var(--vs-border)] text-[11px] text-[#7dd3fc] flex items-center gap-1 cursor-pointer"
           >
             <Palette className="w-3.5 h-3.5" strokeWidth={1.5} />
             <span>Sing Verse</span>
           </button>
         </div>
-        <p className="text-[11px] text-[#a1a1a6]">{active.line}</p>
+        <p className="text-[11px] text-slate-600">{active.line}</p>
 
         {/* Modal 'Can' Builder */}
-        <div className="bg-[#141415] border border-white/[0.06] rounded-lg p-2 flex flex-wrap items-center justify-between gap-2">
-          <span className="text-[11px] text-[#ededed]">
+        <div className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg p-2 flex flex-wrap items-center justify-between gap-2">
+          <span className="text-[11px] text-slate-900">
             Ability (&apos;Can&apos;):{" "}
             <strong className="text-[#7dd3fc]">I can {canVerb}.</strong>
           </span>
@@ -537,8 +537,8 @@ function RainbowLab({
                 }}
                 className={`h-6 px-2 rounded border text-[10px] cursor-pointer ${
                   canVerb === v
-                    ? "bg-[#242428] border-[#38bdf8] text-[#7dd3fc]"
-                    : "bg-[#1b1b1d] border-white/[0.08] text-[#a1a1a6]"
+                    ? "bg-[var(--vs-tint)] border-[#38bdf8] text-[#7dd3fc]"
+                    : "bg-white/95 shadow-2xs border-[var(--vs-border)] text-slate-600"
                 }`}
               >
                 {v.split(" ")[0]}
@@ -573,7 +573,7 @@ function HandwashingLab({
 
   return (
     <div className="flex-1 flex flex-col justify-between gap-2.5 text-xs">
-      <div className="grid grid-cols-2 gap-1.5 bg-[#1b1b1d] border border-white/[0.06] rounded-xl p-1">
+      <div className="grid grid-cols-2 gap-1.5 bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-1">
         <button
           type="button"
           onClick={() => {
@@ -582,8 +582,8 @@ function HandwashingLab({
           }}
           className={`h-8 rounded-lg text-[11px] font-medium transition-colors cursor-pointer ${
             filter === "before_after"
-              ? "bg-[#242428] border border-[#38bdf8] text-[#7dd3fc]"
-              : "border border-transparent text-[#a1a1a6]"
+              ? "bg-[var(--vs-tint)] border border-[#38bdf8] text-[#7dd3fc]"
+              : "border border-transparent text-slate-600"
           }`}
         >
           Before &amp; After (আগে ও পরে)
@@ -596,8 +596,8 @@ function HandwashingLab({
           }}
           className={`h-8 rounded-lg text-[11px] font-medium transition-colors cursor-pointer ${
             filter === "after_only"
-              ? "bg-[#242428] border border-[#38bdf8] text-[#7dd3fc]"
-              : "border border-transparent text-[#a1a1a6]"
+              ? "bg-[var(--vs-tint)] border border-[#38bdf8] text-[#7dd3fc]"
+              : "border border-transparent text-slate-600"
           }`}
         >
           After Activity (কাজের পরে)
@@ -615,10 +615,10 @@ function HandwashingLab({
                 playChime("correct");
                 handleSpeak(s.rule);
               }}
-              className="w-full p-2.5 rounded-xl bg-[#1b1b1d] border border-white/[0.08] hover:border-[#38bdf8] text-left flex items-center justify-between gap-2 transition-colors cursor-pointer"
+              className="w-full p-2.5 rounded-xl bg-white/95 shadow-2xs border border-[var(--vs-border)] hover:border-[#38bdf8] text-left flex items-center justify-between gap-2 transition-colors cursor-pointer"
             >
               <div>
-                <div className="text-xs font-medium text-[#ededed]">{s.label}</div>
+                <div className="text-xs font-medium text-slate-900">{s.label}</div>
                 <div className="text-[11px] text-[#85858b] mt-0.5">{s.rule}</div>
               </div>
               <Droplets className="w-4 h-4 text-[#7dd3fc] shrink-0" strokeWidth={1.5} />
@@ -700,7 +700,7 @@ function GeneralEnglishTopicLab({
 
   return (
     <div className="flex-1 flex flex-col justify-between gap-2.5 text-xs">
-      <div className="flex items-center justify-between text-[11px] text-[#a1a1a6]">
+      <div className="flex items-center justify-between text-[11px] text-slate-600">
         <span>Tap any card to hear authentic textbook sentences</span>
         <span className="tabular-nums text-[#85858b]">
           Explored {checked.length} / {cards.length}
@@ -720,8 +720,8 @@ function GeneralEnglishTopicLab({
             }}
             className={`p-2 rounded-xl border text-left transition-colors cursor-pointer ${
               i === idx
-                ? "bg-[#242428] border-[#38bdf8]"
-                : "bg-[#1b1b1d] border-white/[0.08] hover:border-white/[0.2]"
+                ? "bg-[var(--vs-tint)] border-[#38bdf8]"
+                : "bg-white/95 shadow-2xs border-[var(--vs-border)] hover:border-white/[0.2]"
             }`}
           >
             <div className="flex items-center justify-between gap-1">
@@ -730,33 +730,33 @@ function GeneralEnglishTopicLab({
                 <CheckCircle2 className="w-3.5 h-3.5 text-[#38bdf8]" strokeWidth={1.5} />
               )}
             </div>
-            <div className="text-xs font-medium text-[#ededed] truncate mt-0.5">
+            <div className="text-xs font-medium text-slate-900 truncate mt-0.5">
               {c.title}
             </div>
           </button>
         ))}
       </div>
 
-      <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-1.5">
+      <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-1.5">
         <div className="flex items-start justify-between gap-2">
           <div>
             <div className="text-[11px] font-medium text-[#7dd3fc]">
               {current.badge} • {current.title}
             </div>
-            <p className="text-sm font-medium text-[#ededed] mt-1 leading-relaxed">
+            <p className="text-sm font-medium text-slate-900 mt-1 leading-relaxed">
               {current.english}
             </p>
           </div>
           <button
             type="button"
             onClick={() => handleSpeak(current.english)}
-            className="h-7 px-2.5 rounded-lg bg-[#242428] border border-white/[0.08] text-[11px] text-[#7dd3fc] flex items-center gap-1 cursor-pointer shrink-0"
+            className="h-7 px-2.5 rounded-lg bg-[var(--vs-tint)] border border-[var(--vs-border)] text-[11px] text-[#7dd3fc] flex items-center gap-1 cursor-pointer shrink-0"
           >
             <Volume2 className="w-3.5 h-3.5" strokeWidth={1.5} />
             <span>Speak</span>
           </button>
         </div>
-        <div className="bg-[#141415] border border-white/[0.06] rounded-lg px-2.5 py-1.5 text-[11px] text-[#a1a1a6]">
+        <div className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg px-2.5 py-1.5 text-[11px] text-slate-600">
           {current.banglaNote}
         </div>
       </div>
@@ -840,18 +840,18 @@ export default function Class3English2026VisualStage({
   return (
     <div
       key={`${deckId}-${resetKey}`}
-      className={`w-full bg-[#141415] border border-white/[0.08] rounded-2xl p-4 flex flex-col justify-between gap-3 ${
+      className={`w-full vs-storybook-canvas border border-[var(--vs-border)] rounded-2xl p-4 flex flex-col justify-between gap-3 ${
         isFullTheater ? "min-h-[385px]" : "min-h-[345px]"
       }`}
     >
       {/* Top Bar */}
-      <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-white/[0.08]">
+      <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[var(--vs-border)]">
         <div className="flex items-center gap-2 min-w-0">
-          <div className="w-7 h-7 rounded-lg bg-[#242428] border border-white/[0.08] flex items-center justify-center shrink-0">
+          <div className="w-7 h-7 rounded-lg bg-[var(--vs-tint)] border border-[var(--vs-border)] flex items-center justify-center shrink-0">
             <HeaderIcon className="w-4 h-4 text-[#38bdf8]" strokeWidth={1.5} />
           </div>
           <div className="min-w-0">
-            <div className="text-xs font-medium text-[#ededed] truncate">
+            <div className="text-xs font-medium text-slate-900 truncate">
               {deck.lesson} — English Studio
             </div>
             <div className="text-[11px] text-[#85858b] tabular-nums">
@@ -869,7 +869,7 @@ export default function Class3English2026VisualStage({
               handleSpeak(`${deck.lesson}. ${deck.topic}`);
             }}
             title="Listen to lesson summary"
-            className="h-7 px-2.5 rounded-lg bg-[#1b1b1d] border border-white/[0.08] text-[11px] text-[#ededed] hover:bg-[#242428] flex items-center gap-1 transition-colors cursor-pointer"
+            className="h-7 px-2.5 rounded-lg bg-white/95 shadow-2xs border border-[var(--vs-border)] text-[11px] text-slate-900 hover:bg-[var(--vs-tint)] flex items-center gap-1 transition-colors cursor-pointer"
           >
             <Volume2 className="w-3.5 h-3.5 text-[#7dd3fc]" strokeWidth={1.5} />
             <span className="hidden sm:inline">Listen</span>
@@ -884,7 +884,7 @@ export default function Class3English2026VisualStage({
               playChime("click");
             }}
             title="Reset studio"
-            className="h-7 px-2 rounded-lg bg-[#1b1b1d] border border-white/[0.08] text-[11px] text-[#a1a1a6] hover:text-[#ededed] hover:bg-[#242428] flex items-center gap-1 transition-colors cursor-pointer"
+            className="h-7 px-2 rounded-lg bg-white/95 shadow-2xs border border-[var(--vs-border)] text-[11px] text-slate-600 hover:text-slate-900 hover:bg-[var(--vs-tint)] flex items-center gap-1 transition-colors cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" strokeWidth={1.5} />
           </button>
@@ -892,7 +892,7 @@ export default function Class3English2026VisualStage({
       </div>
 
       {/* Mode Bar */}
-      <div className="grid grid-cols-3 gap-1.5 bg-[#1b1b1d] border border-white/[0.06] rounded-xl p-1">
+      <div className="grid grid-cols-3 gap-1.5 bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-1">
         <button
           type="button"
           onClick={() => {
@@ -901,8 +901,8 @@ export default function Class3English2026VisualStage({
           }}
           className={`h-8 rounded-lg px-2 text-xs font-medium flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
             view === "lab"
-              ? "bg-[#242428] border border-[#38bdf8] text-[#7dd3fc]"
-              : "border border-transparent text-[#a1a1a6] hover:text-[#ededed]"
+              ? "bg-[var(--vs-tint)] border border-[#38bdf8] text-[#7dd3fc]"
+              : "border border-transparent text-slate-600 hover:text-slate-900"
           }`}
         >
           <Layers className="w-3.5 h-3.5 shrink-0" strokeWidth={1.5} />
@@ -917,8 +917,8 @@ export default function Class3English2026VisualStage({
           }}
           className={`h-8 rounded-lg px-2 text-xs font-medium flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
             view === "vocab"
-              ? "bg-[#242428] border border-[#38bdf8] text-[#7dd3fc]"
-              : "border border-transparent text-[#a1a1a6] hover:text-[#ededed]"
+              ? "bg-[var(--vs-tint)] border border-[#38bdf8] text-[#7dd3fc]"
+              : "border border-transparent text-slate-600 hover:text-slate-900"
           }`}
         >
           <BookOpen className="w-3.5 h-3.5 shrink-0" strokeWidth={1.5} />
@@ -933,8 +933,8 @@ export default function Class3English2026VisualStage({
           }}
           className={`h-8 rounded-lg px-2 text-xs font-medium flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
             view === "dialogue"
-              ? "bg-[#242428] border border-[#38bdf8] text-[#7dd3fc]"
-              : "border border-transparent text-[#a1a1a6] hover:text-[#ededed]"
+              ? "bg-[var(--vs-tint)] border border-[#38bdf8] text-[#7dd3fc]"
+              : "border border-transparent text-slate-600 hover:text-slate-900"
           }`}
         >
           <MessageSquare className="w-3.5 h-3.5 shrink-0" strokeWidth={1.5} />
@@ -960,14 +960,14 @@ export default function Class3English2026VisualStage({
                   }}
                   className={`p-2 rounded-xl border text-left transition-colors cursor-pointer min-w-0 ${
                     i === vocabIdx % vocabList.length
-                      ? "bg-[#242428] border-[#38bdf8] text-[#7dd3fc]"
-                      : "bg-[#1b1b1d] border-white/[0.08] text-[#a1a1a6] hover:text-[#ededed]"
+                      ? "bg-[var(--vs-tint)] border-[#38bdf8] text-[#7dd3fc]"
+                      : "bg-white/95 shadow-2xs border-[var(--vs-border)] text-slate-600 hover:text-slate-900"
                   }`}
                 >
                   <div className="text-[10px] text-[#85858b] truncate">
                     {w.phonetic || w.partOfSpeech}
                   </div>
-                  <div className="text-xs font-medium text-[#ededed] truncate mt-0.5">
+                  <div className="text-xs font-medium text-slate-900 truncate mt-0.5">
                     {w.word}
                   </div>
                 </button>
@@ -976,10 +976,10 @@ export default function Class3English2026VisualStage({
           )}
 
           {activeWord && (
-            <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-2">
+            <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-2">
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
-                  <div className="text-sm font-medium text-[#ededed]">
+                  <div className="text-sm font-medium text-slate-900">
                     {activeWord.word}
                   </div>
                   <div className="text-[11px] text-[#7dd3fc] mt-0.5">
@@ -991,14 +991,14 @@ export default function Class3English2026VisualStage({
                   onClick={() =>
                     handleSpeak(`${activeWord.word}. ${activeWord.example}`)
                   }
-                  className="h-7 px-2.5 rounded-lg bg-[#242428] border border-white/[0.08] text-[11px] text-[#ededed] hover:border-white/[0.2] flex items-center gap-1 cursor-pointer shrink-0"
+                  className="h-7 px-2.5 rounded-lg bg-[var(--vs-tint)] border border-[var(--vs-border)] text-[11px] text-slate-900 hover:border-white/[0.2] flex items-center gap-1 cursor-pointer shrink-0"
                 >
                   <Volume2 className="w-3.5 h-3.5" strokeWidth={1.5} />
                   <span>Speak</span>
                 </button>
               </div>
-              <p className="text-xs text-[#ededed]">{activeWord.meaning}</p>
-              <div className="bg-[#141415] border border-white/[0.06] rounded-lg px-2.5 py-2 text-[11px] text-[#a1a1a6]">
+              <p className="text-xs text-slate-900">{activeWord.meaning}</p>
+              <div className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg px-2.5 py-2 text-[11px] text-slate-600">
                 Example: {activeWord.example}
               </div>
             </div>
@@ -1012,7 +1012,7 @@ export default function Class3English2026VisualStage({
             {dialogueList.map((line, i) => (
               <div
                 key={`${line.speaker}-${i}`}
-                className="p-2.5 rounded-xl bg-[#1b1b1d] border border-white/[0.08] flex items-start justify-between gap-2"
+                className="p-2.5 rounded-xl bg-white/95 shadow-2xs border border-[var(--vs-border)] flex items-start justify-between gap-2"
               >
                 <div className="flex items-start gap-2.5 min-w-0">
                   <div className="w-6 h-6 rounded-lg bg-[#38bdf8]/15 text-[#7dd3fc] flex items-center justify-center text-[11px] font-medium shrink-0">
@@ -1022,7 +1022,7 @@ export default function Class3English2026VisualStage({
                     <span className="text-[11px] font-medium block text-[#7dd3fc]">
                       {line.speaker}
                     </span>
-                    <p className="text-xs text-[#ededed] leading-relaxed mt-0.5">
+                    <p className="text-xs text-slate-900 leading-relaxed mt-0.5">
                       {line.text}
                     </p>
                   </div>
@@ -1031,7 +1031,7 @@ export default function Class3English2026VisualStage({
                   type="button"
                   onClick={() => handleSpeak(line.text)}
                   title="Listen"
-                  className="h-7 w-7 rounded-lg bg-[#242428] border border-white/[0.08] text-[#ededed] hover:border-white/[0.2] flex items-center justify-center shrink-0 cursor-pointer"
+                  className="h-7 w-7 rounded-lg bg-[var(--vs-tint)] border border-[var(--vs-border)] text-slate-900 hover:border-white/[0.2] flex items-center justify-center shrink-0 cursor-pointer"
                 >
                   <Volume2 className="w-3.5 h-3.5" strokeWidth={1.5} />
                 </button>
@@ -1039,7 +1039,7 @@ export default function Class3English2026VisualStage({
             ))}
           </div>
 
-          <div className="p-2.5 rounded-xl bg-[#1b1b1d] border border-white/[0.06] text-[11px] text-[#a1a1a6] flex items-start gap-1.5">
+          <div className="p-2.5 rounded-xl bg-white/95 shadow-2xs border border-[var(--vs-border)] text-[11px] text-slate-600 flex items-start gap-1.5">
             <Sparkles className="w-3.5 h-3.5 text-[#38bdf8] shrink-0 mt-0.5" strokeWidth={1.5} />
             <span>{deck.slides[0]?.teacherNotes || deck.topic}</span>
           </div>
@@ -1047,7 +1047,7 @@ export default function Class3English2026VisualStage({
       )}
 
       {/* Footer */}
-      <div className="pt-2 border-t border-white/[0.06] flex items-center justify-between gap-2 text-[11px] text-[#85858b]">
+      <div className="pt-2 border-t border-[var(--vs-border)] flex items-center justify-between gap-2 text-[11px] text-[#85858b]">
         <span className="truncate">{deck.unit}</span>
         <span className="flex items-center gap-1 text-[#7dd3fc] shrink-0">
           <BookOpen className="w-3.5 h-3.5" strokeWidth={1.5} />

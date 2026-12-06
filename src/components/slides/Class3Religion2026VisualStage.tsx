@@ -988,7 +988,7 @@ function getSubjectStyle(subject: string): SubjectAccentStyle {
       badgeBg: "bg-[#eab308]/15",
       badgeText: "text-[#facc15]",
       activeBorder: "border-[#eab308]",
-      activeText: "text-[#fde047]",
+      activeText: "text-amber-700",
       labelText: "text-[#facc15]",
       pillBg: "bg-[#ca8a04]",
     };
@@ -1079,21 +1079,21 @@ export default function Class3Religion2026VisualStage({
   return (
     <div
       key={`${deckId}-${resetKey}`}
-      className={`w-full bg-[#141415] border border-white/[0.08] rounded-2xl p-4 flex flex-col justify-between gap-3 ${
+      className={`w-full vs-storybook-canvas border border-[var(--vs-border)] rounded-2xl p-4 flex flex-col justify-between gap-3 ${
         isFullTheater ? "min-h-[385px]" : "min-h-[345px]"
       }`}
     >
       {/* Top Bar */}
-      <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-white/[0.08]">
+      <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[var(--vs-border)]">
         <div className="flex items-center gap-2 min-w-0">
-          <div className="w-7 h-7 rounded-lg bg-[#242428] border border-white/[0.08] flex items-center justify-center shrink-0">
+          <div className="w-7 h-7 rounded-lg bg-[var(--vs-tint)] border border-[var(--vs-border)] flex items-center justify-center shrink-0">
             <SubjectGlyph
               subject={deck.subject}
               className={`w-4 h-4 ${accent.labelText}`}
             />
           </div>
           <div className="min-w-0">
-            <div className="text-xs font-medium text-[#ededed] truncate">
+            <div className="text-xs font-medium text-slate-900 truncate">
               {deck.lesson} — নৈতিক শিক্ষা স্টুডিও
             </div>
             <div className="text-[11px] text-[#85858b] tabular-nums">
@@ -1112,9 +1112,9 @@ export default function Class3Religion2026VisualStage({
               handleSpeak(`${deck.subject}। ${deck.lesson}। ${deck.topic}`);
             }}
             title="পাঠের সারসংক্ষেপ শোনো"
-            className="h-7 px-2.5 rounded-lg bg-[#1b1b1d] border border-white/[0.08] text-[11px] text-[#ededed] hover:bg-[#242428] flex items-center gap-1 transition-colors cursor-pointer"
+            className="h-7 px-2.5 rounded-lg bg-white/95 shadow-2xs border border-[var(--vs-border)] text-[11px] text-slate-900 hover:bg-[var(--vs-tint)] flex items-center gap-1 transition-colors cursor-pointer"
           >
-            <Volume2 className="w-3.5 h-3.5 text-[#a1a1a6]" strokeWidth={1.5} />
+            <Volume2 className="w-3.5 h-3.5 text-slate-600" strokeWidth={1.5} />
             <span className="hidden sm:inline">শোনো</span>
           </button>
 
@@ -1129,7 +1129,7 @@ export default function Class3Religion2026VisualStage({
               playChime("click");
             }}
             title="রিসেট করো"
-            className="h-7 px-2 rounded-lg bg-[#1b1b1d] border border-white/[0.08] text-[11px] text-[#a1a1a6] hover:text-[#ededed] hover:bg-[#242428] flex items-center gap-1 transition-colors cursor-pointer"
+            className="h-7 px-2 rounded-lg bg-white/95 shadow-2xs border border-[var(--vs-border)] text-[11px] text-slate-600 hover:text-slate-900 hover:bg-[var(--vs-tint)] flex items-center gap-1 transition-colors cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" strokeWidth={1.5} />
           </button>
@@ -1137,7 +1137,7 @@ export default function Class3Religion2026VisualStage({
       </div>
 
       {/* Mode Switcher */}
-      <div className="grid grid-cols-3 gap-1.5 bg-[#1b1b1d] border border-white/[0.06] rounded-xl p-1">
+      <div className="grid grid-cols-3 gap-1.5 bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-1">
         <button
           type="button"
           onClick={() => {
@@ -1146,8 +1146,8 @@ export default function Class3Religion2026VisualStage({
           }}
           className={`h-8 rounded-lg px-2 text-xs font-medium flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
             activeTab === "studio"
-              ? `bg-[#242428] border ${accent.activeBorder} ${accent.activeText}`
-              : "border border-transparent text-[#a1a1a6] hover:text-[#ededed]"
+              ? `bg-[var(--vs-tint)] border ${accent.activeBorder} ${accent.activeText}`
+              : "border border-transparent text-slate-600 hover:text-slate-900"
           }`}
         >
           <Layers className="w-3.5 h-3.5 shrink-0" strokeWidth={1.5} />
@@ -1162,8 +1162,8 @@ export default function Class3Religion2026VisualStage({
           }}
           className={`h-8 rounded-lg px-2 text-xs font-medium flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
             activeTab === "vocab"
-              ? `bg-[#242428] border ${accent.activeBorder} ${accent.activeText}`
-              : "border border-transparent text-[#a1a1a6] hover:text-[#ededed]"
+              ? `bg-[var(--vs-tint)] border ${accent.activeBorder} ${accent.activeText}`
+              : "border border-transparent text-slate-600 hover:text-slate-900"
           }`}
         >
           <BookOpen className="w-3.5 h-3.5 shrink-0" strokeWidth={1.5} />
@@ -1178,8 +1178,8 @@ export default function Class3Religion2026VisualStage({
           }}
           className={`h-8 rounded-lg px-2 text-xs font-medium flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
             activeTab === "dialogue"
-              ? `bg-[#242428] border ${accent.activeBorder} ${accent.activeText}`
-              : "border border-transparent text-[#a1a1a6] hover:text-[#ededed]"
+              ? `bg-[var(--vs-tint)] border ${accent.activeBorder} ${accent.activeText}`
+              : "border border-transparent text-slate-600 hover:text-slate-900"
           }`}
         >
           <MessageSquare className="w-3.5 h-3.5 shrink-0" strokeWidth={1.5} />
@@ -1190,8 +1190,8 @@ export default function Class3Religion2026VisualStage({
       {/* STUDIO TAB */}
       {activeTab === "studio" && labConfig && activeLabItem && (
         <div className="flex-1 flex flex-col justify-between gap-2.5 text-xs">
-          <div className="flex items-center justify-between gap-2 text-[11px] text-[#a1a1a6]">
-            <span className="truncate font-medium text-[#ededed]">
+          <div className="flex items-center justify-between gap-2 text-[11px] text-slate-600">
+            <span className="truncate font-medium text-slate-900">
               {labConfig.heading}
             </span>
             <span className="tabular-nums shrink-0 text-[#85858b]">
@@ -1212,8 +1212,8 @@ export default function Class3Religion2026VisualStage({
                   onClick={() => handleSelectLabItem(idx)}
                   className={`p-2.5 rounded-xl border text-left transition-colors cursor-pointer ${
                     isSelected
-                      ? `bg-[#242428] ${accent.activeBorder}`
-                      : "bg-[#1b1b1d] border-white/[0.08] hover:border-white/[0.16]"
+                      ? `bg-[var(--vs-tint)] ${accent.activeBorder}`
+                      : "bg-white/95 shadow-2xs border-[var(--vs-border)] hover:border-slate-200"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-1.5">
@@ -1229,7 +1229,7 @@ export default function Class3Religion2026VisualStage({
                       />
                     )}
                   </div>
-                  <div className="text-xs font-medium text-[#ededed] mt-1.5 truncate">
+                  <div className="text-xs font-medium text-slate-900 mt-1.5 truncate">
                     {item.title}
                   </div>
                   <div className="text-[11px] text-[#85858b] mt-0.5 truncate">
@@ -1241,13 +1241,13 @@ export default function Class3Religion2026VisualStage({
           </div>
 
           {/* Active Topic Detail Card */}
-          <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-2">
+          <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-2">
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
                 <div className={`text-[11px] font-medium ${accent.labelText}`}>
                   {activeLabItem.badge} • {activeLabItem.subtitle}
                 </div>
-                <div className="text-sm font-medium text-[#ededed] mt-0.5">
+                <div className="text-sm font-medium text-slate-900 mt-0.5">
                   {activeLabItem.title}
                 </div>
               </div>
@@ -1258,7 +1258,7 @@ export default function Class3Religion2026VisualStage({
                     `${activeLabItem.title}। ${activeLabItem.detail}। ${activeLabItem.takeaway}`
                   )
                 }
-                className="h-7 px-2.5 rounded-lg bg-[#242428] border border-white/[0.08] text-[11px] text-[#ededed] hover:border-white/[0.2] flex items-center gap-1 transition-colors cursor-pointer shrink-0"
+                className="h-7 px-2.5 rounded-lg bg-[var(--vs-tint)] border border-[var(--vs-border)] text-[11px] text-slate-900 hover:border-white/[0.2] flex items-center gap-1 transition-colors cursor-pointer shrink-0"
               >
                 <Volume2 className="w-3.5 h-3.5" strokeWidth={1.5} />
                 <span>পড়ো</span>
@@ -1267,7 +1267,7 @@ export default function Class3Religion2026VisualStage({
             <p className="text-xs text-[#d4d4d8] leading-relaxed">
               {activeLabItem.detail}
             </p>
-            <div className="bg-[#141415] border border-white/[0.06] rounded-lg px-2.5 py-1.5 text-[11px] text-[#a1a1a6] flex items-start gap-1.5">
+            <div className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg px-2.5 py-1.5 text-[11px] text-slate-600 flex items-start gap-1.5">
               <Sparkles
                 className={`w-3.5 h-3.5 shrink-0 mt-0.5 ${accent.labelText}`}
                 strokeWidth={1.5}
@@ -1296,14 +1296,14 @@ export default function Class3Religion2026VisualStage({
                     }}
                     className={`p-2 rounded-xl border text-left transition-colors cursor-pointer min-w-0 ${
                       isSelected
-                        ? `bg-[#242428] ${accent.activeBorder} ${accent.activeText}`
-                        : "bg-[#1b1b1d] border-white/[0.08] text-[#a1a1a6] hover:text-[#ededed]"
+                        ? `bg-[var(--vs-tint)] ${accent.activeBorder} ${accent.activeText}`
+                        : "bg-white/95 shadow-2xs border-[var(--vs-border)] text-slate-600 hover:text-slate-900"
                     }`}
                   >
                     <div className="text-[10px] text-[#85858b] truncate">
                       {w.partOfSpeech}
                     </div>
-                    <div className="text-xs font-medium text-[#ededed] truncate mt-0.5">
+                    <div className="text-xs font-medium text-slate-900 truncate mt-0.5">
                       {w.word}
                     </div>
                   </button>
@@ -1313,10 +1313,10 @@ export default function Class3Religion2026VisualStage({
           )}
 
           {activeWord && (
-            <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-2">
+            <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-2">
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
-                  <div className="text-sm font-medium text-[#ededed]">
+                  <div className="text-sm font-medium text-slate-900">
                     {activeWord.word}
                   </div>
                   <div className={`text-[11px] mt-0.5 ${accent.labelText}`}>
@@ -1331,16 +1331,16 @@ export default function Class3Religion2026VisualStage({
                       `${activeWord.word}। ${activeWord.meaning}। ${activeWord.example}`
                     )
                   }
-                  className="h-7 px-2.5 rounded-lg bg-[#242428] border border-white/[0.08] text-[11px] text-[#ededed] hover:border-white/[0.2] flex items-center gap-1 transition-colors cursor-pointer shrink-0"
+                  className="h-7 px-2.5 rounded-lg bg-[var(--vs-tint)] border border-[var(--vs-border)] text-[11px] text-slate-900 hover:border-white/[0.2] flex items-center gap-1 transition-colors cursor-pointer shrink-0"
                 >
                   <Volume2 className="w-3.5 h-3.5" strokeWidth={1.5} />
                   <span>শোনো</span>
                 </button>
               </div>
-              <p className="text-xs text-[#ededed] leading-relaxed">
+              <p className="text-xs text-slate-900 leading-relaxed">
                 অর্থ: {activeWord.meaning}
               </p>
-              <div className="bg-[#141415] border border-white/[0.06] rounded-lg px-2.5 py-2 text-[11px] text-[#a1a1a6]">
+              <div className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg px-2.5 py-2 text-[11px] text-slate-600">
                 উদাহরণ: {activeWord.example}
               </div>
             </div>
@@ -1355,7 +1355,7 @@ export default function Class3Religion2026VisualStage({
             {dialogueList.map((line, i) => (
               <div
                 key={`${line.speaker}-${i}`}
-                className="p-2.5 rounded-xl bg-[#1b1b1d] border border-white/[0.08] flex items-start justify-between gap-2"
+                className="p-2.5 rounded-xl bg-white/95 shadow-2xs border border-[var(--vs-border)] flex items-start justify-between gap-2"
               >
                 <div className="flex items-start gap-2.5 min-w-0">
                   <div
@@ -1367,7 +1367,7 @@ export default function Class3Religion2026VisualStage({
                     <span className={`text-[11px] font-medium block ${accent.labelText}`}>
                       {line.speaker}
                     </span>
-                    <p className="text-xs text-[#ededed] leading-relaxed mt-0.5">
+                    <p className="text-xs text-slate-900 leading-relaxed mt-0.5">
                       {line.text}
                     </p>
                   </div>
@@ -1376,7 +1376,7 @@ export default function Class3Religion2026VisualStage({
                   type="button"
                   onClick={() => handleSpeak(`${line.speaker}: ${line.text}`)}
                   title="বাক্যটি শোনো"
-                  className="h-7 w-7 rounded-lg bg-[#242428] border border-white/[0.08] text-[#ededed] hover:border-white/[0.2] flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+                  className="h-7 w-7 rounded-lg bg-[var(--vs-tint)] border border-[var(--vs-border)] text-slate-900 hover:border-white/[0.2] flex items-center justify-center shrink-0 transition-colors cursor-pointer"
                 >
                   <Volume2 className="w-3.5 h-3.5" strokeWidth={1.5} />
                 </button>
@@ -1384,7 +1384,7 @@ export default function Class3Religion2026VisualStage({
             ))}
           </div>
 
-          <div className="p-2.5 rounded-xl bg-[#1b1b1d] border border-white/[0.06] text-[11px] text-[#a1a1a6] leading-relaxed">
+          <div className="p-2.5 rounded-xl bg-white/95 shadow-2xs border border-[var(--vs-border)] text-[11px] text-slate-600 leading-relaxed">
             <span className={`font-medium ${accent.labelText}`}>নৈতিক শিক্ষা: </span>
             {deck.slides[0]?.teacherNotes || deck.topic}
           </div>
@@ -1392,7 +1392,7 @@ export default function Class3Religion2026VisualStage({
       )}
 
       {/* Footer */}
-      <div className="pt-2 border-t border-white/[0.06] flex items-center justify-between gap-2 text-[11px] text-[#85858b]">
+      <div className="pt-2 border-t border-[var(--vs-border)] flex items-center justify-between gap-2 text-[11px] text-[#85858b]">
         <span className="truncate">{deck.unit}</span>
         <span className={`flex items-center gap-1 shrink-0 ${accent.labelText}`}>
           <BookOpen className="w-3.5 h-3.5" strokeWidth={1.5} />

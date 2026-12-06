@@ -341,7 +341,7 @@ export default function SlideLessonSelectorModal({
                   }}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap border transition-colors cursor-pointer shrink-0 ${
                     active
-                      ? "bg-slate-900 text-white border-slate-900 shadow-2xs"
+                      ? "bg-[#006A4E] text-white border-[#006A4E] shadow-2xs"
                       : "bg-white text-slate-700 border-slate-200 hover:bg-slate-100"
                   }`}
                 >

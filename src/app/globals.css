@@ -2162,6 +2162,119 @@ html.paper-mode .pp-seg-item[aria-checked="true"] {
   color: #2F240E !important;
 }
 
+/* =========================================================================
+   Sunlit Storybook Visual Stage ("সচিত্র আনন্দ-বোর্ড") — Light Subject Tokens
+   ========================================================================= */
+[data-visual-stage="true"] {
+  --vs-canvas-from: #f5fbf8;
+  --vs-canvas-to: #ebf7f1;
+  --vs-surface: #ffffff;
+  --vs-tint: #e4f5ec;
+  --vs-border: #c5e6d5;
+  --vs-bezel: #bae0cc;
+  --vs-accent: #006a4e;
+  --vs-accent-ink: #00503b;
+  --vs-pop: #e11d48;
+  --vs-pop-soft: #ffe4e9;
+  --vs-dot: rgba(0, 106, 78, 0.11);
+}
+
+[data-visual-stage="true"][data-subject="english"] {
+  --vs-canvas-from: #f3f9ff;
+  --vs-canvas-to: #eaf3fe;
+  --vs-surface: #ffffff;
+  --vs-tint: #e1effd;
+  --vs-border: #beddfc;
+  --vs-bezel: #a8d2fa;
+  --vs-accent: #0284c7;
+  --vs-accent-ink: #0369a1;
+  --vs-pop: #4f46e5;
+  --vs-pop-soft: #e8eaff;
+  --vs-dot: rgba(2, 132, 199, 0.12);
+}
+
+[data-visual-stage="true"][data-subject="math"] {
+  --vs-canvas-from: #fffdf2;
+  --vs-canvas-to: #fef7dc;
+  --vs-surface: #ffffff;
+  --vs-tint: #fef1c8;
+  --vs-border: #f8df8e;
+  --vs-bezel: #f3cf68;
+  --vs-accent: #d97706;
+  --vs-accent-ink: #92400e;
+  --vs-pop: #0f766e;
+  --vs-pop-soft: #ccfbf1;
+  --vs-dot: rgba(217, 119, 6, 0.13);
+}
+
+[data-visual-stage="true"][data-subject="science"] {
+  --vs-canvas-from: #f2fbfa;
+  --vs-canvas-to: #e6f7f5;
+  --vs-surface: #ffffff;
+  --vs-tint: #dcf4f2;
+  --vs-border: #a8e2dc;
+  --vs-bezel: #8fd6cf;
+  --vs-accent: #0d9488;
+  --vs-accent-ink: #115e59;
+  --vs-pop: #2563eb;
+  --vs-pop-soft: #dbeafe;
+  --vs-dot: rgba(13, 148, 136, 0.12);
+}
+
+[data-visual-stage="true"][data-subject="bgs"] {
+  --vs-canvas-from: #fcf9f3;
+  --vs-canvas-to: #f5eee0;
+  --vs-surface: #ffffff;
+  --vs-tint: #f1e7d5;
+  --vs-border: #decbb0;
+  --vs-bezel: #cfB695;
+  --vs-accent: #b45309;
+  --vs-accent-ink: #78350f;
+  --vs-pop: #047857;
+  --vs-pop-soft: #d1fae5;
+  --vs-dot: rgba(180, 83, 9, 0.11);
+}
+
+[data-visual-stage="true"][data-subject="religion"] {
+  --vs-canvas-from: #faf9f4;
+  --vs-canvas-to: #f2efe5;
+  --vs-surface: #ffffff;
+  --vs-tint: #ece8d8;
+  --vs-border: #d9d2ba;
+  --vs-bezel: #c8be9f;
+  --vs-accent: #0f766e;
+  --vs-accent-ink: #115e59;
+  --vs-pop: #b45309;
+  --vs-pop-soft: #fef3c7;
+  --vs-dot: rgba(15, 118, 110, 0.11);
+}
+
+.vs-storybook-canvas {
+  background-color: var(--vs-canvas-from);
+  background-image:
+    radial-gradient(var(--vs-dot) 1.15px, transparent 1.15px),
+    linear-gradient(155deg, var(--vs-canvas-from) 0%, var(--vs-canvas-to) 100%);
+  background-size: 18px 18px, 100% 100%;
+  border-color: var(--vs-border);
+  box-shadow:
+    0 3px 0 0 var(--vs-bezel),
+    0 10px 24px -10px rgba(15, 23, 42, 0.08);
+}
+
+html.paper-mode .vs-storybook-canvas {
+  background-color: #f5efe3 !important;
+  background-image:
+    radial-gradient(rgba(120, 95, 55, 0.11) 1.1px, transparent 1.1px),
+    linear-gradient(155deg, #f8f3e9 0%, #efe6d6 100%) !important;
+  border-color: #d6c8b0 !important;
+  box-shadow: 0 3px 0 0 #c9b99e, 0 8px 18px -10px rgba(47, 36, 14, 0.08) !important;
+}
+
+html.glass-light-mode .vs-storybook-canvas {
+  background-color: rgba(247, 251, 252, 0.86) !important;
+  backdrop-filter: blur(12px);
+}
+
 /* Reduced Motion Safeguard (disable transforms & animations, 120ms color transitions only) */
 @media (prefers-reduced-motion: reduce) {
   .pp-btn,

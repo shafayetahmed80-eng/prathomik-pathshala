@@ -35,7 +35,7 @@ function StageTabBar<T extends string>({
           className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${
             active === t.id
               ? "bg-emerald-600 text-white shadow-sm"
-              : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+              : "bg-white shadow-2xs text-slate-700 hover:bg-slate-100"
           }`}
         >
           {t.label}
@@ -446,23 +446,23 @@ export default function Class4English2026VisualStage({
   const hourAngle = ((activeClock.hour % 12) + activeClock.min / 60) * 30;
 
   return (
-    <div className="w-full h-full min-h-[380px] rounded-3xl bg-slate-900 text-slate-100 border border-slate-800 p-4 sm:p-5 flex flex-col justify-between gap-4 shadow-md">
+    <div className="w-full h-full min-h-[380px] rounded-3xl vs-storybook-canvas text-slate-800 border border-[var(--vs-border)] p-4 sm:p-5 flex flex-col justify-between gap-4 shadow-md">
       {/* Stage Header */}
-      <div className="flex items-start justify-between gap-3 border-b border-slate-800 pb-3">
+      <div className="flex items-start justify-between gap-3 border-b border-[var(--vs-border)] pb-3">
         <div className="flex items-center gap-2.5 min-w-0">
           <span className="w-10 h-10 rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-xl shrink-0">
             {currentSlide.imageEmoji.split(" ")[0] || "📘"}
           </span>
           <div className="min-w-0">
-            <p className="text-[11px] font-semibold text-sky-300 truncate">
+            <p className="text-[11px] font-semibold text-sky-800 truncate">
               {deck.unit} • NCTB ২০২৬ চতুর্থ শ্রেণি ল্যাব
             </p>
-            <h3 className="text-sm sm:text-base font-bold text-white truncate">
+            <h3 className="text-sm sm:text-base font-bold text-slate-900 truncate">
               {currentSlide.title}
             </h3>
           </div>
         </div>
-        <span className="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-xs font-bold shrink-0">
+        <span className="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-900 text-xs font-bold shrink-0">
           স্লাইড {toBnDigits(slideId)}/{toBnDigits(deck.totalSlides)}
         </span>
       </div>
@@ -482,7 +482,7 @@ export default function Class4English2026VisualStage({
             }}
           />
           {activeU1 === "idcards" ? (
-            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="grid grid-cols-3 gap-2">
                 {U1_PROFILES.map((p, idx) => (
                   <button
@@ -494,16 +494,16 @@ export default function Class4English2026VisualStage({
                       handleSpeak(u1PeerMode ? p.peerLine : p.selfLine);
                     }}
                     className={`p-2.5 rounded-xl border text-center transition-all ${
-                      u1Idx === idx ? "bg-sky-500/20 border-sky-400 text-white" : "bg-slate-900 border-slate-800 text-slate-300"
+                      u1Idx === idx ? "bg-sky-500/20 border-sky-400 text-slate-900" : "bg-white shadow-2xs border-[var(--vs-border)] text-slate-700"
                     }`}
                   >
                     <div className="text-2xl">{p.emoji}</div>
                     <p className="text-xs font-bold mt-1 truncate">{p.name}</p>
-                    <p className="text-[10px] text-slate-400 truncate">{p.role}</p>
+                    <p className="text-[10px] text-slate-600 truncate">{p.role}</p>
                   </button>
                 ))}
               </div>
-              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
+              <div className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] space-y-2">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex gap-1.5">
                     <button
@@ -513,7 +513,7 @@ export default function Class4English2026VisualStage({
                         playChime("click");
                         handleSpeak(U1_PROFILES[u1Idx].selfLine);
                       }}
-                      className={`px-2.5 py-1 rounded-lg text-[11px] font-bold ${!u1PeerMode ? "bg-sky-600 text-white" : "bg-slate-800 text-slate-300"}`}
+                      className={`px-2.5 py-1 rounded-lg text-[11px] font-bold ${!u1PeerMode ? "bg-sky-600 text-slate-900" : "bg-white shadow-2xs text-slate-700"}`}
                     >
                       নিজের পরিচয় (I&apos;m...)
                     </button>
@@ -524,7 +524,7 @@ export default function Class4English2026VisualStage({
                         playChime("click");
                         handleSpeak(U1_PROFILES[u1Idx].peerLine);
                       }}
-                      className={`px-2.5 py-1 rounded-lg text-[11px] font-bold ${u1PeerMode ? "bg-amber-600 text-white" : "bg-slate-800 text-slate-300"}`}
+                      className={`px-2.5 py-1 rounded-lg text-[11px] font-bold ${u1PeerMode ? "bg-amber-600 text-slate-900" : "bg-white shadow-2xs text-slate-700"}`}
                     >
                       বন্ধুর পরিচয় (He/She is...)
                     </button>
@@ -538,14 +538,14 @@ export default function Class4English2026VisualStage({
                     <Volume2 className="w-3.5 h-3.5" />
                   </button>
                 </div>
-                <p className="text-sm font-bold text-white">
+                <p className="text-sm font-bold text-slate-900">
                   &ldquo;{u1PeerMode ? U1_PROFILES[u1Idx].peerLine : U1_PROFILES[u1Idx].selfLine}&rdquo;
                 </p>
-                <p className="text-xs text-emerald-300">{U1_PROFILES[u1Idx].bn}</p>
+                <p className="text-xs text-[#006A4E]">{U1_PROFILES[u1Idx].bn}</p>
               </div>
             </div>
           ) : (
-            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                 {U1_TIME_GREETINGS.map((g, idx) => (
                   <button
@@ -557,7 +557,7 @@ export default function Class4English2026VisualStage({
                       handleSpeak(g.greeting);
                     }}
                     className={`p-2 rounded-xl border text-left transition-all ${
-                      u1TimeIdx === idx ? "bg-amber-500/20 border-amber-400 text-white" : "bg-slate-900 border-slate-800 text-slate-300"
+                      u1TimeIdx === idx ? "bg-amber-500/20 border-amber-400 text-slate-900" : "bg-white shadow-2xs border-[var(--vs-border)] text-slate-700"
                     }`}
                   >
                     <div className="text-lg">{g.icon}</div>
@@ -565,12 +565,12 @@ export default function Class4English2026VisualStage({
                   </button>
                 ))}
               </div>
-              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-between gap-3">
+              <div className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] flex items-center justify-between gap-3">
                 <div>
-                  <p className="text-sm font-extrabold text-amber-300">
+                  <p className="text-sm font-extrabold text-amber-800">
                     {U1_TIME_GREETINGS[u1TimeIdx].icon} &ldquo;{U1_TIME_GREETINGS[u1TimeIdx].greeting}&rdquo;
                   </p>
-                  <p className="text-xs text-slate-300 mt-0.5">{U1_TIME_GREETINGS[u1TimeIdx].bn}</p>
+                  <p className="text-xs text-slate-700 mt-0.5">{U1_TIME_GREETINGS[u1TimeIdx].bn}</p>
                 </div>
                 <button
                   type="button"
@@ -601,9 +601,9 @@ export default function Class4English2026VisualStage({
             }}
           />
           {activeU2 === "song" ? (
-            <div className="flex-1 flex flex-col justify-between gap-2.5 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-2.5 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-amber-300">লাইনে ক্লিক করে সুরে আবৃত্তি করো!</span>
+                <span className="text-xs font-bold text-amber-800">লাইনে ক্লিক করে সুরে আবৃত্তি করো!</span>
                 <button
                   type="button"
                   onClick={() => {
@@ -626,17 +626,17 @@ export default function Class4English2026VisualStage({
                       handleSpeak(l.line);
                     }}
                     className={`w-full px-3 py-2 rounded-xl border text-left flex items-center justify-between gap-2 transition-all ${
-                      u2LineIdx === idx ? "bg-amber-500/20 border-amber-400 text-white" : "bg-slate-900 border-slate-800 text-slate-300"
+                      u2LineIdx === idx ? "bg-amber-500/20 border-amber-400 text-slate-900" : "bg-white shadow-2xs border-[var(--vs-border)] text-slate-700"
                     }`}
                   >
                     <span className="text-xs sm:text-sm font-bold">{l.line}</span>
-                    <span className="text-[11px] text-emerald-300">{l.bn}</span>
+                    <span className="text-[11px] text-[#006A4E]">{l.bn}</span>
                   </button>
                 ))}
               </div>
             </div>
           ) : (
-            <div className="flex-1 flex flex-col justify-between gap-2.5 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-2.5 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {U2_CLOSING_WISHES.map((w, idx) => (
                   <button
@@ -648,15 +648,15 @@ export default function Class4English2026VisualStage({
                       handleSpeak(`${w.wish} ${w.reply}`);
                     }}
                     className={`p-2.5 rounded-xl border text-left ${
-                      u2WishIdx === idx ? "bg-emerald-500/20 border-emerald-400 text-white" : "bg-slate-900 border-slate-800 text-slate-300"
+                      u2WishIdx === idx ? "bg-emerald-500/20 border-emerald-400 text-slate-900" : "bg-white shadow-2xs border-[var(--vs-border)] text-slate-700"
                     }`}
                   >
                     <p className="text-xs font-bold">{w.wish}</p>
-                    <p className="text-[11px] text-slate-400 mt-0.5">{w.bn}</p>
+                    <p className="text-[11px] text-slate-600 mt-0.5">{w.bn}</p>
                   </button>
                 ))}
               </div>
-              <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-sky-300 flex items-center justify-between">
+              <div className="p-2.5 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] text-xs text-sky-800 flex items-center justify-between">
                 <span>💬 ভদ্র উত্তর: <strong>&ldquo;{U2_CLOSING_WISHES[u2WishIdx].reply}&rdquo;</strong></span>
                 <Volume2 className="w-4 h-4 shrink-0" />
               </div>
@@ -680,7 +680,7 @@ export default function Class4English2026VisualStage({
             }}
           />
           {activeU3 === "assembly" ? (
-            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="grid grid-cols-2 gap-2">
                 {U3_ASSEMBLY_STEPS.map((s, idx) => (
                   <button
@@ -692,7 +692,7 @@ export default function Class4English2026VisualStage({
                       handleSpeak(s.line);
                     }}
                     className={`p-2.5 rounded-xl border text-left transition-all ${
-                      u3StepIdx === idx ? "bg-emerald-500/20 border-emerald-400 text-white" : "bg-slate-900 border-slate-800 text-slate-300"
+                      u3StepIdx === idx ? "bg-emerald-500/20 border-emerald-400 text-slate-900" : "bg-white shadow-2xs border-[var(--vs-border)] text-slate-700"
                     }`}
                   >
                     <div className="text-xl">{s.emoji}</div>
@@ -700,15 +700,15 @@ export default function Class4English2026VisualStage({
                   </button>
                 ))}
               </div>
-              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
-                <p className="text-xs sm:text-sm font-bold text-white">&ldquo;{U3_ASSEMBLY_STEPS[u3StepIdx].line}&rdquo;</p>
-                <p className="text-xs text-emerald-300">{U3_ASSEMBLY_STEPS[u3StepIdx].bn}</p>
+              <div className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] space-y-1">
+                <p className="text-xs sm:text-sm font-bold text-slate-900">&ldquo;{U3_ASSEMBLY_STEPS[u3StepIdx].line}&rdquo;</p>
+                <p className="text-xs text-[#006A4E]">{U3_ASSEMBLY_STEPS[u3StepIdx].bn}</p>
               </div>
             </div>
           ) : (
-            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-sky-300">বাক্য {toBnDigits(u3PrepIdx + 1)}/{toBnDigits(U3_PREP_DRILLS.length)}</span>
+                <span className="text-xs font-bold text-sky-800">বাক্য {toBnDigits(u3PrepIdx + 1)}/{toBnDigits(U3_PREP_DRILLS.length)}</span>
                 <button
                   type="button"
                   onClick={() => {
@@ -716,12 +716,12 @@ export default function Class4English2026VisualStage({
                     setU3PrepGuess(null);
                     playChime("click");
                   }}
-                  className="px-2.5 py-1 rounded-lg bg-slate-800 text-xs font-bold text-slate-200"
+                  className="px-2.5 py-1 rounded-lg bg-white shadow-2xs text-xs font-bold text-slate-800"
                 >
                   পরের প্রশ্ন →
                 </button>
               </div>
-              <p className="p-3 rounded-xl bg-slate-900 border border-slate-800 text-sm sm:text-base font-bold text-white">
+              <p className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] text-sm sm:text-base font-bold text-slate-900">
                 {U3_PREP_DRILLS[u3PrepIdx].sentence}
               </p>
               <div className="grid grid-cols-2 gap-2">
@@ -740,7 +740,7 @@ export default function Class4English2026VisualStage({
                         ? opt.toLowerCase() === U3_PREP_DRILLS[u3PrepIdx].ans.toLowerCase()
                           ? "bg-emerald-600 border-emerald-400 text-white"
                           : "bg-rose-600 border-rose-400 text-white"
-                        : "bg-slate-800 border-slate-700 text-slate-200"
+                        : "bg-white shadow-2xs border-slate-200 text-slate-800"
                     }`}
                   >
                     {U3_PREP_DRILLS[u3PrepIdx].ans === "At" ? opt.toUpperCase()[0] + opt.slice(1) : opt}
@@ -748,7 +748,7 @@ export default function Class4English2026VisualStage({
                 ))}
               </div>
               {u3PrepGuess && (
-                <p className="text-xs text-amber-300 bg-slate-900 px-3 py-2 rounded-xl border border-slate-800">
+                <p className="text-xs text-amber-800 bg-white shadow-2xs px-3 py-2 rounded-xl border border-[var(--vs-border)]">
                   💡 {U3_PREP_DRILLS[u3PrepIdx].why}
                 </p>
               )}
@@ -772,7 +772,7 @@ export default function Class4English2026VisualStage({
             }}
           />
           {activeU4 === "events" ? (
-            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {[
                   { athlete: "Rahat 🏃", events: "100-metre race & Long jump", quote: "I'm going to participate in the 100-metre race and the long jump.", bn: "রাহাত ১০০ মিটার দৌড় ও দীর্ঘ লম্ফে অংশ নেবে।" },
@@ -785,21 +785,21 @@ export default function Class4English2026VisualStage({
                       playChime("click");
                       handleSpeak(card.quote);
                     }}
-                    className="p-3 rounded-xl bg-slate-900 border border-slate-800 hover:border-amber-400 text-left space-y-1.5"
+                    className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] hover:border-amber-400 text-left space-y-1.5"
                   >
-                    <p className="text-sm font-extrabold text-amber-300">{card.athlete}</p>
-                    <p className="text-xs font-bold text-white">{card.events}</p>
-                    <p className="text-[11px] text-slate-300">{card.bn}</p>
+                    <p className="text-sm font-extrabold text-amber-800">{card.athlete}</p>
+                    <p className="text-xs font-bold text-slate-900">{card.events}</p>
+                    <p className="text-[11px] text-slate-700">{card.bn}</p>
                   </button>
                 ))}
               </div>
-              <div className="p-2.5 rounded-xl bg-emerald-950/40 border border-emerald-700/40 text-xs text-emerald-200 flex items-center justify-between">
+              <div className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-300 text-xs text-emerald-900 flex items-center justify-between">
                 <span>🌟 উৎসাহ বাক্যাংশ: <strong>&ldquo;Good luck!&rdquo;</strong> • <strong>&ldquo;All the best!&rdquo;</strong> • <strong>&ldquo;Have a great day!&rdquo;</strong></span>
                 <Volume2 className="w-4 h-4 shrink-0" />
               </div>
             </div>
           ) : (
-            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="grid grid-cols-3 gap-2">
                 {U4_CONTRACTIONS.map((c, idx) => (
                   <button
@@ -811,19 +811,19 @@ export default function Class4English2026VisualStage({
                       handleSpeak(`${c.full}. ${c.short}. ${c.example}`);
                     }}
                     className={`p-2 rounded-xl border text-center ${
-                      u4ContIdx === idx ? "bg-violet-500/25 border-violet-400 text-white" : "bg-slate-900 border-slate-800 text-slate-300"
+                      u4ContIdx === idx ? "bg-violet-500/25 border-violet-400 text-slate-900" : "bg-white shadow-2xs border-[var(--vs-border)] text-slate-700"
                     }`}
                   >
-                    <p className="text-[11px] text-slate-400">{c.full}</p>
-                    <p className="text-sm font-extrabold text-amber-300">{c.short}</p>
+                    <p className="text-[11px] text-slate-600">{c.full}</p>
+                    <p className="text-sm font-extrabold text-amber-800">{c.short}</p>
                   </button>
                 ))}
               </div>
-              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
-                <p className="text-xs font-bold text-violet-300">
-                  বাদ যাওয়া স্বরবর্ণ: <span className="px-1.5 py-0.5 rounded bg-rose-500/30 text-rose-200">{U4_CONTRACTIONS[u4ContIdx].dropped}</span> → Apostrophe (<span className="text-amber-300">&apos;</span>)
+              <div className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] space-y-1">
+                <p className="text-xs font-bold text-violet-700">
+                  বাদ যাওয়া স্বরবর্ণ: <span className="px-1.5 py-0.5 rounded bg-rose-500/30 text-rose-900">{U4_CONTRACTIONS[u4ContIdx].dropped}</span> → Apostrophe (<span className="text-amber-800">&apos;</span>)
                 </p>
-                <p className="text-sm font-bold text-white">&ldquo;{U4_CONTRACTIONS[u4ContIdx].example}&rdquo;</p>
+                <p className="text-sm font-bold text-slate-900">&ldquo;{U4_CONTRACTIONS[u4ContIdx].example}&rdquo;</p>
               </div>
             </div>
           )}
@@ -845,7 +845,7 @@ export default function Class4English2026VisualStage({
             }}
           />
           {activeU5 === "saline" ? (
-            <div className="flex-1 flex flex-col justify-between gap-2.5 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-2.5 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="grid grid-cols-2 gap-2">
                 {U5_SALINE_STEPS.map((st, idx) => (
                   <button
@@ -857,7 +857,7 @@ export default function Class4English2026VisualStage({
                       handleSpeak(st.detail);
                     }}
                     className={`p-2 rounded-xl border text-left transition-all ${
-                      u5SalineStep === idx ? "bg-sky-500/20 border-sky-400 text-white" : "bg-slate-900 border-slate-800 text-slate-300"
+                      u5SalineStep === idx ? "bg-sky-500/20 border-sky-400 text-slate-900" : "bg-white shadow-2xs border-[var(--vs-border)] text-slate-700"
                     }`}
                   >
                     <span className="text-lg">{st.emoji}</span>
@@ -865,15 +865,15 @@ export default function Class4English2026VisualStage({
                   </button>
                 ))}
               </div>
-              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
-                <p className="text-xs sm:text-sm font-bold text-white">{U5_SALINE_STEPS[u5SalineStep].detail}</p>
-                <p className="text-xs text-emerald-300">{U5_SALINE_STEPS[u5SalineStep].bn}</p>
+              <div className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] space-y-1">
+                <p className="text-xs sm:text-sm font-bold text-slate-900">{U5_SALINE_STEPS[u5SalineStep].detail}</p>
+                <p className="text-xs text-[#006A4E]">{U5_SALINE_STEPS[u5SalineStep].bn}</p>
               </div>
             </div>
           ) : (
-            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-violet-300">Article {toBnDigits(u5ArtIdx + 1)}/{toBnDigits(U5_ARTICLE_DRILLS.length)}</span>
+                <span className="text-xs font-bold text-violet-700">Article {toBnDigits(u5ArtIdx + 1)}/{toBnDigits(U5_ARTICLE_DRILLS.length)}</span>
                 <button
                   type="button"
                   onClick={() => {
@@ -881,12 +881,12 @@ export default function Class4English2026VisualStage({
                     setU5ArtGuess(null);
                     playChime("click");
                   }}
-                  className="px-2.5 py-1 rounded-lg bg-slate-800 text-xs font-bold text-slate-200"
+                  className="px-2.5 py-1 rounded-lg bg-white shadow-2xs text-xs font-bold text-slate-800"
                 >
                   পরেরটি →
                 </button>
               </div>
-              <p className="p-3 rounded-xl bg-slate-900 border border-slate-800 text-base font-bold text-white text-center">
+              <p className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] text-base font-bold text-slate-900 text-center">
                 {U5_ARTICLE_DRILLS[u5ArtIdx].phrase}
               </p>
               <div className="grid grid-cols-3 gap-2">
@@ -905,14 +905,14 @@ export default function Class4English2026VisualStage({
                         ? opt === U5_ARTICLE_DRILLS[u5ArtIdx].ans
                           ? "bg-emerald-600 border-emerald-400 text-white"
                           : "bg-rose-600 border-rose-400 text-white"
-                        : "bg-slate-800 border-slate-700 text-slate-200"
+                        : "bg-white shadow-2xs border-slate-200 text-slate-800"
                     }`}
                   >
                     {opt}
                   </button>
                 ))}
               </div>
-              {u5ArtGuess && <p className="text-xs text-amber-300">💡 {U5_ARTICLE_DRILLS[u5ArtIdx].why}</p>}
+              {u5ArtGuess && <p className="text-xs text-amber-800">💡 {U5_ARTICLE_DRILLS[u5ArtIdx].why}</p>}
             </div>
           )}
         </div>
@@ -933,7 +933,7 @@ export default function Class4English2026VisualStage({
             }}
           />
           {activeU6 === "stress" ? (
-            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="grid grid-cols-3 gap-1.5">
                 {U6_STRESS_WORDS.map((w, idx) => (
                   <button
@@ -945,24 +945,24 @@ export default function Class4English2026VisualStage({
                       handleSpeak(w.parts.join(""));
                     }}
                     className={`p-2 rounded-xl border text-center ${
-                      u6WordIdx === idx ? "bg-amber-500/20 border-amber-400 text-white" : "bg-slate-900 border-slate-800 text-slate-300"
+                      u6WordIdx === idx ? "bg-amber-500/20 border-amber-400 text-slate-900" : "bg-white shadow-2xs border-[var(--vs-border)] text-slate-700"
                     }`}
                   >
                     <p className="text-xs font-bold">
                       <span className="px-1 py-0.5 rounded bg-amber-400 text-slate-950 font-extrabold">{w.parts[0]}</span>
                       -{w.parts[1]}
                     </p>
-                    <p className="text-[10px] text-slate-400 mt-0.5">{w.bn}</p>
+                    <p className="text-[10px] text-slate-600 mt-0.5">{w.bn}</p>
                   </button>
                 ))}
               </div>
-              <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-sky-300 flex items-center justify-between">
+              <div className="p-2.5 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] text-xs text-sky-800 flex items-center justify-between">
                 <span>👏 প্রথম অংশে জোর: <strong>{U6_STRESS_WORDS[u6WordIdx].full}</strong> ({U6_STRESS_WORDS[u6WordIdx].bn})</span>
                 <Volume2 className="w-4 h-4 shrink-0" />
               </div>
             </div>
           ) : (
-            <div className="flex-1 flex flex-col justify-between gap-2.5 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-2.5 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="grid grid-cols-3 gap-1.5">
                 {U6_NUMBERS_CARDS.map((n, idx) => (
                   <button
@@ -974,19 +974,19 @@ export default function Class4English2026VisualStage({
                       handleSpeak(`${n.word}`);
                     }}
                     className={`p-2 rounded-xl border text-center ${
-                      u6NumIdx === idx ? "bg-indigo-500/25 border-indigo-400 text-white" : "bg-slate-900 border-slate-800 text-slate-300"
+                      u6NumIdx === idx ? "bg-indigo-500/25 border-indigo-400 text-slate-900" : "bg-white shadow-2xs border-[var(--vs-border)] text-slate-700"
                     }`}
                   >
-                    <p className="text-xs font-extrabold text-amber-300">{n.fig}</p>
-                    <p className="text-[10px] text-slate-400">{n.kind}</p>
+                    <p className="text-xs font-extrabold text-amber-800">{n.fig}</p>
+                    <p className="text-[10px] text-slate-600">{n.kind}</p>
                   </button>
                 ))}
               </div>
-              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
-                <p className="text-sm font-bold text-white">
+              <div className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] space-y-1">
+                <p className="text-sm font-bold text-slate-900">
                   {U6_NUMBERS_CARDS[u6NumIdx].fig} → {U6_NUMBERS_CARDS[u6NumIdx].word}
                 </p>
-                <p className="text-xs text-emerald-300">{U6_NUMBERS_CARDS[u6NumIdx].note}</p>
+                <p className="text-xs text-[#006A4E]">{U6_NUMBERS_CARDS[u6NumIdx].note}</p>
               </div>
             </div>
           )}
@@ -1008,11 +1008,11 @@ export default function Class4English2026VisualStage({
             }}
           />
           {activeU7 === "clock" ? (
-            <div className="flex-1 flex flex-col sm:flex-row items-center gap-4 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col sm:flex-row items-center gap-4 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               {/* Interactive SVG Analog Clock */}
               <div className="shrink-0 flex flex-col items-center gap-1.5">
-                <svg viewBox="0 0 120 120" className="w-32 h-32 rounded-full bg-slate-900 border-2 border-cyan-400/40 shadow-inner">
-                  <circle cx="60" cy="60" r="52" fill="none" stroke="#334155" strokeWidth="2" />
+                <svg viewBox="0 0 120 120" className="w-32 h-32 rounded-full bg-[#FFFDF6] border-2 border-sky-300 shadow-xs">
+                  <circle cx="60" cy="60" r="52" fill="none" stroke="#CBD5E1" strokeWidth="2" />
                   {[12, 3, 6, 9].map((num, idx) => {
                     const ang = (idx * 90 - 90) * (Math.PI / 180);
                     return (
@@ -1021,7 +1021,7 @@ export default function Class4English2026VisualStage({
                         x={60 + 42 * Math.cos(ang)}
                         y={63 + 42 * Math.sin(ang)}
                         textAnchor="middle"
-                        className="fill-slate-300 text-[10px] font-bold"
+                        className="fill-slate-700 text-[10px] font-bold"
                       >
                         {num}
                       </text>
@@ -1032,7 +1032,7 @@ export default function Class4English2026VisualStage({
                     y1="60"
                     x2={60 + 26 * Math.sin((hourAngle * Math.PI) / 180)}
                     y2={60 - 26 * Math.cos((hourAngle * Math.PI) / 180)}
-                    stroke="#38bdf8"
+                    stroke="#0284c7"
                     strokeWidth="4"
                     strokeLinecap="round"
                   />
@@ -1041,11 +1041,11 @@ export default function Class4English2026VisualStage({
                     y1="60"
                     x2={60 + 38 * Math.sin((minAngle * Math.PI) / 180)}
                     y2={60 - 38 * Math.cos((minAngle * Math.PI) / 180)}
-                    stroke="#fbbf24"
+                    stroke="#d97706"
                     strokeWidth="2.5"
                     strokeLinecap="round"
                   />
-                  <circle cx="60" cy="60" r="3.5" fill="#fff" />
+                  <circle cx="60" cy="60" r="3.5" fill="#0f172a" />
                 </svg>
                 <span className="px-2.5 py-0.5 rounded-full bg-cyan-600 text-white text-xs font-bold">
                   {activeClock.label}
@@ -1063,31 +1063,31 @@ export default function Class4English2026VisualStage({
                         handleSpeak(`It is ${c.words}. ${c.event}`);
                       }}
                       className={`p-1.5 rounded-lg border text-xs font-bold ${
-                        u7ClockIdx === idx ? "bg-cyan-500/25 border-cyan-400 text-white" : "bg-slate-900 border-slate-800 text-slate-300"
+                        u7ClockIdx === idx ? "bg-cyan-500/25 border-cyan-400 text-slate-900" : "bg-white shadow-2xs border-[var(--vs-border)] text-slate-700"
                       }`}
                     >
                       {c.label}
                     </button>
                   ))}
                 </div>
-                <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 space-y-0.5">
-                  <p className="text-sm font-bold text-amber-300">{activeClock.words}</p>
-                  <p className="text-xs text-slate-300">{activeClock.event}</p>
+                <div className="p-2.5 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] space-y-0.5">
+                  <p className="text-sm font-bold text-amber-800">{activeClock.words}</p>
+                  <p className="text-xs text-slate-700">{activeClock.event}</p>
                 </div>
               </div>
             </div>
           ) : (
-            <div className="flex-1 flex flex-col justify-center gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-4">
+            <div className="flex-1 flex flex-col justify-center gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="p-3 rounded-xl bg-sky-500/15 border border-sky-400/40">
-                  <p className="text-xs font-extrabold text-sky-300">🌅 a.m. (ante meridiem)</p>
-                  <p className="text-xs text-white mt-1">Midnight (12:00) → 11:59 Noon</p>
-                  <p className="text-[11px] text-slate-300 mt-1">Bangla at 9.00 a.m. • Art & Craft at 10.00 a.m.</p>
+                  <p className="text-xs font-extrabold text-sky-800">🌅 a.m. (ante meridiem)</p>
+                  <p className="text-xs text-slate-900 mt-1">Midnight (12:00) → 11:59 Noon</p>
+                  <p className="text-[11px] text-slate-700 mt-1">Bangla at 9.00 a.m. • Art & Craft at 10.00 a.m.</p>
                 </div>
                 <div className="p-3 rounded-xl bg-amber-500/15 border border-amber-400/40">
-                  <p className="text-xs font-extrabold text-amber-300">🌆 p.m. (post meridiem)</p>
-                  <p className="text-xs text-white mt-1">Noon (12:00) → 11:59 Midnight</p>
-                  <p className="text-[11px] text-slate-300 mt-1">Campaign ends at 12.30 p.m. • Bedtime 10.00 p.m.</p>
+                  <p className="text-xs font-extrabold text-amber-800">🌆 p.m. (post meridiem)</p>
+                  <p className="text-xs text-slate-900 mt-1">Noon (12:00) → 11:59 Midnight</p>
+                  <p className="text-[11px] text-slate-700 mt-1">Campaign ends at 12.30 p.m. • Bedtime 10.00 p.m.</p>
                 </div>
               </div>
             </div>
@@ -1110,7 +1110,7 @@ export default function Class4English2026VisualStage({
             }}
           />
           {activeU8 === "tree" ? (
-            <div className="flex-1 flex flex-col justify-between gap-2.5 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-2.5 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
                 {U8_FAMILY_MEMBERS.map((m, idx) => (
                   <button
@@ -1122,16 +1122,16 @@ export default function Class4English2026VisualStage({
                       handleSpeak(`${m.name}, ${m.role}. ${m.info}`);
                     }}
                     className={`p-2 rounded-xl border text-left ${
-                      u8FamIdx === idx ? "bg-rose-500/20 border-rose-400 text-white" : "bg-slate-900 border-slate-800 text-slate-300"
+                      u8FamIdx === idx ? "bg-rose-500/20 border-rose-400 text-slate-900" : "bg-white shadow-2xs border-[var(--vs-border)] text-slate-700"
                     }`}
                   >
                     <p className="text-xs font-bold">{m.emoji} {m.name}</p>
-                    <p className="text-[10px] text-amber-300">{m.role}</p>
+                    <p className="text-[10px] text-amber-800">{m.role}</p>
                   </button>
                 ))}
               </div>
-              <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-between gap-2">
-                <p className="text-xs text-slate-200">{U8_FAMILY_MEMBERS[u8FamIdx].info}</p>
+              <div className="p-2.5 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] flex items-center justify-between gap-2">
+                <p className="text-xs text-slate-800">{U8_FAMILY_MEMBERS[u8FamIdx].info}</p>
                 <button
                   type="button"
                   onClick={() => handleSpeak("Mummy and daddy love me. Grandpa and granny love me. Together we make a happy family.")}
@@ -1142,7 +1142,7 @@ export default function Class4English2026VisualStage({
               </div>
             </div>
           ) : (
-            <div className="flex-1 flex flex-col justify-between gap-2.5 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-2.5 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="flex flex-wrap gap-2">
                 {U8_PRONOUN_PAIRS.map((p, idx) => (
                   <button
@@ -1154,18 +1154,18 @@ export default function Class4English2026VisualStage({
                       handleSpeak(p.sentence);
                     }}
                     className={`px-3 py-1.5 rounded-xl border text-xs font-bold ${
-                      u8PronIdx === idx ? "bg-indigo-600 border-indigo-400 text-white" : "bg-slate-900 border-slate-800 text-slate-300"
+                      u8PronIdx === idx ? "bg-indigo-600 border-indigo-400 text-slate-900" : "bg-white shadow-2xs border-[var(--vs-border)] text-slate-700"
                     }`}
                   >
                     {p.subj} ↔ {p.obj}
                   </button>
                 ))}
               </div>
-              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
-                <p className="text-xs text-violet-300 font-bold">
-                  Subject (কর্তা): <span className="text-white">{U8_PRONOUN_PAIRS[u8PronIdx].subj}</span>  •  Object (কর্ম): <span className="text-amber-300">{U8_PRONOUN_PAIRS[u8PronIdx].obj}</span>
+              <div className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] space-y-1">
+                <p className="text-xs text-violet-700 font-bold">
+                  Subject (কর্তা): <span className="text-slate-900">{U8_PRONOUN_PAIRS[u8PronIdx].subj}</span>  •  Object (কর্ম): <span className="text-amber-800">{U8_PRONOUN_PAIRS[u8PronIdx].obj}</span>
                 </p>
-                <p className="text-sm font-bold text-white">{U8_PRONOUN_PAIRS[u8PronIdx].sentence}</p>
+                <p className="text-sm font-bold text-slate-900">{U8_PRONOUN_PAIRS[u8PronIdx].sentence}</p>
               </div>
             </div>
           )}
@@ -1187,7 +1187,7 @@ export default function Class4English2026VisualStage({
             }}
           />
           {activeU9 === "garden" ? (
-            <div className="flex-1 grid grid-cols-2 sm:grid-cols-3 gap-2 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 grid grid-cols-2 sm:grid-cols-3 gap-2 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               {[
                 { item: "Spade", emoji: "⛏️", note: "Dug soil in front of house" },
                 { item: "Cow Dung", emoji: "🟤", note: "Natural fertilizer for soil" },
@@ -1203,16 +1203,16 @@ export default function Class4English2026VisualStage({
                     playChime("click");
                     handleSpeak(`${g.item}. ${g.note}`);
                   }}
-                  className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-400 text-left"
+                  className="p-2.5 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] hover:border-emerald-400 text-left"
                 >
                   <div className="text-xl">{g.emoji}</div>
-                  <p className="text-xs font-bold text-white mt-0.5">{g.item}</p>
-                  <p className="text-[10px] text-emerald-300">{g.note}</p>
+                  <p className="text-xs font-bold text-slate-900 mt-0.5">{g.item}</p>
+                  <p className="text-[10px] text-[#006A4E]">{g.note}</p>
                 </button>
               ))}
             </div>
           ) : (
-            <div className="flex-1 flex flex-col gap-2.5 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col gap-2.5 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="flex gap-1.5">
                 {(["plurals", "opposites", "past"] as const).map((sub) => (
                   <button
@@ -1223,7 +1223,7 @@ export default function Class4English2026VisualStage({
                       playChime("click");
                     }}
                     className={`px-2.5 py-1 rounded-lg text-[11px] font-bold ${
-                      u9GramSub === sub ? "bg-amber-600 text-white" : "bg-slate-800 text-slate-300"
+                      u9GramSub === sub ? "bg-amber-600 text-slate-900" : "bg-white shadow-2xs text-slate-700"
                     }`}
                   >
                     {sub === "plurals" ? "Countable/Plural" : sub === "opposites" ? "Opposite Pairs" : "Simple Past Verbs"}
@@ -1233,23 +1233,23 @@ export default function Class4English2026VisualStage({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                 {u9GramSub === "plurals" &&
                   U9_GRAMMAR_PACK.plurals.map((p) => (
-                    <div key={p.sg} className="p-2 rounded-xl bg-slate-900 border border-slate-800 text-xs">
-                      <span className="text-sky-300 font-bold">{p.sg}</span> → <span className="text-white font-bold">{p.pl}</span>
-                      <p className="text-[10px] text-slate-400">{p.note}</p>
+                    <div key={p.sg} className="p-2 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] text-xs">
+                      <span className="text-sky-800 font-bold">{p.sg}</span> → <span className="text-slate-900 font-bold">{p.pl}</span>
+                      <p className="text-[10px] text-slate-600">{p.note}</p>
                     </div>
                   ))}
                 {u9GramSub === "opposites" &&
                   U9_GRAMMAR_PACK.opposites.map((o) => (
-                    <div key={o.w} className="p-2 rounded-xl bg-slate-900 border border-slate-800 text-xs flex justify-between">
-                      <span className="font-bold text-white">{o.w}</span>
-                      <span className="text-amber-300 font-bold">↔ {o.opp}</span>
+                    <div key={o.w} className="p-2 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] text-xs flex justify-between">
+                      <span className="font-bold text-slate-900">{o.w}</span>
+                      <span className="text-amber-800 font-bold">↔ {o.opp}</span>
                     </div>
                   ))}
                 {u9GramSub === "past" &&
                   U9_GRAMMAR_PACK.pastVerbs.map((v) => (
-                    <div key={v.v1} className="p-2 rounded-xl bg-slate-900 border border-slate-800 text-xs flex items-center justify-between">
-                      <span><strong>{v.v1}</strong> → <strong className="text-emerald-300">{v.v2}</strong></span>
-                      <span className="text-[10px] text-slate-400">{v.type}</span>
+                    <div key={v.v1} className="p-2 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] text-xs flex items-center justify-between">
+                      <span><strong>{v.v1}</strong> → <strong className="text-[#006A4E]">{v.v2}</strong></span>
+                      <span className="text-[10px] text-slate-600">{v.type}</span>
                     </div>
                   ))}
               </div>
@@ -1273,7 +1273,7 @@ export default function Class4English2026VisualStage({
             }}
           />
           {activeU10 === "parts" ? (
-            <div className="flex-1 flex flex-col justify-between gap-2 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-2 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="grid grid-cols-4 gap-1.5">
                 {U10_LETTER_PARTS.map((p, idx) => (
                   <button
@@ -1285,22 +1285,22 @@ export default function Class4English2026VisualStage({
                       handleSpeak(`${p.part}. ${p.text}`);
                     }}
                     className={`p-1.5 rounded-lg border text-[11px] font-bold ${
-                      u10PartIdx === idx ? "bg-indigo-600 border-indigo-400 text-white" : "bg-slate-900 border-slate-800 text-slate-300"
+                      u10PartIdx === idx ? "bg-indigo-600 border-indigo-400 text-slate-900" : "bg-white shadow-2xs border-[var(--vs-border)] text-slate-700"
                     }`}
                   >
                     {idx + 1}. {p.part}
                   </button>
                 ))}
               </div>
-              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
-                <p className="text-xs font-bold text-amber-300">অংশ {toBnDigits(U10_LETTER_PARTS[u10PartIdx].num)}: {U10_LETTER_PARTS[u10PartIdx].bn}</p>
-                <p className="text-sm font-bold text-white">&ldquo;{U10_LETTER_PARTS[u10PartIdx].text}&rdquo;</p>
+              <div className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] space-y-1">
+                <p className="text-xs font-bold text-amber-800">অংশ {toBnDigits(U10_LETTER_PARTS[u10PartIdx].num)}: {U10_LETTER_PARTS[u10PartIdx].bn}</p>
+                <p className="text-sm font-bold text-slate-900">&ldquo;{U10_LETTER_PARTS[u10PartIdx].text}&rdquo;</p>
               </div>
             </div>
           ) : (
-            <div className="flex-1 flex flex-col justify-between gap-2.5 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-2.5 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-emerald-300">খামের সঠিক বিন্যাস (Envelope Layout)</span>
+                <span className="text-xs font-bold text-[#006A4E]">খামের সঠিক বিন্যাস (Envelope Layout)</span>
                 <button
                   type="button"
                   onClick={() => {
@@ -1347,7 +1347,7 @@ export default function Class4English2026VisualStage({
             }}
           />
           {activeU11 === "safari" ? (
-            <div className="flex-1 flex flex-col justify-between gap-2.5 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-2.5 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="flex flex-wrap gap-1.5">
                 {U11_SAFARI_SPOTS.map((sp, idx) => (
                   <button
@@ -1359,20 +1359,20 @@ export default function Class4English2026VisualStage({
                       handleSpeak(sp.line);
                     }}
                     className={`px-2.5 py-1.5 rounded-xl border text-xs font-bold ${
-                      u11SpotIdx === idx ? "bg-amber-500/20 border-amber-400 text-white" : "bg-slate-900 border-slate-800 text-slate-300"
+                      u11SpotIdx === idx ? "bg-amber-500/20 border-amber-400 text-slate-900" : "bg-white shadow-2xs border-[var(--vs-border)] text-slate-700"
                     }`}
                   >
                     {sp.spot}
                   </button>
                 ))}
               </div>
-              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
-                <p className="text-xs sm:text-sm font-bold text-white">{U11_SAFARI_SPOTS[u11SpotIdx].line}</p>
-                <p className="text-xs text-emerald-300">{U11_SAFARI_SPOTS[u11SpotIdx].bn}</p>
+              <div className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] space-y-1">
+                <p className="text-xs sm:text-sm font-bold text-slate-900">{U11_SAFARI_SPOTS[u11SpotIdx].line}</p>
+                <p className="text-xs text-[#006A4E]">{U11_SAFARI_SPOTS[u11SpotIdx].bn}</p>
               </div>
             </div>
           ) : (
-            <div className="flex-1 flex flex-col justify-between gap-2.5 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-2.5 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="grid grid-cols-2 gap-1.5">
                 {[
                   { dest: "Shat Gambuj Mosque", perf: "We have chosen Shat Gambuj Mosque and packed our notebook." },
@@ -1389,14 +1389,14 @@ export default function Class4English2026VisualStage({
                       handleSpeak(d.perf);
                     }}
                     className={`p-2 rounded-xl border text-left text-xs font-bold ${
-                      u11DestIdx === idx ? "bg-teal-500/20 border-teal-400 text-white" : "bg-slate-900 border-slate-800 text-slate-300"
+                      u11DestIdx === idx ? "bg-teal-500/20 border-teal-400 text-slate-900" : "bg-white shadow-2xs border-[var(--vs-border)] text-slate-700"
                     }`}
                   >
                     📍 {d.dest}
                   </button>
                 ))}
               </div>
-              <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-amber-300">
+              <div className="p-2.5 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] text-xs text-amber-800">
                 ✅ <strong>have/has + V3:</strong> {[
                   "We have chosen Shat Gambuj Mosque and packed our notebook.",
                   "They have planned a trip to Cox's Bazar by bus.",
@@ -1424,28 +1424,28 @@ export default function Class4English2026VisualStage({
             }}
           />
           {activeU12 === "playground" ? (
-            <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <button
                 type="button"
                 onClick={() => handleSpeak("Don't worry Biplob! I'll show you some tricks. Join our friendly match tomorrow.")}
-                className="p-3 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-400 text-left space-y-1.5"
+                className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] hover:border-emerald-400 text-left space-y-1.5"
               >
-                <p className="text-xs font-extrabold text-emerald-300">⚽ Rubel, Rajib &amp; Biplob</p>
-                <p className="text-xs text-white">&ldquo;Don&apos;t worry! I&apos;ll show you some tricks and invite you to a friendly match!&rdquo;</p>
-                <p className="text-[11px] text-slate-400">একা বসে থাকা নতুন বন্ধু বিপ্লবকে সাহস দিয়ে দলে নেওয়া।</p>
+                <p className="text-xs font-extrabold text-[#006A4E]">⚽ Rubel, Rajib &amp; Biplob</p>
+                <p className="text-xs text-slate-900">&ldquo;Don&apos;t worry! I&apos;ll show you some tricks and invite you to a friendly match!&rdquo;</p>
+                <p className="text-[11px] text-slate-600">একা বসে থাকা নতুন বন্ধু বিপ্লবকে সাহস দিয়ে দলে নেওয়া।</p>
               </button>
               <button
                 type="button"
                 onClick={() => handleSpeak("Hi Nipa! We're going to play football, do you want to join?")}
-                className="p-3 rounded-xl bg-slate-900 border border-slate-800 hover:border-sky-400 text-left space-y-1.5"
+                className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] hover:border-sky-400 text-left space-y-1.5"
               >
-                <p className="text-xs font-extrabold text-sky-300">👧 Anika, Parvin &amp; Nipa</p>
-                <p className="text-xs text-white">&ldquo;Hi Nipa! We&apos;re going to play football, do you want to join?&rdquo;</p>
-                <p className="text-[11px] text-slate-400">ভালো বন্ধু সব সময় kind, helpful ও inclusive হয়।</p>
+                <p className="text-xs font-extrabold text-sky-800">👧 Anika, Parvin &amp; Nipa</p>
+                <p className="text-xs text-slate-900">&ldquo;Hi Nipa! We&apos;re going to play football, do you want to join?&rdquo;</p>
+                <p className="text-[11px] text-slate-600">ভালো বন্ধু সব সময় kind, helpful ও inclusive হয়।</p>
               </button>
             </div>
           ) : (
-            <div className="flex-1 flex flex-col justify-between gap-2 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-2 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="flex flex-wrap gap-1.5">
                 {U12_EXPRESSION_GROUPS.map((g, idx) => (
                   <button
@@ -1457,16 +1457,16 @@ export default function Class4English2026VisualStage({
                       handleSpeak(g.phrases);
                     }}
                     className={`px-2 py-1 rounded-lg border text-[11px] font-bold ${
-                      u12CatIdx === idx ? "bg-indigo-600 border-indigo-400 text-white" : "bg-slate-900 border-slate-800 text-slate-300"
+                      u12CatIdx === idx ? "bg-indigo-600 border-indigo-400 text-slate-900" : "bg-white shadow-2xs border-[var(--vs-border)] text-slate-700"
                     }`}
                   >
                     {g.cat}
                   </button>
                 ))}
               </div>
-              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
-                <p className="text-xs font-bold text-amber-300">{U12_EXPRESSION_GROUPS[u12CatIdx].bn}</p>
-                <p className="text-sm font-bold text-white">{U12_EXPRESSION_GROUPS[u12CatIdx].phrases}</p>
+              <div className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] space-y-1">
+                <p className="text-xs font-bold text-amber-800">{U12_EXPRESSION_GROUPS[u12CatIdx].bn}</p>
+                <p className="text-sm font-bold text-slate-900">{U12_EXPRESSION_GROUPS[u12CatIdx].phrases}</p>
               </div>
             </div>
           )}
@@ -1488,7 +1488,7 @@ export default function Class4English2026VisualStage({
             }}
           />
           {activeU13 === "sequence" ? (
-            <div className="flex-1 flex flex-col justify-between gap-2.5 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-2.5 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="grid grid-cols-5 gap-1.5">
                 {U13_BOOK_FAIR_SEQ.map((s, idx) => (
                   <button
@@ -1500,7 +1500,7 @@ export default function Class4English2026VisualStage({
                       handleSpeak(s.text);
                     }}
                     className={`p-2 rounded-xl border text-center ${
-                      u13SeqIdx === idx ? "bg-amber-500/25 border-amber-400 text-white" : "bg-slate-900 border-slate-800 text-slate-300"
+                      u13SeqIdx === idx ? "bg-amber-500/25 border-amber-400 text-slate-900" : "bg-white shadow-2xs border-[var(--vs-border)] text-slate-700"
                     }`}
                   >
                     <div className="text-base">{s.emoji}</div>
@@ -1508,13 +1508,13 @@ export default function Class4English2026VisualStage({
                   </button>
                 ))}
               </div>
-              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
-                <p className="text-sm font-bold text-white">{U13_BOOK_FAIR_SEQ[u13SeqIdx].text}</p>
-                <p className="text-xs text-emerald-300">{U13_BOOK_FAIR_SEQ[u13SeqIdx].bn}</p>
+              <div className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] space-y-1">
+                <p className="text-sm font-bold text-slate-900">{U13_BOOK_FAIR_SEQ[u13SeqIdx].text}</p>
+                <p className="text-xs text-[#006A4E]">{U13_BOOK_FAIR_SEQ[u13SeqIdx].bn}</p>
               </div>
             </div>
           ) : (
-            <div className="flex-1 flex flex-col gap-2 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col gap-2 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="flex gap-2">
                 <button
                   type="button"
@@ -1522,7 +1522,7 @@ export default function Class4English2026VisualStage({
                     setU13FormKey("biplob");
                     playChime("click");
                   }}
-                  className={`px-2.5 py-1 rounded-lg text-xs font-bold ${u13FormKey === "biplob" ? "bg-sky-600 text-white" : "bg-slate-800 text-slate-300"}`}
+                  className={`px-2.5 py-1 rounded-lg text-xs font-bold ${u13FormKey === "biplob" ? "bg-sky-600 text-slate-900" : "bg-white shadow-2xs text-slate-700"}`}
                 >
                   📖 Library Form (Biplob Barua)
                 </button>
@@ -1532,7 +1532,7 @@ export default function Class4English2026VisualStage({
                     setU13FormKey("kaniz");
                     playChime("click");
                   }}
-                  className={`px-2.5 py-1 rounded-lg text-xs font-bold ${u13FormKey === "kaniz" ? "bg-sky-600 text-white" : "bg-slate-800 text-slate-300"}`}
+                  className={`px-2.5 py-1 rounded-lg text-xs font-bold ${u13FormKey === "kaniz" ? "bg-sky-600 text-slate-900" : "bg-white shadow-2xs text-slate-700"}`}
                 >
                   🏅 Olympiad Form (Kaniz Fatema)
                 </button>
@@ -1566,7 +1566,7 @@ export default function Class4English2026VisualStage({
             }}
           />
           {activeU14 === "poem" ? (
-            <div className="flex-1 flex flex-col justify-between gap-2 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-2 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="flex flex-wrap gap-1.5">
                 {U14_STANZAS.map((st, idx) => (
                   <button
@@ -1578,23 +1578,23 @@ export default function Class4English2026VisualStage({
                       handleSpeak(st.lines.join(" "));
                     }}
                     className={`px-2.5 py-1 rounded-lg border text-[11px] font-bold ${
-                      u14StanzaIdx === idx ? "bg-emerald-600 border-emerald-400 text-white" : "bg-slate-900 border-slate-800 text-slate-300"
+                      u14StanzaIdx === idx ? "bg-emerald-600 border-emerald-400 text-slate-900" : "bg-white shadow-2xs border-[var(--vs-border)] text-slate-700"
                     }`}
                   >
                     {st.name}
                   </button>
                 ))}
               </div>
-              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
+              <div className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] space-y-1">
                 {U14_STANZAS[u14StanzaIdx].lines.map((line) => (
-                  <p key={line} className="text-xs sm:text-sm font-bold text-white leading-snug">{line}</p>
+                  <p key={line} className="text-xs sm:text-sm font-bold text-slate-900 leading-snug">{line}</p>
                 ))}
-                <p className="text-[11px] text-amber-300 pt-1">🎵 Rhyming Pairs: {U14_STANZAS[u14StanzaIdx].rhyme}</p>
-                <p className="text-xs text-emerald-300">{U14_STANZAS[u14StanzaIdx].bn}</p>
+                <p className="text-[11px] text-amber-800 pt-1">🎵 Rhyming Pairs: {U14_STANZAS[u14StanzaIdx].rhyme}</p>
+                <p className="text-xs text-[#006A4E]">{U14_STANZAS[u14StanzaIdx].bn}</p>
               </div>
             </div>
           ) : (
-            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="flex gap-2">
                 <button
                   type="button"
@@ -1602,7 +1602,7 @@ export default function Class4English2026VisualStage({
                     setU14HappyMode(true);
                     playChime("correct");
                   }}
-                  className={`flex-1 py-2 rounded-xl text-xs font-bold ${u14HappyMode ? "bg-emerald-600 text-white" : "bg-slate-800 text-slate-300"}`}
+                  className={`flex-1 py-2 rounded-xl text-xs font-bold ${u14HappyMode ? "bg-emerald-600 text-slate-900" : "bg-white shadow-2xs text-slate-700"}`}
                 >
                   😊 Happy Earth
                 </button>
@@ -1612,18 +1612,18 @@ export default function Class4English2026VisualStage({
                     setU14HappyMode(false);
                     playChime("click");
                   }}
-                  className={`flex-1 py-2 rounded-xl text-xs font-bold ${!u14HappyMode ? "bg-rose-600 text-white" : "bg-slate-800 text-slate-300"}`}
+                  className={`flex-1 py-2 rounded-xl text-xs font-bold ${!u14HappyMode ? "bg-rose-600 text-slate-900" : "bg-white shadow-2xs text-slate-700"}`}
                 >
                   😢 Sad Earth
                 </button>
               </div>
-              <div className={`p-3 rounded-xl border ${u14HappyMode ? "bg-emerald-950/40 border-emerald-500/40" : "bg-rose-950/40 border-rose-500/40"}`}>
-                <p className="text-sm font-bold text-white">
+              <div className={`p-3 rounded-xl border ${u14HappyMode ? "bg-emerald-50 border-emerald-500/40" : "bg-rose-50 border-rose-500/40"}`}>
+                <p className="text-sm font-bold text-slate-900">
                   {u14HappyMode
                     ? "🌱 Planting trees • 🚰 Saving water • 🧺 Using dustbins"
                     : "🗑️ Throwing plastic & garbage • 🪓 Cutting down forests • 💡 Wasting energy"}
                 </p>
-                <p className="text-xs text-slate-300 mt-1">
+                <p className="text-xs text-slate-700 mt-1">
                   {u14HappyMode
                     ? "Earth Hero Promise: 'I will plant a tree and never waste water!'"
                     : "মানুষের অযত্ন ও বর্জ্যে নদী-সাগর কাঁদতে শুরু করে!"}
@@ -1649,7 +1649,7 @@ export default function Class4English2026VisualStage({
             }}
           />
           {activeU15 === "pollutions" ? (
-            <div className="flex-1 flex flex-col justify-between gap-2 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-2 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
                 {U15_POLLUTION_TYPES.map((p, idx) => (
                   <button
@@ -1661,7 +1661,7 @@ export default function Class4English2026VisualStage({
                       handleSpeak(`${p.type}. ${p.cause}`);
                     }}
                     className={`p-2 rounded-xl border text-center ${
-                      u15PollIdx === idx ? "bg-teal-500/20 border-teal-400 text-white" : "bg-slate-900 border-slate-800 text-slate-300"
+                      u15PollIdx === idx ? "bg-teal-500/20 border-teal-400 text-slate-900" : "bg-white shadow-2xs border-[var(--vs-border)] text-slate-700"
                     }`}
                   >
                     <div className="text-lg">{p.emoji}</div>
@@ -1669,13 +1669,13 @@ export default function Class4English2026VisualStage({
                   </button>
                 ))}
               </div>
-              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
-                <p className="text-xs font-bold text-rose-300">কারণ: {U15_POLLUTION_TYPES[u15PollIdx].cause}</p>
-                <p className="text-xs text-emerald-300">✅ প্রতিকার: {U15_POLLUTION_TYPES[u15PollIdx].fix}</p>
+              <div className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] space-y-1">
+                <p className="text-xs font-bold text-rose-700">কারণ: {U15_POLLUTION_TYPES[u15PollIdx].cause}</p>
+                <p className="text-xs text-[#006A4E]">✅ প্রতিকার: {U15_POLLUTION_TYPES[u15PollIdx].fix}</p>
               </div>
             </div>
           ) : (
-            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="flex flex-wrap gap-1.5">
                 {[
                   { s: "We + are + polluting", full: "We are polluting our environment.", bn: "বহুবচন Subject + are + verb-ing" },
@@ -1691,22 +1691,22 @@ export default function Class4English2026VisualStage({
                       handleSpeak(ex.full);
                     }}
                     className={`px-2.5 py-1.5 rounded-xl border text-xs font-bold ${
-                      u15Subj === idx ? "bg-violet-600 border-violet-400 text-white" : "bg-slate-900 border-slate-800 text-slate-300"
+                      u15Subj === idx ? "bg-violet-600 border-violet-400 text-slate-900" : "bg-white shadow-2xs border-[var(--vs-border)] text-slate-700"
                     }`}
                   >
                     {ex.s}
                   </button>
                 ))}
               </div>
-              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800">
-                <p className="text-sm font-bold text-white">
+              <div className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)]">
+                <p className="text-sm font-bold text-slate-900">
                   {[
                     "We are polluting our environment.",
                     "Black smoke is rising from busy buses.",
                     "I am planting green trees near school.",
                   ][u15Subj]}
                 </p>
-                <p className="text-xs text-sky-300 mt-1">
+                <p className="text-xs text-sky-800 mt-1">
                   {["বহুবচন Subject + are + verb-ing", "একবচন / Uncountable + is + verb-ing", "I + am + verb-ing"][u15Subj]}
                 </p>
               </div>
@@ -1730,7 +1730,7 @@ export default function Class4English2026VisualStage({
             }}
           />
           {activeU16 === "nepal" ? (
-            <div className="flex-1 flex flex-col justify-between gap-2.5 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-2.5 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="grid grid-cols-2 gap-1.5">
                 {U16_NEPAL_FACTS.map((f, idx) => (
                   <button
@@ -1742,20 +1742,20 @@ export default function Class4English2026VisualStage({
                       handleSpeak(f.en);
                     }}
                     className={`p-2 rounded-xl border text-left ${
-                      u16FactIdx === idx ? "bg-sky-500/20 border-sky-400 text-white" : "bg-slate-900 border-slate-800 text-slate-300"
+                      u16FactIdx === idx ? "bg-sky-500/20 border-sky-400 text-slate-900" : "bg-white shadow-2xs border-[var(--vs-border)] text-slate-700"
                     }`}
                   >
                     <p className="text-xs font-bold">{f.emoji} {f.title}</p>
                   </button>
                 ))}
               </div>
-              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
-                <p className="text-xs sm:text-sm font-bold text-white">{U16_NEPAL_FACTS[u16FactIdx].en}</p>
-                <p className="text-xs text-emerald-300">{U16_NEPAL_FACTS[u16FactIdx].bn}</p>
+              <div className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] space-y-1">
+                <p className="text-xs sm:text-sm font-bold text-slate-900">{U16_NEPAL_FACTS[u16FactIdx].en}</p>
+                <p className="text-xs text-[#006A4E]">{U16_NEPAL_FACTS[u16FactIdx].bn}</p>
               </div>
             </div>
           ) : (
-            <div className="flex-1 flex flex-col justify-between gap-2.5 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-2.5 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="flex flex-wrap gap-1.5">
                 {[
                   { kind: "Yes/No Q", q: "Is Nepal a beautiful country?", r: "Yes, Nepal is a beautiful country. ('beautiful' = Adjective)" },
@@ -1771,22 +1771,22 @@ export default function Class4English2026VisualStage({
                       handleSpeak(`${item.q} ${item.r}`);
                     }}
                     className={`px-2.5 py-1 rounded-lg border text-xs font-bold ${
-                      u16QIdx === idx ? "bg-violet-600 border-violet-400 text-white" : "bg-slate-900 border-slate-800 text-slate-300"
+                      u16QIdx === idx ? "bg-violet-600 border-violet-400 text-slate-900" : "bg-white shadow-2xs border-[var(--vs-border)] text-slate-700"
                     }`}
                   >
                     {item.kind}
                   </button>
                 ))}
               </div>
-              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
-                <p className="text-xs font-bold text-amber-300">
+              <div className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] space-y-1">
+                <p className="text-xs font-bold text-amber-800">
                   Q: {[
                     "Is Nepal a beautiful country?",
                     "Where did Zarin go with her parents?",
                     "How many mountains are in Nepal?",
                   ][u16QIdx]}
                 </p>
-                <p className="text-xs text-white">
+                <p className="text-xs text-slate-900">
                   A: {[
                     "Yes, Nepal is a beautiful country. ('beautiful' = Adjective)",
                     "Zarin went to visit Nepal with her parents.",
@@ -1814,7 +1814,7 @@ export default function Class4English2026VisualStage({
             }}
           />
           {activeU17 === "atlas" ? (
-            <div className="flex-1 flex flex-col justify-between gap-2.5 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-2.5 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="grid grid-cols-2 gap-1.5">
                 {U17_PLACES.map((pl, idx) => (
                   <button
@@ -1826,23 +1826,23 @@ export default function Class4English2026VisualStage({
                       handleSpeak(pl.line);
                     }}
                     className={`p-2 rounded-xl border text-left ${
-                      u17PlaceIdx === idx ? "bg-cyan-500/20 border-cyan-400 text-white" : "bg-slate-900 border-slate-800 text-slate-300"
+                      u17PlaceIdx === idx ? "bg-cyan-500/20 border-cyan-400 text-slate-900" : "bg-white shadow-2xs border-[var(--vs-border)] text-slate-700"
                     }`}
                   >
                     <p className="text-xs font-bold">{pl.emoji} {pl.name}</p>
-                    <p className="text-[10px] text-amber-300">{pl.country}</p>
+                    <p className="text-[10px] text-amber-800">{pl.country}</p>
                   </button>
                 ))}
               </div>
-              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
-                <p className="text-xs sm:text-sm font-bold text-white">{U17_PLACES[u17PlaceIdx].line}</p>
-                <p className="text-xs text-emerald-300">{U17_PLACES[u17PlaceIdx].bn}</p>
+              <div className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] space-y-1">
+                <p className="text-xs sm:text-sm font-bold text-slate-900">{U17_PLACES[u17PlaceIdx].line}</p>
+                <p className="text-xs text-[#006A4E]">{U17_PLACES[u17PlaceIdx].bn}</p>
               </div>
             </div>
           ) : (
-            <div className="flex-1 flex flex-col justify-between gap-2.5 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-2.5 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-amber-300">বাক্য শুদ্ধকারী ({toBnDigits(u17FixIdx + 1)}/{toBnDigits(U17_FIX_SENTENCES.length)})</span>
+                <span className="text-xs font-bold text-amber-800">বাক্য শুদ্ধকারী ({toBnDigits(u17FixIdx + 1)}/{toBnDigits(U17_FIX_SENTENCES.length)})</span>
                 <button
                   type="button"
                   onClick={() => {
@@ -1850,17 +1850,17 @@ export default function Class4English2026VisualStage({
                     setU17FixedShown(false);
                     playChime("click");
                   }}
-                  className="px-2.5 py-1 rounded-lg bg-slate-800 text-xs font-bold text-slate-200"
+                  className="px-2.5 py-1 rounded-lg bg-white shadow-2xs text-xs font-bold text-slate-800"
                 >
                   পরের বাক্য →
                 </button>
               </div>
-              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
-                <p className="text-xs text-rose-300 font-mono">❌ {U17_FIX_SENTENCES[u17FixIdx].raw}</p>
+              <div className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] space-y-1.5">
+                <p className="text-xs text-rose-700 font-mono">❌ {U17_FIX_SENTENCES[u17FixIdx].raw}</p>
                 {u17FixedShown && (
                   <>
-                    <p className="text-sm font-bold text-emerald-300">✅ {U17_FIX_SENTENCES[u17FixIdx].fixed}</p>
-                    <p className="text-[11px] text-slate-300">{U17_FIX_SENTENCES[u17FixIdx].rule}</p>
+                    <p className="text-sm font-bold text-[#006A4E]">✅ {U17_FIX_SENTENCES[u17FixIdx].fixed}</p>
+                    <p className="text-[11px] text-slate-700">{U17_FIX_SENTENCES[u17FixIdx].rule}</p>
                   </>
                 )}
               </div>
@@ -1895,7 +1895,7 @@ export default function Class4English2026VisualStage({
             }}
           />
           {activeU18 === "jar" ? (
-            <div className="flex-1 flex flex-col justify-between gap-2.5 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-2.5 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
                 {U18_JAR_STAGES.map((st, idx) => (
                   <button
@@ -1907,7 +1907,7 @@ export default function Class4English2026VisualStage({
                       handleSpeak(st.line);
                     }}
                     className={`p-2 rounded-xl border text-center ${
-                      u18StageIdx === idx ? "bg-amber-500/25 border-amber-400 text-white" : "bg-slate-900 border-slate-800 text-slate-300"
+                      u18StageIdx === idx ? "bg-amber-500/25 border-amber-400 text-slate-900" : "bg-white shadow-2xs border-[var(--vs-border)] text-slate-700"
                     }`}
                   >
                     <div className="text-xl">{st.emoji}</div>
@@ -1915,13 +1915,13 @@ export default function Class4English2026VisualStage({
                   </button>
                 ))}
               </div>
-              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
-                <p className="text-xs sm:text-sm font-bold text-white">{U18_JAR_STAGES[u18StageIdx].line}</p>
-                <p className="text-xs text-emerald-300">{U18_JAR_STAGES[u18StageIdx].bn}</p>
+              <div className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] space-y-1">
+                <p className="text-xs sm:text-sm font-bold text-slate-900">{U18_JAR_STAGES[u18StageIdx].line}</p>
+                <p className="text-xs text-[#006A4E]">{U18_JAR_STAGES[u18StageIdx].bn}</p>
               </div>
             </div>
           ) : (
-            <div className="flex-1 flex flex-col justify-between gap-2.5 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-2.5 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="flex flex-wrap gap-1.5">
                 {[
                   { tag: "She + was + walking", line: "She was walking very fast through the woods.", note: "একবচন (I/He/She/It) → was + Verb-ing" },
@@ -1937,22 +1937,22 @@ export default function Class4English2026VisualStage({
                       handleSpeak(ex.line);
                     }}
                     className={`px-2.5 py-1.5 rounded-xl border text-xs font-bold ${
-                      u18TenseSubj === idx ? "bg-indigo-600 border-indigo-400 text-white" : "bg-slate-900 border-slate-800 text-slate-300"
+                      u18TenseSubj === idx ? "bg-indigo-600 border-indigo-400 text-slate-900" : "bg-white shadow-2xs border-[var(--vs-border)] text-slate-700"
                     }`}
                   >
                     {ex.tag}
                   </button>
                 ))}
               </div>
-              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
-                <p className="text-sm font-bold text-white">
+              <div className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] space-y-1">
+                <p className="text-sm font-bold text-slate-900">
                   {[
                     "She was walking very fast through the woods.",
                     "The old woman was begging for cold water.",
                     "Abid and Neelima were helping poor people.",
                   ][u18TenseSubj]}
                 </p>
-                <p className="text-xs text-amber-300">
+                <p className="text-xs text-amber-800">
                   {[
                     "একবচন (I/He/She/It) → was + Verb-ing",
                     "অতীতের নির্দিষ্ট সময়ে চলমান কাজ!",

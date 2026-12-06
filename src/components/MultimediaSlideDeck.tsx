@@ -2050,7 +2050,7 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
           ? "fixed inset-0 z-50 rounded-none h-screen w-screen overflow-hidden bg-slate-900" 
           : isZenMode
           ? "fixed inset-0 z-50 rounded-none h-screen w-screen overflow-hidden bg-slate-950 text-slate-100"
-          : "w-full min-h-[520px] sm:min-h-[680px] rounded-2xl sm:rounded-3xl overflow-x-clip sm:overflow-hidden"
+          : "w-full min-w-0 min-h-[520px] sm:min-h-[680px] rounded-2xl sm:rounded-3xl overflow-x-clip sm:overflow-hidden"
       }`}
     >
       {/* 🧘 Minimalist Zen / Classroom Focus Bar */}
@@ -2139,34 +2139,36 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
 
         {/* Center: 3-in-1 Story Presentation Mode Switcher (Integrated directly into Top Dock) */}
         {isStorySlide && (
-          <SegmentedControl
-            value={storyViewMode}
-            onChange={(v) => {
-              setStoryViewMode(v);
-              playChime("click");
-            }}
-            ariaLabel="গল্প উপস্থাপনা মোড"
-            roleMode="radiogroup"
-            size="sm"
-            options={[
-              {
-                value: "split",
-                label: "স্প্লিট (৫০/৫০)",
-                shortLabel: "স্প্লিট",
-                icon: <Columns2 className="w-3.5 h-3.5" />,
-              },
-              {
-                value: "visual",
-                label: "ছবি",
-                icon: <ImageIcon className="w-3.5 h-3.5" />,
-              },
-              {
-                value: "text",
-                label: "লেখা",
-                icon: <BookOpen className="w-3.5 h-3.5" />,
-              },
-            ]}
-          />
+          <div className="max-w-full overflow-x-auto no-scrollbar">
+            <SegmentedControl
+              value={storyViewMode}
+              onChange={(v) => {
+                setStoryViewMode(v);
+                playChime("click");
+              }}
+              ariaLabel="গল্প উপস্থাপনা মোড"
+              roleMode="radiogroup"
+              size="sm"
+              options={[
+                {
+                  value: "split",
+                  label: "স্প্লিট (৫০/৫০)",
+                  shortLabel: "স্প্লিট",
+                  icon: <Columns2 className="w-3.5 h-3.5" />,
+                },
+                {
+                  value: "visual",
+                  label: "ছবি",
+                  icon: <ImageIcon className="w-3.5 h-3.5" />,
+                },
+                {
+                  value: "text",
+                  label: "লেখা",
+                  icon: <BookOpen className="w-3.5 h-3.5" />,
+                },
+              ]}
+            />
+          </div>
         )}
 
         {/* Right: Audio Phonics Capsule & Studio Tools */}
@@ -2571,9 +2573,9 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
               <div className="space-y-3">
                 {/* Mode 1: Split-View (50/50 Side-by-Side) */}
                 {storyViewMode === "split" && (
-                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-4 items-stretch min-h-[460px] lg:h-[calc(100vh-215px)] lg:max-h-[580px]">
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-4 items-stretch min-h-[460px] lg:h-[calc(100vh-215px)] lg:max-h-[580px] min-w-0">
                     {/* Left 50%: Lazy-Loaded Visual Stage */}
-                    <div className="h-full flex flex-col min-h-0">
+                    <div className="h-full flex flex-col min-h-0 min-w-0">
                       <SlideVisualStageHost
                         deckId={activeDeck.id}
                         activeDeck={activeDeck}
@@ -2585,7 +2587,7 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
                       />
                     </div>
                     {/* Right 50%: Tabbed Story Reading & Roleplay Arena */}
-                    <div data-paper-card="true" className="h-full flex flex-col min-h-0 p-3.5 sm:p-5 rounded-3xl bg-white border border-slate-200 shadow-2xs">
+                    <div data-paper-card="true" className="h-full flex flex-col min-h-0 min-w-0 p-3.5 sm:p-5 rounded-3xl bg-white border border-slate-200 shadow-2xs">
                       <div className="flex-1 overflow-y-auto pr-1 sm:pr-1.5 scrollbar-thin scrollbar-thumb-purple-200 hover:scrollbar-thumb-purple-300 min-h-0 space-y-4">
                         {renderStoryContent()}
                         <SlideInteractiveActivities
@@ -2607,9 +2609,9 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
                         />
                       </div>
                       {currentSlide.content.banglaExplanation && (
-                        <div className="mt-2.5 pt-2 border-t border-purple-100 flex items-start justify-between gap-2 shrink-0">
-                          <p className="text-[11px] sm:text-xs text-purple-900 font-medium leading-relaxed">
-                            <strong className="text-purple-950 font-bold">বাংলা ভাবার্থ:</strong> {currentSlide.content.banglaExplanation}
+                        <div className="mt-2.5 pt-2 border-t border-emerald-100 flex flex-wrap items-start justify-between gap-2 shrink-0 min-w-0">
+                          <p className="text-[11px] sm:text-xs text-slate-700 font-medium leading-relaxed min-w-0 flex-1">
+                            <strong className="text-[#006A4E] font-bold">বাংলা ভাবার্থ:</strong> {currentSlide.content.banglaExplanation}
                           </p>
                           <Button
                             size="sm"
@@ -2627,41 +2629,60 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
                   </div>
                 )}
 
-                    {/* Mode 2: Full-Screen Visual Theater */}
+                    {/* Mode 2: Full-Screen Visual Storybook Showcase */}
                     {storyViewMode === "visual" && (
-                      <div className="space-y-3">
-                        <SlideVisualStageHost
-                          deckId={activeDeck.id}
-                          activeDeck={activeDeck}
-                          currentSlide={currentSlide}
-                          isFullTheater={true}
-                          playChime={playChime}
-                          handleSpeak={handleSpeak}
-                          onOpenWorksheet={() => setShowWorksheetModal(true)}
-                        />
-                        {/* Cinema Subtitle Bar below the visual stage */}
-                        <div data-paper-card="true" className="p-3.5 rounded-2xl bg-white border border-purple-100 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                          <div className="flex items-center gap-2">
-                            <span className="p-2 bg-purple-100 text-purple-700 rounded-xl">
-                              <Volume2 className="w-4 h-4" />
-                            </span>
-                            <div>
-                              <p className="text-xs sm:text-sm font-bold text-slate-800">
+                      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 items-stretch min-w-0">
+                        <div className="lg:col-span-8 min-w-0 flex flex-col">
+                          <SlideVisualStageHost
+                            deckId={activeDeck.id}
+                            activeDeck={activeDeck}
+                            currentSlide={currentSlide}
+                            isFullTheater={true}
+                            playChime={playChime}
+                            handleSpeak={handleSpeak}
+                            onOpenWorksheet={() => setShowWorksheetModal(true)}
+                          />
+                        </div>
+                        {/* Coordinated Light Storybook Caption & Audio Spotlight */}
+                        <div
+                          data-paper-card="true"
+                          className="lg:col-span-4 min-w-0 p-4 rounded-3xl bg-white border border-[#CBE5D8] shadow-xs flex flex-col justify-between gap-3"
+                        >
+                          <div className="space-y-2.5">
+                            <div className="flex items-center gap-2">
+                              <span className="p-2 bg-[#EEF8F3] text-[#006A4E] border border-[#CBE5D8] rounded-xl shrink-0">
+                                <Volume2 className="w-4 h-4" />
+                              </span>
+                              <div className="min-w-0">
+                                <p className="text-xs font-bold text-[#00563F] truncate">
+                                  সচিত্র পাঠ ও ধ্বনি স্পটলাইট
+                                </p>
+                                <p className="text-[11px] text-slate-500 font-medium">
+                                  উচ্চারণ শুনতে বাক্য বা ছবিতে চাপুন
+                                </p>
+                              </div>
+                            </div>
+
+                            <div className="p-3 rounded-2xl bg-[#F4FBF7] border border-[#D4ECDF]">
+                              <p className="text-sm font-bold text-slate-900 leading-relaxed">
                                 {activeSentenceIndex !== null && currentSlide.content.englishText[activeSentenceIndex]
                                   ? currentSlide.content.englishText[activeSentenceIndex]
                                   : currentSlide.content.englishText[0]}
                               </p>
-                              <p className="text-[11px] text-slate-500 font-medium">
-                                চলমান বাক্য • শব্দে শব্দে উচ্চারণ শুনতে ছবিতে ক্লিক করুন
-                              </p>
                             </div>
+
+                            {currentSlide.content.banglaExplanation && (
+                              <p className="text-xs text-slate-700 font-medium leading-relaxed px-1">
+                                <strong className="text-[#006A4E]">ভাবার্থ:</strong> {currentSlide.content.banglaExplanation}
+                              </p>
+                            )}
                           </div>
 
-                          <div className="flex items-center gap-2 shrink-0">
+                          <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
                             <button
                               type="button"
                               onClick={playSlideAudio}
-                              className="px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs flex items-center gap-1.5 shadow-2xs transition-all active:scale-95"
+                              className="flex-1 justify-center px-3 py-2 rounded-xl bg-[#006A4E] hover:bg-[#005C44] text-white font-bold text-xs flex items-center gap-1.5 shadow-2xs transition-colors cursor-pointer"
                             >
                               <Play className="w-3.5 h-3.5" />
                               <span>পুরো দৃশ্য শুনুন</span>
@@ -2672,10 +2693,10 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
                                 setStoryViewMode("text");
                                 playChime("click");
                               }}
-                              className="px-3 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-200 font-bold text-xs flex items-center gap-1.5 transition-all"
+                              className="px-3 py-2 rounded-xl bg-[#EEF8F3] hover:bg-[#DDF1E7] text-[#00563F] border border-[#CBE5D8] font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
                             >
                               <BookOpen className="w-3.5 h-3.5" />
-                              <span>বড় টেক্সট পড়ুন ➔</span>
+                              <span>বড় টেক্সট পড়ুন</span>
                             </button>
                           </div>
                         </div>
@@ -2781,7 +2802,7 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
           }`}
         >
           {/* Prev / Next Buttons */}
-          <div className="flex items-center gap-2 order-2 sm:order-1">
+          <div className="flex flex-wrap items-center justify-center gap-2 order-2 sm:order-1 max-w-full">
             <Button
               variant="secondary"
               size="md"

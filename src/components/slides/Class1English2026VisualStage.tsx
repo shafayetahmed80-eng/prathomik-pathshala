@@ -142,8 +142,8 @@ export default function Class1English2026VisualStage({
       return (
         <div className="space-y-3">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <div className="bg-[#1b1b1d] border border-[#242428] rounded-xl p-3.5 space-y-2.5">
-              <div className="text-xs font-medium text-sky-400">
+            <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3.5 space-y-2.5">
+              <div className="text-xs font-medium text-sky-700">
                 Unit 1 Dialogue Steps
               </div>
               <div className="flex flex-wrap gap-1.5">
@@ -158,21 +158,21 @@ export default function Class1English2026VisualStage({
                     }}
                     className={`px-2.5 py-1.5 rounded-lg text-xs border transition-colors ${
                       greetStep === idx
-                        ? "bg-sky-500 text-[#141415] border-sky-400 font-semibold"
-                        : "bg-[#141415] border-[#242428] text-[#a1a1a6] hover:text-[#ededed]"
+                        ? "bg-sky-600 text-white shadow-2xs border-sky-500 font-semibold"
+                        : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-600 hover:text-slate-900"
                     }`}
                   >
                     {st.title}
                   </button>
                 ))}
               </div>
-              <div className="bg-[#141415] border border-[#242428] rounded-lg p-3 text-xs text-[#ededed]">
+              <div className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg p-3 text-xs text-slate-900">
                 {stages[greetStep].line}
               </div>
             </div>
 
-            <div className="bg-[#1b1b1d] border border-[#242428] rounded-xl p-3.5 space-y-2.5">
-              <div className="text-xs font-medium text-sky-400">
+            <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3.5 space-y-2.5">
+              <div className="text-xs font-medium text-sky-700">
                 Rhyme: Two Little Blackbirds (L6)
               </div>
               <div className="grid grid-cols-2 gap-2">
@@ -190,8 +190,8 @@ export default function Class1English2026VisualStage({
                     }}
                     className={`p-2.5 rounded-lg border text-xs transition-colors ${
                       birdsOnWall[bird]
-                        ? "bg-sky-500/15 border-sky-400 text-sky-200"
-                        : "bg-[#141415] border-[#242428] text-[#71717a]"
+                        ? "bg-sky-500/15 border-sky-500 text-sky-900"
+                        : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-500"
                     }`}
                   >
                     <div className="font-semibold capitalize">{bird}</div>
@@ -210,7 +210,7 @@ export default function Class1English2026VisualStage({
       return (
         <div className="space-y-3">
           <div className="flex items-center justify-between flex-wrap gap-2">
-            <span className="text-xs font-medium text-sky-400">
+            <span className="text-xs font-medium text-sky-700">
               Unit 2 (L1–21): Alphabet aA–zZ & Numbers 1–10
             </span>
             <div className="flex gap-1.5">
@@ -221,8 +221,8 @@ export default function Class1English2026VisualStage({
                   onClick={() => setU2Mode(m)}
                   className={`px-3 py-1 rounded-lg text-xs font-medium border transition-colors ${
                     u2Mode === m
-                      ? "bg-sky-500/20 border-sky-400 text-sky-300"
-                      : "bg-[#1b1b1d] border-[#242428] text-[#a1a1a6]"
+                      ? "bg-sky-500/20 border-sky-500 text-sky-800"
+                      : "bg-white/95 shadow-2xs border-[var(--vs-border)] text-slate-600"
                   }`}
                 >
                   {m === "alpha" ? "Alphabet aA–zZ" : "Numbers 1–10"}
@@ -245,22 +245,22 @@ export default function Class1English2026VisualStage({
                     }}
                     className={`py-1.5 rounded-md text-xs font-semibold border transition-colors ${
                       letterIdx === idx
-                        ? "bg-sky-400 text-[#141415] border-sky-300"
-                        : "bg-[#1b1b1d] border-[#242428] text-[#ededed] hover:border-sky-400/40"
+                        ? "bg-sky-600 text-white shadow-2xs border-sky-300"
+                        : "bg-white/95 shadow-2xs border-[var(--vs-border)] text-slate-900 hover:border-sky-500/40"
                     }`}
                   >
                     {item.letter}
                   </button>
                 ))}
               </div>
-              <div className="bg-[#1b1b1d] border border-[#242428] rounded-xl p-3.5 flex items-center justify-between">
+              <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3.5 flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-xl bg-sky-500/15 border border-sky-400/40 flex items-center justify-center text-xl font-bold text-sky-300">
+                  <div className="w-12 h-12 rounded-xl bg-sky-500/15 border border-sky-500/40 flex items-center justify-center text-xl font-bold text-sky-800">
                     {curr.letter}
                   </div>
                   <div>
-                    <div className="text-sm font-semibold text-[#ededed]">{curr.word}</div>
-                    <div className="text-xs text-[#a1a1a6]">
+                    <div className="text-sm font-semibold text-slate-900">{curr.word}</div>
+                    <div className="text-xs text-slate-600">
                       Class 1 NCTB Textbook Word
                     </div>
                   </div>
@@ -268,7 +268,7 @@ export default function Class1English2026VisualStage({
                 <button
                   type="button"
                   onClick={() => handleSpeak(curr.word)}
-                  className="p-2 rounded-lg bg-[#141415] border border-[#242428] text-sky-400"
+                  className="p-2 rounded-lg bg-[#F8FAFC] border border-[var(--vs-border)] text-sky-700"
                   aria-label="Listen"
                 >
                   <Volume2 className="w-4 h-4" strokeWidth={1.5} />
@@ -276,7 +276,7 @@ export default function Class1English2026VisualStage({
               </div>
             </div>
           ) : (
-            <div className="bg-[#1b1b1d] border border-[#242428] rounded-xl p-3.5 space-y-2.5">
+            <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3.5 space-y-2.5">
               <div className="flex flex-wrap gap-1.5">
                 {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
                   <button
@@ -289,8 +289,8 @@ export default function Class1English2026VisualStage({
                     }}
                     className={`w-9 h-9 rounded-lg text-sm font-bold tabular-nums border transition-colors ${
                       numberCount === n
-                        ? "bg-sky-400 text-[#141415] border-sky-300"
-                        : "bg-[#141415] border-[#242428] text-[#ededed]"
+                        ? "bg-sky-600 text-white shadow-2xs border-sky-300"
+                        : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-900"
                     }`}
                   >
                     {n}
@@ -301,13 +301,13 @@ export default function Class1English2026VisualStage({
                 {Array.from({ length: numberCount }).map((_, idx) => (
                   <span
                     key={idx}
-                    className="w-6 h-6 rounded-full bg-sky-400/20 border border-sky-400 text-sky-300 text-xs tabular-nums flex items-center justify-center font-semibold"
+                    className="w-6 h-6 rounded-full bg-sky-400/20 border border-sky-500 text-sky-800 text-xs tabular-nums flex items-center justify-center font-semibold"
                   >
                     {idx + 1}
                   </span>
                 ))}
               </div>
-              <p className="text-xs text-[#a1a1a6]">
+              <p className="text-xs text-slate-600">
                 Rhyme: One, two, three, four, five, once I caught a fish alive; Six, seven, eight, nine, ten.
               </p>
             </div>
@@ -320,9 +320,9 @@ export default function Class1English2026VisualStage({
       return (
         <div className="space-y-3">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <div className="bg-[#1b1b1d] border border-[#242428] rounded-xl p-3.5 space-y-2.5">
+            <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3.5 space-y-2.5">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-medium text-sky-400">
+                <span className="text-xs font-medium text-sky-700">
                   Mouri & Kazi: Simon Says Switch
                 </span>
                 <button
@@ -330,8 +330,8 @@ export default function Class1English2026VisualStage({
                   onClick={() => setSimonActive((s) => !s)}
                   className={`px-2.5 py-1 rounded-md text-xs border transition-colors ${
                     simonActive
-                      ? "bg-emerald-500/20 border-emerald-400 text-emerald-300"
-                      : "bg-amber-500/20 border-amber-400 text-amber-300"
+                      ? "bg-emerald-500/20 border-emerald-500 text-[#006A4E]"
+                      : "bg-amber-500/20 border-amber-500 text-amber-800"
                   }`}
                 >
                   {simonActive ? "Simon says: Act" : "No Simon: Wait"}
@@ -346,7 +346,7 @@ export default function Class1English2026VisualStage({
                       onClick={() =>
                         handleSpeak(simonActive ? `Simon says ${cmd}` : cmd)
                       }
-                      className="text-left px-2.5 py-2 rounded-lg bg-[#141415] border border-[#242428] hover:border-sky-400/40 text-xs text-[#ededed] transition-colors"
+                      className="text-left px-2.5 py-2 rounded-lg bg-[#F8FAFC] border border-[var(--vs-border)] hover:border-sky-500/40 text-xs text-slate-900 transition-colors"
                     >
                       {simonActive ? `Simon says: ${cmd}` : cmd}
                     </button>
@@ -355,8 +355,8 @@ export default function Class1English2026VisualStage({
               </div>
             </div>
 
-            <div className="bg-[#1b1b1d] border border-[#242428] rounded-xl p-3.5 space-y-2">
-              <div className="text-xs font-medium text-sky-400 flex items-center gap-1.5">
+            <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3.5 space-y-2">
+              <div className="text-xs font-medium text-sky-700 flex items-center gap-1.5">
                 <Hand className="w-3.5 h-3.5" strokeWidth={1.5} />
                 15 Body Parts (Song: Head, Shoulders, Knees and Toes)
               </div>
@@ -371,8 +371,8 @@ export default function Class1English2026VisualStage({
                     }}
                     className={`px-2 py-1 rounded-md text-xs border capitalize transition-colors ${
                       bodyIdx === idx
-                        ? "bg-sky-400 text-[#141415] border-sky-300 font-semibold"
-                        : "bg-[#141415] border-[#242428] text-[#ededed]"
+                        ? "bg-sky-600 text-white shadow-2xs border-sky-300 font-semibold"
+                        : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-900"
                     }`}
                   >
                     {part}
@@ -400,16 +400,16 @@ export default function Class1English2026VisualStage({
                 }}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
                   sceneIdx === idx
-                    ? "bg-sky-500 text-[#141415] border-sky-400 font-semibold"
-                    : "bg-[#1b1b1d] border-[#242428] text-[#a1a1a6] hover:text-[#ededed]"
+                    ? "bg-sky-600 text-white shadow-2xs border-sky-500 font-semibold"
+                    : "bg-white/95 shadow-2xs border-[var(--vs-border)] text-slate-600 hover:text-slate-900"
                 }`}
               >
                 {scene.label}
               </button>
             ))}
           </div>
-          <div className="bg-[#1b1b1d] border border-[#242428] rounded-xl p-3.5 space-y-2.5">
-            <div className="text-xs text-sky-300 font-medium">
+          <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3.5 space-y-2.5">
+            <div className="text-xs text-sky-800 font-medium">
               Nue Ching & Nafis ask: What&apos;s this?
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -418,7 +418,7 @@ export default function Class1English2026VisualStage({
                   key={item}
                   type="button"
                   onClick={() => handleSpeak(`What is this? It is ${item}.`)}
-                  className="text-left px-3 py-2 rounded-lg bg-[#141415] border border-[#242428] hover:border-sky-400/50 text-xs text-[#ededed] transition-colors"
+                  className="text-left px-3 py-2 rounded-lg bg-[#F8FAFC] border border-[var(--vs-border)] hover:border-sky-500/50 text-xs text-slate-900 transition-colors"
                 >
                   It&apos;s {item}
                 </button>
@@ -446,8 +446,8 @@ export default function Class1English2026VisualStage({
                 onClick={() => setU5Mode(m.id as "sounds" | "homes" | "family")}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
                   u5Mode === m.id
-                    ? "bg-sky-500/20 border-sky-400 text-sky-300"
-                    : "bg-[#1b1b1d] border-[#242428] text-[#a1a1a6]"
+                    ? "bg-sky-500/20 border-sky-500 text-sky-800"
+                    : "bg-white/95 shadow-2xs border-[var(--vs-border)] text-slate-600"
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" strokeWidth={1.5} />
@@ -470,12 +470,12 @@ export default function Class1English2026VisualStage({
                 }}
                 className={`p-3 rounded-xl border text-left transition-colors ${
                   animalIdx === idx
-                    ? "bg-sky-500/15 border-sky-400 text-sky-200"
-                    : "bg-[#1b1b1d] border-[#242428] text-[#ededed]"
+                    ? "bg-sky-500/15 border-sky-500 text-sky-900"
+                    : "bg-white/95 shadow-2xs border-[var(--vs-border)] text-slate-900"
                 }`}
               >
                 <div className="text-sm font-semibold">{a.animal}</div>
-                <div className="text-xs text-sky-300">says {a.sound}</div>
+                <div className="text-xs text-sky-800">says {a.sound}</div>
               </button>
             ))}
           </div>
@@ -488,10 +488,10 @@ export default function Class1English2026VisualStage({
                 key={h.who}
                 type="button"
                 onClick={() => handleSpeak(`${h.who} lives in ${h.where}`)}
-                className="p-3 rounded-xl bg-[#1b1b1d] border border-[#242428] hover:border-sky-400/40 text-left transition-colors"
+                className="p-3 rounded-xl bg-white/95 shadow-2xs border border-[var(--vs-border)] hover:border-sky-500/40 text-left transition-colors"
               >
-                <div className="text-xs font-semibold text-sky-300">{h.who}</div>
-                <div className="text-xs text-[#ededed] mt-0.5">lives in {h.where}</div>
+                <div className="text-xs font-semibold text-sky-800">{h.who}</div>
+                <div className="text-xs text-slate-900 mt-0.5">lives in {h.where}</div>
               </button>
             ))}
           </div>
@@ -510,16 +510,16 @@ export default function Class1English2026VisualStage({
                   }}
                   className={`p-2.5 rounded-xl border text-left transition-colors ${
                     familyIdx === idx
-                      ? "bg-sky-500/20 border-sky-400 text-sky-200"
-                      : "bg-[#1b1b1d] border-[#242428] text-[#ededed]"
+                      ? "bg-sky-500/20 border-sky-500 text-sky-900"
+                      : "bg-white/95 shadow-2xs border-[var(--vs-border)] text-slate-900"
                   }`}
                 >
                   <div className="text-xs font-semibold">{f.member}</div>
-                  <div className="text-[11px] text-[#a1a1a6]">{f.bn}</div>
+                  <div className="text-[11px] text-slate-600">{f.bn}</div>
                 </button>
               ))}
             </div>
-            <div className="bg-[#1b1b1d] border border-[#242428] rounded-lg px-3 py-2 text-xs text-sky-300">
+            <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-lg px-3 py-2 text-xs text-sky-800">
               {FAMILY_TREE_U5[familyIdx].ask}
             </div>
           </div>
@@ -529,24 +529,24 @@ export default function Class1English2026VisualStage({
   };
 
   return (
-    <div className="w-full h-full bg-[#141415] border border-white/[0.08] rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4 text-[#ededed] select-none overflow-y-auto">
+    <div className="w-full h-full vs-storybook-canvas border rounded-3xl p-4 sm:p-5 flex flex-col justify-between gap-4 text-slate-900 select-none overflow-y-auto">
       {/* Header */}
-      <div className="flex items-center justify-between flex-wrap gap-2 border-b border-white/[0.06] pb-3">
+      <div className="flex items-center justify-between flex-wrap gap-2 border-b border-[var(--vs-border)] pb-3">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400">
+          <div className="w-8 h-8 rounded-lg bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-700">
             <BookOpen className="w-4 h-4" strokeWidth={1.5} />
           </div>
           <div>
-            <h3 className="text-sm font-semibold tracking-tight text-[#ededed]">
+            <h3 className="text-sm font-semibold tracking-tight text-slate-900">
               Class 1 English Interactive Studio (NCTB 2026)
             </h3>
-            <p className="text-xs text-[#a1a1a6] truncate max-w-[320px] sm:max-w-[480px]">
+            <p className="text-xs text-slate-600 truncate max-w-[320px] sm:max-w-[480px]">
               {deck.lesson} • Slide {toBnDigits(currentSlide.id)}/{toBnDigits(deck.totalSlides)}
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-1 bg-[#1b1b1d] p-1 rounded-xl border border-[#242428]">
+        <div className="flex items-center gap-1 bg-white/95 shadow-2xs p-1 rounded-xl border border-[var(--vs-border)]">
           {[
             { id: "lab", label: "Unit Lab", icon: Sparkles },
             { id: "vocab", label: "Key Words", icon: ClipboardList },
@@ -561,8 +561,8 @@ export default function Class1English2026VisualStage({
                 onClick={() => setTab(item.id as EngTab)}
                 className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                   active
-                    ? "bg-sky-400 text-[#141415]"
-                    : "text-[#a1a1a6] hover:text-[#ededed]"
+                    ? "bg-sky-600 text-white shadow-2xs"
+                    : "text-slate-600 hover:text-slate-900"
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" strokeWidth={1.5} />
@@ -584,17 +584,17 @@ export default function Class1English2026VisualStage({
                 key={v.word}
                 type="button"
                 onClick={() => handleSpeak(`${v.word}. ${v.example}`)}
-                className="w-full text-left bg-[#1b1b1d] border border-[#242428] hover:border-sky-400/40 rounded-xl p-3 flex items-center justify-between gap-3 transition-colors"
+                className="w-full text-left bg-white/95 shadow-2xs border border-[var(--vs-border)] hover:border-sky-500/40 rounded-xl p-3 flex items-center justify-between gap-3 transition-colors"
               >
                 <div className="space-y-0.5">
                   <div className="flex items-center gap-2">
-                    <span className="text-sm font-semibold text-sky-300">{v.word}</span>
-                    <span className="text-xs text-[#71717a]">{v.phonetic}</span>
+                    <span className="text-sm font-semibold text-sky-800">{v.word}</span>
+                    <span className="text-xs text-slate-500">{v.phonetic}</span>
                   </div>
-                  <div className="text-xs text-[#ededed]">{v.meaning}</div>
-                  <div className="text-[11px] text-[#a1a1a6]">{v.example}</div>
+                  <div className="text-xs text-slate-900">{v.meaning}</div>
+                  <div className="text-[11px] text-slate-600">{v.example}</div>
                 </div>
-                <Volume2 className="w-4 h-4 text-sky-400 shrink-0" strokeWidth={1.5} />
+                <Volume2 className="w-4 h-4 text-sky-700 shrink-0" strokeWidth={1.5} />
               </button>
             ))}
           </div>
@@ -605,16 +605,16 @@ export default function Class1English2026VisualStage({
             {dialogueList.map((d, idx) => (
               <div
                 key={idx}
-                className="bg-[#1b1b1d] border border-[#242428] rounded-xl p-3 flex items-start justify-between gap-3"
+                className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 flex items-start justify-between gap-3"
               >
                 <div className="space-y-0.5">
-                  <div className="text-xs font-semibold text-sky-300">{d.speaker}</div>
-                  <div className="text-xs text-[#ededed]">{d.text}</div>
+                  <div className="text-xs font-semibold text-sky-800">{d.speaker}</div>
+                  <div className="text-xs text-slate-900">{d.text}</div>
                 </div>
                 <button
                   type="button"
                   onClick={() => handleSpeak(d.text)}
-                  className="p-1.5 rounded-lg bg-[#141415] border border-[#242428] text-sky-400 shrink-0"
+                  className="p-1.5 rounded-lg bg-[#F8FAFC] border border-[var(--vs-border)] text-sky-700 shrink-0"
                   aria-label="Play dialogue line"
                 >
                   <Volume2 className="w-3.5 h-3.5" strokeWidth={1.5} />

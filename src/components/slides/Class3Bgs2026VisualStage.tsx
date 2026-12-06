@@ -47,8 +47,8 @@ function BgsTabStrip<T extends string>({
             onClick={() => onSelect(t.id)}
             className={`h-8 px-3 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
               isActive
-                ? "bg-[#242428] border-[#14b8a6]/70 text-[#5eead4]"
-                : "bg-[#1b1b1d] border-white/[0.06] text-[#a1a1a6] hover:bg-[#222225] hover:text-[#ededed]"
+                ? "bg-[var(--vs-tint)] border-[#14b8a6]/70 text-[#5eead4]"
+                : "bg-white/95 shadow-2xs border-[var(--vs-border)] text-slate-600 hover:bg-slate-100 hover:text-slate-900"
             }`}
           >
             {t.label}
@@ -85,7 +85,7 @@ function Ch1EnvLab({
       />
 
       {envTab === "natural" && (
-        <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-2">
+        <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-2">
           <div className="flex items-center gap-2 text-[#5eead4] font-medium">
             <Trees className="w-4 h-4" strokeWidth={1.5} />
             <span>প্রকৃতির নিজের তৈরি উপাদানসমূহ</span>
@@ -99,7 +99,7 @@ function Ch1EnvLab({
             ].map((item) => (
               <div
                 key={item}
-                className="bg-[#141415] border border-white/[0.06] rounded-lg p-2 text-[#ededed]"
+                className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg p-2 text-slate-900"
               >
                 {item}
               </div>
@@ -109,7 +109,7 @@ function Ch1EnvLab({
       )}
 
       {envTab === "social" && (
-        <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-2">
+        <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-2">
           <div className="flex items-center gap-2 text-[#5eead4] font-medium">
             <Building2 className="w-4 h-4" strokeWidth={1.5} />
             <span>মানুষের তৈরি সামাজিক উপাদান</span>
@@ -123,7 +123,7 @@ function Ch1EnvLab({
             ].map((item) => (
               <div
                 key={item}
-                className="bg-[#141415] border border-white/[0.06] rounded-lg p-2 text-[#ededed]"
+                className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg p-2 text-slate-900"
               >
                 {item}
               </div>
@@ -133,22 +133,22 @@ function Ch1EnvLab({
       )}
 
       {envTab === "seasons" && (
-        <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-2">
+        <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-2">
           <div className="grid grid-cols-2 gap-2">
-            <div className="bg-[#141415] border border-white/[0.06] rounded-lg p-2.5">
+            <div className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg p-2.5">
               <div className="text-[#5eead4] font-medium">অতিবৃষ্টি বনাম অনাবৃষ্টি</div>
-              <p className="text-[#a1a1a6] mt-1">
+              <p className="text-slate-600 mt-1">
                 অতিবৃষ্টি → বন্যা ডেকে আনে; অনাবৃষ্টি → খরা সৃষ্টি করে।
               </p>
             </div>
-            <div className="bg-[#141415] border border-white/[0.06] rounded-lg p-2.5">
+            <div className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg p-2.5">
               <div className="text-[#5eead4] font-medium">ডাস্টবিন ও পাটের ব্যাগ</div>
-              <p className="text-[#a1a1a6] mt-1">
+              <p className="text-slate-600 mt-1">
                 গাছ লাগানো, পলিথিন বর্জন এবং ময়লা নির্দিষ্ট ডাস্টবিনে ফেলা জরুরি।
               </p>
             </div>
           </div>
-          <div className="text-[#a1a1a6]">
+          <div className="text-slate-600">
             ঋতুর ফল: গ্রীষ্ম (আম-কাঁঠাল), বর্ষা (জামরুল-আমড়া), শীত (কমলা-বরই), বারোমাসি (কলা-পেঁপে)।
           </div>
         </div>
@@ -167,9 +167,9 @@ function Ch2UnityLab({
 
   return (
     <div className="flex-1 flex flex-col justify-between gap-3 text-xs">
-      <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-2.5">
+      <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-2.5">
         <div className="flex items-center justify-between">
-          <span className="font-medium text-[#ededed]">
+          <span className="font-medium text-slate-900">
             ছেলে-মেয়ে সমতা যাচাই (পাঠ্যবই তুলনা)
           </span>
           <Scale className="w-4 h-4 text-[#14b8a6]" strokeWidth={1.5} />
@@ -183,8 +183,8 @@ function Ch2UnityLab({
             }}
             className={`h-8 rounded-lg border cursor-pointer transition-colors ${
               familyView === 1
-                ? "bg-[#242428] border-[#14b8a6] text-[#5eead4]"
-                : "bg-[#141415] border-white/[0.06] text-[#a1a1a6]"
+                ? "bg-[var(--vs-tint)] border-[#14b8a6] text-[#5eead4]"
+                : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-600"
             }`}
           >
             পরিবার-১ (সালাম মিয়া)
@@ -197,20 +197,20 @@ function Ch2UnityLab({
             }}
             className={`h-8 rounded-lg border cursor-pointer transition-colors ${
               familyView === 2
-                ? "bg-[#242428] border-[#f59e0b] text-[#fcd34d]"
-                : "bg-[#141415] border-white/[0.06] text-[#a1a1a6]"
+                ? "bg-[var(--vs-tint)] border-[#f59e0b] text-amber-800"
+                : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-600"
             }`}
           >
             পরিবার-২ (হাসান আলী)
           </button>
         </div>
-        <div className="bg-[#141415] border border-white/[0.06] rounded-lg p-3 space-y-1">
-          <div className="text-[#ededed] font-medium">
+        <div className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg p-3 space-y-1">
+          <div className="text-slate-900 font-medium">
             {familyView === 1
               ? "মেহেদী ও তিশা মিলেমিশে ঘরের কাজ ও পড়াশোনা করে"
               : "রনি বাইরে খেলা করে আর সানজারা একা ঘরের সব কাজ করে"}
           </div>
-          <p className="text-[#a1a1a6]">
+          <p className="text-slate-600">
             {familyView === 1
               ? "এখানে ছেলে ও মেয়ের সমান সুযোগ ও সহযোগিতা রয়েছে — এটিই আদর্শ পরিবার।"
               : "ছেলেকে খেলতে দিয়ে মেয়েকে একা কাজে রাখা বৈষম্য — সবার সমান সুযোগ থাকা উচিত।"}
@@ -218,7 +218,7 @@ function Ch2UnityLab({
         </div>
       </div>
 
-      <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-2.5 space-y-1 text-[#a1a1a6]">
+      <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-2.5 space-y-1 text-slate-600">
         <div className="text-[#5eead4] font-medium">
           বৈচিত্র্যে ঐক্য ও বিশেষ চাহিদাসম্পন্ন বন্ধু
         </div>
@@ -270,7 +270,7 @@ function Ch3HistoryLab({
       />
 
       {tab === "timeline" && (
-        <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-2.5">
+        <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-2.5">
           <div className="flex flex-wrap gap-1.5">
             {events.map((ev, idx) => (
               <button
@@ -282,20 +282,20 @@ function Ch3HistoryLab({
                 }}
                 className={`h-7 px-2.5 rounded-lg border tabular-nums cursor-pointer transition-colors ${
                   eventIdx === idx
-                    ? "bg-[#242428] border-[#14b8a6] text-[#5eead4]"
-                    : "bg-[#141415] border-white/[0.06] text-[#a1a1a6]"
+                    ? "bg-[var(--vs-tint)] border-[#14b8a6] text-[#5eead4]"
+                    : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-600"
                 }`}
               >
                 {ev.year}
               </button>
             ))}
           </div>
-          <div className="bg-[#141415] border border-white/[0.06] rounded-lg p-3 space-y-1">
+          <div className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg p-3 space-y-1">
             <div className="flex items-center gap-2 text-[#5eead4] font-medium">
               <Calendar className="w-4 h-4" strokeWidth={1.5} />
               <span>{events[eventIdx].year}</span>
             </div>
-            <p className="text-[#ededed] leading-relaxed">{events[eventIdx].detail}</p>
+            <p className="text-slate-900 leading-relaxed">{events[eventIdx].detail}</p>
           </div>
         </div>
       )}
@@ -305,10 +305,10 @@ function Ch3HistoryLab({
           {martyrs.map((m) => (
             <div
               key={m.name}
-              className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-2.5 space-y-1"
+              className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-2.5 space-y-1"
             >
               <div className="text-[#5eead4] font-medium">{m.name}</div>
-              <div className="text-[#ededed] tabular-nums">{m.birth}</div>
+              <div className="text-slate-900 tabular-nums">{m.birth}</div>
               <div className="text-[#85858b]">{m.parents}</div>
             </div>
           ))}
@@ -358,8 +358,8 @@ function Ch4CultureLab({
             }}
             className={`h-8 px-2 rounded-lg border cursor-pointer transition-colors ${
               pillar === idx
-                ? "bg-[#242428] border-[#14b8a6] text-[#5eead4]"
-                : "bg-[#1b1b1d] border-white/[0.06] text-[#a1a1a6]"
+                ? "bg-[var(--vs-tint)] border-[#14b8a6] text-[#5eead4]"
+                : "bg-white/95 shadow-2xs border-[var(--vs-border)] text-slate-600"
             }`}
           >
             {p.name}
@@ -367,17 +367,17 @@ function Ch4CultureLab({
         ))}
       </div>
 
-      <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-2">
+      <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-2">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 text-[#5eead4] font-medium">
             <Music className="w-4 h-4" strokeWidth={1.5} />
             <span>{pillars[pillar].name}</span>
           </div>
-          <span className="px-2 py-0.5 rounded bg-[#242428] border border-white/[0.08] text-[#ededed] tabular-nums">
+          <span className="px-2 py-0.5 rounded bg-[var(--vs-tint)] border border-[var(--vs-border)] text-slate-900 tabular-nums">
             বিশ্বে বাংলা ভাষা: ৫ম
           </span>
         </div>
-        <p className="text-[#ededed] leading-relaxed bg-[#141415] border border-white/[0.06] rounded-lg p-3">
+        <p className="text-slate-900 leading-relaxed bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg p-3">
           {pillars[pillar].detail}
         </p>
       </div>
@@ -427,7 +427,7 @@ function Ch5AtlasLab({
       />
 
       {view === "continents" && (
-        <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-2.5">
+        <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-2.5">
           <div className="flex flex-wrap gap-1.5">
             {continents.map((c, idx) => (
               <button
@@ -439,26 +439,26 @@ function Ch5AtlasLab({
                 }}
                 className={`h-7 px-2 rounded-lg border tabular-nums cursor-pointer transition-colors ${
                   contIdx === idx
-                    ? "bg-[#242428] border-[#14b8a6] text-[#5eead4]"
-                    : "bg-[#141415] border-white/[0.06] text-[#a1a1a6]"
+                    ? "bg-[var(--vs-tint)] border-[#14b8a6] text-[#5eead4]"
+                    : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-600"
                 }`}
               >
                 {c.name.split(" ")[1]}
               </button>
             ))}
           </div>
-          <div className="bg-[#141415] border border-white/[0.06] rounded-lg p-3 space-y-1">
+          <div className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg p-3 space-y-1">
             <div className="flex items-center gap-2 text-[#5eead4] font-medium">
               <Globe className="w-4 h-4" strokeWidth={1.5} />
               <span>{continents[contIdx].name}</span>
             </div>
-            <div className="text-[#ededed]">{continents[contIdx].fact}</div>
+            <div className="text-slate-900">{continents[contIdx].fact}</div>
           </div>
         </div>
       )}
 
       {view === "oceans" && (
-        <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-1.5">
+        <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-1.5">
           <div className="flex items-center justify-between text-[#5eead4] font-medium mb-1">
             <span>বড়ো থেকে ছোটো ৫ মহাসাগর</span>
             <span className="tabular-nums">১ ভাগ স্থল : ৩ ভাগ জল</span>
@@ -466,7 +466,7 @@ function Ch5AtlasLab({
           {oceans.map((o) => (
             <div
               key={o}
-              className="bg-[#141415] border border-white/[0.06] rounded-lg px-3 py-1.5 text-[#ededed]"
+              className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg px-3 py-1.5 text-slate-900"
             >
               {o}
             </div>
@@ -488,17 +488,17 @@ function Ch6FamilySchoolLab({
   return (
     <div className="flex-1 flex flex-col justify-between gap-3 text-xs">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-        <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-1.5">
+        <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-1.5">
           <div className="flex items-center gap-1.5 text-[#5eead4] font-medium">
             <Home className="w-4 h-4" strokeWidth={1.5} />
             <span>যৌথ পরিবার ও বিদ্যালয়ে ভূমিকা</span>
           </div>
-          <p className="text-[#a1a1a6] leading-relaxed">
+          <p className="text-slate-600 leading-relaxed">
             ছোটোদের স্নেহ ও দাদা-দাদি-নানা-নানির মতো প্রবীণদের সেবা; বিদ্যালয়ে শ্রেণিকক্ষ ও আগাছা পরিষ্কার এবং বাগানের গাছে পানি দেওয়া।
           </p>
         </div>
-        <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-2">
-          <div className="flex items-center justify-between text-[#ededed] font-medium">
+        <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-2">
+          <div className="flex items-center justify-between text-slate-900 font-medium">
             <span>বিনা খরচে জরুরি হেল্পলাইন</span>
             <Phone className="w-4 h-4 text-[#14b8a6]" strokeWidth={1.5} />
           </div>
@@ -511,8 +511,8 @@ function Ch6FamilySchoolLab({
               }}
               className={`h-8 rounded-lg border tabular-nums cursor-pointer transition-colors ${
                 helpline === "999"
-                  ? "bg-[#242428] border-[#14b8a6] text-[#5eead4]"
-                  : "bg-[#141415] border-white/[0.06] text-[#a1a1a6]"
+                  ? "bg-[var(--vs-tint)] border-[#14b8a6] text-[#5eead4]"
+                  : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-600"
               }`}
             >
               ৯৯৯
@@ -525,14 +525,14 @@ function Ch6FamilySchoolLab({
               }}
               className={`h-8 rounded-lg border tabular-nums cursor-pointer transition-colors ${
                 helpline === "1098"
-                  ? "bg-[#242428] border-[#14b8a6] text-[#5eead4]"
-                  : "bg-[#141415] border-white/[0.06] text-[#a1a1a6]"
+                  ? "bg-[var(--vs-tint)] border-[#14b8a6] text-[#5eead4]"
+                  : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-600"
               }`}
             >
               ১০৯৮
             </button>
           </div>
-          <div className="text-[#a1a1a6]">
+          <div className="text-slate-600">
             {helpline === "999"
               ? "পুলিশ, ফায়ার সার্ভিস, হাসপাতাল ও অ্যাম্বুলেন্স সহায়তার জাতীয় নম্বর।"
               : "শিশু সুরক্ষা ও বিপদগ্রস্ত শিশুর সহায়তা হেল্পলাইন নম্বর।"}
@@ -540,7 +540,7 @@ function Ch6FamilySchoolLab({
         </div>
       </div>
 
-      <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-2.5 text-[#a1a1a6]">
+      <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-2.5 text-slate-600">
         সতর্কতা: বাড়িতে আগুন, ধারালো ছুরি-বঁটি, খোলা ছাদ ও ভেজা হাতে বৈদ্যুতিক সুইচ থেকে সবসময় দূরে থাকব।
       </div>
     </div>
@@ -569,7 +569,7 @@ function Ch7RightsSafetyLab({
 
   return (
     <div className="flex-1 flex flex-col justify-between gap-3 text-xs">
-      <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-2.5">
+      <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-2.5">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 text-[#5eead4] font-medium">
             <Shield className="w-4 h-4" strokeWidth={1.5} />
@@ -589,8 +589,8 @@ function Ch7RightsSafetyLab({
               }}
               className={`px-2 py-1.5 rounded-lg border text-left truncate cursor-pointer transition-colors ${
                 rightIdx === idx
-                  ? "bg-[#242428] border-[#14b8a6] text-[#5eead4]"
-                  : "bg-[#141415] border-white/[0.06] text-[#a1a1a6]"
+                  ? "bg-[var(--vs-tint)] border-[#14b8a6] text-[#5eead4]"
+                  : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-600"
               }`}
             >
               {r}
@@ -598,12 +598,12 @@ function Ch7RightsSafetyLab({
           ))}
         </div>
 
-        <div className="bg-[#141415] border border-white/[0.06] rounded-lg p-2.5 text-[#ededed]">
+        <div className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg p-2.5 text-slate-900">
           নির্বাচিত অধিকার: {rights[rightIdx]}
         </div>
       </div>
 
-      <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-2.5 flex flex-wrap justify-between gap-2 text-[#a1a1a6]">
+      <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-2.5 flex flex-wrap justify-between gap-2 text-slate-600">
         <span>অপরিচিত ব্যক্তির চকলেট-খাবার প্রত্যাখ্যান</span>
         <span className="text-[#5eead4]">জেব্রা ক্রসিং ও ফুট ওভারব্রিজ ব্যবহার</span>
       </div>
@@ -632,9 +632,9 @@ function Ch8EthicsLab({
 
   return (
     <div className="flex-1 flex flex-col justify-between gap-3 text-xs">
-      <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-2.5">
+      <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-2.5">
         <div className="flex items-center justify-between">
-          <span className="font-medium text-[#ededed]">পৃষ্ঠা ৭৩-এর ৬ সহপাঠীর কাজের বিচার</span>
+          <span className="font-medium text-slate-900">পৃষ্ঠা ৭৩-এর ৬ সহপাঠীর কাজের বিচার</span>
           <HeartHandshake className="w-4 h-4 text-[#14b8a6]" strokeWidth={1.5} />
         </div>
         <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
@@ -648,8 +648,8 @@ function Ch8EthicsLab({
               }}
               className={`h-8 rounded-lg border cursor-pointer transition-colors ${
                 selected === idx
-                  ? "bg-[#242428] border-[#14b8a6] text-[#5eead4]"
-                  : "bg-[#141415] border-white/[0.06] text-[#a1a1a6]"
+                  ? "bg-[var(--vs-tint)] border-[#14b8a6] text-[#5eead4]"
+                  : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-600"
               }`}
             >
               {d.name}
@@ -657,24 +657,24 @@ function Ch8EthicsLab({
           ))}
         </div>
 
-        <div className="bg-[#141415] border border-white/[0.06] rounded-lg p-3 space-y-1">
+        <div className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg p-3 space-y-1">
           <div className="flex items-center justify-between">
-            <span className="text-[#ededed] font-medium">{active.name}-এর কাজ</span>
+            <span className="text-slate-900 font-medium">{active.name}-এর কাজ</span>
             <span
               className={`px-2 py-0.5 rounded border ${
                 active.right
                   ? "border-[#10b981]/50 text-[#34d399]"
-                  : "border-[#f59e0b]/50 text-[#fcd34d]"
+                  : "border-[#f59e0b]/50 text-amber-800"
               }`}
             >
               {active.right ? "ন্যায় ও ভালো কাজ" : "অন্যায় ও বর্জনীয়"}
             </span>
           </div>
-          <p className="text-[#a1a1a6]">{active.act}</p>
+          <p className="text-slate-600">{active.act}</p>
         </div>
       </div>
 
-      <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-2.5 text-[#a1a1a6]">
+      <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-2.5 text-slate-600">
         সংলাপ তুলনা (পৃ. ৭৫): সাজু-নায়রার অজুহাতের বদলে রাজু-নুহার মতো সত্যবাদিতা, শ্রদ্ধা ও কথা রক্ষা চর্চা করব।
       </div>
     </div>
@@ -716,7 +716,7 @@ function Ch9CountryLab({
       />
 
       {tab === "map" && (
-        <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-2">
+        <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-2">
           <div className="flex items-center justify-between text-[#5eead4] font-medium">
             <span className="flex items-center gap-1.5">
               <MapPin className="w-4 h-4" strokeWidth={1.5} />
@@ -728,7 +728,7 @@ function Ch9CountryLab({
             {divisions.map((div) => (
               <div
                 key={div}
-                className="bg-[#141415] border border-white/[0.06] rounded-lg px-2.5 py-1.5 text-center text-[#ededed]"
+                className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg px-2.5 py-1.5 text-center text-slate-900"
               >
                 {div}
               </div>
@@ -739,18 +739,18 @@ function Ch9CountryLab({
 
       {tab === "resources" && (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-1">
+          <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-1">
             <div className="text-[#5eead4] font-medium">কৃষিজাত সম্পদ</div>
-            <p className="text-[#a1a1a6]">
+            <p className="text-slate-600">
               প্রধান খাদ্য ফসল ধান; অর্থকরী ফসল পাট ও চা; এছাড়া গম, ভুট্টা, সরিষা, ডাল ও তুলা।
             </p>
           </div>
-          <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-1">
+          <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-1">
             <div className="flex items-center gap-1.5 text-[#5eead4] font-medium">
               <Factory className="w-4 h-4" strokeWidth={1.5} />
               <span>শিল্পজাত সম্পদ</span>
             </div>
-            <p className="text-[#a1a1a6]">
+            <p className="text-slate-600">
               তৈরি পোশাক (ঢাকা-চট্টগ্রামে বেশি ও সর্বাধিক বৈদেশিক মুদ্রা), চিনি, সিমেন্ট, সার ও ঔষধ।
             </p>
           </div>
@@ -758,12 +758,12 @@ function Ch9CountryLab({
       )}
 
       {tab === "people" && (
-        <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-2">
+        <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-2">
           <div className="flex items-center justify-between text-[#5eead4] tabular-nums font-medium">
             <span>মোট জনসংখ্যা: ১৬ কোটি ৫১ লক্ষ (বিশ্বে ৮ম)</span>
             <span>নারী ৮.৩৪ • পুরুষ ৮.১৭ কোটি</span>
           </div>
-          <p className="text-[#a1a1a6]">
+          <p className="text-slate-600">
             মেহেদী হাসান অদক্ষ থাকায় কর্মসংস্থানে পিছিয়ে পড়ে, কিন্তু সাইফুল ইসলাম শিক্ষা ও কম্পিউটার প্রশিক্ষণে দক্ষ মানবসম্পদ হয়ে সফল হন।
           </p>
         </div>
@@ -808,8 +808,8 @@ function Ch10ProfessionLab({
             }}
             className={`h-8 rounded-lg border cursor-pointer transition-colors ${
               sector === idx
-                ? "bg-[#242428] border-[#14b8a6] text-[#5eead4]"
-                : "bg-[#1b1b1d] border-white/[0.06] text-[#a1a1a6]"
+                ? "bg-[var(--vs-tint)] border-[#14b8a6] text-[#5eead4]"
+                : "bg-white/95 shadow-2xs border-[var(--vs-border)] text-slate-600"
             }`}
           >
             {label}
@@ -817,12 +817,12 @@ function Ch10ProfessionLab({
         ))}
       </div>
 
-      <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-2">
+      <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-2">
         <div className="flex items-center gap-2 text-[#5eead4] font-medium">
           <Briefcase className="w-4 h-4" strokeWidth={1.5} />
           <span>{sectors[sector].title}</span>
         </div>
-        <div className="bg-[#141415] border border-white/[0.06] rounded-lg p-3 text-[#ededed] leading-relaxed">
+        <div className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg p-3 text-slate-900 leading-relaxed">
           {sectors[sector].jobs}
         </div>
         <div className="text-[#85858b]">
@@ -850,13 +850,13 @@ function Ch11MoneyLab({
 
   return (
     <div className="flex-1 flex flex-col justify-between gap-3 text-xs">
-      <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-2">
+      <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-2">
         <div className="flex items-center justify-between">
           <span className="flex items-center gap-1.5 text-[#5eead4] font-medium">
             <Wallet className="w-4 h-4" strokeWidth={1.5} />
             <span>মাটির ব্যাংক সঞ্চয় সিমুলেটর</span>
           </span>
-          <span className="tabular-nums text-sm font-medium text-[#ededed]">
+          <span className="tabular-nums text-sm font-medium text-slate-900">
             মোট সঞ্চয়: {toBnDigits(savedAmount)} টাকা
           </span>
         </div>
@@ -869,7 +869,7 @@ function Ch11MoneyLab({
                 setSavedAmount((s) => s + amt);
                 playChime("correct");
               }}
-              className="flex-1 h-8 rounded-lg bg-[#242428] border border-[#14b8a6]/60 text-[#5eead4] tabular-nums cursor-pointer hover:bg-[#2a2a30] transition-colors"
+              className="flex-1 h-8 rounded-lg bg-[var(--vs-tint)] border border-[#14b8a6]/60 text-[#5eead4] tabular-nums cursor-pointer hover:bg-[#2a2a30] transition-colors"
             >
               +{toBnDigits(amt)} টাকা জমাও
             </button>
@@ -881,13 +881,13 @@ function Ch11MoneyLab({
         {savers.map((s) => (
           <div
             key={s.name}
-            className="bg-[#1b1b1d] border border-white/[0.08] rounded-lg px-2.5 py-2"
+            className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-lg px-2.5 py-2"
           >
             <div className="flex items-center gap-1 text-[#5eead4] font-medium">
               <Coins className="w-3.5 h-3.5" strokeWidth={1.5} />
               <span>{s.name}</span>
             </div>
-            <div className="text-[#a1a1a6] mt-0.5">{s.method}</div>
+            <div className="text-slate-600 mt-0.5">{s.method}</div>
           </div>
         ))}
       </div>
@@ -919,31 +919,31 @@ function Ch12DisasterLab({
       />
 
       {drill === "fire" && (
-        <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-2">
+        <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-2">
           <div className="flex items-center gap-2 text-[#5eead4] font-medium">
             <Flame className="w-4 h-4" strokeWidth={1.5} />
             <span>অগ্নিকাণ্ডে করণীয়</span>
           </div>
-          <p className="text-[#ededed] leading-relaxed">
+          <p className="text-slate-900 leading-relaxed">
             কারণ: চুলা খোলা রাখা, মশার কয়েল, শর্ট-সার্কিট, গ্যাস লিক ও বাজি-পটকা। কাপড়ে আগুন লাগলে না দৌড়ে মাটিতে গড়াগড়ি দেব, পানি ঢালব এবং ৯৯৯ বা ফায়ার সার্ভিসে জানাব।
           </p>
         </div>
       )}
 
       {drill === "flood" && (
-        <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-2">
+        <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-2">
           <div className="flex items-center gap-2 text-[#5eead4] font-medium">
             <Droplets className="w-4 h-4" strokeWidth={1.5} />
             <span>বন্যার্ত মমিন ও জরুরি প্রস্তুতি</span>
           </div>
-          <p className="text-[#ededed] leading-relaxed">
+          <p className="text-slate-900 leading-relaxed">
             টানা ১ সপ্তাহ বৃষ্টিতে ডুবে যাওয়ায় মমিন স্কুলের তিনতলায় আশ্রয় নেয় ও দূষিত পানিতে ডায়রিয়া হয়। শুকনো খাবার, খাবার স্যালাইন, পলিথিনে বই রাখা এবং গবাদিপশু বেড়িবাঁধে নেওয়া জরুরি।
           </p>
         </div>
       )}
 
       {drill === "quake" && (
-        <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-2">
+        <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-2">
           <div className="flex items-center justify-between text-[#5eead4] font-medium">
             <span className="flex items-center gap-1.5">
               <Activity className="w-4 h-4" strokeWidth={1.5} />
@@ -951,7 +951,7 @@ function Ch12DisasterLab({
             </span>
             <span className="tabular-nums">স্থায়িত্ব: ৩০–৪০ সেকেন্ড</span>
           </div>
-          <p className="text-[#ededed] leading-relaxed">
+          <p className="text-slate-900 leading-relaxed">
             কম্পনের সময় লিফট বা সিঁড়ি ব্যবহার না করে শক্ত টেবিল, খাট বা বিমের নিচে আশ্রয় নিয়ে হাত বা বালিশ দিয়ে মাথা ঢেকে বসব; থামলে খোলা স্থানে যাব। চাপা পড়লে বাঁশি বা পাইপে আওয়াজ করব।
           </p>
         </div>
@@ -1012,17 +1012,17 @@ export default function Class3Bgs2026VisualStage({
   return (
     <div
       key={resetKey}
-      className={`w-full bg-[#141415] border border-white/[0.08] rounded-2xl p-4 flex flex-col justify-between gap-3 ${
+      className={`w-full vs-storybook-canvas border border-[var(--vs-border)] rounded-2xl p-4 flex flex-col justify-between gap-3 ${
         isFullTheater ? "min-h-[380px]" : "min-h-[340px]"
       }`}
     >
-      <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-white/[0.08]">
+      <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[var(--vs-border)]">
         <div className="flex items-center gap-2 min-w-0">
-          <div className="w-7 h-7 rounded-lg bg-[#242428] border border-white/[0.08] flex items-center justify-center shrink-0">
+          <div className="w-7 h-7 rounded-lg bg-[var(--vs-tint)] border border-[var(--vs-border)] flex items-center justify-center shrink-0">
             <Compass className="w-4 h-4 text-[#14b8a6]" strokeWidth={1.5} />
           </div>
           <div className="min-w-0">
-            <div className="text-xs font-medium text-[#ededed] truncate">
+            <div className="text-xs font-medium text-slate-900 truncate">
               {deck.lesson} — সমাজ ও মানচিত্র স্টুডিও
             </div>
             <div className="text-[11px] text-[#85858b] tabular-nums">
@@ -1038,7 +1038,7 @@ export default function Class3Bgs2026VisualStage({
             playChime("click");
           }}
           title="রিসেট করো"
-          className="h-7 px-2.5 rounded-lg bg-[#1b1b1d] border border-white/[0.08] text-[11px] text-[#a1a1a6] hover:text-[#ededed] hover:bg-[#242428] flex items-center gap-1 transition-colors cursor-pointer shrink-0"
+          className="h-7 px-2.5 rounded-lg bg-white/95 shadow-2xs border border-[var(--vs-border)] text-[11px] text-slate-600 hover:text-slate-900 hover:bg-[var(--vs-tint)] flex items-center gap-1 transition-colors cursor-pointer shrink-0"
         >
           <RotateCcw className="w-3.5 h-3.5" strokeWidth={1.5} />
           <span>রিসেট</span>
@@ -1047,7 +1047,7 @@ export default function Class3Bgs2026VisualStage({
 
       {renderChapterLab()}
 
-      <div className="pt-2 border-t border-white/[0.06] flex items-center justify-between text-[11px] text-[#85858b]">
+      <div className="pt-2 border-t border-[var(--vs-border)] flex items-center justify-between text-[11px] text-[#85858b]">
         <span>NCTB ২০২৬ বাংলাদেশ ও বিশ্বপরিচয়</span>
         <span className="flex items-center gap-1 text-[#5eead4]">
           <BookOpen className="w-3.5 h-3.5 text-[#14b8a6]" strokeWidth={1.5} />

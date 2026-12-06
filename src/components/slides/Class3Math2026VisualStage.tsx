@@ -36,8 +36,8 @@ function MathTabStrip<T extends string>({
             onClick={() => onSelect(t.id)}
             className={`h-8 px-3 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
               isActive
-                ? "bg-[#242428] border-[#f59e0b]/70 text-[#fcd34d]"
-                : "bg-[#1b1b1d] border-white/[0.06] text-[#a1a1a6] hover:bg-[#222225] hover:text-[#ededed]"
+                ? "bg-[var(--vs-tint)] border-[#f59e0b]/70 text-amber-800"
+                : "bg-white/95 shadow-2xs border-[var(--vs-border)] text-slate-600 hover:bg-slate-100 hover:text-slate-900"
             }`}
           >
             {t.label}
@@ -94,7 +94,7 @@ function Ch1PlaceValueLab({
       />
 
       {tab === "places" && (
-        <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-3">
+        <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-3">
           <div className="flex flex-wrap gap-1.5">
             {presets.map((p, idx) => (
               <button
@@ -106,8 +106,8 @@ function Ch1PlaceValueLab({
                 }}
                 className={`h-8 px-2.5 rounded-lg text-xs font-medium border tabular-nums cursor-pointer ${
                   presetIdx === idx
-                    ? "bg-[#242428] border-[#f59e0b]/70 text-[#fcd34d]"
-                    : "bg-[#141415] border-white/[0.06] text-[#a1a1a6]"
+                    ? "bg-[var(--vs-tint)] border-[#f59e0b]/70 text-amber-800"
+                    : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-600"
                 }`}
               >
                 {p.bn}
@@ -119,23 +119,23 @@ function Ch1PlaceValueLab({
             {places.map((label, i) => (
               <div
                 key={label}
-                className="rounded-lg bg-[#141415] border border-white/[0.06] p-2 text-center"
+                className="rounded-lg bg-[#F8FAFC] border border-[var(--vs-border)] p-2 text-center"
               >
                 <span className="text-[11px] text-[#85858b] block">{label}</span>
-                <span className="text-lg font-semibold text-[#ededed] tabular-nums block mt-0.5">
+                <span className="text-lg font-semibold text-slate-900 tabular-nums block mt-0.5">
                   {toBnDigits(digits[i])}
                 </span>
               </div>
             ))}
           </div>
 
-          <div className="p-2.5 rounded-lg bg-[#141415] border border-white/[0.06] flex items-center justify-between gap-2">
-            <span className="text-xs text-[#ededed]">{active.words}</span>
+          <div className="p-2.5 rounded-lg bg-[#F8FAFC] border border-[var(--vs-border)] flex items-center justify-between gap-2">
+            <span className="text-xs text-slate-900">{active.words}</span>
             <button
               type="button"
               onClick={() => handleSpeak(`${active.bn} অর্থাৎ ${active.words}`)}
               aria-label="সংখ্যা শুনুন"
-              className="h-8 w-8 rounded-lg bg-[#242428] border border-white/[0.08] flex items-center justify-center text-[#f59e0b] shrink-0 cursor-pointer"
+              className="h-8 w-8 rounded-lg bg-[var(--vs-tint)] border border-[var(--vs-border)] flex items-center justify-center text-[#f59e0b] shrink-0 cursor-pointer"
             >
               <Volume2 className="w-4 h-4" strokeWidth={1.5} />
             </button>
@@ -144,23 +144,23 @@ function Ch1PlaceValueLab({
       )}
 
       {tab === "compare" && (
-        <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-2">
+        <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-2">
           {comparePairs.map((pair) => (
             <div
               key={pair.a}
-              className="p-2.5 rounded-lg bg-[#141415] border border-white/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-1"
+              className="p-2.5 rounded-lg bg-[#F8FAFC] border border-[var(--vs-border)] flex flex-col sm:flex-row sm:items-center justify-between gap-1"
             >
-              <span className="text-sm font-semibold text-[#fcd34d] tabular-nums">
+              <span className="text-sm font-semibold text-amber-800 tabular-nums">
                 {pair.a} {pair.op} {pair.b}
               </span>
-              <span className="text-xs text-[#a1a1a6]">{pair.note}</span>
+              <span className="text-xs text-slate-600">{pair.note}</span>
             </div>
           ))}
         </div>
       )}
 
       {tab === "ordinal" && (
-        <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-3">
+        <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-3">
           <div className="grid grid-cols-5 gap-1.5 text-center text-xs">
             {[
               ["১১শ", "একাদশ"],
@@ -169,22 +169,22 @@ function Ch1PlaceValueLab({
               ["১৫শ", "পঞ্চদশ"],
               ["২০শ", "বিংশ"],
             ].map(([short, word]) => (
-              <div key={short} className="p-2 rounded-lg bg-[#141415] border border-white/[0.06]">
-                <span className="text-[#fcd34d] font-semibold tabular-nums block">{short}</span>
-                <span className="text-[#a1a1a6] text-[11px]">{word}</span>
+              <div key={short} className="p-2 rounded-lg bg-[#F8FAFC] border border-[var(--vs-border)]">
+                <span className="text-amber-800 font-semibold tabular-nums block">{short}</span>
+                <span className="text-slate-600 text-[11px]">{word}</span>
               </div>
             ))}
           </div>
-          <div className="p-2.5 rounded-lg bg-[#141415] border border-white/[0.06] space-y-2">
+          <div className="p-2.5 rounded-lg bg-[#F8FAFC] border border-[var(--vs-border)] space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-xs text-[#a1a1a6]">প্যাটার্ন (+৪ বৃদ্ধি):</span>
+              <span className="text-xs text-slate-600">প্যাটার্ন (+৪ বৃদ্ধি):</span>
               <button
                 type="button"
                 onClick={() => {
                   playChime("click");
                   setPatternStep((s) => (s >= 6 ? 3 : s + 1));
                 }}
-                className="h-7 px-2.5 rounded-md bg-[#242428] border border-white/[0.08] text-xs text-[#fcd34d] cursor-pointer"
+                className="h-7 px-2.5 rounded-md bg-[var(--vs-tint)] border border-[var(--vs-border)] text-xs text-amber-800 cursor-pointer"
               >
                 পরের পদ দেখাও
               </button>
@@ -195,8 +195,8 @@ function Ch1PlaceValueLab({
                   key={num}
                   className={`px-2.5 py-1 rounded-md text-xs font-semibold border ${
                     idx === patternStep - 1
-                      ? "bg-[#242428] border-[#f59e0b] text-[#fcd34d]"
-                      : "bg-[#1b1b1d] border-white/[0.06] text-[#ededed]"
+                      ? "bg-[var(--vs-tint)] border-[#f59e0b] text-amber-800"
+                      : "bg-white/95 shadow-2xs border-[var(--vs-border)] text-slate-900"
                   }`}
                 >
                   {toBnDigits(num)}
@@ -263,9 +263,9 @@ function Ch2To4ArithmeticLab({
   return (
     <div className="flex-1 flex flex-col justify-between gap-3">
       {isRel ? (
-        <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-3">
+        <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-[#a1a1a6]">
+            <span className="text-xs font-medium text-slate-600">
               বিয়োজন − বিয়োজ্য = বিয়োগফল (১৪ − ৬ = ৮)
             </span>
           </div>
@@ -285,8 +285,8 @@ function Ch2To4ArithmeticLab({
                 }}
                 className={`p-2.5 rounded-lg border text-center tabular-nums cursor-pointer ${
                   relMode === item.id
-                    ? "bg-[#242428] border-[#f59e0b]/70 text-[#fcd34d]"
-                    : "bg-[#141415] border-white/[0.06] text-[#ededed]"
+                    ? "bg-[var(--vs-tint)] border-[#f59e0b]/70 text-amber-800"
+                    : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-900"
                 }`}
               >
                 <span className="text-[11px] text-[#85858b] block">{item.title}</span>
@@ -294,8 +294,8 @@ function Ch2To4ArithmeticLab({
               </button>
             ))}
           </div>
-          <div className="p-3 rounded-lg bg-[#141415] border border-white/[0.06] text-xs text-[#ededed] space-y-1 tabular-nums">
-            <p className="font-semibold text-[#fcd34d]">
+          <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[var(--vs-border)] text-xs text-slate-900 space-y-1 tabular-nums">
+            <p className="font-semibold text-amber-800">
               সমাধান সূত্র:{" "}
               {relMode === "minuend"
                 ? "বিয়োগফল + বিয়োজ্য = বিয়োজন → ৮ + ৬ = ১৪"
@@ -303,34 +303,34 @@ function Ch2To4ArithmeticLab({
                   ? "বিয়োজন − বিয়োগফল = বিয়োজ্য → ১৪ − ৮ = ৬"
                   : "বিয়োজন − বিয়োজ্য = বিয়োগফল → ১৪ − ৬ = ৮"}
             </p>
-            <p className="text-[#a1a1a6]">
+            <p className="text-slate-600">
               ট্রেন অঙ্ক (পৃ. ৩৮): ১৬৩৭ − ৮৬৫ + ৭৩০ = ১৫০২ জন যাত্রী
             </p>
           </div>
         </div>
       ) : (
-        <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-3">
+        <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-3">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-semibold text-[#fcd34d]">{activeEx.title}</span>
+            <span className="text-xs font-semibold text-amber-800">{activeEx.title}</span>
             <button
               type="button"
               onClick={() => {
                 setStep((s) => (s + 1) % examples.length);
                 playChime("click");
               }}
-              className="h-7 px-2.5 rounded-lg bg-[#242428] border border-white/[0.08] text-xs text-[#ededed] cursor-pointer"
+              className="h-7 px-2.5 rounded-lg bg-[var(--vs-tint)] border border-[var(--vs-border)] text-xs text-slate-900 cursor-pointer"
             >
               অন্য উদাহরণ
             </button>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div className="p-3 rounded-lg bg-[#141415] border border-white/[0.06] font-mono text-right tabular-nums space-y-1">
-              <p className="text-sm text-[#ededed] tracking-wider">{activeEx.top}</p>
-              <p className="text-sm text-[#f59e0b] tracking-wider border-b border-white/[0.12] pb-1">
+            <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[var(--vs-border)] font-mono text-right tabular-nums space-y-1">
+              <p className="text-sm text-slate-900 tracking-wider">{activeEx.top}</p>
+              <p className="text-sm text-[#f59e0b] tracking-wider border-b border-[var(--vs-border)] pb-1">
                 {activeEx.bot}
               </p>
-              <p className="text-base font-semibold text-[#ededed] tracking-wider pt-1">
+              <p className="text-base font-semibold text-slate-900 tracking-wider pt-1">
                 {activeEx.ans}
               </p>
             </div>
@@ -338,7 +338,7 @@ function Ch2To4ArithmeticLab({
               {activeEx.steps.map((s) => (
                 <div
                   key={s}
-                  className="px-2.5 py-1 rounded-md bg-[#141415] border border-white/[0.05] text-[11px] text-[#a1a1a6] tabular-nums"
+                  className="px-2.5 py-1 rounded-md bg-[#F8FAFC] border border-[var(--vs-border)] text-[11px] text-slate-600 tabular-nums"
                 >
                   {s}
                 </div>
@@ -372,9 +372,9 @@ function Ch5To8MulDivLab({
 
   if (isDiv) {
     return (
-      <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-3">
+      <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-xs font-medium text-[#a1a1a6]">
+          <span className="text-xs font-medium text-slate-600">
             ভাজ্য ÷ ভাজক যাচাই (অবশিষ্ট &lt; ভাজক)
           </span>
           <div className="flex gap-1.5">
@@ -394,8 +394,8 @@ function Ch5To8MulDivLab({
                 }}
                 className={`h-7 px-2 rounded-md text-xs border tabular-nums cursor-pointer ${
                   dividend === item.d
-                    ? "bg-[#242428] border-[#f59e0b] text-[#fcd34d]"
-                    : "bg-[#141415] border-white/[0.06] text-[#a1a1a6]"
+                    ? "bg-[var(--vs-tint)] border-[#f59e0b] text-amber-800"
+                    : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-600"
                 }`}
               >
                 {toBnDigits(item.d)} ÷ {toBnDigits(item.v)}
@@ -411,13 +411,13 @@ function Ch5To8MulDivLab({
             ["ভাগফল", toBnDigits(quotient)],
             ["অবশিষ্ট", toBnDigits(remainder)],
           ].map(([k, v]) => (
-            <div key={k} className="p-2 rounded-lg bg-[#141415] border border-white/[0.06]">
+            <div key={k} className="p-2 rounded-lg bg-[#F8FAFC] border border-[var(--vs-border)]">
               <span className="text-[11px] text-[#85858b] block">{k}</span>
-              <span className="text-base font-semibold text-[#ededed]">{v}</span>
+              <span className="text-base font-semibold text-slate-900">{v}</span>
             </div>
           ))}
         </div>
-        <p className="text-xs text-[#fcd34d] tabular-nums">
+        <p className="text-xs text-amber-800 tabular-nums">
           সূত্র যাচাই: {toBnDigits(divisor)} × {toBnDigits(quotient)} + {toBnDigits(remainder)} = {toBnDigits(dividend)} (অবশিষ্ট {toBnDigits(remainder)} &lt; ভাজক {toBnDigits(divisor)})
         </p>
       </div>
@@ -437,15 +437,15 @@ function Ch5To8MulDivLab({
           { q: "৫৫০ আম, ৪৬ কাঁচা, বাকি ৮ জনে", step1: "পাকা আম = ৫৫০ − ৪৬ = ৫০৪টি", ans: "প্রত্যেকে: ৫০৪ ÷ ৮ = ৬৩টি" },
         ];
     return (
-      <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-2">
+      <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-2">
         {cards.map((c) => (
           <div
             key={c.q}
-            className="p-2.5 rounded-lg bg-[#141415] border border-white/[0.06] space-y-0.5 tabular-nums"
+            className="p-2.5 rounded-lg bg-[#F8FAFC] border border-[var(--vs-border)] space-y-0.5 tabular-nums"
           >
-            <p className="text-xs font-semibold text-[#ededed]">{c.q}</p>
-            <p className="text-[11px] text-[#a1a1a6]">ধাপ ১: {c.step1}</p>
-            <p className="text-xs font-medium text-[#fcd34d]">ধাপ ২: {c.ans}</p>
+            <p className="text-xs font-semibold text-slate-900">{c.q}</p>
+            <p className="text-[11px] text-slate-600">ধাপ ১: {c.step1}</p>
+            <p className="text-xs font-medium text-amber-800">ধাপ ২: {c.ans}</p>
           </div>
         ))}
       </div>
@@ -456,9 +456,9 @@ function Ch5To8MulDivLab({
   const tens = Math.floor(mulA / 10) * 10;
   const ones = mulA % 10;
   return (
-    <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-3">
+    <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-xs font-medium text-[#a1a1a6]">ভেঙে গুণের কৌশল (১১–১৫ ও ২ অঙ্ক)</span>
+        <span className="text-xs font-medium text-slate-600">ভেঙে গুণের কৌশল (১১–১৫ ও ২ অঙ্ক)</span>
         <div className="flex gap-1.5">
           {[
             [13, 5],
@@ -476,8 +476,8 @@ function Ch5To8MulDivLab({
               }}
               className={`h-7 px-2 rounded-md text-xs border tabular-nums cursor-pointer ${
                 mulA === a && mulB === b
-                  ? "bg-[#242428] border-[#f59e0b] text-[#fcd34d]"
-                  : "bg-[#141415] border-white/[0.06] text-[#a1a1a6]"
+                  ? "bg-[var(--vs-tint)] border-[#f59e0b] text-amber-800"
+                  : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-600"
               }`}
             >
               {toBnDigits(a)} × {toBnDigits(b)}
@@ -486,22 +486,22 @@ function Ch5To8MulDivLab({
         </div>
       </div>
 
-      <div className="p-3 rounded-lg bg-[#141415] border border-white/[0.06] grid grid-cols-3 gap-2 text-center tabular-nums">
+      <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[var(--vs-border)] grid grid-cols-3 gap-2 text-center tabular-nums">
         <div>
           <span className="text-[11px] text-[#85858b] block">দশক অংশ</span>
-          <span className="text-xs font-semibold text-[#ededed]">
+          <span className="text-xs font-semibold text-slate-900">
             {toBnDigits(tens)} × {toBnDigits(mulB)} = {toBnDigits(tens * mulB)}
           </span>
         </div>
         <div>
           <span className="text-[11px] text-[#85858b] block">একক অংশ</span>
-          <span className="text-xs font-semibold text-[#ededed]">
+          <span className="text-xs font-semibold text-slate-900">
             {toBnDigits(ones)} × {toBnDigits(mulB)} = {toBnDigits(ones * mulB)}
           </span>
         </div>
         <div>
           <span className="text-[11px] text-[#85858b] block">মোট গুণফল</span>
-          <span className="text-sm font-semibold text-[#fcd34d]">
+          <span className="text-sm font-semibold text-amber-800">
             {toBnDigits(mulA * mulB)}
           </span>
         </div>
@@ -526,9 +526,9 @@ function Ch9FractionLab({ playChime }: Pick<DomainVisualStageProps, "playChime">
 
   return (
     <div className="flex-1 flex flex-col justify-between gap-3">
-      <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-3">
+      <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-3">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-xs font-medium text-[#a1a1a6] tabular-nums">
+          <span className="text-xs font-medium text-slate-600 tabular-nums">
             ভগ্নাংশের ফিতা: {toBnDigits(num)}/{toBnDigits(den)} (লব {toBnDigits(num)}, হর {toBnDigits(den)})
           </span>
           <div className="flex gap-1">
@@ -543,8 +543,8 @@ function Ch9FractionLab({ playChime }: Pick<DomainVisualStageProps, "playChime">
                 }}
                 className={`h-7 px-2 rounded-md text-xs border tabular-nums cursor-pointer ${
                   den === d
-                    ? "bg-[#242428] border-[#f59e0b] text-[#fcd34d]"
-                    : "bg-[#141415] border-white/[0.06] text-[#a1a1a6]"
+                    ? "bg-[var(--vs-tint)] border-[#f59e0b] text-amber-800"
+                    : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-600"
                 }`}
               >
                 {toBnDigits(d)} ভাগ
@@ -564,8 +564,8 @@ function Ch9FractionLab({ playChime }: Pick<DomainVisualStageProps, "playChime">
               }}
               className={`h-8 rounded-md border text-xs font-medium tabular-nums cursor-pointer ${
                 i < num
-                  ? "bg-[#f59e0b]/25 border-[#f59e0b] text-[#fcd34d]"
-                  : "bg-[#141415] border-white/[0.06] text-[#85858b]"
+                  ? "bg-[#f59e0b]/25 border-[#f59e0b] text-amber-800"
+                  : "bg-[#F8FAFC] border-[var(--vs-border)] text-[#85858b]"
               }`}
             >
               ১/{toBnDigits(den)}
@@ -573,12 +573,12 @@ function Ch9FractionLab({ playChime }: Pick<DomainVisualStageProps, "playChime">
           ))}
         </div>
 
-        <div className="p-2.5 rounded-lg bg-[#141415] border border-white/[0.06] flex items-center justify-between gap-2">
+        <div className="p-2.5 rounded-lg bg-[#F8FAFC] border border-[var(--vs-border)] flex items-center justify-between gap-2">
           <div className="text-xs tabular-nums">
-            <span className="text-[#ededed] font-semibold">
+            <span className="text-slate-900 font-semibold">
               {equivPairs[eqIdx].a} ও {equivPairs[eqIdx].b}
             </span>
-            <span className="text-[#a1a1a6] block text-[11px]">
+            <span className="text-slate-600 block text-[11px]">
               বজ্রগুণন: {equivPairs[eqIdx].cross} →{" "}
               {equivPairs[eqIdx].same ? "সমতুল ভগ্নাংশ" : "সমতুল নয়"}
             </span>
@@ -589,7 +589,7 @@ function Ch9FractionLab({ playChime }: Pick<DomainVisualStageProps, "playChime">
               setEqIdx((i) => (i + 1) % equivPairs.length);
               playChime("click");
             }}
-            className="h-7 px-2.5 rounded-md bg-[#242428] border border-white/[0.08] text-xs text-[#fcd34d] shrink-0 cursor-pointer"
+            className="h-7 px-2.5 rounded-md bg-[var(--vs-tint)] border border-[var(--vs-border)] text-xs text-amber-800 shrink-0 cursor-pointer"
           >
             পরের জোড়া
           </button>
@@ -618,9 +618,9 @@ function Ch10CurrencyLab({ playChime }: Pick<DomainVisualStageProps, "playChime"
   ];
 
   return (
-    <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-3">
+    <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-3">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-xs font-medium text-[#a1a1a6] flex items-center gap-1.5">
+        <span className="text-xs font-medium text-slate-600 flex items-center gap-1.5">
           <Coins className="w-4 h-4 text-[#f59e0b]" strokeWidth={1.5} />
           ১০০ পয়সা = ১ টাকা হিসাব ট্রে
         </span>
@@ -630,15 +630,15 @@ function Ch10CurrencyLab({ playChime }: Pick<DomainVisualStageProps, "playChime"
             setTotalPoisha(0);
             playChime("click");
           }}
-          className="h-7 px-2 rounded-md bg-[#141415] border border-white/[0.06] text-xs text-[#a1a1a6] flex items-center gap-1 cursor-pointer"
+          className="h-7 px-2 rounded-md bg-[#F8FAFC] border border-[var(--vs-border)] text-xs text-slate-600 flex items-center gap-1 cursor-pointer"
         >
           <RotateCcw className="w-3 h-3" strokeWidth={1.5} /> শূন্য করো
         </button>
       </div>
 
-      <div className="p-3 rounded-lg bg-[#141415] border border-white/[0.06] text-center tabular-nums">
+      <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[var(--vs-border)] text-center tabular-nums">
         <span className="text-xs text-[#85858b] block">মোট অর্থ (স্বয়ংক্রিয় রূপান্তর)</span>
-        <span className="text-xl font-semibold text-[#fcd34d]">
+        <span className="text-xl font-semibold text-amber-800">
           {toBnDigits(taka)} টাকা {toBnDigits(poisha)} পয়সা
         </span>
       </div>
@@ -652,7 +652,7 @@ function Ch10CurrencyLab({ playChime }: Pick<DomainVisualStageProps, "playChime"
               setTotalPoisha((p) => p + c.val);
               playChime("click");
             }}
-            className="h-8 rounded-lg bg-[#141415] border border-white/[0.06] hover:border-[#f59e0b]/60 text-xs font-medium text-[#ededed] cursor-pointer"
+            className="h-8 rounded-lg bg-[#F8FAFC] border border-[var(--vs-border)] hover:border-[#f59e0b]/60 text-xs font-medium text-slate-900 cursor-pointer"
           >
             + {c.label}
           </button>
@@ -693,9 +693,9 @@ function Ch11MeasurementLab({ playChime }: Pick<DomainVisualStageProps, "playChi
       />
 
       {tab === "length" && (
-        <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-3 tabular-nums">
+        <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-3 tabular-nums">
           <div className="flex items-center justify-between">
-            <span className="text-xs text-[#a1a1a6] flex items-center gap-1.5">
+            <span className="text-xs text-slate-600 flex items-center gap-1.5">
               <Ruler className="w-4 h-4 text-[#f59e0b]" strokeWidth={1.5} />
               মিটার থেকে সেন্টিমিটার ও মিলিমিটার
             </span>
@@ -710,8 +710,8 @@ function Ch11MeasurementLab({ playChime }: Pick<DomainVisualStageProps, "playChi
                   }}
                   className={`h-7 px-2 rounded-md text-xs border cursor-pointer ${
                     meters === m
-                      ? "bg-[#242428] border-[#f59e0b] text-[#fcd34d]"
-                      : "bg-[#141415] border-white/[0.06] text-[#a1a1a6]"
+                      ? "bg-[var(--vs-tint)] border-[#f59e0b] text-amber-800"
+                      : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-600"
                   }`}
                 >
                   {toBnDigits(m)} মি
@@ -720,38 +720,38 @@ function Ch11MeasurementLab({ playChime }: Pick<DomainVisualStageProps, "playChi
             </div>
           </div>
           <div className="grid grid-cols-3 gap-2 text-center">
-            <div className="p-2 rounded-lg bg-[#141415] border border-white/[0.06]">
+            <div className="p-2 rounded-lg bg-[#F8FAFC] border border-[var(--vs-border)]">
               <span className="text-[11px] text-[#85858b] block">মিটার</span>
-              <span className="text-sm font-semibold text-[#ededed]">{toBnDigits(meters)} মি</span>
+              <span className="text-sm font-semibold text-slate-900">{toBnDigits(meters)} মি</span>
             </div>
-            <div className="p-2 rounded-lg bg-[#141415] border border-white/[0.06]">
+            <div className="p-2 rounded-lg bg-[#F8FAFC] border border-[var(--vs-border)]">
               <span className="text-[11px] text-[#85858b] block">সেন্টিমিটার (×১০০)</span>
-              <span className="text-sm font-semibold text-[#fcd34d]">{toBnDigits(meters * 100)} সেমি</span>
+              <span className="text-sm font-semibold text-amber-800">{toBnDigits(meters * 100)} সেমি</span>
             </div>
-            <div className="p-2 rounded-lg bg-[#141415] border border-white/[0.06]">
+            <div className="p-2 rounded-lg bg-[#F8FAFC] border border-[var(--vs-border)]">
               <span className="text-[11px] text-[#85858b] block">মিলিমিটার (×১০০০)</span>
-              <span className="text-sm font-semibold text-[#ededed]">{toBnDigits(meters * 1000)} মিমি</span>
+              <span className="text-sm font-semibold text-slate-900">{toBnDigits(meters * 1000)} মিমি</span>
             </div>
           </div>
         </div>
       )}
 
       {tab === "weight" && (
-        <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-2 tabular-nums">
-          <div className="flex items-center gap-1.5 text-xs text-[#a1a1a6]">
+        <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-2 tabular-nums">
+          <div className="flex items-center gap-1.5 text-xs text-slate-600">
             <Scale className="w-4 h-4 text-[#f59e0b]" strokeWidth={1.5} />
             <span>আদর্শ বাটখারা দিয়ে ৬৫০ গ্রাম ওজনের দুটি উপায় (পৃ. ১২৪)</span>
           </div>
-          <div className="p-2.5 rounded-lg bg-[#141415] border border-white/[0.06] text-xs space-y-1">
-            <p className="text-[#ededed]">১ম উপায়: ৫০০ গ্রাম + ১০০ গ্রাম + ৫০ গ্রাম = ৬৫০ গ্রাম</p>
-            <p className="text-[#fcd34d]">২য় উপায়: এক পাল্লায় ৫০০ + ২০০ গ্রাম (৭০০ গ্রাম), বস্তুর পাশে ৫০ গ্রাম</p>
-            <p className="text-[#a1a1a6]">১ কিলোগ্রাম (কেজি) = ১,০০০ গ্রাম | ৮ কেজি ৪৪৭ গ্রাম = ৮,৪৪৭ গ্রাম</p>
+          <div className="p-2.5 rounded-lg bg-[#F8FAFC] border border-[var(--vs-border)] text-xs space-y-1">
+            <p className="text-slate-900">১ম উপায়: ৫০০ গ্রাম + ১০০ গ্রাম + ৫০ গ্রাম = ৬৫০ গ্রাম</p>
+            <p className="text-amber-800">২য় উপায়: এক পাল্লায় ৫০০ + ২০০ গ্রাম (৭০০ গ্রাম), বস্তুর পাশে ৫০ গ্রাম</p>
+            <p className="text-slate-600">১ কিলোগ্রাম (কেজি) = ১,০০০ গ্রাম | ৮ কেজি ৪৪৭ গ্রাম = ৮,৪৪৭ গ্রাম</p>
           </div>
         </div>
       )}
 
       {tab === "time" && (
-        <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-2.5 tabular-nums">
+        <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-2.5 tabular-nums">
           <div className="flex flex-wrap gap-1.5">
             {times.map((t, idx) => (
               <button
@@ -763,18 +763,18 @@ function Ch11MeasurementLab({ playChime }: Pick<DomainVisualStageProps, "playChi
                 }}
                 className={`h-7 px-2.5 rounded-md text-xs border cursor-pointer ${
                   timeIdx === idx
-                    ? "bg-[#242428] border-[#f59e0b] text-[#fcd34d]"
-                    : "bg-[#141415] border-white/[0.06] text-[#a1a1a6]"
+                    ? "bg-[var(--vs-tint)] border-[#f59e0b] text-amber-800"
+                    : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-600"
                 }`}
               >
                 {t.clock}
               </button>
             ))}
           </div>
-          <div className="p-2.5 rounded-lg bg-[#141415] border border-white/[0.06] flex items-center justify-between">
+          <div className="p-2.5 rounded-lg bg-[#F8FAFC] border border-[var(--vs-border)] flex items-center justify-between">
             <div>
-              <p className="text-sm font-semibold text-[#fcd34d]">{times[timeIdx].label}</p>
-              <p className="text-xs text-[#a1a1a6]">{times[timeIdx].note}</p>
+              <p className="text-sm font-semibold text-amber-800">{times[timeIdx].label}</p>
+              <p className="text-xs text-slate-600">{times[timeIdx].note}</p>
             </div>
             <Clock className="w-5 h-5 text-[#f59e0b]" strokeWidth={1.5} />
           </div>
@@ -800,7 +800,7 @@ function Ch12GeometryLab({ playChime }: Pick<DomainVisualStageProps, "playChime"
   const cur = angles[angleType];
 
   return (
-    <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-3">
+    <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-3">
       <div className="grid grid-cols-4 gap-1.5">
         {(["acute", "right", "obtuse", "straight"] as const).map((k) => (
           <button
@@ -812,8 +812,8 @@ function Ch12GeometryLab({ playChime }: Pick<DomainVisualStageProps, "playChime"
             }}
             className={`h-8 px-2 rounded-lg text-xs font-medium border cursor-pointer ${
               angleType === k
-                ? "bg-[#242428] border-[#f59e0b] text-[#fcd34d]"
-                : "bg-[#141415] border-white/[0.06] text-[#a1a1a6]"
+                ? "bg-[var(--vs-tint)] border-[#f59e0b] text-amber-800"
+                : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-600"
             }`}
           >
             {angles[k].name}
@@ -821,16 +821,16 @@ function Ch12GeometryLab({ playChime }: Pick<DomainVisualStageProps, "playChime"
         ))}
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center p-3 rounded-lg bg-[#141415] border border-white/[0.06]">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center p-3 rounded-lg bg-[#F8FAFC] border border-[var(--vs-border)]">
         <svg viewBox="0 0 160 105" className="w-full max-w-[160px] h-24 mx-auto" aria-label={cur.name}>
           <path d={cur.path} stroke="#f59e0b" strokeWidth="3" strokeLinecap="round" fill="none" />
-          <circle cx={angleType === "obtuse" ? 55 : angleType === "straight" ? 80 : 30} cy={90} r="3.5" fill="#ededed" />
+          <circle cx={angleType === "obtuse" ? 55 : angleType === "straight" ? 80 : 30} cy={90} r="3.5" fill="#0F172A" />
         </svg>
         <div className="space-y-1">
-          <p className="text-sm font-semibold text-[#fcd34d] tabular-nums">
+          <p className="text-sm font-semibold text-amber-800 tabular-nums">
             {cur.name} ({cur.deg})
           </p>
-          <p className="text-xs text-[#a1a1a6]">{cur.rule}</p>
+          <p className="text-xs text-slate-600">{cur.rule}</p>
           <p className="text-[11px] text-[#85858b]">সব বর্গই আয়ত (৪ কোণ সমকোণ, ৪ বাহু সমান)</p>
         </div>
       </div>
@@ -849,9 +849,9 @@ function Ch13DataLab({ playChime }: Pick<DomainVisualStageProps, "playChime">) {
     const groups = Math.floor(n / 5);
     const rem = n % 5;
     return (
-      <span className="inline-flex items-center gap-2 font-mono text-xs text-[#fcd34d] tabular-nums">
+      <span className="inline-flex items-center gap-2 font-mono text-xs text-amber-800 tabular-nums">
         {Array.from({ length: groups }).map((_, g) => (
-          <span key={g} className="relative inline-block tracking-widest border-b border-white/10">
+          <span key={g} className="relative inline-block tracking-widest border-b border-slate-200">
             ||||
             <span className="absolute inset-0 flex items-center justify-center text-[#f59e0b] font-bold">/</span>
           </span>
@@ -862,8 +862,8 @@ function Ch13DataLab({ playChime }: Pick<DomainVisualStageProps, "playChime">) {
   };
 
   return (
-    <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-2.5">
-      <div className="flex items-center justify-between text-xs text-[#a1a1a6]">
+    <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-2.5">
+      <div className="flex items-center justify-between text-xs text-slate-600">
         <span className="flex items-center gap-1.5">
           <BarChart3 className="w-4 h-4 text-[#f59e0b]" strokeWidth={1.5} />
           ট্যালি চিহ্ন (৫-এর দল) ও চিত্রলেখ (পৃ. ১৫০–১৫১)
@@ -873,9 +873,9 @@ function Ch13DataLab({ playChime }: Pick<DomainVisualStageProps, "playChime">) {
         {fruits.map((name, idx) => (
           <div
             key={name}
-            className="h-9 px-2.5 rounded-lg bg-[#141415] border border-white/[0.06] flex items-center justify-between gap-2"
+            className="h-9 px-2.5 rounded-lg bg-[#F8FAFC] border border-[var(--vs-border)] flex items-center justify-between gap-2"
           >
-            <span className="text-xs font-medium text-[#ededed] w-16 shrink-0">{name}</span>
+            <span className="text-xs font-medium text-slate-900 w-16 shrink-0">{name}</span>
             <div className="flex-1 flex items-center">{renderTallyGroups(counts[idx])}</div>
             <div className="flex items-center gap-1.5 shrink-0 tabular-nums">
               <button
@@ -884,11 +884,11 @@ function Ch13DataLab({ playChime }: Pick<DomainVisualStageProps, "playChime">) {
                   setCounts((prev) => prev.map((v, i) => (i === idx ? Math.max(1, v - 1) : v)));
                   playChime("click");
                 }}
-                className="w-6 h-6 rounded bg-[#242428] text-xs text-[#a1a1a6] cursor-pointer"
+                className="w-6 h-6 rounded bg-[var(--vs-tint)] text-xs text-slate-600 cursor-pointer"
               >
                 −
               </button>
-              <span className="text-xs font-semibold text-[#ededed] w-5 text-center">
+              <span className="text-xs font-semibold text-slate-900 w-5 text-center">
                 {toBnDigits(counts[idx])}
               </span>
               <button
@@ -897,7 +897,7 @@ function Ch13DataLab({ playChime }: Pick<DomainVisualStageProps, "playChime">) {
                   setCounts((prev) => prev.map((v, i) => (i === idx ? Math.min(12, v + 1) : v)));
                   playChime("click");
                 }}
-                className="w-6 h-6 rounded bg-[#242428] text-xs text-[#fcd34d] cursor-pointer"
+                className="w-6 h-6 rounded bg-[var(--vs-tint)] text-xs text-amber-800 cursor-pointer"
               >
                 +
               </button>
@@ -952,22 +952,22 @@ export default function Class3Math2026VisualStage({
 
   return (
     <div
-      className={`w-full rounded-2xl bg-[#141415] border border-white/[0.08] p-4 flex flex-col justify-between gap-3 text-[#ededed] ${
+      className={`w-full rounded-2xl bg-[#F8FAFC] border border-[var(--vs-border)] p-4 flex flex-col justify-between gap-3 text-slate-900 ${
         isFullTheater ? "min-h-[360px]" : ""
       }`}
     >
       {/* Header */}
-      <div className="flex items-start justify-between gap-3 pb-3 border-b border-white/[0.08]">
+      <div className="flex items-start justify-between gap-3 pb-3 border-b border-[var(--vs-border)]">
         <div className="min-w-0">
           <div className="flex items-center gap-2 text-xs text-[#85858b]">
             {getHeaderIcon()}
             <span>তৃতীয় শ্রেণি · প্রাথমিক গণিত ল্যাব</span>
           </div>
-          <h3 className="text-sm sm:text-base font-semibold text-[#ededed] truncate mt-1">
+          <h3 className="text-sm sm:text-base font-semibold text-slate-900 truncate mt-1">
             {deck.unit}
           </h3>
         </div>
-        <span className="text-xs font-medium text-[#a1a1a6] tabular-nums shrink-0 pt-0.5">
+        <span className="text-xs font-medium text-slate-600 tabular-nums shrink-0 pt-0.5">
           স্লাইড {toBnDigits(slideId)}/{toBnDigits(deck.totalSlides)}
         </span>
       </div>
@@ -976,12 +976,12 @@ export default function Class3Math2026VisualStage({
       {renderChapterLab()}
 
       {/* Footer */}
-      <div className="flex items-center justify-between gap-2 pt-3 border-t border-white/[0.08] text-xs text-[#a1a1a6]">
+      <div className="flex items-center justify-between gap-2 pt-3 border-t border-[var(--vs-border)] text-xs text-slate-600">
         <span className="truncate">{currentSlide.subtitle || currentSlide.title}</span>
         <button
           type="button"
           onClick={() => handleSpeak(currentSlide.content.englishText?.[0] || currentSlide.title)}
-          className="h-8 px-2.5 rounded-lg bg-[#242428] hover:bg-[#2c2c31] border border-white/[0.08] text-[#fcd34d] font-medium flex items-center gap-1.5 shrink-0 cursor-pointer"
+          className="h-8 px-2.5 rounded-lg bg-[var(--vs-tint)] hover:bg-[#2c2c31] border border-[var(--vs-border)] text-amber-800 font-medium flex items-center gap-1.5 shrink-0 cursor-pointer"
         >
           <Volume2 className="w-3.5 h-3.5" strokeWidth={1.5} />
           <span>শুনুন</span>

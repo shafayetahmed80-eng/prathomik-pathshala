@@ -205,15 +205,15 @@ const CHAPTER_LAB_DATA: Record<string, ReligionLabConfig> = {
 
 function getSubjectTheme(deckId: string) {
   if (deckId.startsWith("c5-isl-")) {
-    return { activeBg: "bg-emerald-600 border-emerald-300", labelText: "text-emerald-300", badgeBg: "bg-emerald-600", icon: "☪️" };
+    return { activeBg: "bg-emerald-600 border-emerald-300", labelText: "text-[#006A4E]", badgeBg: "bg-emerald-600", icon: "☪️" };
   }
   if (deckId.startsWith("c5-hin-")) {
-    return { activeBg: "bg-orange-600 border-orange-300", labelText: "text-orange-300", badgeBg: "bg-orange-600", icon: "🕉️" };
+    return { activeBg: "bg-orange-600 border-orange-300", labelText: "text-orange-700", badgeBg: "bg-orange-600", icon: "🕉️" };
   }
   if (deckId.startsWith("c5-bud-")) {
-    return { activeBg: "bg-amber-600 border-amber-300", labelText: "text-amber-300", badgeBg: "bg-amber-600", icon: "☸️" };
+    return { activeBg: "bg-amber-600 border-amber-300", labelText: "text-amber-800", badgeBg: "bg-amber-600", icon: "☸️" };
   }
-  return { activeBg: "bg-indigo-600 border-indigo-300", labelText: "text-sky-300", badgeBg: "bg-indigo-600", icon: "✝️" };
+  return { activeBg: "bg-indigo-600 border-indigo-300", labelText: "text-sky-800", badgeBg: "bg-indigo-600", icon: "✝️" };
 }
 
 export default function Class5Religion2026VisualStage({
@@ -258,7 +258,7 @@ export default function Class5Religion2026VisualStage({
     const active = items[idx % items.length];
     return (
       <div className="flex-1 flex flex-col justify-between gap-2">
-        <span className="text-[11px] font-bold text-slate-300">{heading}</span>
+        <span className="text-[11px] font-bold text-slate-700">{heading}</span>
         <div className={`grid ${colsClass} gap-1.5`}>
           {items.map((item, i) => (
             <button
@@ -272,7 +272,7 @@ export default function Class5Religion2026VisualStage({
               className={`p-2 rounded-xl border text-left transition-all cursor-pointer ${
                 i === idx % items.length
                   ? `${theme.activeBg} text-white`
-                  : "bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700/80"
+                  : "bg-white shadow-2xs border-slate-200 text-slate-700 hover:bg-slate-100/80"
               }`}
             >
               <span className="text-[10px] font-bold opacity-85 block truncate">{item.badge}</span>
@@ -281,13 +281,13 @@ export default function Class5Religion2026VisualStage({
           ))}
         </div>
         {active && (
-          <div className="p-3 rounded-2xl bg-slate-800/90 border border-slate-600/60 flex items-start justify-between gap-2">
+          <div className="p-3 rounded-2xl bg-white/95 shadow-2xs border border-slate-300/60 flex items-start justify-between gap-2">
             <div className="min-w-0">
               <span className={`text-[11px] font-bold ${theme.labelText} block truncate`}>
                 {active.badge} • {active.subtitle}
               </span>
-              <h5 className="text-sm font-extrabold text-white">{active.title}</h5>
-              <p className="text-xs text-slate-200 leading-relaxed mt-0.5">{active.detail}</p>
+              <h5 className="text-sm font-extrabold text-slate-900">{active.title}</h5>
+              <p className="text-xs text-slate-800 leading-relaxed mt-0.5">{active.detail}</p>
             </div>
             <button
               type="button"
@@ -308,9 +308,9 @@ export default function Class5Religion2026VisualStage({
       const note = ISLAMIC_MAKHRAJ_NOTES[idx % ISLAMIC_MAKHRAJ_NOTES.length];
       return (
         <div className="flex-1 flex flex-col justify-between gap-2.5">
-          <div className="p-3 rounded-2xl bg-slate-800/90 border border-emerald-500/30 space-y-2">
+          <div className="p-3 rounded-2xl bg-white/95 shadow-2xs border border-emerald-500/30 space-y-2">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-bold text-emerald-300">
+              <span className="text-xs font-bold text-[#006A4E]">
                 🤲 জাকাত হিসাব ল্যাব (১/৪০ অংশ = ২.৫%)
               </span>
               <button
@@ -337,29 +337,29 @@ export default function Class5Religion2026VisualStage({
                   className={`py-1.5 px-2 rounded-xl text-[11px] font-bold border cursor-pointer ${
                     zakatWealth === amt
                       ? "bg-emerald-600 border-emerald-300 text-white"
-                      : "bg-slate-900 border-slate-700 text-slate-300"
+                      : "bg-white shadow-2xs border-slate-200 text-slate-700"
                   }`}
                 >
                   সম্পদ {toBnDigits(amt / 1000)} হাজার ৳
                 </button>
               ))}
             </div>
-            <div className="grid grid-cols-2 gap-2 text-center bg-slate-900/90 p-2 rounded-xl border border-slate-700">
+            <div className="grid grid-cols-2 gap-2 text-center bg-white/95 shadow-2xs p-2 rounded-xl border border-slate-200">
               <div>
-                <span className="text-[10px] text-slate-400 block">বছরান্তে গচ্ছিত সম্পদ</span>
-                <strong className="text-sm text-white">{toBnDigits(zakatWealth)} টাকা</strong>
+                <span className="text-[10px] text-slate-600 block">বছরান্তে গচ্ছিত সম্পদ</span>
+                <strong className="text-sm text-slate-900">{toBnDigits(zakatWealth)} টাকা</strong>
               </div>
               <div>
-                <span className="text-[10px] text-amber-300 block">প্রদেয় জাকাত (৮ খাতে)</span>
-                <strong className="text-sm text-emerald-300">{toBnDigits(zakatDue)} টাকা</strong>
+                <span className="text-[10px] text-amber-800 block">প্রদেয় জাকাত (৮ খাতে)</span>
+                <strong className="text-sm text-[#006A4E]">{toBnDigits(zakatDue)} টাকা</strong>
               </div>
             </div>
           </div>
 
-          <div className="p-2.5 rounded-xl bg-slate-800/80 border border-slate-700 flex items-center justify-between gap-2">
+          <div className="p-2.5 rounded-xl bg-white/95 shadow-2xs border border-slate-200 flex items-center justify-between gap-2">
             <div className="min-w-0">
-              <span className="text-[10px] font-bold text-amber-300 block">১৭ মাখরাজ ও তাজবিদ</span>
-              <p className="text-xs text-slate-200 leading-snug">{note}</p>
+              <span className="text-[10px] font-bold text-amber-800 block">১৭ মাখরাজ ও তাজবিদ</span>
+              <p className="text-xs text-slate-800 leading-snug">{note}</p>
             </div>
             <button
               type="button"
@@ -369,7 +369,7 @@ export default function Class5Religion2026VisualStage({
                 playChime("click");
                 handleSpeak(ISLAMIC_MAKHRAJ_NOTES[next]);
               }}
-              className="px-2.5 py-1.5 rounded-lg bg-slate-700 text-white text-[11px] font-bold shrink-0 cursor-pointer"
+              className="px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-900 text-[11px] font-bold shrink-0 cursor-pointer"
             >
               পরের মাখরাজ ➔
             </button>
@@ -387,7 +387,7 @@ export default function Class5Religion2026VisualStage({
       const spoke = EIGHTFOLD_SPOKES[spokeIdx];
       return (
         <div className="flex-1 flex flex-col justify-between gap-2">
-          <div className="p-2.5 rounded-2xl bg-slate-800/90 border border-amber-500/30 flex items-center gap-3">
+          <div className="p-2.5 rounded-2xl bg-white/95 shadow-2xs border border-amber-500/30 flex items-center gap-3">
             <svg viewBox="0 0 80 80" className="w-16 h-16 shrink-0" aria-label="আর্য অষ্টাঙ্গিক মার্গ ধর্মচক্র">
               <circle cx="40" cy="40" r="32" fill="#1e293b" stroke="#f59e0b" strokeWidth="3.5" />
               <circle cx="40" cy="40" r="8" fill="#f59e0b" />
@@ -409,11 +409,11 @@ export default function Class5Religion2026VisualStage({
               })}
             </svg>
             <div className="min-w-0">
-              <span className="text-[11px] font-bold text-amber-300 block">
+              <span className="text-[11px] font-bold text-amber-800 block">
                 অঙ্গ {toBnDigits(spokeIdx + 1)} / ৮ • মধ্যম পন্থা
               </span>
-              <h5 className="text-sm font-extrabold text-white">{spoke.label}</h5>
-              <p className="text-xs text-slate-200 leading-snug">{spoke.desc}</p>
+              <h5 className="text-sm font-extrabold text-slate-900">{spoke.label}</h5>
+              <p className="text-xs text-slate-800 leading-snug">{spoke.desc}</p>
             </div>
           </div>
 
@@ -430,7 +430,7 @@ export default function Class5Religion2026VisualStage({
                 className={`p-1.5 rounded-lg border text-[10px] font-bold truncate cursor-pointer ${
                   i === spokeIdx
                     ? "bg-amber-600 border-amber-300 text-white"
-                    : "bg-slate-800 border-slate-700 text-slate-300"
+                    : "bg-white shadow-2xs border-slate-200 text-slate-700"
                 }`}
               >
                 {sp.label}
@@ -457,24 +457,24 @@ export default function Class5Religion2026VisualStage({
 
   return (
     <div
-      className={`w-full rounded-3xl bg-slate-900 border border-slate-800 shadow-lg p-3.5 sm:p-5 flex flex-col justify-between text-slate-100 ${
+      className={`w-full rounded-3xl vs-storybook-canvas border shadow-xs p-3.5 sm:p-5 flex flex-col justify-between text-slate-800 ${
         isFullTheater ? "min-h-[380px]" : "min-h-[315px]"
       }`}
     >
       {/* Header */}
-      <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-800">
+      <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[var(--vs-border)]">
         <div className="flex items-center gap-2 min-w-0">
-          <span className="w-9 h-9 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-lg shrink-0">
+          <span className="w-9 h-9 rounded-xl bg-white shadow-2xs border border-slate-200 flex items-center justify-center text-lg shrink-0">
             {deck.thumbnailEmoji?.split(" ")[0] || theme.icon}
           </span>
           <div className="min-w-0">
             <span className={`text-[11px] font-bold ${theme.labelText} block truncate`}>
               ৫ম শ্রেণি • {deck.subject} • NCTB ২০২৬
             </span>
-            <h4 className="text-xs sm:text-sm font-bold text-white truncate">{deck.lesson}</h4>
+            <h4 className="text-xs sm:text-sm font-bold text-slate-900 truncate">{deck.lesson}</h4>
           </div>
         </div>
-        <span className={`px-2.5 py-1 rounded-full ${theme.badgeBg} text-white text-[11px] font-bold shrink-0`}>
+        <span className={`px-2.5 py-1 rounded-full ${theme.badgeBg} text-slate-900 text-[11px] font-bold shrink-0`}>
           স্লাইড {toBnDigits(slideId)}/{toBnDigits(deck.slides.length)}
         </span>
       </div>
@@ -487,7 +487,7 @@ export default function Class5Religion2026VisualStage({
           className={`px-2 py-1.5 rounded-xl text-[11px] font-bold border inline-flex items-center justify-center gap-1 cursor-pointer truncate ${
             activeTab === "studio"
               ? `${theme.activeBg} text-white`
-              : "bg-slate-800 border-slate-700 text-slate-300"
+              : "bg-white shadow-2xs border-slate-200 text-slate-700"
           }`}
         >
           <Sparkles className="w-3.5 h-3.5 shrink-0" />
@@ -500,7 +500,7 @@ export default function Class5Religion2026VisualStage({
           className={`px-2 py-1.5 rounded-xl text-[11px] font-bold border inline-flex items-center justify-center gap-1 cursor-pointer truncate ${
             activeTab === "vocab"
               ? "bg-emerald-600 border-emerald-400 text-white"
-              : "bg-slate-800 border-slate-700 text-slate-300"
+              : "bg-white shadow-2xs border-slate-200 text-slate-700"
           }`}
         >
           <BookOpen className="w-3.5 h-3.5 shrink-0" />
@@ -513,7 +513,7 @@ export default function Class5Religion2026VisualStage({
           className={`px-2 py-1.5 rounded-xl text-[11px] font-bold border inline-flex items-center justify-center gap-1 cursor-pointer truncate ${
             activeTab === "dialogue"
               ? "bg-violet-600 border-violet-400 text-white"
-              : "bg-slate-800 border-slate-700 text-slate-300"
+              : "bg-white shadow-2xs border-slate-200 text-slate-700"
           }`}
         >
           <MessageSquare className="w-3.5 h-3.5 shrink-0" />
@@ -539,8 +539,8 @@ export default function Class5Religion2026VisualStage({
                   }}
                   className={`p-2 rounded-xl border text-left cursor-pointer ${
                     i === vocabIdx % vocabList.length
-                      ? "bg-emerald-500/25 border-emerald-400 text-white"
-                      : "bg-slate-800 border-slate-700 text-slate-300"
+                      ? "bg-emerald-500/25 border-emerald-400 text-slate-900"
+                      : "bg-white shadow-2xs border-slate-200 text-slate-700"
                   }`}
                 >
                   <span className="text-sm mr-1">{w.icon || theme.icon}</span>
@@ -550,13 +550,13 @@ export default function Class5Religion2026VisualStage({
             </div>
           )}
           {activeWord && (
-            <div className="p-3.5 rounded-2xl bg-slate-800/90 border border-emerald-500/30 space-y-1.5">
+            <div className="p-3.5 rounded-2xl bg-white/95 shadow-2xs border border-emerald-500/30 space-y-1.5">
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <span className="text-base font-extrabold text-white">
+                  <span className="text-base font-extrabold text-slate-900">
                     {activeWord.icon} {activeWord.word}
                   </span>
-                  <p className="text-[11px] text-emerald-300">
+                  <p className="text-[11px] text-[#006A4E]">
                     শব্দাংশ: {activeWord.syllables.join(" + ")} • {activeWord.partOfSpeech}
                   </p>
                 </div>
@@ -568,8 +568,8 @@ export default function Class5Religion2026VisualStage({
                   <Volume2 className="w-4 h-4" />
                 </button>
               </div>
-              <p className="text-xs font-semibold text-white">অর্থ: {activeWord.meaning}</p>
-              <p className="text-xs text-slate-300 bg-slate-900 px-2.5 py-1.5 rounded-lg border border-slate-700">
+              <p className="text-xs font-semibold text-slate-900">অর্থ: {activeWord.meaning}</p>
+              <p className="text-xs text-slate-700 bg-white shadow-2xs px-2.5 py-1.5 rounded-lg border border-slate-200">
                 উদাহরণ: {activeWord.example}
               </p>
             </div>
@@ -583,13 +583,13 @@ export default function Class5Religion2026VisualStage({
             {dialogueList.map((line, i) => (
               <div
                 key={`${line.speaker}-${i}`}
-                className="p-2.5 rounded-xl bg-slate-800/90 border border-violet-500/25 flex items-start justify-between gap-2"
+                className="p-2.5 rounded-xl bg-white/95 shadow-2xs border border-violet-500/25 flex items-start justify-between gap-2"
               >
                 <div className="flex items-start gap-2 min-w-0">
                   <span className="text-lg shrink-0">{line.avatar || "💬"}</span>
                   <div className="min-w-0">
-                    <span className="text-[11px] font-bold text-violet-300 block">{line.speaker}</span>
-                    <p className="text-xs text-slate-100 leading-relaxed">{line.text}</p>
+                    <span className="text-[11px] font-bold text-violet-700 block">{line.speaker}</span>
+                    <p className="text-xs text-slate-800 leading-relaxed">{line.text}</p>
                   </div>
                 </div>
                 <button
@@ -602,14 +602,14 @@ export default function Class5Religion2026VisualStage({
               </div>
             ))}
           </div>
-          <div className="p-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-[11px] text-amber-200">
+          <div className="p-2.5 rounded-xl bg-white/95 shadow-2xs border border-slate-200 text-[11px] text-amber-900">
             <strong>নৈতিক শিক্ষা:</strong> {deck.slides[0]?.teacherNotes || deck.topic}
           </div>
         </div>
       )}
 
       {/* Footer */}
-      <div className="pt-2 mt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
+      <div className="pt-2 mt-2 border-t border-[var(--vs-border)] flex items-center justify-between text-[11px] text-slate-600">
         <span className="truncate">{deck.unit}</span>
         <span className={`${theme.labelText} font-bold shrink-0`}>২০ নম্বরের ওয়ার্কশিট যুক্ত</span>
       </div>

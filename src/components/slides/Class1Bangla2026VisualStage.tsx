@@ -210,7 +210,7 @@ export default function Class1Bangla2026VisualStage({
       return (
         <div className="space-y-3">
           <div className="flex items-center justify-between flex-wrap gap-2">
-            <span className="text-xs font-medium text-emerald-400">
+            <span className="text-xs font-medium text-emerald-700">
               পাঠ ১–৪: জাতীয় পতাকা ও শাপলা রং + সহপাঠী পরিচিতি
             </span>
             <div className="flex gap-1.5">
@@ -224,8 +224,8 @@ export default function Class1Bangla2026VisualStage({
                   }}
                   className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors border ${
                     shapeColorMode === m
-                      ? "bg-emerald-500/20 border-emerald-400 text-emerald-300"
-                      : "bg-[#1b1b1d] border-[#242428] text-[#a1a1a6] hover:text-[#ededed]"
+                      ? "bg-emerald-500/20 border-emerald-500 text-[#006A4E]"
+                      : "bg-white/95 shadow-2xs border-[var(--vs-border)] text-slate-600 hover:text-slate-900"
                   }`}
                 >
                   {m === "flag" ? "জাতীয় পতাকা (পাঠ ২)" : "শাপলা ফুল (পাঠ ২)"}
@@ -235,9 +235,9 @@ export default function Class1Bangla2026VisualStage({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <div className="bg-[#1b1b1d] border border-[#242428] rounded-xl p-4 flex flex-col items-center justify-center gap-3">
+            <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-4 flex flex-col items-center justify-center gap-3">
               {shapeColorMode === "flag" ? (
-                <svg width="168" height="104" viewBox="0 0 168 104" className="rounded-lg border border-white/10">
+                <svg width="168" height="104" viewBox="0 0 168 104" className="rounded-lg border border-slate-200">
                   <rect width="168" height="104" fill="#047857" />
                   <circle cx="76" cy="52" r="28" fill="#dc2626" />
                 </svg>
@@ -249,14 +249,14 @@ export default function Class1Bangla2026VisualStage({
                   <path d="M96 42 L88 74 L70 72 Z" fill="#fbcfe8" stroke="#f472b6" strokeWidth="1.2" />
                 </svg>
               )}
-              <p className="text-xs text-[#a1a1a6] text-center">
+              <p className="text-xs text-slate-600 text-center">
                 {shapeColorMode === "flag"
                   ? "সবুজ জমিনের মাঝে লাল সূর্য — আমাদের জাতীয় পতাকা"
                   : "বাংলাদেশের জাতীয় ফুল শাপলা — সাদা-গোলাপি পাপড়ি ও সবুজ পাতা"}
               </p>
             </div>
-            <div className="bg-[#1b1b1d] border border-[#242428] rounded-xl p-3.5 space-y-2">
-              <div className="text-xs font-medium text-[#a1a1a6]">শ্রেণিকক্ষের চরিত্র (পাঠ ৩–৪)</div>
+            <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3.5 space-y-2">
+              <div className="text-xs font-medium text-slate-600">শ্রেণিকক্ষের চরিত্র (পাঠ ৩–৪)</div>
               <div className="grid grid-cols-2 gap-2">
                 {["খুশি আপা (শিক্ষিকা)", "তপু (সহপাঠী)", "তুলি (সহপাঠী)", "রাফি (বাংলা বই)", "মিলি (সহপাঠী)", "অভি (সহপাঠী)"].map(
                   (person) => (
@@ -264,14 +264,14 @@ export default function Class1Bangla2026VisualStage({
                       key={person}
                       type="button"
                       onClick={() => handleSpeak(person.split(" ")[0])}
-                      className="text-left px-2.5 py-2 rounded-lg bg-[#141415] border border-[#242428] hover:border-emerald-500/40 text-xs text-[#ededed] transition-colors"
+                      className="text-left px-2.5 py-2 rounded-lg bg-[#F8FAFC] border border-[var(--vs-border)] hover:border-emerald-500/40 text-xs text-slate-900 transition-colors"
                     >
                       {person}
                     </button>
                   )
                 )}
               </div>
-              <p className="text-xs text-emerald-300 pt-1">
+              <p className="text-xs text-[#006A4E] pt-1">
                 সংলাপ: তোমার হাতে কী বই? আমার বাংলা বই। আমরা একসাথে খেলব ও পড়ব।
               </p>
             </div>
@@ -284,8 +284,8 @@ export default function Class1Bangla2026VisualStage({
       return (
         <div className="space-y-3">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <div className="bg-[#1b1b1d] border border-[#242428] rounded-xl p-3.5 space-y-2.5">
-              <div className="text-xs font-medium text-emerald-400">
+            <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3.5 space-y-2.5">
+              <div className="text-xs font-medium text-emerald-700">
                 পাঠ ৬: আমরা কী কী করি ({toBnDigits(habitDone.length)} / ৭)
               </div>
               <div className="grid grid-cols-2 gap-1.5">
@@ -303,8 +303,8 @@ export default function Class1Bangla2026VisualStage({
                       }}
                       className={`px-2.5 py-1.5 rounded-lg text-xs text-left flex items-center gap-1.5 border transition-colors ${
                         done
-                          ? "bg-emerald-500/15 border-emerald-500/40 text-emerald-200"
-                          : "bg-[#141415] border-[#242428] text-[#a1a1a6]"
+                          ? "bg-emerald-500/15 border-emerald-500/40 text-emerald-900"
+                          : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-600"
                       }`}
                     >
                       <CheckCircle2 className="w-3.5 h-3.5 shrink-0" strokeWidth={1.5} />
@@ -315,8 +315,8 @@ export default function Class1Bangla2026VisualStage({
               </div>
             </div>
 
-            <div className="bg-[#1b1b1d] border border-[#242428] rounded-xl p-3.5 space-y-2.5">
-              <div className="text-xs font-medium text-sky-400">পাঠ ৭: আঁকাআঁকির রেখা অনুশীলন</div>
+            <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3.5 space-y-2.5">
+              <div className="text-xs font-medium text-sky-700">পাঠ ৭: আঁকাআঁকির রেখা অনুশীলন</div>
               <div className="flex flex-wrap gap-1.5">
                 {lineTypesL7.map((lt, idx) => (
                   <button
@@ -325,15 +325,15 @@ export default function Class1Bangla2026VisualStage({
                     onClick={() => setLineKindIdx(idx)}
                     className={`px-2 py-1 rounded-md text-xs border transition-colors ${
                       lineKindIdx === idx
-                        ? "bg-emerald-500/20 border-emerald-400 text-emerald-200"
-                        : "bg-[#141415] border-[#242428] text-[#a1a1a6]"
+                        ? "bg-emerald-500/20 border-emerald-500 text-emerald-900"
+                        : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-600"
                     }`}
                   >
                     {lt.name}
                   </button>
                 ))}
               </div>
-              <div className="bg-[#141415] border border-[#242428] rounded-lg p-3 flex items-center justify-between gap-3">
+              <div className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg p-3 flex items-center justify-between gap-3">
                 <svg width="110" height="44" viewBox="0 0 110 44" className="shrink-0">
                   {lineKindIdx === 0 && (
                     <line x1="10" y1="22" x2="100" y2="22" stroke="#10b981" strokeWidth="3" strokeLinecap="round" />
@@ -354,7 +354,7 @@ export default function Class1Bangla2026VisualStage({
                     />
                   )}
                 </svg>
-                <div className="text-xs text-[#ededed]">{lineTypesL7[lineKindIdx].desc}</div>
+                <div className="text-xs text-slate-900">{lineTypesL7[lineKindIdx].desc}</div>
               </div>
             </div>
           </div>
@@ -378,29 +378,29 @@ export default function Class1Bangla2026VisualStage({
                 }}
                 className={`w-10 h-10 rounded-lg text-base font-semibold border transition-colors ${
                   swaraIdx === idx
-                    ? "bg-emerald-500 text-[#141415] border-emerald-400"
-                    : "bg-[#1b1b1d] border-[#242428] text-[#ededed] hover:border-emerald-500/40"
+                    ? "bg-[#006A4E] text-white shadow-2xs border-emerald-500"
+                    : "bg-white/95 shadow-2xs border-[var(--vs-border)] text-slate-900 hover:border-emerald-500/40"
                 }`}
               >
                 {item.char}
               </button>
             ))}
           </div>
-          <div className="bg-[#1b1b1d] border border-[#242428] rounded-xl p-4 flex items-center justify-between gap-4">
+          <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-4 flex items-center justify-between gap-4">
             <div className="flex items-center gap-4">
-              <div className="w-16 h-16 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-4xl font-bold text-emerald-300 shrink-0">
+              <div className="w-16 h-16 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-4xl font-bold text-[#006A4E] shrink-0">
                 {curr.char}
               </div>
               <div className="space-y-1">
-                <div className="text-base font-semibold text-[#ededed]">{curr.word}</div>
-                <div className="text-sm text-emerald-300">{curr.line}</div>
-                <div className="text-xs text-[#a1a1a6]">{curr.note}</div>
+                <div className="text-base font-semibold text-slate-900">{curr.word}</div>
+                <div className="text-sm text-[#006A4E]">{curr.line}</div>
+                <div className="text-xs text-slate-600">{curr.note}</div>
               </div>
             </div>
             <button
               type="button"
               onClick={() => handleSpeak(curr.line)}
-              className="p-2.5 rounded-lg bg-[#141415] border border-[#242428] text-emerald-400 hover:bg-emerald-500/15 transition-colors shrink-0"
+              className="p-2.5 rounded-lg bg-[#F8FAFC] border border-[var(--vs-border)] text-emerald-700 hover:bg-emerald-500/15 transition-colors shrink-0"
               aria-label="শুনুন"
             >
               <Volume2 className="w-4 h-4" strokeWidth={1.5} />
@@ -415,19 +415,19 @@ export default function Class1Bangla2026VisualStage({
         <div className="space-y-3">
           <div className="flex items-center justify-between flex-wrap gap-2">
             <div>
-              <div className="text-xs font-medium text-emerald-400">{poemMeta.title}</div>
-              <div className="text-[11px] text-[#a1a1a6]">{poemMeta.poet}</div>
+              <div className="text-xs font-medium text-emerald-700">{poemMeta.title}</div>
+              <div className="text-[11px] text-slate-600">{poemMeta.poet}</div>
             </div>
             <button
               type="button"
               onClick={() => handleSpeak(poemMeta.lines.join("। "))}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-xs font-medium text-emerald-300 hover:bg-emerald-500/25 transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-xs font-medium text-[#006A4E] hover:bg-emerald-500/25 transition-colors"
             >
               <Volume2 className="w-3.5 h-3.5" strokeWidth={1.5} />
               ছড়া শুনুন
             </button>
           </div>
-          <div className="bg-[#1b1b1d] border border-[#242428] rounded-xl p-3.5 space-y-1.5">
+          <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3.5 space-y-1.5">
             {poemMeta.lines.map((ln, idx) => (
               <button
                 key={idx}
@@ -438,11 +438,11 @@ export default function Class1Bangla2026VisualStage({
                 }}
                 className={`w-full text-left px-3 py-1.5 rounded-lg text-sm transition-colors flex items-center gap-2.5 ${
                   activePoemLine === idx
-                    ? "bg-emerald-500/15 text-emerald-200 border border-emerald-500/30"
-                    : "text-[#ededed] hover:bg-white/[0.03]"
+                    ? "bg-emerald-500/15 text-emerald-900 border border-emerald-500/30"
+                    : "text-slate-900 hover:bg-slate-50"
                 }`}
               >
-                <span className="text-xs tabular-nums text-[#71717a] w-5">
+                <span className="text-xs tabular-nums text-slate-500 w-5">
                   {toBnDigits(idx + 1)}.
                 </span>
                 <span>{ln}</span>
@@ -456,11 +456,11 @@ export default function Class1Bangla2026VisualStage({
     if (deckId === "c1-bangla-l44-45-jete-jete-sat-din") {
       return (
         <div className="space-y-3">
-          <div className="text-xs font-medium text-emerald-400">
+          <div className="text-xs font-medium text-emerald-700">
             পাঠ ৪৪: পথে পড়া সাইনবোর্ড ও পাঠ ৪৫: ৭ দিনের যুক্তবর্ণ
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <div className="bg-[#1b1b1d] border border-[#242428] rounded-xl p-3.5 space-y-2.5">
+            <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3.5 space-y-2.5">
               <div className="flex flex-wrap gap-1.5">
                 {roadSignsL44.map((s, idx) => (
                   <button
@@ -472,34 +472,34 @@ export default function Class1Bangla2026VisualStage({
                     }}
                     className={`px-2.5 py-1 rounded-md text-xs border transition-colors ${
                       signIdx === idx
-                        ? "bg-emerald-500/20 border-emerald-400 text-emerald-200"
-                        : "bg-[#141415] border-[#242428] text-[#a1a1a6]"
+                        ? "bg-emerald-500/20 border-emerald-500 text-emerald-900"
+                        : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-600"
                     }`}
                   >
                     বোর্ড {toBnDigits(idx + 1)}
                   </button>
                 ))}
               </div>
-              <div className="bg-[#141415] border border-emerald-500/30 rounded-lg p-3 space-y-1">
-                <div className="text-sm font-semibold text-emerald-300">
+              <div className="bg-[#F8FAFC] border border-emerald-500/30 rounded-lg p-3 space-y-1">
+                <div className="text-sm font-semibold text-[#006A4E]">
                   {roadSignsL44[signIdx].label}
                 </div>
-                <div className="text-xs text-[#a1a1a6]">অবস্থান: {roadSignsL44[signIdx].place}</div>
+                <div className="text-xs text-slate-600">অবস্থান: {roadSignsL44[signIdx].place}</div>
               </div>
             </div>
 
-            <div className="bg-[#1b1b1d] border border-[#242428] rounded-xl p-3.5 space-y-2">
-              <div className="text-xs font-medium text-[#a1a1a6]">পাঠ ৪৫-এর ৫ যুক্তবর্ণ</div>
+            <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3.5 space-y-2">
+              <div className="text-xs font-medium text-slate-600">পাঠ ৪৫-এর ৫ যুক্তবর্ণ</div>
               <div className="space-y-1.5">
                 {YUKTABORNO_C1.slice(0, 5).map((y) => (
                   <div
                     key={y.cluster}
-                    className="flex items-center justify-between text-xs px-2.5 py-1.5 rounded-lg bg-[#141415] border border-[#242428]"
+                    className="flex items-center justify-between text-xs px-2.5 py-1.5 rounded-lg bg-[#F8FAFC] border border-[var(--vs-border)]"
                   >
-                    <span className="font-semibold text-emerald-300">
+                    <span className="font-semibold text-[#006A4E]">
                       {y.cluster} ({y.breakdown})
                     </span>
-                    <span className="text-[#ededed]">{y.word}</span>
+                    <span className="text-slate-900">{y.word}</span>
                   </div>
                 ))}
               </div>
@@ -512,12 +512,12 @@ export default function Class1Bangla2026VisualStage({
     if (deckId === "c1-bangla-l50-51-macher-raja-sonkhya") {
       return (
         <div className="space-y-3">
-          <div className="bg-[#1b1b1d] border border-[#242428] rounded-xl p-3.5 space-y-2.5">
+          <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3.5 space-y-2.5">
             <div className="flex items-center justify-between flex-wrap gap-2">
-              <span className="text-xs font-medium text-emerald-400">
+              <span className="text-xs font-medium text-emerald-700">
                 পাঠ ৫১: বাংলা ১২ মাস ({toBnDigits(monthIdx + 1)}/১২ — {banglaMonthsC1[monthIdx]})
               </span>
-              <span className="text-xs text-[#a1a1a6] tabular-nums">
+              <span className="text-xs text-slate-600 tabular-nums">
                 ৪টি = ১ হালি • ৭ বীরশ্রেষ্ঠ • ৮ গ্রহ • ১১ ফুটবল দল • দ্দ (চৌদ্দ)
               </span>
             </div>
@@ -532,8 +532,8 @@ export default function Class1Bangla2026VisualStage({
                   }}
                   className={`px-2 py-1.5 rounded-lg text-xs border transition-colors tabular-nums ${
                     monthIdx === idx
-                      ? "bg-emerald-500 text-[#141415] border-emerald-400 font-semibold"
-                      : "bg-[#141415] border-[#242428] text-[#ededed] hover:border-emerald-500/40"
+                      ? "bg-[#006A4E] text-white shadow-2xs border-emerald-500 font-semibold"
+                      : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-900 hover:border-emerald-500/40"
                   }`}
                 >
                   {toBnDigits(idx + 1)}. {m}
@@ -550,25 +550,25 @@ export default function Class1Bangla2026VisualStage({
       return (
         <div className="space-y-3">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <div className="bg-[#1b1b1d] border border-[#242428] rounded-xl p-3.5 space-y-2">
-              <div className="text-xs font-medium text-emerald-400">
+            <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3.5 space-y-2">
+              <div className="text-xs font-medium text-emerald-700">
                 পাঠ ৫২: ১৯৭১ মুক্তিযুদ্ধ সময়রেখা
               </div>
               <div className="space-y-1.5 text-xs">
-                <div className="px-2.5 py-1.5 rounded-lg bg-[#141415] border border-[#242428] text-[#ededed]">
+                <div className="px-2.5 py-1.5 rounded-lg bg-[#F8FAFC] border border-[var(--vs-border)] text-slate-900">
                   ২৫শে মার্চ ১৯৭১ — পাকিস্তানি মিলিটারি হামলা
                 </div>
-                <div className="px-2.5 py-1.5 rounded-lg bg-[#141415] border border-emerald-500/30 text-emerald-300">
+                <div className="px-2.5 py-1.5 rounded-lg bg-[#F8FAFC] border border-emerald-500/30 text-[#006A4E]">
                   ২৬শে মার্চ ১৯৭১ — মহান স্বাধীনতা দিবস
                 </div>
-                <div className="px-2.5 py-1.5 rounded-lg bg-[#141415] border border-emerald-500/40 text-emerald-200">
+                <div className="px-2.5 py-1.5 rounded-lg bg-[#F8FAFC] border border-emerald-500/40 text-emerald-900">
                   ১৬ই ডিসেম্বর ১৯৭১ — ৯ মাস যুদ্ধের পর বিজয় দিবস
                 </div>
               </div>
             </div>
 
-            <div className="bg-[#1b1b1d] border border-[#242428] rounded-xl p-3.5 space-y-2.5">
-              <div className="text-xs font-medium text-sky-400">পাঠ ৫৩: শব্দ নিয়ে খেলা (শৃঙ্খল)</div>
+            <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3.5 space-y-2.5">
+              <div className="text-xs font-medium text-sky-700">পাঠ ৫৩: শব্দ নিয়ে খেলা (শৃঙ্খল)</div>
               <div className="flex flex-wrap gap-1.5">
                 {wordChainL53.map((c, idx) => (
                   <button
@@ -580,19 +580,19 @@ export default function Class1Bangla2026VisualStage({
                     }}
                     className={`px-2.5 py-1.5 rounded-lg text-xs border transition-colors ${
                       wordChainIdx === idx
-                        ? "bg-emerald-500 text-[#141415] border-emerald-400 font-semibold"
-                        : "bg-[#141415] border-[#242428] text-[#ededed]"
+                        ? "bg-[#006A4E] text-white shadow-2xs border-emerald-500 font-semibold"
+                        : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-900"
                     }`}
                   >
                     {c.player}: {c.word}
                   </button>
                 ))}
               </div>
-              <div className="bg-[#141415] border border-[#242428] rounded-lg p-2.5 text-xs text-[#ededed]">
-                খেলোয়াড় <span className="text-emerald-300 font-semibold">{chain.player}</span> বর্ণ{" "}
-                <span className="text-amber-300 font-semibold">{chain.start}</span> দিয়ে বলেছেন{" "}
-                <span className="text-emerald-300 font-semibold">{chain.word}</span> → পরের বর্ণ{" "}
-                <span className="text-sky-300 font-semibold">{chain.next}</span>
+              <div className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg p-2.5 text-xs text-slate-900">
+                খেলোয়াড় <span className="text-[#006A4E] font-semibold">{chain.player}</span> বর্ণ{" "}
+                <span className="text-amber-800 font-semibold">{chain.start}</span> দিয়ে বলেছেন{" "}
+                <span className="text-[#006A4E] font-semibold">{chain.word}</span> → পরের বর্ণ{" "}
+                <span className="text-sky-800 font-semibold">{chain.next}</span>
               </div>
             </div>
           </div>
@@ -605,11 +605,11 @@ export default function Class1Bangla2026VisualStage({
     return (
       <div className="space-y-3">
         <div className="flex items-center justify-between flex-wrap gap-2">
-          <span className="text-xs font-medium text-emerald-400">
+          <span className="text-xs font-medium text-emerald-700">
             পাঠ ভিত্তিক বর্ণ, কারচিহ্ন ও আদর্শ পাঠ অনুশীলন
           </span>
         </div>
-        <div className="bg-[#1b1b1d] border border-[#242428] rounded-xl p-3.5 space-y-2.5">
+        <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3.5 space-y-2.5">
           <div className="flex flex-wrap gap-1.5">
             {KARCHIHNO_C1.map((k, idx) => (
               <button
@@ -622,23 +622,23 @@ export default function Class1Bangla2026VisualStage({
                 }}
                 className={`px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
                   karIdx === idx
-                    ? "bg-emerald-500 text-[#141415] border-emerald-400"
-                    : "bg-[#141415] border-[#242428] text-[#ededed] hover:border-emerald-500/40"
+                    ? "bg-[#006A4E] text-white shadow-2xs border-emerald-500"
+                    : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-900 hover:border-emerald-500/40"
                 }`}
               >
                 {k.name} ({k.sign})
               </button>
             ))}
           </div>
-          <div className="bg-[#141415] border border-[#242428] rounded-lg p-3 flex items-center justify-between gap-3">
+          <div className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg p-3 flex items-center justify-between gap-3">
             <div>
-              <div className="text-sm font-semibold text-emerald-300">{activeKar.combo}</div>
-              <div className="text-xs text-[#a1a1a6] mt-0.5">পাঠ্যবইয়ের শব্দ: {activeKar.words}</div>
+              <div className="text-sm font-semibold text-[#006A4E]">{activeKar.combo}</div>
+              <div className="text-xs text-slate-600 mt-0.5">পাঠ্যবইয়ের শব্দ: {activeKar.words}</div>
             </div>
             <button
               type="button"
               onClick={() => handleSpeak(activeKar.words)}
-              className="p-2 rounded-lg bg-[#1b1b1d] border border-[#242428] text-emerald-400"
+              className="p-2 rounded-lg bg-white/95 shadow-2xs border border-[var(--vs-border)] text-emerald-700"
               aria-label="উচ্চারণ শুনুন"
             >
               <Volume2 className="w-4 h-4" strokeWidth={1.5} />
@@ -650,24 +650,24 @@ export default function Class1Bangla2026VisualStage({
   };
 
   return (
-    <div className="w-full h-full bg-[#141415] border border-white/[0.08] rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4 text-[#ededed] select-none overflow-y-auto">
+    <div className="w-full h-full vs-storybook-canvas border rounded-3xl p-4 sm:p-5 flex flex-col justify-between gap-4 text-slate-900 select-none overflow-y-auto">
       {/* Header */}
-      <div className="flex items-center justify-between flex-wrap gap-2 border-b border-white/[0.06] pb-3">
+      <div className="flex items-center justify-between flex-wrap gap-2 border-b border-[var(--vs-border)] pb-3">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+          <div className="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-700">
             <BookOpen className="w-4 h-4" strokeWidth={1.5} />
           </div>
           <div>
-            <h3 className="text-sm font-semibold tracking-tight text-[#ededed]">
+            <h3 className="text-sm font-semibold tracking-tight text-slate-900">
               ১ম শ্রেণি বাংলা পাঠশালা স্টুডিও (NCTB ২০২৬)
             </h3>
-            <p className="text-xs text-[#a1a1a6] truncate max-w-[320px] sm:max-w-[480px]">
+            <p className="text-xs text-slate-600 truncate max-w-[320px] sm:max-w-[480px]">
               {deck.lesson} • স্লাইড {toBnDigits(currentSlide.id)}/{toBnDigits(deck.totalSlides)}
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-1 bg-[#1b1b1d] p-1 rounded-xl border border-[#242428]">
+        <div className="flex items-center gap-1 bg-white/95 shadow-2xs p-1 rounded-xl border border-[var(--vs-border)]">
           {[
             { id: "lab", label: "পাঠ ল্যাব", icon: Sparkles },
             { id: "phonics", label: "বর্ণ ও কারচিহ্ন", icon: Layers },
@@ -682,8 +682,8 @@ export default function Class1Bangla2026VisualStage({
                 onClick={() => setTab(item.id as StageTab)}
                 className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                   active
-                    ? "bg-emerald-500 text-[#141415]"
-                    : "text-[#a1a1a6] hover:text-[#ededed]"
+                    ? "bg-[#006A4E] text-white shadow-2xs"
+                    : "text-slate-600 hover:text-slate-900"
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" strokeWidth={1.5} />
@@ -713,8 +713,8 @@ export default function Class1Bangla2026VisualStage({
                   onClick={() => setPhonicsTab(s.id as PhonicsSubTab)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
                     phonicsTab === s.id
-                      ? "bg-emerald-500/20 border-emerald-400 text-emerald-300"
-                      : "bg-[#1b1b1d] border-[#242428] text-[#a1a1a6] hover:text-[#ededed]"
+                      ? "bg-emerald-500/20 border-emerald-500 text-[#006A4E]"
+                      : "bg-white/95 shadow-2xs border-[var(--vs-border)] text-slate-600 hover:text-slate-900"
                   }`}
                 >
                   {s.label}
@@ -729,10 +729,10 @@ export default function Class1Bangla2026VisualStage({
                     key={s.char}
                     type="button"
                     onClick={() => handleSpeak(`${s.char} তে ${s.word}`)}
-                    className="bg-[#1b1b1d] border border-[#242428] hover:border-emerald-500/40 rounded-xl p-2.5 text-left transition-colors"
+                    className="bg-white/95 shadow-2xs border border-[var(--vs-border)] hover:border-emerald-500/40 rounded-xl p-2.5 text-left transition-colors"
                   >
-                    <div className="text-xl font-bold text-emerald-300">{s.char}</div>
-                    <div className="text-xs text-[#ededed] mt-0.5">{s.word}</div>
+                    <div className="text-xl font-bold text-[#006A4E]">{s.char}</div>
+                    <div className="text-xs text-slate-900 mt-0.5">{s.word}</div>
                   </button>
                 ))}
               </div>
@@ -743,16 +743,16 @@ export default function Class1Bangla2026VisualStage({
                 {BYANJANBORNO_GROUPS_C1.map((grp) => (
                   <div
                     key={grp.group}
-                    className="bg-[#1b1b1d] border border-[#242428] rounded-xl p-3 space-y-1.5"
+                    className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-1.5"
                   >
-                    <div className="text-xs font-medium text-emerald-400">{grp.group}</div>
+                    <div className="text-xs font-medium text-emerald-700">{grp.group}</div>
                     <div className="flex flex-wrap gap-1.5">
                       {grp.chars.map((c) => (
                         <button
                           key={c}
                           type="button"
                           onClick={() => handleSpeak(c)}
-                          className="px-2 py-1 rounded-md bg-[#141415] border border-[#242428] text-xs text-[#ededed] hover:border-emerald-500/40"
+                          className="px-2 py-1 rounded-md bg-[#F8FAFC] border border-[var(--vs-border)] text-xs text-slate-900 hover:border-emerald-500/40"
                         >
                           {c}
                         </button>
@@ -770,11 +770,11 @@ export default function Class1Bangla2026VisualStage({
                     key={k.name}
                     type="button"
                     onClick={() => handleSpeak(`${k.name}, ${k.words}`)}
-                    className="bg-[#1b1b1d] border border-[#242428] hover:border-emerald-500/40 rounded-xl p-2.5 text-left transition-colors"
+                    className="bg-white/95 shadow-2xs border border-[var(--vs-border)] hover:border-emerald-500/40 rounded-xl p-2.5 text-left transition-colors"
                   >
-                    <div className="text-lg font-bold text-emerald-300">{k.sign}</div>
-                    <div className="text-xs font-medium text-[#ededed]">{k.name}</div>
-                    <div className="text-[11px] text-[#a1a1a6] truncate">{k.combo}</div>
+                    <div className="text-lg font-bold text-[#006A4E]">{k.sign}</div>
+                    <div className="text-xs font-medium text-slate-900">{k.name}</div>
+                    <div className="text-[11px] text-slate-600 truncate">{k.combo}</div>
                   </button>
                 ))}
               </div>
@@ -793,19 +793,19 @@ export default function Class1Bangla2026VisualStage({
                       }}
                       className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
                         yuktaIdx === idx
-                          ? "bg-emerald-500 text-[#141415] border-emerald-400"
-                          : "bg-[#1b1b1d] border-[#242428] text-[#ededed]"
+                          ? "bg-[#006A4E] text-white shadow-2xs border-emerald-500"
+                          : "bg-white/95 shadow-2xs border-[var(--vs-border)] text-slate-900"
                       }`}
                     >
                       {y.cluster} ({y.word})
                     </button>
                   ))}
                 </div>
-                <div className="bg-[#1b1b1d] border border-[#242428] rounded-xl p-3 text-xs space-y-1">
-                  <div className="text-emerald-300 font-semibold text-sm">
+                <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 text-xs space-y-1">
+                  <div className="text-[#006A4E] font-semibold text-sm">
                     {YUKTABORNO_C1[yuktaIdx].cluster} = {YUKTABORNO_C1[yuktaIdx].breakdown}
                   </div>
-                  <div className="text-[#ededed]">
+                  <div className="text-slate-900">
                     শব্দ: {YUKTABORNO_C1[yuktaIdx].word} • উৎস: {YUKTABORNO_C1[yuktaIdx].source}
                   </div>
                 </div>
@@ -816,8 +816,8 @@ export default function Class1Bangla2026VisualStage({
 
         {tab === "dialogue" && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <div className="bg-[#1b1b1d] border border-[#242428] rounded-xl p-3.5 space-y-2">
-              <div className="text-xs font-medium text-emerald-400 flex items-center gap-1.5">
+            <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3.5 space-y-2">
+              <div className="text-xs font-medium text-emerald-700 flex items-center gap-1.5">
                 <ClipboardList className="w-3.5 h-3.5" strokeWidth={1.5} />
                 পাঠের মূল শব্দার্থ
               </div>
@@ -827,20 +827,20 @@ export default function Class1Bangla2026VisualStage({
                     key={v.word}
                     type="button"
                     onClick={() => handleSpeak(`${v.word}। ${v.meaning}`)}
-                    className="w-full text-left p-2 rounded-lg bg-[#141415] border border-[#242428] hover:border-emerald-500/40 transition-colors"
+                    className="w-full text-left p-2 rounded-lg bg-[#F8FAFC] border border-[var(--vs-border)] hover:border-emerald-500/40 transition-colors"
                   >
-                    <div className="flex items-center justify-between text-xs font-semibold text-emerald-300">
+                    <div className="flex items-center justify-between text-xs font-semibold text-[#006A4E]">
                       <span>{v.word}</span>
-                      <span className="text-[#71717a]">{v.syllables.join(" · ")}</span>
+                      <span className="text-slate-500">{v.syllables.join(" · ")}</span>
                     </div>
-                    <div className="text-xs text-[#a1a1a6] mt-0.5">{v.meaning}</div>
+                    <div className="text-xs text-slate-600 mt-0.5">{v.meaning}</div>
                   </button>
                 ))}
               </div>
             </div>
 
-            <div className="bg-[#1b1b1d] border border-[#242428] rounded-xl p-3.5 space-y-2">
-              <div className="text-xs font-medium text-sky-400 flex items-center gap-1.5">
+            <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3.5 space-y-2">
+              <div className="text-xs font-medium text-sky-700 flex items-center gap-1.5">
                 <Calendar className="w-3.5 h-3.5" strokeWidth={1.5} />
                 শ্রেণিকক্ষের সংলাপ
               </div>
@@ -848,10 +848,10 @@ export default function Class1Bangla2026VisualStage({
                 {dialogueList.map((d, idx) => (
                   <div
                     key={idx}
-                    className="p-2 rounded-lg bg-[#141415] border border-[#242428] text-xs space-y-0.5"
+                    className="p-2 rounded-lg bg-[#F8FAFC] border border-[var(--vs-border)] text-xs space-y-0.5"
                   >
-                    <div className="font-semibold text-emerald-300">{d.speaker}</div>
-                    <div className="text-[#ededed]">{d.text}</div>
+                    <div className="font-semibold text-[#006A4E]">{d.speaker}</div>
+                    <div className="text-slate-900">{d.text}</div>
                   </div>
                 ))}
               </div>

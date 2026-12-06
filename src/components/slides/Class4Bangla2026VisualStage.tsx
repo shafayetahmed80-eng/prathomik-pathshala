@@ -28,10 +28,10 @@ const C4_SEASONS = [
 ];
 
 const GREETING_TEMPLATES = [
-  { occasion: "বাংলা নববর্ষ", recipient: "প্রিয় বন্ধু রাফি", msg: "শুভ বাংলা নববর্ষ! নতুন বছর সবার জীবনে সুখ ও আনন্দ বয়ে আনুক।", sender: "মিতু, ৪র্থ শ্রেণি", color: "from-rose-700/80 to-amber-700/80", emoji: "🎆" },
-  { occasion: "জন্মদিন", recipient: "স্নেহের ছোটো ভাই তন্ময়", msg: "তোমাকে জন্মদিনের অনেক অনেক শুভেচ্ছা ও ভালোবাসা।", sender: "তোমার দিদি, ১৮ই কার্তিক", color: "from-violet-700/80 to-pink-700/80", emoji: "🎂" },
-  { occasion: "ঈদ / শারদীয় শুভেচ্ছা", recipient: "প্রিয় সহপাঠী নুসরাত", msg: "ঈদ মোবারক! উৎসবের এই পবিত্র দিনটি বয়ে আনুক শান্তি ও সম্প্রীতি।", sender: "সাদিক, ৪র্থ শ্রেণি", color: "from-emerald-700/80 to-teal-800/80", emoji: "🌙" },
-  { occasion: "বিজয় দিবস", recipient: "শ্রদ্ধেয় শিক্ষক ও বন্ধু", msg: "মহান বিজয় দিবসের আন্তরিক শুভেচ্ছা — বাংলা আমাদের গর্ব।", sender: "৪র্থ শ্রেণির শিক্ষার্থী", color: "from-emerald-800/90 to-rose-800/80", emoji: "🇧🇩" },
+  { occasion: "বাংলা নববর্ষ", recipient: "প্রিয় বন্ধু রাফি", msg: "শুভ বাংলা নববর্ষ! নতুন বছর সবার জীবনে সুখ ও আনন্দ বয়ে আনুক।", sender: "মিতু, ৪র্থ শ্রেণি", color: "from-rose-100 to-amber-100 border-rose-300", emoji: "🎆" },
+  { occasion: "জন্মদিন", recipient: "স্নেহের ছোটো ভাই তন্ময়", msg: "তোমাকে জন্মদিনের অনেক অনেক শুভেচ্ছা ও ভালোবাসা।", sender: "তোমার দিদি, ১৮ই কার্তিক", color: "from-violet-100 to-pink-100 border-violet-300", emoji: "🎂" },
+  { occasion: "ঈদ / শারদীয় শুভেচ্ছা", recipient: "প্রিয় সহপাঠী নুসরাত", msg: "ঈদ মোবারক! উৎসবের এই পবিত্র দিনটি বয়ে আনুক শান্তি ও সম্প্রীতি।", sender: "সাদিক, ৪র্থ শ্রেণি", color: "from-emerald-100 to-teal-100 border-emerald-300", emoji: "🌙" },
+  { occasion: "বিজয় দিবস", recipient: "শ্রদ্ধেয় শিক্ষক ও বন্ধু", msg: "মহান বিজয় দিবসের আন্তরিক শুভেচ্ছা — বাংলা আমাদের গর্ব।", sender: "৪র্থ শ্রেণির শিক্ষার্থী", color: "from-emerald-100 to-rose-100 border-emerald-300", emoji: "🇧🇩" },
 ];
 
 const BHASHA_PAIRS = [
@@ -75,12 +75,12 @@ const ROKEYA_DATES = [
 ];
 
 const TRAFFIC_SIGNS = [
-  { title: "বামে মোড় নিষেধ", meaning: "যখন রাস্তার বামে যাওয়া যাবে না", badge: "⛔ ↰", color: "bg-rose-500/20 border-rose-400/50 text-rose-200" },
-  { title: "হর্ন বাজানো নিষেধ", meaning: "আশেপাশে স্কুল-কলেজ বা হাসপাতাল থাকলে", badge: "🔇 📯", color: "bg-amber-500/20 border-amber-400/50 text-amber-200" },
-  { title: "সর্বোচ্চ গতিসীমা (৪০)", meaning: "সর্বোচ্চ কত জোরে চালানো যাবে নির্দেশ করে", badge: "⭕ ৪০", color: "bg-sky-500/20 border-sky-400/50 text-sky-200" },
-  { title: "সামনে স্কুল ও গতিরোধক", meaning: "গাড়ির গতি কমাতে হবে (ছক্কায় ৮৮ ও ৫ নং ঘর)", badge: "🚸 ⚠️", color: "bg-emerald-500/20 border-emerald-400/50 text-emerald-200" },
-  { title: "ইউটার্ন ও ওভারটেকিং নিষেধ", meaning: "পুরো ঘুরে আসা বা সামনের গাড়ি পেরোনো নিষেধ", badge: "🚫 ↩️", color: "bg-rose-500/20 border-rose-400/50 text-rose-200" },
-  { title: "রাস্তা পারাপার নিষেধ", meaning: "দুর্ঘটনা এড়াতে নিষেধ চিহ্নে পার না হওয়া (৯৮→৬৪)", badge: "🚷 🏥", color: "bg-red-500/20 border-red-400/50 text-red-200" },
+  { title: "বামে মোড় নিষেধ", meaning: "যখন রাস্তার বামে যাওয়া যাবে না", badge: "⛔ ↰", color: "bg-rose-500/20 border-rose-400/50 text-rose-900" },
+  { title: "হর্ন বাজানো নিষেধ", meaning: "আশেপাশে স্কুল-কলেজ বা হাসপাতাল থাকলে", badge: "🔇 📯", color: "bg-amber-500/20 border-amber-400/50 text-amber-900" },
+  { title: "সর্বোচ্চ গতিসীমা (৪০)", meaning: "সর্বোচ্চ কত জোরে চালানো যাবে নির্দেশ করে", badge: "⭕ ৪০", color: "bg-sky-500/20 border-sky-400/50 text-sky-900" },
+  { title: "সামনে স্কুল ও গতিরোধক", meaning: "গাড়ির গতি কমাতে হবে (ছক্কায় ৮৮ ও ৫ নং ঘর)", badge: "🚸 ⚠️", color: "bg-emerald-500/20 border-emerald-400/50 text-emerald-900" },
+  { title: "ইউটার্ন ও ওভারটেকিং নিষেধ", meaning: "পুরো ঘুরে আসা বা সামনের গাড়ি পেরোনো নিষেধ", badge: "🚫 ↩️", color: "bg-rose-500/20 border-rose-400/50 text-rose-900" },
+  { title: "রাস্তা পারাপার নিষেধ", meaning: "দুর্ঘটনা এড়াতে নিষেধ চিহ্নে পার না হওয়া (৯৮→৬৪)", badge: "🚷 🏥", color: "bg-red-500/20 border-red-400/50 text-red-900" },
 ];
 
 function parseYuktabornoLine(line?: string): ParsedYuktaborno[] {
@@ -180,18 +180,18 @@ export default function Class4Bangla2026VisualStage({
                 className={`py-1.5 px-1 rounded-xl border text-[11px] font-bold cursor-pointer truncate ${
                   idx === seasonIdx
                     ? "bg-emerald-500 text-slate-950 border-emerald-300"
-                    : "bg-slate-800 text-slate-300 border-slate-700 hover:border-emerald-400/50"
+                    : "bg-white shadow-2xs text-slate-700 border-slate-200 hover:border-emerald-400/50"
                 }`}
               >
                 {item.emoji} {item.name}
               </button>
             ))}
           </div>
-          <div className="p-3.5 rounded-2xl bg-slate-800/90 border border-emerald-500/30 space-y-2">
+          <div className="p-3.5 rounded-2xl bg-white/95 shadow-2xs border border-emerald-500/30 space-y-2">
             <div className="flex items-start justify-between gap-2">
               <div>
-                <span className="text-[11px] font-bold text-emerald-300">{s.months}</span>
-                <h5 className="text-base font-extrabold text-white">{s.emoji} {s.name}কাল</h5>
+                <span className="text-[11px] font-bold text-[#006A4E]">{s.months}</span>
+                <h5 className="text-base font-extrabold text-slate-900">{s.emoji} {s.name}কাল</h5>
               </div>
               <button
                 type="button"
@@ -202,8 +202,8 @@ export default function Class4Bangla2026VisualStage({
                 <Volume2 className="w-4 h-4" />
               </button>
             </div>
-            <p className="text-xs sm:text-sm text-slate-100 leading-relaxed">{s.note}</p>
-            <p className="text-[11px] text-amber-200 bg-slate-900/90 px-2.5 py-1.5 rounded-lg border border-slate-700">
+            <p className="text-xs sm:text-sm text-slate-800 leading-relaxed">{s.note}</p>
+            <p className="text-[11px] text-amber-900 bg-white/95 shadow-2xs px-2.5 py-1.5 rounded-lg border border-slate-200">
               নদ-নদী ও সুন্দরবন: পদ্মা-মেঘনা-যমুনা → বঙ্গোপসাগরের মোহনায় ইলিশ; সুন্দরবনে সুন্দরী-গোলপাতা ও রয়েল বেঙ্গল টাইগার।
             </p>
           </div>
@@ -229,20 +229,20 @@ export default function Class4Bangla2026VisualStage({
                 className={`p-1.5 rounded-xl border text-[11px] font-bold cursor-pointer truncate ${
                   idx === cardIdx
                     ? "bg-rose-500 text-white border-rose-300"
-                    : "bg-slate-800 text-slate-300 border-slate-700"
+                    : "bg-white shadow-2xs text-slate-700 border-slate-200"
                 }`}
               >
                 {item.emoji} {item.occasion}
               </button>
             ))}
           </div>
-          <div className={`p-3.5 rounded-2xl bg-gradient-to-br ${t.color} border-2 border-white/25 space-y-2 text-center shadow-inner`}>
-            <div className="flex items-center justify-between text-[11px] font-bold text-white/90">
+          <div className={`p-3.5 rounded-2xl bg-gradient-to-br ${t.color} border-2 space-y-2 text-center shadow-xs text-slate-900`}>
+            <div className="flex items-center justify-between text-[11px] font-bold text-slate-700">
               <span>প্রাপক: {t.recipient}</span>
-              <span className="px-2 py-0.5 rounded bg-black/30">{t.emoji} {t.occasion}</span>
+              <span className="px-2 py-0.5 rounded bg-white/80 border border-slate-200 text-slate-800">{t.emoji} {t.occasion}</span>
             </div>
-            <p className="text-sm sm:text-base font-extrabold text-white py-1">“{t.msg}”</p>
-            <div className="flex items-center justify-between text-[11px] text-white/90 pt-1 border-t border-white/20">
+            <p className="text-sm sm:text-base font-extrabold text-slate-900 py-1">“{t.msg}”</p>
+            <div className="flex items-center justify-between text-[11px] text-slate-700 pt-1 border-t border-slate-300/60">
               <span>উপকরণ: মোটা কাগজ, রঙিন কাগজ, কাঁচি ও আঠা</span>
               <span className="font-bold">প্রেরক: {t.sender}</span>
             </div>
@@ -256,8 +256,8 @@ export default function Class4Bangla2026VisualStage({
       const p = BHASHA_PAIRS[pairIdx];
       return (
         <div className="flex-1 flex flex-col justify-between gap-2.5">
-          <div className="p-2.5 rounded-xl bg-slate-800/90 border border-indigo-400/30 flex items-center justify-between gap-2 flex-wrap">
-            <span className="text-xs font-bold text-indigo-300">বর্ণগুচ্ছ ‘ল, ত, ব’ থেকে শব্দ:</span>
+          <div className="p-2.5 rounded-xl bg-white/95 shadow-2xs border border-indigo-400/30 flex items-center justify-between gap-2 flex-wrap">
+            <span className="text-xs font-bold text-indigo-700">বর্ণগুচ্ছ ‘ল, ত, ব’ থেকে শব্দ:</span>
             <div className="flex gap-1.5 flex-wrap">
               {["বল", "তল", "লতা", "বাতি"].map((w) => (
                 <button
@@ -267,7 +267,7 @@ export default function Class4Bangla2026VisualStage({
                     playChime("correct");
                     handleSpeak(w);
                   }}
-                  className="px-2.5 py-0.5 rounded-lg bg-indigo-500/30 border border-indigo-300/40 text-xs font-extrabold text-white cursor-pointer"
+                  className="px-2.5 py-0.5 rounded-lg bg-indigo-500/30 border border-indigo-300/40 text-xs font-extrabold text-slate-900 cursor-pointer"
                 >
                   {w}
                 </button>
@@ -285,19 +285,19 @@ export default function Class4Bangla2026VisualStage({
                   handleSpeak(`${item.pair}। ${item.example}`);
                 }}
                 className={`p-1.5 rounded-xl border text-[10px] sm:text-[11px] font-bold cursor-pointer truncate ${
-                  idx === pairIdx ? "bg-violet-500 text-white border-violet-300" : "bg-slate-800 text-slate-300 border-slate-700"
+                  idx === pairIdx ? "bg-violet-500 text-slate-900 border-violet-300" : "bg-white shadow-2xs text-slate-700 border-slate-200"
                 }`}
               >
                 {item.pair.split(" ")[0]}
               </button>
             ))}
           </div>
-          <div className="p-3 rounded-2xl bg-slate-800/90 border border-slate-700 space-y-1.5">
+          <div className="p-3 rounded-2xl bg-white/95 shadow-2xs border border-slate-200 space-y-1.5">
             <div className="flex items-center justify-between">
-              <span className="text-sm sm:text-base font-extrabold text-emerald-300">{p.pair}</span>
-              <span className="text-[10px] px-2 py-0.5 rounded-full bg-violet-500/25 text-violet-200 font-bold">ইন্দ্রিয়: {p.type}</span>
+              <span className="text-sm sm:text-base font-extrabold text-[#006A4E]">{p.pair}</span>
+              <span className="text-[10px] px-2 py-0.5 rounded-full bg-violet-500/25 text-violet-900 font-bold">ইন্দ্রিয়: {p.type}</span>
             </div>
-            <p className="text-xs text-slate-200">{p.example}</p>
+            <p className="text-xs text-slate-800">{p.example}</p>
           </div>
         </div>
       );
@@ -319,16 +319,16 @@ export default function Class4Bangla2026VisualStage({
                   handleSpeak(`${item.name}। ${item.size}। ${item.detail}`);
                 }}
                 className={`p-2 rounded-xl border text-[11px] font-bold cursor-pointer truncate ${
-                  idx === siteIdx ? "bg-amber-600 text-white border-amber-300" : "bg-slate-800 text-slate-300 border-slate-700"
+                  idx === siteIdx ? "bg-amber-600 text-slate-900 border-amber-300" : "bg-white shadow-2xs text-slate-700 border-slate-200"
                 }`}
               >
                 {item.name}
               </button>
             ))}
           </div>
-          <div className="p-3.5 rounded-2xl bg-slate-800/90 border border-amber-500/30 space-y-1.5">
+          <div className="p-3.5 rounded-2xl bg-white/95 shadow-2xs border border-amber-500/30 space-y-1.5">
             <div className="flex items-center justify-between">
-              <h5 className="text-sm sm:text-base font-extrabold text-amber-300">{m.name}</h5>
+              <h5 className="text-sm sm:text-base font-extrabold text-amber-800">{m.name}</h5>
               <button
                 type="button"
                 onClick={() => handleSpeak(`${m.name}। ${m.size}। ${m.rooms}। ${m.detail}`)}
@@ -338,11 +338,11 @@ export default function Class4Bangla2026VisualStage({
                 <Volume2 className="w-3.5 h-3.5" />
               </button>
             </div>
-            <p className="text-xs font-bold text-white bg-slate-900/90 px-2.5 py-1.5 rounded-lg border border-slate-700">
+            <p className="text-xs font-bold text-slate-900 bg-white/95 shadow-2xs px-2.5 py-1.5 rounded-lg border border-slate-200">
               মাপ ও বৈশিষ্ট্য: {m.size} • {m.rooms}
             </p>
-            <p className="text-xs text-emerald-300 font-semibold">{m.age}</p>
-            <p className="text-xs text-slate-200">{m.detail}</p>
+            <p className="text-xs text-[#006A4E] font-semibold">{m.age}</p>
+            <p className="text-xs text-slate-800">{m.detail}</p>
           </div>
         </div>
       );
@@ -364,22 +364,22 @@ export default function Class4Bangla2026VisualStage({
                   handleSpeak(`${item.ordinal}। ${item.event}`);
                 }}
                 className={`py-1.5 px-1 rounded-xl border text-[10px] sm:text-[11px] font-bold cursor-pointer truncate ${
-                  idx === dateIdx ? "bg-violet-500 text-white border-violet-300" : "bg-slate-800 text-slate-300 border-slate-700"
+                  idx === dateIdx ? "bg-violet-500 text-slate-900 border-violet-300" : "bg-white shadow-2xs text-slate-700 border-slate-200"
                 }`}
               >
                 {item.ordinal.split(" ")[0]}
               </button>
             ))}
           </div>
-          <div className="p-3.5 rounded-2xl bg-slate-800/90 border border-violet-500/30 space-y-2">
+          <div className="p-3.5 rounded-2xl bg-white/95 shadow-2xs border border-violet-500/30 space-y-2">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs text-slate-300">{d.raw}</span>
-              <span className="text-sm font-extrabold text-amber-300">➔ {d.ordinal}</span>
+              <span className="text-xs text-slate-700">{d.raw}</span>
+              <span className="text-sm font-extrabold text-amber-800">➔ {d.ordinal}</span>
             </div>
-            <p className="text-xs sm:text-sm text-white font-semibold bg-slate-900/90 px-3 py-2 rounded-xl border border-slate-700">
+            <p className="text-xs sm:text-sm text-slate-900 font-semibold bg-white/95 shadow-2xs px-3 py-2 rounded-xl border border-slate-200">
               {d.event}
             </p>
-            <p className="text-[11px] text-emerald-300">
+            <p className="text-[11px] text-[#006A4E]">
               বেগম রোকেয়া: গভীর রাতে মোমবাতির আলোয় বড়ো ভাই ইব্রাহীম সাবেরের কাছে পড়া ও সাখাওয়াত মেমোরিয়াল স্কুল প্রতিষ্ঠা।
             </p>
           </div>
@@ -393,8 +393,8 @@ export default function Class4Bangla2026VisualStage({
       return (
         <div className="flex-1 flex flex-col justify-between gap-2.5">
           <div className="p-2 rounded-xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-between text-xs">
-            <span className="font-bold text-amber-200">🪨 মাইলফলক: জামালপুর ৩৭ কি.মি.</span>
-            <span className="text-slate-200 text-[11px]">সাইনবোর্ডের নিচের লাইনে জায়গার নাম</span>
+            <span className="font-bold text-amber-900">🪨 মাইলফলক: জামালপুর ৩৭ কি.মি.</span>
+            <span className="text-slate-800 text-[11px]">সাইনবোর্ডের নিচের লাইনে জায়গার নাম</span>
           </div>
           <div className="grid grid-cols-3 gap-1.5">
             {TRAFFIC_SIGNS.map((item, idx) => (
@@ -407,7 +407,7 @@ export default function Class4Bangla2026VisualStage({
                   handleSpeak(`${item.title}। অর্থ: ${item.meaning}`);
                 }}
                 className={`p-1.5 rounded-xl border text-[11px] font-bold cursor-pointer truncate ${
-                  idx === signIdx ? "bg-cyan-600 text-white border-cyan-300" : "bg-slate-800 text-slate-300 border-slate-700"
+                  idx === signIdx ? "bg-cyan-600 text-slate-900 border-cyan-300" : "bg-white shadow-2xs text-slate-700 border-slate-200"
                 }`}
               >
                 {item.badge.split(" ")[0]} {item.title}
@@ -416,13 +416,13 @@ export default function Class4Bangla2026VisualStage({
           </div>
           <div className={`p-3 rounded-2xl border ${sg.color} flex items-center justify-between gap-3`}>
             <div>
-              <h5 className="text-sm font-extrabold text-white">{sg.badge} — {sg.title}</h5>
-              <p className="text-xs mt-1 text-slate-100">সংকেতের অর্থ: {sg.meaning}</p>
+              <h5 className="text-sm font-extrabold text-slate-900">{sg.badge} — {sg.title}</h5>
+              <p className="text-xs mt-1 text-slate-800">সংকেতের অর্থ: {sg.meaning}</p>
             </div>
             <button
               type="button"
               onClick={() => handleSpeak(`${sg.title}। ${sg.meaning}`)}
-              className="p-2 rounded-xl bg-slate-900/70 hover:bg-slate-900 text-white shrink-0 cursor-pointer"
+              className="p-2 rounded-xl bg-white/95 shadow-2xs hover:bg-white shadow-2xs text-slate-900 shrink-0 cursor-pointer"
               title="শুনুন"
             >
               <Volume2 className="w-4 h-4" />
@@ -444,7 +444,7 @@ export default function Class4Bangla2026VisualStage({
                 playChime("click");
               }}
               className={`flex-1 py-1.5 px-2 rounded-xl text-[11px] font-bold border cursor-pointer ${
-                formMode === "library" ? "bg-emerald-600 border-emerald-400 text-white" : "bg-slate-800 border-slate-700 text-slate-300"
+                formMode === "library" ? "bg-emerald-600 border-emerald-400 text-slate-900" : "bg-white shadow-2xs border-slate-200 text-slate-700"
               }`}
             >
               📚 পাঠাগার সদস্য ফরম (ফুলপুর স্কুল)
@@ -456,7 +456,7 @@ export default function Class4Bangla2026VisualStage({
                 playChime("click");
               }}
               className={`flex-1 py-1.5 px-2 rounded-xl text-[11px] font-bold border cursor-pointer ${
-                formMode === "clean" ? "bg-amber-600 border-amber-400 text-white" : "bg-slate-800 border-slate-700 text-slate-300"
+                formMode === "clean" ? "bg-amber-600 border-amber-400 text-slate-900" : "bg-white shadow-2xs border-slate-200 text-slate-700"
               }`}
             >
               🧹 পরিচ্ছন্নতা সংঘ ও দেয়াল পত্রিকা
@@ -464,25 +464,25 @@ export default function Class4Bangla2026VisualStage({
           </div>
 
           {formMode === "library" ? (
-            <div className="p-3 rounded-2xl bg-slate-800/90 border border-emerald-500/30 space-y-1.5 text-xs">
-              <div className="flex justify-between font-bold text-emerald-300 border-b border-slate-700 pb-1">
+            <div className="p-3 rounded-2xl bg-white/95 shadow-2xs border border-emerald-500/30 space-y-1.5 text-xs">
+              <div className="flex justify-between font-bold text-[#006A4E] border-b border-slate-200 pb-1">
                 <span>ফুলপুর সরকারি প্রাথমিক বিদ্যালয় পাঠাগার</span>
                 <span>১৮ই অক্টোবর ২০২৫</span>
               </div>
-              <div className="grid grid-cols-2 gap-1.5 text-[11px] text-slate-200 pt-1">
-                <span className="bg-slate-900/90 px-2 py-1 rounded">১. শিক্ষার্থীর নাম: ________</span>
-                <span className="bg-slate-900/90 px-2 py-1 rounded">২. শ্রেণি ও রোল: ৪র্থ / ___</span>
-                <span className="bg-slate-900/90 px-2 py-1 rounded">৩. পিতা ও মাতার নাম: ____</span>
-                <span className="bg-slate-900/90 px-2 py-1 rounded">৪. অভিভাবকের মোবাইল: ____</span>
+              <div className="grid grid-cols-2 gap-1.5 text-[11px] text-slate-800 pt-1">
+                <span className="bg-white/95 shadow-2xs px-2 py-1 rounded">১. শিক্ষার্থীর নাম: ________</span>
+                <span className="bg-white/95 shadow-2xs px-2 py-1 rounded">২. শ্রেণি ও রোল: ৪র্থ / ___</span>
+                <span className="bg-white/95 shadow-2xs px-2 py-1 rounded">৩. পিতা ও মাতার নাম: ____</span>
+                <span className="bg-white/95 shadow-2xs px-2 py-1 rounded">৪. অভিভাবকের মোবাইল: ____</span>
               </div>
-              <p className="text-[11px] text-amber-200 pt-0.5">
+              <p className="text-[11px] text-amber-900 pt-0.5">
                 সমন্বয়ক: সহকারী শিক্ষক জনাব মো. জামসেদ আলি • রাশেদ, তিথি ও মরিয়ম নোটিশ বোর্ডে দেখেছে।
               </p>
             </div>
           ) : (
-            <div className="p-3 rounded-2xl bg-slate-800/90 border border-amber-500/30 space-y-1.5 text-xs">
-              <p className="font-bold text-amber-300">বিজ্ঞপ্তি: দেয়াল পত্রিকা (গল্প, কবিতা, ছড়া ও ছবি জমা দিন)</p>
-              <p className="text-slate-200 leading-relaxed">
+            <div className="p-3 rounded-2xl bg-white/95 shadow-2xs border border-amber-500/30 space-y-1.5 text-xs">
+              <p className="font-bold text-amber-800">বিজ্ঞপ্তি: দেয়াল পত্রিকা (গল্প, কবিতা, ছড়া ও ছবি জমা দিন)</p>
+              <p className="text-slate-800 leading-relaxed">
                 বিদ্যালয় পরিচ্ছন্ন রাখতে সহপাঠীদের ‘পরিচ্ছন্নতা সংঘ’ ফরম: নাম, পিতার নাম, মাতার নাম, শ্রেণি, রোল, জন্ম-তারিখ, ঠিকানা, অভিভাবকের মোবাইল নম্বর, স্বাক্ষর ও তারিখ।
               </p>
             </div>
@@ -496,7 +496,7 @@ export default function Class4Bangla2026VisualStage({
       return (
         <div className="flex-1 flex flex-col justify-between gap-2.5">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[11px] font-bold text-emerald-300 truncate">
+            <span className="text-[11px] font-bold text-[#006A4E] truncate">
               {slide1Phase.replace(/^১\. পাঠের আবহ ও পূর্বজ্ঞান \(/, "").replace(/\)$/, "")} • আবৃত্তি মঞ্চ
             </span>
             <button
@@ -524,20 +524,20 @@ export default function Class4Bangla2026VisualStage({
                     handleSpeak(line);
                   }}
                   className={`w-full text-left px-3 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center justify-between gap-2 ${
-                    active ? "bg-emerald-500/20 border-emerald-400 text-white" : "bg-slate-800/80 border-slate-700/80 text-slate-200 hover:border-emerald-500/40"
+                    active ? "bg-emerald-500/20 border-emerald-400 text-slate-900" : "bg-white/95 shadow-2xs border-slate-200/80 text-slate-800 hover:border-emerald-500/40"
                   }`}
                 >
                   <span>
                     <span className="text-emerald-400 mr-1.5 font-bold">{toBnDigits(idx + 1)}.</span>
                     {line}
                   </span>
-                  <Volume2 className={`w-3.5 h-3.5 shrink-0 ${active ? "text-emerald-300" : "text-slate-400"}`} />
+                  <Volume2 className={`w-3.5 h-3.5 shrink-0 ${active ? "text-[#006A4E]" : "text-slate-600"}`} />
                 </button>
               );
             })}
           </div>
           {activePoemLine && (
-            <p className="text-[11px] text-amber-200 bg-slate-800/90 px-3 py-1.5 rounded-xl border border-slate-700 truncate">
+            <p className="text-[11px] text-amber-900 bg-white/95 shadow-2xs px-3 py-1.5 rounded-xl border border-slate-200 truncate">
               আবৃত্তি চরণ: “{activePoemLine}”
             </p>
           )}
@@ -562,7 +562,7 @@ export default function Class4Bangla2026VisualStage({
                     handleSpeak(`${item.word}। অর্থ ${item.meaning}`);
                   }}
                   className={`p-2 rounded-xl border text-left cursor-pointer transition-all ${
-                    active ? "bg-emerald-500/25 border-emerald-400 text-white" : "bg-slate-800/80 border-slate-700 text-slate-300 hover:border-emerald-400/50"
+                    active ? "bg-emerald-500/25 border-emerald-400 text-slate-900" : "bg-white/95 shadow-2xs border-slate-200 text-slate-700 hover:border-emerald-400/50"
                   }`}
                 >
                   <span className="text-sm mr-1">{item.icon || "📘"}</span>
@@ -573,17 +573,17 @@ export default function Class4Bangla2026VisualStage({
           </div>
         )}
         {activeWord ? (
-          <div className="p-3.5 rounded-2xl bg-slate-800/90 border border-emerald-500/30 space-y-2">
+          <div className="p-3.5 rounded-2xl bg-white/95 shadow-2xs border border-emerald-500/30 space-y-2">
             <div className="flex items-start justify-between gap-2">
               <div>
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="text-xl">{activeWord.icon || "📘"}</span>
-                  <span className="text-base sm:text-lg font-extrabold text-white">{activeWord.word}</span>
-                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-200 font-bold">
+                  <span className="text-base sm:text-lg font-extrabold text-slate-900">{activeWord.word}</span>
+                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-900 font-bold">
                     {activeWord.partOfSpeech}
                   </span>
                 </div>
-                <p className="text-[11px] text-emerald-300 mt-0.5">
+                <p className="text-[11px] text-[#006A4E] mt-0.5">
                   শব্দাংশ: {activeWord.syllables.join(" + ")} • উচ্চারণ: {activeWord.phonetic}
                 </p>
               </div>
@@ -596,13 +596,13 @@ export default function Class4Bangla2026VisualStage({
                 <Volume2 className="w-4 h-4" />
               </button>
             </div>
-            <p className="text-xs sm:text-sm font-semibold text-white">অর্থ: {activeWord.meaning}</p>
-            <p className="text-xs text-slate-300 bg-slate-900/90 px-2.5 py-1.5 rounded-lg border border-slate-700">
+            <p className="text-xs sm:text-sm font-semibold text-slate-900">অর্থ: {activeWord.meaning}</p>
+            <p className="text-xs text-slate-700 bg-white/95 shadow-2xs px-2.5 py-1.5 rounded-lg border border-slate-200">
               বাক্য: {activeWord.example}
             </p>
           </div>
         ) : (
-          <div className="p-3.5 rounded-2xl bg-slate-800/90 border border-slate-700 text-xs text-slate-200">
+          <div className="p-3.5 rounded-2xl bg-white/95 shadow-2xs border border-slate-200 text-xs text-slate-800">
             {deck.slides[0]?.content?.banglaExplanation}
           </div>
         )}
@@ -612,21 +612,21 @@ export default function Class4Bangla2026VisualStage({
 
   return (
     <div
-      className={`w-full h-full rounded-3xl bg-slate-900 border border-emerald-800/60 p-4 sm:p-5 flex flex-col justify-between text-white shadow-md select-none ${
+      className={`w-full h-full rounded-3xl vs-storybook-canvas border p-4 sm:p-5 flex flex-col justify-between text-slate-900 shadow-md select-none ${
         isFullTheater ? "min-h-[470px]" : "min-h-[380px]"
       }`}
     >
       {/* Top Banner */}
-      <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-800">
+      <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[var(--vs-border)]">
         <div className="flex items-center gap-2.5 min-w-0">
           <span className="w-10 h-10 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-lg shrink-0">
             {deck.thumbnailEmoji?.split(" ")[0] || "📘"}
           </span>
           <div className="min-w-0">
-            <span className="text-[11px] font-bold text-emerald-300 block truncate">
+            <span className="text-[11px] font-bold text-[#006A4E] block truncate">
               ৪র্থ শ্রেণি • আমার বাংলা বই • NCTB ২০২৬
             </span>
-            <h4 className="text-xs sm:text-sm font-bold text-white truncate">{deck.lesson}</h4>
+            <h4 className="text-xs sm:text-sm font-bold text-slate-900 truncate">{deck.lesson}</h4>
           </div>
         </div>
         <span className="px-2.5 py-1 rounded-full bg-emerald-600 text-white text-[11px] font-bold shrink-0">
@@ -642,7 +642,7 @@ export default function Class4Bangla2026VisualStage({
           className={`px-2 py-1.5 rounded-xl text-[11px] font-bold border inline-flex items-center justify-center gap-1 cursor-pointer transition-all truncate ${
             activeTab === "lab"
               ? "bg-emerald-600 border-emerald-400 text-white"
-              : "bg-slate-800 border-slate-700 text-slate-300 hover:border-emerald-500/50"
+              : "bg-white shadow-2xs border-slate-200 text-slate-700 hover:border-emerald-500/50"
           }`}
         >
           {isPoem ? <Sparkles className="w-3.5 h-3.5 shrink-0" /> : <BookOpen className="w-3.5 h-3.5 shrink-0" />}
@@ -655,7 +655,7 @@ export default function Class4Bangla2026VisualStage({
           className={`px-2 py-1.5 rounded-xl text-[11px] font-bold border inline-flex items-center justify-center gap-1 cursor-pointer transition-all truncate ${
             activeTab === "yuktaborno"
               ? "bg-amber-600 border-amber-400 text-white"
-              : "bg-slate-800 border-slate-700 text-slate-300 hover:border-amber-500/50"
+              : "bg-white shadow-2xs border-slate-200 text-slate-700 hover:border-amber-500/50"
           }`}
         >
           <Layers className="w-3.5 h-3.5 shrink-0" />
@@ -668,7 +668,7 @@ export default function Class4Bangla2026VisualStage({
           className={`px-2 py-1.5 rounded-xl text-[11px] font-bold border inline-flex items-center justify-center gap-1 cursor-pointer transition-all truncate ${
             activeTab === "dialogue"
               ? "bg-violet-600 border-violet-400 text-white"
-              : "bg-slate-800 border-slate-700 text-slate-300 hover:border-violet-500/50"
+              : "bg-white shadow-2xs border-slate-200 text-slate-700 hover:border-violet-500/50"
           }`}
         >
           <MessageSquare className="w-3.5 h-3.5 shrink-0" />
@@ -695,7 +695,7 @@ export default function Class4Bangla2026VisualStage({
                       handleSpeak(`${item.cluster}। ভাঙলে হয় ${item.breakdown}। শব্দ ${item.word}`);
                     }}
                     className={`py-2 px-1 rounded-xl border text-center cursor-pointer transition-all ${
-                      active ? "bg-amber-500 text-slate-950 border-amber-300 font-extrabold shadow-sm" : "bg-slate-800 text-amber-200 border-slate-700 font-bold hover:border-amber-400/50"
+                      active ? "bg-amber-500 text-slate-950 border-amber-300 font-extrabold shadow-sm" : "bg-white shadow-2xs text-amber-900 border-slate-200 font-bold hover:border-amber-400/50"
                     }`}
                   >
                     <span className="text-base block leading-tight">{item.cluster}</span>
@@ -706,16 +706,16 @@ export default function Class4Bangla2026VisualStage({
           )}
 
           {activeYukt && (
-            <div className="p-3 rounded-2xl bg-slate-800/90 border border-amber-500/30 flex items-center justify-between gap-2">
+            <div className="p-3 rounded-2xl bg-white/95 shadow-2xs border border-amber-500/30 flex items-center justify-between gap-2">
               <div className="flex items-center gap-3 min-w-0">
-                <span className="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-2xl font-extrabold text-amber-300 shrink-0">
+                <span className="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-2xl font-extrabold text-amber-800 shrink-0">
                   {activeYukt.cluster}
                 </span>
                 <div className="min-w-0">
-                  <p className="text-xs font-bold text-amber-200">
-                    যুক্তবর্ণ বিশ্লেষণ: <span className="text-white">{activeYukt.breakdown}</span>
+                  <p className="text-xs font-bold text-amber-900">
+                    যুক্তবর্ণ বিশ্লেষণ: <span className="text-slate-900">{activeYukt.breakdown}</span>
                   </p>
-                  <p className="text-sm font-extrabold text-emerald-300 truncate">শব্দ: {activeYukt.word}</p>
+                  <p className="text-sm font-extrabold text-[#006A4E] truncate">শব্দ: {activeYukt.word}</p>
                 </div>
               </div>
               <button
@@ -739,10 +739,10 @@ export default function Class4Bangla2026VisualStage({
                     playChime("click");
                     handleSpeak(`${pair.word}-এর বিপরীত শব্দ ${pair.opposite}`);
                   }}
-                  className="px-2.5 py-1 rounded-xl bg-slate-800 border border-slate-700 hover:border-emerald-400/60 text-[11px] font-semibold text-slate-200 cursor-pointer"
+                  className="px-2.5 py-1 rounded-xl bg-white shadow-2xs border border-slate-200 hover:border-emerald-400/60 text-[11px] font-semibold text-slate-800 cursor-pointer"
                 >
-                  <span className="text-sky-300">{pair.word}</span> ↔{" "}
-                  <span className="text-emerald-300">{pair.opposite}</span>
+                  <span className="text-sky-800">{pair.word}</span> ↔{" "}
+                  <span className="text-[#006A4E]">{pair.opposite}</span>
                 </button>
               ))}
             </div>
@@ -756,13 +756,13 @@ export default function Class4Bangla2026VisualStage({
             {dialogueList.map((line, idx) => (
               <div
                 key={`${line.speaker}-${idx}`}
-                className="p-2.5 rounded-xl bg-slate-800/90 border border-violet-500/25 flex items-start justify-between gap-2"
+                className="p-2.5 rounded-xl bg-white/95 shadow-2xs border border-violet-500/25 flex items-start justify-between gap-2"
               >
                 <div className="flex items-start gap-2 min-w-0">
                   <span className="text-lg shrink-0">{line.avatar || "💬"}</span>
                   <div className="min-w-0">
-                    <span className="text-[11px] font-bold text-violet-300 block">{line.speaker}</span>
-                    <p className="text-xs text-slate-100 leading-relaxed">{line.text}</p>
+                    <span className="text-[11px] font-bold text-violet-700 block">{line.speaker}</span>
+                    <p className="text-xs text-slate-800 leading-relaxed">{line.text}</p>
                   </div>
                 </div>
                 <button
@@ -780,14 +780,14 @@ export default function Class4Bangla2026VisualStage({
             ))}
           </div>
 
-          <div className="p-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-[11px] text-emerald-200">
+          <div className="p-2.5 rounded-xl bg-white/95 shadow-2xs border border-slate-200 text-[11px] text-emerald-900">
             <strong>মূল শিক্ষা:</strong> {deck.slides[0]?.teacherNotes || deck.topic}
           </div>
         </div>
       )}
 
       {/* Footer Note */}
-      <div className="pt-2 mt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
+      <div className="pt-2 mt-2 border-t border-[var(--vs-border)] flex items-center justify-between text-[11px] text-slate-600">
         <span className="truncate">{deck.unit}</span>
         <span className="text-emerald-400 font-bold shrink-0">২০ নম্বরের ওয়ার্কশিট যুক্ত</span>
       </div>

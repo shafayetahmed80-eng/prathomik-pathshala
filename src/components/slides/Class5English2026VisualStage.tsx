@@ -446,23 +446,23 @@ export default function Class5English2026VisualStage({
   const hourAngle = ((activeClock.hour % 12) + activeClock.min / 60) * 30;
 
   return (
-    <div className="w-full h-full min-h-[380px] rounded-3xl bg-slate-900 text-slate-100 border border-slate-800 p-4 sm:p-5 flex flex-col justify-between gap-4 shadow-md">
+    <div className="w-full h-full min-h-[380px] rounded-3xl vs-storybook-canvas text-slate-800 border border-[var(--vs-border)] p-4 sm:p-5 flex flex-col justify-between gap-4 shadow-md">
       {/* Stage Header */}
-      <div className="flex items-start justify-between gap-3 border-b border-slate-800 pb-3">
+      <div className="flex items-start justify-between gap-3 border-b border-[var(--vs-border)] pb-3">
         <div className="flex items-center gap-2.5 min-w-0">
           <span className="w-10 h-10 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-xl shrink-0">
             {currentSlide.imageEmoji.split(" ")[0] || "📘"}
           </span>
           <div className="min-w-0">
-            <p className="text-[11px] font-semibold text-emerald-300 truncate">
+            <p className="text-[11px] font-semibold text-[#006A4E] truncate">
               {deck.unit} • NCTB ২০২৬ ইন্টারেক্টিভ ল্যাব
             </p>
-            <h3 className="text-sm sm:text-base font-bold text-white truncate">
+            <h3 className="text-sm sm:text-base font-bold text-slate-900 truncate">
               {currentSlide.title}
             </h3>
           </div>
         </div>
-        <span className="px-2.5 py-1 rounded-full bg-sky-500/20 border border-sky-400/30 text-sky-200 text-xs font-bold shrink-0">
+        <span className="px-2.5 py-1 rounded-full bg-sky-500/20 border border-sky-400/30 text-sky-900 text-xs font-bold shrink-0">
           স্লাইড {toBnDigits(slideId)}/{toBnDigits(deck.totalSlides)}
         </span>
       </div>
@@ -488,7 +488,7 @@ export default function Class5English2026VisualStage({
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${
                   activeU1Tab === t.id
                     ? "bg-emerald-600 text-white"
-                    : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                    : "bg-white shadow-2xs text-slate-700 hover:bg-slate-100"
                 }`}
               >
                 {t.label}
@@ -497,7 +497,7 @@ export default function Class5English2026VisualStage({
           </div>
 
           {activeU1Tab === "library" && (
-            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="grid grid-cols-3 gap-2">
                 {[
                   { reader: "Rupa", genre: "Storybooks", emoji: "🧚", line: "I love to read storybooks.", bn: "রুপা গল্পের বই ও সায়েন্স ফিকশন ভালোবাসে।" },
@@ -514,20 +514,20 @@ export default function Class5English2026VisualStage({
                     }}
                     className={`p-2.5 rounded-xl border text-left transition-all ${
                       selectedGenre === idx
-                        ? "bg-emerald-500/20 border-emerald-400 text-white"
-                        : "bg-slate-900 border-slate-800 text-slate-300 hover:border-slate-700"
+                        ? "bg-emerald-500/20 border-emerald-400 text-slate-900"
+                        : "bg-white shadow-2xs border-[var(--vs-border)] text-slate-700 hover:border-slate-200"
                     }`}
                   >
                     <div className="text-xl mb-1">{item.emoji}</div>
-                    <div className="text-xs font-bold text-white">{item.genre}</div>
-                    <div className="text-[11px] text-emerald-300">{item.reader}</div>
+                    <div className="text-xs font-bold text-slate-900">{item.genre}</div>
+                    <div className="text-[11px] text-[#006A4E]">{item.reader}</div>
                   </button>
                 ))}
               </div>
-              <div className="rounded-xl bg-slate-900 border border-slate-800 p-3 flex items-center justify-between gap-3">
+              <div className="rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] p-3 flex items-center justify-between gap-3">
                 <div>
-                  <p className="text-xs font-bold text-amber-300">🪪 Library Card Status (Rupa)</p>
-                  <p className="text-xs text-slate-300 mt-0.5">
+                  <p className="text-xs font-bold text-amber-800">🪪 Library Card Status (Rupa)</p>
+                  <p className="text-xs text-slate-700 mt-0.5">
                     &ldquo;No, I couldn&apos;t borrow books today. I am waiting for the library card.&rdquo;
                   </p>
                 </div>
@@ -544,9 +544,9 @@ export default function Class5English2026VisualStage({
           )}
 
           {activeU1Tab === "clap" && (
-            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
-              <p className="text-xs text-slate-300">
-                শব্দে ক্লিক করে <span className="text-amber-300 font-bold">বড় হাতের জোরালো সিলেবলে</span> তালি দাও ও উচ্চারণ শোনো:
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
+              <p className="text-xs text-slate-700">
+                শব্দে ক্লিক করে <span className="text-amber-800 font-bold">বড় হাতের জোরালো সিলেবলে</span> তালি দাও ও উচ্চারণ শোনো:
               </p>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 {U1_CLAP_WORDS.map((item, idx) => (
@@ -561,7 +561,7 @@ export default function Class5English2026VisualStage({
                     className={`p-2.5 rounded-xl border text-center transition-all ${
                       clappedIdx === idx
                         ? "bg-amber-500/20 border-amber-400"
-                        : "bg-slate-900 border-slate-800 hover:border-slate-700"
+                        : "bg-white shadow-2xs border-[var(--vs-border)] hover:border-slate-200"
                     }`}
                   >
                     <div className="text-xs font-bold flex flex-wrap items-center justify-center gap-0.5">
@@ -571,7 +571,7 @@ export default function Class5English2026VisualStage({
                           className={
                             pIdx === item.stressIdx
                               ? "px-1 py-0.5 rounded bg-amber-400 text-slate-950 font-bold"
-                              : "text-slate-300"
+                              : "text-slate-700"
                           }
                         >
                           {part}
@@ -579,11 +579,11 @@ export default function Class5English2026VisualStage({
                         </span>
                       ))}
                     </div>
-                    <div className="text-[11px] text-slate-400 mt-1">{item.bn}</div>
+                    <div className="text-[11px] text-slate-600 mt-1">{item.bn}</div>
                   </button>
                 ))}
               </div>
-              <div className="text-xs text-emerald-300 bg-emerald-950/40 border border-emerald-800/50 rounded-xl px-3 py-2 flex items-center justify-between">
+              <div className="text-xs text-[#006A4E] bg-emerald-50 border border-emerald-300 rounded-xl px-3 py-2 flex items-center justify-between">
                 <span>
                   👏 নির্বাচিত শব্দ: <strong>{U1_CLAP_WORDS[clappedIdx].parts.join("-")}</strong> ({U1_CLAP_WORDS[clappedIdx].bn})
                 </span>
@@ -593,9 +593,9 @@ export default function Class5English2026VisualStage({
           )}
 
           {activeU1Tab === "intonation" && (
-            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-semibold text-sky-300">
+                <span className="text-xs font-semibold text-sky-800">
                   Activity 3.3.1 বাক্য ({toBnDigits(intIdx + 1)}/{toBnDigits(U1_INTONATION_ITEMS.length)})
                 </span>
                 <button
@@ -605,13 +605,13 @@ export default function Class5English2026VisualStage({
                     setIntGuess(null);
                     playChime("click");
                   }}
-                  className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200"
+                  className="px-2.5 py-1 rounded-lg bg-white shadow-2xs hover:bg-slate-100 text-xs font-bold text-slate-800"
                 >
                   পরের বাক্য →
                 </button>
               </div>
-              <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-between gap-3">
-                <p className="text-base sm:text-lg font-bold text-white">
+              <div className="p-3.5 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] flex items-center justify-between gap-3">
+                <p className="text-base sm:text-lg font-bold text-slate-900">
                   &ldquo;{U1_INTONATION_ITEMS[intIdx].text}&rdquo;
                 </p>
                 <button
@@ -634,8 +634,8 @@ export default function Class5English2026VisualStage({
                     intGuess === "up"
                       ? U1_INTONATION_ITEMS[intIdx].dir === "up"
                         ? "bg-emerald-600 border-emerald-400 text-white"
-                        : "bg-rose-900/60 border-rose-500 text-rose-100"
-                      : "bg-slate-900 border-slate-700 text-slate-200 hover:border-emerald-400"
+                        : "bg-rose-100 border-rose-500 text-rose-900"
+                      : "bg-white shadow-2xs border-slate-200 text-slate-800 hover:border-emerald-400"
                   }`}
                 >
                   ↗️ Voice Goes UP (ওপরে ওঠে)
@@ -650,15 +650,15 @@ export default function Class5English2026VisualStage({
                     intGuess === "down"
                       ? U1_INTONATION_ITEMS[intIdx].dir === "down"
                         ? "bg-emerald-600 border-emerald-400 text-white"
-                        : "bg-rose-900/60 border-rose-500 text-rose-100"
-                      : "bg-slate-900 border-slate-700 text-slate-200 hover:border-sky-400"
+                        : "bg-rose-100 border-rose-500 text-rose-900"
+                      : "bg-white shadow-2xs border-slate-200 text-slate-800 hover:border-sky-400"
                   }`}
                 >
                   ↘️ Voice Goes DOWN (নিচে নামে)
                 </button>
               </div>
               {intGuess && (
-                <p className="text-xs font-semibold text-emerald-300 bg-slate-900 border border-slate-800 rounded-xl px-3 py-2">
+                <p className="text-xs font-semibold text-[#006A4E] bg-white shadow-2xs border border-[var(--vs-border)] rounded-xl px-3 py-2">
                   ✅ সঠিক নিয়ম: {U1_INTONATION_ITEMS[intIdx].rule}
                 </p>
               )}
@@ -687,7 +687,7 @@ export default function Class5English2026VisualStage({
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${
                   activeU2Tab === t.id
                     ? "bg-emerald-600 text-white"
-                    : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                    : "bg-white shadow-2xs text-slate-700 hover:bg-slate-100"
                 }`}
               >
                 {t.label}
@@ -696,7 +696,7 @@ export default function Class5English2026VisualStage({
           </div>
 
           {activeU2Tab === "garden" ? (
-            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="grid grid-cols-2 gap-2">
                 {U2_GARDEN_ZONES.map((zone, idx) => (
                   <button
@@ -709,8 +709,8 @@ export default function Class5English2026VisualStage({
                     }}
                     className={`p-2.5 rounded-xl border text-left transition-all flex items-center gap-2.5 ${
                       gardenZoneIdx === idx
-                        ? "bg-emerald-500/20 border-emerald-400 text-white"
-                        : "bg-slate-900 border-slate-800 text-slate-300 hover:border-slate-700"
+                        ? "bg-emerald-500/20 border-emerald-400 text-slate-900"
+                        : "bg-white shadow-2xs border-[var(--vs-border)] text-slate-700 hover:border-slate-200"
                     }`}
                   >
                     <span className="text-2xl">{zone.emoji}</span>
@@ -718,9 +718,9 @@ export default function Class5English2026VisualStage({
                   </button>
                 ))}
               </div>
-              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
+              <div className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] space-y-1">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-bold text-emerald-300">
+                  <span className="text-xs font-bold text-[#006A4E]">
                     {U2_GARDEN_ZONES[gardenZoneIdx].emoji} {U2_GARDEN_ZONES[gardenZoneIdx].title}
                   </span>
                   <button
@@ -732,16 +732,16 @@ export default function Class5English2026VisualStage({
                     <Volume2 className="w-3.5 h-3.5" />
                   </button>
                 </div>
-                <p className="text-xs text-white font-medium">
+                <p className="text-xs text-slate-900 font-medium">
                   {U2_GARDEN_ZONES[gardenZoneIdx].english}
                 </p>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-[11px] text-slate-600">
                   {U2_GARDEN_ZONES[gardenZoneIdx].bangla}
                 </p>
               </div>
             </div>
           ) : (
-            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 {U2_COLLECTIVE_CARDS.map((card, idx) => (
                   <button
@@ -754,22 +754,22 @@ export default function Class5English2026VisualStage({
                     }}
                     className={`p-2 rounded-xl border text-left transition-all ${
                       collectiveIdx === idx
-                        ? "bg-sky-500/20 border-sky-400 text-white"
-                        : "bg-slate-900 border-slate-800 text-slate-300 hover:border-slate-700"
+                        ? "bg-sky-500/20 border-sky-400 text-slate-900"
+                        : "bg-white shadow-2xs border-[var(--vs-border)] text-slate-700 hover:border-slate-200"
                     }`}
                   >
                     <div className="flex items-center justify-between">
                       <span className="text-lg">{card.emoji}</span>
-                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-sky-300 font-semibold">
+                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-white shadow-2xs text-sky-800 font-semibold">
                         {card.group}
                       </span>
                     </div>
-                    <p className="text-xs font-bold text-white mt-1 leading-tight">{card.phrase}</p>
-                    <p className="text-[11px] text-slate-400 mt-0.5">{card.bn}</p>
+                    <p className="text-xs font-bold text-slate-900 mt-1 leading-tight">{card.phrase}</p>
+                    <p className="text-[11px] text-slate-600 mt-0.5">{card.bn}</p>
                   </button>
                 ))}
               </div>
-              <div className="px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs text-sky-200 flex items-center justify-between">
+              <div className="px-3 py-2 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] text-xs text-sky-900 flex items-center justify-between">
                 <span>
                   নির্বাচিত ফ্রেজ: <strong>{U2_COLLECTIVE_CARDS[collectiveIdx].phrase}</strong> — {U2_COLLECTIVE_CARDS[collectiveIdx].bn}
                 </span>
@@ -800,7 +800,7 @@ export default function Class5English2026VisualStage({
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${
                   activeU3Tab === t.id
                     ? "bg-emerald-600 text-white"
-                    : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                    : "bg-white shadow-2xs text-slate-700 hover:bg-slate-100"
                 }`}
               >
                 {t.label}
@@ -809,7 +809,7 @@ export default function Class5English2026VisualStage({
           </div>
 
           {activeU3Tab === "room" ? (
-            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="grid grid-cols-2 gap-2.5">
                 <button
                   type="button"
@@ -825,10 +825,10 @@ export default function Class5English2026VisualStage({
                       : "bg-rose-500/20 border-rose-400"
                   }`}
                 >
-                  <p className="text-xs font-bold text-white">
+                  <p className="text-xs font-bold text-slate-900">
                     {isQuietVoice ? "🤫 Low Voice (নীরব কণ্ঠ)" : "📢 Loud Voice (উঁচু স্বর!)"}
                   </p>
-                  <p className="text-[11px] text-slate-300 mt-1">
+                  <p className="text-[11px] text-slate-700 mt-1">
                     {isQuietVoice ? "ছোট বোন শান্তিতে ঘুমাচ্ছে 😴" : "সাবধান! ছোট বোনের ঘুম ভেঙে যাবে!"}
                   </p>
                 </button>
@@ -844,13 +844,13 @@ export default function Class5English2026VisualStage({
                   className={`p-3 rounded-xl border text-left transition-all ${
                     isLightOn
                       ? "bg-amber-500/20 border-amber-400"
-                      : "bg-slate-900 border-slate-700"
+                      : "bg-white shadow-2xs border-slate-200"
                   }`}
                 >
-                  <p className="text-xs font-bold text-white">
+                  <p className="text-xs font-bold text-slate-900">
                     {isLightOn ? "💡 Light ON (আলো জ্বলছে)" : "🌑 Dark Corner (অন্ধকার)"}
                   </p>
-                  <p className="text-[11px] text-slate-300 mt-1">
+                  <p className="text-[11px] text-slate-700 mt-1">
                     {isLightOn ? "বুকশেলফের পাশে ক্যারম বোর্ড দেখা যাচ্ছে!" : "ক্লিক করে বাতি জ্বালাও"}
                   </p>
                 </button>
@@ -863,12 +863,12 @@ export default function Class5English2026VisualStage({
                     playChime("click");
                     handleSpeak(next ? "I prefer warm water." : "The water is a bit cold.");
                   }}
-                  className="p-3 rounded-xl border bg-slate-900 border-slate-700 hover:border-sky-400 text-left transition-all"
+                  className="p-3 rounded-xl border bg-white shadow-2xs border-slate-200 hover:border-sky-400 text-left transition-all"
                 >
-                  <p className="text-xs font-bold text-white">
+                  <p className="text-xs font-bold text-slate-900">
                     {isWarmWater ? "☕ Warm Water (হালকা গরম পানি)" : "🧊 Cold Water (ঠান্ডা পানি)"}
                   </p>
-                  <p className="text-[11px] text-slate-300 mt-1">
+                  <p className="text-[11px] text-slate-700 mt-1">
                     Drink slowly! (ধীরে ধীরে পান করো)
                   </p>
                 </button>
@@ -884,24 +884,24 @@ export default function Class5English2026VisualStage({
                   className={`p-3 rounded-xl border text-left transition-all ${
                     isBoardClean
                       ? "bg-emerald-500/20 border-emerald-400"
-                      : "bg-slate-900 border-slate-700"
+                      : "bg-white shadow-2xs border-slate-200"
                   }`}
                 >
-                  <p className="text-xs font-bold text-white">
+                  <p className="text-xs font-bold text-slate-900">
                     {isBoardClean ? "✨ Clean Carrom Board" : "🧹 Dirty Carrom Board"}
                   </p>
-                  <p className="text-[11px] text-slate-300 mt-1">
+                  <p className="text-[11px] text-slate-700 mt-1">
                     {isBoardClean ? "খেলা শুরু করার জন্য প্রস্তুত!" : "ক্লিক করে বোর্ড পরিষ্কার করো"}
                   </p>
                 </button>
               </div>
-              <p className="text-xs text-slate-300 bg-slate-900 border border-slate-800 rounded-xl px-3 py-2">
+              <p className="text-xs text-slate-700 bg-white shadow-2xs border border-[var(--vs-border)] rounded-xl px-3 py-2">
                 💡 কার্ডগুলোতে ক্লিক করে সংলাপের বিপরীত অবস্থা (loud/quiet, dark/light, cold/warm, dirty/clean) শোনো!
               </p>
             </div>
           ) : (
-            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
-              <p className="text-xs text-slate-300">
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
+              <p className="text-xs text-slate-700">
                 কার্ডে ক্লিক করে বিপরীত শব্দ (Antonym) উল্টে দেখো ও উচ্চারণ শোনো:
               </p>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -918,20 +918,20 @@ export default function Class5English2026VisualStage({
                       }}
                       className={`p-2.5 rounded-xl border text-center transition-all ${
                         isFlipped
-                          ? "bg-indigo-500/25 border-indigo-400 text-white"
-                          : "bg-slate-900 border-slate-800 text-slate-200 hover:border-slate-700"
+                          ? "bg-indigo-500/25 border-indigo-400 text-slate-900"
+                          : "bg-white shadow-2xs border-[var(--vs-border)] text-slate-800 hover:border-slate-200"
                       }`}
                     >
                       <div className="text-lg">{pair.emoji}</div>
                       <div className="text-xs font-bold mt-0.5">
-                        {pair.word} ↔ <span className="text-emerald-300">{pair.opp}</span>
+                        {pair.word} ↔ <span className="text-[#006A4E]">{pair.opp}</span>
                       </div>
-                      <div className="text-[11px] text-slate-400 mt-0.5">{pair.bn}</div>
+                      <div className="text-[11px] text-slate-600 mt-0.5">{pair.bn}</div>
                     </button>
                   );
                 })}
               </div>
-              <div className="px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs text-emerald-300">
+              <div className="px-3 py-2 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] text-xs text-[#006A4E]">
                 🗣️ Imperative Formula: <strong>Verb + ...</strong> (Open your book.) | <strong>Don&apos;t + Verb</strong> (Don&apos;t make a noise.) | <strong>Let&apos;s + Verb</strong> (Let&apos;s play carrom.)
               </div>
             </div>
@@ -959,7 +959,7 @@ export default function Class5English2026VisualStage({
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${
                   activeU4Tab === t.id
                     ? "bg-emerald-600 text-white"
-                    : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                    : "bg-white shadow-2xs text-slate-700 hover:bg-slate-100"
                 }`}
               >
                 {t.label}
@@ -968,7 +968,7 @@ export default function Class5English2026VisualStage({
           </div>
 
           {activeU4Tab === "heritage" ? (
-            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="grid grid-cols-2 gap-2">
                 {[
                   {
@@ -1006,17 +1006,17 @@ export default function Class5English2026VisualStage({
                     }}
                     className={`p-2.5 rounded-xl border text-left transition-all ${
                       u4CardIdx === idx
-                        ? "bg-teal-500/20 border-teal-400 text-white"
-                        : "bg-slate-900 border-slate-800 text-slate-300 hover:border-slate-700"
+                        ? "bg-teal-500/20 border-teal-400 text-slate-900"
+                        : "bg-white shadow-2xs border-[var(--vs-border)] text-slate-700 hover:border-slate-200"
                     }`}
                   >
                     <div className="text-lg">{card.emoji}</div>
-                    <div className="text-xs font-bold text-white mt-0.5">{card.title}</div>
-                    <div className="text-[11px] text-slate-400 mt-0.5 line-clamp-2">{card.bn}</div>
+                    <div className="text-xs font-bold text-slate-900 mt-0.5">{card.title}</div>
+                    <div className="text-[11px] text-slate-600 mt-0.5 line-clamp-2">{card.bn}</div>
                   </button>
                 ))}
               </div>
-              <div className="px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs text-teal-200 flex items-center justify-between gap-2">
+              <div className="px-3 py-2 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] text-xs text-teal-900 flex items-center justify-between gap-2">
                 <span>👧 Fatiha (Class 5, Tomaltola GPS): &ldquo;I feel proud that I was born in Kishoreganj.&rdquo;</span>
                 <button
                   type="button"
@@ -1029,9 +1029,9 @@ export default function Class5English2026VisualStage({
               </div>
             </div>
           ) : (
-            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-semibold text-violet-300">
+                <span className="text-xs font-semibold text-violet-700">
                   Article Tester ({toBnDigits(artIdx + 1)}/{toBnDigits(U4_ARTICLE_DRILLS.length)})
                 </span>
                 <button
@@ -1041,16 +1041,16 @@ export default function Class5English2026VisualStage({
                     setArtChoice(null);
                     playChime("click");
                   }}
-                  className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200"
+                  className="px-2.5 py-1 rounded-lg bg-white shadow-2xs hover:bg-slate-100 text-xs font-bold text-slate-800"
                 >
                   পরের প্রশ্ন →
                 </button>
               </div>
-              <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 text-center">
-                <p className="text-base sm:text-lg font-bold text-white">
+              <div className="p-3.5 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] text-center">
+                <p className="text-base sm:text-lg font-bold text-slate-900">
                   {U4_ARTICLE_DRILLS[artIdx].blank}
                 </p>
-                <p className="text-xs text-slate-400 mt-1">
+                <p className="text-xs text-slate-600 mt-1">
                   সঠিক Article বেছে নাও:
                 </p>
               </div>
@@ -1069,8 +1069,8 @@ export default function Class5English2026VisualStage({
                       artChoice === opt
                         ? opt === U4_ARTICLE_DRILLS[artIdx].ans
                           ? "bg-emerald-600 border-emerald-400 text-white"
-                          : "bg-rose-900/60 border-rose-500 text-rose-100"
-                        : "bg-slate-900 border-slate-700 text-white hover:border-violet-400"
+                          : "bg-rose-100 border-rose-500 text-rose-900"
+                        : "bg-white shadow-2xs border-slate-200 text-slate-900 hover:border-violet-400"
                     }`}
                   >
                     {opt}
@@ -1078,7 +1078,7 @@ export default function Class5English2026VisualStage({
                 ))}
               </div>
               {artChoice && (
-                <p className="text-xs text-emerald-300 bg-slate-900 border border-slate-800 rounded-xl px-3 py-2">
+                <p className="text-xs text-[#006A4E] bg-white shadow-2xs border border-[var(--vs-border)] rounded-xl px-3 py-2">
                   ✅ <strong>{U4_ARTICLE_DRILLS[artIdx].sample}</strong> — {U4_ARTICLE_DRILLS[artIdx].rule}
                 </p>
               )}
@@ -1107,7 +1107,7 @@ export default function Class5English2026VisualStage({
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${
                   activeU5Tab === t.id
                     ? "bg-emerald-600 text-white"
-                    : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                    : "bg-white shadow-2xs text-slate-700 hover:bg-slate-100"
                 }`}
               >
                 {t.label}
@@ -1116,24 +1116,24 @@ export default function Class5English2026VisualStage({
           </div>
 
           {activeU5Tab === "election" ? (
-            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="grid grid-cols-3 gap-2 text-center">
-                <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
-                  <div className="text-base font-bold text-sky-300">Classes 3–5</div>
-                  <div className="text-[11px] text-slate-400">ভোটার ও প্রার্থী</div>
+                <div className="p-2.5 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)]">
+                  <div className="text-base font-bold text-sky-800">Classes 3–5</div>
+                  <div className="text-[11px] text-slate-600">ভোটার ও প্রার্থী</div>
                 </div>
-                <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
-                  <div className="text-base font-bold text-amber-300">{toBnDigits(17)} জন</div>
-                  <div className="text-[11px] text-slate-400">মোট প্রার্থী (Candidates)</div>
+                <div className="p-2.5 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)]">
+                  <div className="text-base font-bold text-amber-800">{toBnDigits(17)} জন</div>
+                  <div className="text-[11px] text-slate-600">মোট প্রার্থী (Candidates)</div>
                 </div>
-                <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
-                  <div className="text-base font-bold text-emerald-300">{toBnDigits(7)}টি পদ</div>
-                  <div className="text-[11px] text-slate-400">নির্বাচিত পদ (Positions)</div>
+                <div className="p-2.5 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)]">
+                  <div className="text-base font-bold text-[#006A4E]">{toBnDigits(7)}টি পদ</div>
+                  <div className="text-[11px] text-slate-600">নির্বাচিত পদ (Positions)</div>
                 </div>
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
-                <p className="text-xs font-bold text-emerald-300">👩‍🎓 Sadia&apos;s Future Pledges (Simple Future: will + verb)</p>
+              <div className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] space-y-1.5">
+                <p className="text-xs font-bold text-[#006A4E]">👩‍🎓 Sadia&apos;s Future Pledges (Simple Future: will + verb)</p>
                 {[
                   "I'll assist the teachers to make our school a better place.",
                   "I'll try to keep the school clean.",
@@ -1146,7 +1146,7 @@ export default function Class5English2026VisualStage({
                       playChime("click");
                       handleSpeak(pledge);
                     }}
-                    className="w-full text-left px-2.5 py-1.5 rounded-lg bg-slate-950 hover:bg-slate-800 text-xs text-slate-200 flex items-center justify-between gap-2"
+                    className="w-full text-left px-2.5 py-1.5 rounded-lg bg-[#F8FAFC] hover:bg-white shadow-2xs text-xs text-slate-800 flex items-center justify-between gap-2"
                   >
                     <span>• {pledge}</span>
                     <Volume2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
@@ -1155,8 +1155,8 @@ export default function Class5English2026VisualStage({
               </div>
 
               <div className="flex items-center justify-between gap-3">
-                <span className="text-xs text-slate-300">
-                  🗳️ ব্যালট বক্সে মোট ভোট: <strong className="text-white">{toBnDigits(votesCast)}</strong>
+                <span className="text-xs text-slate-700">
+                  🗳️ ব্যালট বক্সে মোট ভোট: <strong className="text-slate-900">{toBnDigits(votesCast)}</strong>
                 </span>
                 <div className="flex items-center gap-2">
                   <button
@@ -1170,7 +1170,7 @@ export default function Class5English2026VisualStage({
                     }}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 ${
                       hasVoted
-                        ? "bg-emerald-700/50 text-emerald-200 cursor-default"
+                        ? "bg-emerald-700/50 text-emerald-900 cursor-default"
                         : "bg-pink-600 hover:bg-pink-500 text-white"
                     }`}
                   >
@@ -1181,7 +1181,7 @@ export default function Class5English2026VisualStage({
                     <button
                       type="button"
                       onClick={() => setHasVoted(false)}
-                      className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300"
+                      className="p-1.5 rounded-lg bg-white shadow-2xs hover:bg-slate-100 text-slate-700"
                       title="পুনরায় চেষ্টা করো"
                     >
                       <RotateCcw className="w-3.5 h-3.5" />
@@ -1191,7 +1191,7 @@ export default function Class5English2026VisualStage({
               </div>
             </div>
           ) : (
-            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="flex flex-wrap gap-1.5">
                 {U5_APPLICATION_PARTS.map((part, idx) => (
                   <button
@@ -1205,7 +1205,7 @@ export default function Class5English2026VisualStage({
                     className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all ${
                       appPartIdx === idx
                         ? "bg-sky-500 text-slate-950"
-                        : "bg-slate-900 border border-slate-800 text-slate-300 hover:border-slate-700"
+                        : "bg-white shadow-2xs border border-[var(--vs-border)] text-slate-700 hover:border-slate-200"
                     }`}
                   >
                     {part.label}
@@ -1213,9 +1213,9 @@ export default function Class5English2026VisualStage({
                 ))}
               </div>
 
-              <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
+              <div className="p-3.5 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-bold text-sky-300">
+                  <span className="text-xs font-bold text-sky-800">
                     {U5_APPLICATION_PARTS[appPartIdx].label}
                   </span>
                   <button
@@ -1227,10 +1227,10 @@ export default function Class5English2026VisualStage({
                     <Volume2 className="w-3.5 h-3.5" />
                   </button>
                 </div>
-                <p className="text-xs sm:text-sm font-semibold text-white bg-slate-950 border border-slate-800 rounded-lg p-2.5">
+                <p className="text-xs sm:text-sm font-semibold text-slate-900 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg p-2.5">
                   {U5_APPLICATION_PARTS[appPartIdx].line}
                 </p>
-                <p className="text-xs text-emerald-300">
+                <p className="text-xs text-[#006A4E]">
                   💡 {U5_APPLICATION_PARTS[appPartIdx].tip}
                 </p>
               </div>
@@ -1259,7 +1259,7 @@ export default function Class5English2026VisualStage({
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${
                   activeU6Tab === t.id
                     ? "bg-sky-600 text-white"
-                    : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                    : "bg-white shadow-2xs text-slate-700 hover:bg-slate-100"
                 }`}
               >
                 {t.label}
@@ -1268,7 +1268,7 @@ export default function Class5English2026VisualStage({
           </div>
 
           {activeU6Tab === "indonesia" ? (
-            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="grid grid-cols-2 gap-2">
                 {U6_INDONESIA_CARDS.map((card, idx) => (
                   <button
@@ -1281,8 +1281,8 @@ export default function Class5English2026VisualStage({
                     }}
                     className={`p-2.5 rounded-xl border text-left transition-all ${
                       u6CardIdx === idx
-                        ? "bg-sky-500/20 border-sky-400 text-white"
-                        : "bg-slate-900 border-slate-800 text-slate-300 hover:border-slate-700"
+                        ? "bg-sky-500/20 border-sky-400 text-slate-900"
+                        : "bg-white shadow-2xs border-[var(--vs-border)] text-slate-700 hover:border-slate-200"
                     }`}
                   >
                     <div className="flex items-center gap-2">
@@ -1293,9 +1293,9 @@ export default function Class5English2026VisualStage({
                 ))}
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+              <div className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-bold text-sky-300">
+                  <span className="text-xs font-bold text-sky-800">
                     {U6_INDONESIA_CARDS[u6CardIdx].emoji} {U6_INDONESIA_CARDS[u6CardIdx].title}
                   </span>
                   <button
@@ -1307,16 +1307,16 @@ export default function Class5English2026VisualStage({
                     <Volume2 className="w-3.5 h-3.5" />
                   </button>
                 </div>
-                <p className="text-xs sm:text-sm font-semibold text-white">
+                <p className="text-xs sm:text-sm font-semibold text-slate-900">
                   {U6_INDONESIA_CARDS[u6CardIdx].english}
                 </p>
-                <p className="text-xs text-emerald-300">
+                <p className="text-xs text-[#006A4E]">
                   {U6_INDONESIA_CARDS[u6CardIdx].bangla}
                 </p>
               </div>
             </div>
           ) : (
-            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="flex flex-wrap gap-1.5">
                 {U6_EMAIL_PARTS.map((ep, idx) => (
                   <button
@@ -1330,7 +1330,7 @@ export default function Class5English2026VisualStage({
                     className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all ${
                       u6EmailIdx === idx
                         ? "bg-amber-400 text-slate-950"
-                        : "bg-slate-900 border border-slate-800 text-slate-300 hover:border-slate-700"
+                        : "bg-white shadow-2xs border border-[var(--vs-border)] text-slate-700 hover:border-slate-200"
                     }`}
                   >
                     {ep.part}
@@ -1338,20 +1338,20 @@ export default function Class5English2026VisualStage({
                 ))}
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
-                <p className="text-xs font-bold text-amber-300">
+              <div className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] space-y-1.5">
+                <p className="text-xs font-bold text-amber-800">
                   {U6_EMAIL_PARTS[u6EmailIdx].part}
                 </p>
-                <p className="text-xs sm:text-sm font-semibold text-white bg-slate-950 border border-slate-800 rounded-lg p-2">
+                <p className="text-xs sm:text-sm font-semibold text-slate-900 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg p-2">
                   {U6_EMAIL_PARTS[u6EmailIdx].sample}
                 </p>
-                <p className="text-xs text-slate-300">
+                <p className="text-xs text-slate-700">
                   💡 {U6_EMAIL_PARTS[u6EmailIdx].bn}
                 </p>
               </div>
 
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs text-slate-300">
+                <span className="text-xs text-slate-700">
                   9. Send Button (পাঠানোর বাটন)
                 </span>
                 <div className="flex items-center gap-2">
@@ -1364,7 +1364,7 @@ export default function Class5English2026VisualStage({
                     }}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 ${
                       emailSent
-                        ? "bg-emerald-600/40 border border-emerald-400/50 text-emerald-200"
+                        ? "bg-emerald-600/40 border border-emerald-400/50 text-emerald-900"
                         : "bg-sky-600 hover:bg-sky-500 text-white"
                     }`}
                   >
@@ -1375,7 +1375,7 @@ export default function Class5English2026VisualStage({
                     <button
                       type="button"
                       onClick={() => setEmailSent(false)}
-                      className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300"
+                      className="p-1.5 rounded-lg bg-white shadow-2xs hover:bg-slate-100 text-slate-700"
                       title="রিসেট"
                     >
                       <RotateCcw className="w-3.5 h-3.5" />
@@ -1408,7 +1408,7 @@ export default function Class5English2026VisualStage({
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${
                   activeU7Tab === t.id
                     ? "bg-emerald-600 text-white"
-                    : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                    : "bg-white shadow-2xs text-slate-700 hover:bg-slate-100"
                 }`}
               >
                 {t.label}
@@ -1417,7 +1417,7 @@ export default function Class5English2026VisualStage({
           </div>
 
           {activeU7Tab === "mangrove" ? (
-            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="grid grid-cols-3 gap-2">
                 {[
                   { icon: "🐅", name: "Royal Bengal Tiger", line: "The Sundarbans is famous for the Royal Bengal Tiger." },
@@ -1431,17 +1431,17 @@ export default function Class5English2026VisualStage({
                       playChime("click");
                       handleSpeak(item.line);
                     }}
-                    className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/60 text-left transition-colors"
+                    className="p-2.5 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] hover:border-emerald-500/60 text-left transition-colors"
                   >
                     <div className="text-lg">{item.icon}</div>
-                    <p className="text-xs font-bold text-white mt-1">{item.name}</p>
+                    <p className="text-xs font-bold text-slate-900 mt-1">{item.name}</p>
                   </button>
                 ))}
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 flex flex-col gap-2">
+              <div className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] flex flex-col gap-2">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-bold text-emerald-300">
+                  <span className="text-xs font-bold text-[#006A4E]">
                     🛡️ প্রাকৃতিক ঘূর্ণিঝড় ঢাল সিমুলেটর (Mangrove Storm Shield)
                   </span>
                   <button
@@ -1465,7 +1465,7 @@ export default function Class5English2026VisualStage({
                     {stormShieldActive ? "🌳 ম্যানগ্রোভ ঢাল সক্রিয়" : "⚠️ গাছপালা ছাড়া উপকূল"}
                   </button>
                 </div>
-                <p className="text-xs text-slate-200">
+                <p className="text-xs text-slate-800">
                   {stormShieldActive
                     ? "✅ ঘন সুন্দরী ও কেওড়া গাছের প্রাচীর ঘূর্ণিঝড়ের বাতাস ও জলোচ্ছ্বাসের শক্তি কমিয়ে উপকূলীয় গ্রাম ও মানুষের জীবন রক্ষা করে।"
                     : "⚠️ বনের গাছ কেটে ফেললে মাটি ক্ষয়ে যায় এবং ঘূর্ণিঝড় ও জলোচ্ছ্বাস সরাসরি গ্রামে আঘাত হানে!"}
@@ -1473,7 +1473,7 @@ export default function Class5English2026VisualStage({
               </div>
             </div>
           ) : (
-            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="flex flex-wrap gap-1.5">
                 {U7_REMAL_SEQUENCE.map((item, idx) => (
                   <button
@@ -1487,7 +1487,7 @@ export default function Class5English2026VisualStage({
                     className={`px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
                       remalStepIdx === idx
                         ? "bg-emerald-500 text-slate-950"
-                        : "bg-slate-900 border border-slate-800 text-slate-300 hover:border-slate-700"
+                        : "bg-white shadow-2xs border border-[var(--vs-border)] text-slate-700 hover:border-slate-200"
                     }`}
                   >
                     ধাপ {toBnDigits(item.step)} ({item.code})
@@ -1495,9 +1495,9 @@ export default function Class5English2026VisualStage({
                 ))}
               </div>
 
-              <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+              <div className="p-3.5 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-bold text-amber-300">
+                  <span className="text-xs font-bold text-amber-800">
                     সঠিক ক্রম: c → a → e → d → b (পৃষ্ঠা ৩৮ • Activity 3.1)
                   </span>
                   <button
@@ -1509,10 +1509,10 @@ export default function Class5English2026VisualStage({
                     <Volume2 className="w-3.5 h-3.5" />
                   </button>
                 </div>
-                <p className="text-xs sm:text-sm font-semibold text-white">
+                <p className="text-xs sm:text-sm font-semibold text-slate-900">
                   {U7_REMAL_SEQUENCE[remalStepIdx].english}
                 </p>
-                <p className="text-xs text-emerald-300">
+                <p className="text-xs text-[#006A4E]">
                   {U7_REMAL_SEQUENCE[remalStepIdx].bn}
                 </p>
               </div>
@@ -1541,7 +1541,7 @@ export default function Class5English2026VisualStage({
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${
                   activeU8Tab === t.id
                     ? "bg-amber-500 text-slate-950"
-                    : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                    : "bg-white shadow-2xs text-slate-700 hover:bg-slate-100"
                 }`}
               >
                 {t.label}
@@ -1550,7 +1550,7 @@ export default function Class5English2026VisualStage({
           </div>
 
           {activeU8Tab === "clock" ? (
-            <div className="flex-1 grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5 items-center">
+            <div className="flex-1 grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5 items-center">
               <div className="flex flex-col items-center justify-center">
                 <svg viewBox="0 0 120 120" className="w-28 h-28">
                   <circle cx="60" cy="60" r="54" fill="#0f172a" stroke="#38bdf8" strokeWidth="4" />
@@ -1592,7 +1592,7 @@ export default function Class5English2026VisualStage({
                   />
                   <circle cx="60" cy="60" r="4" fill="#f8fafc" />
                 </svg>
-                <span className="mt-1 text-xs font-bold text-amber-300">{activeClock.label}</span>
+                <span className="mt-1 text-xs font-bold text-amber-800">{activeClock.label}</span>
               </div>
 
               <div className="flex flex-col justify-between gap-2.5">
@@ -1609,7 +1609,7 @@ export default function Class5English2026VisualStage({
                       className={`px-2.5 py-1 rounded-lg text-xs font-bold ${
                         clockIdx === idx
                           ? "bg-sky-500 text-slate-950"
-                          : "bg-slate-900 border border-slate-800 text-slate-300 hover:border-slate-700"
+                          : "bg-white shadow-2xs border border-[var(--vs-border)] text-slate-700 hover:border-slate-200"
                       }`}
                     >
                       {preset.label}
@@ -1617,9 +1617,9 @@ export default function Class5English2026VisualStage({
                   ))}
                 </div>
 
-                <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
+                <div className="p-2.5 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] space-y-1">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs sm:text-sm font-bold text-white">
+                    <span className="text-xs sm:text-sm font-bold text-slate-900">
                       It is {activeClock.words} ({activeClock.label})
                     </span>
                     <button
@@ -1631,12 +1631,12 @@ export default function Class5English2026VisualStage({
                       <Volume2 className="w-3.5 h-3.5" />
                     </button>
                   </div>
-                  <p className="text-xs text-emerald-300">{activeClock.event}</p>
+                  <p className="text-xs text-[#006A4E]">{activeClock.event}</p>
                 </div>
               </div>
             </div>
           ) : (
-            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="flex gap-2">
                 <button
                   type="button"
@@ -1647,7 +1647,7 @@ export default function Class5English2026VisualStage({
                   className={`flex-1 py-1.5 rounded-xl text-xs font-bold ${
                     formDocType === "museum"
                       ? "bg-emerald-600 text-white"
-                      : "bg-slate-900 border border-slate-800 text-slate-300"
+                      : "bg-white shadow-2xs border border-[var(--vs-border)] text-slate-700"
                   }`}
                 >
                   🏛️ জাদুঘর রেজিস্ট্রেশন ফর্ম (4.1)
@@ -1661,7 +1661,7 @@ export default function Class5English2026VisualStage({
                   className={`flex-1 py-1.5 rounded-xl text-xs font-bold ${
                     formDocType === "departure"
                       ? "bg-sky-600 text-white"
-                      : "bg-slate-900 border border-slate-800 text-slate-300"
+                      : "bg-white shadow-2xs border border-[var(--vs-border)] text-slate-700"
                   }`}
                 >
                   ✈️ ইমিগ্রেশন ডিপার্চার কার্ড (5.1)
@@ -1669,41 +1669,41 @@ export default function Class5English2026VisualStage({
               </div>
 
               {formDocType === "museum" ? (
-                <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 grid grid-cols-2 gap-2 text-xs">
+                <div className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] grid grid-cols-2 gap-2 text-xs">
                   <div>
-                    <span className="text-slate-400">Student Name:</span>
-                    <p className="font-bold text-white">Farhana Ahmed</p>
+                    <span className="text-slate-600">Student Name:</span>
+                    <p className="font-bold text-slate-900">Farhana Ahmed</p>
                   </div>
                   <div>
-                    <span className="text-slate-400">Class & Roll:</span>
-                    <p className="font-bold text-white">Class 5 • Roll 07</p>
+                    <span className="text-slate-600">Class & Roll:</span>
+                    <p className="font-bold text-slate-900">Class 5 • Roll 07</p>
                   </div>
                   <div>
-                    <span className="text-slate-400">School:</span>
-                    <p className="font-bold text-emerald-300">Palashpur Govt. Primary School</p>
+                    <span className="text-slate-600">School:</span>
+                    <p className="font-bold text-[#006A4E]">Palashpur Govt. Primary School</p>
                   </div>
                   <div>
-                    <span className="text-slate-400">Venue & Emergency:</span>
-                    <p className="font-bold text-amber-300">Agargaon, Dhaka • 017XXXXXXXX</p>
+                    <span className="text-slate-600">Venue & Emergency:</span>
+                    <p className="font-bold text-amber-800">Agargaon, Dhaka • 017XXXXXXXX</p>
                   </div>
                 </div>
               ) : (
-                <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 grid grid-cols-2 gap-2 text-xs">
+                <div className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] grid grid-cols-2 gap-2 text-xs">
                   <div>
-                    <span className="text-slate-400">Name (BLOCK LETTERS):</span>
-                    <p className="font-bold text-white">FARHANA AHMED</p>
+                    <span className="text-slate-600">Name (BLOCK LETTERS):</span>
+                    <p className="font-bold text-slate-900">FARHANA AHMED</p>
                   </div>
                   <div>
-                    <span className="text-slate-400">Nationality:</span>
-                    <p className="font-bold text-emerald-300">BANGLADESHI</p>
+                    <span className="text-slate-600">Nationality:</span>
+                    <p className="font-bold text-[#006A4E]">BANGLADESHI</p>
                   </div>
                   <div>
-                    <span className="text-slate-400">Passport Number:</span>
-                    <p className="font-bold text-sky-300">B01234567</p>
+                    <span className="text-slate-600">Passport Number:</span>
+                    <p className="font-bold text-sky-800">B01234567</p>
                   </div>
                   <div>
-                    <span className="text-slate-400">Flight Number:</span>
-                    <p className="font-bold text-amber-300">BG037 (Dhaka Airport)</p>
+                    <span className="text-slate-600">Flight Number:</span>
+                    <p className="font-bold text-amber-800">BG037 (Dhaka Airport)</p>
                   </div>
                 </div>
               )}
@@ -1732,7 +1732,7 @@ export default function Class5English2026VisualStage({
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${
                   activeU9Tab === t.id
                     ? "bg-indigo-600 text-white"
-                    : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                    : "bg-white shadow-2xs text-slate-700 hover:bg-slate-100"
                 }`}
               >
                 {t.label}
@@ -1741,7 +1741,7 @@ export default function Class5English2026VisualStage({
           </div>
 
           {activeU9Tab === "sports" ? (
-            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="grid grid-cols-2 gap-2">
                 {U9_SPORTS_FLAGS.map((f, idx) => (
                   <button
@@ -1754,19 +1754,19 @@ export default function Class5English2026VisualStage({
                     }}
                     className={`p-2.5 rounded-xl border text-left transition-all ${
                       flagIdx === idx
-                        ? "bg-indigo-500/25 border-indigo-400 text-white"
-                        : "bg-slate-900 border-slate-800 text-slate-300 hover:border-slate-700"
+                        ? "bg-indigo-500/25 border-indigo-400 text-slate-900"
+                        : "bg-white shadow-2xs border-[var(--vs-border)] text-slate-700 hover:border-slate-200"
                     }`}
                   >
                     <p className="text-xs font-bold">{f.flag}</p>
-                    <p className="text-[11px] text-slate-400">{f.side}</p>
+                    <p className="text-[11px] text-slate-600">{f.side}</p>
                   </button>
                 ))}
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
+              <div className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] space-y-1">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-bold text-amber-300">
+                  <span className="text-xs font-bold text-amber-800">
                     {U9_SPORTS_FLAGS[flagIdx].flag} • {U9_SPORTS_FLAGS[flagIdx].side}
                   </span>
                   <button
@@ -1778,16 +1778,16 @@ export default function Class5English2026VisualStage({
                     <Volume2 className="w-3.5 h-3.5" />
                   </button>
                 </div>
-                <p className="text-xs sm:text-sm font-bold text-white">
+                <p className="text-xs sm:text-sm font-bold text-slate-900">
                   {U9_SPORTS_FLAGS[flagIdx].event} — {U9_SPORTS_FLAGS[flagIdx].time}
                 </p>
-                <p className="text-xs text-emerald-300">
+                <p className="text-xs text-[#006A4E]">
                   🤝 Cub-scout volunteers are ready to guide all students!
                 </p>
               </div>
             </div>
           ) : (
-            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="flex flex-wrap gap-1.5">
                 {[
                   { id: "train", label: "🚆 Rangpur Express" },
@@ -1804,7 +1804,7 @@ export default function Class5English2026VisualStage({
                     className={`px-2.5 py-1.5 rounded-xl text-xs font-bold ${
                       paChannel === ch.id
                         ? "bg-emerald-600 text-white"
-                        : "bg-slate-900 border border-slate-800 text-slate-300"
+                        : "bg-white shadow-2xs border border-[var(--vs-border)] text-slate-700"
                     }`}
                   >
                     {ch.label}
@@ -1813,9 +1813,9 @@ export default function Class5English2026VisualStage({
               </div>
 
               {paChannel === "train" && (
-                <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+                <div className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-sky-300">🚉 Platform Number 2 • Bound for Dhaka</span>
+                    <span className="text-xs font-bold text-sky-800">🚉 Platform Number 2 • Bound for Dhaka</span>
                     <button
                       type="button"
                       onClick={() =>
@@ -1829,16 +1829,16 @@ export default function Class5English2026VisualStage({
                       <Volume2 className="w-3.5 h-3.5" />
                     </button>
                   </div>
-                  <p className="text-xs text-white">
+                  <p className="text-xs text-slate-900">
                     যাত্রী: <strong>Nishat</strong> (Rangpur → Dhaka) • ছাড়ার সময়: <strong>in 15 minutes</strong>
                   </p>
                 </div>
               )}
 
               {paChannel === "metro" && (
-                <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+                <div className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-emerald-300">🚇 Motijheel → Uttara North</span>
+                    <span className="text-xs font-bold text-[#006A4E]">🚇 Motijheel → Uttara North</span>
                     <button
                       type="button"
                       onClick={() =>
@@ -1852,16 +1852,16 @@ export default function Class5English2026VisualStage({
                       <Volume2 className="w-3.5 h-3.5" />
                     </button>
                   </div>
-                  <p className="text-xs text-white">
+                  <p className="text-xs text-slate-900">
                     পরবর্তী স্টেশন: <strong>Bangladesh Secretariat</strong> • দরজা খুলবে: <strong>Left side</strong> • সতর্কতা: <strong>Mind the gap & belongings</strong>
                   </p>
                 </div>
               )}
 
               {paChannel === "notice" && (
-                <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
-                  <p className="text-xs font-bold text-amber-300">📌 NOTICE — School Wall Magazine (Activity 4.1)</p>
-                  <p className="text-xs text-white">
+                <div className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] space-y-1">
+                  <p className="text-xs font-bold text-amber-800">📌 NOTICE — School Wall Magazine (Activity 4.1)</p>
+                  <p className="text-xs text-slate-900">
                     Submit stories, rhymes, poems, or jokes (max 150 words) to your Class Teacher by 15 May 2026!
                   </p>
                 </div>
@@ -1891,7 +1891,7 @@ export default function Class5English2026VisualStage({
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${
                   activeU10Tab === t.id
                     ? "bg-sky-600 text-white"
-                    : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                    : "bg-white shadow-2xs text-slate-700 hover:bg-slate-100"
                 }`}
               >
                 {t.label}
@@ -1900,7 +1900,7 @@ export default function Class5English2026VisualStage({
           </div>
 
           {activeU10Tab === "swing" ? (
-            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="grid grid-cols-3 gap-2">
                 {U10_SWING_LEVELS.map((lvl, idx) => (
                   <button
@@ -1913,19 +1913,19 @@ export default function Class5English2026VisualStage({
                     }}
                     className={`p-2 rounded-xl border text-left transition-all ${
                       swingLevelIdx === idx
-                        ? "bg-sky-500/20 border-sky-400 text-white"
-                        : "bg-slate-900 border-slate-800 text-slate-300 hover:border-slate-700"
+                        ? "bg-sky-500/20 border-sky-400 text-slate-900"
+                        : "bg-white shadow-2xs border-[var(--vs-border)] text-slate-700 hover:border-slate-200"
                     }`}
                   >
                     <p className="text-xs font-bold">{lvl.badge}</p>
-                    <p className="text-[10px] text-slate-400 mt-0.5">Stanza {idx + 1}</p>
+                    <p className="text-[10px] text-slate-600 mt-0.5">Stanza {idx + 1}</p>
                   </button>
                 ))}
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+              <div className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-bold text-sky-300">
+                  <span className="text-xs font-bold text-sky-800">
                     {U10_SWING_LEVELS[swingLevelIdx].level}
                   </span>
                   <button
@@ -1937,16 +1937,16 @@ export default function Class5English2026VisualStage({
                     <Volume2 className="w-3.5 h-3.5" />
                   </button>
                 </div>
-                <p className="text-xs sm:text-sm font-semibold italic text-white">
+                <p className="text-xs sm:text-sm font-semibold italic text-slate-900">
                   &ldquo;{U10_SWING_LEVELS[swingLevelIdx].lines}&rdquo;
                 </p>
-                <p className="text-xs text-emerald-300">
+                <p className="text-xs text-[#006A4E]">
                   {U10_SWING_LEVELS[swingLevelIdx].sights}
                 </p>
               </div>
             </div>
           ) : (
-            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="grid grid-cols-3 gap-2">
                 {U10_RHYME_PAIRS.map((pair, idx) => (
                   <button
@@ -1959,8 +1959,8 @@ export default function Class5English2026VisualStage({
                     }}
                     className={`p-2 rounded-xl border text-center transition-all ${
                       rhymeIdx === idx
-                        ? "bg-violet-500/25 border-violet-400 text-white"
-                        : "bg-slate-900 border-slate-800 text-slate-300 hover:border-slate-700"
+                        ? "bg-violet-500/25 border-violet-400 text-slate-900"
+                        : "bg-white shadow-2xs border-[var(--vs-border)] text-slate-700 hover:border-slate-200"
                     }`}
                   >
                     <p className="text-xs font-bold">
@@ -1970,15 +1970,15 @@ export default function Class5English2026VisualStage({
                 ))}
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-between gap-3">
+              <div className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] flex items-center justify-between gap-3">
                 <div>
-                  <p className="text-xs font-bold text-violet-300">
+                  <p className="text-xs font-bold text-violet-700">
                     {U10_RHYME_PAIRS[rhymeIdx].stanza} • Rhyming Pair
                   </p>
-                  <p className="text-sm font-bold text-white">
+                  <p className="text-sm font-bold text-slate-900">
                     {U10_RHYME_PAIRS[rhymeIdx].w1} ↔ {U10_RHYME_PAIRS[rhymeIdx].w2}
                   </p>
-                  <p className="text-xs text-emerald-300">{U10_RHYME_PAIRS[rhymeIdx].bn}</p>
+                  <p className="text-xs text-[#006A4E]">{U10_RHYME_PAIRS[rhymeIdx].bn}</p>
                 </div>
                 <button
                   type="button"
@@ -2018,7 +2018,7 @@ export default function Class5English2026VisualStage({
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${
                   activeU11Tab === t.id
                     ? "bg-sky-600 text-white"
-                    : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                    : "bg-white shadow-2xs text-slate-700 hover:bg-slate-100"
                 }`}
               >
                 {t.label}
@@ -2027,7 +2027,7 @@ export default function Class5English2026VisualStage({
           </div>
 
           {activeU11Tab === "requests" ? (
-            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="flex flex-wrap gap-1.5">
                 {U11_PREPOSITION_SCENES.map((sc, idx) => (
                   <button
@@ -2041,7 +2041,7 @@ export default function Class5English2026VisualStage({
                     className={`px-2.5 py-1.5 rounded-xl text-xs font-bold ${
                       u11PrepIdx === idx
                         ? "bg-emerald-500 text-slate-950"
-                        : "bg-slate-900 border border-slate-800 text-slate-300"
+                        : "bg-white shadow-2xs border border-[var(--vs-border)] text-slate-700"
                     }`}
                   >
                     {sc.emoji} {sc.prep}
@@ -2049,9 +2049,9 @@ export default function Class5English2026VisualStage({
                 ))}
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+              <div className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-bold text-sky-300">
+                  <span className="text-xs font-bold text-sky-800">
                     Preposition: &ldquo;{U11_PREPOSITION_SCENES[u11PrepIdx].prep}&rdquo; (Activity 3.3)
                   </span>
                   <button
@@ -2063,16 +2063,16 @@ export default function Class5English2026VisualStage({
                     <Volume2 className="w-3.5 h-3.5" />
                   </button>
                 </div>
-                <p className="text-xs sm:text-sm font-semibold text-white">
+                <p className="text-xs sm:text-sm font-semibold text-slate-900">
                   {U11_PREPOSITION_SCENES[u11PrepIdx].sentence}
                 </p>
-                <p className="text-xs text-emerald-300">
+                <p className="text-xs text-[#006A4E]">
                   {U11_PREPOSITION_SCENES[u11PrepIdx].bn}
                 </p>
               </div>
             </div>
           ) : (
-            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="grid grid-cols-2 gap-2">
                 {U11_JENNY_MAP_STEPS.map((st, idx) => (
                   <button
@@ -2085,8 +2085,8 @@ export default function Class5English2026VisualStage({
                     }}
                     className={`p-2 rounded-xl border text-left transition-all ${
                       u11MapStep === idx
-                        ? "bg-sky-500/20 border-sky-400 text-white"
-                        : "bg-slate-900 border-slate-800 text-slate-300"
+                        ? "bg-sky-500/20 border-sky-400 text-slate-900"
+                        : "bg-white shadow-2xs border-[var(--vs-border)] text-slate-700"
                     }`}
                   >
                     <p className="text-[11px] font-bold">{st.spot}</p>
@@ -2094,9 +2094,9 @@ export default function Class5English2026VisualStage({
                 ))}
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
+              <div className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] space-y-1">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-amber-300">
+                  <span className="text-xs font-bold text-amber-800">
                     ধাপ {toBnDigits(U11_JENNY_MAP_STEPS[u11MapStep].step)}/৪ • Jenny&apos;s Route (Page 60)
                   </span>
                   <button
@@ -2108,10 +2108,10 @@ export default function Class5English2026VisualStage({
                     <Volume2 className="w-3.5 h-3.5" />
                   </button>
                 </div>
-                <p className="text-xs sm:text-sm font-semibold text-white">
+                <p className="text-xs sm:text-sm font-semibold text-slate-900">
                   {U11_JENNY_MAP_STEPS[u11MapStep].dir}
                 </p>
-                <p className="text-xs text-emerald-300">
+                <p className="text-xs text-[#006A4E]">
                   {U11_JENNY_MAP_STEPS[u11MapStep].bn}
                 </p>
               </div>
@@ -2140,7 +2140,7 @@ export default function Class5English2026VisualStage({
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${
                   activeU12Tab === t.id
                     ? "bg-emerald-600 text-white"
-                    : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                    : "bg-white shadow-2xs text-slate-700 hover:bg-slate-100"
                 }`}
               >
                 {t.label}
@@ -2149,7 +2149,7 @@ export default function Class5English2026VisualStage({
           </div>
 
           {activeU12Tab === "tastes" ? (
-            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="grid grid-cols-2 gap-2">
                 {U12_TASTE_ITEMS.map((item, idx) => (
                   <button
@@ -2162,21 +2162,21 @@ export default function Class5English2026VisualStage({
                     }}
                     className={`p-2.5 rounded-xl border text-left transition-all ${
                       u12TasteIdx === idx
-                        ? "bg-emerald-500/20 border-emerald-400 text-white"
-                        : "bg-slate-900 border-slate-800 text-slate-300"
+                        ? "bg-emerald-500/20 border-emerald-400 text-slate-900"
+                        : "bg-white shadow-2xs border-[var(--vs-border)] text-slate-700"
                     }`}
                   >
                     <p className="text-xs font-bold">
                       {item.emoji} {item.food}
                     </p>
-                    <p className="text-[11px] text-amber-300 mt-0.5">Adjective: {item.taste}</p>
+                    <p className="text-[11px] text-amber-800 mt-0.5">Adjective: {item.taste}</p>
                   </button>
                 ))}
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
+              <div className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] space-y-1">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-emerald-300">
+                  <span className="text-xs font-bold text-[#006A4E]">
                     {U12_TASTE_ITEMS[u12TasteIdx].emoji} {U12_TASTE_ITEMS[u12TasteIdx].food}
                   </span>
                   <button
@@ -2188,14 +2188,14 @@ export default function Class5English2026VisualStage({
                     <Volume2 className="w-3.5 h-3.5" />
                   </button>
                 </div>
-                <p className="text-xs sm:text-sm font-semibold text-white">
+                <p className="text-xs sm:text-sm font-semibold text-slate-900">
                   {U12_TASTE_ITEMS[u12TasteIdx].sentence}
                 </p>
-                <p className="text-xs text-slate-300">{U12_TASTE_ITEMS[u12TasteIdx].bn}</p>
+                <p className="text-xs text-slate-700">{U12_TASTE_ITEMS[u12TasteIdx].bn}</p>
               </div>
             </div>
           ) : (
-            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="flex flex-wrap gap-1.5">
                 {U12_MODAL_DRILLS.map((_, idx) => (
                   <button
@@ -2209,7 +2209,7 @@ export default function Class5English2026VisualStage({
                     className={`px-2.5 py-1 rounded-lg text-xs font-bold ${
                       u12ModalIdx === idx
                         ? "bg-amber-400 text-slate-950"
-                        : "bg-slate-900 border border-slate-800 text-slate-300"
+                        : "bg-white shadow-2xs border border-[var(--vs-border)] text-slate-700"
                     }`}
                   >
                     বাক্য {toBnDigits(idx + 1)}
@@ -2217,8 +2217,8 @@ export default function Class5English2026VisualStage({
                 ))}
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
-                <p className="text-xs sm:text-sm font-bold text-white">
+              <div className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] space-y-2">
+                <p className="text-xs sm:text-sm font-bold text-slate-900">
                   {U12_MODAL_DRILLS[u12ModalIdx].prompt}
                 </p>
                 <div className="flex gap-2">
@@ -2243,7 +2243,7 @@ export default function Class5English2026VisualStage({
                             ? isCorrect
                               ? "bg-emerald-600 border-emerald-400 text-white"
                               : "bg-rose-600 border-rose-400 text-white"
-                            : "bg-slate-950 border-slate-700 text-slate-200 hover:border-sky-400"
+                            : "bg-[#F8FAFC] border-slate-200 text-slate-800 hover:border-sky-400"
                         }`}
                       >
                         {m}
@@ -2252,7 +2252,7 @@ export default function Class5English2026VisualStage({
                   })}
                 </div>
                 {u12ModalPick && (
-                  <p className="text-xs text-emerald-300">
+                  <p className="text-xs text-[#006A4E]">
                     💡 {U12_MODAL_DRILLS[u12ModalIdx].why}
                   </p>
                 )}
@@ -2282,7 +2282,7 @@ export default function Class5English2026VisualStage({
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${
                   activeU13Tab === t.id
                     ? "bg-teal-600 text-white"
-                    : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                    : "bg-white shadow-2xs text-slate-700 hover:bg-slate-100"
                 }`}
               >
                 {t.label}
@@ -2291,7 +2291,7 @@ export default function Class5English2026VisualStage({
           </div>
 
           {activeU13Tab === "balance" ? (
-            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="flex gap-2">
                 <button
                   type="button"
@@ -2303,7 +2303,7 @@ export default function Class5English2026VisualStage({
                   className={`flex-1 py-2 rounded-xl text-xs font-bold ${
                     !u13HealthyMode
                       ? "bg-rose-600 text-white"
-                      : "bg-slate-900 border border-slate-800 text-slate-300"
+                      : "bg-white shadow-2xs border border-[var(--vs-border)] text-slate-700"
                   }`}
                 >
                   📱 অতিরিক্ত ট্যাবলেট আসক্তি
@@ -2318,20 +2318,20 @@ export default function Class5English2026VisualStage({
                   className={`flex-1 py-2 rounded-xl text-xs font-bold ${
                     u13HealthyMode
                       ? "bg-emerald-600 text-white"
-                      : "bg-slate-900 border border-slate-800 text-slate-300"
+                      : "bg-white shadow-2xs border border-[var(--vs-border)] text-slate-700"
                   }`}
                 >
                   🏸 পারিবারিক আনন্দ ও খেলাধুলা
                 </button>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
-                <p className="text-xs sm:text-sm font-bold text-white">
+              <div className="p-3.5 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] space-y-1.5">
+                <p className="text-xs sm:text-sm font-bold text-slate-900">
                   {u13HealthyMode
                     ? "🌟 Quality Time: Badminton, Football & Weekend Family Stories!"
                     : "⚠️ Screen Addiction: Grumpy mood, rubbing eyes & sleepless nights!"}
                 </p>
-                <p className="text-xs text-emerald-300">
+                <p className="text-xs text-[#006A4E]">
                   {u13HealthyMode
                     ? "নাইমা ও মাসুক মা-বাবার অনুমতি ছাড়া ট্যাবলেট না ধরার প্রতিজ্ঞা করল এবং বন্ধু রানার সাথে মাঠে খেলাধুলায় ফিরে এল।"
                     : "ইতালি থেকে আসা কালো ট্যাবলেটে সারাক্ষণ ইউটিউব ও গেম খেলায় তাদের ঘুম, চোখ ও পড়াশোনার ক্ষতি হচ্ছিল।"}
@@ -2339,7 +2339,7 @@ export default function Class5English2026VisualStage({
               </div>
             </div>
           ) : (
-            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="flex flex-wrap gap-1.5">
                 {U13_WORD_FACTORY.map((item, idx) => (
                   <button
@@ -2353,7 +2353,7 @@ export default function Class5English2026VisualStage({
                     className={`px-2.5 py-1.5 rounded-xl text-xs font-bold ${
                       u13RootIdx === idx
                         ? "bg-violet-500 text-white"
-                        : "bg-slate-900 border border-slate-800 text-slate-300"
+                        : "bg-white shadow-2xs border border-[var(--vs-border)] text-slate-700"
                     }`}
                   >
                     Root: {item.root}
@@ -2361,9 +2361,9 @@ export default function Class5English2026VisualStage({
                 ))}
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
+              <div className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-amber-300">
+                  <span className="text-xs font-bold text-amber-800">
                     মূল শব্দ: &ldquo;{U13_WORD_FACTORY[u13RootIdx].root}&rdquo; (Activity 3.1.1)
                   </span>
                   <button
@@ -2379,7 +2379,7 @@ export default function Class5English2026VisualStage({
                   {U13_WORD_FACTORY[u13RootIdx].built.map((b) => (
                     <span
                       key={b}
-                      className="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800 text-xs font-semibold text-emerald-300"
+                      className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[var(--vs-border)] text-xs font-semibold text-[#006A4E]"
                     >
                       {b}
                     </span>
@@ -2411,7 +2411,7 @@ export default function Class5English2026VisualStage({
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${
                   activeU14Tab === t.id
                     ? "bg-indigo-600 text-white"
-                    : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                    : "bg-white shadow-2xs text-slate-700 hover:bg-slate-100"
                 }`}
               >
                 {t.label}
@@ -2420,7 +2420,7 @@ export default function Class5English2026VisualStage({
           </div>
 
           {activeU14Tab === "lipi" ? (
-            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="grid grid-cols-2 gap-2">
                 {U14_DEVICES.map((dev, idx) => (
                   <button
@@ -2433,8 +2433,8 @@ export default function Class5English2026VisualStage({
                     }}
                     className={`p-2 rounded-xl border text-left transition-all ${
                       u14DeviceIdx === idx
-                        ? "bg-indigo-500/25 border-indigo-400 text-white"
-                        : "bg-slate-900 border-slate-800 text-slate-300"
+                        ? "bg-indigo-500/25 border-indigo-400 text-slate-900"
+                        : "bg-white shadow-2xs border-[var(--vs-border)] text-slate-700"
                     }`}
                   >
                     <p className="text-xs font-bold">
@@ -2444,9 +2444,9 @@ export default function Class5English2026VisualStage({
                 ))}
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
+              <div className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] space-y-1">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-amber-300">
+                  <span className="text-xs font-bold text-amber-800">
                     {U14_DEVICES[u14DeviceIdx].emoji} {U14_DEVICES[u14DeviceIdx].name}
                   </span>
                   <button
@@ -2458,14 +2458,14 @@ export default function Class5English2026VisualStage({
                     <Volume2 className="w-3.5 h-3.5" />
                   </button>
                 </div>
-                <p className="text-xs sm:text-sm font-semibold text-white">
+                <p className="text-xs sm:text-sm font-semibold text-slate-900">
                   {U14_DEVICES[u14DeviceIdx].use}
                 </p>
-                <p className="text-xs text-emerald-300">{U14_DEVICES[u14DeviceIdx].bn}</p>
+                <p className="text-xs text-[#006A4E]">{U14_DEVICES[u14DeviceIdx].bn}</p>
               </div>
             </div>
           ) : (
-            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="flex flex-wrap gap-1.5">
                 {U14_PROFESSIONS.map((pr, idx) => (
                   <button
@@ -2479,7 +2479,7 @@ export default function Class5English2026VisualStage({
                     className={`px-2.5 py-1.5 rounded-xl text-xs font-bold ${
                       u14ProfIdx === idx
                         ? "bg-emerald-500 text-slate-950"
-                        : "bg-slate-900 border border-slate-800 text-slate-300"
+                        : "bg-white shadow-2xs border border-[var(--vs-border)] text-slate-700"
                     }`}
                   >
                     {pr.subj} → {pr.verb}
@@ -2487,9 +2487,9 @@ export default function Class5English2026VisualStage({
                 ))}
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+              <div className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-sky-300">
+                  <span className="text-xs font-bold text-sky-800">
                     Future Profession Structure (Page 77)
                   </span>
                   <button
@@ -2505,14 +2505,14 @@ export default function Class5English2026VisualStage({
                     <Volume2 className="w-3.5 h-3.5" />
                   </button>
                 </div>
-                <p className="text-sm font-bold text-white">
+                <p className="text-sm font-bold text-slate-900">
                   {U14_PROFESSIONS[u14ProfIdx].subj}{" "}
-                  <span className="text-amber-300 underline">
+                  <span className="text-amber-800 underline">
                     {U14_PROFESSIONS[u14ProfIdx].verb}
                   </span>{" "}
                   {U14_PROFESSIONS[u14ProfIdx].role}.
                 </p>
-                <p className="text-xs text-emerald-300">{U14_PROFESSIONS[u14ProfIdx].bn}</p>
+                <p className="text-xs text-[#006A4E]">{U14_PROFESSIONS[u14ProfIdx].bn}</p>
               </div>
             </div>
           )}
@@ -2539,7 +2539,7 @@ export default function Class5English2026VisualStage({
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${
                   activeU15Tab === t.id
                     ? "bg-rose-600 text-white"
-                    : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                    : "bg-white shadow-2xs text-slate-700 hover:bg-slate-100"
                 }`}
               >
                 {t.label}
@@ -2548,7 +2548,7 @@ export default function Class5English2026VisualStage({
           </div>
 
           {activeU15Tab === "witnesses" ? (
-            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="flex flex-wrap gap-1.5">
                 {U15_WITNESSES.map((w, idx) => (
                   <button
@@ -2562,7 +2562,7 @@ export default function Class5English2026VisualStage({
                     className={`px-2.5 py-1.5 rounded-xl text-xs font-bold ${
                       u15WitnessIdx === idx
                         ? "bg-rose-500 text-white"
-                        : "bg-slate-900 border border-slate-800 text-slate-300"
+                        : "bg-white shadow-2xs border border-[var(--vs-border)] text-slate-700"
                     }`}
                   >
                     {w.creature}
@@ -2570,9 +2570,9 @@ export default function Class5English2026VisualStage({
                 ))}
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+              <div className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-amber-300">
+                  <span className="text-xs font-bold text-amber-800">
                     {U15_WITNESSES[u15WitnessIdx].creature} → {U15_WITNESSES[u15WitnessIdx].sight}
                   </span>
                   <button
@@ -2584,14 +2584,14 @@ export default function Class5English2026VisualStage({
                     <Volume2 className="w-3.5 h-3.5" />
                   </button>
                 </div>
-                <p className="text-xs sm:text-sm italic font-semibold text-white">
+                <p className="text-xs sm:text-sm italic font-semibold text-slate-900">
                   &ldquo;{U15_WITNESSES[u15WitnessIdx].stanza}&rdquo;
                 </p>
-                <p className="text-xs text-emerald-300">{U15_WITNESSES[u15WitnessIdx].bn}</p>
+                <p className="text-xs text-[#006A4E]">{U15_WITNESSES[u15WitnessIdx].bn}</p>
               </div>
             </div>
           ) : (
-            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="grid grid-cols-3 gap-2">
                 {U15_RHYMES.map((pair, idx) => (
                   <button
@@ -2604,8 +2604,8 @@ export default function Class5English2026VisualStage({
                     }}
                     className={`p-2 rounded-xl border text-center ${
                       u15RhymeIdx === idx
-                        ? "bg-violet-500/25 border-violet-400 text-white"
-                        : "bg-slate-900 border-slate-800 text-slate-300"
+                        ? "bg-violet-500/25 border-violet-400 text-slate-900"
+                        : "bg-white shadow-2xs border-[var(--vs-border)] text-slate-700"
                     }`}
                   >
                     <p className="text-xs font-bold">
@@ -2615,12 +2615,12 @@ export default function Class5English2026VisualStage({
                 ))}
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-between">
+              <div className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-bold text-white">
+                  <p className="text-sm font-bold text-slate-900">
                     {U15_RHYMES[u15RhymeIdx].w1} ↔ {U15_RHYMES[u15RhymeIdx].w2}
                   </p>
-                  <p className="text-xs text-emerald-300">{U15_RHYMES[u15RhymeIdx].bn}</p>
+                  <p className="text-xs text-[#006A4E]">{U15_RHYMES[u15RhymeIdx].bn}</p>
                 </div>
                 <button
                   type="button"
@@ -2660,7 +2660,7 @@ export default function Class5English2026VisualStage({
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${
                   activeU16Tab === t.id
                     ? "bg-emerald-600 text-white"
-                    : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                    : "bg-white shadow-2xs text-slate-700 hover:bg-slate-100"
                 }`}
               >
                 {t.label}
@@ -2669,7 +2669,7 @@ export default function Class5English2026VisualStage({
           </div>
 
           {activeU16Tab === "tree" ? (
-            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="flex flex-wrap gap-1.5">
                 {U16_TREE_STAGES.map((st, idx) => (
                   <button
@@ -2683,7 +2683,7 @@ export default function Class5English2026VisualStage({
                     className={`px-2.5 py-1.5 rounded-xl text-xs font-bold ${
                       u16StageIdx === idx
                         ? "bg-emerald-500 text-slate-950"
-                        : "bg-slate-900 border border-slate-800 text-slate-300"
+                        : "bg-white shadow-2xs border border-[var(--vs-border)] text-slate-700"
                     }`}
                   >
                     {st.emoji} {st.stage}
@@ -2691,9 +2691,9 @@ export default function Class5English2026VisualStage({
                 ))}
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+              <div className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-amber-300">
+                  <span className="text-xs font-bold text-amber-800">
                     {U16_TREE_STAGES[u16StageIdx].feeling}
                   </span>
                   <button
@@ -2705,14 +2705,14 @@ export default function Class5English2026VisualStage({
                     <Volume2 className="w-3.5 h-3.5" />
                   </button>
                 </div>
-                <p className="text-xs sm:text-sm font-semibold text-white">
+                <p className="text-xs sm:text-sm font-semibold text-slate-900">
                   &ldquo;{U16_TREE_STAGES[u16StageIdx].quote}&rdquo;
                 </p>
-                <p className="text-xs text-emerald-300">{U16_TREE_STAGES[u16StageIdx].bn}</p>
+                <p className="text-xs text-[#006A4E]">{U16_TREE_STAGES[u16StageIdx].bn}</p>
               </div>
             </div>
           ) : (
-            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="flex flex-wrap gap-1.5">
                 {U16_WH_ITEMS.map((item, idx) => (
                   <button
@@ -2726,7 +2726,7 @@ export default function Class5English2026VisualStage({
                     className={`px-2.5 py-1.5 rounded-xl text-xs font-bold ${
                       u16WhIdx === idx
                         ? "bg-sky-500 text-slate-950"
-                        : "bg-slate-900 border border-slate-800 text-slate-300"
+                        : "bg-white shadow-2xs border border-[var(--vs-border)] text-slate-700"
                     }`}
                   >
                     {item.wh}?
@@ -2734,9 +2734,9 @@ export default function Class5English2026VisualStage({
                 ))}
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
+              <div className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] space-y-1">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-sky-300">
+                  <span className="text-xs font-bold text-sky-800">
                     {U16_WH_ITEMS[u16WhIdx].wh} → asks about {U16_WH_ITEMS[u16WhIdx].use}
                   </span>
                   <button
@@ -2748,10 +2748,10 @@ export default function Class5English2026VisualStage({
                     <Volume2 className="w-3.5 h-3.5" />
                   </button>
                 </div>
-                <p className="text-xs sm:text-sm font-bold text-white">
+                <p className="text-xs sm:text-sm font-bold text-slate-900">
                   Q: {U16_WH_ITEMS[u16WhIdx].q}
                 </p>
-                <p className="text-xs text-emerald-300">A: {U16_WH_ITEMS[u16WhIdx].ans}</p>
+                <p className="text-xs text-[#006A4E]">A: {U16_WH_ITEMS[u16WhIdx].ans}</p>
               </div>
             </div>
           )}
@@ -2778,7 +2778,7 @@ export default function Class5English2026VisualStage({
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${
                   activeU17Tab === t.id
                     ? "bg-teal-600 text-white"
-                    : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                    : "bg-white shadow-2xs text-slate-700 hover:bg-slate-100"
                 }`}
               >
                 {t.label}
@@ -2787,7 +2787,7 @@ export default function Class5English2026VisualStage({
           </div>
 
           {activeU17Tab === "air" ? (
-            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="flex gap-2">
                 <button
                   type="button"
@@ -2799,7 +2799,7 @@ export default function Class5English2026VisualStage({
                   className={`flex-1 py-2 rounded-xl text-xs font-bold ${
                     !u17GreenMode
                       ? "bg-rose-600 text-white"
-                      : "bg-slate-900 border border-slate-800 text-slate-300"
+                      : "bg-white shadow-2xs border border-[var(--vs-border)] text-slate-700"
                   }`}
                 >
                   🏭 জীবাশ্ম জ্বালানি ও ধোঁয়া
@@ -2814,20 +2814,20 @@ export default function Class5English2026VisualStage({
                   className={`flex-1 py-2 rounded-xl text-xs font-bold ${
                     u17GreenMode
                       ? "bg-emerald-600 text-white"
-                      : "bg-slate-900 border border-slate-800 text-slate-300"
+                      : "bg-white shadow-2xs border border-[var(--vs-border)] text-slate-700"
                   }`}
                 >
                   🌱 বৃক্ষরোপণ ও সাইকেল চলাচল
                 </button>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
-                <p className="text-xs sm:text-sm font-bold text-white">
+              <div className="p-3.5 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] space-y-1.5">
+                <p className="text-xs sm:text-sm font-bold text-slate-900">
                   {u17GreenMode
                     ? "🌳 Clean Air Action: Trees absorb harmful gases & filter pollutants!"
                     : "⚠️ Fossil Fuels (Coal, Oil, Gas): Causes Asthma, Global Warming & Ozone Harm!"}
                 </p>
-                <p className="text-xs text-emerald-300">
+                <p className="text-xs text-[#006A4E]">
                   {u17GreenMode
                     ? "বেশি করে গাছ লাগানো এবং অল্প দূরত্বে হেঁটে বা সাইকেলে যাতায়াত করলে জীবাশ্ম জ্বালানি পোড়ানো কমে ও বাতাস নির্মল থাকে।"
                     : "কলকারখানা ও গাড়ির ধোঁয়ায় হাঁপানি (asthma), ব্রঙ্কাইটিস ও পৃথিবীর তাপমাত্রা বৃদ্ধি (global warming) ঘটে।"}
@@ -2835,7 +2835,7 @@ export default function Class5English2026VisualStage({
               </div>
             </div>
           ) : (
-            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="flex flex-wrap gap-1.5">
                 {U17_PARAGRAPH_PARTS.map((pt, idx) => (
                   <button
@@ -2849,7 +2849,7 @@ export default function Class5English2026VisualStage({
                     className={`px-2.5 py-1 rounded-lg text-[11px] font-bold ${
                       u17ParaIdx === idx
                         ? "bg-amber-400 text-slate-950"
-                        : "bg-slate-900 border border-slate-800 text-slate-300"
+                        : "bg-white shadow-2xs border border-[var(--vs-border)] text-slate-700"
                     }`}
                   >
                     {pt.label}
@@ -2857,14 +2857,14 @@ export default function Class5English2026VisualStage({
                 ))}
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
-                <p className="text-xs font-bold text-amber-300">
+              <div className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] space-y-1.5">
+                <p className="text-xs font-bold text-amber-800">
                   My Favourite Sport • {U17_PARAGRAPH_PARTS[u17ParaIdx].label}
                 </p>
-                <p className="text-xs sm:text-sm font-semibold text-white">
+                <p className="text-xs sm:text-sm font-semibold text-slate-900">
                   &ldquo;{U17_PARAGRAPH_PARTS[u17ParaIdx].text}&rdquo;
                 </p>
-                <p className="text-xs text-emerald-300">{U17_PARAGRAPH_PARTS[u17ParaIdx].bn}</p>
+                <p className="text-xs text-[#006A4E]">{U17_PARAGRAPH_PARTS[u17ParaIdx].bn}</p>
               </div>
             </div>
           )}
@@ -2891,7 +2891,7 @@ export default function Class5English2026VisualStage({
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${
                   activeU18Tab === t.id
                     ? "bg-rose-600 text-white"
-                    : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                    : "bg-white shadow-2xs text-slate-700 hover:bg-slate-100"
                 }`}
               >
                 {t.label}
@@ -2900,7 +2900,7 @@ export default function Class5English2026VisualStage({
           </div>
 
           {activeU18Tab === "kantha" ? (
-            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="grid grid-cols-3 gap-2">
                 {[
                   { title: "🪡 Old Sarees", line: "Grandmother began by gathering colourful pieces of old sarees.", bn: "পুরোনো রঙিন শাড়ির টুকরো জড়ো করে বুননের শুরু।" },
@@ -2917,8 +2917,8 @@ export default function Class5English2026VisualStage({
                     }}
                     className={`p-2 rounded-xl border text-left ${
                       u18MotifIdx === idx
-                        ? "bg-rose-500/25 border-rose-400 text-white"
-                        : "bg-slate-900 border-slate-800 text-slate-300"
+                        ? "bg-rose-500/25 border-rose-400 text-slate-900"
+                        : "bg-white shadow-2xs border-[var(--vs-border)] text-slate-700"
                     }`}
                   >
                     <p className="text-xs font-bold">{m.title}</p>
@@ -2926,15 +2926,15 @@ export default function Class5English2026VisualStage({
                 ))}
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
-                <p className="text-xs sm:text-sm font-semibold text-white">
+              <div className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] space-y-1">
+                <p className="text-xs sm:text-sm font-semibold text-slate-900">
                   {[
                     "Grandmother began by gathering colourful pieces of old sarees.",
                     "She stitched a beautiful pattern of flowers and birds over many days and nights.",
                     "Sent to Adiba in New York as a symbol of love and Bangladeshi tradition.",
                   ][u18MotifIdx]}
                 </p>
-                <p className="text-xs text-emerald-300">
+                <p className="text-xs text-[#006A4E]">
                   {[
                     "পুরোনো রঙিন শাড়ির টুকরো জড়ো করে বুননের শুরু।",
                     "অনেক দিন-রাত ধরে ফুল ও পাখির নকশা সেলাই।",
@@ -2944,7 +2944,7 @@ export default function Class5English2026VisualStage({
               </div>
             </div>
           ) : (
-            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="grid grid-cols-4 gap-1.5">
                 {U18_PAST_VERBS.map((v, idx) => (
                   <button
@@ -2957,8 +2957,8 @@ export default function Class5English2026VisualStage({
                     }}
                     className={`p-2 rounded-xl border text-center ${
                       u18VerbIdx === idx
-                        ? "bg-indigo-500/30 border-indigo-400 text-white"
-                        : "bg-slate-900 border-slate-800 text-slate-300"
+                        ? "bg-indigo-500/30 border-indigo-400 text-slate-900"
+                        : "bg-white shadow-2xs border-[var(--vs-border)] text-slate-700"
                     }`}
                   >
                     <p className="text-xs font-bold">{v.present}</p>
@@ -2966,16 +2966,16 @@ export default function Class5English2026VisualStage({
                 ))}
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-between">
+              <div className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] flex items-center justify-between">
                 <div>
-                  <span className="text-[11px] font-bold text-amber-300">
+                  <span className="text-[11px] font-bold text-amber-800">
                     {U18_PAST_VERBS[u18VerbIdx].kind} • Page 99
                   </span>
-                  <p className="text-sm font-bold text-white">
+                  <p className="text-sm font-bold text-slate-900">
                     {U18_PAST_VERBS[u18VerbIdx].present} →{" "}
-                    <span className="text-emerald-300">{U18_PAST_VERBS[u18VerbIdx].past}</span>
+                    <span className="text-[#006A4E]">{U18_PAST_VERBS[u18VerbIdx].past}</span>
                   </p>
-                  <p className="text-xs text-slate-300">{U18_PAST_VERBS[u18VerbIdx].bn}</p>
+                  <p className="text-xs text-slate-700">{U18_PAST_VERBS[u18VerbIdx].bn}</p>
                 </div>
                 <button
                   type="button"
@@ -3015,7 +3015,7 @@ export default function Class5English2026VisualStage({
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${
                   activeU19Tab === t.id
                     ? "bg-amber-500 text-slate-950"
-                    : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                    : "bg-white shadow-2xs text-slate-700 hover:bg-slate-100"
                 }`}
               >
                 {t.label}
@@ -3024,7 +3024,7 @@ export default function Class5English2026VisualStage({
           </div>
 
           {activeU19Tab === "contest" ? (
-            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="flex gap-2">
                 <button
                   type="button"
@@ -3036,7 +3036,7 @@ export default function Class5English2026VisualStage({
                   className={`flex-1 py-2 rounded-xl text-xs font-bold ${
                     !u19WinnerSun
                       ? "bg-sky-600 text-white"
-                      : "bg-slate-900 border border-slate-800 text-slate-300"
+                      : "bg-white shadow-2xs border border-[var(--vs-border)] text-slate-700"
                   }`}
                 >
                   💨 প্রচণ্ড ঝড়ো বাতাস
@@ -3051,20 +3051,20 @@ export default function Class5English2026VisualStage({
                   className={`flex-1 py-2 rounded-xl text-xs font-bold ${
                     u19WinnerSun
                       ? "bg-amber-500 text-slate-950"
-                      : "bg-slate-900 border border-slate-800 text-slate-300"
+                      : "bg-white shadow-2xs border border-[var(--vs-border)] text-slate-700"
                   }`}
                 >
                   ☀️ সূর্যের উষ্ণ রোদ (বিজয়ী!)
                 </button>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
-                <p className="text-xs sm:text-sm font-bold text-white">
+              <div className="p-3.5 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] space-y-1">
+                <p className="text-xs sm:text-sm font-bold text-slate-900">
                   {u19WinnerSun
                     ? "☀️ Sun Wins! The man began to sweat, removed his jacket & rested under the tallest tree."
                     : "🥶 Cold Storm Fails! The man shivered and zipped his winter jacket higher."}
                 </p>
-                <p className="text-xs text-emerald-300">
+                <p className="text-xs text-[#006A4E]">
                   {u19WinnerSun
                     ? "কোমল উষ্ণতায় মানুষটি স্বেচ্ছায় জ্যাকেট খুলে ফেলল—জোরজবরদস্তির চেয়ে সদয় আচরণ বেশি শক্তিশালী!"
                     : "বাতাস যত জোরে ঝড় তুলল, মানুষটি তত শক্ত করে জ্যাকেট আঁকড়ে ধরল।"}
@@ -3072,7 +3072,7 @@ export default function Class5English2026VisualStage({
               </div>
             </div>
           ) : (
-            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="flex flex-wrap gap-1.5">
                 {U19_DEGREE_LADDER.map((d, idx) => (
                   <button
@@ -3086,7 +3086,7 @@ export default function Class5English2026VisualStage({
                     className={`px-2.5 py-1 rounded-lg text-xs font-bold ${
                       u19DegIdx === idx
                         ? "bg-amber-400 text-slate-950"
-                        : "bg-slate-900 border border-slate-800 text-slate-300"
+                        : "bg-white shadow-2xs border border-[var(--vs-border)] text-slate-700"
                     }`}
                   >
                     {d.pos}
@@ -3094,9 +3094,9 @@ export default function Class5English2026VisualStage({
                 ))}
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+              <div className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-sky-300">
+                  <span className="text-xs font-bold text-sky-800">
                     Rule: {U19_DEGREE_LADDER[u19DegIdx].rule}
                   </span>
                   <button
@@ -3113,13 +3113,13 @@ export default function Class5English2026VisualStage({
                   </button>
                 </div>
                 <div className="grid grid-cols-3 gap-2 text-center text-xs font-bold">
-                  <div className="p-2 rounded-lg bg-slate-950 border border-slate-800 text-slate-200">
+                  <div className="p-2 rounded-lg bg-[#F8FAFC] border border-[var(--vs-border)] text-slate-800">
                     {U19_DEGREE_LADDER[u19DegIdx].pos}
                   </div>
-                  <div className="p-2 rounded-lg bg-slate-950 border border-sky-500/40 text-sky-300">
+                  <div className="p-2 rounded-lg bg-[#F8FAFC] border border-sky-500/40 text-sky-800">
                     {U19_DEGREE_LADDER[u19DegIdx].comp}
                   </div>
-                  <div className="p-2 rounded-lg bg-slate-950 border border-amber-400/50 text-amber-300">
+                  <div className="p-2 rounded-lg bg-[#F8FAFC] border border-amber-400/50 text-amber-800">
                     {U19_DEGREE_LADDER[u19DegIdx].sup}
                   </div>
                 </div>
@@ -3149,7 +3149,7 @@ export default function Class5English2026VisualStage({
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${
                   activeU20Tab === t.id
                     ? "bg-emerald-600 text-white"
-                    : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                    : "bg-white shadow-2xs text-slate-700 hover:bg-slate-100"
                 }`}
               >
                 {t.label}
@@ -3158,13 +3158,13 @@ export default function Class5English2026VisualStage({
           </div>
 
           {activeU20Tab === "crow" ? (
-            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="flex items-center justify-between gap-3">
                 <div className="space-y-1">
-                  <p className="text-xs font-bold text-sky-300">
+                  <p className="text-xs font-bold text-sky-800">
                     🏺 কলসিতে ফেলা নুড়িপাথর (Pebbles): {toBnDigits(pebbleCount)}/৫
                   </p>
-                  <p className="text-xs text-slate-200">
+                  <p className="text-xs text-slate-800">
                     {pebbleCount >= 5
                       ? "💧 The water rose to the brim! The crow drank happily!"
                       : "🪨 ঠোঁট দিয়ে কলসিতে আরও নুড়িপাথর ফেলো যেন পানি ওপরে ওঠে!"}
@@ -3184,7 +3184,7 @@ export default function Class5English2026VisualStage({
                     }}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold ${
                       pebbleCount >= 5
-                        ? "bg-emerald-700/50 text-emerald-200 cursor-default"
+                        ? "bg-emerald-700/50 text-emerald-900 cursor-default"
                         : "bg-sky-600 hover:bg-sky-500 text-white"
                     }`}
                   >
@@ -3193,7 +3193,7 @@ export default function Class5English2026VisualStage({
                   <button
                     type="button"
                     onClick={() => setPebbleCount(0)}
-                    className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300"
+                    className="p-1.5 rounded-lg bg-white shadow-2xs hover:bg-slate-100 text-slate-700"
                     title="রিসেট"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
@@ -3201,7 +3201,7 @@ export default function Class5English2026VisualStage({
                 </div>
               </div>
 
-              <div className="w-full h-7 rounded-full bg-slate-900 border border-slate-700 overflow-hidden p-1">
+              <div className="w-full h-7 rounded-full bg-white shadow-2xs border border-slate-200 overflow-hidden p-1">
                 <div
                   className="h-full rounded-full bg-gradient-to-r from-sky-500 to-cyan-400 transition-all duration-300"
                   style={{ width: `${20 + pebbleCount * 16}%` }}
@@ -3209,14 +3209,14 @@ export default function Class5English2026VisualStage({
               </div>
 
               <div className="grid grid-cols-4 gap-1.5 text-[11px] text-center font-bold">
-                <span className="p-1.5 rounded-lg bg-slate-900 border border-slate-800 text-amber-300">1. Title</span>
-                <span className="p-1.5 rounded-lg bg-slate-900 border border-slate-800 text-sky-300">2. Beginning</span>
-                <span className="p-1.5 rounded-lg bg-slate-900 border border-slate-800 text-violet-300">3. Middle</span>
-                <span className="p-1.5 rounded-lg bg-slate-900 border border-slate-800 text-emerald-300">4. End</span>
+                <span className="p-1.5 rounded-lg bg-white shadow-2xs border border-[var(--vs-border)] text-amber-800">1. Title</span>
+                <span className="p-1.5 rounded-lg bg-white shadow-2xs border border-[var(--vs-border)] text-sky-800">2. Beginning</span>
+                <span className="p-1.5 rounded-lg bg-white shadow-2xs border border-[var(--vs-border)] text-violet-700">3. Middle</span>
+                <span className="p-1.5 rounded-lg bg-white shadow-2xs border border-[var(--vs-border)] text-[#006A4E]">4. End</span>
               </div>
             </div>
           ) : (
-            <div className="flex-1 flex flex-col justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5">
+            <div className="flex-1 flex flex-col justify-between gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
               <div className="grid grid-cols-3 gap-1.5">
                 {U20_FAWN_STORYBOARD.map((panel, idx) => (
                   <button
@@ -3229,8 +3229,8 @@ export default function Class5English2026VisualStage({
                     }}
                     className={`p-2 rounded-xl border text-left ${
                       fawnStepIdx === idx
-                        ? "bg-emerald-500/25 border-emerald-400 text-white"
-                        : "bg-slate-900 border-slate-800 text-slate-300"
+                        ? "bg-emerald-500/25 border-emerald-400 text-slate-900"
+                        : "bg-white shadow-2xs border-[var(--vs-border)] text-slate-700"
                     }`}
                   >
                     <p className="text-[11px] font-bold truncate">{panel.badge}</p>
@@ -3238,9 +3238,9 @@ export default function Class5English2026VisualStage({
                 ))}
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
+              <div className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] space-y-1">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-amber-300">
+                  <span className="text-xs font-bold text-amber-800">
                     {U20_FAWN_STORYBOARD[fawnStepIdx].part} • Picture ({U20_FAWN_STORYBOARD[fawnStepIdx].code})
                   </span>
                   <button
@@ -3252,10 +3252,10 @@ export default function Class5English2026VisualStage({
                     <Volume2 className="w-3.5 h-3.5" />
                   </button>
                 </div>
-                <p className="text-xs sm:text-sm font-semibold text-white">
+                <p className="text-xs sm:text-sm font-semibold text-slate-900">
                   {U20_FAWN_STORYBOARD[fawnStepIdx].line}
                 </p>
-                <p className="text-xs text-emerald-300">{U20_FAWN_STORYBOARD[fawnStepIdx].bn}</p>
+                <p className="text-xs text-[#006A4E]">{U20_FAWN_STORYBOARD[fawnStepIdx].bn}</p>
               </div>
             </div>
           )}

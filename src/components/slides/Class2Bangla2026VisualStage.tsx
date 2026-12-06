@@ -205,9 +205,9 @@ export default function Class2Bangla2026VisualStage({
   ];
 
   return (
-    <div className="w-full h-full bg-[#141415] border border-white/[0.08] rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4 text-[#ededed] select-none overflow-y-auto">
+    <div className="w-full h-full vs-storybook-canvas border rounded-3xl p-4 sm:p-5 flex flex-col justify-between gap-4 text-slate-900 select-none overflow-y-auto">
       {/* Top Studio Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.06] pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--vs-border)] pb-3">
         <div className="min-w-0">
           <div className="flex items-center gap-2 text-xs text-[#10b981] font-medium">
             <BookOpen className="w-4 h-4 shrink-0" strokeWidth={1.5} />
@@ -215,7 +215,7 @@ export default function Class2Bangla2026VisualStage({
               {deck.grade} • {deck.subject} ({deck.unit})
             </span>
           </div>
-          <h3 className="text-sm sm:text-base font-semibold text-[#ededed] mt-0.5 truncate">
+          <h3 className="text-sm sm:text-base font-semibold text-slate-900 mt-0.5 truncate">
             {currentSlide.title}
           </h3>
         </div>
@@ -229,7 +229,7 @@ export default function Class2Bangla2026VisualStage({
                 currentSlide.content.englishText?.[0] || currentSlide.title
               );
             }}
-            className="h-8 px-3 rounded-lg bg-[#1b1b1d] hover:bg-[#242428] border border-white/[0.08] text-xs font-medium text-[#6ee7b7] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="h-8 px-3 rounded-lg bg-white/95 shadow-2xs hover:bg-[var(--vs-tint)] border border-[var(--vs-border)] text-xs font-medium text-[#6ee7b7] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <Volume2 className="w-3.5 h-3.5" strokeWidth={1.5} />
             <span>পাঠ শুনুন</span>
@@ -258,8 +258,8 @@ export default function Class2Bangla2026VisualStage({
               }}
               className={`h-8 px-3 rounded-lg text-xs font-medium border inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
                 active
-                  ? "bg-[#242428] border-[#10b981]/60 text-[#6ee7b7]"
-                  : "bg-[#1b1b1d] border-white/[0.06] text-[#a1a1a6] hover:bg-[#222225] hover:text-[#ededed]"
+                  ? "bg-[var(--vs-tint)] border-[#10b981]/60 text-[#6ee7b7]"
+                  : "bg-white/95 shadow-2xs border-[var(--vs-border)] text-slate-600 hover:bg-slate-100 hover:text-slate-900"
               }`}
             >
               <Icon className="w-3.5 h-3.5" strokeWidth={1.5} />
@@ -274,7 +274,7 @@ export default function Class2Bangla2026VisualStage({
         <div className="flex-1 flex flex-col gap-3">
           {/* Poem Lessons */}
           {poemData ? (
-            <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-4 space-y-3">
+            <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-4 space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-medium text-[#6ee7b7]">
                   আবৃত্তি বোর্ড — {poemData.poet}
@@ -285,21 +285,21 @@ export default function Class2Bangla2026VisualStage({
                     playChime("click");
                     handleSpeak(poemData.lines.join(" "));
                   }}
-                  className="h-7 px-2.5 rounded-md bg-[#242428] border border-white/[0.08] text-xs text-[#ededed] hover:border-[#10b981]/60 transition-colors cursor-pointer"
+                  className="h-7 px-2.5 rounded-md bg-[var(--vs-tint)] border border-[var(--vs-border)] text-xs text-slate-900 hover:border-[#10b981]/60 transition-colors cursor-pointer"
                 >
                   পুরো কবিতা শুনুন
                 </button>
               </div>
-              <div className="space-y-1.5 bg-[#141415] border border-white/[0.06] rounded-lg p-3">
+              <div className="space-y-1.5 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg p-3">
                 {poemData.lines.map((line, i) => (
-                  <p key={i} className="text-sm leading-relaxed text-[#ededed]">
+                  <p key={i} className="text-sm leading-relaxed text-slate-900">
                     {line}
                   </p>
                 ))}
               </div>
             </div>
           ) : deckId.includes("l3-amar-bari") ? (
-            <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-4 space-y-3">
+            <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-4 space-y-3">
               <div className="text-xs font-medium text-[#6ee7b7]">
                 কর্তা অনুযায়ী ক্রিয়াপদ অনুশীলন (পাঠ ৩)
               </div>
@@ -315,20 +315,20 @@ export default function Class2Bangla2026VisualStage({
                     }}
                     className={`h-8 px-3 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
                       selectedVerbIdx === idx
-                        ? "bg-[#242428] border-[#10b981]/60 text-[#6ee7b7]"
-                        : "bg-[#141415] border-white/[0.06] text-[#a1a1a6]"
+                        ? "bg-[var(--vs-tint)] border-[#10b981]/60 text-[#6ee7b7]"
+                        : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-600"
                     }`}
                   >
                     {pair.pronoun} → {pair.verb}
                   </button>
                 ))}
               </div>
-              <div className="bg-[#141415] border border-white/[0.06] rounded-lg p-3 text-sm text-[#ededed]">
+              <div className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg p-3 text-sm text-slate-900">
                 {verbPairs[selectedVerbIdx].sentence}
               </div>
             </div>
           ) : deckId.includes("l4-dalimkumar") ? (
-            <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-4 space-y-3">
+            <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-4 space-y-3">
               <div className="text-xs font-medium text-[#6ee7b7]">
                 ডালিমকুমার ও কঙ্কাবতী — ৩ ধাপে গল্প (পাঠ ৪)
               </div>
@@ -343,20 +343,20 @@ export default function Class2Bangla2026VisualStage({
                     }}
                     className={`h-8 px-3 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
                       dalimStep === idx
-                        ? "bg-[#242428] border-[#10b981]/60 text-[#6ee7b7]"
-                        : "bg-[#141415] border-white/[0.06] text-[#a1a1a6]"
+                        ? "bg-[var(--vs-tint)] border-[#10b981]/60 text-[#6ee7b7]"
+                        : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-600"
                     }`}
                   >
                     {toBnDigits(idx + 1)}. {st.title}
                   </button>
                 ))}
               </div>
-              <div className="bg-[#141415] border border-white/[0.06] rounded-lg p-3 text-sm leading-relaxed text-[#ededed]">
+              <div className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg p-3 text-sm leading-relaxed text-slate-900">
                 {dalimStages[dalimStep].text}
               </div>
             </div>
           ) : deckId.includes("l9-dekhe-bujhe") ? (
-            <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-4 space-y-3">
+            <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-4 space-y-3">
               <div className="flex items-center gap-2 text-xs font-medium text-[#6ee7b7]">
                 <ShieldCheck className="w-4 h-4" strokeWidth={1.5} />
                 <span>৫টি ভালো অভ্যাস ও সড়ক নিরাপত্তা চিহ্ন (পাঠ ৯)</span>
@@ -373,20 +373,20 @@ export default function Class2Bangla2026VisualStage({
                     }}
                     className={`h-8 px-2.5 rounded-lg text-xs border transition-colors cursor-pointer ${
                       selectedSignIdx === idx
-                        ? "bg-[#242428] border-[#10b981]/60 text-[#6ee7b7]"
-                        : "bg-[#141415] border-white/[0.06] text-[#a1a1a6]"
+                        ? "bg-[var(--vs-tint)] border-[#10b981]/60 text-[#6ee7b7]"
+                        : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-600"
                     }`}
                   >
                     {toBnDigits(idx + 1)}. {item.title}
                   </button>
                 ))}
               </div>
-              <div className="bg-[#141415] border border-white/[0.06] rounded-lg p-3 text-sm text-[#ededed]">
+              <div className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg p-3 text-sm text-slate-900">
                 {activeSign.detail}
               </div>
             </div>
           ) : deckId.includes("l21-chhoy-ritu") ? (
-            <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-4 space-y-3">
+            <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-4 space-y-3">
               <div className="flex items-center gap-2 text-xs font-medium text-[#6ee7b7]">
                 <Calendar className="w-4 h-4" strokeWidth={1.5} />
                 <span>বাংলাদেশের ৬ ঋতু ও ১২ বাংলা মাস চক্র (পাঠ ২১)</span>
@@ -403,23 +403,23 @@ export default function Class2Bangla2026VisualStage({
                     }}
                     className={`py-2 px-2 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
                       selectedSeasonIdx === idx
-                        ? "bg-[#242428] border-[#10b981]/60 text-[#6ee7b7]"
-                        : "bg-[#141415] border-white/[0.06] text-[#a1a1a6]"
+                        ? "bg-[var(--vs-tint)] border-[#10b981]/60 text-[#6ee7b7]"
+                        : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-600"
                     }`}
                   >
                     {s.name}
                   </button>
                 ))}
               </div>
-              <div className="bg-[#141415] border border-white/[0.06] rounded-lg p-3 space-y-1">
+              <div className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg p-3 space-y-1">
                 <div className="text-xs font-semibold text-[#6ee7b7]">
                   {activeSeason.name} কাল • মাস: {activeSeason.months}
                 </div>
-                <p className="text-sm text-[#ededed]">{activeSeason.notes}</p>
+                <p className="text-sm text-slate-900">{activeSeason.notes}</p>
               </div>
             </div>
           ) : deckId.includes("l27-dukhu-miyar") ? (
-            <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-4 space-y-3">
+            <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-4 space-y-3">
               <div className="text-xs font-medium text-[#6ee7b7]">
                 জাতীয় কবি কাজী নজরুল ইসলাম (দুখু মিয়া) — জীবনপঞ্জি (পাঠ ২৭)
               </div>
@@ -435,20 +435,20 @@ export default function Class2Bangla2026VisualStage({
                     }}
                     className={`h-8 px-2.5 rounded-lg text-xs border transition-colors cursor-pointer tabular-nums ${
                       selectedTimelineIdx === idx
-                        ? "bg-[#242428] border-[#10b981]/60 text-[#6ee7b7]"
-                        : "bg-[#141415] border-white/[0.06] text-[#a1a1a6]"
+                        ? "bg-[var(--vs-tint)] border-[#10b981]/60 text-[#6ee7b7]"
+                        : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-600"
                     }`}
                   >
                     {node.year}
                   </button>
                 ))}
               </div>
-              <div className="bg-[#141415] border border-white/[0.06] rounded-lg p-3 text-sm text-[#ededed]">
+              <div className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg p-3 text-sm text-slate-900">
                 {KAJ_TIMELINE_L27[selectedTimelineIdx].desc}
               </div>
             </div>
           ) : deckId.includes("l29-bakyo-niye-khela") ? (
-            <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-4 space-y-3">
+            <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-4 space-y-3">
               <div className="text-xs font-medium text-[#6ee7b7]">
                 শব্দ-শিকল ও বাক্য খেলা (পাঠ ২৯)
               </div>
@@ -464,23 +464,23 @@ export default function Class2Bangla2026VisualStage({
                     }}
                     className={`h-8 px-2.5 rounded-lg text-xs border transition-colors cursor-pointer ${
                       chainStep === idx
-                        ? "bg-[#242428] border-[#10b981]/60 text-[#6ee7b7]"
-                        : "bg-[#141415] border-white/[0.06] text-[#a1a1a6]"
+                        ? "bg-[var(--vs-tint)] border-[#10b981]/60 text-[#6ee7b7]"
+                        : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-600"
                     }`}
                   >
                     {item.speaker}: {item.word}
                   </button>
                 ))}
               </div>
-              <div className="bg-[#141415] border border-white/[0.06] rounded-lg p-3 text-sm text-[#ededed]">
+              <div className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg p-3 text-sm text-slate-900">
                 {wordChainItems[chainStep].line}
               </div>
             </div>
           ) : null}
 
           {/* Always Show Current Slide's Verified Text Cards */}
-          <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-4 space-y-2.5">
-            <div className="flex items-center justify-between text-xs text-[#a1a1a6]">
+          <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-4 space-y-2.5">
+            <div className="flex items-center justify-between text-xs text-slate-600">
               <span>স্লাইড সারসংক্ষেপ ({toBnDigits(currentSlide.id)} / {toBnDigits(deck.totalSlides)})</span>
               <span className="text-[#6ee7b7]">{currentSlide.phase}</span>
             </div>
@@ -488,7 +488,7 @@ export default function Class2Bangla2026VisualStage({
               {(currentSlide.content.englishText ?? []).map((line, i) => (
                 <div
                   key={i}
-                  className="bg-[#141415] border border-white/[0.06] rounded-lg px-3 py-2 text-xs sm:text-sm text-[#ededed] leading-relaxed flex items-start gap-2"
+                  className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg px-3 py-2 text-xs sm:text-sm text-slate-900 leading-relaxed flex items-start gap-2"
                 >
                   <CheckCircle2
                     className="w-4 h-4 text-[#10b981] shrink-0 mt-0.5"
@@ -499,7 +499,7 @@ export default function Class2Bangla2026VisualStage({
               ))}
             </div>
             {currentSlide.content.banglaExplanation && (
-              <p className="text-xs text-[#a1a1a6] leading-relaxed pt-1 border-t border-white/[0.06]">
+              <p className="text-xs text-slate-600 leading-relaxed pt-1 border-t border-[var(--vs-border)]">
                 {currentSlide.content.banglaExplanation}
               </p>
             )}
@@ -528,8 +528,8 @@ export default function Class2Bangla2026VisualStage({
                 }}
                 className={`h-8 px-2.5 rounded-lg text-xs border transition-colors cursor-pointer ${
                   phonicsSub === sub.id
-                    ? "bg-[#242428] border-[#10b981]/60 text-[#6ee7b7]"
-                    : "bg-[#1b1b1d] border-white/[0.06] text-[#a1a1a6]"
+                    ? "bg-[var(--vs-tint)] border-[#10b981]/60 text-[#6ee7b7]"
+                    : "bg-white/95 shadow-2xs border-[var(--vs-border)] text-slate-600"
                 }`}
               >
                 {sub.label}
@@ -538,7 +538,7 @@ export default function Class2Bangla2026VisualStage({
           </div>
 
           {phonicsSub === "kar" && (
-            <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-4 space-y-3">
+            <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-4 space-y-3">
               <div className="grid grid-cols-5 sm:grid-cols-10 gap-1.5">
                 {KARCHIHNO_C2.map((k, idx) => (
                   <button
@@ -551,24 +551,24 @@ export default function Class2Bangla2026VisualStage({
                     }}
                     className={`h-10 rounded-lg text-sm font-semibold border transition-colors cursor-pointer ${
                       selectedKarIdx === idx
-                        ? "bg-[#242428] border-[#10b981]/70 text-[#6ee7b7]"
-                        : "bg-[#141415] border-white/[0.06] text-[#ededed]"
+                        ? "bg-[var(--vs-tint)] border-[#10b981]/70 text-[#6ee7b7]"
+                        : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-900"
                     }`}
                   >
                     {k.sign}
                   </button>
                 ))}
               </div>
-              <div className="bg-[#141415] border border-white/[0.06] rounded-lg p-3 flex flex-wrap items-center justify-between gap-2">
+              <div className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg p-3 flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <div className="text-xs text-[#6ee7b7] font-medium">
                     {activeKar.name}
                   </div>
-                  <div className="text-sm text-[#ededed] mt-0.5">
+                  <div className="text-sm text-slate-900 mt-0.5">
                     {activeKar.example}
                   </div>
                 </div>
-                <span className="px-2.5 py-1 rounded-md bg-[#242428] border border-white/[0.08] text-xs font-semibold text-[#ededed]">
+                <span className="px-2.5 py-1 rounded-md bg-[var(--vs-tint)] border border-[var(--vs-border)] text-xs font-semibold text-slate-900">
                   উদাহরণ: {activeKar.word}
                 </span>
               </div>
@@ -576,11 +576,11 @@ export default function Class2Bangla2026VisualStage({
           )}
 
           {phonicsSub === "fola_reph" && (
-            <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-4 space-y-2.5">
+            <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-4 space-y-2.5">
               {FOLA_REPH_C2.map((group) => (
                 <div
                   key={group.group}
-                  className="bg-[#141415] border border-white/[0.06] rounded-lg p-2.5 flex flex-wrap items-center justify-between gap-2"
+                  className="bg-[#F8FAFC] border border-[var(--vs-border)] rounded-lg p-2.5 flex flex-wrap items-center justify-between gap-2"
                 >
                   <span className="text-xs font-semibold text-[#6ee7b7]">
                     {group.group}
@@ -594,7 +594,7 @@ export default function Class2Bangla2026VisualStage({
                           playChime("click");
                           handleSpeak(ex);
                         }}
-                        className="px-2 py-1 rounded bg-[#1b1b1d] border border-white/[0.06] text-xs text-[#ededed] hover:border-[#10b981]/50 transition-colors cursor-pointer"
+                        className="px-2 py-1 rounded bg-white/95 shadow-2xs border border-[var(--vs-border)] text-xs text-slate-900 hover:border-[#10b981]/50 transition-colors cursor-pointer"
                       >
                         {ex}
                       </button>
@@ -606,7 +606,7 @@ export default function Class2Bangla2026VisualStage({
           )}
 
           {phonicsSub === "yuktaborno" && (
-            <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-4 space-y-3">
+            <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-4 space-y-3">
               <div>
                 <div className="text-xs font-medium text-[#6ee7b7] mb-2">
                   পাঠ ১০-এর ৮টি মূল যুক্তবর্ণ
@@ -620,33 +620,33 @@ export default function Class2Bangla2026VisualStage({
                         playChime("click");
                         handleSpeak(`${y.cluster} সমান ${y.breakdown}, শব্দ ${y.word}`);
                       }}
-                      className="p-2 rounded-lg bg-[#141415] border border-white/[0.06] hover:border-[#10b981]/50 text-left transition-colors cursor-pointer"
+                      className="p-2 rounded-lg bg-[#F8FAFC] border border-[var(--vs-border)] hover:border-[#10b981]/50 text-left transition-colors cursor-pointer"
                     >
                       <div className="text-sm font-semibold text-[#6ee7b7]">{y.cluster}</div>
-                      <div className="text-[11px] text-[#a1a1a6]">{y.breakdown}</div>
-                      <div className="text-xs text-[#ededed] mt-0.5">{y.word}</div>
+                      <div className="text-[11px] text-slate-600">{y.breakdown}</div>
+                      <div className="text-xs text-slate-900 mt-0.5">{y.word}</div>
                     </button>
                   ))}
                 </div>
               </div>
 
               {extractedClusters.length > 0 && (
-                <div className="pt-2 border-t border-white/[0.06] space-y-1.5">
-                  <div className="text-xs font-medium text-[#a1a1a6]">
+                <div className="pt-2 border-t border-[var(--vs-border)] space-y-1.5">
+                  <div className="text-xs font-medium text-slate-600">
                     এই পাঠের বিশেষ ভাষা ও বিপরীত শব্দ
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {extractedClusters.map((c, idx) => (
                       <span
                         key={idx}
-                        className="px-2.5 py-1 rounded-md bg-[#141415] border border-white/[0.06] text-xs text-[#ededed]"
+                        className="px-2.5 py-1 rounded-md bg-[#F8FAFC] border border-[var(--vs-border)] text-xs text-slate-900"
                       >
                         {c}
                       </span>
                     ))}
                   </div>
                   {slide3Opposites && (
-                    <p className="text-xs text-[#a1a1a6] pt-1">{slide3Opposites}</p>
+                    <p className="text-xs text-slate-600 pt-1">{slide3Opposites}</p>
                   )}
                 </div>
               )}
@@ -654,7 +654,7 @@ export default function Class2Bangla2026VisualStage({
           )}
 
           {phonicsSub === "borno" && (
-            <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-4 space-y-3">
+            <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-4 space-y-3">
               <div>
                 <div className="text-xs font-medium text-[#6ee7b7] mb-1.5">
                   ১১টি স্বরবর্ণ (অ – ঔ)
@@ -668,7 +668,7 @@ export default function Class2Bangla2026VisualStage({
                         playChime("click");
                         handleSpeak(ch);
                       }}
-                      className="w-8 h-8 rounded-md bg-[#141415] border border-white/[0.08] text-sm font-semibold text-[#ededed] hover:border-[#10b981]/60 transition-colors cursor-pointer"
+                      className="w-8 h-8 rounded-md bg-[#F8FAFC] border border-[var(--vs-border)] text-sm font-semibold text-slate-900 hover:border-[#10b981]/60 transition-colors cursor-pointer"
                     >
                       {ch}
                     </button>
@@ -688,7 +688,7 @@ export default function Class2Bangla2026VisualStage({
                         playChime("click");
                         handleSpeak(ch);
                       }}
-                      className="w-7 h-7 rounded bg-[#141415] border border-white/[0.06] text-xs font-medium text-[#ededed] hover:border-[#10b981]/60 transition-colors cursor-pointer"
+                      className="w-7 h-7 rounded bg-[#F8FAFC] border border-[var(--vs-border)] text-xs font-medium text-slate-900 hover:border-[#10b981]/60 transition-colors cursor-pointer"
                     >
                       {ch}
                     </button>
@@ -704,7 +704,7 @@ export default function Class2Bangla2026VisualStage({
       {stageTab === "dialogue" && (
         <div className="flex-1 flex flex-col gap-3">
           {vocabList.length > 0 && (
-            <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-4 space-y-2">
+            <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-4 space-y-2">
               <div className="flex items-center gap-1.5 text-xs font-medium text-[#6ee7b7]">
                 <ClipboardList className="w-3.5 h-3.5" strokeWidth={1.5} />
                 <span>পাঠের মূল শব্দার্থ ({toBnDigits(vocabList.length)}টি)</span>
@@ -718,17 +718,17 @@ export default function Class2Bangla2026VisualStage({
                       playChime("click");
                       handleSpeak(`${v.word} অর্থ ${v.meaning}`);
                     }}
-                    className="p-2.5 rounded-lg bg-[#141415] border border-white/[0.06] hover:border-[#10b981]/50 text-left transition-colors cursor-pointer"
+                    className="p-2.5 rounded-lg bg-[#F8FAFC] border border-[var(--vs-border)] hover:border-[#10b981]/50 text-left transition-colors cursor-pointer"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-xs font-semibold text-[#6ee7b7]">
                         {v.word}
                       </span>
-                      <span className="text-[11px] text-[#71717a]">
+                      <span className="text-[11px] text-slate-500">
                         {v.syllables.join(" · ")}
                       </span>
                     </div>
-                    <p className="text-xs text-[#ededed] mt-1">{v.meaning}</p>
+                    <p className="text-xs text-slate-900 mt-1">{v.meaning}</p>
                   </button>
                 ))}
               </div>
@@ -736,8 +736,8 @@ export default function Class2Bangla2026VisualStage({
           )}
 
           {dialogueList.length > 0 && (
-            <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-4 space-y-2">
-              <div className="text-xs font-medium text-[#a1a1a6]">
+            <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-4 space-y-2">
+              <div className="text-xs font-medium text-slate-600">
                 চরিত্র সংলাপ ও ভূমিকাভিনয়
               </div>
               <div className="space-y-2">
@@ -749,12 +749,12 @@ export default function Class2Bangla2026VisualStage({
                       playChime("click");
                       handleSpeak(`${d.speaker} বলেছেন: ${d.text}`);
                     }}
-                    className="w-full text-left p-2.5 rounded-lg bg-[#141415] border border-white/[0.06] hover:border-[#10b981]/50 transition-colors cursor-pointer"
+                    className="w-full text-left p-2.5 rounded-lg bg-[#F8FAFC] border border-[var(--vs-border)] hover:border-[#10b981]/50 transition-colors cursor-pointer"
                   >
                     <span className="text-xs font-semibold text-[#6ee7b7]">
                       {d.speaker}:{" "}
                     </span>
-                    <span className="text-xs sm:text-sm text-[#ededed]">
+                    <span className="text-xs sm:text-sm text-slate-900">
                       {d.text}
                     </span>
                   </button>

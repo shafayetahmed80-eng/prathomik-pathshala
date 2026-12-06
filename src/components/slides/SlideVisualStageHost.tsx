@@ -31,14 +31,14 @@ function VisualStageFallback() {
     <div
       role="status"
       aria-live="polite"
-      className="w-full h-full min-h-[360px] rounded-3xl bg-slate-900 border border-slate-800 p-6 flex flex-col items-center justify-center gap-3 text-center shadow-sm"
+      className="w-full h-full min-h-[360px] rounded-3xl vs-storybook-canvas border border-[var(--vs-border)] p-6 flex flex-col items-center justify-center gap-3 text-center shadow-xs"
     >
       <span
         aria-hidden="true"
-        className="w-8 h-8 rounded-full border-2 border-emerald-400/30 border-t-emerald-400 animate-spin"
+        className="w-8 h-8 rounded-full border-2 border-[#006A4E]/25 border-t-[#006A4E] animate-spin"
       />
-      <p className="text-xs sm:text-sm font-semibold text-slate-200">
-        ইন্টারেক্টিভ ভিজ্যুয়াল স্টেজ লোড হচ্ছে...
+      <p className="text-xs sm:text-sm font-semibold text-slate-700">
+        ইন্টারেক্টিভ ভিজ্যুয়াল স্টেজ লোড হচ্ছে...
       </p>
     </div>
   );
@@ -273,7 +273,19 @@ export interface SlideVisualStageHostProps {
   onOpenWorksheet: () => void;
 }
 
-export default function SlideVisualStageHost({
+export default function SlideVisualStageHost(props: SlideVisualStageHostProps) {
+  return (
+    <div
+      data-visual-stage="true"
+      data-subject={props.activeDeck.category}
+      className="w-full h-full min-w-0 flex flex-col"
+    >
+      <SlideVisualStageInner {...props} />
+    </div>
+  );
+}
+
+function SlideVisualStageInner({
   deckId,
   activeDeck,
   currentSlide,

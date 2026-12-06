@@ -134,21 +134,21 @@ export default function BanglaSahityaVisualStage({
 
   return (
     <div
-      className={`w-full h-full rounded-3xl bg-slate-900 border border-emerald-800/60 p-4 sm:p-5 flex flex-col justify-between text-white shadow-md select-none ${
+      className={`w-full h-full rounded-3xl vs-storybook-canvas border p-4 sm:p-5 flex flex-col justify-between text-slate-900 shadow-md select-none ${
         isFullTheater ? "min-h-[470px]" : "min-h-[380px]"
       }`}
     >
       {/* Top Banner */}
-      <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-800">
+      <div className="flex items-center justify-between gap-2 pb-3 border-b border-[var(--vs-border)]">
         <div className="flex items-center gap-2.5 min-w-0">
           <span className="w-10 h-10 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-xl shrink-0">
             {deck.thumbnailEmoji || "অ"}
           </span>
           <div className="min-w-0">
-            <span className="text-[11px] font-bold text-emerald-300 block truncate">
+            <span className="text-[11px] font-bold text-[#006A4E] block truncate">
               {deck.grade} • {deck.subject}
             </span>
-            <h4 className="text-xs sm:text-sm font-bold text-white truncate">
+            <h4 className="text-xs sm:text-sm font-bold text-slate-900 truncate">
               {deck.lesson}
             </h4>
           </div>
@@ -161,22 +161,22 @@ export default function BanglaSahityaVisualStage({
       {/* Mode 1: Pre-Primary Swarabarna Studio */}
       {deckId === "pp-bangla-swarabarna" && (
         <div className="my-3 flex-1 flex flex-col justify-between gap-3">
-          <div className="p-3.5 rounded-2xl bg-slate-800/90 border border-emerald-500/30 flex items-center justify-between gap-3">
+          <div className="p-3.5 rounded-2xl bg-white/95 shadow-2xs border border-emerald-500/30 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <span className="w-16 h-16 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-4xl font-extrabold text-emerald-300">
+              <span className="w-16 h-16 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-4xl font-extrabold text-[#006A4E]">
                 {activeVowel.letter}
               </span>
               <div>
                 <div className="flex items-center gap-2">
                   <span className="text-2xl">{activeVowel.emoji}</span>
-                  <span className="text-lg sm:text-xl font-bold text-white">
+                  <span className="text-lg sm:text-xl font-bold text-slate-900">
                     {activeVowel.word}
                   </span>
-                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/30 font-semibold">
+                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-900 border border-amber-400/30 font-semibold">
                     {activeVowel.matra}
                   </span>
                 </div>
-                <p className="text-xs text-slate-300 mt-1">{activeVowel.line}</p>
+                <p className="text-xs text-slate-700 mt-1">{activeVowel.line}</p>
               </div>
             </div>
             <button
@@ -193,7 +193,7 @@ export default function BanglaSahityaVisualStage({
           </div>
 
           <div>
-            <p className="text-[11px] font-semibold text-emerald-300 mb-2">
+            <p className="text-[11px] font-semibold text-[#006A4E] mb-2">
               যেকোনো স্বরবর্ণে ক্লিক করে ছবি ও উচ্চারণ শোনো:
             </p>
             <div className="grid grid-cols-6 sm:grid-cols-11 gap-1.5">
@@ -211,7 +211,7 @@ export default function BanglaSahityaVisualStage({
                     className={`py-2 rounded-xl text-sm sm:text-base font-bold border transition-all cursor-pointer ${
                       active
                         ? "bg-emerald-500 text-slate-950 border-emerald-300 shadow-sm"
-                        : "bg-slate-800 text-slate-200 border-slate-700 hover:border-emerald-400/60"
+                        : "bg-white shadow-2xs text-slate-800 border-slate-200 hover:border-emerald-400/60"
                     }`}
                   >
                     {item.letter}
@@ -241,7 +241,7 @@ export default function BanglaSahityaVisualStage({
                   className={`p-2 rounded-xl border text-center transition-all cursor-pointer ${
                     active
                       ? "bg-emerald-600 text-white border-emerald-300"
-                      : "bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700"
+                      : "bg-white shadow-2xs text-slate-700 border-slate-200 hover:bg-slate-100"
                   }`}
                 >
                   <span className="text-xl block">{s.emoji}</span>
@@ -251,15 +251,15 @@ export default function BanglaSahityaVisualStage({
             })}
           </div>
 
-          <div className="p-4 rounded-2xl bg-slate-800/90 border border-emerald-500/30 space-y-2">
+          <div className="p-4 rounded-2xl bg-white/95 shadow-2xs border border-emerald-500/30 space-y-2">
             <div className="flex items-center justify-between gap-2 flex-wrap">
               <div className="flex items-center gap-2">
                 <span className="text-3xl">{activeSeason.emoji}</span>
                 <div>
-                  <h5 className="text-base sm:text-lg font-bold text-white">
+                  <h5 className="text-base sm:text-lg font-bold text-slate-900">
                     {activeSeason.name}কাল ({activeSeason.months})
                   </h5>
-                  <span className="text-xs font-semibold text-amber-300">
+                  <span className="text-xs font-semibold text-amber-800">
                     {activeSeason.badge}
                   </span>
                 </div>
@@ -273,7 +273,7 @@ export default function BanglaSahityaVisualStage({
                 <span>বর্ণনা শুনুন</span>
               </button>
             </div>
-            <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-800 leading-relaxed">
               {activeSeason.desc}
             </p>
           </div>
@@ -303,7 +303,7 @@ export default function BanglaSahityaVisualStage({
                         className={`p-2.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                           safeIdx === idx
                             ? "bg-emerald-600 text-white border-emerald-300"
-                            : "bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700"
+                            : "bg-white shadow-2xs text-slate-700 border-slate-200 hover:bg-slate-100"
                         }`}
                       >
                         <span className="text-xl block mb-1">{item.emoji}</span>
@@ -312,11 +312,11 @@ export default function BanglaSahityaVisualStage({
                     ))}
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-slate-800/90 border border-emerald-500/30 space-y-2">
+                  <div className="p-4 rounded-2xl bg-white/95 shadow-2xs border border-emerald-500/30 space-y-2">
                     {isC1 ? (
                       <>
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-xs font-bold text-amber-300">
+                          <span className="text-xs font-bold text-amber-800">
                             {C1_RHYME_CARDS[safeIdx].rhyme}
                           </span>
                           <button
@@ -328,14 +328,14 @@ export default function BanglaSahityaVisualStage({
                             <span>আবৃত্তি শুনুন</span>
                           </button>
                         </div>
-                        <p className="text-base sm:text-lg font-bold text-white">
+                        <p className="text-base sm:text-lg font-bold text-slate-900">
                           “{C1_RHYME_CARDS[safeIdx].line}”
                         </p>
                       </>
                     ) : (
                       <>
                         <div className="flex items-center justify-between gap-2">
-                          <h5 className="text-sm sm:text-base font-bold text-emerald-300">
+                          <h5 className="text-sm sm:text-base font-bold text-[#006A4E]">
                             {C2_SCHOOL_TABS[safeIdx].headline}
                           </h5>
                           <button
@@ -351,7 +351,7 @@ export default function BanglaSahityaVisualStage({
                             <span>শুনুন</span>
                           </button>
                         </div>
-                        <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                        <p className="text-xs sm:text-sm text-slate-800 leading-relaxed">
                           {C2_SCHOOL_TABS[safeIdx].detail}
                         </p>
                       </>
@@ -364,9 +364,9 @@ export default function BanglaSahityaVisualStage({
         )}
 
       {/* Footer Note */}
-      <div className="pt-2.5 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
+      <div className="pt-2.5 border-t border-[var(--vs-border)] flex items-center justify-between text-[11px] text-slate-600">
         <span>এনসিটিবি বাংলা সাহিত্য ও ভাষা স্টুডিও ২০২৬</span>
-        <span className="text-emerald-300 font-semibold">ক্লিক করে উচ্চারণ শুনুন</span>
+        <span className="text-[#006A4E] font-semibold">ক্লিক করে উচ্চারণ শুনুন</span>
       </div>
     </div>
   );

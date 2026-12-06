@@ -126,8 +126,8 @@ export default function Class4Science2026VisualStage({
                 }}
                 className={`p-2 rounded-xl border text-left cursor-pointer truncate ${
                   idx === selIdx % CH1_FLOWER_PARTS.length
-                    ? "bg-emerald-500/25 border-emerald-400 text-white"
-                    : "bg-slate-800 border-slate-700 text-slate-300"
+                    ? "bg-emerald-500/25 border-emerald-400 text-slate-900"
+                    : "bg-white shadow-2xs border-slate-200 text-slate-700"
                 }`}
               >
                 <span className="text-sm mr-1">{p.emoji}</span>
@@ -135,15 +135,15 @@ export default function Class4Science2026VisualStage({
               </button>
             ))}
           </div>
-          <div className="p-3.5 rounded-2xl bg-slate-800/90 border border-emerald-500/30 space-y-2">
+          <div className="p-3.5 rounded-2xl bg-white/95 shadow-2xs border border-emerald-500/30 space-y-2">
             <div className="flex items-center justify-between gap-2">
-              <h5 className="text-sm sm:text-base font-extrabold text-emerald-300">{part.emoji} {part.name}</h5>
+              <h5 className="text-sm sm:text-base font-extrabold text-[#006A4E]">{part.emoji} {part.name}</h5>
               <button type="button" onClick={() => handleSpeak(`${part.name}। ${part.role}`)} className="p-1.5 rounded-lg bg-emerald-600 text-white cursor-pointer" title="শুনুন">
                 <Volume2 className="w-3.5 h-3.5" />
               </button>
             </div>
-            <p className="text-xs sm:text-sm text-slate-100 leading-relaxed">{part.role}</p>
-            <p className="text-[11px] text-amber-200 bg-slate-900/90 px-2.5 py-1.5 rounded-lg border border-slate-700">
+            <p className="text-xs sm:text-sm text-slate-800 leading-relaxed">{part.role}</p>
+            <p className="text-[11px] text-amber-900 bg-white/95 shadow-2xs px-2.5 py-1.5 rounded-lg border border-slate-200">
               বীজের অঙ্কুরোদ্গমের শর্ত: তাপ, আলো, বাতাস ও পানি • উদ্ভিদ-প্রাণী জীবনচক্র: জন্ম → বৃদ্ধি → প্রজনন → মৃত্যু।
             </p>
           </div>
@@ -167,20 +167,20 @@ export default function Class4Science2026VisualStage({
                   handleSpeak(`${item.name}। কারণ ${item.cause}। ${item.symptom}`);
                 }}
                 className={`p-1.5 rounded-xl border text-[11px] font-bold cursor-pointer truncate ${
-                  idx === selIdx % CH2_DISEASES.length ? "bg-rose-600 border-rose-300 text-white" : "bg-slate-800 border-slate-700 text-slate-300"
+                  idx === selIdx % CH2_DISEASES.length ? "bg-rose-600 border-rose-300 text-slate-900" : "bg-white shadow-2xs border-slate-200 text-slate-700"
                 }`}
               >
                 {item.name}
               </button>
             ))}
           </div>
-          <div className="p-3.5 rounded-2xl bg-slate-800/90 border border-rose-500/30 space-y-1.5">
+          <div className="p-3.5 rounded-2xl bg-white/95 shadow-2xs border border-rose-500/30 space-y-1.5">
             <div className="flex items-center justify-between">
-              <span className="text-sm font-extrabold text-white">🩺 {d.name}</span>
-              <span className="text-[10px] px-2 py-0.5 rounded-full bg-rose-500/25 border border-rose-400/30 text-rose-200 font-bold">{d.type}</span>
+              <span className="text-sm font-extrabold text-slate-900">🩺 {d.name}</span>
+              <span className="text-[10px] px-2 py-0.5 rounded-full bg-rose-500/25 border border-rose-400/30 text-rose-900 font-bold">{d.type}</span>
             </div>
-            <p className="text-xs text-amber-300 font-bold">কারণ: {d.cause}</p>
-            <p className="text-xs text-slate-100 leading-relaxed">লক্ষণ ও করণীয়: {d.symptom}</p>
+            <p className="text-xs text-amber-800 font-bold">কারণ: {d.cause}</p>
+            <p className="text-xs text-slate-800 leading-relaxed">লক্ষণ ও করণীয়: {d.symptom}</p>
           </div>
         </div>
       );
@@ -202,21 +202,21 @@ export default function Class4Science2026VisualStage({
                   handleSpeak(`${item.title}। ${item.step}`);
                 }}
                 className={`p-2 rounded-xl border text-left text-[11px] font-bold cursor-pointer truncate ${
-                  idx === selIdx % CH3_FIRST_AID.length ? "bg-amber-600 border-amber-300 text-white" : "bg-slate-800 border-slate-700 text-slate-300"
+                  idx === selIdx % CH3_FIRST_AID.length ? "bg-amber-600 border-amber-300 text-slate-900" : "bg-white shadow-2xs border-slate-200 text-slate-700"
                 }`}
               >
                 {item.icon} {item.title}
               </button>
             ))}
           </div>
-          <div className="p-3.5 rounded-2xl bg-slate-800/90 border border-amber-500/30 space-y-2">
+          <div className="p-3.5 rounded-2xl bg-white/95 shadow-2xs border border-amber-500/30 space-y-2">
             <div className="flex items-center justify-between">
-              <h5 className="text-sm font-extrabold text-amber-300">{f.icon} {f.title}</h5>
+              <h5 className="text-sm font-extrabold text-amber-800">{f.icon} {f.title}</h5>
               <button type="button" onClick={() => handleSpeak(`${f.title}। ${f.step}`)} className="p-1.5 rounded-lg bg-amber-600 text-white cursor-pointer">
                 <Volume2 className="w-3.5 h-3.5" />
               </button>
             </div>
-            <p className="text-xs text-slate-100 leading-relaxed">{f.step}</p>
+            <p className="text-xs text-slate-800 leading-relaxed">{f.step}</p>
           </div>
         </div>
       );
@@ -238,15 +238,15 @@ export default function Class4Science2026VisualStage({
                   handleSpeak(`${st.title}। ${st.shape}। ${st.detail}`);
                 }}
                 className={`p-2 rounded-xl border text-[11px] font-bold cursor-pointer truncate ${
-                  idx === selIdx % CH4_MATTER_STATES.length ? "bg-sky-600 border-sky-300 text-white" : "bg-slate-800 border-slate-700 text-slate-300"
+                  idx === selIdx % CH4_MATTER_STATES.length ? "bg-sky-600 border-sky-300 text-slate-900" : "bg-white shadow-2xs border-slate-200 text-slate-700"
                 }`}
               >
                 {st.title}
               </button>
             ))}
           </div>
-          <div className="p-3 rounded-2xl bg-slate-800/90 border border-sky-500/30 flex items-center gap-3">
-            <svg viewBox="0 0 110 86" className="w-24 h-20 shrink-0 rounded-xl bg-slate-950/90 border border-slate-700" role="img" aria-label={m.title}>
+          <div className="p-3 rounded-2xl bg-white/95 shadow-2xs border border-sky-500/30 flex items-center gap-3">
+            <svg viewBox="0 0 110 86" className="w-24 h-20 shrink-0 rounded-xl bg-[#F8FAFC] border border-slate-200" role="img" aria-label={m.title}>
               {Array.from({ length: 12 }).map((_, i) => {
                 const col = i % 4;
                 const row = Math.floor(i / 4);
@@ -257,9 +257,9 @@ export default function Class4Science2026VisualStage({
               })}
             </svg>
             <div className="min-w-0 space-y-1">
-              <h5 className="text-sm font-extrabold text-sky-300">{m.title}</h5>
-              <p className="text-xs font-bold text-white">{m.shape}</p>
-              <p className="text-[11px] text-slate-200 leading-relaxed">{m.detail}</p>
+              <h5 className="text-sm font-extrabold text-sky-800">{m.title}</h5>
+              <p className="text-xs font-bold text-slate-900">{m.shape}</p>
+              <p className="text-[11px] text-slate-800 leading-relaxed">{m.detail}</p>
             </div>
           </div>
         </div>
@@ -282,16 +282,16 @@ export default function Class4Science2026VisualStage({
                   handleSpeak(`${item.name}। ${item.detail}`);
                 }}
                 className={`p-2 rounded-xl border text-left text-[11px] font-bold cursor-pointer truncate ${
-                  idx === selIdx % CH5_ENERGY_FORMS.length ? "bg-amber-600 border-amber-300 text-white" : "bg-slate-800 border-slate-700 text-slate-300"
+                  idx === selIdx % CH5_ENERGY_FORMS.length ? "bg-amber-600 border-amber-300 text-slate-900" : "bg-white shadow-2xs border-slate-200 text-slate-700"
                 }`}
               >
                 {item.icon} {item.name}
               </button>
             ))}
           </div>
-          <div className="p-3.5 rounded-2xl bg-slate-800/90 border border-amber-500/30 space-y-1.5">
-            <h5 className="text-sm font-extrabold text-amber-300">{e.icon} {e.name}</h5>
-            <p className="text-xs sm:text-sm text-slate-100 leading-relaxed">{e.detail}</p>
+          <div className="p-3.5 rounded-2xl bg-white/95 shadow-2xs border border-amber-500/30 space-y-1.5">
+            <h5 className="text-sm font-extrabold text-amber-800">{e.icon} {e.name}</h5>
+            <p className="text-xs sm:text-sm text-slate-800 leading-relaxed">{e.detail}</p>
           </div>
         </div>
       );
@@ -313,17 +313,17 @@ export default function Class4Science2026VisualStage({
                   handleSpeak(`${item.label}। ${item.effect}`);
                 }}
                 className={`px-2.5 py-1.5 rounded-xl border text-[11px] font-bold cursor-pointer ${
-                  idx === selIdx % CH6_FORCES.length ? "bg-indigo-600 border-indigo-300 text-white" : "bg-slate-800 border-slate-700 text-slate-300"
+                  idx === selIdx % CH6_FORCES.length ? "bg-indigo-600 border-indigo-300 text-slate-900" : "bg-white shadow-2xs border-slate-200 text-slate-700"
                 }`}
               >
                 {item.label}
               </button>
             ))}
           </div>
-          <div className="p-3.5 rounded-2xl bg-slate-800/90 border border-indigo-500/30 space-y-1.5">
-            <h5 className="text-sm font-extrabold text-indigo-300">{f.label}</h5>
-            <p className="text-xs sm:text-sm text-white">{f.effect}</p>
-            <p className="text-[11px] text-emerald-300">গতি = সময়ের সাথে অবস্থান পরিবর্তন • বল = ধাক্কা, টান বা চাপ (কারণ)।</p>
+          <div className="p-3.5 rounded-2xl bg-white/95 shadow-2xs border border-indigo-500/30 space-y-1.5">
+            <h5 className="text-sm font-extrabold text-indigo-700">{f.label}</h5>
+            <p className="text-xs sm:text-sm text-slate-900">{f.effect}</p>
+            <p className="text-[11px] text-[#006A4E]">গতি = সময়ের সাথে অবস্থান পরিবর্তন • বল = ধাক্কা, টান বা চাপ (কারণ)।</p>
           </div>
         </div>
       );
@@ -345,16 +345,16 @@ export default function Class4Science2026VisualStage({
                   handleSpeak(`${item.title}। ${item.detail}`);
                 }}
                 className={`p-2 rounded-xl border text-left text-[11px] font-bold cursor-pointer truncate ${
-                  idx === selIdx % CH7_RESOURCES.length ? "bg-emerald-600 border-emerald-300 text-white" : "bg-slate-800 border-slate-700 text-slate-300"
+                  idx === selIdx % CH7_RESOURCES.length ? "bg-emerald-600 border-emerald-300 text-slate-900" : "bg-white shadow-2xs border-slate-200 text-slate-700"
                 }`}
               >
                 {item.title}
               </button>
             ))}
           </div>
-          <div className="p-3.5 rounded-2xl bg-slate-800/90 border border-emerald-500/30 space-y-1.5">
-            <h5 className="text-sm font-extrabold text-emerald-300">{r.title}</h5>
-            <p className="text-xs sm:text-sm text-slate-100 leading-relaxed">{r.detail}</p>
+          <div className="p-3.5 rounded-2xl bg-white/95 shadow-2xs border border-emerald-500/30 space-y-1.5">
+            <h5 className="text-sm font-extrabold text-[#006A4E]">{r.title}</h5>
+            <p className="text-xs sm:text-sm text-slate-800 leading-relaxed">{r.detail}</p>
           </div>
         </div>
       );
@@ -377,7 +377,7 @@ export default function Class4Science2026VisualStage({
                     handleSpeak(`${item.name}। ${item.desc}`);
                   }}
                   className={`p-1.5 rounded-xl border text-[10px] sm:text-[11px] font-bold cursor-pointer truncate ${
-                    idx === selIdx % CH8_PLANETS.length ? "bg-indigo-600 border-indigo-300 text-white" : "bg-slate-800 border-slate-700 text-slate-300"
+                    idx === selIdx % CH8_PLANETS.length ? "bg-indigo-600 border-indigo-300 text-slate-900" : "bg-white shadow-2xs border-slate-200 text-slate-700"
                   }`}
                 >
                   {item.icon} {item.name.split(" ")[0]}
@@ -390,19 +390,19 @@ export default function Class4Science2026VisualStage({
                 setToggleMode((prev) => !prev);
                 playChime("click");
               }}
-              className="px-2.5 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400/50 text-amber-200 text-[11px] font-bold cursor-pointer shrink-0"
+              className="px-2.5 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400/50 text-amber-900 text-[11px] font-bold cursor-pointer shrink-0"
             >
               {toggleMode ? "🌑 অমাবস্যা" : "🌕 পূর্ণিমা"}
             </button>
           </div>
-          <div className="p-3 rounded-2xl bg-slate-800/90 border border-indigo-500/30 space-y-1.5">
-            <p className="text-xs font-extrabold text-amber-300">
+          <div className="p-3 rounded-2xl bg-white/95 shadow-2xs border border-indigo-500/30 space-y-1.5">
+            <p className="text-xs font-extrabold text-amber-800">
               {toggleMode
                 ? "🌑 অমাবস্যা: চাঁদ থাকে সূর্য ও পৃথিবীর মাঝখানে → পৃথিবী থেকে চাঁদ দেখা যায় না।"
                 : "🌕 পূর্ণিমা: পৃথিবী থাকে সূর্য ও চাঁদের মাঝখানে → পুরো গোলাকার আলোকিত চাঁদ দেখা যায়!"}
             </p>
-            <h5 className="text-xs sm:text-sm font-bold text-sky-300">{p.icon} {p.name}</h5>
-            <p className="text-xs text-slate-100">{p.desc}</p>
+            <h5 className="text-xs sm:text-sm font-bold text-sky-800">{p.icon} {p.name}</h5>
+            <p className="text-xs text-slate-800">{p.desc}</p>
           </div>
         </div>
       );
@@ -424,17 +424,17 @@ export default function Class4Science2026VisualStage({
                   handleSpeak(`${item.title}। ${item.desc}`);
                 }}
                 className={`p-2 rounded-xl border text-left text-[11px] font-bold cursor-pointer truncate ${
-                  idx === selIdx % CH9_WEATHER.length ? "bg-cyan-600 border-cyan-300 text-white" : "bg-slate-800 border-slate-700 text-slate-300"
+                  idx === selIdx % CH9_WEATHER.length ? "bg-cyan-600 border-cyan-300 text-slate-900" : "bg-white shadow-2xs border-slate-200 text-slate-700"
                 }`}
               >
                 {item.icon} {item.title}
               </button>
             ))}
           </div>
-          <div className="p-3.5 rounded-2xl bg-slate-800/90 border border-cyan-500/30 space-y-1.5">
-            <h5 className="text-sm font-extrabold text-cyan-300">{w.icon} {w.title}</h5>
-            <p className="text-xs sm:text-sm text-slate-100 leading-relaxed">{w.desc}</p>
-            <p className="text-[11px] text-amber-200">আবহাওয়ার ৫ উপাদান: আকাশের অবস্থা, তাপমাত্রা, আর্দ্রতা, বৃষ্টিপাত ও বায়ুপ্রবাহ।</p>
+          <div className="p-3.5 rounded-2xl bg-white/95 shadow-2xs border border-cyan-500/30 space-y-1.5">
+            <h5 className="text-sm font-extrabold text-cyan-800">{w.icon} {w.title}</h5>
+            <p className="text-xs sm:text-sm text-slate-800 leading-relaxed">{w.desc}</p>
+            <p className="text-[11px] text-amber-900">আবহাওয়ার ৫ উপাদান: আকাশের অবস্থা, তাপমাত্রা, আর্দ্রতা, বৃষ্টিপাত ও বায়ুপ্রবাহ।</p>
           </div>
         </div>
       );
@@ -456,16 +456,16 @@ export default function Class4Science2026VisualStage({
                   handleSpeak(`${item.label}। ${item.detail}`);
                 }}
                 className={`p-2 rounded-xl border text-left text-[11px] font-bold cursor-pointer truncate ${
-                  idx === selIdx % CH10_ICT.length ? "bg-violet-600 border-violet-300 text-white" : "bg-slate-800 border-slate-700 text-slate-300"
+                  idx === selIdx % CH10_ICT.length ? "bg-violet-600 border-violet-300 text-slate-900" : "bg-white shadow-2xs border-slate-200 text-slate-700"
                 }`}
               >
                 {item.label}
               </button>
             ))}
           </div>
-          <div className="p-3.5 rounded-2xl bg-slate-800/90 border border-violet-500/30 space-y-1.5">
-            <h5 className="text-sm font-extrabold text-violet-300">{t.label}</h5>
-            <p className="text-xs sm:text-sm text-slate-100 leading-relaxed">{t.detail}</p>
+          <div className="p-3.5 rounded-2xl bg-white/95 shadow-2xs border border-violet-500/30 space-y-1.5">
+            <h5 className="text-sm font-extrabold text-violet-700">{t.label}</h5>
+            <p className="text-xs sm:text-sm text-slate-800 leading-relaxed">{t.detail}</p>
           </div>
         </div>
       );
@@ -475,21 +475,21 @@ export default function Class4Science2026VisualStage({
     return (
       <div className="flex-1 flex flex-col justify-between gap-2">
         <div className="grid grid-cols-3 gap-1.5 text-[10px]">
-          <div className="p-2 rounded-xl bg-slate-800 border border-slate-700 space-y-1">
-            <span className="font-bold text-amber-300 block">১. কোড এলাকা (বামে)</span>
-            <span className="block px-1.5 py-0.5 rounded bg-amber-600/40 text-amber-100">⚑ সবুজ পতাকায় ক্লিক</span>
-            <span className="block px-1.5 py-0.5 rounded bg-sky-600/40 text-sky-100">গতি: ২০ ধাপ চলো</span>
+          <div className="p-2 rounded-xl bg-white shadow-2xs border border-slate-200 space-y-1">
+            <span className="font-bold text-amber-800 block">১. কোড এলাকা (বামে)</span>
+            <span className="block px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300">⚑ সবুজ পতাকায় ক্লিক</span>
+            <span className="block px-1.5 py-0.5 rounded bg-sky-100 text-sky-900 border border-sky-300">গতি: ২০ ধাপ চলো</span>
           </div>
-          <div className="p-2 rounded-xl bg-slate-800 border border-slate-700 space-y-1">
-            <span className="font-bold text-emerald-300 block">২. স্ক্রিপ্ট (মাঝে)</span>
-            <div className="p-1.5 rounded bg-slate-900 border border-emerald-500/40 text-slate-100 space-y-0.5">
+          <div className="p-2 rounded-xl bg-white shadow-2xs border border-slate-200 space-y-1">
+            <span className="font-bold text-[#006A4E] block">২. স্ক্রিপ্ট (মাঝে)</span>
+            <div className="p-1.5 rounded bg-white shadow-2xs border border-emerald-500/40 text-slate-800 space-y-0.5">
               <div>যখন ⚑ ক্লিক হবে</div>
-              <div className="text-sky-300">↳ ২০ ধাপ এগিয়ে যাও</div>
+              <div className="text-sky-800">↳ ২০ ধাপ এগিয়ে যাও</div>
             </div>
           </div>
-          <div className="p-2 rounded-xl bg-slate-800 border border-slate-700 flex flex-col justify-between">
-            <span className="font-bold text-sky-300 block">৩. স্টেজ / মঞ্চ (ডানে)</span>
-            <div className="relative h-9 bg-slate-950 rounded-lg border border-slate-700 flex items-center px-1.5 overflow-hidden">
+          <div className="p-2 rounded-xl bg-white shadow-2xs border border-slate-200 flex flex-col justify-between">
+            <span className="font-bold text-sky-800 block">৩. স্টেজ / মঞ্চ (ডানে)</span>
+            <div className="relative h-9 bg-[#F8FAFC] rounded-lg border border-slate-200 flex items-center px-1.5 overflow-hidden">
               <span
                 className="text-lg transition-transform duration-300"
                 style={{ transform: `translateX(${Math.min(54, spriteStep * 18)}px)` }}
@@ -499,9 +499,9 @@ export default function Class4Science2026VisualStage({
             </div>
           </div>
         </div>
-        <div className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-800/90 border border-emerald-500/30">
-          <span className="text-xs text-slate-200">
-            স্প্রাইট অবস্থান: <strong className="text-emerald-300">{toBnDigits(spriteStep * 20)} ধাপ</strong>
+        <div className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white/95 shadow-2xs border border-emerald-500/30">
+          <span className="text-xs text-slate-800">
+            স্প্রাইট অবস্থান: <strong className="text-[#006A4E]">{toBnDigits(spriteStep * 20)} ধাপ</strong>
           </span>
           <div className="flex gap-1.5">
             <button
@@ -521,7 +521,7 @@ export default function Class4Science2026VisualStage({
                 setSpriteStep(0);
                 playChime("click");
               }}
-              className="p-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-white cursor-pointer"
+              className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-900 cursor-pointer"
               title="রিসেট"
             >
               <RotateCcw className="w-3.5 h-3.5" />
@@ -534,21 +534,21 @@ export default function Class4Science2026VisualStage({
 
   return (
     <div
-      className={`w-full h-full rounded-3xl bg-slate-900 border border-sky-700/50 p-4 sm:p-5 flex flex-col justify-between text-white shadow-md select-none ${
+      className={`w-full h-full rounded-3xl vs-storybook-canvas border p-4 sm:p-5 flex flex-col justify-between text-slate-900 shadow-md select-none ${
         isFullTheater ? "min-h-[470px]" : "min-h-[380px]"
       }`}
     >
       {/* Top Banner */}
-      <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-800">
+      <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[var(--vs-border)]">
         <div className="flex items-center gap-2.5 min-w-0">
           <span className="w-10 h-10 rounded-2xl bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-lg shrink-0">
             {deck.thumbnailEmoji?.split(" ")[0] || "🔬"}
           </span>
           <div className="min-w-0">
-            <span className="text-[11px] font-bold text-sky-300 block truncate">
+            <span className="text-[11px] font-bold text-sky-800 block truncate">
               ৪র্থ শ্রেণি • প্রাথমিক বিজ্ঞান ল্যাব • NCTB ২০২৬
             </span>
-            <h4 className="text-xs sm:text-sm font-bold text-white truncate">{deck.lesson}</h4>
+            <h4 className="text-xs sm:text-sm font-bold text-slate-900 truncate">{deck.lesson}</h4>
           </div>
         </div>
         <span className="px-2.5 py-1 rounded-full bg-sky-600 text-white text-[11px] font-bold shrink-0">
@@ -562,7 +562,7 @@ export default function Class4Science2026VisualStage({
           type="button"
           onClick={() => selectTab("lab")}
           className={`px-2 py-1.5 rounded-xl text-[11px] font-bold border inline-flex items-center justify-center gap-1 cursor-pointer truncate ${
-            activeTab === "lab" ? "bg-sky-600 border-sky-400 text-white" : "bg-slate-800 border-slate-700 text-slate-300"
+            activeTab === "lab" ? "bg-sky-600 border-sky-400 text-slate-900" : "bg-white shadow-2xs border-slate-200 text-slate-700"
           }`}
         >
           <FlaskConical className="w-3.5 h-3.5 shrink-0" />
@@ -573,7 +573,7 @@ export default function Class4Science2026VisualStage({
           type="button"
           onClick={() => selectTab("vocab")}
           className={`px-2 py-1.5 rounded-xl text-[11px] font-bold border inline-flex items-center justify-center gap-1 cursor-pointer truncate ${
-            activeTab === "vocab" ? "bg-emerald-600 border-emerald-400 text-white" : "bg-slate-800 border-slate-700 text-slate-300"
+            activeTab === "vocab" ? "bg-emerald-600 border-emerald-400 text-slate-900" : "bg-white shadow-2xs border-slate-200 text-slate-700"
           }`}
         >
           <BookOpen className="w-3.5 h-3.5 shrink-0" />
@@ -584,7 +584,7 @@ export default function Class4Science2026VisualStage({
           type="button"
           onClick={() => selectTab("dialogue")}
           className={`px-2 py-1.5 rounded-xl text-[11px] font-bold border inline-flex items-center justify-center gap-1 cursor-pointer truncate ${
-            activeTab === "dialogue" ? "bg-violet-600 border-violet-400 text-white" : "bg-slate-800 border-slate-700 text-slate-300"
+            activeTab === "dialogue" ? "bg-violet-600 border-violet-400 text-slate-900" : "bg-white shadow-2xs border-slate-200 text-slate-700"
           }`}
         >
           <MessageSquare className="w-3.5 h-3.5 shrink-0" />
@@ -610,8 +610,8 @@ export default function Class4Science2026VisualStage({
                   }}
                   className={`p-2 rounded-xl border text-left cursor-pointer ${
                     idx === vocabIdx % vocabList.length
-                      ? "bg-emerald-500/25 border-emerald-400 text-white"
-                      : "bg-slate-800 border-slate-700 text-slate-300"
+                      ? "bg-emerald-500/25 border-emerald-400 text-slate-900"
+                      : "bg-white shadow-2xs border-slate-200 text-slate-700"
                   }`}
                 >
                   <span className="text-sm mr-1">{word.icon || "🔬"}</span>
@@ -621,13 +621,13 @@ export default function Class4Science2026VisualStage({
             </div>
           )}
           {activeWord && (
-            <div className="p-3.5 rounded-2xl bg-slate-800/90 border border-emerald-500/30 space-y-1.5">
+            <div className="p-3.5 rounded-2xl bg-white/95 shadow-2xs border border-emerald-500/30 space-y-1.5">
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <span className="text-base font-extrabold text-white">
+                  <span className="text-base font-extrabold text-slate-900">
                     {activeWord.icon} {activeWord.word}
                   </span>
-                  <p className="text-[11px] text-emerald-300">
+                  <p className="text-[11px] text-[#006A4E]">
                     শব্দাংশ: {activeWord.syllables.join(" + ")} • {activeWord.partOfSpeech}
                   </p>
                 </div>
@@ -639,8 +639,8 @@ export default function Class4Science2026VisualStage({
                   <Volume2 className="w-4 h-4" />
                 </button>
               </div>
-              <p className="text-xs font-semibold text-white">সংজ্ঞা: {activeWord.meaning}</p>
-              <p className="text-xs text-slate-300 bg-slate-900 px-2.5 py-1.5 rounded-lg border border-slate-700">
+              <p className="text-xs font-semibold text-slate-900">সংজ্ঞা: {activeWord.meaning}</p>
+              <p className="text-xs text-slate-700 bg-white shadow-2xs px-2.5 py-1.5 rounded-lg border border-slate-200">
                 উদাহরণ: {activeWord.example}
               </p>
             </div>
@@ -654,13 +654,13 @@ export default function Class4Science2026VisualStage({
             {dialogueList.map((line, idx) => (
               <div
                 key={`${line.speaker}-${idx}`}
-                className="p-2.5 rounded-xl bg-slate-800/90 border border-violet-500/25 flex items-start justify-between gap-2"
+                className="p-2.5 rounded-xl bg-white/95 shadow-2xs border border-violet-500/25 flex items-start justify-between gap-2"
               >
                 <div className="flex items-start gap-2 min-w-0">
                   <span className="text-lg shrink-0">{line.avatar || "💬"}</span>
                   <div className="min-w-0">
-                    <span className="text-[11px] font-bold text-violet-300 block">{line.speaker}</span>
-                    <p className="text-xs text-slate-100 leading-relaxed">{line.text}</p>
+                    <span className="text-[11px] font-bold text-violet-700 block">{line.speaker}</span>
+                    <p className="text-xs text-slate-800 leading-relaxed">{line.text}</p>
                   </div>
                 </div>
                 <button
@@ -673,14 +673,14 @@ export default function Class4Science2026VisualStage({
               </div>
             ))}
           </div>
-          <div className="p-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-[11px] text-sky-200">
+          <div className="p-2.5 rounded-xl bg-white/95 shadow-2xs border border-slate-200 text-[11px] text-sky-900">
             <strong>মূল পাঠনির্দেশ:</strong> {deck.slides[0]?.teacherNotes || deck.topic}
           </div>
         </div>
       )}
 
       {/* Footer */}
-      <div className="pt-2 mt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
+      <div className="pt-2 mt-2 border-t border-[var(--vs-border)] flex items-center justify-between text-[11px] text-slate-600">
         <span className="truncate">{deck.unit}</span>
         <span className="text-sky-400 font-bold shrink-0">২০ নম্বরের ওয়ার্কশিট যুক্ত</span>
       </div>

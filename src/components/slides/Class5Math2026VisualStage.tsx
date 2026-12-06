@@ -24,7 +24,7 @@ function Math5TabBar<T extends string>({
           className={`px-2.5 py-1.5 rounded-xl text-xs font-bold transition-colors ${
             active === t.id
               ? "bg-emerald-600 text-white shadow-sm"
-              : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+              : "bg-white shadow-2xs text-slate-700 hover:bg-slate-100"
           }`}
         >
           {t.label}
@@ -67,32 +67,32 @@ function C5Ch1MultDivStage({ playChime, handleSpeak }: Pick<DomainVisualStagePro
   ];
   const item = cases[idx];
   return (
-    <div className="flex-1 flex flex-col justify-between gap-2.5 bg-slate-950/70 border border-slate-800 rounded-2xl p-3">
+    <div className="flex-1 flex flex-col justify-between gap-2.5 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3">
       <div className="flex flex-wrap gap-1.5">
         {cases.map((c, i) => (
           <button
             key={c.title}
             type="button"
             onClick={() => { setIdx(i); playChime("click"); }}
-            className={`px-2.5 py-1 rounded-xl text-[11px] font-bold border ${idx === i ? "bg-amber-600 border-amber-400 text-white" : "bg-slate-900 border-slate-700 text-slate-300"}`}
+            className={`px-2.5 py-1 rounded-xl text-[11px] font-bold border ${idx === i ? "bg-amber-600 border-amber-400 text-slate-900" : "bg-white shadow-2xs border-slate-200 text-slate-700"}`}
           >
             {c.title}
           </button>
         ))}
       </div>
-      <div className="p-3 rounded-xl bg-slate-900 border border-amber-500/30 space-y-1.5">
-        <p className="text-xs text-slate-400 font-bold">{item.expr}</p>
+      <div className="p-3 rounded-xl bg-white shadow-2xs border border-amber-500/30 space-y-1.5">
+        <p className="text-xs text-slate-600 font-bold">{item.expr}</p>
         <div className="flex items-center justify-between gap-2">
-          <p className="text-lg font-black text-emerald-300">{item.result}</p>
+          <p className="text-lg font-black text-[#006A4E]">{item.result}</p>
           <button
             type="button"
             onClick={() => { playChime("correct"); handleSpeak(`${item.title}। উত্তর ${item.result}`); }}
-            className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-bold flex items-center gap-1"
+            className="px-2.5 py-1 rounded-lg bg-white shadow-2xs hover:bg-slate-100 text-amber-800 text-xs font-bold flex items-center gap-1"
           >
             <Volume2 className="w-3.5 h-3.5" /> শুনুন
           </button>
         </div>
-        <p className="text-xs text-amber-200">{item.note}</p>
+        <p className="text-xs text-amber-900">{item.note}</p>
       </div>
     </div>
   );
@@ -125,16 +125,16 @@ function C5Ch2BracketsOpenStage({ playChime, handleSpeak }: Pick<DomainVisualSta
       />
 
       {tab === "brackets" ? (
-        <div className="flex-1 flex flex-col justify-between gap-2 bg-slate-950/70 border border-slate-800 rounded-2xl p-3">
+        <div className="flex-1 flex flex-col justify-between gap-2 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3">
           <div className="space-y-1.5">
             {steps.map((s, i) => (
-              <div key={s} className={`p-2 rounded-xl border text-xs font-bold ${i <= step ? "bg-emerald-950/50 border-emerald-500/40 text-emerald-200" : "bg-slate-900 border-slate-800 text-slate-500"}`}>
+              <div key={s} className={`p-2 rounded-xl border text-xs font-bold ${i <= step ? "bg-emerald-50 border-emerald-500/40 text-emerald-900" : "bg-white shadow-2xs border-[var(--vs-border)] text-slate-500"}`}>
                 {i <= step ? s : `ধাপ ${toBnDigits(i + 1)} (পরের ধাপে ক্লিক করো)`}
               </div>
             ))}
           </div>
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[11px] text-amber-300 font-bold">ক্রম: () প্রথম → {} দ্বিতীয় → [] তৃতীয়</span>
+            <span className="text-[11px] text-amber-800 font-bold">ক্রম: () প্রথম → {} দ্বিতীয় → [] তৃতীয়</span>
             <button
               type="button"
               onClick={() => {
@@ -149,9 +149,9 @@ function C5Ch2BracketsOpenStage({ playChime, handleSpeak }: Pick<DomainVisualSta
           </div>
         </div>
       ) : (
-        <div className="flex-1 flex flex-col justify-between gap-2 bg-slate-950/70 border border-slate-800 rounded-2xl p-3">
-          <p className="text-sm font-black text-white">খোলা বাক্য: (৫ × ক) + (২ × ১০) = ১৫৫ হলে ক = কত?</p>
-          <p className="text-xs text-slate-400">৫টি খাতা ও ২টি ১০ টাকার কলমের মোট দাম ১৫৫ টাকা</p>
+        <div className="flex-1 flex flex-col justify-between gap-2 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3">
+          <p className="text-sm font-black text-slate-900">খোলা বাক্য: (৫ × ক) + (২ × ১০) = ১৫৫ হলে ক = কত?</p>
+          <p className="text-xs text-slate-600">৫টি খাতা ও ২টি ১০ টাকার কলমের মোট দাম ১৫৫ টাকা</p>
           <div className="grid grid-cols-4 gap-1.5">
             {[20, 25, 27, 31].map((opt) => (
               <button
@@ -166,13 +166,13 @@ function C5Ch2BracketsOpenStage({ playChime, handleSpeak }: Pick<DomainVisualSta
                     playChime("click");
                   }
                 }}
-                className={`py-2 rounded-xl border text-sm font-black ${picked === opt ? (opt === 27 ? "bg-emerald-600 border-emerald-400 text-white" : "bg-rose-600 border-rose-400 text-white") : "bg-slate-900 border-slate-700 text-slate-200"}`}
+                className={`py-2 rounded-xl border text-sm font-black ${picked === opt ? (opt === 27 ? "bg-emerald-600 border-emerald-400 text-slate-900" : "bg-rose-600 border-rose-400 text-slate-900") : "bg-white shadow-2xs border-slate-200 text-slate-800"}`}
               >
                 {toBnDigits(opt)}
               </button>
             ))}
           </div>
-          <p className="text-xs text-amber-200">
+          <p className="text-xs text-amber-900">
             {picked === 27 ? "✅ সঠিক! ৫ × ক = ১৫৫ − ২০ = ১৩৫ → ক = ১৩৫ ÷ ৫ = ২৭ টাকা।" : "সঠিক উত্তরটি বেছে নাও (২০ টাকা বাদ দিলে থাকে ১৩৫)।"}
           </p>
         </div>
@@ -199,37 +199,37 @@ function C5Ch3HcfLcmStage({ playChime }: Pick<DomainVisualStageProps, "playChime
       />
 
       {tab === "hcf" ? (
-        <div className="flex-1 flex flex-col justify-between gap-2 bg-slate-950/70 border border-slate-800 rounded-2xl p-3">
+        <div className="flex-1 flex flex-col justify-between gap-2 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3">
           <div className="flex items-center justify-between text-xs font-bold">
-            <span className="text-emerald-300">গ.সা.গু.(৪৮, ৩৬) = ১২ মি বাহু</span>
-            <span className="text-amber-300">মোট কার্পেট = ৪ × ৩ = ১২টি</span>
+            <span className="text-[#006A4E]">গ.সা.গু.(৪৮, ৩৬) = ১২ মি বাহু</span>
+            <span className="text-amber-800">মোট কার্পেট = ৪ × ৩ = ১২টি</span>
           </div>
-          <div className="grid grid-cols-4 gap-1 p-2 bg-slate-900 rounded-xl border border-slate-800">
+          <div className="grid grid-cols-4 gap-1 p-2 bg-white shadow-2xs rounded-xl border border-[var(--vs-border)]">
             {Array.from({ length: 12 }, (_, i) => (
-              <div key={i} className="h-7 rounded bg-emerald-600/30 border border-emerald-400 flex items-center justify-center text-[10px] font-black text-emerald-200">
+              <div key={i} className="h-7 rounded bg-emerald-600/30 border border-emerald-400 flex items-center justify-center text-[10px] font-black text-emerald-900">
                 ১২×১২ মি
               </div>
             ))}
           </div>
-          <p className="text-[11px] text-slate-300">দৈর্ঘ্যে ৪টি (৪৮÷১২) ও প্রস্থে ৩টি (৩৬÷১২) বর্গাকার কার্পেট ঠিকভাবে বসে যায়!</p>
+          <p className="text-[11px] text-slate-700">দৈর্ঘ্যে ৪টি (৪৮÷১২) ও প্রস্থে ৩টি (৩৬÷১২) বর্গাকার কার্পেট ঠিকভাবে বসে যায়!</p>
         </div>
       ) : (
-        <div className="flex-1 flex flex-col justify-between gap-2 bg-slate-950/70 border border-slate-800 rounded-2xl p-3">
+        <div className="flex-1 flex flex-col justify-between gap-2 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3">
           <div className="space-y-1.5 text-xs">
-            <div className="p-2 rounded-xl bg-slate-900 border border-slate-800 flex justify-between">
-              <span className="text-sky-300 font-bold">বাস ১ (১০ মি. পর)</span>
-              <span className="text-slate-300">১০, ২০, ৩০, ৪০, ৫০, <strong className="text-amber-300">৬০</strong></span>
+            <div className="p-2 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] flex justify-between">
+              <span className="text-sky-800 font-bold">বাস ১ (১০ মি. পর)</span>
+              <span className="text-slate-700">১০, ২০, ৩০, ৪০, ৫০, <strong className="text-amber-800">৬০</strong></span>
             </div>
-            <div className="p-2 rounded-xl bg-slate-900 border border-slate-800 flex justify-between">
-              <span className="text-emerald-300 font-bold">বাস ২ (১৫ মি. পর)</span>
-              <span className="text-slate-300">১৫, ৩০, ৪৫, <strong className="text-amber-300">৬০</strong></span>
+            <div className="p-2 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] flex justify-between">
+              <span className="text-[#006A4E] font-bold">বাস ২ (১৫ মি. পর)</span>
+              <span className="text-slate-700">১৫, ৩০, ৪৫, <strong className="text-amber-800">৬০</strong></span>
             </div>
-            <div className="p-2 rounded-xl bg-slate-900 border border-slate-800 flex justify-between">
-              <span className="text-violet-300 font-bold">বাস ৩ (২০ মি. পর)</span>
-              <span className="text-slate-300">২০, ৪০, <strong className="text-amber-300">৬০</strong></span>
+            <div className="p-2 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] flex justify-between">
+              <span className="text-violet-700 font-bold">বাস ৩ (২০ মি. পর)</span>
+              <span className="text-slate-700">২০, ৪০, <strong className="text-amber-800">৬০</strong></span>
             </div>
           </div>
-          <p className="text-xs text-amber-200 font-bold">ল.সা.গু = ৬০ মিনিট = ১ ঘণ্টা → সকাল ৭:০০ + ১ = সকাল ৮:০০টায় একত্রে ছাড়বে!</p>
+          <p className="text-xs text-amber-900 font-bold">ল.সা.গু = ৬০ মিনিট = ১ ঘণ্টা → সকাল ৭:০০ + ১ = সকাল ৮:০০টায় একত্রে ছাড়বে!</p>
         </div>
       )}
     </div>
@@ -254,7 +254,7 @@ function C5Ch4FractionOpsStage({ playChime }: Pick<DomainVisualStageProps, "play
       title: "হাবিব সাহেবের ২,০০,০০০ টাকা বণ্টন",
       steps: "নিজে রাখলেন ১/৪ (৫০,০০০) • ২ সন্তান পেল ৩/৮ করে (৭৫,০০০ + ৭৫,০০০)",
       bars: [
-        { label: "নিজে ১/৪", pct: 25, color: "bg-slate-600" },
+        { label: "নিজে ১/৪", pct: 25, color: "bg-slate-200" },
         { label: "সন্তান-১ (৩/৮)", pct: 37.5, color: "bg-emerald-500" },
         { label: "সন্তান-২ (৩/৮)", pct: 37.5, color: "bg-cyan-500" },
       ],
@@ -271,24 +271,24 @@ function C5Ch4FractionOpsStage({ playChime }: Pick<DomainVisualStageProps, "play
 
   const active = examples[exIdx];
   return (
-    <div className="flex-1 flex flex-col justify-between gap-2.5 bg-slate-950/70 border border-slate-800 rounded-2xl p-3">
+    <div className="flex-1 flex flex-col justify-between gap-2.5 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3">
       <div className="flex flex-wrap gap-1.5">
         {examples.map((e, i) => (
           <button
             key={e.title}
             type="button"
             onClick={() => { setExIdx(i); playChime("correct"); }}
-            className={`px-2 py-1 rounded-lg text-[11px] font-bold border ${exIdx === i ? "bg-rose-600 border-rose-400 text-white" : "bg-slate-900 border-slate-700 text-slate-300"}`}
+            className={`px-2 py-1 rounded-lg text-[11px] font-bold border ${exIdx === i ? "bg-rose-600 border-rose-400 text-slate-900" : "bg-white shadow-2xs border-slate-200 text-slate-700"}`}
           >
             {e.title}
           </button>
         ))}
       </div>
-      <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-2.5">
-        <p className="text-xs sm:text-sm font-black text-amber-300">{active.steps}</p>
-        <div className="flex h-7 w-full rounded-xl overflow-hidden border border-slate-700">
+      <div className="p-3 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)] space-y-2.5">
+        <p className="text-xs sm:text-sm font-black text-amber-800">{active.steps}</p>
+        <div className="flex h-7 w-full rounded-xl overflow-hidden border border-slate-200">
           {active.bars.map((b) => (
-            <div key={b.label} className={`${b.color} flex items-center justify-center text-[10px] font-black text-white px-1 truncate`} style={{ width: `${b.pct}%` }}>
+            <div key={b.label} className={`${b.color} flex items-center justify-center text-[10px] font-black text-slate-900 px-1 truncate`} style={{ width: `${b.pct}%` }}>
               {b.label}
             </div>
           ))}
@@ -310,22 +310,22 @@ function C5Ch5DecimalStage({ playChime }: Pick<DomainVisualStageProps, "playChim
     { label: "রেজার পরিবার (৩৬.৫ কেজি)", calc: "ভাই ০.৮× (২৯.২) • বাবা ১.৬× (৫৮.৪)", ans: "পার্থক্য ২৯.২ কেজি" },
   ];
   return (
-    <div className="flex-1 flex flex-col justify-between gap-2.5 bg-slate-950/70 border border-slate-800 rounded-2xl p-3">
+    <div className="flex-1 flex flex-col justify-between gap-2.5 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3">
       <div className="grid grid-cols-2 gap-1.5">
         {items.map((it, i) => (
           <button
             key={it.label}
             type="button"
             onClick={() => { setIdx(i); playChime("click"); }}
-            className={`px-2 py-1.5 rounded-xl text-xs font-bold border ${idx === i ? "bg-cyan-600 border-cyan-400 text-white" : "bg-slate-900 border-slate-800 text-slate-300"}`}
+            className={`px-2 py-1.5 rounded-xl text-xs font-bold border ${idx === i ? "bg-cyan-600 border-cyan-400 text-slate-900" : "bg-white shadow-2xs border-[var(--vs-border)] text-slate-700"}`}
           >
             {it.label}
           </button>
         ))}
       </div>
-      <div className="p-3 rounded-xl bg-slate-900 border border-cyan-500/30 space-y-1">
-        <p className="text-xs text-slate-300 font-bold">{items[idx].calc}</p>
-        <p className="text-xl font-black text-cyan-300">উত্তর: {items[idx].ans}</p>
+      <div className="p-3 rounded-xl bg-white shadow-2xs border border-cyan-500/30 space-y-1">
+        <p className="text-xs text-slate-700 font-bold">{items[idx].calc}</p>
+        <p className="text-xl font-black text-cyan-800">উত্তর: {items[idx].ans}</p>
       </div>
     </div>
   );
@@ -344,7 +344,7 @@ function C5Ch6PercentageStage({ playChime, handleSpeak }: Pick<DomainVisualStage
   const totalPayable = 5000 + totalInterest;
 
   return (
-    <div className="flex-1 flex flex-col justify-between gap-2 bg-slate-950/70 border border-slate-800 rounded-2xl p-3">
+    <div className="flex-1 flex flex-col justify-between gap-2 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3">
       <div className="flex flex-wrap items-center justify-between gap-1.5">
         <div className="flex flex-wrap gap-1">
           {[
@@ -357,33 +357,33 @@ function C5Ch6PercentageStage({ playChime, handleSpeak }: Pick<DomainVisualStage
               key={p.v}
               type="button"
               onClick={() => { setPct(p.v); playChime("correct"); }}
-              className={`px-2 py-1 rounded-lg text-[11px] font-bold border ${pct === p.v ? "bg-emerald-600 border-emerald-400 text-white" : "bg-slate-900 border-slate-700 text-slate-300"}`}
+              className={`px-2 py-1 rounded-lg text-[11px] font-bold border ${pct === p.v ? "bg-emerald-600 border-emerald-400 text-slate-900" : "bg-white shadow-2xs border-slate-200 text-slate-700"}`}
             >
               {p.t}
             </button>
           ))}
         </div>
-        <span className="text-xs font-black text-emerald-300">{toBnDigits(pct)} / ১০০ = {toBnDigits(pct)}%</span>
+        <span className="text-xs font-black text-[#006A4E]">{toBnDigits(pct)} / ১০০ = {toBnDigits(pct)}%</span>
       </div>
 
       {/* 10x10 SVG/CSS Grid */}
-      <div className="grid grid-cols-10 gap-0.5 bg-slate-900 p-1.5 rounded-xl border border-slate-800">
+      <div className="grid grid-cols-10 gap-0.5 bg-white shadow-2xs p-1.5 rounded-xl border border-[var(--vs-border)]">
         {Array.from({ length: 100 }, (_, i) => (
-          <div key={i} className={`h-2 rounded-[2px] ${i < pct ? "bg-emerald-500" : "bg-slate-800"}`} />
+          <div key={i} className={`h-2 rounded-[2px] ${i < pct ? "bg-emerald-500" : "bg-white shadow-2xs"}`} />
         ))}
       </div>
 
       {/* Simple interest slider */}
-      <div className="p-2.5 rounded-xl bg-slate-900 border border-amber-500/30 space-y-1">
+      <div className="p-2.5 rounded-xl bg-white shadow-2xs border border-amber-500/30 space-y-1">
         <div className="flex items-center justify-between text-xs font-bold">
-          <span className="text-amber-300">জসীমের ঋণ (৫০০০ টাকা, ৮%, {toBnDigits(years)} বছর):</span>
-          <button type="button" onClick={() => handleSpeak(`${toBnDigits(years)} বছরে মুনাফা ${toBnDigits(totalInterest)} টাকা, মোট ${toBnDigits(totalPayable)} টাকা`)} className="text-sky-300 hover:text-white flex items-center gap-1">
+          <span className="text-amber-800">জসীমের ঋণ (৫০০০ টাকা, ৮%, {toBnDigits(years)} বছর):</span>
+          <button type="button" onClick={() => handleSpeak(`${toBnDigits(years)} বছরে মুনাফা ${toBnDigits(totalInterest)} টাকা, মোট ${toBnDigits(totalPayable)} টাকা`)} className="text-sky-800 hover:text-slate-900 flex items-center gap-1">
             <Volume2 className="w-3.5 h-3.5" /> বলো
           </button>
         </div>
         <input type="range" min={1} max={5} value={years} onChange={(e) => { setYears(Number(e.target.value)); playChime("click"); }} className="w-full accent-amber-500" aria-label="বছরের সংখ্যা" />
-        <p className="text-xs text-white font-bold">
-          মুনাফা = <span className="text-emerald-300">{toBnDigits(totalInterest)} টাকা</span> • মোট পরিশোধ = <span className="text-amber-300">{toBnDigits(totalPayable)} টাকা</span>
+        <p className="text-xs text-slate-900 font-bold">
+          মুনাফা = <span className="text-[#006A4E]">{toBnDigits(totalInterest)} টাকা</span> • মোট পরিশোধ = <span className="text-amber-800">{toBnDigits(totalPayable)} টাকা</span>
         </p>
       </div>
     </div>
@@ -415,33 +415,33 @@ function C5Ch7AverageStage({ playChime }: Pick<DomainVisualStageProps, "playChim
       />
 
       {tab === "heights" ? (
-        <div className="flex-1 flex flex-col justify-between gap-2 bg-slate-950/70 border border-slate-800 rounded-2xl p-3">
-          <div className="flex items-end justify-between gap-2 h-28 px-2 pt-4 pb-1 bg-slate-900 rounded-xl border border-slate-800 relative">
+        <div className="flex-1 flex flex-col justify-between gap-2 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3">
+          <div className="flex items-end justify-between gap-2 h-28 px-2 pt-4 pb-1 bg-white shadow-2xs rounded-xl border border-[var(--vs-border)] relative">
             {students.map((st) => {
               const barH = 35 + (st.h - 135) * 4;
               return (
                 <div key={st.name} className="flex-1 flex flex-col items-center justify-end h-full gap-1">
-                  <span className="text-[10px] font-black text-amber-300">{toBnDigits(st.h)}</span>
+                  <span className="text-[10px] font-black text-amber-800">{toBnDigits(st.h)}</span>
                   <div className={`w-full max-w-[34px] rounded-t-lg ${st.h >= 142 ? "bg-emerald-500" : "bg-sky-500"}`} style={{ height: `${barH}%` }} />
-                  <span className="text-[10px] font-bold text-slate-300">{st.name}</span>
+                  <span className="text-[10px] font-bold text-slate-700">{st.name}</span>
                 </div>
               );
             })}
           </div>
-          <p className="text-xs text-emerald-300 font-bold">যোগফল = ৭১০ সেমি ÷ ৫ = গড় ১৪২ সেমি • (সর্বোচ্চ ২ গড় ১৪৫ − সর্বনিম্ন ২ গড় ১৩৯ = ৬ সেমি)</p>
+          <p className="text-xs text-[#006A4E] font-bold">যোগফল = ৭১০ সেমি ÷ ৫ = গড় ১৪২ সেমি • (সর্বোচ্চ ২ গড় ১৪৫ − সর্বনিম্ন ২ গড় ১৩৯ = ৬ সেমি)</p>
         </div>
       ) : (
-        <div className="flex-1 flex flex-col justify-between gap-2 bg-slate-950/70 border border-slate-800 rounded-2xl p-3">
+        <div className="flex-1 flex flex-col justify-between gap-2 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <div className="p-2.5 rounded-xl bg-slate-900 border border-emerald-500/30 space-y-1">
-              <p className="text-xs font-black text-emerald-300">ক্রিকেটারের ১০ম ইনিংস</p>
-              <p className="text-xs text-slate-300">১০×৫০ − ৯×৪৯ = ৫০০ − ৪৪১</p>
-              <p className="text-base font-black text-white">উত্তর: ৫৯ রান</p>
+            <div className="p-2.5 rounded-xl bg-white shadow-2xs border border-emerald-500/30 space-y-1">
+              <p className="text-xs font-black text-[#006A4E]">ক্রিকেটারের ১০ম ইনিংস</p>
+              <p className="text-xs text-slate-700">১০×৫০ − ৯×৪৯ = ৫০০ − ৪৪১</p>
+              <p className="text-base font-black text-slate-900">উত্তর: ৫৯ রান</p>
             </div>
-            <div className="p-2.5 rounded-xl bg-slate-900 border border-amber-500/30 space-y-1">
-              <p className="text-xs font-black text-amber-300">শিক্ষকের বয়স নির্ণয়</p>
-              <p className="text-xs text-slate-300">২৫×১৫ − ২৪×১৪ = ৩৭৫ − ৩৩৬</p>
-              <p className="text-base font-black text-white">উত্তর: ৩৯ বছর</p>
+            <div className="p-2.5 rounded-xl bg-white shadow-2xs border border-amber-500/30 space-y-1">
+              <p className="text-xs font-black text-amber-800">শিক্ষকের বয়স নির্ণয়</p>
+              <p className="text-xs text-slate-700">২৫×১৫ − ২৪×১৪ = ৩৭৫ − ৩৩৬</p>
+              <p className="text-base font-black text-slate-900">উত্তর: ৩৯ বছর</p>
             </div>
           </div>
         </div>
@@ -475,7 +475,7 @@ function C5Ch8MeasurementStage({ playChime }: Pick<DomainVisualStageProps, "play
       />
 
       {tab === "area" ? (
-        <div className="flex-1 flex items-center justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3">
+        <div className="flex-1 flex items-center justify-between gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3">
           <svg viewBox="0 0 220 120" className="w-44 h-24 shrink-0" aria-label="সামান্তরিকের অর্ধেক হিসেবে ত্রিভুজ">
             <polygon points="30,100 170,100 195,25 55,25" fill="rgba(245,158,11,0.22)" stroke="#fbbf24" strokeWidth="2.5" strokeLinejoin="round" />
             <polygon points="30,100 170,100 55,25" fill="rgba(16,185,129,0.3)" stroke="#34d399" strokeWidth="2.5" strokeLinejoin="round" />
@@ -484,23 +484,23 @@ function C5Ch8MeasurementStage({ playChime }: Pick<DomainVisualStageProps, "play
             <text x="80" y="65" fill="#e2e8f0" fontSize="10" fontWeight="bold">উচ্চতা ২৫ মি</text>
           </svg>
           <div className="space-y-1 text-xs">
-            <p className="font-black text-amber-300">সামান্তরিক = ৪০ × ২৫ = ১,০০০ বর্গমি</p>
-            <p className="font-black text-emerald-300">ত্রিভুজ = (ভূমি × উচ্চতা) ÷ ২</p>
-            <p className="text-[11px] text-slate-300">১ হেক্টর = ১০,০০০ বর্গমি • ১ এয়র = ১০০ বর্গমি</p>
+            <p className="font-black text-amber-800">সামান্তরিক = ৪০ × ২৫ = ১,০০০ বর্গমি</p>
+            <p className="font-black text-[#006A4E]">ত্রিভুজ = (ভূমি × উচ্চতা) ÷ ২</p>
+            <p className="text-[11px] text-slate-700">১ হেক্টর = ১০,০০০ বর্গমি • ১ এয়র = ১০০ বর্গমি</p>
           </div>
         </div>
       ) : (
-        <div className="flex-1 flex flex-col justify-between gap-2 bg-slate-950/70 border border-slate-800 rounded-2xl p-3">
+        <div className="flex-1 flex flex-col justify-between gap-2 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3">
           <div className="flex flex-wrap gap-1">
             {clocks.map((c, i) => (
-              <button key={c.t12} type="button" onClick={() => { setClockIdx(i); playChime("correct"); }} className={`px-2 py-1 rounded-lg text-[11px] font-bold border ${clockIdx === i ? "bg-sky-600 border-sky-400 text-white" : "bg-slate-900 border-slate-700 text-slate-300"}`}>
+              <button key={c.t12} type="button" onClick={() => { setClockIdx(i); playChime("correct"); }} className={`px-2 py-1 rounded-lg text-[11px] font-bold border ${clockIdx === i ? "bg-sky-600 border-sky-400 text-slate-900" : "bg-white shadow-2xs border-slate-200 text-slate-700"}`}>
                 {c.t12}
               </button>
             ))}
           </div>
-          <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
-            <p className="text-base font-black text-sky-300">{clocks[clockIdx].t24}</p>
-            <p className="text-xs text-slate-300">{clocks[clockIdx].note}</p>
+          <div className="p-2.5 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)]">
+            <p className="text-base font-black text-sky-800">{clocks[clockIdx].t24}</p>
+            <p className="text-xs text-slate-700">{clocks[clockIdx].note}</p>
           </div>
         </div>
       )}
@@ -575,7 +575,7 @@ function C5Ch9GeometryStage({ playChime, handleSpeak }: Pick<DomainVisualStagePr
   const active = shapes[shapeIdx];
 
   return (
-    <div className="flex-1 flex flex-col justify-between gap-2 bg-slate-950/70 border border-slate-800 rounded-2xl p-3">
+    <div className="flex-1 flex flex-col justify-between gap-2 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3">
       <div className="flex flex-wrap gap-1">
         {shapes.map((s, idx) => (
           <button
@@ -586,19 +586,19 @@ function C5Ch9GeometryStage({ playChime, handleSpeak }: Pick<DomainVisualStagePr
               playChime("correct");
               handleSpeak(`${s.name}। ${s.desc}`);
             }}
-            className={`px-2 py-1 rounded-lg text-[11px] font-bold border ${shapeIdx === idx ? "bg-violet-600 border-violet-400 text-white" : "bg-slate-900 border-slate-700 text-slate-300"}`}
+            className={`px-2 py-1 rounded-lg text-[11px] font-bold border ${shapeIdx === idx ? "bg-violet-600 border-violet-400 text-slate-900" : "bg-white shadow-2xs border-slate-200 text-slate-700"}`}
           >
             {s.name}
           </button>
         ))}
       </div>
-      <div className="flex items-center justify-between gap-3 bg-slate-900 rounded-xl p-2.5 border border-slate-800">
+      <div className="flex items-center justify-between gap-3 bg-white shadow-2xs rounded-xl p-2.5 border border-[var(--vs-border)]">
         <svg viewBox="0 0 200 132" className="w-36 h-24 shrink-0" aria-label={active.name}>
           {active.svg}
         </svg>
         <div className="space-y-1">
-          <p className="text-sm font-black text-white">{active.name}</p>
-          <p className="text-xs text-emerald-300">{active.desc}</p>
+          <p className="text-sm font-black text-slate-900">{active.name}</p>
+          <p className="text-xs text-[#006A4E]">{active.desc}</p>
         </div>
       </div>
     </div>
@@ -638,7 +638,7 @@ function C5Ch10DataStage({ playChime, handleSpeak }: Pick<DomainVisualStageProps
       />
 
       {tab === "pie" ? (
-        <div className="flex-1 flex items-center justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-3">
+        <div className="flex-1 flex items-center justify-between gap-3 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3">
           <svg viewBox="0 0 120 120" className="w-28 h-28 shrink-0" aria-label="তাফরিনের ৪৮টি বই পাই চার্ট">
             {slices.map((s, i) => (
               <path
@@ -663,7 +663,7 @@ function C5Ch10DataStage({ playChime, handleSpeak }: Pick<DomainVisualStageProps
                 key={s.label}
                 type="button"
                 onClick={() => { setSelectedSlice(i); playChime("click"); }}
-                className={`w-full px-2 py-1 rounded-lg text-xs font-bold flex items-center justify-between border ${selectedSlice === i ? "bg-slate-800 border-amber-400 text-white" : "bg-slate-900 border-slate-800 text-slate-300"}`}
+                className={`w-full px-2 py-1 rounded-lg text-xs font-bold flex items-center justify-between border ${selectedSlice === i ? "bg-white shadow-2xs border-amber-400 text-slate-900" : "bg-white shadow-2xs border-[var(--vs-border)] text-slate-700"}`}
               >
                 <span className="flex items-center gap-1.5">
                   <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: s.color }} />
@@ -675,17 +675,17 @@ function C5Ch10DataStage({ playChime, handleSpeak }: Pick<DomainVisualStageProps
           </div>
         </div>
       ) : (
-        <div className="flex-1 flex flex-col justify-between gap-2 bg-slate-950/70 border border-slate-800 rounded-2xl p-3">
-          <div className="flex items-end justify-center h-28 px-4 pt-4 pb-1 bg-slate-900 rounded-xl border border-slate-800">
+        <div className="flex-1 flex flex-col justify-between gap-2 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3">
+          <div className="flex items-end justify-center h-28 px-4 pt-4 pb-1 bg-white shadow-2xs rounded-xl border border-[var(--vs-border)]">
             {histBars.map((bar) => (
               <div key={bar.range} className="flex-1 flex flex-col items-center justify-end h-full">
-                <span className="text-[10px] font-black text-white mb-0.5">{toBnDigits(bar.freq)}</span>
+                <span className="text-[10px] font-black text-slate-900 mb-0.5">{toBnDigits(bar.freq)}</span>
                 <div className={`w-full ${bar.color} border-r border-slate-900`} style={{ height: `${bar.freq * 18}%` }} />
-                <span className="text-[10px] font-bold text-slate-300 mt-1">{bar.range}</span>
+                <span className="text-[10px] font-bold text-slate-700 mt-1">{bar.range}</span>
               </div>
             ))}
           </div>
-          <p className="text-xs text-emerald-300 font-bold">লক্ষ্য করো: আয়তলেখে স্তম্ভগুলো গায়ে গায়ে লাগানো এবং ভূমি = শ্রেণি ব্যবধান (১০)!</p>
+          <p className="text-xs text-[#006A4E] font-bold">লক্ষ্য করো: আয়তলেখে স্তম্ভগুলো গায়ে গায়ে লাগানো এবং ভূমি = শ্রেণি ব্যবধান (১০)!</p>
         </div>
       )}
     </div>
@@ -719,20 +719,20 @@ export default function Class5Math2026VisualStage({
 
   return (
     <div
-      className={`w-full rounded-3xl bg-slate-900 border border-emerald-700/50 p-4 sm:p-5 flex flex-col justify-between gap-3 text-slate-100 shadow-2xl ${
+      className={`w-full rounded-3xl vs-storybook-canvas border p-4 sm:p-5 flex flex-col justify-between gap-3 text-slate-800 shadow-xs ${
         isFullTheater ? "min-h-[340px]" : ""
       }`}
     >
       {/* Header */}
-      <div className="flex items-start justify-between gap-3 border-b border-slate-800 pb-2.5">
+      <div className="flex items-start justify-between gap-3 border-b border-[var(--vs-border)] pb-2.5">
         <div>
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-black border border-emerald-500/30">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-[#006A4E] text-[11px] font-black border border-emerald-500/30">
             🧮 ৫ম শ্রেণি গণিত ইন্টারেক্টিভ ল্যাব
           </span>
-          <h3 className="text-sm sm:text-base font-black text-white mt-1 leading-snug">{deck.unit}</h3>
+          <h3 className="text-sm sm:text-base font-black text-slate-900 mt-1 leading-snug">{deck.unit}</h3>
         </div>
         <div className="text-right shrink-0">
-          <span className="text-xs font-bold text-slate-400">স্লাইড {toBnDigits(slideId)}/{toBnDigits(deck.totalSlides)}</span>
+          <span className="text-xs font-bold text-slate-600">স্লাইড {toBnDigits(slideId)}/{toBnDigits(deck.totalSlides)}</span>
         </div>
       </div>
 
@@ -740,12 +740,12 @@ export default function Class5Math2026VisualStage({
       {renderChapterLab()}
 
       {/* Slide Focus Footer */}
-      <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-800 text-[11px] text-slate-300">
+      <div className="flex items-center justify-between gap-2 pt-2 border-t border-[var(--vs-border)] text-[11px] text-slate-700">
         <span className="truncate">{currentSlide.subtitle || currentSlide.title}</span>
         <button
           type="button"
           onClick={() => handleSpeak(currentSlide.content.englishText?.[0] || currentSlide.title)}
-          className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 font-bold flex items-center gap-1 shrink-0"
+          className="px-2.5 py-1 rounded-lg bg-white shadow-2xs hover:bg-slate-100 text-[#006A4E] font-bold flex items-center gap-1 shrink-0"
         >
           <Volume2 className="w-3.5 h-3.5" /> শুনুন
         </button>

@@ -199,22 +199,22 @@ export default function Class3Bangla2026VisualStage({
 
   return (
     <div
-      className={`w-full h-full flex flex-col justify-between bg-[#141415] border border-white/[0.08] rounded-2xl p-4 text-[#ededed] ${
+      className={`w-full h-full flex flex-col justify-between vs-storybook-canvas border border-[var(--vs-border)] rounded-2xl p-4 text-slate-900 ${
         isFullTheater ? "min-h-[380px]" : ""
       }`}
     >
       {/* Header */}
-      <div className="flex items-start justify-between gap-3 pb-3 border-b border-white/[0.08]">
+      <div className="flex items-start justify-between gap-3 pb-3 border-b border-[var(--vs-border)]">
         <div className="min-w-0">
           <div className="flex items-center gap-2 text-xs text-[#85858b] font-normal">
             <BookOpen className="w-4 h-4 text-[#10b981] shrink-0" strokeWidth={1.5} />
             <span>তৃতীয় শ্রেণি · আমার বাংলা বই</span>
           </div>
-          <h3 className="text-sm sm:text-base font-semibold text-[#ededed] truncate mt-1">
+          <h3 className="text-sm sm:text-base font-semibold text-slate-900 truncate mt-1">
             {deck.lesson}
           </h3>
         </div>
-        <span className="text-xs font-medium text-[#a1a1a6] tabular-nums shrink-0 pt-0.5">
+        <span className="text-xs font-medium text-slate-600 tabular-nums shrink-0 pt-0.5">
           স্লাইড {toBnDigits(slideId)}/{toBnDigits(deck.totalSlides)}
         </span>
       </div>
@@ -235,8 +235,8 @@ export default function Class3Bangla2026VisualStage({
               onClick={() => selectTab(tab.id)}
               className={`h-9 px-2.5 rounded-lg text-xs font-medium flex items-center justify-center gap-1.5 border transition-colors cursor-pointer ${
                 active
-                  ? "bg-[#242428] border-[#10b981]/60 text-[#ededed]"
-                  : "bg-[#1b1b1d] border-white/[0.06] text-[#a1a1a6] hover:bg-[#222225] hover:text-[#ededed]"
+                  ? "bg-[var(--vs-tint)] border-[#10b981]/60 text-slate-900"
+                  : "bg-white/95 shadow-2xs border-[var(--vs-border)] text-slate-600 hover:bg-slate-100 hover:text-slate-900"
               }`}
             >
               <Icon
@@ -253,8 +253,8 @@ export default function Class3Bangla2026VisualStage({
       {activeTab === "lab" && (
         <div className="flex-1 flex flex-col justify-between gap-3">
           {isKar ? (
-            <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-3">
-              <p className="text-xs font-medium text-[#a1a1a6]">
+            <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-3">
+              <p className="text-xs font-medium text-slate-600">
                 ১০টি কারচিহ্ন বেছে বর্ণের সাথে শব্দ দেখো
               </p>
               <div className="grid grid-cols-5 gap-2">
@@ -269,8 +269,8 @@ export default function Class3Bangla2026VisualStage({
                     }}
                     className={`py-2 rounded-lg border text-center transition-colors cursor-pointer ${
                       karIdx === idx
-                        ? "bg-[#242428] border-[#10b981] text-[#6ee7b7]"
-                        : "bg-[#141415] border-white/[0.06] text-[#a1a1a6] hover:text-[#ededed]"
+                        ? "bg-[var(--vs-tint)] border-[#10b981] text-[#6ee7b7]"
+                        : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-600 hover:text-slate-900"
                     }`}
                   >
                     <span className="text-base font-semibold block leading-tight">{item.sign}</span>
@@ -278,7 +278,7 @@ export default function Class3Bangla2026VisualStage({
                   </button>
                 ))}
               </div>
-              <div className="p-3 rounded-lg bg-[#141415] border border-white/[0.06] space-y-1.5">
+              <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[var(--vs-border)] space-y-1.5">
                 <p className="text-xs font-medium text-[#6ee7b7]">
                   {KARCHIHNO_ITEMS[karIdx].name} ({KARCHIHNO_ITEMS[karIdx].sign}) যুক্ত শব্দ
                 </p>
@@ -288,7 +288,7 @@ export default function Class3Bangla2026VisualStage({
                       key={c}
                       type="button"
                       onClick={() => handleSpeak(c)}
-                      className="px-2.5 py-1 rounded-md bg-[#242428] border border-white/[0.06] text-xs font-normal text-[#ededed] hover:border-[#10b981]/50 cursor-pointer"
+                      className="px-2.5 py-1 rounded-md bg-[var(--vs-tint)] border border-[var(--vs-border)] text-xs font-normal text-slate-900 hover:border-[#10b981]/50 cursor-pointer"
                     >
                       {c}
                     </button>
@@ -297,7 +297,7 @@ export default function Class3Bangla2026VisualStage({
               </div>
             </div>
           ) : isFola ? (
-            <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-3">
+            <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-3">
               <div className="grid grid-cols-4 gap-2">
                 {FOLACHIHNO_ITEMS.map((item, idx) => (
                   <button
@@ -309,8 +309,8 @@ export default function Class3Bangla2026VisualStage({
                     }}
                     className={`py-2 px-2 rounded-lg border text-xs font-medium transition-colors cursor-pointer ${
                       folaIdx === idx
-                        ? "bg-[#242428] border-[#10b981] text-[#6ee7b7]"
-                        : "bg-[#141415] border-white/[0.06] text-[#a1a1a6] hover:text-[#ededed]"
+                        ? "bg-[var(--vs-tint)] border-[#10b981] text-[#6ee7b7]"
+                        : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-600 hover:text-slate-900"
                     }`}
                   >
                     {item.name}
@@ -326,15 +326,15 @@ export default function Class3Bangla2026VisualStage({
                       playChime("click");
                       handleSpeak(`${ex.word}। ${ex.sentence}`);
                     }}
-                    className="w-full p-2.5 rounded-lg bg-[#141415] border border-white/[0.06] hover:border-[#10b981]/40 flex items-center justify-between gap-2 text-left cursor-pointer"
+                    className="w-full p-2.5 rounded-lg bg-[#F8FAFC] border border-[var(--vs-border)] hover:border-[#10b981]/40 flex items-center justify-between gap-2 text-left cursor-pointer"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <span className="w-9 h-9 rounded-lg bg-[#242428] border border-white/[0.08] flex items-center justify-center text-sm font-semibold text-[#6ee7b7] shrink-0">
+                      <span className="w-9 h-9 rounded-lg bg-[var(--vs-tint)] border border-[var(--vs-border)] flex items-center justify-center text-sm font-semibold text-[#6ee7b7] shrink-0">
                         {ex.cluster}
                       </span>
                       <div className="min-w-0">
-                        <p className="text-xs font-semibold text-[#ededed]">{ex.word}</p>
-                        <p className="text-xs text-[#a1a1a6] truncate">{ex.sentence}</p>
+                        <p className="text-xs font-semibold text-slate-900">{ex.word}</p>
+                        <p className="text-xs text-slate-600 truncate">{ex.sentence}</p>
                       </div>
                     </div>
                     <Volume2 className="w-4 h-4 text-[#85858b] shrink-0" strokeWidth={1.5} />
@@ -343,8 +343,8 @@ export default function Class3Bangla2026VisualStage({
               </div>
             </div>
           ) : isSigns ? (
-            <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-3">
-              <p className="text-xs font-medium text-[#a1a1a6]">
+            <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-3">
+              <p className="text-xs font-medium text-slate-600">
                 পাঠ্যবইয়ের ১০টি প্রতীক স্পর্শ করে নিয়ম জানো
               </p>
               <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
@@ -359,28 +359,28 @@ export default function Class3Bangla2026VisualStage({
                     }}
                     className={`p-2 rounded-lg border text-xs font-medium transition-colors cursor-pointer ${
                       signIdx === idx
-                        ? "bg-[#242428] border-[#10b981] text-[#ededed]"
-                        : "bg-[#141415] border-white/[0.06] text-[#a1a1a6] hover:text-[#ededed]"
+                        ? "bg-[var(--vs-tint)] border-[#10b981] text-slate-900"
+                        : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-600 hover:text-slate-900"
                     }`}
                   >
                     {s.code}
                   </button>
                 ))}
               </div>
-              <div className="p-3 rounded-lg bg-[#141415] border border-white/[0.06] flex items-center justify-between gap-3">
+              <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[var(--vs-border)] flex items-center justify-between gap-3">
                 <div>
                   <span className="text-[11px] font-medium text-[#10b981]">
                     শ্রেণি: {SAFETY_SIGNS_C3[signIdx].group}
                   </span>
-                  <p className="text-sm font-medium text-[#ededed] mt-0.5">
+                  <p className="text-sm font-medium text-slate-900 mt-0.5">
                     {SAFETY_SIGNS_C3[signIdx].meaning}
                   </p>
                 </div>
-                <Volume2 className="w-4 h-4 text-[#a1a1a6] shrink-0" strokeWidth={1.5} />
+                <Volume2 className="w-4 h-4 text-slate-600 shrink-0" strokeWidth={1.5} />
               </div>
             </div>
           ) : isPunct ? (
-            <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-3">
+            <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-3">
               <div className="grid grid-cols-2 gap-2">
                 {punctSamples.map((p, idx) => (
                   <button
@@ -393,25 +393,25 @@ export default function Class3Bangla2026VisualStage({
                     }}
                     className={`p-2 rounded-lg border text-left text-xs transition-colors cursor-pointer ${
                       punctIdx === idx
-                        ? "bg-[#242428] border-[#10b981] text-[#ededed]"
-                        : "bg-[#141415] border-white/[0.06] text-[#a1a1a6]"
+                        ? "bg-[var(--vs-tint)] border-[#10b981] text-slate-900"
+                        : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-600"
                     }`}
                   >
                     {p.raw}
                   </button>
                 ))}
               </div>
-              <div className="p-3 rounded-lg bg-[#141415] border border-white/[0.06] space-y-1">
+              <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[var(--vs-border)] space-y-1">
                 <span className="text-[11px] text-[#10b981] font-medium">
                   সঠিক বিরামচিহ্ন ({punctSamples[punctIdx].rule})
                 </span>
-                <p className="text-sm font-semibold text-[#ededed]">
+                <p className="text-sm font-semibold text-slate-900">
                   {punctSamples[punctIdx].fixed}
                 </p>
               </div>
             </div>
           ) : isForm ? (
-            <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-3">
+            <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-medium text-[#10b981] flex items-center gap-1.5">
                   <ClipboardList className="w-4 h-4" strokeWidth={1.5} />
@@ -419,16 +419,16 @@ export default function Class3Bangla2026VisualStage({
                 </span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <label className="text-xs text-[#a1a1a6] space-y-1 block">
+                <label className="text-xs text-slate-600 space-y-1 block">
                   <span>প্রতিযোগীর নাম</span>
                   <input
                     type="text"
                     value={formName}
                     onChange={(e) => setFormName(e.target.value)}
-                    className="w-full h-9 px-2.5 rounded-lg bg-[#141415] border border-white/[0.08] text-xs text-[#ededed]"
+                    className="w-full h-9 px-2.5 rounded-lg bg-[#F8FAFC] border border-[var(--vs-border)] text-xs text-slate-900"
                   />
                 </label>
-                <div className="text-xs text-[#a1a1a6] space-y-1">
+                <div className="text-xs text-slate-600 space-y-1">
                   <span>অংশগ্রহণের বিষয় (বিজ্ঞপ্তি ক–চ)</span>
                   <div className="flex flex-wrap gap-1.5">
                     {["দেশের গান", "গল্প বলা", "ছড়াগান", "কবিতা আবৃত্তি", "নাচ", "ছবি আঁকা"].map((ev) => (
@@ -441,8 +441,8 @@ export default function Class3Bangla2026VisualStage({
                         }}
                         className={`px-2 py-1 rounded-md text-[11px] border cursor-pointer ${
                           formEvent === ev
-                            ? "bg-[#242428] border-[#10b981] text-[#6ee7b7]"
-                            : "bg-[#141415] border-white/[0.06] text-[#a1a1a6]"
+                            ? "bg-[var(--vs-tint)] border-[#10b981] text-[#6ee7b7]"
+                            : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-600"
                         }`}
                       >
                         {ev}
@@ -451,7 +451,7 @@ export default function Class3Bangla2026VisualStage({
                   </div>
                 </div>
               </div>
-              <div className="p-2.5 rounded-lg bg-[#141415] border border-white/[0.06] text-xs text-[#ededed] flex items-center justify-between gap-2">
+              <div className="p-2.5 rounded-lg bg-[#F8FAFC] border border-[var(--vs-border)] text-xs text-slate-900 flex items-center justify-between gap-2">
                 <span>
                   প্রস্তুত ফরম: {formName || "শিক্ষার্থী"} · তৃতীয় শ্রেণি · বিষয়: {formEvent}
                 </span>
@@ -459,7 +459,7 @@ export default function Class3Bangla2026VisualStage({
               </div>
             </div>
           ) : (
-            <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-2.5">
+            <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-2.5">
               {/* Warm Khata Stanza / Reading Card */}
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-medium text-[#10b981]">
@@ -477,8 +477,8 @@ export default function Class3Bangla2026VisualStage({
                         }}
                         className={`px-2 py-1 rounded-md text-[11px] font-medium border tabular-nums cursor-pointer ${
                           (stanzaIdx % readingParagraphs.length) === idx
-                            ? "bg-[#242428] border-[#10b981] text-[#ededed]"
-                            : "bg-[#141415] border-white/[0.06] text-[#85858b]"
+                            ? "bg-[var(--vs-tint)] border-[#10b981] text-slate-900"
+                            : "bg-[#F8FAFC] border-[var(--vs-border)] text-[#85858b]"
                         }`}
                       >
                         অংশ {toBnDigits(idx + 1)}
@@ -487,7 +487,7 @@ export default function Class3Bangla2026VisualStage({
                   </div>
                 )}
               </div>
-              <div className="p-3 rounded-lg bg-[#141415] border border-[#efe9de]/[0.08] space-y-2">
+              <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#efe9de]/[0.08] space-y-2">
                 <p className="text-xs sm:text-sm text-[#efe9de] leading-relaxed font-normal">
                   {readingParagraphs[stanzaIdx % Math.max(1, readingParagraphs.length)]}
                 </p>
@@ -501,7 +501,7 @@ export default function Class3Bangla2026VisualStage({
                           deck.topic
                       );
                     }}
-                    className="h-8 px-2.5 rounded-lg bg-[#242428] hover:bg-[#2c2c31] border border-white/[0.08] text-xs font-medium text-[#6ee7b7] flex items-center gap-1.5 cursor-pointer"
+                    className="h-8 px-2.5 rounded-lg bg-[var(--vs-tint)] hover:bg-[#2c2c31] border border-[var(--vs-border)] text-xs font-medium text-[#6ee7b7] flex items-center gap-1.5 cursor-pointer"
                   >
                     <Volume2 className="w-3.5 h-3.5" strokeWidth={1.5} />
                     <span>আবৃত্তি ও পাঠ শুনুন</span>
@@ -513,7 +513,7 @@ export default function Class3Bangla2026VisualStage({
 
           {/* Vocabulary Bar across all Bangla lessons */}
           {vocabList.length > 0 && (
-            <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-2.5">
+            <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-2.5">
               <div className="flex flex-wrap gap-1.5">
                 {vocabList.map((v, idx) => (
                   <button
@@ -526,8 +526,8 @@ export default function Class3Bangla2026VisualStage({
                     }}
                     className={`h-8 px-2.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
                       safeVocabIdx === idx
-                        ? "bg-[#242428] border-[#10b981] text-[#ededed]"
-                        : "bg-[#141415] border-white/[0.06] text-[#a1a1a6] hover:text-[#ededed]"
+                        ? "bg-[var(--vs-tint)] border-[#10b981] text-slate-900"
+                        : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-600 hover:text-slate-900"
                     }`}
                   >
                     {v.word}
@@ -535,18 +535,18 @@ export default function Class3Bangla2026VisualStage({
                 ))}
               </div>
               {activeVocab && (
-                <div className="flex items-start justify-between gap-2 pt-1 border-t border-white/[0.06]">
+                <div className="flex items-start justify-between gap-2 pt-1 border-t border-[var(--vs-border)]">
                   <div className="min-w-0 space-y-0.5">
                     <p className="text-xs font-semibold text-[#6ee7b7]">
                       {activeVocab.word} — {activeVocab.meaning}
                     </p>
-                    <p className="text-xs text-[#a1a1a6] leading-snug">{activeVocab.example}</p>
+                    <p className="text-xs text-slate-600 leading-snug">{activeVocab.example}</p>
                   </div>
                   <button
                     type="button"
                     onClick={() => handleSpeak(`${activeVocab.word}। অর্থ: ${activeVocab.meaning}। ${activeVocab.example}`)}
                     aria-label="শব্দের অর্থ শুনুন"
-                    className="h-8 w-8 rounded-lg bg-[#242428] hover:bg-[#2c2c31] border border-white/[0.08] flex items-center justify-center text-[#10b981] shrink-0 cursor-pointer"
+                    className="h-8 w-8 rounded-lg bg-[var(--vs-tint)] hover:bg-[#2c2c31] border border-[var(--vs-border)] flex items-center justify-center text-[#10b981] shrink-0 cursor-pointer"
                   >
                     <Volume2 className="w-4 h-4" strokeWidth={1.5} />
                   </button>
@@ -560,8 +560,8 @@ export default function Class3Bangla2026VisualStage({
       {activeTab === "yuktaborno" && (
         <div className="flex-1 flex flex-col justify-between gap-3">
           {yuktList.length > 0 && (
-            <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-3">
-              <p className="text-xs font-medium text-[#a1a1a6]">
+            <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-3">
+              <p className="text-xs font-medium text-slate-600">
                 যুক্তবর্ণ চিহ্ন স্পর্শ করে ভাঙা রূপ ও শব্দ দেখো
               </p>
               <div className="grid grid-cols-4 sm:grid-cols-5 gap-2">
@@ -576,8 +576,8 @@ export default function Class3Bangla2026VisualStage({
                     }}
                     className={`h-11 rounded-lg border text-base font-semibold transition-colors cursor-pointer ${
                       safeYuktIdx === idx
-                        ? "bg-[#242428] border-[#10b981] text-[#6ee7b7]"
-                        : "bg-[#141415] border-white/[0.06] text-[#ededed] hover:border-white/20"
+                        ? "bg-[var(--vs-tint)] border-[#10b981] text-[#6ee7b7]"
+                        : "bg-[#F8FAFC] border-[var(--vs-border)] text-slate-900 hover:border-white/20"
                     }`}
                   >
                     {item.cluster}
@@ -585,10 +585,10 @@ export default function Class3Bangla2026VisualStage({
                 ))}
               </div>
               {activeYukt && (
-                <div className="p-3 rounded-lg bg-[#141415] border border-white/[0.06] flex items-center justify-between gap-3">
+                <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[var(--vs-border)] flex items-center justify-between gap-3">
                   <div className="min-w-0 space-y-0.5">
-                    <p className="text-xs text-[#a1a1a6]">
-                      বিশ্লেষণ: <span className="font-semibold text-[#ededed]">{activeYukt.breakdown}</span>
+                    <p className="text-xs text-slate-600">
+                      বিশ্লেষণ: <span className="font-semibold text-slate-900">{activeYukt.breakdown}</span>
                     </p>
                     <p className="text-sm font-semibold text-[#6ee7b7]">
                       নতুন শব্দ: {activeYukt.word}
@@ -600,7 +600,7 @@ export default function Class3Bangla2026VisualStage({
                       handleSpeak(`${activeYukt.cluster} ভেঙে হয় ${activeYukt.breakdown}। যেমন ${activeYukt.word}`)
                     }
                     aria-label="যুক্তবর্ণ শুনুন"
-                    className="h-9 w-9 rounded-lg bg-[#242428] border border-white/[0.08] flex items-center justify-center text-[#10b981] shrink-0 cursor-pointer"
+                    className="h-9 w-9 rounded-lg bg-[var(--vs-tint)] border border-[var(--vs-border)] flex items-center justify-center text-[#10b981] shrink-0 cursor-pointer"
                   >
                     <Volume2 className="w-4 h-4" strokeWidth={1.5} />
                   </button>
@@ -610,8 +610,8 @@ export default function Class3Bangla2026VisualStage({
           )}
 
           {oppList.length > 0 && (
-            <div className="bg-[#1b1b1d] border border-white/[0.08] rounded-xl p-3 space-y-2">
-              <p className="text-xs font-medium text-[#a1a1a6]">বিপরীত শব্দ জোড়া</p>
+            <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-2">
+              <p className="text-xs font-medium text-slate-600">বিপরীত শব্দ জোড়া</p>
               <div className="flex flex-wrap gap-2">
                 {oppList.map((pair) => (
                   <button
@@ -621,7 +621,7 @@ export default function Class3Bangla2026VisualStage({
                       playChime("click");
                       handleSpeak(`${pair.word}-এর বিপরীত শব্দ ${pair.opposite}`);
                     }}
-                    className="h-8 px-2.5 rounded-lg bg-[#141415] border border-white/[0.06] hover:border-[#10b981]/50 text-xs font-medium text-[#ededed] cursor-pointer"
+                    className="h-8 px-2.5 rounded-lg bg-[#F8FAFC] border border-[var(--vs-border)] hover:border-[#10b981]/50 text-xs font-medium text-slate-900 cursor-pointer"
                   >
                     <span>{pair.word}</span>
                     <span className="text-[#85858b] mx-1.5">↔</span>
@@ -640,13 +640,13 @@ export default function Class3Bangla2026VisualStage({
             {dialogueList.map((line, idx) => (
               <div
                 key={`${line.speaker}-${idx}`}
-                className="p-2.5 rounded-xl bg-[#1b1b1d] border border-white/[0.06] flex items-start justify-between gap-2.5"
+                className="p-2.5 rounded-xl bg-white/95 shadow-2xs border border-[var(--vs-border)] flex items-start justify-between gap-2.5"
               >
                 <div className="min-w-0 space-y-0.5">
                   <span className="text-xs font-semibold text-[#6ee7b7] block">
                     {line.speaker}
                   </span>
-                  <p className="text-xs text-[#ededed] leading-relaxed">{line.text}</p>
+                  <p className="text-xs text-slate-900 leading-relaxed">{line.text}</p>
                 </div>
                 <button
                   type="button"
@@ -655,7 +655,7 @@ export default function Class3Bangla2026VisualStage({
                     handleSpeak(`${line.speaker}: ${line.text}`);
                   }}
                   aria-label="সংলাপ শুনুন"
-                  className="h-8 w-8 rounded-lg bg-[#242428] hover:bg-[#2c2c31] border border-white/[0.08] flex items-center justify-center text-[#10b981] shrink-0 cursor-pointer"
+                  className="h-8 w-8 rounded-lg bg-[var(--vs-tint)] hover:bg-[#2c2c31] border border-[var(--vs-border)] flex items-center justify-center text-[#10b981] shrink-0 cursor-pointer"
                 >
                   <Volume2 className="w-3.5 h-3.5" strokeWidth={1.5} />
                 </button>
@@ -663,15 +663,15 @@ export default function Class3Bangla2026VisualStage({
             ))}
           </div>
 
-          <div className="p-2.5 rounded-xl bg-[#1b1b1d] border border-white/[0.06] text-xs text-[#a1a1a6]">
-            <span className="font-medium text-[#ededed]">মূল ভাবনা: </span>
+          <div className="p-2.5 rounded-xl bg-white/95 shadow-2xs border border-[var(--vs-border)] text-xs text-slate-600">
+            <span className="font-medium text-slate-900">মূল ভাবনা: </span>
             {deck.slides[0]?.content?.banglaExplanation || deck.topic}
           </div>
         </div>
       )}
 
       {/* Footer */}
-      <div className="pt-3 mt-3 border-t border-white/[0.08] flex items-center justify-between gap-2 text-xs text-[#85858b]">
+      <div className="pt-3 mt-3 border-t border-[var(--vs-border)] flex items-center justify-between gap-2 text-xs text-[#85858b]">
         <span className="truncate">{deck.unit}</span>
         <span className="text-[#10b981] font-medium shrink-0">২০ নম্বরের ওয়ার্কশিট</span>
       </div>

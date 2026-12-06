@@ -78,29 +78,29 @@ const POSTER_SLOGANS = [
   {
     text: "বেশি বেশি গাছ লাগাই",
     sub: "একটি গাছ মানে হাজার প্রাণের আশ্রয়",
-    bg: "from-emerald-800/80 to-teal-900/90",
-    accent: "text-emerald-200",
+    bg: "from-emerald-100 to-teal-100",
+    accent: "text-[#006A4E]",
     emoji: "🌳",
   },
   {
     text: "পাখির জন্য নিরাপদ পৃথিবী গড়ি",
     sub: "কাটা গাছ নয়—সবুজ ডালে পাখির বাসা হোক নিরাপদ",
-    bg: "from-sky-800/80 to-indigo-900/90",
-    accent: "text-sky-200",
+    bg: "from-sky-100 to-indigo-100",
+    accent: "text-sky-800",
     emoji: "🐦",
   },
   {
     text: "পরিবেশ সুন্দর রাখি",
     sub: "নির্দিষ্ট স্থানে ময়লা ফেলি, শব্দদূষণ বন্ধ করি",
-    bg: "from-amber-800/80 to-orange-900/90",
-    accent: "text-amber-200",
+    bg: "from-amber-100 to-orange-100",
+    accent: "text-amber-800",
     emoji: "🌻",
   },
   {
     text: "গাছ বাঁচলে মানুষ বাঁচবে",
     sub: "অক্সিজেন, ছায়া ও প্রাণের স্পন্দনে সবুজ বাঁচাই",
-    bg: "from-lime-800/80 to-emerald-900/90",
-    accent: "text-lime-200",
+    bg: "from-lime-100 to-emerald-100",
+    accent: "text-emerald-800",
     emoji: "🌿",
   },
 ];
@@ -213,7 +213,7 @@ export default function Class5Bangla2026VisualStage({
       return (
         <div className="flex-1 flex flex-col justify-between gap-2.5">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[11px] font-bold text-amber-300">
+            <span className="text-[11px] font-bold text-amber-800">
               ব্যক্তিগত চিঠির ৬ অংশ ও খাম লেখার নিয়ম
             </span>
             <button
@@ -222,14 +222,14 @@ export default function Class5Bangla2026VisualStage({
                 setShowEnvelope((prev) => !prev);
                 playChime("click");
               }}
-              className="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/50 text-amber-200 text-[11px] font-bold cursor-pointer hover:bg-amber-500/30"
+              className="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/50 text-amber-900 text-[11px] font-bold cursor-pointer hover:bg-amber-500/30"
             >
               {showEnvelope ? "পত্রের ৬ অংশ দেখো" : "✉️ খাম ও ডাকটিকিট দেখো"}
             </button>
           </div>
 
           {showEnvelope ? (
-            <div className="p-3 rounded-2xl bg-slate-800/90 border border-amber-500/30 flex flex-col gap-2">
+            <div className="p-3 rounded-2xl bg-white/95 shadow-2xs border border-amber-500/30 flex flex-col gap-2">
               <svg viewBox="0 0 360 155" className="w-full h-auto max-h-[155px]" role="img" aria-label="চিঠির খামের নমুনা: বামে প্রেরক ও ডানে প্রাপক">
                 <rect x="6" y="6" width="348" height="143" rx="12" fill="#1e293b" stroke="#fbbf24" strokeWidth="2" />
                 <line x1="180" y1="20" x2="180" y2="136" stroke="#475569" strokeWidth="1.5" strokeDasharray="4 4" />
@@ -242,7 +242,7 @@ export default function Class5Bangla2026VisualStage({
                 <text x="196" y="88" fill="#f8fafc" fontSize="11">প্রিয় বন্ধু রাফি</text>
                 <text x="196" y="106" fill="#cbd5e1" fontSize="10">কলেজ রোড, রাজশাহী-৬০০০</text>
               </svg>
-              <p className="text-[11px] text-emerald-200 text-center">
+              <p className="text-[11px] text-emerald-900 text-center">
                 মনে রেখো: খামের বাম পাশে প্রেরক, ডান পাশে প্রাপক ও ওপরের ডান কোণে ডাকটিকিট!
               </p>
             </div>
@@ -262,18 +262,18 @@ export default function Class5Bangla2026VisualStage({
                       }}
                       className={`p-2 rounded-xl border text-left cursor-pointer transition-all ${
                         active
-                          ? "bg-amber-500/25 border-amber-400 text-white"
-                          : "bg-slate-800/80 border-slate-700 text-slate-300 hover:border-amber-400/50"
+                          ? "bg-amber-500/25 border-amber-400 text-slate-900"
+                          : "bg-white/95 shadow-2xs border-slate-200 text-slate-700 hover:border-amber-400/50"
                       }`}
                     >
-                      <span className="text-[10px] font-bold text-amber-300 block">{part.num}. {part.title}</span>
+                      <span className="text-[10px] font-bold text-amber-800 block">{part.num}. {part.title}</span>
                     </button>
                   );
                 })}
               </div>
-              <div className="p-3 rounded-2xl bg-slate-800/90 border border-slate-700 space-y-1.5">
+              <div className="p-3 rounded-2xl bg-white/95 shadow-2xs border border-slate-200 space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-extrabold text-amber-300">
+                  <span className="text-xs font-extrabold text-amber-800">
                     অংশ {activeLetterPart.num}: {activeLetterPart.title}
                   </span>
                   <button
@@ -285,10 +285,10 @@ export default function Class5Bangla2026VisualStage({
                     <Volume2 className="w-3.5 h-3.5" />
                   </button>
                 </div>
-                <p className="text-xs sm:text-sm font-bold text-white bg-slate-900/90 px-2.5 py-1.5 rounded-lg border border-slate-700">
+                <p className="text-xs sm:text-sm font-bold text-slate-900 bg-white/95 shadow-2xs px-2.5 py-1.5 rounded-lg border border-slate-200">
                   নমুনা: {activeLetterPart.sample}
                 </p>
-                <p className="text-xs text-slate-300">{activeLetterPart.detail}</p>
+                <p className="text-xs text-slate-700">{activeLetterPart.detail}</p>
               </div>
             </>
           )}
@@ -314,7 +314,7 @@ export default function Class5Bangla2026VisualStage({
                 className={`py-1.5 px-1 rounded-xl text-[11px] font-bold border cursor-pointer truncate ${
                   idx === pluralSelectedIdx
                     ? "bg-violet-500 text-white border-violet-300"
-                    : "bg-slate-800 text-slate-300 border-slate-700"
+                    : "bg-white shadow-2xs text-slate-700 border-slate-200"
                 }`}
               >
                 {item.singular}
@@ -322,26 +322,26 @@ export default function Class5Bangla2026VisualStage({
             ))}
           </div>
 
-          <div className="p-3.5 rounded-2xl bg-slate-800/90 border border-violet-500/30 flex flex-col items-center gap-2 text-center">
-            <span className="text-[11px] font-bold text-violet-300 uppercase tracking-wide">
+          <div className="p-3.5 rounded-2xl bg-white/95 shadow-2xs border border-violet-500/30 flex flex-col items-center gap-2 text-center">
+            <span className="text-[11px] font-bold text-violet-700 uppercase tracking-wide">
               একবচন ↔ বহুবচন রূপান্তর যন্ত্র
             </span>
             <div className="flex items-center justify-center gap-3 flex-wrap">
-              <span className="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-600 text-sm sm:text-base font-extrabold text-sky-300">
+              <span className="px-3.5 py-2 rounded-xl bg-white shadow-2xs border border-slate-300 text-sm sm:text-base font-extrabold text-sky-800">
                 একবচন: {activeBacon.singular}
               </span>
-              <span className="text-lg font-bold text-amber-300">⇄</span>
+              <span className="text-lg font-bold text-amber-800">⇄</span>
               <span
                 className={`px-3.5 py-2 rounded-xl border text-sm sm:text-base font-extrabold transition-all ${
                   pluralFlipped
-                    ? "bg-emerald-500/25 border-emerald-400 text-emerald-200 scale-105"
-                    : "bg-slate-900 border-slate-600 text-emerald-300"
+                    ? "bg-emerald-500/25 border-emerald-400 text-emerald-900 scale-105"
+                    : "bg-white shadow-2xs border-slate-300 text-[#006A4E]"
                 }`}
               >
                 বহুবচন: {pluralFlipped ? activeBacon.plural : "???"}
               </span>
             </div>
-            <p className="text-xs text-slate-300">{activeBacon.rule}</p>
+            <p className="text-xs text-slate-700">{activeBacon.rule}</p>
             <div className="flex items-center gap-2">
               <button
                 type="button"
@@ -354,7 +354,7 @@ export default function Class5Bangla2026VisualStage({
               >
                 বহুবচন দেখাও
               </button>
-              <span className="text-[11px] px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-400/30 text-amber-200">
+              <span className="text-[11px] px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-400/30 text-amber-900">
                 অন্ত্যমিল: কাল / ডাল
               </span>
             </div>
@@ -379,20 +379,20 @@ export default function Class5Bangla2026VisualStage({
                 }}
                 className={`p-2 rounded-xl border text-left cursor-pointer transition-all ${
                   idx === eraIdx
-                    ? "bg-rose-500/25 border-rose-400 text-white"
-                    : "bg-slate-800/80 border-slate-700 text-slate-300 hover:border-rose-400/50"
+                    ? "bg-rose-500/25 border-rose-400 text-slate-900"
+                    : "bg-white/95 shadow-2xs border-slate-200 text-slate-700 hover:border-rose-400/50"
                 }`}
               >
-                <span className="text-[10px] font-bold text-rose-300 block truncate">{era.era}</span>
+                <span className="text-[10px] font-bold text-rose-700 block truncate">{era.era}</span>
               </button>
             ))}
           </div>
 
-          <div className="p-3.5 rounded-2xl bg-slate-800/90 border border-rose-500/30 space-y-2">
+          <div className="p-3.5 rounded-2xl bg-white/95 shadow-2xs border border-rose-500/30 space-y-2">
             <div className="flex items-start justify-between gap-2">
               <div>
-                <span className="text-[11px] font-bold text-rose-300">{activeEra.era}</span>
-                <h5 className="text-sm sm:text-base font-extrabold text-white">{activeEra.title}</h5>
+                <span className="text-[11px] font-bold text-rose-700">{activeEra.era}</span>
+                <h5 className="text-sm sm:text-base font-extrabold text-slate-900">{activeEra.title}</h5>
               </div>
               <button
                 type="button"
@@ -403,10 +403,10 @@ export default function Class5Bangla2026VisualStage({
                 <Volume2 className="w-3.5 h-3.5" />
               </button>
             </div>
-            <p className="text-xs font-bold text-amber-300 bg-slate-900/90 px-2.5 py-1.5 rounded-lg border border-slate-700">
+            <p className="text-xs font-bold text-amber-800 bg-white/95 shadow-2xs px-2.5 py-1.5 rounded-lg border border-slate-200">
               বীর শহিদ: {activeEra.heroes}
             </p>
-            <p className="text-xs text-slate-200 leading-relaxed">{activeEra.detail}</p>
+            <p className="text-xs text-slate-800 leading-relaxed">{activeEra.detail}</p>
           </div>
         </div>
       );
@@ -427,7 +427,7 @@ export default function Class5Bangla2026VisualStage({
                 className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border cursor-pointer ${
                   mediaType === "poster"
                     ? "bg-emerald-600 border-emerald-400 text-white"
-                    : "bg-slate-800 border-slate-700 text-slate-300"
+                    : "bg-white shadow-2xs border-slate-200 text-slate-700"
                 }`}
               >
                 🖼️ পোস্টার (দেয়ালে টাঙানো)
@@ -441,7 +441,7 @@ export default function Class5Bangla2026VisualStage({
                 className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border cursor-pointer ${
                   mediaType === "placard"
                     ? "bg-amber-600 border-amber-400 text-white"
-                    : "bg-slate-800 border-slate-700 text-slate-300"
+                    : "bg-white shadow-2xs border-slate-200 text-slate-700"
                 }`}
               >
                 🪧 প্ল্যাকার্ড (কাঠ-বাঁশে হাতে ধরা)
@@ -456,7 +456,7 @@ export default function Class5Bangla2026VisualStage({
                 playChime("correct");
                 handleSpeak(POSTER_SLOGANS[next].text);
               }}
-              className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[11px] font-bold text-emerald-300 cursor-pointer"
+              className="px-2.5 py-1 rounded-lg bg-white shadow-2xs hover:bg-slate-100 border border-slate-300 text-[11px] font-bold text-[#006A4E] cursor-pointer"
             >
               ✨ স্লোগান বদলাও ({toBnDigits(sloganIdx + 1)}/৪)
             </button>
@@ -468,7 +468,7 @@ export default function Class5Bangla2026VisualStage({
                 mediaType === "poster" ? "border-emerald-400/70 p-4" : "border-amber-400/80 p-3.5"
               } text-center shadow-inner space-y-1.5 relative`}
             >
-              <span className="inline-block px-2 py-0.5 rounded-full bg-slate-950/60 text-[10px] font-bold text-white border border-white/15">
+              <span className="inline-block px-2.5 py-0.5 rounded-full bg-white/85 text-[10px] font-bold text-slate-800 border border-slate-200 shadow-2xs">
                 {mediaType === "poster"
                   ? "বড়ো কাগজের পোস্টার — শ্রেণিকক্ষ ও দেয়ালের জন্য"
                   : "শক্ত কাগজ ও বাঁশ-কাঠের ফালির প্ল্যাকার্ড — হাতে ধরার জন্য"}
@@ -477,7 +477,7 @@ export default function Class5Bangla2026VisualStage({
               <p className={`text-base sm:text-lg font-extrabold ${activeSlogan.accent}`}>
                 “{activeSlogan.text}”
               </p>
-              <p className="text-xs text-slate-200">{activeSlogan.sub}</p>
+              <p className="text-xs text-slate-800">{activeSlogan.sub}</p>
             </div>
             {mediaType === "placard" && (
               <svg viewBox="0 0 80 34" className="w-16 h-6" aria-hidden="true">
@@ -494,7 +494,7 @@ export default function Class5Bangla2026VisualStage({
       return (
         <div className="flex-1 flex flex-col justify-between gap-2.5">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[11px] font-bold text-emerald-300">
+            <span className="text-[11px] font-bold text-[#006A4E]">
               {slide1Phase.replace(/^১\. পাঠের আবহ ও পূর্বজ্ঞান \(/, "").replace(/\)$/, "")} • ছন্দ ও আবৃত্তি
             </span>
             <button
@@ -524,22 +524,22 @@ export default function Class5Bangla2026VisualStage({
                   }}
                   className={`w-full text-left px-3 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center justify-between gap-2 ${
                     active
-                      ? "bg-emerald-500/20 border-emerald-400 text-white"
-                      : "bg-slate-800/80 border-slate-700/80 text-slate-200 hover:border-emerald-500/40"
+                      ? "bg-emerald-500/20 border-emerald-400 text-slate-900"
+                      : "bg-white/95 shadow-2xs border-slate-200/80 text-slate-800 hover:border-emerald-500/40"
                   }`}
                 >
                   <span>
                     <span className="text-emerald-400 mr-1.5 font-bold">{toBnDigits(idx + 1)}.</span>
                     {line}
                   </span>
-                  <Volume2 className={`w-3.5 h-3.5 shrink-0 ${active ? "text-emerald-300" : "text-slate-400"}`} />
+                  <Volume2 className={`w-3.5 h-3.5 shrink-0 ${active ? "text-[#006A4E]" : "text-slate-600"}`} />
                 </button>
               );
             })}
           </div>
 
           {activePoemLine && (
-            <p className="text-[11px] text-amber-200 bg-slate-800/90 px-3 py-1.5 rounded-xl border border-slate-700 truncate">
+            <p className="text-[11px] text-amber-900 bg-white/95 shadow-2xs px-3 py-1.5 rounded-xl border border-slate-200 truncate">
               আবৃত্তি চরণ: “{activePoemLine}”
             </p>
           )}
@@ -565,8 +565,8 @@ export default function Class5Bangla2026VisualStage({
                   }}
                   className={`p-2 rounded-xl border text-left cursor-pointer transition-all ${
                     active
-                      ? "bg-emerald-500/25 border-emerald-400 text-white"
-                      : "bg-slate-800/80 border-slate-700 text-slate-300 hover:border-emerald-400/50"
+                      ? "bg-emerald-500/25 border-emerald-400 text-slate-900"
+                      : "bg-white/95 shadow-2xs border-slate-200 text-slate-700 hover:border-emerald-400/50"
                   }`}
                 >
                   <span className="text-sm mr-1">{item.icon || "📘"}</span>
@@ -578,19 +578,19 @@ export default function Class5Bangla2026VisualStage({
         )}
 
         {activeWord ? (
-          <div className="p-3.5 rounded-2xl bg-slate-800/90 border border-emerald-500/30 space-y-2">
+          <div className="p-3.5 rounded-2xl bg-white/95 shadow-2xs border border-emerald-500/30 space-y-2">
             <div className="flex items-start justify-between gap-2">
               <div>
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="text-xl">{activeWord.icon || "📘"}</span>
-                  <span className="text-base sm:text-lg font-extrabold text-white">
+                  <span className="text-base sm:text-lg font-extrabold text-slate-900">
                     {activeWord.word}
                   </span>
-                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-200 font-bold">
+                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-900 font-bold">
                     {activeWord.partOfSpeech}
                   </span>
                 </div>
-                <p className="text-[11px] text-emerald-300 mt-0.5">
+                <p className="text-[11px] text-[#006A4E] mt-0.5">
                   শব্দাংশ: {activeWord.syllables.join(" + ")} • উচ্চারণ: {activeWord.phonetic}
                 </p>
               </div>
@@ -603,15 +603,15 @@ export default function Class5Bangla2026VisualStage({
                 <Volume2 className="w-4 h-4" />
               </button>
             </div>
-            <p className="text-xs sm:text-sm font-semibold text-white">
+            <p className="text-xs sm:text-sm font-semibold text-slate-900">
               অর্থ: {activeWord.meaning}
             </p>
-            <p className="text-xs text-slate-300 bg-slate-900/90 px-2.5 py-1.5 rounded-lg border border-slate-700">
+            <p className="text-xs text-slate-700 bg-white/95 shadow-2xs px-2.5 py-1.5 rounded-lg border border-slate-200">
               বাক্য: {activeWord.example}
             </p>
           </div>
         ) : (
-          <div className="p-3.5 rounded-2xl bg-slate-800/90 border border-slate-700 text-xs text-slate-200">
+          <div className="p-3.5 rounded-2xl bg-white/95 shadow-2xs border border-slate-200 text-xs text-slate-800">
             {deck.slides[0]?.content?.banglaExplanation}
           </div>
         )}
@@ -621,21 +621,21 @@ export default function Class5Bangla2026VisualStage({
 
   return (
     <div
-      className={`w-full h-full rounded-3xl bg-slate-900 border border-emerald-800/60 p-4 sm:p-5 flex flex-col justify-between text-white shadow-md select-none ${
+      className={`w-full h-full rounded-3xl vs-storybook-canvas border p-4 sm:p-5 flex flex-col justify-between text-slate-900 shadow-md select-none ${
         isFullTheater ? "min-h-[470px]" : "min-h-[380px]"
       }`}
     >
       {/* Top Banner */}
-      <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-800">
+      <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[var(--vs-border)]">
         <div className="flex items-center gap-2.5 min-w-0">
           <span className="w-10 h-10 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-lg shrink-0">
             {deck.thumbnailEmoji?.split(" ")[0] || "📘"}
           </span>
           <div className="min-w-0">
-            <span className="text-[11px] font-bold text-emerald-300 block truncate">
+            <span className="text-[11px] font-bold text-[#006A4E] block truncate">
               ৫ম শ্রেণি • আমার বাংলা বই • NCTB ২০২৬
             </span>
-            <h4 className="text-xs sm:text-sm font-bold text-white truncate">
+            <h4 className="text-xs sm:text-sm font-bold text-slate-900 truncate">
               {deck.lesson}
             </h4>
           </div>
@@ -653,7 +653,7 @@ export default function Class5Bangla2026VisualStage({
           className={`px-2 py-1.5 rounded-xl text-[11px] font-bold border inline-flex items-center justify-center gap-1 cursor-pointer transition-all truncate ${
             activeTab === "lab"
               ? "bg-emerald-600 border-emerald-400 text-white"
-              : "bg-slate-800 border-slate-700 text-slate-300 hover:border-emerald-500/50"
+              : "bg-white shadow-2xs border-slate-200 text-slate-700 hover:border-emerald-500/50"
           }`}
         >
           {isPoem ? <Sparkles className="w-3.5 h-3.5 shrink-0" /> : <BookOpen className="w-3.5 h-3.5 shrink-0" />}
@@ -666,7 +666,7 @@ export default function Class5Bangla2026VisualStage({
           className={`px-2 py-1.5 rounded-xl text-[11px] font-bold border inline-flex items-center justify-center gap-1 cursor-pointer transition-all truncate ${
             activeTab === "yuktaborno"
               ? "bg-amber-600 border-amber-400 text-white"
-              : "bg-slate-800 border-slate-700 text-slate-300 hover:border-amber-500/50"
+              : "bg-white shadow-2xs border-slate-200 text-slate-700 hover:border-amber-500/50"
           }`}
         >
           <Layers className="w-3.5 h-3.5 shrink-0" />
@@ -679,7 +679,7 @@ export default function Class5Bangla2026VisualStage({
           className={`px-2 py-1.5 rounded-xl text-[11px] font-bold border inline-flex items-center justify-center gap-1 cursor-pointer transition-all truncate ${
             activeTab === "dialogue"
               ? "bg-violet-600 border-violet-400 text-white"
-              : "bg-slate-800 border-slate-700 text-slate-300 hover:border-violet-500/50"
+              : "bg-white shadow-2xs border-slate-200 text-slate-700 hover:border-violet-500/50"
           }`}
         >
           <MessageSquare className="w-3.5 h-3.5 shrink-0" />
@@ -708,7 +708,7 @@ export default function Class5Bangla2026VisualStage({
                     className={`py-2 px-1 rounded-xl border text-center cursor-pointer transition-all ${
                       active
                         ? "bg-amber-500 text-slate-950 border-amber-300 font-extrabold shadow-sm"
-                        : "bg-slate-800 text-amber-200 border-slate-700 font-bold hover:border-amber-400/50"
+                        : "bg-white shadow-2xs text-amber-900 border-slate-200 font-bold hover:border-amber-400/50"
                     }`}
                   >
                     <span className="text-base block leading-tight">{item.cluster}</span>
@@ -719,16 +719,16 @@ export default function Class5Bangla2026VisualStage({
           )}
 
           {activeYukt && (
-            <div className="p-3 rounded-2xl bg-slate-800/90 border border-amber-500/30 flex items-center justify-between gap-2">
+            <div className="p-3 rounded-2xl bg-white/95 shadow-2xs border border-amber-500/30 flex items-center justify-between gap-2">
               <div className="flex items-center gap-3 min-w-0">
-                <span className="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-2xl font-extrabold text-amber-300 shrink-0">
+                <span className="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-2xl font-extrabold text-amber-800 shrink-0">
                   {activeYukt.cluster}
                 </span>
                 <div className="min-w-0">
-                  <p className="text-xs font-bold text-amber-200">
-                    যুক্তবর্ণ বিশ্লেষণ: <span className="text-white">{activeYukt.breakdown}</span>
+                  <p className="text-xs font-bold text-amber-900">
+                    যুক্তবর্ণ বিশ্লেষণ: <span className="text-slate-900">{activeYukt.breakdown}</span>
                   </p>
-                  <p className="text-sm font-extrabold text-emerald-300 truncate">
+                  <p className="text-sm font-extrabold text-[#006A4E] truncate">
                     শব্দ: {activeYukt.word}
                   </p>
                 </div>
@@ -756,10 +756,10 @@ export default function Class5Bangla2026VisualStage({
                     playChime("click");
                     handleSpeak(`${pair.word}-এর বিপরীত শব্দ ${pair.opposite}`);
                   }}
-                  className="px-2.5 py-1 rounded-xl bg-slate-800 border border-slate-700 hover:border-emerald-400/60 text-[11px] font-semibold text-slate-200 cursor-pointer"
+                  className="px-2.5 py-1 rounded-xl bg-white shadow-2xs border border-slate-200 hover:border-emerald-400/60 text-[11px] font-semibold text-slate-800 cursor-pointer"
                 >
-                  <span className="text-sky-300">{pair.word}</span> ↔{" "}
-                  <span className="text-emerald-300">{pair.opposite}</span>
+                  <span className="text-sky-800">{pair.word}</span> ↔{" "}
+                  <span className="text-[#006A4E]">{pair.opposite}</span>
                 </button>
               ))}
             </div>
@@ -773,15 +773,15 @@ export default function Class5Bangla2026VisualStage({
             {dialogueList.map((line, idx) => (
               <div
                 key={`${line.speaker}-${idx}`}
-                className="p-2.5 rounded-xl bg-slate-800/90 border border-violet-500/25 flex items-start justify-between gap-2"
+                className="p-2.5 rounded-xl bg-white/95 shadow-2xs border border-violet-500/25 flex items-start justify-between gap-2"
               >
                 <div className="flex items-start gap-2 min-w-0">
                   <span className="text-lg shrink-0">{line.avatar || "💬"}</span>
                   <div className="min-w-0">
-                    <span className="text-[11px] font-bold text-violet-300 block">
+                    <span className="text-[11px] font-bold text-violet-700 block">
                       {line.speaker}
                     </span>
-                    <p className="text-xs text-slate-100 leading-relaxed">{line.text}</p>
+                    <p className="text-xs text-slate-800 leading-relaxed">{line.text}</p>
                   </div>
                 </div>
                 <button
@@ -799,14 +799,14 @@ export default function Class5Bangla2026VisualStage({
             ))}
           </div>
 
-          <div className="p-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-[11px] text-emerald-200">
+          <div className="p-2.5 rounded-xl bg-white/95 shadow-2xs border border-slate-200 text-[11px] text-emerald-900">
             <strong>মূল শিক্ষা:</strong> {deck.slides[0]?.teacherNotes || deck.topic}
           </div>
         </div>
       )}
 
       {/* Footer Note */}
-      <div className="pt-2 mt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
+      <div className="pt-2 mt-2 border-t border-[var(--vs-border)] flex items-center justify-between text-[11px] text-slate-600">
         <span className="truncate">{deck.unit}</span>
         <span className="text-emerald-400 font-bold shrink-0">২০ নম্বরের ওয়ার্কশিট যুক্ত</span>
       </div>
