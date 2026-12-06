@@ -78,16 +78,508 @@ export const SLIDE_DECK_MANIFEST: SlideDeckManifestItem[] = [
     "firstSlideSubtitle": "অনেকগুলো কাঠি বা ব্লক দ্রুত গোনার সহজ কৌশল"
   },
   {
-    "id": "c3-math-numbers-addition",
-    "grade": "Class 3 (৩য় শ্রেণি)",
+    "id": "c3-bangla-l1-amader-kotha",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ১: আমাদের কথা (পৃষ্ঠা ১–২)",
+    "lesson": "পাঠ ১: আমাদের কথা",
+    "topic": "তৃতীয় শ্রেণির প্রথম দিনে রাজু, তিথি, মিতু ও ঝিমিতের শুভেচ্ছা ও চকলেট ভাগাভাগি (পৃষ্ঠা ১–২)",
+    "category": "bangla",
+    "thumbnailEmoji": "🏫",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "স্কুলের প্রথম দিনে সহপাঠীদের সাথে কুশল বিনিময় ও উপহার ভাগ করে নেওয়ার আনন্দ"
+  },
+  {
+    "id": "c3-bangla-l2-amader-poribar",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ২: আমাদের পরিবার ও আমাদের প্রতিবেশী (পৃষ্ঠা ৩–৫)",
+    "lesson": "পাঠ ২: আমাদের পরিবার ও আমাদের প্রতিবেশী",
+    "topic": "রাজুর পরিবার, পুবালি লাইব্রেরি, হাসপাতালের নার্স ও বিভিন্ন পেশার মানুষের সম্প্রীতি (পৃষ্ঠা ৩–৫)",
+    "category": "bangla",
+    "thumbnailEmoji": "🏡",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "নিজের পরিবার ও প্রতিবেশীদের নানা পেশা এবং মিলেমিশে থাকার আনন্দ"
+  },
+  {
+    "id": "c3-bangla-l3-moylar-bakso",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ৩: ময়লার বাকসো (পৃষ্ঠা ৬–১১)",
+    "lesson": "পাঠ ৩: ময়লার বাকসো",
+    "topic": "রেবা, হারুন মামা ও খুকির বুদ্ধিতে পরিবেশ পরিচ্ছন্ন রাখার গল্প (পৃষ্ঠা ৬–১১)",
+    "category": "bangla",
+    "thumbnailEmoji": "♻️",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "যেখানে সেখানে আবর্জনা না ফেলে নির্দিষ্ট ময়লার বাকসো ব্যবহার করার সচেতনতা"
+  },
+  {
+    "id": "c3-bangla-l4-karchihno",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ৪: আবার পড়ি কারচিহ্ন (পৃষ্ঠা ১২–১৪)",
+    "lesson": "পাঠ ৪: আবার পড়ি কারচিহ্ন",
+    "topic": "১০টি স্বরবর্ণের কারচিহ্ন, শব্দ পড়ি ও লিখি এবং এলোমেলো বর্ণ সাজিয়ে শব্দ গঠন (পৃষ্ঠা ১২–১৪)",
+    "category": "bangla",
+    "thumbnailEmoji": "✏️",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "বাংলা ১০টি কারচিহ্ন দিয়ে শুদ্ধ শব্দ গঠন, পাঠ ও এলোমেলো বর্ণ সাজানো"
+  },
+  {
+    "id": "c3-bangla-l5-folachihno",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ৫: আবার পড়ি ফলাচিহ্ন (পৃষ্ঠা ১৫–১৮)",
+    "lesson": "পাঠ ৫: আবার পড়ি ফলাচিহ্ন",
+    "topic": "ব-ফলা, ম-ফলা, য-ফলা ও র-ফলা চিহ্ন ও পাঠ্যবইয়ের ১২টি যুক্ত শব্দ অনুশীলন (পৃষ্ঠা ১৫–১৮)",
+    "category": "bangla",
+    "thumbnailEmoji": "🔤",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "চারটি ফলাচিহ্ন (ব-ফলা, ম-ফলা, য-ফলা, র-ফলা) চিনে শব্দ ও বাক্য পড়া"
+  },
+  {
+    "id": "c3-bangla-l6-dekhe-bujhe-kaj",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ৬: দেখে বুঝে কাজ করি (পৃষ্ঠা ১৯)",
+    "lesson": "পাঠ ৬: দেখে বুঝে কাজ করি",
+    "topic": "সড়ক নিরাপত্তা ও স্বাস্থ্যবিধির ১০টি জরুরি সাংকেতিক চিহ্ন চেনা ও মেনে চলা (পৃষ্ঠা ১৯)",
+    "category": "bangla",
+    "thumbnailEmoji": "🚦",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "রাস্তা, হাসপাতাল ও বিদ্যালয়ে ব্যবহৃত ১০টি প্রয়োজনীয় সংকেত ও চিহ্ন চেনা"
+  },
+  {
+    "id": "c3-bangla-l7-ghasphoring-o-pipra",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ৭: ঘাসফড়িং আর পিঁপড়ার গল্প (পৃষ্ঠা ২০–২২)",
+    "lesson": "পাঠ ৭: ঘাসফড়িং আর পিঁপড়ার গল্প",
+    "topic": "পরিশ্রমী পিঁপড়া ও অলস ঘাসফড়িংয়ের গল্প এবং সময়ের কাজ সময়ে করার শিক্ষা (পৃষ্ঠা ২০–২২)",
+    "category": "bangla",
+    "thumbnailEmoji": "🐜",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "গ্রীষ্ম-শরতের দিনে খাবার সঞ্চয় করা পিঁপড়া আর খেলায় মত্ত ঘাসফড়িংয়ের শিক্ষণীয় গল্প"
+  },
+  {
+    "id": "c3-bangla-l8-ami-hobo",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ৮: আমি হব (পৃষ্ঠা ২৩–২৫)",
+    "lesson": "পাঠ ৮: আমি হব (কাজী নজরুল ইসলাম)",
+    "topic": "ভোরবেলা জেগে ওঠার আনন্দ ও কাজী নজরুল ইসলামের শিশুতোষ কবিতা (পৃষ্ঠা ২৩–২৫)",
+    "category": "bangla",
+    "thumbnailEmoji": "🌅",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "সূর্য ওঠার আগেই জেগে ওঠার উৎসাহ ও কাজ বোঝায় এমন শব্দ (ক্রিয়াপদ) চেনা"
+  },
+  {
+    "id": "c3-bangla-l9-byanger-saja",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ৯: ব্যাঙের সাজা (পৃষ্ঠা ২৬–৩০)",
+    "lesson": "পাঠ ৯: ব্যাঙের সাজা",
+    "topic": "মিথ্যা গুজব ছড়ানোর পরিণতি, রাজার বিচার ও বনের প্রাণীদের শৃঙ্খলার গল্প (পৃষ্ঠা ২৬–৩০)",
+    "category": "bangla",
+    "thumbnailEmoji": "🐸",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "যাচাই না করে গুজব রটানোর বিপদ ও বনের রাজার ন্যায়বিচারের মজার গল্প"
+  },
+  {
+    "id": "c3-bangla-l10-bakyo-pori-o-likhi",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ১০: বাক্য পড়ি ও লিখি (পৃষ্ঠা ৩১)",
+    "lesson": "পাঠ ১০: বাক্য পড়ি ও লিখি",
+    "topic": "সম্বোধনের পরে কমা (,) ও আবেগসূচক শব্দে বিস্ময়চিহ্ন (!) এবং প্রশ্নবোধক চিহ্নের ব্যবহার (পৃষ্ঠা ৩১)",
+    "category": "bangla",
+    "thumbnailEmoji": "🖋️",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "মামা-চাচি-বন্ধু সম্বোধনে কমা ও কী-বাহ্-আহা প্রকাশে বিস্ময়চিহ্নের সঠিক প্রয়োগ"
+  },
+  {
+    "id": "c3-bangla-l11-anonder-din",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ১১: আনন্দের দিন (পৃষ্ঠা ৩২–৩৬)",
+    "lesson": "পাঠ ১১: আনন্দের দিন",
+    "topic": "লালবাগ কেল্লা ভ্রমণ, সহপাঠী মিলির প্রতি সহযোগিতা এবং ৫ প্রকারের বাক্য পরিচিতি (পৃষ্ঠা ৩২–৩৬)",
+    "category": "bangla",
+    "thumbnailEmoji": "🏰",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "শিক্ষাসফরে লালবাগ কেল্লা দর্শন, সহপাঠীকে সহায়তা ও বিভিন্ন ধরনের বাক্য চেনা"
+  },
+  {
+    "id": "c3-bangla-l12-baluchore-ekdin",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ১২: বালুচরে একদিন (পৃষ্ঠা ৩৭–৪১)",
+    "lesson": "পাঠ ১২: বালুচরে একদিন",
+    "topic": "অচিনপুর গ্রামে তিথির নৌকাভ্রমণ, শখের হাঁড়ি, গ্রামের নানা পেশা ও বালুচরের পাখির মেলা (পৃষ্ঠা ৩৭–৪১)",
+    "category": "bangla",
+    "thumbnailEmoji": "⛵",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "অচিনপুর গ্রামে নদীর চরে নৌকাভ্রমণ, কুমারপাড়ার শখের হাঁড়ি ও জলজ পাখির জগৎ"
+  },
+  {
+    "id": "c3-bangla-l13-amader-gram",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ১৩: আমাদের গ্রাম (পৃষ্ঠা ৪২–৪৪)",
+    "lesson": "পাঠ ১৩: আমাদের গ্রাম (বন্দে আলী মিঞা)",
+    "topic": "বন্দে আলী মিঞার কবিতায় বাংলার শান্ত গ্রামের সম্প্রীতি, প্রকৃতি ও পাঠশালা (পৃষ্ঠা ৪২–৪৪)",
+    "category": "bangla",
+    "thumbnailEmoji": "🌾",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "আমাদের ছোটো গ্রামের মিলেমিশে থাকা, মায়ের মতো ভালোবাসা ও প্রাকৃতিক রূপ"
+  },
+  {
+    "id": "c3-bangla-l14-nodir-desh",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ১৪: নদীর দেশ (পৃষ্ঠা ৪৫–৪৮)",
+    "lesson": "পাঠ ১৪: নদীর দেশ",
+    "topic": "বাংলাদেশের বড়ো-ছোটো নদ-নদী, প্রবাহের বৈচিত্র্য এবং নদীদূষণ ও দখল রোধের গুরুত্ব (পৃষ্ঠা ৪৫–৪৮)",
+    "category": "bangla",
+    "thumbnailEmoji": "🌊",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "পদ্মা, মেঘনা, যমুনা, ব্রহ্মপুত্রসহ বৈচিত্র্যময় নদ-নদী ও নদী রক্ষার সচেতনতা"
+  },
+  {
+    "id": "c3-bangla-l15-har-jiter-golpo",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ১৫: হার-জিতের গল্প (পৃষ্ঠা ৪৯–৫৪)",
+    "lesson": "পাঠ ১৫: হার-জিতের গল্প",
+    "topic": "নতুন সহপাঠী রাশেদের দৃঢ় মনোবল, অঙ্ক দৌড় ও মোরগ লড়াইয়ের বার্ষিক ক্রীড়া গল্প (পৃষ্ঠা ৪৯–৫৪)",
+    "category": "bangla",
+    "thumbnailEmoji": "🏅",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "অদম্য মেধাবী রাশেদের অঙ্ক দৌড় ও মোরগ লড়াইয়ে জয় এবং খেলায় অংশগ্রহণের মূল্যবোধ"
+  },
+  {
+    "id": "c3-bangla-l16-hasi",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ১৬: হাসি (পৃষ্ঠা ৫৫–৫৭)",
+    "lesson": "পাঠ ১৬: হাসি (রোকনুজ্জামান খান)",
+    "topic": "প্রকৃতি ও প্রাণিজগতের নির্মল হাসির আনন্দে রোকনুজ্জামান খানের কবিতা ও চন্দ্রবিন্দু শব্দ (পৃষ্ঠা ৫৫–৫৭)",
+    "category": "bangla",
+    "thumbnailEmoji": "😊",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "শিশু থেকে চাঁদ, পাখি ও মাছের হাসিময় প্রকৃতি এবং গোমড়া মুখে হাসির ডাক"
+  },
+  {
+    "id": "c3-bangla-l17-amader-utsob",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ১৭: আমাদের উৎসব (পৃষ্ঠা ৫৮–৬১)",
+    "lesson": "পাঠ ১৭: আমাদের উৎসব",
+    "topic": "পহেলা বৈশাখ, বৈসাবি, ঈদ, দুর্গাপূজা-লক্ষ্মীপূজা, বড়োদিন ও বুদ্ধ পূর্ণিমায় বাংলাদেশের সম্প্রীতি (পৃষ্ঠা ৫৮–৬১)",
+    "category": "bangla",
+    "thumbnailEmoji": "🎆",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "জাতীয়, ধর্মীয়, পাহাড়ি ও পারিবারিক উৎসবের আনন্দ এবং সবার একসাথে মিলে থাকার বন্ধন"
+  },
+  {
+    "id": "c3-bangla-l18-rashtrovasha-bangla-chai",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ১৮: রাষ্ট্রভাষা বাংলা চাই (পৃষ্ঠা ৬২–৬৪)",
+    "lesson": "পাঠ ১৮: রাষ্ট্রভাষা বাংলা চাই",
+    "topic": "১৯৫২ সালের ২১শে ফেব্রুয়ারি ভাষা আন্দোলন, ভাষাশহিদ সালাম-বরকত-রফিক-জব্বার ও আন্তর্জাতিক মাতৃভাষা দিবস (পৃষ্ঠা ৬২–৬৪)",
+    "category": "bangla",
+    "thumbnailEmoji": "🕊️",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "মাতৃভাষা বাংলার মর্যাদা রক্ষায় ১৯৫২ সালের ২১শে ফেব্রুয়ারির বীরত্বপূর্ণ আত্মত্যাগ"
+  },
+  {
+    "id": "c3-bangla-l19-ajikar-shishu",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ১৯: আজিকার শিশু (পৃষ্ঠা ৬৫–৬৮)",
+    "lesson": "পাঠ ১৯: আজিকার শিশু (সুফিয়া কামাল)",
+    "topic": "কবি সুফিয়া কামালের ‘আজিকার শিশু’ কবিতায় নতুন প্রজন্মের জ্ঞান, বিজ্ঞান ও মানবপ্রেমের আহ্বান (পৃষ্ঠা ৬৫–৬৮)",
+    "category": "bangla",
+    "thumbnailEmoji": "🌟",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "সেকালের শিশুদের সাথে একালের বিজ্ঞান-জ্ঞানসমৃদ্ধ শিশুদের তুলনা ও সুন্দর পৃথিবী গড়ার স্বপ্ন"
+  },
+  {
+    "id": "c3-bangla-l20-dhakai-moslin",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ২০: ঢাকাই মসলিন (পৃষ্ঠা ৬৯–৭১)",
+    "lesson": "পাঠ ২০: ঢাকাই মসলিন",
+    "topic": "বাংলার বিশ্ববিখ্যাত ঢাকাই মসলিন, ফুটি তুলা, চরকা-তাঁত, সোনারগাঁ ও মসলিনের ফিরে আসার সংবাদ প্রতিবেদন (পৃষ্ঠা ৬৯–৭১)",
+    "category": "bangla",
+    "thumbnailEmoji": "🧵",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "আংটির ভেতর দিয়ে গলানো যেত যে মিহি কাপড়—সোনারগাঁয়ের ঢাকাই মসলিন ও বিজ্ঞানীদের পুনর্জাগরণ"
+  },
+  {
+    "id": "c3-bangla-l21-abu-bakar",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ২১: হজরত আবু বকর (রা) (পৃষ্ঠা ৭২–৭৫)",
+    "lesson": "পাঠ ২১: হজরত আবু বকর (রা)",
+    "topic": "ইসলামের প্রথম খলিফা হজরত আবু বকর (রা)-এর দয়া, বেলাল (রা)-কে মুক্তি, হিজরতের সঙ্গী ও সততা (পৃষ্ঠা ৭২–৭৫)",
+    "category": "bangla",
+    "thumbnailEmoji": "🕌",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "মানুষের প্রতি মমতা, ক্রীতদাস মুক্তি, জ্ঞানার্জন ও রাষ্ট্রীয় আমানত রক্ষার মহান দৃষ্টান্ত"
+  },
+  {
+    "id": "c3-bangla-l22-amar-pon",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ২২: আমার পণ (পৃষ্ঠা ৭৬–৭৯)",
+    "lesson": "পাঠ ২২: আমার পণ (মদনমোহন তর্কালঙ্কার)",
+    "topic": "মদনমোহন তর্কালঙ্কারের ‘আমার পণ’ কবিতায় প্রতিদিনের নৈতিক শপথ ও করণীয় (পৃষ্ঠা ৭৬–৭৯)",
+    "category": "bangla",
+    "thumbnailEmoji": "🌅",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "ভালো মানুষ হওয়া, গুরুজনের আদেশ মানা, সত্য বলা ও কারো মনে কষ্ট না দেওয়ার প্রতিজ্ঞা"
+  },
+  {
+    "id": "c3-bangla-l23-manob-joyer-golpo",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ২৩: মানব জয়ের গল্প (পৃষ্ঠা ৮০–৮২)",
+    "lesson": "পাঠ ২৩: মানব জয়ের গল্প",
+    "topic": "তুরস্কের পাতারা গ্রামের দয়ালু নিকোলাসের দানশীলতা, ৬ই ডিসেম্বর নিকোলাস ডে, এক কথায় প্রকাশ ও পুরুষ-স্ত্রীবাচক শব্দ (পৃষ্ঠা ৮০–৮২)",
+    "category": "bangla",
+    "thumbnailEmoji": "🎁",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "নিজের পৈতৃক সম্পদ গরিব-দুঃখী ও শিশুদের মাঝে বিলিয়ে দেওয়া দয়ালু নিকোলাসের গল্প"
+  },
+  {
+    "id": "c3-bangla-l24-talgachh",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ২৪: তালগাছ (পৃষ্ঠা ৮৩–৮৫)",
+    "lesson": "পাঠ ২৪: তালগাছ (রবীন্দ্রনাথ ঠাকুর)",
+    "topic": "রবীন্দ্রনাথ ঠাকুরের ‘তালগাছ’ কবিতায় আকাশে ওড়ার কল্পনা ও শেষে মাটির মায়ের কোলে ফিরে আসার মমতা (পৃষ্ঠা ৮৩–৮৫)",
+    "category": "bangla",
+    "thumbnailEmoji": "🌴",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "এক পায়ে দাঁড়ানো তালগাছের আকাশে ওড়ার স্বপ্ন ও হাওয়া থামলে মায়ের কোলে মন ফিরে আসা"
+  },
+  {
+    "id": "c3-bangla-l25-rabindranather-chhelebela",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ২৫: রবীন্দ্রনাথ ঠাকুরের ছেলেবেলা (পৃষ্ঠা ৮৬–৮৮)",
+    "lesson": "পাঠ ২৫: রবীন্দ্রনাথ ঠাকুরের ছেলেবেলা",
+    "topic": "বিশ্বকবি রবীন্দ্রনাথ ঠাকুরের শৈশব, কানা পালোয়ানের কুস্তি, সতীনাথ দত্তের বিজ্ঞান শিক্ষা ও নোবেল পুরস্কার (পৃষ্ঠা ৮৬–৮৮)",
+    "category": "bangla",
+    "thumbnailEmoji": "📜",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "রবীন্দ্রনাথের ছোটোবেলার কুস্তি খেলা, প্রকৃতি ও বিজ্ঞানের প্রতি কৌতূহল এবং বিশ্বজয়ী কবি হয়ে ওঠা"
+  },
+  {
+    "id": "c3-bangla-l26-adorsho-chhele",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ২৬: আদর্শ ছেলে (পৃষ্ঠা ৮৯–৯১)",
+    "lesson": "পাঠ ২৬: আদর্শ ছেলে (কুসুমকুমারী দাশ)",
+    "topic": "কুসুমকুমারী দাশের ‘আদর্শ ছেলে’ কবিতায় কথায় নয় কাজে বড়ো হওয়া, সাহসিকতা ও দেশের কল্যাণ (পৃষ্ঠা ৮৯–৯১)",
+    "category": "bangla",
+    "thumbnailEmoji": "💪",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "মুখের বড়াই নয়, সাহসী ও পরিশ্রমী কাজের মাধ্যমে প্রকৃত ‘মানুষ’ হয়ে দেশের কল্যাণ করা"
+  },
+  {
+    "id": "c3-bangla-l27-muktijuddhe-rajarbagh",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ২৭: মুক্তিযুদ্ধে রাজারবাগ (পৃষ্ঠা ৯২–৯৪)",
+    "lesson": "পাঠ ২৭: মুক্তিযুদ্ধে রাজারবাগ",
+    "topic": "পুলিশ মুক্তিযুদ্ধ জাদুঘর পরিদর্শন, ১৯৭১-এর ২৫শে মার্চ কালরাত, বেতার যন্ত্র, পাগলা ঘণ্টা ও পুলিশের প্রথম প্রতিরোধ (পৃষ্ঠা ৯২–৯৪)",
+    "category": "bangla",
+    "thumbnailEmoji": "🇧🇩",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "রিতা, রবিন ও মামার পুলিশ মুক্তিযুদ্ধ জাদুঘর ভ্রমণ এবং ১৯৭১-এর ২৫শে মার্চ রাজারবাগের বীরত্বগাথা"
+  },
+  {
+    "id": "c3-bangla-l28-nijer-moto-likhi",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ২৮: নিজের মতো লিখি (পৃষ্ঠা ৯৫–৯৬)",
+    "lesson": "পাঠ ২৮: নিজের মতো লিখি",
+    "topic": "ছন্দমিল অনুযায়ী ছড়া সম্পূর্ণ করা এবং বিড়ালছানা ও পাখির সংলাপ নিয়ে সৃজনশীল গল্প লেখা (পৃষ্ঠা ৯৫–৯৬)",
+    "category": "bangla",
+    "thumbnailEmoji": "✍️",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "প্রকৃতির ছড়া পড়া, অন্ত্যমিল বসিয়ে কবিতা পূর্ণ করা এবং নিজের ভাষায় ছোট্ট গল্প রচনা"
+  },
+  {
+    "id": "c3-bangla-l29-protijogitay-nam-likhi",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ২৯: প্রতিযোগিতায় নাম লিখি (পৃষ্ঠা ৯৭–৯৮)",
+    "lesson": "পাঠ ২৯: প্রতিযোগিতায় নাম লিখি",
+    "topic": "বিদ্যালয়ের সাংস্কৃতিক প্রতিযোগিতার বিজ্ঞপ্তি পাঠ, নিজের পছন্দ তালিকা এবং অংশগ্রহণের ফরম পূরণ (পৃষ্ঠা ৯৭–৯৮)",
+    "category": "bangla",
+    "thumbnailEmoji": "📝",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "নিজের ভালো লাগার কাজ চেনা, বিদ্যালয়ের বিজ্ঞপ্তি পড়া এবং শুদ্ধভাবে ফরম পূরণ শেখা"
+  },
+  {
+    "id": "c3-math-ch1-numbers",
+    "grade": "Class 3 (৩য় শ্রেণি)",
     "subject": "প্রাথমিক গণিত",
-    "unit": "অধ্যায় ১–২: সংখ্যা ও যোগ (পৃষ্ঠা ১–৩০)",
-    "lesson": "পাঠ ১: শতক-দশক-একক স্থানীয় মান ও তিন অঙ্কের যোগ",
-    "topic": "এনসিটিবি ৩য় শ্রেণি প্রাথমিক গণিত — ১০,০০০ পর্যন্ত সংখ্যা ও হাতে রেখে যোগ",
+    "unit": "অধ্যায় ১: সংখ্যা (পৃষ্ঠা ১–২০)",
+    "lesson": "অধ্যায় ১: সংখ্যা — অযুত, লক্ষ, তুলনা, ক্রমবাচক ও প্যাটার্ন",
+    "topic": "১০,০০০ থেকে ১,০০,০০০ পর্যন্ত সংখ্যা, স্থানীয় মান, < > তুলনা, ১ম–২০শ ক্রমবাচক ও সংখ্যার প্যাটার্ন (পৃষ্ঠা ১–২০)",
+    "category": "math",
+    "thumbnailEmoji": "🔢",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "ব্লক ও ক্রিকেট টিকিটের বাক্স গুনে অযুত-লক্ষ পড়া, তুলনা (< >) এবং ২০শ পর্যন্ত ক্রমবাচক সংখ্যা"
+  },
+  {
+    "id": "c3-math-ch2-addition",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "প্রাথমিক গণিত",
+    "unit": "অধ্যায় ২: যোগ (পৃষ্ঠা ২১–৩০)",
+    "lesson": "অধ্যায় ২: যোগ — হাতে রেখে ও ৫ অঙ্কের যোগ",
+    "topic": "তিন, চার ও পাঁচ অঙ্কের হাতে না রেখে ও হাতে রেখে যোগ এবং যোগফল ১,০০,০০০ গঠন (পৃষ্ঠা ২১–৩০)",
+    "category": "math",
+    "thumbnailEmoji": "➕",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "একক থেকে অযুত ঘর বরাবর সাজিয়ে ৪–৫ অঙ্কের হাতে রেখে যোগ ও বাস্তব সমস্যার সমাধান"
+  },
+  {
+    "id": "c3-math-ch3-subtraction",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "প্রাথমিক গণিত",
+    "unit": "অধ্যায় ৩: বিয়োগ (পৃষ্ঠা ৩১–৩৬)",
+    "lesson": "অধ্যায় ৩: বিয়োগ — হাতে রেখে বিয়োগ ও বিয়োজন-বিয়োজ্য",
+    "topic": "বিয়োজন, বিয়োজ্য ও বিয়োগফল পরিচিতি, ১,০০০ ও ৫ অঙ্কের হাতে রেখে বিয়োগ এবং কথার অঙ্ক (পৃষ্ঠা ৩১–৩৬)",
+    "category": "math",
+    "thumbnailEmoji": "➖",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "স্থানীয় মান ভেঙে ১,০০০ ও ৫ অঙ্কের সংখ্যা থেকে ধার নিয়ে বিয়োগ এবং বিয়োজন-বিয়োজ্য চেনা"
+  },
+  {
+    "id": "c3-math-ch4-add-sub-relation",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "প্রাথমিক গণিত",
+    "unit": "অধ্যায় ৪: যোগ ও বিয়োগের সম্পর্ক (পৃষ্ঠা ৩৭–৪১)",
+    "lesson": "অধ্যায় ৪: যোগ ও বিয়োগের সম্পর্ক",
+    "topic": "যোগ ও বিয়োগের বিপরীত প্রক্রিয়া, খালিঘর পূরণ ও বহু-ধাপের কথার অঙ্ক সমাধান (পৃষ্ঠা ৩৭–৪১)",
+    "category": "math",
+    "thumbnailEmoji": "🔄",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "বিয়োজন, বিয়োজ্য ও বিয়োগফলের ত্রিভুজ সম্পর্ক দিয়ে অজানা সংখ্যা নির্ণয় ও ২-ধাপের সমস্যা"
+  },
+  {
+    "id": "c3-math-ch5-multiplication",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "প্রাথমিক গণিত",
+    "unit": "অধ্যায় ৫: গুণ (পৃষ্ঠা ৪২–৬২)",
+    "lesson": "অধ্যায় ৫: গুণ — ১৩–১৫ এর নামতা ও তিন অঙ্কের গুণ",
+    "topic": "গুণ্য-গুণক-গুণফল, স্থান বিনিময় ও ভেঙে গুণ, ১৩–১৫ এর নামতা এবং ২–৩ অঙ্কের হাতে রেখে গুণ (পৃষ্ঠা ৪২–৬২)",
+    "category": "math",
+    "thumbnailEmoji": "✖️",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "গুণ্য ও গুণক ভেঙে ১৩–১৫ এর নামতা গঠন এবং তিন অঙ্কের সংখ্যার হাতে রেখে গুণ"
+  },
+  {
+    "id": "c3-math-ch6-division",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "প্রাথমিক গণিত",
+    "unit": "অধ্যায় ৬: ভাগ (পৃষ্ঠা ৬৩–৭৭)",
+    "lesson": "অধ্যায় ৬: ভাগ — দুই ধরনের ভাগ ও ভাগশেষের নিয়ম",
+    "topic": "বণ্টন ও পরিমাপ দুই অর্থে ভাগ, ভাজ্য-ভাজক-ভাগফল-অবশিষ্ট, অবশিষ্ট < ভাজক এবং কথার অঙ্ক (পৃষ্ঠা ৬৩–৭৭)",
+    "category": "math",
+    "thumbnailEmoji": "➗",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "প্রত্যেকে কয়টি পাবে ও কতজনকে দেওয়া যাবে—দুই ধরনের ভাগ এবং অবশিষ্ট সহ ভাগ যাচাই"
+  },
+  {
+    "id": "c3-math-ch7-mul-div-relation",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "প্রাথমিক গণিত",
+    "unit": "অধ্যায় ৭: গুণ ও ভাগের সম্পর্ক (পৃষ্ঠা ৭৮–৮৩)",
+    "lesson": "অধ্যায় ৭: গুণ ও ভাগের সম্পর্ক",
+    "topic": "গুণ ও ভাগের বিপরীত সম্পর্ক, ÷ ও × পাশাপাশি থাকলে বাম থেকে ডান ক্রম এবং ঐকিক ধারণা (পৃষ্ঠা ৭৮–৮৩)",
+    "category": "math",
+    "thumbnailEmoji": "⚖️",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "গুণ হলো বারবার যোগ ও ভাগ হলো বারবার বিয়োগ এবং একসাথে গুণ-ভাগ থাকলে বাম থেকে ডান ক্রমে হিসাব"
+  },
+  {
+    "id": "c3-math-ch8-word-problems",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "প্রাথমিক গণিত",
+    "unit": "অধ্যায় ৮: যোগ, বিয়োগ, গুণ ও ভাগসংক্রান্ত সমস্যা (পৃষ্ঠা ৮৪–৯০)",
+    "lesson": "অধ্যায় ৮: চার প্রক্রিয়া সংক্রান্ত মিশ্র সমস্যা",
+    "topic": "একই সাথে গুণ-যোগ, গুণ-বিয়োগ, যোগ-ভাগ ও বহু-ধাপের বাস্তব গাণিতিক সমস্যার সমাধান (পৃষ্ঠা ৮৪–৯০)",
+    "category": "math",
+    "thumbnailEmoji": "🧮",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "প্রশ্ন বিশ্লেষণ করে কোন প্রক্রিয়া আগে (+ − × ÷) করতে হবে তা নির্ধারণ ও গাণিতিক বাক্য গঠন"
+  },
+  {
+    "id": "c3-math-ch9-fractions",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "প্রাথমিক গণিত",
+    "unit": "অধ্যায় ৯: ভগ্নাংশ (পৃষ্ঠা ৯১–১০৬)",
+    "lesson": "অধ্যায় ৯: ভগ্নাংশ — লব, হর, সমতুল ভগ্নাংশ ও যোগ-বিয়োগ",
+    "topic": "অর্ধেক (১/২), এক চতুর্থাংশ (১/৪), লব ও হর, বজ্রগুণনে সমতুল ভগ্নাংশ যাচাই ও সমহর ভগ্নাংশের যোগ-বিয়োগ (পৃষ্ঠা ৯১–১০৬)",
+    "category": "math",
+    "thumbnailEmoji": "🍰",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "রুটি ও ফিতা সমানভাগে ভাগ করে লব-হর চেনা, সমতুল ভগ্নাংশ এবং সমহর ভগ্নাংশের যোগ-বিয়োগ"
+  },
+  {
+    "id": "c3-math-ch10-bangladeshi-currency",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "প্রাথমিক গণিত",
+    "unit": "অধ্যায় ১০: বাংলাদেশি মুদ্রা (পৃষ্ঠা ১০৭–১১৭)",
+    "lesson": "অধ্যায় ১০: বাংলাদেশি মুদ্রা — টাকা ও পয়সার হিসাব",
+    "topic": "ধাতব মুদ্রা ও কাগজের নোট পরিচিতি, ১০০ পয়সা = ১ টাকা রূপান্তর, মুদ্রা বিনিময় এবং টাকা-পয়সার যোগ-বিয়োগ (পৃষ্ঠা ১০৭–১১৭)",
+    "category": "math",
+    "thumbnailEmoji": "🪙",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "১–৫০ পয়সা ও ১–১০০০ টাকার নোট বিনিময়, ১ টাকা = ১০০ পয়সা রূপান্তর এবং হাতে রেখে যোগ-বিয়োগ"
+  },
+  {
+    "id": "c3-math-ch11-measurement",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "প্রাথমিক গণিত",
+    "unit": "অধ্যায় ১১: পরিমাপ (পৃষ্ঠা ১১৮–১৩২)",
+    "lesson": "অধ্যায় ১১: পরিমাপ — দৈর্ঘ্য, ওজন ও সময়",
+    "topic": "কিলোমিটার-মিটার-সেন্টিমিটার-মিলিমিটার, কিলোগ্রাম-গ্রাম ও আদর্শ বাটখারা এবং ঘড়ি দেখে সময় হিসাব (পৃষ্ঠা ১১৮–১৩২)",
+    "category": "math",
+    "thumbnailEmoji": "📏",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "মিলিমিটার থেকে কিলোমিটার, গ্রাম-কিলোগ্রাম বাটখারা এবং সেকেন্ড-মিনিট-ঘণ্টা ঘড়ির সময় নির্ণয়"
+  },
+  {
+    "id": "c3-math-ch12-geometry",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "প্রাথমিক গণিত",
+    "unit": "অধ্যায় ১২: জ্যামিতি (পৃষ্ঠা ১৩৩–১৪৮)",
+    "lesson": "অধ্যায় ১২: জ্যামিতি — বিন্দু, রেখা, কোণ, আয়ত-বর্গ ও প্যাটার্ন",
+    "topic": "বিন্দু-রেখা-তল (সমতল ও বক্রতল), কোণের প্রকারভেদ (সমকোণ, সরলকোণ, সূক্ষ্মকোণ, স্থূলকোণ), চতুর্ভুজ-আয়ত-বর্গ ও জ্যামিতিক প্যাটার্ন (পৃষ্ঠা ১৩৩–১৪৮)",
     "category": "math",
     "thumbnailEmoji": "📐",
     "totalSlides": 7,
-    "firstSlideSubtitle": "১০টি দশকের বান্ডিল মিলে তৈরি হয় ১টি শতক (১০০)"
+    "firstSlideSubtitle": "বিন্দু-রেখা-তল, কাগজ ভাঁজ করে সমকোণ-সরলকোণ-সূক্ষ্মকোণ-স্থূলকোণ, আয়ত-বর্গ ও মৌচাক-বর্গ প্যাটার্ন"
+  },
+  {
+    "id": "c3-math-ch13-data",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "প্রাথমিক গণিত",
+    "unit": "অধ্যায় ১৩: উপাত্ত সংগ্রহ ও বিন্যস্তকরণ (পৃষ্ঠা ১৪৯–১৫৬)",
+    "lesson": "অধ্যায় ১৩: উপাত্ত সংগ্রহ ও বিন্যস্তকরণ (ট্যালি ও চিত্রলেখ)",
+    "topic": "ট্যালি চিহ্নে ৫-এর দল গঠন, উপাত্ত সারণি এবং স্কেলসহ চিত্রলেখ (পৃষ্ঠা ১৪৯–১৫৬)",
+    "category": "math",
+    "thumbnailEmoji": "📊",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "শিশুপার্কের রাইড গণনায় ট্যালি চিহ্ন ও ১টি প্রতীক = ৪, ৫, ১০ বা ২০ ধরে চিত্রলেখ পড়া এবং আঁকা"
   },
   {
     "id": "c3-science-plants-and-parts",
@@ -2832,9 +3324,10 @@ export const LEGACY_SLIDE_DECK_REDIRECTS: Record<string, string> = {
   "c5-science-environment-water-cycle": "c5-science-ch2-jib-o-poribesher-nirbhorshilota",
   "c4-bangla-rupmoy-bangladesh": "c4-bangla-l1-rupmoy-bangladesh",
   "c4-science-states-of-matter": "c4-science-ch4-podartho",
+  "c3-math-numbers-addition": "c3-math-ch1-numbers",
 };
 
-type DeckChunkGroup = "early" | "bm35" | "sci35" | "c3u1" | "c3u7" | "c3a" | "c3b" | "c4m1_6" | "c4m7_11" | "c4b1_6" | "c4b7_12" | "c4b13_18" | "c4b19_23" | "c4s1_6" | "c4s7_11" | "c4bgs1_7" | "c4bgs8_14" | "c4isl" | "c4hin" | "c4bud" | "c4chr" | "c5m1_5" | "c5m6_10" | "c5b1_6" | "c5b7_12" | "c5b13_18" | "c5b19_23" | "c5s1_6" | "c5s7_13" | "c5bgs1_8" | "c5bgs9_16" | "c5isl" | "c5hin" | "c5bud" | "c5chr" | "c4u1_6" | "c4u7_12" | "c4u13_18" | "c5u1_10" | "c5u6_10" | "c5u11_15" | "c5u16_20";
+type DeckChunkGroup = "early" | "bm35" | "sci35" | "c3u1" | "c3u7" | "c3a" | "c3b" | "c3b1_8" | "c3b9_16" | "c3b17_23" | "c3b24_29" | "c3m1_7" | "c3m8_13" | "c4m1_6" | "c4m7_11" | "c4b1_6" | "c4b7_12" | "c4b13_18" | "c4b19_23" | "c4s1_6" | "c4s7_11" | "c4bgs1_7" | "c4bgs8_14" | "c4isl" | "c4hin" | "c4bud" | "c4chr" | "c5m1_5" | "c5m6_10" | "c5b1_6" | "c5b7_12" | "c5b13_18" | "c5b19_23" | "c5s1_6" | "c5s7_13" | "c5bgs1_8" | "c5bgs9_16" | "c5isl" | "c5hin" | "c5bud" | "c5chr" | "c4u1_6" | "c4u7_12" | "c4u13_18" | "c5u1_10" | "c5u6_10" | "c5u11_15" | "c5u16_20";
 
 const DECK_TO_CHUNK: Record<string, DeckChunkGroup> = {
   "pp-bangla-swarabarna": "early",
@@ -2843,7 +3336,48 @@ const DECK_TO_CHUNK: Record<string, DeckChunkGroup> = {
   "c1-english-greetings-alphabet": "early",
   "c2-bangla-amar-porichoy-school": "early",
   "c2-math-place-value-addition": "early",
-  "c3-math-numbers-addition": "bm35",
+  "c3-bangla-l1-amader-kotha": "c3b1_8",
+  "c3-bangla-l2-amader-poribar": "c3b1_8",
+  "c3-bangla-l3-moylar-bakso": "c3b1_8",
+  "c3-bangla-l4-karchihno": "c3b1_8",
+  "c3-bangla-l5-folachihno": "c3b1_8",
+  "c3-bangla-l6-dekhe-bujhe-kaj": "c3b1_8",
+  "c3-bangla-l7-ghasphoring-o-pipra": "c3b1_8",
+  "c3-bangla-l8-ami-hobo": "c3b1_8",
+  "c3-bangla-l9-byanger-saja": "c3b9_16",
+  "c3-bangla-l10-bakyo-pori-o-likhi": "c3b9_16",
+  "c3-bangla-l11-anonder-din": "c3b9_16",
+  "c3-bangla-l12-baluchore-ekdin": "c3b9_16",
+  "c3-bangla-l13-amader-gram": "c3b9_16",
+  "c3-bangla-l14-nodir-desh": "c3b9_16",
+  "c3-bangla-l15-har-jiter-golpo": "c3b9_16",
+  "c3-bangla-l16-hasi": "c3b9_16",
+  "c3-bangla-l17-amader-utsob": "c3b17_23",
+  "c3-bangla-l18-rashtrovasha-bangla-chai": "c3b17_23",
+  "c3-bangla-l19-ajikar-shishu": "c3b17_23",
+  "c3-bangla-l20-dhakai-moslin": "c3b17_23",
+  "c3-bangla-l21-abu-bakar": "c3b17_23",
+  "c3-bangla-l22-amar-pon": "c3b17_23",
+  "c3-bangla-l23-manob-joyer-golpo": "c3b17_23",
+  "c3-bangla-l24-talgachh": "c3b24_29",
+  "c3-bangla-l25-rabindranather-chhelebela": "c3b24_29",
+  "c3-bangla-l26-adorsho-chhele": "c3b24_29",
+  "c3-bangla-l27-muktijuddhe-rajarbagh": "c3b24_29",
+  "c3-bangla-l28-nijer-moto-likhi": "c3b24_29",
+  "c3-bangla-l29-protijogitay-nam-likhi": "c3b24_29",
+  "c3-math-ch1-numbers": "c3m1_7",
+  "c3-math-ch2-addition": "c3m1_7",
+  "c3-math-ch3-subtraction": "c3m1_7",
+  "c3-math-ch4-add-sub-relation": "c3m1_7",
+  "c3-math-ch5-multiplication": "c3m1_7",
+  "c3-math-ch6-division": "c3m1_7",
+  "c3-math-ch7-mul-div-relation": "c3m1_7",
+  "c3-math-ch8-word-problems": "c3m8_13",
+  "c3-math-ch9-fractions": "c3m8_13",
+  "c3-math-ch10-bangladeshi-currency": "c3m8_13",
+  "c3-math-ch11-measurement": "c3m8_13",
+  "c3-math-ch12-geometry": "c3m8_13",
+  "c3-math-ch13-data": "c3m8_13",
   "c3-science-plants-and-parts": "sci35",
   "c4-bangla-l1-rupmoy-bangladesh": "c4b1_6",
   "c4-bangla-l2-kemon-borai": "c4b1_6",
@@ -3104,6 +3638,24 @@ function fetchChunkGroup(group: DeckChunkGroup): Promise<Record<string, SlideDec
       break;
     case "c3b":
       loaderPromise = import("./slidesClass3PartB").then((m) => m.CLASS3_PART_B_DECKS);
+      break;
+    case "c3b1_8":
+      loaderPromise = import("./slidesClass3BanglaL1to8").then((m) => m.CLASS3_BANGLA_L1_TO_8_DECKS);
+      break;
+    case "c3b9_16":
+      loaderPromise = import("./slidesClass3BanglaL9to16").then((m) => m.CLASS3_BANGLA_L9_TO_16_DECKS);
+      break;
+    case "c3b17_23":
+      loaderPromise = import("./slidesClass3BanglaL17to23").then((m) => m.CLASS3_BANGLA_L17_TO_23_DECKS);
+      break;
+    case "c3b24_29":
+      loaderPromise = import("./slidesClass3BanglaL24to29").then((m) => m.CLASS3_BANGLA_L24_TO_29_DECKS);
+      break;
+    case "c3m1_7":
+      loaderPromise = import("./slidesClass3MathCh1to7").then((m) => m.CLASS3_MATH_CH1_TO_7_DECKS);
+      break;
+    case "c3m8_13":
+      loaderPromise = import("./slidesClass3MathCh8to13").then((m) => m.CLASS3_MATH_CH8_TO_13_DECKS);
       break;
     case "c4m1_6":
       loaderPromise = import("./slidesClass4MathCh1to6").then((m) => m.CLASS4_MATH_CH1_TO_6_DECKS);

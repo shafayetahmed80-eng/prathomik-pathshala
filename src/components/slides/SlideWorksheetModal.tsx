@@ -3,6 +3,7 @@
 import { FileText, Printer, X } from "lucide-react";
 import { Button, IconButton } from "@/components/ui";
 import type { SlideDeck } from "@/data/slidesTypes";
+import { toBnDigits } from "@/utils/bnDigits";
 
 export interface SlideWorksheetModalProps {
   activeDeck: SlideDeck;
@@ -29,7 +30,7 @@ function getMatchingRightText(item: MatchingPairItem): string {
 }
 
 function formatNumberedLeft(text: string, idx: number): string {
-  return /^\d+[.)]\s/.test(text.trim()) ? text : `${idx + 1}. ${text}`;
+  return /^[0-9০-৯]+[.)]\s/.test(text.trim()) ? text : `${idx + 1}. ${text}`;
 }
 
 function isMcqObjectArray(content: unknown): content is McqObjectItem[] {
@@ -118,7 +119,12 @@ export default function SlideWorksheetModal({
               <span>•</span>
               <span>সময়: {activeDeck.worksheetCompanion.time}</span>
               <span>•</span>
-              <span>পূর্ণমান: {activeDeck.worksheetCompanion.marks}</span>
+              <span>
+                পূর্ণমান:{" "}
+                {activeDeck.category === "english"
+                  ? activeDeck.worksheetCompanion.marks
+                  : toBnDigits(activeDeck.worksheetCompanion.marks)}
+              </span>
             </div>
             <div className="pt-2 flex flex-wrap gap-2 justify-between text-xs text-slate-600">
               <div className="flex items-center gap-1.5 flex-1 min-w-[140px]">
@@ -182,13 +188,17 @@ export default function SlideWorksheetModal({
                 ) : isMatchingPairArray(sec.content) ? (
                   <div className="grid grid-cols-2 gap-3 pl-2">
                     <div className="space-y-1 font-bold">
-                      <p className="underline text-slate-500">Column A</p>
+                      <p className="underline text-slate-500">
+                        {activeDeck.category === "english" ? "Column A" : "বাম অংশ"}
+                      </p>
                       {sec.content.map((m, mIdx) => (
                         <p key={mIdx}>{formatNumberedLeft(m.a, mIdx)}</p>
                       ))}
                     </div>
                     <div className="space-y-1 font-bold">
-                      <p className="underline text-slate-500">Column B</p>
+                      <p className="underline text-slate-500">
+                        {activeDeck.category === "english" ? "Column B" : "ডান অংশ"}
+                      </p>
                       {sec.content.map((m, mIdx) => (
                         <p key={mIdx}>(__) {getMatchingRightText(m)}</p>
                       ))}
