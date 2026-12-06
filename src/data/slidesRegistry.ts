@@ -1002,6 +1002,246 @@ export const SLIDE_DECK_MANIFEST: SlideDeckManifestItem[] = [
     "firstSlideSubtitle": "জলোচ্ছ্বাস ও বজ্রপাতের মতো জরুরি দুর্যোগের আগে, চলাকালীন ও পরে জীবন বাঁচানোর সঠিক নিয়ম"
   },
   {
+    "id": "c5-isl-ch1-akaid-o-ibadat",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "ইসলাম ও নৈতিক শিক্ষা",
+    "unit": "প্রথম অধ্যায়: আকাইদ ও ইবাদত (পৃষ্ঠা ১–৩৫)",
+    "lesson": "অধ্যায় ১: আকাইদ ও ইবাদত",
+    "topic": "তাওহিদ ও শিরক বর্জন, সালাতের ১৪ ওয়াজিব, সাওম, জাকাত ও ৮ মাশারিফ, হজ-কুরবানি এবং ১৭ মাখরাজ-তাজবিদ ও সূরা আল-কাওসার (পৃষ্ঠা ১–৩৫)",
+    "category": "religion",
+    "thumbnailEmoji": "🕌 🤲 📖",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "আল্লাহর একত্ববাদ (তাওহিদ), শিরক বর্জন, সালাত-সাওম-জাকাত-হজ ও বিশুদ্ধ কুরআন তিলাওয়াত"
+  },
+  {
+    "id": "c5-isl-ch2-nobi-rasul-sahabi",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "ইসলাম ও নৈতিক শিক্ষা",
+    "unit": "দ্বিতীয় অধ্যায়: নবি, রাসুল ও মহানবি (স.)-এর সাহাবিগণের জীবনচরিত (পৃষ্ঠা ৩৬–৫৩)",
+    "lesson": "অধ্যায় ২: নবি, রাসুল ও সাহাবিগণের জীবনচরিত",
+    "topic": "হজরত দাউদ (আ.), হজরত ঈসা (আ.), মহানবি (স.)-এর জীবনাদর্শ এবং হজরত উসমান (রা.), আলী (রা.) ও ফাতেমা (রা.) (পৃষ্ঠা ৩৬–৫৩)",
+    "category": "religion",
+    "thumbnailEmoji": "📜 ⚔️ 🌟",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "নবি-রাসুলগণের আদর্শ, মহানবি (স.)-এর জীবনী ও সাহাবিদের ত্যাগের ইতিহাস"
+  },
+  {
+    "id": "c5-isl-ch3-noitik-o-manobik-gunaboli",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "ইসলাম ও নৈতিক শিক্ষা",
+    "unit": "তৃতীয় অধ্যায়: নৈতিক ও মানবিক গুণাবলি অর্জন (পৃষ্ঠা ৫৪–৬৫)",
+    "lesson": "অধ্যায় ৩: নৈতিক ও মানবিক গুণাবলি অর্জন",
+    "topic": "আত্মত্যাগ (আবু তালহা ও বায়রুহা), পারস্পরিক শ্রদ্ধাবোধ, পরমতসহিষ্ণুতা, গিবত বর্জন ও দেশপ্রেম (পৃষ্ঠা ৫৪–৬৫)",
+    "category": "religion",
+    "thumbnailEmoji": "❤️ 🇧🇩 🤝",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "আত্মত্যাগ, পরমতসহিষ্ণুতা, আমানত-ওয়াদা রক্ষা ও দেশের সম্পদ সংরক্ষণে দেশপ্রেম"
+  },
+  {
+    "id": "c5-isl-ch4-dhormio-sompriti",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "ইসলাম ও নৈতিক শিক্ষা",
+    "unit": "চতুর্থ অধ্যায়: ধর্মীয় সম্প্রীতি (পৃষ্ঠা ৬৬–৭১)",
+    "lesson": "অধ্যায় ৪: ধর্মীয় সম্প্রীতি",
+    "topic": "ধর্মীয় সম্প্রীতির পরিচয় ও কুরআনের ন্যায়বিচারের নির্দেশ, মদিনা সনদ (সহিফাত আল মদিনা) ও ভিন্ন ধর্মাবলম্বীদের অধিকার (পৃষ্ঠা ৬৬–৭১)",
+    "category": "religion",
+    "thumbnailEmoji": "🕊️ 📜 🤝",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "সব ধর্মের মানুষের শান্তিপূর্ণ সহাবস্থান ও মদিনা সনদের ঐতিহাসিক ধারা"
+  },
+  {
+    "id": "c5-isl-ch5-jibjogot-o-prokriti",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "ইসলাম ও নৈতিক শিক্ষা",
+    "unit": "পঞ্চম অধ্যায়: জীবজগৎ ও প্রকৃতির প্রতি ভালোবাসা (পৃষ্ঠা ৭২–৮০)",
+    "lesson": "অধ্যায় ৫: জীবজগৎ ও প্রকৃতির প্রতি ভালোবাসা",
+    "topic": "জীববৈচিত্র্যের গুরুত্ব, পবিত্র কুরআনে প্রাণীর নামাঙ্কিত সূরা, ২৫% বনভূমি, বৃক্ষরোপণ সদকা, আবু বকর (রা.)-এর নির্দেশ ও প্রাণীর প্রতি দয়া (পৃষ্ঠা ৭২–৮০)",
+    "category": "religion",
+    "thumbnailEmoji": "🌿 🕊️ 🐾",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "প্রকৃতি ও জীববৈচিত্র্যের ভারসাম্য রক্ষা, বৃক্ষরোপণ ও পশুপাখির প্রতি দয়া"
+  },
+  {
+    "id": "c5-hin-ch1-srishtikorta-o-sworup",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "হিন্দুধর্ম ও নৈতিক শিক্ষা",
+    "unit": "প্রথম অধ্যায়: সৃষ্টিকর্তা ও হিন্দুধর্মের স্বরূপ (পৃষ্ঠা ১–২০)",
+    "lesson": "অধ্যায় ১: সৃষ্টিকর্তা ও হিন্দুধর্মের স্বরূপ",
+    "topic": "একং সদ্‌ বিপ্রা বহুধা বদন্তি, সগুণ-নির্গুণ ব্রহ্ম, জন্মান্তর ও কর্মফল (গান্ধারী), নিত্যকর্ম (ষড়্‌কৃত্য) ও স্তব-স্তোত্র (পৃষ্ঠা ১–২০)",
+    "category": "religion",
+    "thumbnailEmoji": "🕉️ 🌅 🙏",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "ঈশ্বরের স্বরূপ, সগুণ-নির্গুণ রূপ, জন্মান্তর-কর্মফল, ছয় নিত্যকর্ম ও প্রার্থনা"
+  },
+  {
+    "id": "c5-hin-ch2-obatar-o-jibonchorit",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "হিন্দুধর্ম ও নৈতিক শিক্ষা",
+    "unit": "দ্বিতীয় অধ্যায়: অবতার ও আদর্শ জীবনচরিত (পৃষ্ঠা ২১–৪০)",
+    "lesson": "অধ্যায় ২: অবতার ও আদর্শ জীবনচরিত",
+    "topic": "দশাবতার (পরশুরাম ও শ্রীরামচন্দ্র) এবং মহাপুরুষ-মহীয়সী নারী (স্বামী বিবেকানন্দ, হরিচাঁদ ঠাকুর ও ভগিনী নিবেদিতা) (পৃষ্ঠা ২১–৪০)",
+    "category": "religion",
+    "thumbnailEmoji": "🏹 🌟 📜",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "অবতারতত্ত্ব, পরশুরাম ও শ্রীরামচন্দ্র, স্বামী বিবেকানন্দ, হরিচাঁদ ঠাকুর ও ভগিনী নিবেদিতা"
+  },
+  {
+    "id": "c5-hin-ch3-noitik-o-manobik-gunaboli",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "হিন্দুধর্ম ও নৈতিক শিক্ষা",
+    "unit": "তৃতীয় অধ্যায়: নৈতিক ও মানবিক গুণাবলি (পৃষ্ঠা ৪১–৫৫)",
+    "lesson": "অধ্যায় ৩: নৈতিক ও মানবিক গুণাবলি",
+    "topic": "সহমর্মিতা (জয়, মণিঠাকুরমা ও মলিনামাসি), পারস্পরিক শ্রদ্ধাবোধ (রাজা দশরথ ও বিশ্বামিত্র মুনি) ও যুধিষ্ঠিরের সদাচার (পৃষ্ঠা ৪১–৫৫)",
+    "category": "religion",
+    "thumbnailEmoji": "🤝 🪔 👑",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "সহমর্মিতা, পারস্পরিক শ্রদ্ধাবোধ ও গুরুজনভক্তিসহ সদাচারের আদর্শ গল্প"
+  },
+  {
+    "id": "c5-hin-ch4-dhormogrontho-debdebi-tirtho",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "হিন্দুধর্ম ও নৈতিক শিক্ষা",
+    "unit": "চতুর্থ অধ্যায়: ধর্মগ্রন্থ, দেব-দেবী ও পূজা, মন্দির ও তীর্থক্ষেত্র (পৃষ্ঠা ৫৬–৮১)",
+    "lesson": "অধ্যায় ৪: ধর্মগ্রন্থ, দেব-দেবী ও তীর্থক্ষেত্র",
+    "topic": "১৮ মহাপুরাণ, শ্রীমদ্ভাগবত, শ্রীমদ্ভগবদ্গীতা (সপ্তশতী), বৈদিক অগ্নি ও দেবী মনসা এবং কান্তজী মন্দির, পুরী, লাঙ্গলবন্দ ও মথুরা (পৃষ্ঠা ৫৬–৮১)",
+    "category": "religion",
+    "thumbnailEmoji": "🏛️ 📖 🔥",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "পুরাণ, ভাগবত ও গীতা, অগ্নি ও মনসা পূজা এবং পবিত্র মন্দির-তীর্থক্ষেত্র"
+  },
+  {
+    "id": "c5-hin-ch5-jibseba-o-deshprem",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "হিন্দুধর্ম ও নৈতিক শিক্ষা",
+    "unit": "পঞ্চম অধ্যায়: জীবসেবা ও দেশপ্রেম (পৃষ্ঠা ৮২–৯৬)",
+    "lesson": "অধ্যায় ৫: জীবসেবা ও দেশপ্রেম",
+    "topic": "শুক পাখির বৃক্ষপ্রেম, বালক শ্রীকৃষ্ণের দয়া, অমলের বিড়ালছানা উদ্ধার, প্রবীরের দেশপ্রেম ও ‘সর্বে ভবন্তু সুখিনঃ’ বিশ্বপ্রেম (পৃষ্ঠা ৮২–৯৬)",
+    "category": "religion",
+    "thumbnailEmoji": "🦜 🐈 🇧🇩",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "প্রকৃতি ও জীবসেবাই ঈশ্বরসেবা এবং মাতৃভূমি প্রেম থেকে বিশ্বকল্যাণের আদর্শ"
+  },
+  {
+    "id": "c5-bud-ch1-goutom-buddho-o-shikkha",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "বৌদ্ধধর্ম ও নৈতিক শিক্ষা",
+    "unit": "প্রথম অধ্যায়: গৌতম বুদ্ধের মহাজীবন ও শিক্ষা (পৃষ্ঠা ১–২৯)",
+    "lesson": "অধ্যায় ১: গৌতম বুদ্ধের মহাজীবন ও শিক্ষা",
+    "topic": "কপিলাবস্তু, ৬৪ বিদ্যা ও রাজহাঁস রক্ষা, চারি নিমিত্ত, চতুরার্য সত্য, আর্য অষ্টাঙ্গিক মার্গ, অন্তিম বাণী ও বিনয়-অভিধর্ম পিটক (পৃষ্ঠা ১–২৯)",
+    "category": "religion",
+    "thumbnailEmoji": "☸️ 🦢 📜",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "সিদ্ধার্থের দয়া ও বোধিলাভ, চতুরার্য সত্য, আর্য অষ্টাঙ্গিক মার্গ ও বিনয়-অভিধর্ম পিটক"
+  },
+  {
+    "id": "c5-bud-ch2-adarsho-jibonchorit",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "বৌদ্ধধর্ম ও নৈতিক শিক্ষা",
+    "unit": "দ্বিতীয় অধ্যায়: আদর্শ জীবনচরিত (পৃষ্ঠা ৩০–৪০)",
+    "lesson": "অধ্যায় ২: আদর্শ জীবনচরিত",
+    "topic": "বিনয়ধর উপালি থের, ভিক্ষুণীসংঘের প্রতিষ্ঠাতা মহাপ্রজাপতি গৌতমী ও জেতবন বিহার দাতা অনাথপিণ্ডিক (সুদত্ত) (পৃষ্ঠা ৩০–৪০)",
+    "category": "religion",
+    "thumbnailEmoji": "📜 🏛️ 🌟",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "উপালি থের, মহাপ্রজাপতি গৌতমী ও অনাথপিণ্ডিকের মহৎ জীবন ও অবদান"
+  },
+  {
+    "id": "c5-bud-ch3-doshshil-dan-kormofol",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "বৌদ্ধধর্ম ও নৈতিক শিক্ষা",
+    "unit": "তৃতীয় অধ্যায়: দশশীল, দান ও কর্মফল (পৃষ্ঠা ৪১–৬৪)",
+    "lesson": "অধ্যায় ৩: দশশীল, দান ও কর্মফল",
+    "topic": "দশশীল বা প্রব্রজ্যা শীল (শ্রমণের ন্যূনতম বয়স ৭ বছর), কঠিন চীবর দান (বর্ষাবাস, ৮ সুফল ও জ্ঞাতি সম্মেলন) এবং কর্মফল (সুমন চাকমা ও রাখাল বালক) (পৃষ্ঠা ৪১–৬৪)",
+    "category": "religion",
+    "thumbnailEmoji": "🎗️ ⚖️ 💛",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "প্রব্রজ্যা বা দশশীল, ২৪ ঘণ্টায় কঠিন চীবর দান ও কুশল-অকুশল কর্মের ফল"
+  },
+  {
+    "id": "c5-bud-ch4-achar-onushthan-mohotirtho",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "বৌদ্ধধর্ম ও নৈতিক শিক্ষা",
+    "unit": "চতুর্থ অধ্যায়: ধর্মীয় আচার-অনুষ্ঠান ও মহাতীর্থ (পৃষ্ঠা ৬৫–৮২)",
+    "lesson": "অধ্যায় ৪: ধর্মীয় আচার-অনুষ্ঠান ও মহাতীর্থ",
+    "topic": "সপ্তমহাস্থান (৪৯ দিন) ও বোধি বন্দনা, মধু পূর্ণিমা (পারলেয়্য বন), প্রবারণা পূর্ণিমা ও চার মহাতীর্থ: লুম্বিনী, বুদ্ধগয়া, সারনাথ ও কুশীনগর (পৃষ্ঠা ৬৫–৮২)",
+    "category": "religion",
+    "thumbnailEmoji": "🏮 🍯 🏛️",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "সপ্তমহাস্থান, মধু ও প্রবারণা পূর্ণিমা এবং চার মহাতীর্থের ইতিহাস ও সংরক্ষণ"
+  },
+  {
+    "id": "c5-bud-ch5-jatoke-jib-o-prokriti",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "বৌদ্ধধর্ম ও নৈতিক শিক্ষা",
+    "unit": "পঞ্চম অধ্যায়: জাতকে জীব ও প্রকৃতি (পৃষ্ঠা ৮৩–৯৮)",
+    "lesson": "অধ্যায় ৫: জাতকে জীব ও প্রকৃতি",
+    "topic": "খুদ্দক নিকায়ের জাতক (৫৫০/৫৪৭টি), প্রাচীন ১৬ জনপদ, সিংহচর্ম জাতক (বণিক ও গাধা), মহাকপি জাতক (লতাসেতু), বানরেন্দ্র জাতক (৪ গুণ ও কুমির) এবং বনরূপা সূত্র (পৃষ্ঠা ৮৩–৯৮)",
+    "category": "religion",
+    "thumbnailEmoji": "🐒 🌿 📜",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "জাতকের গল্পে প্রতারণা বর্জন, পরোপকার, উপস্থিত বুদ্ধি ও বনরূপা সূত্রে প্রকৃতি রক্ষা"
+  },
+  {
+    "id": "c5-chr-ch1-bishwasmontro-o-jibon",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "খ্রিষ্টধর্ম ও নৈতিক শিক্ষা",
+    "unit": "প্রথম অধ্যায়: বিশ্বাসমন্ত্র ও খ্রীষ্টবিশ্বাসীর জীবন (পৃষ্ঠা ১–২৬)",
+    "lesson": "অধ্যায় ১: বিশ্বাসমন্ত্র ও খ্রীষ্টবিশ্বাসীর জীবন",
+    "topic": "প্রেরিতিক বিশ্বাসমন্ত্র, ত্রিত্ব পরমেশ্বর, কুমারী মারীয়া ও রুনার সেবা, মথি ৫:৩-১০ অষ্টকল্যাণ বাণী, শেষ বিচারে ভ্রাতৃপ্রেম ও আব্রাহাম-স্বর্ণা-তুষারের সাক্ষ্য (পৃষ্ঠা ১–২৬)",
+    "category": "religion",
+    "thumbnailEmoji": "✝️ 📜 ✨",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "প্রেরিতিক বিশ্বাসমন্ত্র, ত্রিত্ব পরমেশ্বর, অষ্টকল্যাণ বাণী ও ভ্রাতৃপ্রেমের জীবন্ত সাক্ষ্য"
+  },
+  {
+    "id": "c5-chr-ch2-krushio-mrittu-o-punorutthan",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "খ্রিষ্টধর্ম ও নৈতিক শিক্ষা",
+    "unit": "দ্বিতীয় অধ্যায়: যীশু খ্রীষ্টের ক্রুশীয় মৃত্যু ও পুনরুত্থান (পৃষ্ঠা ২৭–৫৪)",
+    "lesson": "অধ্যায় ২: যীশু খ্রীষ্টের ক্রুশীয় মৃত্যু ও পুনরুত্থান",
+    "topic": "মহাযাজকের বিচার ও পিতর, কালভেরী/গলগথায় ক্রুশারোপণ, গমের দানা ও লিটন-লিনার পিতা জর্জের গল্প, লিয়ন-লিমার ঘটনা, মাগদালার মারীয়া ও ১২ কিমি এম্মাউস যাত্রা (পৃষ্ঠা ২৭–৫৪)",
+    "category": "religion",
+    "thumbnailEmoji": "✝️ 🌅 🌾",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "যীশুর বিচার, ক্রুশ বহন ও আত্মদান, গমের দানার উপমা ও তৃতীয় দিনে মহিমাময় পুনরুত্থান"
+  },
+  {
+    "id": "c5-chr-ch3-poromotosohishnota-o-sompriti",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "খ্রিষ্টধর্ম ও নৈতিক শিক্ষা",
+    "unit": "তৃতীয় অধ্যায়: পরমতসহিষ্ণুতা ও সম্প্রীতি (পৃষ্ঠা ৫৫–৮২)",
+    "lesson": "অধ্যায় ৩: পরমতসহিষ্ণুতা ও সম্প্রীতি",
+    "topic": "ভিন্নমতে শ্রদ্ধা ও সাধু পৌল, অন্ধ বৃদ্ধের চশমা-চোখ-নাকের বিবাদ, কলসীয় ৩:১২-১৪, জেরিখোর বরতীময় ও দায়ূদ, সুক্তি-তৃপ্তি ও দেবাশিসের জন্য মিল্টন-ডেনিস (পৃষ্ঠা ৫৫–৮২)",
+    "category": "religion",
+    "thumbnailEmoji": "🤝 👓 🕊️",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "পরমতসহিষ্ণুতা, বৃদ্ধের চশমার গল্প, অন্ধ বরতীময় ও দেবাশিসের পাশে মিল্টন-ডেনিস"
+  },
+  {
+    "id": "c5-chr-ch4-sacrament-o-mulobodh",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "খ্রিষ্টধর্ম ও নৈতিক শিক্ষা",
+    "unit": "চতুর্থ অধ্যায়: সাক্রামেন্ত ও ধর্মীয় মূল্যবোধ (পৃষ্ঠা ৮৩–১১০)",
+    "lesson": "অধ্যায় ৪: সাক্রামেন্ত ও ধর্মীয় মূল্যবোধ",
+    "topic": "৭টি সাক্রামেন্ত (দীক্ষাস্নান, হস্তার্পণ, খ্রীষ্টপ্রসাদ, পুনর্মিলন, রোগীলেপন, যাজকবরণ ও বিবাহ), যর্দনে যীশুর দীক্ষাস্নান, শেষ ভোজ ও প্রেরিত ২:৪২-৪৭ আদি মণ্ডলী (পৃষ্ঠা ৮৩–১১০)",
+    "category": "religion",
+    "thumbnailEmoji": "🕊️ 🍞 💍",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "সাতটি পবিত্র সাক্রামেন্ত, যীশুর দীক্ষাস্নান ও শেষ ভোজ এবং আদি মণ্ডলীর একতা"
+  },
+  {
+    "id": "c5-chr-ch5-ishworsrishto-prithibi",
+    "grade": "Class 5 (৫ম শ্রেণি)",
+    "subject": "খ্রিষ্টধর্ম ও নৈতিক শিক্ষা",
+    "unit": "পঞ্চম অধ্যায়: ঈশ্বরসৃষ্ট পৃথিবী আমাদের আবাসভূমি (পৃষ্ঠা ১১১–১৪১)",
+    "lesson": "অধ্যায় ৫: ঈশ্বরসৃষ্ট পৃথিবী আমাদের আবাসভূমি",
+    "topic": "সৃষ্টির যত্ন ও প্যাট্রিকের গল্প, জলবায়ু সুরক্ষা ও রিসাইকেলিং, বাবুল-সৈকতের ঘুঘু পাখি রক্ষা, বাড়ি-‘মায়ের আঁচল’ ও ডেভিডের স্কুলবাগান এবং ক্যাথলিক-প্রটেস্ট্যান্ট পরিভাষা (পৃষ্ঠা ১১১–১৪১)",
+    "category": "religion",
+    "thumbnailEmoji": "🌍 🕊️ 🌱",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "প্যাট্রিক, বাবুল ও ডেভিডের গল্পে পরিবেশ সুরক্ষা, প্রাণীপ্রেম ও বাসযোগ্য পৃথিবী"
+  },
+  {
     "id": "hello-greetings",
     "grade": "Class 3 (৩য় শ্রেণি)",
     "subject": "English for Today",
@@ -1800,7 +2040,7 @@ export const LEGACY_SLIDE_DECK_REDIRECTS: Record<string, string> = {
   "c5-science-environment-water-cycle": "c5-science-ch2-jib-o-poribesher-nirbhorshilota",
 };
 
-type DeckChunkGroup = "early" | "bm35" | "sci35" | "c3u1" | "c3u7" | "c3a" | "c3b" | "c4m1_6" | "c4m7_11" | "c5m1_5" | "c5m6_10" | "c5b1_6" | "c5b7_12" | "c5b13_18" | "c5b19_23" | "c5s1_6" | "c5s7_13" | "c5bgs1_8" | "c5bgs9_16" | "c4u1_6" | "c4u7_12" | "c4u13_18" | "c5u1_10" | "c5u6_10" | "c5u11_15" | "c5u16_20";
+type DeckChunkGroup = "early" | "bm35" | "sci35" | "c3u1" | "c3u7" | "c3a" | "c3b" | "c4m1_6" | "c4m7_11" | "c5m1_5" | "c5m6_10" | "c5b1_6" | "c5b7_12" | "c5b13_18" | "c5b19_23" | "c5s1_6" | "c5s7_13" | "c5bgs1_8" | "c5bgs9_16" | "c5isl" | "c5hin" | "c5bud" | "c5chr" | "c4u1_6" | "c4u7_12" | "c4u13_18" | "c5u1_10" | "c5u6_10" | "c5u11_15" | "c5u16_20";
 
 const DECK_TO_CHUNK: Record<string, DeckChunkGroup> = {
   "pp-bangla-swarabarna": "early",
@@ -1886,6 +2126,26 @@ const DECK_TO_CHUNK: Record<string, DeckChunkGroup> = {
   "c5-bgs-ch14-jonoshongkha-o-jonoshompod": "c5bgs9_16",
   "c5-bgs-ch15-byaktigoto-budget-o-bank": "c5bgs9_16",
   "c5-bgs-ch16-joruri-poristhiti": "c5bgs9_16",
+  "c5-isl-ch1-akaid-o-ibadat": "c5isl",
+  "c5-isl-ch2-nobi-rasul-sahabi": "c5isl",
+  "c5-isl-ch3-noitik-o-manobik-gunaboli": "c5isl",
+  "c5-isl-ch4-dhormio-sompriti": "c5isl",
+  "c5-isl-ch5-jibjogot-o-prokriti": "c5isl",
+  "c5-hin-ch1-srishtikorta-o-sworup": "c5hin",
+  "c5-hin-ch2-obatar-o-jibonchorit": "c5hin",
+  "c5-hin-ch3-noitik-o-manobik-gunaboli": "c5hin",
+  "c5-hin-ch4-dhormogrontho-debdebi-tirtho": "c5hin",
+  "c5-hin-ch5-jibseba-o-deshprem": "c5hin",
+  "c5-bud-ch1-goutom-buddho-o-shikkha": "c5bud",
+  "c5-bud-ch2-adarsho-jibonchorit": "c5bud",
+  "c5-bud-ch3-doshshil-dan-kormofol": "c5bud",
+  "c5-bud-ch4-achar-onushthan-mohotirtho": "c5bud",
+  "c5-bud-ch5-jatoke-jib-o-prokriti": "c5bud",
+  "c5-chr-ch1-bishwasmontro-o-jibon": "c5chr",
+  "c5-chr-ch2-krushio-mrittu-o-punorutthan": "c5chr",
+  "c5-chr-ch3-poromotosohishnota-o-sompriti": "c5chr",
+  "c5-chr-ch4-sacrament-o-mulobodh": "c5chr",
+  "c5-chr-ch5-ishworsrishto-prithibi": "c5chr",
   "hello-greetings": "c3u1",
   "talking-about-myself": "c3u1",
   "classroom-greetings": "c3u1",
@@ -2041,6 +2301,18 @@ function fetchChunkGroup(group: DeckChunkGroup): Promise<Record<string, SlideDec
       break;
     case "c5bgs9_16":
       loaderPromise = import("./slidesClass5BgsCh9to16").then((m) => m.CLASS5_BGS_CH9_TO_16_DECKS);
+      break;
+    case "c5isl":
+      loaderPromise = import("./slidesClass5Islamic").then((m) => m.CLASS5_ISLAMIC_DECKS);
+      break;
+    case "c5hin":
+      loaderPromise = import("./slidesClass5Hindu").then((m) => m.CLASS5_HINDU_DECKS);
+      break;
+    case "c5bud":
+      loaderPromise = import("./slidesClass5Buddhist").then((m) => m.CLASS5_BUDDHIST_DECKS);
+      break;
+    case "c5chr":
+      loaderPromise = import("./slidesClass5Christian").then((m) => m.CLASS5_CHRISTIAN_DECKS);
       break;
   }
 

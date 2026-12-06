@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { Search, X } from "lucide-react";
 import { Button, IconButton } from "@/components/ui";
 import { SLIDE_DECK_MANIFEST, preloadSlideDeck } from "@/data/slidesRegistry";
@@ -75,9 +76,29 @@ const SUBJECT_FILTER_DEFS: Array<{
   { value: "math", label: "গণিত", icon: "🔢" },
   { value: "science", label: "বিজ্ঞান", icon: "🔬" },
   { value: "bgs", label: "বিশ্বপরিচয়", icon: "🌏" },
+  { value: "religion", label: "ধর্ম শিক্ষা", icon: "🕊️" },
 ];
 
-function getSubjectBadgeMeta(category: SlideSubjectCategory): {
+type ReligionSubFilter = "all" | "ইসলাম" | "হিন্দু" | "বৌদ্ধ" | "খ্রিষ্ট";
+
+const RELIGION_SUB_FILTERS: Array<{
+  value: ReligionSubFilter;
+  label: string;
+  icon: string;
+}> = [
+  { value: "all", label: "সকল ধর্ম", icon: "🕊️" },
+  { value: "ইসলাম", label: "ইসলাম", icon: "☪️" },
+  { value: "হিন্দু", label: "হিন্দুধর্ম", icon: "🕉️" },
+  { value: "বৌদ্ধ", label: "বৌদ্ধধর্ম", icon: "☸️" },
+  { value: "খ্রিষ্ট", label: "খ্রিষ্টধর্ম", icon: "✝️" },
+];
+
+function matchesReligionSubFilter(subject: string, subFilter: ReligionSubFilter): boolean {
+  if (subFilter === "all") return true;
+  return subject.includes(subFilter);
+}
+
+function getSubjectBadgeMeta(category: SlideSubjectCategory, subject = ""): {
   label: string;
   className: string;
 } {
@@ -101,6 +122,35 @@ function getSubjectBadgeMeta(category: SlideSubjectCategory): {
       return {
         label: "বিশ্বপরিচয়",
         className: "bg-teal-50 text-teal-800 border-teal-200",
+      };
+    case "religion":
+      if (subject.includes("ইসলাম")) {
+        return {
+          label: "ইসলাম",
+          className: "bg-emerald-50 text-emerald-800 border-emerald-200",
+        };
+      }
+      if (subject.includes("হিন্দু")) {
+        return {
+          label: "হিন্দুধর্ম",
+          className: "bg-orange-50 text-orange-800 border-orange-200",
+        };
+      }
+      if (subject.includes("বৌদ্ধ")) {
+        return {
+          label: "বৌদ্ধধর্ম",
+          className: "bg-amber-50 text-amber-800 border-amber-200",
+        };
+      }
+      if (subject.includes("খ্রিষ্ট")) {
+        return {
+          label: "খ্রিষ্টধর্ম",
+          className: "bg-indigo-50 text-indigo-800 border-indigo-200",
+        };
+      }
+      return {
+        label: "ধর্ম শিক্ষা",
+        className: "bg-rose-50 text-rose-800 border-rose-200",
       };
     default:
       return {
@@ -145,6 +195,7 @@ export default function SlideLessonSelectorModal({
   onClose,
   playChime,
 }: SlideLessonSelectorModalProps) {
+  const [religionSubFilter, setReligionSubFilter] = useState<ReligionSubFilter>("all");
   const query = modalSearchQuery.trim().toLowerCase();
 
   // Counts for class tabs (respecting active subject filter)
@@ -158,8 +209,16 @@ export default function SlideLessonSelectorModal({
     matchesClassFilter(d.grade, modalClassFilter)
   );
 
+  const religionScopedDecks = classScopedDecks.filter((d) => d.category === "religion");
+
   const filteredDecks = classScopedDecks.filter((deck) => {
     if (modalSubjectFilter !== "all" && deck.category !== modalSubjectFilter) {
+      return false;
+    }
+    if (
+      modalSubjectFilter === "religion" &&
+      !matchesReligionSubFilter(deck.subject, religionSubFilter)
+    ) {
       return false;
     }
     return matchesSearch(deck, query);
@@ -187,7 +246,7 @@ export default function SlideLessonSelectorModal({
                 মাল্টিমিডিয়া পাঠ ও অধ্যায় নির্বাচন (Lesson Hub)
               </h3>
               <p className="text-xs text-slate-600 font-medium">
-                প্রাক-প্রাথমিক থেকে ৫ম শ্রেণি • বাংলা, ইংরেজি, গণিত, বিজ্ঞান ও বিশ্বপরিচয় ({toBnDigits(SLIDE_DECK_MANIFEST.length)}টি পাঠ)
+                প্রাক-প্রাথমিক থেকে ৫ম শ্রেণি • বাংলা, ইংরেজি, গণিত, বিজ্ঞান, বিশ্বপরিচয় ও ধর্ম শিক্ষা ({toBnDigits(SLIDE_DECK_MANIFEST.length)}টি পাঠ)
               </p>
             </div>
           </div>
@@ -277,6 +336,7 @@ export default function SlideLessonSelectorModal({
                   aria-selected={active}
                   onClick={() => {
                     onSubjectFilterChange(subj.value);
+                    if (subj.value !== "religion") setReligionSubFilter("all");
                     playChime("click");
                   }}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap border transition-colors cursor-pointer shrink-0 ${
@@ -293,6 +353,44 @@ export default function SlideLessonSelectorModal({
               );
             })}
           </div>
+
+          {modalSubjectFilter === "religion" && (
+            <div
+              role="tablist"
+              aria-label="ধর্মীয় বিষয় অনুযায়ী ফিল্টার"
+              className="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar"
+            >
+              {RELIGION_SUB_FILTERS.map((sub) => {
+                const count =
+                  sub.value === "all"
+                    ? religionScopedDecks.length
+                    : religionScopedDecks.filter((d) => matchesReligionSubFilter(d.subject, sub.value)).length;
+                const active = religionSubFilter === sub.value;
+                return (
+                  <button
+                    key={sub.value}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => {
+                      setReligionSubFilter(sub.value);
+                      playChime("click");
+                    }}
+                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap border transition-colors cursor-pointer shrink-0 ${
+                      active
+                        ? "bg-indigo-700 text-white border-indigo-700 shadow-2xs"
+                        : "bg-white text-slate-600 border-slate-200 hover:bg-indigo-50"
+                    }`}
+                  >
+                    <span>{sub.icon}</span>
+                    <span>
+                      {sub.label} ({toBnDigits(count)})
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
 
         {/* Modal Decks Grid */}
@@ -307,6 +405,7 @@ export default function SlideLessonSelectorModal({
                   onSearchQueryChange("");
                   onClassFilterChange("all");
                   onSubjectFilterChange("all");
+                  setReligionSubFilter("all");
                 }}
                 className="text-xs text-purple-600 hover:underline font-bold"
               >
@@ -317,7 +416,7 @@ export default function SlideLessonSelectorModal({
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 sm:gap-3">
               {filteredDecks.map((deck) => {
                 const isSelected = selectedDeckId === deck.id;
-                const subjMeta = getSubjectBadgeMeta(deck.category);
+                const subjMeta = getSubjectBadgeMeta(deck.category, deck.subject);
                 return (
                   <button
                     key={deck.id}

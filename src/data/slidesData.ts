@@ -173,6 +173,34 @@ import {
   C5_BGS_CH16_DECK,
 } from "./slidesClass5BgsCh9to16";
 import {
+  C5_ISLAMIC_CH1_DECK,
+  C5_ISLAMIC_CH2_DECK,
+  C5_ISLAMIC_CH3_DECK,
+  C5_ISLAMIC_CH4_DECK,
+  C5_ISLAMIC_CH5_DECK,
+} from "./slidesClass5Islamic";
+import {
+  C5_HINDU_CH1_DECK,
+  C5_HINDU_CH2_DECK,
+  C5_HINDU_CH3_DECK,
+  C5_HINDU_CH4_DECK,
+  C5_HINDU_CH5_DECK,
+} from "./slidesClass5Hindu";
+import {
+  C5_BUDDHIST_CH1_DECK,
+  C5_BUDDHIST_CH2_DECK,
+  C5_BUDDHIST_CH3_DECK,
+  C5_BUDDHIST_CH4_DECK,
+  C5_BUDDHIST_CH5_DECK,
+} from "./slidesClass5Buddhist";
+import {
+  C5_CHRISTIAN_CH1_DECK,
+  C5_CHRISTIAN_CH2_DECK,
+  C5_CHRISTIAN_CH3_DECK,
+  C5_CHRISTIAN_CH4_DECK,
+  C5_CHRISTIAN_CH5_DECK,
+} from "./slidesClass5Christian";
+import {
   C5_U1_AT_THE_LIBRARY_DECK,
   C5_U2_OUR_SCHOOL_GARDEN_DECK,
   C5_U3_BE_QUIET_PLEASE_DECK,
@@ -351,6 +379,26 @@ export {
   C5_BGS_CH14_DECK,
   C5_BGS_CH15_DECK,
   C5_BGS_CH16_DECK,
+  C5_ISLAMIC_CH1_DECK,
+  C5_ISLAMIC_CH2_DECK,
+  C5_ISLAMIC_CH3_DECK,
+  C5_ISLAMIC_CH4_DECK,
+  C5_ISLAMIC_CH5_DECK,
+  C5_HINDU_CH1_DECK,
+  C5_HINDU_CH2_DECK,
+  C5_HINDU_CH3_DECK,
+  C5_HINDU_CH4_DECK,
+  C5_HINDU_CH5_DECK,
+  C5_BUDDHIST_CH1_DECK,
+  C5_BUDDHIST_CH2_DECK,
+  C5_BUDDHIST_CH3_DECK,
+  C5_BUDDHIST_CH4_DECK,
+  C5_BUDDHIST_CH5_DECK,
+  C5_CHRISTIAN_CH1_DECK,
+  C5_CHRISTIAN_CH2_DECK,
+  C5_CHRISTIAN_CH3_DECK,
+  C5_CHRISTIAN_CH4_DECK,
+  C5_CHRISTIAN_CH5_DECK,
 };
 
 // =========================================================================
@@ -424,6 +472,27 @@ export const SLIDE_DECKS: Record<string, SlideDeck> = {
   "c5-bgs-ch14-jonoshongkha-o-jonoshompod": C5_BGS_CH14_DECK,
   "c5-bgs-ch15-byaktigoto-budget-o-bank": C5_BGS_CH15_DECK,
   "c5-bgs-ch16-joruri-poristhiti": C5_BGS_CH16_DECK,
+  // --- Class 5 Religion & Moral Education (Islamic, Hindu, Buddhist, Christian: 20 Chapters) — NCTB 2026 ---
+  "c5-isl-ch1-akaid-o-ibadat": C5_ISLAMIC_CH1_DECK,
+  "c5-isl-ch2-nobi-rasul-sahabi": C5_ISLAMIC_CH2_DECK,
+  "c5-isl-ch3-noitik-o-manobik-gunaboli": C5_ISLAMIC_CH3_DECK,
+  "c5-isl-ch4-dhormio-sompriti": C5_ISLAMIC_CH4_DECK,
+  "c5-isl-ch5-jibjogot-o-prokriti": C5_ISLAMIC_CH5_DECK,
+  "c5-hin-ch1-srishtikorta-o-sworup": C5_HINDU_CH1_DECK,
+  "c5-hin-ch2-obatar-o-jibonchorit": C5_HINDU_CH2_DECK,
+  "c5-hin-ch3-noitik-o-manobik-gunaboli": C5_HINDU_CH3_DECK,
+  "c5-hin-ch4-dhormogrontho-debdebi-tirtho": C5_HINDU_CH4_DECK,
+  "c5-hin-ch5-jibseba-o-deshprem": C5_HINDU_CH5_DECK,
+  "c5-bud-ch1-goutom-buddho-o-shikkha": C5_BUDDHIST_CH1_DECK,
+  "c5-bud-ch2-adarsho-jibonchorit": C5_BUDDHIST_CH2_DECK,
+  "c5-bud-ch3-doshshil-dan-kormofol": C5_BUDDHIST_CH3_DECK,
+  "c5-bud-ch4-achar-onushthan-mohotirtho": C5_BUDDHIST_CH4_DECK,
+  "c5-bud-ch5-jatoke-jib-o-prokriti": C5_BUDDHIST_CH5_DECK,
+  "c5-chr-ch1-bishwasmontro-o-jibon": C5_CHRISTIAN_CH1_DECK,
+  "c5-chr-ch2-krushio-mrittu-o-punorutthan": C5_CHRISTIAN_CH2_DECK,
+  "c5-chr-ch3-poromotosohishnota-o-sompriti": C5_CHRISTIAN_CH3_DECK,
+  "c5-chr-ch4-sacrament-o-mulobodh": C5_CHRISTIAN_CH4_DECK,
+  "c5-chr-ch5-ishworsrishto-prithibi": C5_CHRISTIAN_CH5_DECK,
   // --- Class 3 English: Unit 1 (Lessons 1-9) — 100% Verbatim NCTB 2026 ---
   "hello-greetings": HELLO_GREETINGS_SLIDE_DECK,
   "talking-about-myself": TALKING_ABOUT_MYSELF_SLIDE_DECK,

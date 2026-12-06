@@ -1474,7 +1474,9 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
         ? "বৈজ্ঞানিক পর্যবেক্ষণ ও পাঠ"
         : activeDeck.category === "bgs"
           ? "সামাজিক ও ঐতিহাসিক পাঠ"
-          : activeDeck.category === "bangla"
+          : activeDeck.category === "religion"
+            ? "নৈতিক ও ধর্মীয় পাঠ"
+            : activeDeck.category === "bangla"
             ? "পাঠ্যবইয়ের অংশ ও আবৃত্তি"
             : "গল্প পাঠ";
 
@@ -2048,7 +2050,7 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
           ? "fixed inset-0 z-50 rounded-none h-screen w-screen overflow-hidden bg-slate-900" 
           : isZenMode
           ? "fixed inset-0 z-50 rounded-none h-screen w-screen overflow-hidden bg-slate-950 text-slate-100"
-          : "w-full min-h-[520px] sm:min-h-[680px] rounded-2xl sm:rounded-3xl overflow-visible sm:overflow-hidden"
+          : "w-full min-h-[520px] sm:min-h-[680px] rounded-2xl sm:rounded-3xl overflow-x-clip sm:overflow-hidden"
       }`}
     >
       {/* 🧘 Minimalist Zen / Classroom Focus Bar */}
@@ -2108,7 +2110,7 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
         isFullscreen ? "py-1.5" : "py-2 sm:py-2.5"
       }`}>
         {/* Left: Lesson & Grade Branding */}
-        <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 max-w-full flex-wrap sm:flex-nowrap">
+        <div className="w-full sm:w-auto flex items-center gap-2 sm:gap-2.5 min-w-0 max-w-full flex-wrap sm:flex-nowrap">
           <Button
             variant="tonal"
             size="sm"
@@ -2122,14 +2124,14 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
           >
             📚 পাঠ পরিবর্তন
           </Button>
-          <div className="min-w-0 max-w-full flex items-center gap-1.5 flex-wrap">
-            <span className="text-[10px] sm:text-[11px] px-2 py-0.5 rounded-full font-semibold bg-slate-100 text-slate-700 border border-slate-200 truncate max-w-[200px] sm:max-w-none">
+          <div className="w-full sm:w-auto min-w-0 max-w-full flex items-center gap-1.5 flex-wrap">
+            <span className="text-[10px] sm:text-[11px] px-2 py-0.5 rounded-full font-semibold bg-slate-100 text-slate-700 border border-slate-200 truncate max-w-full sm:max-w-none">
               {activeHeaderMeta.unit}
             </span>
             <span className="text-[10px] sm:text-[11px] px-2 py-0.5 rounded-full font-semibold bg-[#EEF8F3] text-[#00563F] border border-[#CBE5D8] shrink-0">
               {activeHeaderMeta.grade}
             </span>
-            <h2 id="slideshow-title" className="font-bold text-xs sm:text-sm text-slate-900 truncate max-w-[220px] sm:max-w-[240px] md:max-w-none">
+            <h2 id="slideshow-title" className="font-bold text-xs sm:text-sm text-slate-900 truncate max-w-full sm:max-w-[240px] md:max-w-none">
               {activeHeaderMeta.lesson}
             </h2>
           </div>

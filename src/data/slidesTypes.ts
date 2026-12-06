@@ -86,7 +86,7 @@ export interface SlideItem {
   quickTeachingSteps?: string[];
 }
 
-export type SlideSubjectCategory = "english" | "bangla" | "math" | "science" | "bgs";
+export type SlideSubjectCategory = "english" | "bangla" | "math" | "science" | "bgs" | "religion";
 
 export interface SlideDeck {
   id: string;
