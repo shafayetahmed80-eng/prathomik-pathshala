@@ -642,6 +642,174 @@ export const SLIDE_DECK_MANIFEST: SlideDeckManifestItem[] = [
     "firstSlideSubtitle": "ধাপে ধাপে সমস্যা সমাধানের পরিকল্পনা এবং স্ক্র্যাচ (Scratch) ব্লক-কোডে স্প্রাইট চরিত্র চালানোর মজার প্রোগ্রামিং"
   },
   {
+    "id": "c4-bgs-ch1-prakritik-o-samajik-poribesh",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "বাংলাদেশ ও বিশ্বপরিচয়",
+    "unit": "অধ্যায় ১: প্রাকৃতিক ও সামাজিক পরিবেশ (পৃষ্ঠা ১–৮)",
+    "lesson": "অধ্যায় ১: প্রাকৃতিক ও সামাজিক পরিবেশ",
+    "topic": "প্রাকৃতিক ও সামাজিক পরিবেশের পারস্পরিক নির্ভরশীলতা, দূষণের কারণ ও পরিবেশ সংরক্ষণ (পৃষ্ঠা ১–৮)",
+    "category": "bgs",
+    "thumbnailEmoji": "🌳 ☀️ 🏡",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "প্রকৃতি ও মানুষের তৈরি পরিবেশ কীভাবে একে অপরের উপর নির্ভরশীল এবং পরিবেশ রক্ষায় আমাদের করণীয় কী?"
+  },
+  {
+    "id": "c4-bgs-ch2-dhormiyo-sompriti",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "বাংলাদেশ ও বিশ্বপরিচয়",
+    "unit": "অধ্যায় ২: ধর্মীয় সম্প্রীতি (পৃষ্ঠা ৯–১৭)",
+    "lesson": "অধ্যায় ২: ধর্মীয় সম্প্রীতি",
+    "topic": "বাংলাদেশের ৪টি প্রধান ধর্মের উৎসবসমূহ, পারস্পরিক শ্রদ্ধাবোধ ও ধর্মীয় সম্প্রীতি (পৃষ্ঠা ৯–১৭)",
+    "category": "bgs",
+    "thumbnailEmoji": "🕌 🛕 ☸️",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "আমাদের দেশে কোন কোন ধর্মের মানুষ বাস করে এবং কীভাবে আমরা ধর্মীয় সম্প্রীতি বজায় রাখব?"
+  },
+  {
+    "id": "c4-bgs-ch3-chele-meyer-somota",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "বাংলাদেশ ও বিশ্বপরিচয়",
+    "unit": "অধ্যায় ৩: ছেলে-মেয়ে সমতা (পৃষ্ঠা ১৮–২৪)",
+    "lesson": "অধ্যায় ৩: ছেলে-মেয়ে সমতা",
+    "topic": "পরিবার, বিদ্যালয় ও কর্মক্ষেত্রে ছেলে ও মেয়ের সমান অধিকার, সক্ষমতা ও সমতাভিত্তিক আচরণ (পৃষ্ঠা ১৮–২৪)",
+    "category": "bgs",
+    "thumbnailEmoji": "👧 👦 ⚖️",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "পরিবার, বিদ্যালয় ও সমাজে ছেলে এবং মেয়ের সমান সুযোগ ও অধিকার নিশ্চিত করা কেন জরুরি?"
+  },
+  {
+    "id": "c4-bgs-ch4-khudro-nrigoshthi",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "বাংলাদেশ ও বিশ্বপরিচয়",
+    "unit": "অধ্যায় ৪: বাংলাদেশের ক্ষুদ্র নৃগোষ্ঠী (পৃষ্ঠা ২৫–৩৪)",
+    "lesson": "অধ্যায় ৪: বাংলাদেশের ক্ষুদ্র নৃগোষ্ঠী",
+    "topic": "চাকমা, মারমা, মণিপুরি ও ত্রিপুরা ক্ষুদ্র নৃগোষ্ঠীর ভাষা, সমাজব্যবস্থা, পোশাক, খাদ্য ও উৎসব (পৃষ্ঠা ২৫–৩৪)",
+    "category": "bgs",
+    "thumbnailEmoji": "🎭 🏡 🎉",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "চাকমা, মারমা, মণিপুরি ও ত্রিপুরা ক্ষুদ্র নৃগোষ্ঠীর নিজস্ব ভাষা, পোশাক ও ঐতিহ্যবাহী উৎসবের বৈচিত্র্য!"
+  },
+  {
+    "id": "c4-bgs-ch5-muktijuddher-potobhumi",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "বাংলাদেশ ও বিশ্বপরিচয়",
+    "unit": "অধ্যায় ৫: বাংলাদেশের মুক্তিযুদ্ধের পটভূমি (পৃষ্ঠা ৩৫–৪১)",
+    "lesson": "অধ্যায় ৫: বাংলাদেশের মুক্তিযুদ্ধের পটভূমি",
+    "topic": "১৯৪৭-এর দেশভাগ, বৈষম্য, ১৯৫২ ভাষা আন্দোলন, ১৯৫৪ যুক্তফ্রন্ট, ১৯৬৬ ছয় দফা ও ১৯৭০ নির্বাচন (পৃষ্ঠা ৩৫–৪১)",
+    "category": "bgs",
+    "thumbnailEmoji": "🇧🇩 📜 🕊️",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "১৯৪৭ থেকে ১৯৭০ সাল পর্যন্ত বঞ্চনা, আন্দোলন ও সংগ্রামের দীর্ঘ পথ পেরিয়ে কীভাবে মুক্তিযুদ্ধের পটভূমি তৈরি হয়েছিল?"
+  },
+  {
+    "id": "c4-bgs-ch6-chirayoto-sangskritik-utsob",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "বাংলাদেশ ও বিশ্বপরিচয়",
+    "unit": "অধ্যায় ৬: বাংলাদেশের চিরায়ত সাংস্কৃতিক উৎসব (পৃষ্ঠা ৪২–৪৮)",
+    "lesson": "অধ্যায় ৬: বাংলাদেশের চিরায়ত সাংস্কৃতিক উৎসব",
+    "topic": "পহেলা বৈশাখ, হালখাতা, নবান্ন উৎসব, পৌষ মেলা, সাকরাইন ও বসন্ত উৎসব (পৃষ্ঠা ৪২–৪৮)",
+    "category": "bgs",
+    "thumbnailEmoji": "🎊 🌾 🪁",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "বাঙালির চিরায়ত বর্ষবরণ, নবান্ন, পৌষমেলা, সাকরাইন ও বসন্ত উৎসব কীভাবে আমাদের সংস্কৃতিকে প্রাণবন্ত রাখে?"
+  },
+  {
+    "id": "c4-bgs-ch7-eshia-mohadesh",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "বাংলাদেশ ও বিশ্বপরিচয়",
+    "unit": "অধ্যায় ৭: এশিয়ার ভৌগোলিক ও সাংস্কৃতিক বৈচিত্র্য (পৃষ্ঠা ৪৯–৫৮)",
+    "lesson": "অধ্যায় ৭: এশিয়ার ভৌগোলিক ও সাংস্কৃতিক বৈচিত্র্য",
+    "topic": "এশিয়ার ৬টি অঞ্চল, পর্বত-নদ-নদী-মরুভূমি এবং অঞ্চলভেদে ভাষা, ধর্ম, পোশাক ও খাদ্যের বৈচিত্র্য (পৃষ্ঠা ৪৯–৫৮)",
+    "category": "bgs",
+    "thumbnailEmoji": "🌏 🏔️ 🗺️",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "পৃথিবীর বৃহত্তম মহাদেশ এশিয়ার ভূ-প্রকৃতি, দীর্ঘতম নদী ইয়াংসিকিয়াং ও অঞ্চলভেদে সাংস্কৃতিক বৈচিত্র্য!"
+  },
+  {
+    "id": "c4-bgs-ch8-samajik-dayitto-o-nagorik-odhikar",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "বাংলাদেশ ও বিশ্বপরিচয়",
+    "unit": "অধ্যায় ৮: সামাজিক দায়িত্ব ও নাগরিক অধিকার (পৃষ্ঠা ৫৯–৭০)",
+    "lesson": "অধ্যায় ৮: সামাজিক দায়িত্ব ও নাগরিক অধিকার",
+    "topic": "সামাজিক দায়িত্ব, সহানুভূতি এবং নাগরিকের সামাজিক, রাজনৈতিক ও অর্থনৈতিক অধিকার (পৃষ্ঠা ৫৯–৭০)",
+    "category": "bgs",
+    "thumbnailEmoji": "🏛️ 🗳️ 🤝",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "সমাজ কীভাবে গড়ে ওঠে এবং নাগরিক হিসেবে আমাদের সামাজিক, রাজনৈতিক ও অর্থনৈতিক অধিকারগুলো কী কী?"
+  },
+  {
+    "id": "c4-bgs-ch9-noitik-o-manobik-gunaboli",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "বাংলাদেশ ও বিশ্বপরিচয়",
+    "unit": "অধ্যায় ৯: নৈতিক ও মানবিক গুণাবলি (পৃষ্ঠা ৭১–৭৬)",
+    "lesson": "অধ্যায় ৯: নৈতিক ও মানবিক গুণাবলি",
+    "topic": "সততা, স্বচ্ছতা, জবাবদিহিতা, ভুল স্বীকার এবং বাড়ি ও বিদ্যালয়ে নৈতিক আচরণের অনুশীলন (পৃষ্ঠা ৭১–৭৬)",
+    "category": "bgs",
+    "thumbnailEmoji": "💎 🤝 ✨",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "সততা ও স্বচ্ছতা কাকে বলে এবং বাড়ি ও বিদ্যালয়ে আমরা কীভাবে নৈতিক আচরণের অনুশীলন করব?"
+  },
+  {
+    "id": "c4-bgs-ch10-amader-desh",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "বাংলাদেশ ও বিশ্বপরিচয়",
+    "unit": "অধ্যায় ১০: আমাদের দেশ (পৃষ্ঠা ৭৭–৮৮)",
+    "lesson": "অধ্যায় ১০: আমাদের দেশ",
+    "topic": "বাংলাদেশের ৩ ভূ-প্রকৃতি (পাহাড়ি, সোপান ও সমতল ভূমি), প্রধান নদ-নদী, জলপথ, শিল্পজাত পণ্য ও নদী রক্ষা (পৃষ্ঠা ৭৭–৮৮)",
+    "category": "bgs",
+    "thumbnailEmoji": "🏞️ 🚢 🌾",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "বাংলাদেশের ভূমিরূপ কয় ধরনের, কেন সমতল ভূমি কৃষিপ্রধান এবং নদ-নদী ও দেশি পণ্য আমাদের কীভাবে সমৃদ্ধ করে?"
+  },
+  {
+    "id": "c4-bgs-ch11-bangladesher-jonoshongkha",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "বাংলাদেশ ও বিশ্বপরিচয়",
+    "unit": "অধ্যায় ১১: বাংলাদেশের জনসংখ্যা (পৃষ্ঠা ৮৯–৯৪)",
+    "lesson": "অধ্যায় ১১: বাংলাদেশের জনসংখ্যা",
+    "topic": "আদমশুমারি, ২০২২ জনসংখ্যা ১৬ কোটি ৫৮ লক্ষ, জনসংখ্যার ঘনত্ব ও বৃদ্ধির হার এবং অধিক জনসংখ্যার প্রভাব (পৃষ্ঠা ৮৯–৯৪)",
+    "category": "bgs",
+    "thumbnailEmoji": "📊 👨‍👩‍👧‍👦 🌿",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "বাংলাদেশের জনসংখ্যা কত, কীভাবে গণনা করা হয় এবং অধিক জনসংখ্যা সমাজ ও পরিবেশে কী প্রভাব ফেলে?"
+  },
+  {
+    "id": "c4-bgs-ch12-srom-o-pesha",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "বাংলাদেশ ও বিশ্বপরিচয়",
+    "unit": "অধ্যায় ১২: শ্রম ও পেশা (পৃষ্ঠা ৯৫–১০১)",
+    "lesson": "অধ্যায় ১২: শ্রম ও পেশা",
+    "topic": "দৈহিক শ্রম ও মানসিক শ্রম, সমাজে পেশাজীবীদের ভূমিকা, শ্রমের মর্যাদা ও নৈতিকতা (পৃষ্ঠা ৯৫–১০১)",
+    "category": "bgs",
+    "thumbnailEmoji": "🧑‍🌾 🧑‍🏫 👷",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "প্রত্যেক পেশাজীবী কীভাবে সমাজ ও দেশের সেবা করেন এবং দৈহিক ও মানসিক শ্রমের পার্থক্য কী?"
+  },
+  {
+    "id": "c4-bgs-ch13-ortho-o-sompod",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "বাংলাদেশ ও বিশ্বপরিচয়",
+    "unit": "অধ্যায় ১৩: অর্থ ও সম্পদ (পৃষ্ঠা ১০২–১০৭)",
+    "lesson": "অধ্যায় ১৩: অর্থ ও সম্পদ",
+    "topic": "অর্থের কাজ, সম্পদের সাশ্রয়ী ব্যবহার, অপচয় রোধ ও সঞ্চয় বৃদ্ধির উপায় (পৃষ্ঠা ১০২–১০৭)",
+    "category": "bgs",
+    "thumbnailEmoji": "🪙 🏺 💡",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "অর্থ দিয়ে কী কী করা যায়, সম্পদের অপচয় কীভাবে রোধ করব এবং ছোটবেলা থেকে সঞ্চয় করব কীভাবে?"
+  },
+  {
+    "id": "c4-bgs-ch14-joruri-poristhiti-mokabila",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "বাংলাদেশ ও বিশ্বপরিচয়",
+    "unit": "অধ্যায় ১৪: জরুরি পরিস্থিতি মোকাবিলা (পৃষ্ঠা ১০৮–১১৫)",
+    "lesson": "অধ্যায় ১৪: জরুরি পরিস্থিতি মোকাবিলা",
+    "topic": "অগ্নিকাণ্ড প্রতিরোধ ও সতর্কতা, ঘূর্ণিঝড় (১০ নম্বর বিপদসংকেত), লবণাক্ততা, পূর্বপ্রস্তুতি ও জরুরি হেল্পলাইন ৯৯৯ (পৃষ্ঠা ১০৮–১১৫)",
+    "category": "bgs",
+    "thumbnailEmoji": "🚨 🌀 🔥",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "অগ্নিকাণ্ড রোধে কী সতর্কতা নেব, ঘূর্ণিঝড়ে লবণাক্ততার প্রভাব কী এবং পূর্বপ্রস্তুতি কীভাবে গ্রহণ করব?"
+  },
+  {
     "id": "c5-math-ch1-multiplication-division",
     "grade": "Class 5 (৫ম শ্রেণি)",
     "subject": "প্রাথমিক গণিত",
@@ -2426,7 +2594,7 @@ export const LEGACY_SLIDE_DECK_REDIRECTS: Record<string, string> = {
   "c4-science-states-of-matter": "c4-science-ch4-podartho",
 };
 
-type DeckChunkGroup = "early" | "bm35" | "sci35" | "c3u1" | "c3u7" | "c3a" | "c3b" | "c4m1_6" | "c4m7_11" | "c4b1_6" | "c4b7_12" | "c4b13_18" | "c4b19_23" | "c4s1_6" | "c4s7_11" | "c5m1_5" | "c5m6_10" | "c5b1_6" | "c5b7_12" | "c5b13_18" | "c5b19_23" | "c5s1_6" | "c5s7_13" | "c5bgs1_8" | "c5bgs9_16" | "c5isl" | "c5hin" | "c5bud" | "c5chr" | "c4u1_6" | "c4u7_12" | "c4u13_18" | "c5u1_10" | "c5u6_10" | "c5u11_15" | "c5u16_20";
+type DeckChunkGroup = "early" | "bm35" | "sci35" | "c3u1" | "c3u7" | "c3a" | "c3b" | "c4m1_6" | "c4m7_11" | "c4b1_6" | "c4b7_12" | "c4b13_18" | "c4b19_23" | "c4s1_6" | "c4s7_11" | "c4bgs1_7" | "c4bgs8_14" | "c5m1_5" | "c5m6_10" | "c5b1_6" | "c5b7_12" | "c5b13_18" | "c5b19_23" | "c5s1_6" | "c5s7_13" | "c5bgs1_8" | "c5bgs9_16" | "c5isl" | "c5hin" | "c5bud" | "c5chr" | "c4u1_6" | "c4u7_12" | "c4u13_18" | "c5u1_10" | "c5u6_10" | "c5u11_15" | "c5u16_20";
 
 const DECK_TO_CHUNK: Record<string, DeckChunkGroup> = {
   "pp-bangla-swarabarna": "early",
@@ -2482,6 +2650,20 @@ const DECK_TO_CHUNK: Record<string, DeckChunkGroup> = {
   "c4-science-ch9-abohawa": "c4s7_11",
   "c4-science-ch10-tottho-o-projukti": "c4s7_11",
   "c4-science-ch11-samashya-samadhan-ict": "c4s7_11",
+  "c4-bgs-ch1-prakritik-o-samajik-poribesh": "c4bgs1_7",
+  "c4-bgs-ch2-dhormiyo-sompriti": "c4bgs1_7",
+  "c4-bgs-ch3-chele-meyer-somota": "c4bgs1_7",
+  "c4-bgs-ch4-khudro-nrigoshthi": "c4bgs1_7",
+  "c4-bgs-ch5-muktijuddher-potobhumi": "c4bgs1_7",
+  "c4-bgs-ch6-chirayoto-sangskritik-utsob": "c4bgs1_7",
+  "c4-bgs-ch7-eshia-mohadesh": "c4bgs1_7",
+  "c4-bgs-ch8-samajik-dayitto-o-nagorik-odhikar": "c4bgs8_14",
+  "c4-bgs-ch9-noitik-o-manobik-gunaboli": "c4bgs8_14",
+  "c4-bgs-ch10-amader-desh": "c4bgs8_14",
+  "c4-bgs-ch11-bangladesher-jonoshongkha": "c4bgs8_14",
+  "c4-bgs-ch12-srom-o-pesha": "c4bgs8_14",
+  "c4-bgs-ch13-ortho-o-sompod": "c4bgs8_14",
+  "c4-bgs-ch14-joruri-poristhiti-mokabila": "c4bgs8_14",
   "c5-math-ch1-multiplication-division": "c5m1_5",
   "c5-math-ch2-mathematical-sentences": "c5m1_5",
   "c5-math-ch3-multiples-factors": "c5m1_5",
@@ -2686,6 +2868,12 @@ function fetchChunkGroup(group: DeckChunkGroup): Promise<Record<string, SlideDec
       break;
     case "c4s7_11":
       loaderPromise = import("./slidesClass4ScienceCh7to11").then((m) => m.CLASS4_SCIENCE_CH7_TO_11_DECKS);
+      break;
+    case "c4bgs1_7":
+      loaderPromise = import("./slidesClass4BgsCh1to7").then((m) => m.CLASS4_BGS_CH1_TO_7_DECKS);
+      break;
+    case "c4bgs8_14":
+      loaderPromise = import("./slidesClass4BgsCh8to14").then((m) => m.CLASS4_BGS_CH8_TO_14_DECKS);
       break;
     case "c5m1_5":
       loaderPromise = import("./slidesClass5MathCh1to5").then((m) => m.CLASS5_MATH_CH1_TO_5_DECKS);
