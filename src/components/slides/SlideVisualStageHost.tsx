@@ -175,6 +175,21 @@ const DynamicClass5English2026VisualStage = dynamic<DomainVisualStageProps>(
   { loading: () => <VisualStageFallback /> }
 );
 
+const DynamicClass2Bangla2026VisualStage = dynamic<DomainVisualStageProps>(
+  () => import("./Class2Bangla2026VisualStage"),
+  { loading: () => <VisualStageFallback /> }
+);
+
+const DynamicClass2English2026VisualStage = dynamic<DomainVisualStageProps>(
+  () => import("./Class2English2026VisualStage"),
+  { loading: () => <VisualStageFallback /> }
+);
+
+const DynamicClass2Math2026VisualStage = dynamic<DomainVisualStageProps>(
+  () => import("./Class2Math2026VisualStage"),
+  { loading: () => <VisualStageFallback /> }
+);
+
 const SaveWaterStage = dynamic<StandardVisualStageProps>(
   () => import("../SaveWaterVisualStage"),
   { loading: () => <VisualStageFallback /> }
@@ -265,6 +280,21 @@ export default function SlideVisualStageHost({
     );
   }
 
+  if (deckId.startsWith("c2-u")) {
+    return (
+      <DynamicClass2English2026VisualStage
+        key={deckId}
+        deckId={deckId}
+        slideId={currentSlide.id}
+        currentSlide={currentSlide}
+        deck={activeDeck}
+        playChime={playChime}
+        handleSpeak={handleSpeak}
+        isFullTheater={isFullTheater}
+      />
+    );
+  }
+
   if (deckId.startsWith("c4-u")) {
     return (
       <DynamicClass4English2026VisualStage
@@ -282,6 +312,21 @@ export default function SlideVisualStageHost({
   if (deckId.startsWith("c5-u")) {
     return (
       <DynamicClass5English2026VisualStage
+        deckId={deckId}
+        slideId={currentSlide.id}
+        currentSlide={currentSlide}
+        deck={activeDeck}
+        playChime={playChime}
+        handleSpeak={handleSpeak}
+        isFullTheater={isFullTheater}
+      />
+    );
+  }
+
+  if (deckId.startsWith("c2-bangla-")) {
+    return (
+      <DynamicClass2Bangla2026VisualStage
+        key={deckId}
         deckId={deckId}
         slideId={currentSlide.id}
         currentSlide={currentSlide}
@@ -340,6 +385,21 @@ export default function SlideVisualStageHost({
   if (activeDeck.category === "bangla") {
     return (
       <DynamicBanglaSahityaVisualStage
+        deckId={deckId}
+        slideId={currentSlide.id}
+        currentSlide={currentSlide}
+        deck={activeDeck}
+        playChime={playChime}
+        handleSpeak={handleSpeak}
+        isFullTheater={isFullTheater}
+      />
+    );
+  }
+
+  if (deckId.startsWith("c2-math-")) {
+    return (
+      <DynamicClass2Math2026VisualStage
+        key={deckId}
         deckId={deckId}
         slideId={currentSlide.id}
         currentSlide={currentSlide}

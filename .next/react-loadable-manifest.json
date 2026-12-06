@@ -175,10 +175,28 @@
       "static/chunks/9031.98295c53feba6d61.js"
     ]
   },
-  "components\\slides\\SlideVisualStageHost.tsx -> ./Class3Bangla2026VisualStage": {
-    "id": 90968,
+  "components\\slides\\SlideVisualStageHost.tsx -> ./Class2Bangla2026VisualStage": {
+    "id": 29120,
     "files": [
-      "static/chunks/968.12be0655a4169608.js"
+      "static/chunks/9120.41191649f7fde1bc.js"
+    ]
+  },
+  "components\\slides\\SlideVisualStageHost.tsx -> ./Class2English2026VisualStage": {
+    "id": 91858,
+    "files": [
+      "static/chunks/1858.7ebe26eb059043b2.js"
+    ]
+  },
+  "components\\slides\\SlideVisualStageHost.tsx -> ./Class2Math2026VisualStage": {
+    "id": 93123,
+    "files": [
+      "static/chunks/3123.2c80180c650a899e.js"
+    ]
+  },
+  "components\\slides\\SlideVisualStageHost.tsx -> ./Class3Bangla2026VisualStage": {
+    "id": 60663,
+    "files": [
+      "static/chunks/663.949d57034baa5e2a.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ./Class3Bgs2026VisualStage": {
@@ -194,9 +212,9 @@
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ./Class3Math2026VisualStage": {
-    "id": 31153,
+    "id": 19752,
     "files": [
-      "static/chunks/1153.c6ffcf70a8850cfa.js"
+      "static/chunks/9752.aeff12b3b5b7ae20.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ./Class3Religion2026VisualStage": {
@@ -302,6 +320,48 @@
       "static/chunks/1296.39a90c9461fcd179.js"
     ]
   },
+  "data\\slidesRegistry.ts -> ./slidesClass2BanglaL16to22": {
+    "id": 53751,
+    "files": [
+      "static/chunks/3751.211e340ef83ff437.js"
+    ]
+  },
+  "data\\slidesRegistry.ts -> ./slidesClass2BanglaL1to8": {
+    "id": 33323,
+    "files": [
+      "static/chunks/3323.9acab713cbffba06.js"
+    ]
+  },
+  "data\\slidesRegistry.ts -> ./slidesClass2BanglaL23to29": {
+    "id": 69862,
+    "files": [
+      "static/chunks/9862.4622312cd1f29b53.js"
+    ]
+  },
+  "data\\slidesRegistry.ts -> ./slidesClass2BanglaL9to15": {
+    "id": 17207,
+    "files": [
+      "static/chunks/7207.69b9d6e0bcc60aa3.js"
+    ]
+  },
+  "data\\slidesRegistry.ts -> ./slidesClass2EnglishU1to5": {
+    "id": 13664,
+    "files": [
+      "static/chunks/1283.a2e5219f0d9f492f.js"
+    ]
+  },
+  "data\\slidesRegistry.ts -> ./slidesClass2EnglishU6to10": {
+    "id": 5393,
+    "files": [
+      "static/chunks/5393.10e4d8ec636c1423.js"
+    ]
+  },
+  "data\\slidesRegistry.ts -> ./slidesClass2MathCh1to7": {
+    "id": 41699,
+    "files": [
+      "static/chunks/1699.b1f3db784b1ed3d0.js"
+    ]
+  },
   "data\\slidesRegistry.ts -> ./slidesClass3BanglaL17to23": {
     "id": 25234,
     "files": [
@@ -389,7 +449,7 @@
   "data\\slidesRegistry.ts -> ./slidesClass3PartA": {
     "id": 73751,
     "files": [
-      "static/chunks/3751.675c1068bde98c30.js"
+      "static/chunks/6132.6fa36b3d4835ab50.js"
     ]
   },
   "data\\slidesRegistry.ts -> ./slidesClass3PartB": {
