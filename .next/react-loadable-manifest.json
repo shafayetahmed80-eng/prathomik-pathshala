@@ -193,6 +193,12 @@
       "static/chunks/9625.ab5356100e7de0f5.js"
     ]
   },
+  "components\\slides\\SlideVisualStageHost.tsx -> ./Class4Science2026VisualStage": {
+    "id": 34699,
+    "files": [
+      "static/chunks/4699.8f2f9584b3f72b29.js"
+    ]
+  },
   "components\\slides\\SlideVisualStageHost.tsx -> ./Class5Bangla2026VisualStage": {
     "id": 61129,
     "files": [
@@ -293,6 +299,18 @@
     "id": 4101,
     "files": [
       "static/chunks/4101.bce4a3a954f5e29e.js"
+    ]
+  },
+  "data\\slidesRegistry.ts -> ./slidesClass4ScienceCh1to6": {
+    "id": 67997,
+    "files": [
+      "static/chunks/7997.ea01952fd85a62d5.js"
+    ]
+  },
+  "data\\slidesRegistry.ts -> ./slidesClass4ScienceCh7to11": {
+    "id": 97777,
+    "files": [
+      "static/chunks/7777.aacbb6d2340e9ad1.js"
     ]
   },
   "data\\slidesRegistry.ts -> ./slidesClass4Unit13to18": {

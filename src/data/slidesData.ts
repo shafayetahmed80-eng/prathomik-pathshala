@@ -184,6 +184,21 @@ import {
   C5_SCIENCE_CH13_DECK,
 } from "./slidesClass5ScienceCh7to13";
 import {
+  C4_SCIENCE_CH1_DECK,
+  C4_SCIENCE_CH2_DECK,
+  C4_SCIENCE_CH3_DECK,
+  C4_SCIENCE_CH4_DECK,
+  C4_SCIENCE_CH5_DECK,
+  C4_SCIENCE_CH6_DECK,
+} from "./slidesClass4ScienceCh1to6";
+import {
+  C4_SCIENCE_CH7_DECK,
+  C4_SCIENCE_CH8_DECK,
+  C4_SCIENCE_CH9_DECK,
+  C4_SCIENCE_CH10_DECK,
+  C4_SCIENCE_CH11_DECK,
+} from "./slidesClass4ScienceCh7to11";
+import {
   C5_BGS_CH1_DECK,
   C5_BGS_CH2_DECK,
   C5_BGS_CH3_DECK,
@@ -404,6 +419,17 @@ export {
   C3_SCIENCE_PLANTS_DECK,
   C4_SCIENCE_MATTER_DECK,
   C5_SCIENCE_ECOSYSTEM_DECK,
+  C4_SCIENCE_CH1_DECK,
+  C4_SCIENCE_CH2_DECK,
+  C4_SCIENCE_CH3_DECK,
+  C4_SCIENCE_CH4_DECK,
+  C4_SCIENCE_CH5_DECK,
+  C4_SCIENCE_CH6_DECK,
+  C4_SCIENCE_CH7_DECK,
+  C4_SCIENCE_CH8_DECK,
+  C4_SCIENCE_CH9_DECK,
+  C4_SCIENCE_CH10_DECK,
+  C4_SCIENCE_CH11_DECK,
   C5_SCIENCE_CH1_DECK,
   C5_SCIENCE_CH2_DECK,
   C5_SCIENCE_CH3_DECK,
@@ -470,7 +496,18 @@ export const SLIDE_DECKS: Record<string, SlideDeck> = {
   // --- Class 3–5 Bangla, Math & Science (NCTB 2026) ---
   "c3-math-numbers-addition": C3_MATH_NUMBERS_ADDITION_DECK,
   "c3-science-plants-and-parts": C3_SCIENCE_PLANTS_DECK,
-  "c4-science-states-of-matter": C4_SCIENCE_MATTER_DECK,
+  // --- Class 4 Science (NCTB 2026 All 11 Chapters) ---
+  "c4-science-ch1-jiber-briddhi-projonon": C4_SCIENCE_CH1_DECK,
+  "c4-science-ch2-swasthyo-surokkha": C4_SCIENCE_CH2_DECK,
+  "c4-science-ch3-durghotona-prathomik-chikitsa": C4_SCIENCE_CH3_DECK,
+  "c4-science-ch4-podartho": C4_SCIENCE_CH4_DECK,
+  "c4-science-ch5-shokti": C4_SCIENCE_CH5_DECK,
+  "c4-science-ch6-goti-o-bol": C4_SCIENCE_CH6_DECK,
+  "c4-science-ch7-prakritik-sompod": C4_SCIENCE_CH7_DECK,
+  "c4-science-ch8-mohabishwa": C4_SCIENCE_CH8_DECK,
+  "c4-science-ch9-abohawa": C4_SCIENCE_CH9_DECK,
+  "c4-science-ch10-tottho-o-projukti": C4_SCIENCE_CH10_DECK,
+  "c4-science-ch11-samashya-samadhan-ict": C4_SCIENCE_CH11_DECK,
   // --- Class 4 Bangla (NCTB 2026 All 23 Lessons) ---
   "c4-bangla-l1-rupmoy-bangladesh": C4_BANGLA_L1_DECK,
   "c4-bangla-l2-kemon-borai": C4_BANGLA_L2_DECK,

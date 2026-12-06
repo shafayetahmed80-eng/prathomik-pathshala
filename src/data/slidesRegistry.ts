@@ -510,16 +510,136 @@ export const SLIDE_DECK_MANIFEST: SlideDeckManifestItem[] = [
     "firstSlideSubtitle": "এলোমেলো তথ্যকে ট্যালি চিহ্ন ও সারণিতে সাজানো (পৃষ্ঠা ১৬৯–১৭২)"
   },
   {
-    "id": "c4-science-states-of-matter",
+    "id": "c4-science-ch1-jiber-briddhi-projonon",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "প্রাথমিক বিজ্ঞান",
+    "unit": "অধ্যায় ১: জীবের বৃদ্ধি ও প্রজনন (পৃষ্ঠা ১–১১)",
+    "lesson": "অধ্যায় ১: জীবের বৃদ্ধি ও প্রজনন",
+    "topic": "উদ্ভিদ ও প্রাণীর জীবনচক্র, ফুলের চারটি অংশ, পরাগায়ন ও বীজের অঙ্কুরোদ্গম (পৃষ্ঠা ১–১১)",
+    "category": "science",
+    "thumbnailEmoji": "🌸",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "বীজ থেকে চারাগাছ, আদর্শ ফুলের ৪টি অংশ আর উদ্ভিদ-প্রাণীর জীবনচক্রের অপূর্ব মিল"
+  },
+  {
+    "id": "c4-science-ch2-swasthyo-surokkha",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "প্রাথমিক বিজ্ঞান",
+    "unit": "অধ্যায় ২: স্বাস্থ্য সুরক্ষা (পৃষ্ঠা ১২–২৫)",
+    "lesson": "অধ্যায় ২: স্বাস্থ্য সুরক্ষা",
+    "topic": "সংক্রামক ও অসংক্রামক রোগ, রোগ বিস্তারের মাধ্যম, স্যালাইন ও স্বাস্থ্যবিধি (পৃষ্ঠা ১২–২৫)",
+    "category": "science",
+    "thumbnailEmoji": "🩺",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "পানিবাহিত, বায়ুবাহিত, প্রাণিবাহিত ও ছোঁয়াচে রোগ চেনা — প্রতিরোধ, টিকা ও সুস্থ থাকার দৈনন্দিন অভ্যাস"
+  },
+  {
+    "id": "c4-science-ch3-durghotona-prathomik-chikitsa",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "প্রাথমিক বিজ্ঞান",
+    "unit": "অধ্যায় ৩: দুর্ঘটনা ও প্রাথমিক চিকিৎসা (পৃষ্ঠা ২৬–৩৬)",
+    "lesson": "অধ্যায় ৩: দুর্ঘটনা ও প্রাথমিক চিকিৎসা",
+    "topic": "দুর্ঘটনার প্রকারভেদ, বিদ্যুৎস্পৃষ্ট ও পানিতে ডোবা ব্যক্তির প্রাথমিক চিকিৎসা এবং সতর্কতা (পৃষ্ঠা ২৬–৩৬)",
+    "category": "science",
+    "thumbnailEmoji": "🩹",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "অসাবধানতা এড়িয়ে জীবন বাঁচানো — বিদ্যুৎস্পৃষ্ট, পানিতে ডোবা ও আগুনে পোড়ার জরুরি প্রাথমিক চিকিৎসা"
+  },
+  {
+    "id": "c4-science-ch4-podartho",
     "grade": "Class 4 (৪র্থ শ্রেণি)",
     "subject": "প্রাথমিক বিজ্ঞান",
     "unit": "অধ্যায় ৪: পদার্থ (পৃষ্ঠা ৩৭–৫২)",
-    "lesson": "পাঠ ১–২: পদার্থের বৈশিষ্ট্য ও তিন অবস্থা (কঠিন, তরল ও বায়বীয়)",
-    "topic": "এনসিটিবি ৪র্থ শ্রেণি প্রাথমিক বিজ্ঞান — ওজন, আয়তন, বায়ু যে পদার্থ এবং অবস্থার রূপান্তর",
+    "lesson": "অধ্যায় ৪: পদার্থ",
+    "topic": "পদার্থের ওজন-আয়তন-বাধা, কঠিন-তরল-গ্যাসীয় তিন অবস্থা ও রাসায়নিক পরিবর্তন (পৃষ্ঠা ৩৭–৫২)",
     "category": "science",
     "thumbnailEmoji": "🧊",
     "totalSlides": 7,
-    "firstSlideSubtitle": "বই, চেয়ার, পানি ও বাতাস — সবই পদার্থ দিয়ে তৈরি"
+    "firstSlideSubtitle": "অদৃশ্য বাতাসও যে ওজন ও জায়গা দখলকারী পদার্থ — অবস্থার পরিবর্তন ও মরিচা-দই তৈরির রাসায়নিক বিজ্ঞান"
+  },
+  {
+    "id": "c4-science-ch5-shokti",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "প্রাথমিক বিজ্ঞান",
+    "unit": "অধ্যায় ৫: শক্তি (পৃষ্ঠা ৫৩–৬৬)",
+    "lesson": "অধ্যায় ৫: শক্তি",
+    "topic": "শক্তির বিভিন্ন রূপ (শব্দ, তাপ, বিদ্যুৎ, রাসায়নিক, গতি ও স্থিতিশক্তি) এবং শক্তির দায়িত্বশীল ব্যবহার (পৃষ্ঠা ৫৩–৬৬)",
+    "category": "science",
+    "thumbnailEmoji": "⚡",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "শব্দ, তাপ, বিদ্যুৎ ও রাসায়নিক শক্তি থেকে শুরু করে গতি-স্থিতিশক্তি এবং বিদ্যুৎ-গ্যাস সাশ্রয়ের দায়িত্ব"
+  },
+  {
+    "id": "c4-science-ch6-goti-o-bol",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "প্রাথমিক বিজ্ঞান",
+    "unit": "অধ্যায় ৬: গতি ও বল (পৃষ্ঠা ৬৭–৭১)",
+    "lesson": "অধ্যায় ৬: গতি ও বল",
+    "topic": "সময়ের সাথে অবস্থানের পরিবর্তন (গতি), ধাক্কা-টান-চাপ (বল) এবং গতি-আকৃতিতে বলের প্রভাব (পৃষ্ঠা ৬৭–৭১)",
+    "category": "science",
+    "thumbnailEmoji": "⚽",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "ফুটবলে কিক, সাইকেলের প্যাডেল-ব্রেক, রশি টেনে পতাকা ওড়ানো আর সাঁতারে ধাক্কা-টান-চাপ বলের বিজ্ঞান"
+  },
+  {
+    "id": "c4-science-ch7-prakritik-sompod",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "প্রাথমিক বিজ্ঞান",
+    "unit": "অধ্যায় ৭: প্রাকৃতিক সম্পদ (পৃষ্ঠা ৭২–৮৯)",
+    "lesson": "অধ্যায় ৭: প্রাকৃতিক সম্পদ",
+    "topic": "বাংলাদেশের প্রাকৃতিক সম্পদ, নবায়নযোগ্য-অনবায়নযোগ্য সম্পদ, পুনর্ব্যবহার ও পুনঃপ্রক্রিয়াকরণ (পৃষ্ঠা ৭২–৮৯)",
+    "category": "science",
+    "thumbnailEmoji": "🌳",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "প্রকৃতিতে পাওয়া অমূল্য সম্পদ, কয়লা-গ্যাস সাশ্রয় এবং পুনর্ব্যবহার (Reuse) বনাম পুনঃপ্রক্রিয়াকরণ (Recycle)"
+  },
+  {
+    "id": "c4-science-ch8-mohabishwa",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "প্রাথমিক বিজ্ঞান",
+    "unit": "অধ্যায় ৮: মহাবিশ্ব (পৃষ্ঠা ৯০–১০৮)",
+    "lesson": "অধ্যায় ৮: মহাবিশ্ব",
+    "topic": "সৌরজগতের ৮ গ্রহ, ইউরেনাস ও মঙ্গলের রং, চাঁদের উচ্চভূমি-মারিয়া, অমাবস্যা-পূর্ণিমা ও কৃত্রিম উপগ্রহ (পৃষ্ঠা ৯০–১০৮)",
+    "category": "science",
+    "thumbnailEmoji": "🪐",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "সূর্যকে ঘিরে ৮টি গ্রহের কক্ষপথ, প্রতিফলিত আলোর চাঁদ-মারিয়া আর কৃত্রিম উপগ্রহের মহাকাশ রহস্য"
+  },
+  {
+    "id": "c4-science-ch9-abohawa",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "প্রাথমিক বিজ্ঞান",
+    "unit": "অধ্যায় ৯: আবহাওয়া (পৃষ্ঠা ১০৯–১২৫)",
+    "lesson": "অধ্যায় ৯: আবহাওয়া",
+    "topic": "আবহাওয়ার ৫ উপাদান, বাষ্পীভবন, সাইরাস ও নিম্বাস মেঘ, শিশির ও বৃষ্টি সৃষ্টি এবং কৃষিতে গুরুত্ব (পৃষ্ঠা ১০৯–১২৫)",
+    "category": "science",
+    "thumbnailEmoji": "⛅",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "রোদের তাপে বাষ্পীভবন, সাইরাস ও নিম্বাস মেঘের রহস্য, শিশির পাত ও কৃষকের আবহাওয়া পূর্বাভাস"
+  },
+  {
+    "id": "c4-science-ch10-tottho-o-projukti",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "প্রাথমিক বিজ্ঞান",
+    "unit": "অধ্যায় ১০: তথ্য ও প্রযুক্তি (পৃষ্ঠা ১২৬–১৩৮)",
+    "lesson": "অধ্যায় ১০: তথ্য ও প্রযুক্তি",
+    "topic": "তথ্য সংগ্রহ, বিনিময় (প্রাচীন ও আধুনিক), সংরক্ষণ ডিভাইস, ডিজিটাল সেবা ও অনলাইন নিরাপত্তা (পৃষ্ঠা ১২৬–১৩৮)",
+    "category": "science",
+    "thumbnailEmoji": "💻",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "কবুতর-চিঠি থেকে ইন্টারনেট ও পেনড্রাইভ — নিরাপদ তথ্য সংগ্রহ, সংরক্ষণ ও বিনিময়ের স্মার্ট নিয়ম"
+  },
+  {
+    "id": "c4-science-ch11-samashya-samadhan-ict",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "প্রাথমিক বিজ্ঞান",
+    "unit": "অধ্যায় ১১: সমস্যা সমাধানে তথ্য ও যোগাযোগ প্রযুক্তি (পৃষ্ঠা ১৩৯–১৪৮)",
+    "lesson": "অধ্যায় ১১: সমস্যা সমাধানে আইসিটি ও স্ক্র্যাচ",
+    "topic": "সমস্যা সমাধানের ৫টি ধাপ এবং স্ক্র্যাচ (Scratch) প্রোগ্রামিং এডিটরের কোড, স্ক্রিপ্ট ও স্টেজ এলাকা (পৃষ্ঠা ১৩৯–১৪৮)",
+    "category": "science",
+    "thumbnailEmoji": "🧩",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "ধাপে ধাপে সমস্যা সমাধানের পরিকল্পনা এবং স্ক্র্যাচ (Scratch) ব্লক-কোডে স্প্রাইট চরিত্র চালানোর মজার প্রোগ্রামিং"
   },
   {
     "id": "c5-math-ch1-multiplication-division",
@@ -2303,9 +2423,10 @@ export const LEGACY_SLIDE_DECK_REDIRECTS: Record<string, string> = {
   "c5-math-common-fractions": "c5-math-ch4-common-fractions",
   "c5-science-environment-water-cycle": "c5-science-ch2-jib-o-poribesher-nirbhorshilota",
   "c4-bangla-rupmoy-bangladesh": "c4-bangla-l1-rupmoy-bangladesh",
+  "c4-science-states-of-matter": "c4-science-ch4-podartho",
 };
 
-type DeckChunkGroup = "early" | "bm35" | "sci35" | "c3u1" | "c3u7" | "c3a" | "c3b" | "c4m1_6" | "c4m7_11" | "c4b1_6" | "c4b7_12" | "c4b13_18" | "c4b19_23" | "c5m1_5" | "c5m6_10" | "c5b1_6" | "c5b7_12" | "c5b13_18" | "c5b19_23" | "c5s1_6" | "c5s7_13" | "c5bgs1_8" | "c5bgs9_16" | "c5isl" | "c5hin" | "c5bud" | "c5chr" | "c4u1_6" | "c4u7_12" | "c4u13_18" | "c5u1_10" | "c5u6_10" | "c5u11_15" | "c5u16_20";
+type DeckChunkGroup = "early" | "bm35" | "sci35" | "c3u1" | "c3u7" | "c3a" | "c3b" | "c4m1_6" | "c4m7_11" | "c4b1_6" | "c4b7_12" | "c4b13_18" | "c4b19_23" | "c4s1_6" | "c4s7_11" | "c5m1_5" | "c5m6_10" | "c5b1_6" | "c5b7_12" | "c5b13_18" | "c5b19_23" | "c5s1_6" | "c5s7_13" | "c5bgs1_8" | "c5bgs9_16" | "c5isl" | "c5hin" | "c5bud" | "c5chr" | "c4u1_6" | "c4u7_12" | "c4u13_18" | "c5u1_10" | "c5u6_10" | "c5u11_15" | "c5u16_20";
 
 const DECK_TO_CHUNK: Record<string, DeckChunkGroup> = {
   "pp-bangla-swarabarna": "early",
@@ -2350,7 +2471,17 @@ const DECK_TO_CHUNK: Record<string, DeckChunkGroup> = {
   "c4-math-ch9-measurement": "c4m7_11",
   "c4-math-ch10-geometry": "c4m7_11",
   "c4-math-ch11-data-collection": "c4m7_11",
-  "c4-science-states-of-matter": "sci35",
+  "c4-science-ch1-jiber-briddhi-projonon": "c4s1_6",
+  "c4-science-ch2-swasthyo-surokkha": "c4s1_6",
+  "c4-science-ch3-durghotona-prathomik-chikitsa": "c4s1_6",
+  "c4-science-ch4-podartho": "c4s1_6",
+  "c4-science-ch5-shokti": "c4s1_6",
+  "c4-science-ch6-goti-o-bol": "c4s1_6",
+  "c4-science-ch7-prakritik-sompod": "c4s7_11",
+  "c4-science-ch8-mohabishwa": "c4s7_11",
+  "c4-science-ch9-abohawa": "c4s7_11",
+  "c4-science-ch10-tottho-o-projukti": "c4s7_11",
+  "c4-science-ch11-samashya-samadhan-ict": "c4s7_11",
   "c5-math-ch1-multiplication-division": "c5m1_5",
   "c5-math-ch2-mathematical-sentences": "c5m1_5",
   "c5-math-ch3-multiples-factors": "c5m1_5",
@@ -2549,6 +2680,12 @@ function fetchChunkGroup(group: DeckChunkGroup): Promise<Record<string, SlideDec
       break;
     case "c4b19_23":
       loaderPromise = import("./slidesClass4BanglaL19to23").then((m) => m.CLASS4_BANGLA_L19_TO_23_DECKS);
+      break;
+    case "c4s1_6":
+      loaderPromise = import("./slidesClass4ScienceCh1to6").then((m) => m.CLASS4_SCIENCE_CH1_TO_6_DECKS);
+      break;
+    case "c4s7_11":
+      loaderPromise = import("./slidesClass4ScienceCh7to11").then((m) => m.CLASS4_SCIENCE_CH7_TO_11_DECKS);
       break;
     case "c5m1_5":
       loaderPromise = import("./slidesClass5MathCh1to5").then((m) => m.CLASS5_MATH_CH1_TO_5_DECKS);
