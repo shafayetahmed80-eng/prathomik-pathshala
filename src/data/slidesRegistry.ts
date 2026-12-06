@@ -858,6 +858,294 @@ export const SLIDE_DECK_MANIFEST: SlideDeckManifestItem[] = [
     "firstSlideSubtitle": "অগ্নিকাণ্ড, বন্যা ও ভূমিকম্পের মতো প্রাকৃতিক ও মানবসৃষ্ট দুর্যোগে শান্ত থেকে জীবন বাঁচানোর কৌশল"
   },
   {
+    "id": "c3-islamic-ch1",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "ইসলাম ও নৈতিক শিক্ষা",
+    "unit": "প্রথম অধ্যায়: স্রষ্টা ও সৃষ্টি",
+    "lesson": "অধ্যায় ১: স্রষ্টা ও সৃষ্টি",
+    "topic": "সৃষ্টিকর্তা আল্লাহ, ইমান, ইসলামের মৌলিক বিষয়, ওজু-সালাত, সূরা, ২৯ হরফ ও ১০৪ আসমানি কিতাব (পৃ. ১–২৯)",
+    "category": "religion",
+    "thumbnailEmoji": "🌙",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "মহান আল্লাহ সবকিছুর স্রষ্টা ও ইমানের মৌলিক ভিত্তি"
+  },
+  {
+    "id": "c3-islamic-ch2",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "ইসলাম ও নৈতিক শিক্ষা",
+    "unit": "দ্বিতীয় অধ্যায়: রাসুল (স.) ও তাঁর সাহাবিগণের জীবনচরিত অনুসরণ",
+    "lesson": "অধ্যায় ২: রাসুল (স.) ও সাহাবিগণের জীবনচরিত",
+    "topic": "হজরত মুহাম্মদ (স.)-এর জীবনাদর্শ, শ্রমের মর্যাদা ও হজরত আবু বকর (রা.)-এর জীবনী (পৃ. ৩০–৩৯)",
+    "category": "religion",
+    "thumbnailEmoji": "🕌",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "মহানবি (স.)-এর আদর্শ ও ইসলামের প্রথম খলিফা হজরত আবু বকর (রা.)"
+  },
+  {
+    "id": "c3-islamic-ch3",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "ইসলাম ও নৈতিক শিক্ষা",
+    "unit": "তৃতীয় অধ্যায়: নৈতিক ও মানবিক গুণাবলি অর্জন",
+    "lesson": "অধ্যায় ৩: নৈতিক ও মানবিক গুণাবলি",
+    "topic": "আখলাকে হামিদা, সহমর্মিতা, উদারতা ও দেশপ্রেম (পৃ. ৪০–৪৯)",
+    "category": "religion",
+    "thumbnailEmoji": "🤝",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "উত্তম চরিত্র (আখলাকে হামিদা), সহমর্মিতা, উদারতা ও দেশপ্রেম"
+  },
+  {
+    "id": "c3-islamic-ch4",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "ইসলাম ও নৈতিক শিক্ষা",
+    "unit": "চতুর্থ অধ্যায়: ধর্মীয় সম্প্রীতি",
+    "lesson": "অধ্যায় ৪: ধর্মীয় সম্প্রীতি",
+    "topic": "মদিনা সনদ, সূরা বনি ইসরাইল ৭০, অমুসলিমদের অধিকার ও সম্প্রীতির দৃষ্টান্ত (পৃ. ৫০–৫৯)",
+    "category": "religion",
+    "thumbnailEmoji": "🕊️",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "মানবতার মর্যাদা, মদিনা সনদ ও ধর্ম-বর্ণ নির্বিশেষে শান্তিপূর্ণ সহাবস্থান"
+  },
+  {
+    "id": "c3-islamic-ch5",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "ইসলাম ও নৈতিক শিক্ষা",
+    "unit": "পঞ্চম অধ্যায়: জীবজগৎ ও প্রকৃতির প্রতি ভালোবাসা",
+    "lesson": "অধ্যায় ৫: জীবজগৎ ও প্রকৃতির প্রতি ভালোবাসা",
+    "topic": "বৃক্ষরোপণের সওয়াব, পশুপাখির প্রতি দয়া, ৩ নিষিদ্ধ স্থান ও পথ পরিষ্কার রাখা (পৃ. ৬০–৬৮)",
+    "category": "religion",
+    "thumbnailEmoji": "🌱",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "প্রকৃতি সংরক্ষণ, বৃক্ষরোপণের সদকা ও প্রাণী-পরিবেশের সুরক্ষা"
+  },
+  {
+    "id": "c3-hindu-ch1",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "হিন্দুধর্ম ও নৈতিক শিক্ষা",
+    "unit": "প্রথম অধ্যায়: স্রষ্টা ও সৃষ্টি এবং উপাসনা ও প্রার্থনা",
+    "lesson": "অধ্যায় ১: স্রষ্টা ও সৃষ্টি এবং উপাসনা ও প্রার্থনা",
+    "topic": "ঈশ্বর ও সৌরজগৎ, সাকার ও নিরাকার উপাসনা, পদ্মাসন-সুখাসন ও প্রার্থনা (পৃ. ১–১৬)",
+    "category": "religion",
+    "thumbnailEmoji": "🕉️",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "মহাবিশ্বের স্রষ্টা ঈশ্বর, জীবপ্রেম এবং সাকার ও নিরাকার উপাসনা"
+  },
+  {
+    "id": "c3-hindu-ch2",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "হিন্দুধর্ম ও নৈতিক শিক্ষা",
+    "unit": "দ্বিতীয় অধ্যায়: আদর্শ জীবনচরিত",
+    "lesson": "অধ্যায় ২: আদর্শ জীবনচরিত",
+    "topic": "স্বামী প্রণবানন্দ (১৮৯৬–১৯৪১) ও মা আনন্দময়ী (১৮৯৬–১৯৮২)-এর জীবনী ও বাণী (পৃ. ১৭–২৯)",
+    "category": "religion",
+    "thumbnailEmoji": "🪷",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "বাংলাদেশের দুই মহৎ সাধক—স্বামী প্রণবানন্দ ও মা আনন্দময়ী"
+  },
+  {
+    "id": "c3-hindu-ch3",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "হিন্দুধর্ম ও নৈতিক শিক্ষা",
+    "unit": "তৃতীয় অধ্যায়: নৈতিক ও মানবিক গুণাবলি",
+    "lesson": "অধ্যায় ৩: নৈতিক ও মানবিক গুণাবলি",
+    "topic": "ভীমের বক রাক্ষস বধ (একচক্রা), কুরুক্ষেত্রের ১৮ দিনের ন্যায়ের যুদ্ধ ও শুভ্রর ছবি আঁকা (পৃ. ৩০–৪৩)",
+    "category": "religion",
+    "thumbnailEmoji": "🛡️",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "পরোপকার, ন্যায়পরায়ণতা, একতা ও বিশেষ চাহিদাসম্পন্ন সহপাঠীর প্রতি সহমর্মিতা"
+  },
+  {
+    "id": "c3-hindu-ch4",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "হিন্দুধর্ম ও নৈতিক শিক্ষা",
+    "unit": "চতুর্থ অধ্যায়: ধর্মগ্রন্থ, পূজা-পার্বণ ও ধর্মীয় উৎসব এবং শান্তিপূর্ণ সহাবস্থান",
+    "lesson": "অধ্যায় ৪: ধর্মগ্রন্থ, পূজা-পার্বণ ও ধর্মীয় উৎসব",
+    "topic": "বেদ, উপনিষদ, সপ্তকাণ্ড রামায়ণ, ১৮ পর্বের মহাভারত, শিব-দুর্গা পূজা ও চার ধর্মের উৎসব (পৃ. ৪৪–৭০)",
+    "category": "religion",
+    "thumbnailEmoji": "🪔",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "প্রাচীন ধর্মগ্রন্থ, দেবদেবী ও পূজা-পার্বণ এবং সকল ধর্মের উৎসবের মেলবন্ধন"
+  },
+  {
+    "id": "c3-hindu-ch5",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "হিন্দুধর্ম ও নৈতিক শিক্ষা",
+    "unit": "পঞ্চম অধ্যায়: প্রকৃতি ও পরিবেশ এবং দেশপ্রেম",
+    "lesson": "অধ্যায় ৫: প্রকৃতি ও পরিবেশ এবং দেশপ্রেম",
+    "topic": "দেব-দেবীর বাহন, চীনের চড়ুই পাখির ঘটনা, শ্রীরামের দেশপ্রেম, ১৯৭১ মুক্তিযুদ্ধ ও মিতব্যয়িতা (পৃ. ৭১–৯০)",
+    "category": "religion",
+    "thumbnailEmoji": "🌿",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "প্রকৃতি-পরিবেশের ভারসাম্য, দেব-দেবীর বাহন ও জন্মভূমির প্রতি ভালোবাসা"
+  },
+  {
+    "id": "c3-buddhist-ch1",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "বৌদ্ধধর্ম ও নৈতিক শিক্ষা",
+    "unit": "প্রথম অধ্যায়: সিদ্ধার্থ গৌতমের গৃহত্যাগ ও বুদ্ধত্ব লাভ",
+    "lesson": "অধ্যায় ১: সিদ্ধার্থের গৃহত্যাগ ও বুদ্ধত্ব লাভ",
+    "topic": "চারি নিমিত্ত, রাহুল জন্ম, ২৯ বছরে আষাঢ়ী পূর্ণিমায় গৃহত্যাগ, সুজাতার পায়সান্ন ও ৩৫ বছরে বুদ্ধত্ব (পৃ. ১–১০)",
+    "category": "religion",
+    "thumbnailEmoji": "☸️",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "চারি নিমিত্ত দর্শন থেকে নৈরঞ্জনা নদীর তীরে বুদ্ধগয়ায় সম্যক সম্বুদ্ধ হওয়া"
+  },
+  {
+    "id": "c3-buddhist-ch2",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "বৌদ্ধধর্ম ও নৈতিক শিক্ষা",
+    "unit": "দ্বিতীয় অধ্যায়: ত্রিপিটক পরিচয়",
+    "lesson": "অধ্যায় ২: ত্রিপিটক পরিচয়",
+    "topic": "বুদ্ধের ৪৫ বছর ধর্মপ্রচার, সূত্র পিটকের ৫ নিকায়, বিনয় পিটকের ৫ গ্রন্থ ও অভিধর্ম পিটকের ৭ গ্রন্থ (পৃ. ১১–১৮)",
+    "category": "religion",
+    "thumbnailEmoji": "📜",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "পালি ভাষায় রচিত বৌদ্ধ ধর্মগ্রন্থ ‘ত্রিপিটক’—তিন ঝুড়ি বা আধারের বিন্যাস"
+  },
+  {
+    "id": "c3-buddhist-ch3",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "বৌদ্ধধর্ম ও নৈতিক শিক্ষা",
+    "unit": "তৃতীয় অধ্যায়: বন্দনা",
+    "lesson": "অধ্যায় ৩: বন্দনা",
+    "topic": "ভিক্ষু বন্দনা, মাতৃ বন্দনা ও পিতৃ বন্দনা (পালি ও বাংলা অনুবাদ), সকাল-সন্ধ্যা বন্দনার নিয়ম (পৃ. ১৯–২৪)",
+    "category": "religion",
+    "thumbnailEmoji": "🙏",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "গুরু ভিক্ষুসংঘ এবং জন্মদাতা মাতা-পিতার প্রতি কায়-বাক্য-মনে শ্রদ্ধা নিবেদন"
+  },
+  {
+    "id": "c3-buddhist-ch4",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "বৌদ্ধধর্ম ও নৈতিক শিক্ষা",
+    "unit": "চতুর্থ অধ্যায়: পঞ্চশীল",
+    "lesson": "অধ্যায় ৪: পঞ্চশীল",
+    "topic": "সজীব ও সুবলের বিহারে শীল গ্রহণ, শীলের ৪ প্রকার ও পালিতে ত্রিশরণ-পঞ্চশীল (পৃ. ২৫–৩২)",
+    "category": "religion",
+    "thumbnailEmoji": "🪷",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "নিত্যপালনীয় পঞ্চশীল, ত্রিশরণ প্রার্থনা এবং শীলের চারটি শ্রেণিবিভাগ"
+  },
+  {
+    "id": "c3-buddhist-ch5",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "বৌদ্ধধর্ম ও নৈতিক শিক্ষা",
+    "unit": "পঞ্চম অধ্যায়: সংঘদান",
+    "lesson": "অধ্যায় ৫: সংঘদান",
+    "topic": "৫+ ভিক্ষুর ভিক্ষুসংঘ, দুপুর ১২টার পূর্বে দান ও উৎসর্গ গাথা, ‘মহাদুর্গত’-র শ্রমের দান (পৃ. ৩৩–৪০)",
+    "category": "religion",
+    "thumbnailEmoji": "🥣",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "পাঁচ বা ততোধিক ভিক্ষুসংঘে শ্রদ্ধাদান এবং বারাণসীর দরিদ্র ‘মহাদুর্গত’-র কাহিনি"
+  },
+  {
+    "id": "c3-buddhist-ch6",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "বৌদ্ধধর্ম ও নৈতিক শিক্ষা",
+    "unit": "ষষ্ঠ অধ্যায়: আদর্শ জীবনচরিত",
+    "lesson": "অধ্যায় ৬: আদর্শ জীবনচরিত",
+    "topic": "সীবলী থের (বৈশালী, লাভীশ্রেষ্ঠ), মিত্রা থেরী (কপিলাবস্তু, ভিক্ষুণী) ও সুজাতা (উরুবেলা সেনানী গ্রাম) (পৃ. ৪১–৪৮)",
+    "category": "religion",
+    "thumbnailEmoji": "🌟",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "বৌদ্ধ ইতিহাসের তিন উজ্জ্বল আদর্শ—সীবলী থের, মিত্রা থেরী এবং উপাসিকা সুজাতা"
+  },
+  {
+    "id": "c3-buddhist-ch7",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "বৌদ্ধধর্ম ও নৈতিক শিক্ষা",
+    "unit": "সপ্তম অধ্যায়: পূজা ও উৎসব",
+    "lesson": "অধ্যায় ৭: পূজা ও উৎসব",
+    "topic": "পঞ্চপ্রকার পূজা ও পুষ্প পূজা গাথা, ৫ প্রধান পূর্ণিমা (বৈশাখী, আষাঢ়ী, মধু, প্রবারণা, মাঘী) ও সম্প্রীতি (পৃ. ৪৯–৫৮)",
+    "category": "religion",
+    "thumbnailEmoji": "🏮",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "পঞ্চোপচারে বুদ্ধপূজা, পাঁচটি পবিত্র পূর্ণিমা উৎসব ও বাংলাদেশে ধর্মীয় সম্প্রীতি"
+  },
+  {
+    "id": "c3-buddhist-ch8",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "বৌদ্ধধর্ম ও নৈতিক শিক্ষা",
+    "unit": "অষ্টম অধ্যায়: তীর্থস্থান",
+    "lesson": "অধ্যায় ৮: তীর্থস্থান",
+    "topic": "৪ মহাতীর্থ ও ৪ প্রসিদ্ধ তীর্থ—কপিলাবস্তু, রাজগৃহ, শ্রাবস্তী (১৯ বর্ষাবাস) ও বৈশালী; অন্য ধর্মের পবিত্র স্থান (পৃ. ৫৯–৭০)",
+    "category": "religion",
+    "thumbnailEmoji": "🏛️",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "লুম্বিনী-বুদ্ধগয়া-সারনাথ-কুশিনগর ও কপিলাবস্তু-রাজগৃহ-শ্রাবস্তী-বৈশালীর ইতিহাস"
+  },
+  {
+    "id": "c3-buddhist-ch9",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "বৌদ্ধধর্ম ও নৈতিক শিক্ষা",
+    "unit": "নবম অধ্যায়: জাতকে জীব ও প্রকৃতি",
+    "lesson": "অধ্যায় ৯: জাতকে জীব ও প্রকৃতি",
+    "topic": "৫৫০/৫৪৭ জাতক (খুদ্দকনিকায়ের ১০ম গ্রন্থ), ৫ উপদেশ ও বিস্তারিত ৩ জাতক: গৃধ্র, মিত্রামিত্র ও বৃক্ষধর্ম জাতক (পৃ. ৭১–৮৭)",
+    "category": "religion",
+    "thumbnailEmoji": "🦅",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "বুদ্ধের পূর্বজন্মের ৫৫০ (বাংলায় ৫৪৭) জাতকের নৈতিক উপদেশ, প্রাণি-দয়া ও প্রকৃতির ঐক্য"
+  },
+  {
+    "id": "c3-christian-ch1",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "খ্রিষ্টধর্ম ও নৈতিক শিক্ষা",
+    "unit": "প্রথম অধ্যায়: সিনাই পর্বতে ঈশ্বরের দশ আজ্ঞা",
+    "lesson": "অধ্যায় ১: সিনাই পর্বতে ঈশ্বরের দশ আজ্ঞা",
+    "topic": "সিনাই পর্বতে মোশীর কাছে দশ আজ্ঞা (যাত্রা ২০:১–২১), প্রথম-চতুর্থ আজ্ঞা, বিশ্রামবার ও পিতামাতার সম্মান (পৃ. ১–২০)",
+    "category": "religion",
+    "thumbnailEmoji": "✝️",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "যাত্রাপুস্তক ২০:১–২১, একমাত্র ঈশ্বরের উপাসনা, বিশ্রামবার ও পিতামাতার প্রতি বাধ্যতা"
+  },
+  {
+    "id": "c3-christian-ch2",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "খ্রিষ্টধর্ম ও নৈতিক শিক্ষা",
+    "unit": "দ্বিতীয় অধ্যায়: যীশুর কর্মজীবন",
+    "lesson": "অধ্যায় ২: যীশুর কর্মজীবন",
+    "topic": "প্রচার কাজ (লূক ৪:১৭–২১), ১২ শিষ্য (লূক ৫:১–৩), অষ্টকল্যাণ বাণী (মথি ৫:১–১০), আরোগ্যদান ও লাসার-বরতীময় (পৃ. ২১–৪০)",
+    "category": "religion",
+    "thumbnailEmoji": "⛵",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "যীশুর প্রচার ও শিক্ষাজীবন, পাহাড়ে অষ্টকল্যাণ বাণী, আরোগ্য ও জীবনদান"
+  },
+  {
+    "id": "c3-christian-ch3",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "খ্রিষ্টধর্ম ও নৈতিক শিক্ষা",
+    "unit": "তৃতীয় অধ্যায়: পরোপকার ও শ্রদ্ধাবোধ",
+    "lesson": "অধ্যায় ৩: পরোপকার ও শ্রদ্ধাবোধ",
+    "topic": "দয়ালু শমরীয় (লূক ১০:২৫–৩৭), সেবামূলক কাজ (মথি ২৫:৩৫–৪০), ওবেদ-জেনেট-ডেভিড, পবিত্র পরিবার, যোসেফ ও সর্বজনীন শ্রদ্ধাবোধ (পৃ. ৪১–৬৮)",
+    "category": "religion",
+    "thumbnailEmoji": "❤️",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "নিঃস্বার্থ পরোপকার, পারিবারিক ও ভ্রাতৃত্বপূর্ণ ক্ষমা এবং সর্বজনীন শ্রদ্ধাবোধ"
+  },
+  {
+    "id": "c3-christian-ch4",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "খ্রিষ্টধর্ম ও নৈতিক শিক্ষা",
+    "unit": "চতুর্থ অধ্যায়: প্রার্থনা ও বিশ্বশান্তি",
+    "lesson": "অধ্যায় ৪: প্রার্থনা ও বিশ্বশান্তি",
+    "topic": "প্রার্থনার ধারণা, প্রভুর প্রার্থনা (মথি ৬:৯–১৩), খ্রীষ্টীয় মূল্যবোধ ও সক্ষেয় (লূক ১৯–২০), ৪ ধর্মের সহাবস্থান ও শান্তিরাজ (পৃ. ৬৯–৮৮)",
+    "category": "religion",
+    "thumbnailEmoji": "🕊️",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "প্রভুর প্রার্থনা, সমাজ বাস্তবতায় খ্রীষ্টীয় মূল্যবোধ ও বিশ্বশান্তিতে ধর্মীয় ঐক্য"
+  },
+  {
+    "id": "c3-christian-ch5",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "খ্রিষ্টধর্ম ও নৈতিক শিক্ষা",
+    "unit": "পঞ্চম অধ্যায়: মানুষ, প্রকৃতি ও জীবজগৎ",
+    "lesson": "অধ্যায় ৫: মানুষ, প্রকৃতি ও জীবজগৎ",
+    "topic": "জগৎ ও জীবসৃষ্টি (আদি ১–২), আদম ও হবা, পরিবেশ অবক্ষয় (রোমীয় ৮), পাখির বাসা (দ্বি.বি. ২২) ও পোপ ফ্রান্সিসের পত্র (পৃ. ৮৯–১০৬)",
+    "category": "religion",
+    "thumbnailEmoji": "🌍",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "ঈশ্বরের উত্তম সৃষ্টি, পরিবেশ সংকটে সাধু পৌল এবং পোপ ফ্রান্সিসের ‘তোমার প্রশংসা হোক’"
+  },
+  {
     "id": "c4-bangla-l1-rupmoy-bangladesh",
     "grade": "Class 4 (৪র্থ শ্রেণি)",
     "subject": "আমার বাংলা বই",
@@ -3393,7 +3681,7 @@ export const SLIDE_DECK_MANIFEST: SlideDeckManifestItem[] = [
     "id": "school-library-card",
     "grade": "Class 3 (৩য় শ্রেণি)",
     "subject": "English for Today",
-    "unit": "Unit 3: School and Family",
+    "unit": "Unit 3: Commands, Instructions, Requests and Numbers",
     "lesson": "Lesson 4: Our School Library Rules & Card",
     "topic": "Our School Library Rules, Membership Card & Reading Habits (pp. 48–52)",
     "category": "english",
@@ -3405,9 +3693,9 @@ export const SLIDE_DECK_MANIFEST: SlideDeckManifestItem[] = [
     "id": "breakfast-routine",
     "grade": "Class 3 (৩য় শ্রেণি)",
     "subject": "English for Today",
-    "unit": "Unit 4: Let's Play with Sounds and Numbers",
-    "lesson": "Lesson 2: Breakfast with Fazle and Anita",
-    "topic": "ফজলে ও অনীতার সকালের পুষ্টিকর নাশতা (pp. 54–57)",
+    "unit": "Enrichment (Classic Edition)",
+    "lesson": "Bonus: Breakfast with Fazle and Anita",
+    "topic": "ফজলে ও অনীতার সকালের পুষ্টিকর নাশতা (অতিরিক্ত সমৃদ্ধি পাঠ)",
     "category": "english",
     "thumbnailEmoji": "🍳 🥛 🍌",
     "totalSlides": 8,
@@ -3417,7 +3705,7 @@ export const SLIDE_DECK_MANIFEST: SlideDeckManifestItem[] = [
     "id": "calendar-months",
     "grade": "Class 3 (৩য় শ্রেণি)",
     "subject": "English for Today",
-    "unit": "Unit 4: Days, Calendar and Numbers",
+    "unit": "Unit 4: Let's Play with Sounds and Numbers",
     "lesson": "Lesson 6: The Calendar & 12 Months",
     "topic": "The Calendar, 12 Months of the Year & Ordinal Numbers (pp. 60–64)",
     "category": "english",
@@ -3489,7 +3777,7 @@ export const SLIDE_DECK_MANIFEST: SlideDeckManifestItem[] = [
     "id": "handwashing-steps",
     "grade": "Class 3 (৩য় শ্রেণি)",
     "subject": "English for Today",
-    "unit": "Unit 6: Cleanliness & Healthy Living",
+    "unit": "Unit 6: Cleanliness",
     "lesson": "Lesson 2: Six Steps of Washing Hands",
     "topic": "এনসিটিবি পাঠ্যবই পৃষ্ঠা ৮৭-৯১ (Steps of Handwashing & Hygiene)",
     "category": "english",
@@ -3501,7 +3789,7 @@ export const SLIDE_DECK_MANIFEST: SlideDeckManifestItem[] = [
     "id": "inclusive-rani",
     "grade": "Class 3 (৩য় শ্রেণি)",
     "subject": "English for Today",
-    "unit": "Unit 5: Friends & School Life",
+    "unit": "Unit 5: Their Days",
     "lesson": "Lesson 2: Inclusive Education — Rani in a Wheelchair",
     "topic": "এনসিটিবি পাঠ্যবই পৃষ্ঠা ৬৮-৭১ (Rani and Her Caring Friends)",
     "category": "english",
@@ -3525,7 +3813,7 @@ export const SLIDE_DECK_MANIFEST: SlideDeckManifestItem[] = [
     "id": "hill-festival",
     "grade": "Class 3 (৩য় শ্রেণি)",
     "subject": "English for Today",
-    "unit": "Unit 8: Facts, Fables & Festivals",
+    "unit": "Unit 8: Facts and Fables",
     "lesson": "Lesson 2: Story: Enjoying a Hill Festival — Biju in Bandarban",
     "topic": "এনসিটিবি পাঠ্যবই পৃষ্ঠা ১২০-১২৯ (Biju Festival in Bandarban)",
     "category": "english",
@@ -3537,7 +3825,7 @@ export const SLIDE_DECK_MANIFEST: SlideDeckManifestItem[] = [
     "id": "making-a-paper-kite",
     "grade": "Class 3 (৩য় শ্রেণি)",
     "subject": "English for Today",
-    "unit": "Unit 3: Commands & Instructions",
+    "unit": "Unit 3: Commands, Instructions, Requests and Numbers",
     "lesson": "Lesson 2: Following Instructions — Making a Paper Kite",
     "topic": "এনসিটিবি পাঠ্যবই পৃষ্ঠা ৩৫-৪০ (Crafting & Sequential Instructions)",
     "category": "english",
@@ -3556,6 +3844,198 @@ export const SLIDE_DECK_MANIFEST: SlideDeckManifestItem[] = [
     "thumbnailEmoji": "🐜 🦗",
     "totalSlides": 8,
     "firstSlideSubtitle": "Unit 8: Facts and Fables | Lesson 1 (Page 109 Activity A)"
+  },
+  {
+    "id": "u2l1-talking-with-friends",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "English for Today",
+    "unit": "Unit 2: My Friends, Family and Numbers",
+    "lesson": "Lesson 1: Talking with friends",
+    "topic": "Inviting to play (Rishat & Sujana) and welcoming new friends (Faria & Farzana) (pp. 21–22)",
+    "category": "english",
+    "thumbnailEmoji": "👋",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "শুরুতে কুশল বিনিময়, খেলার আমন্ত্রণ ও নতুন সহপাঠীর সাথে পরিচিত হওয়া (পৃ. ২১–২২)"
+  },
+  {
+    "id": "u2l2-numbers-31-50",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "English for Today",
+    "unit": "Unit 2: My Friends, Family and Numbers",
+    "lesson": "Lesson 2: Numbers 31-50",
+    "topic": "Counting in tens and ones (31, 38, 47), frog stepping stones & previous/next numbers 31–50 (pp. 23–25)",
+    "category": "english",
+    "thumbnailEmoji": "🔢",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "৩১ থেকে ৫০ পর্যন্ত ইংরেজি সংখ্যা গণনা, শূন্যস্থান ও পূর্ববর্তী-পরবর্তী সংখ্যা (পৃ. ২৩–২৫)"
+  },
+  {
+    "id": "u2l4-happy-house",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "English for Today",
+    "unit": "Unit 2: My Friends, Family and Numbers",
+    "lesson": "Lesson 4: Rhyme — It's a Happy House",
+    "topic": "Reciting 'It's a Happy House', parts of a house, contractions It's/Here's & pronouns you, me, it (p. 28)",
+    "category": "english",
+    "thumbnailEmoji": "🏠",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "ছড়া 'It's a Happy House', বাড়ির অংশসমূহের নাম ও Pronoun পরিচিতি (পৃ. ২৮)"
+  },
+  {
+    "id": "u2l6-numbers-51-70",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "English for Today",
+    "unit": "Unit 2: My Friends, Family and Numbers",
+    "lesson": "Lesson 6: Numbers 51-70",
+    "topic": "Counting 52, 59, 70, even & odd numbers from 51 to 70, and the turtle shell puzzle (pp. 31–33)",
+    "category": "english",
+    "thumbnailEmoji": "🐢",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "৫১ থেকে ৭০ সংখ্যা গণনা, জোড় (Even) ও বিজোড় (Odd) সংখ্যা চেনা ও কচ্ছপ ধাঁধা (পৃ. ৩১–৩৩)"
+  },
+  {
+    "id": "u3l1-simple-commands",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "English for Today",
+    "unit": "Unit 3: Commands, Instructions, Requests and Numbers",
+    "lesson": "Lesson 1: Simple commands",
+    "topic": "Drill & PT commands: Attention posture, Breathing exercise, Exercises 1, 2 & 3 (pp. 34–37)",
+    "category": "english",
+    "thumbnailEmoji": "🧍",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "প্রাত্যহিক সমাবেশ ও শরীরচর্চার সহজ ইংরেজি আদেশ এবং অঙ্গবিন্যাস (পৃ. ৩৪–৩৭)"
+  },
+  {
+    "id": "u3l3-hello-hello",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "English for Today",
+    "unit": "Unit 3: Commands, Instructions, Requests and Numbers",
+    "lesson": "Lesson 3: Rhyme — Hello Hello",
+    "topic": "Action rhyme 'Hello Hello' & making polite requests with 'Can you + verb + ... + please?' (pp. 40–41)",
+    "category": "english",
+    "thumbnailEmoji": "👏",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "অ্যাকশন ছড়া 'Hello Hello' এবং ভদ্র অনুরোধ 'Can you + verb + please?' (পৃ. ৪০–৪১)"
+  },
+  {
+    "id": "u3l5-making-requests",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "English for Today",
+    "unit": "Unit 3: Commands, Instructions, Requests and Numbers",
+    "lesson": "Lesson 5: Making requests and responding properly",
+    "topic": "Orange juice, pencil, library book, Zainul Park directions & 5 polite responses (pp. 44–45)",
+    "category": "english",
+    "thumbnailEmoji": "🙋",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "ভদ্রভাবে কিছু চাওয়া, পথ জিজ্ঞাসা করা এবং বিনয়ের সাথে হ্যাঁ বা না উত্তর দেওয়া (পৃ. ৪৪–৪৫)"
+  },
+  {
+    "id": "u3l6-numbers-71-90",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "English for Today",
+    "unit": "Unit 3: Commands, Instructions, Requests and Numbers",
+    "lesson": "Lesson 6: Numbers 71-90",
+    "topic": "Counting 75 pens, 83 pencils, 90 markers, previous/next numbers & rearranging 71–90 (pp. 46–47)",
+    "category": "english",
+    "thumbnailEmoji": "🖍️",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "৭১ থেকে ৯০ পর্যন্ত সংখ্যা গণনা, পূর্ববর্তী-পরবর্তী সংখ্যা ও সাজিয়ে লেখা (পৃ. ৪৬–৪৭)"
+  },
+  {
+    "id": "u4l1-middle-sounds-ae-e",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "English for Today",
+    "unit": "Unit 4: Let's Play with Sounds and Numbers",
+    "lesson": "Lesson 1: Say the middle sounds /æ/ and /e/",
+    "topic": "CVC middle vowel sounds /æ/ (bag, mat, hat, cat) vs /e/ (pen, hen, red, net) & 'A den and a hen' (pp. 48–51)",
+    "category": "english",
+    "thumbnailEmoji": "🐱",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "মাঝখানের স্বরধ্বনি /æ/ (bag, cat) ও /e/ (pen, hen) উচ্চারণ এবং 'A den and a hen' ছড়া (পৃ. ৪৮–৫১)"
+  },
+  {
+    "id": "u4l2-middle-sounds-i",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "English for Today",
+    "unit": "Unit 4: Let's Play with Sounds and Numbers",
+    "lesson": "Lesson 2: Say the middle sounds /ɪ/ and /i:/",
+    "topic": "Short /ɪ/ (tin, pin, hill, pill) vs long /i:/ (bean, sleep, sheep, feed) & minimal pairs (pp. 52–53)",
+    "category": "english",
+    "thumbnailEmoji": "🐑",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "হ্রস্ব /ɪ/ (tin, pin, hill) বনাম দীর্ঘ /i:/ (bean, sleep, sheep) ধ্বনির পার্থক্য (পৃ. ৫২–৫৩)"
+  },
+  {
+    "id": "u4l3-row-your-boat",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "English for Today",
+    "unit": "Unit 4: Let's Play with Sounds and Numbers",
+    "lesson": "Lesson 3: Rhyme — Row, Row, Row Your Boat",
+    "topic": "4-stanza boat rhyme (crocodile/shriek, polar bear/shiver, lion/roar) & 6 vocabulary meanings (pp. 54–55)",
+    "category": "english",
+    "thumbnailEmoji": "🚣",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "নৌকা বাওয়ার ছড়া 'Row, Row, Row Your Boat', ৩ প্রাণী ও ৬টি শব্দার্থ (পৃ. ৫৪–৫৫)"
+  },
+  {
+    "id": "u4l4-middle-sounds-a-u",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "English for Today",
+    "unit": "Unit 4: Let's Play with Sounds and Numbers",
+    "lesson": "Lesson 4: Say the middle sounds /ɑː/ and /ʌ/",
+    "topic": "Long /ɑː/ (cart, heart, bard, card, barn, start) vs short /ʌ/ (cut, hut, bud, hush, bun, mug, jug, nut, shut) (pp. 56–58)",
+    "category": "english",
+    "thumbnailEmoji": "🛒",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "দীর্ঘ স্বরধ্বনি /ɑː/ (cart, heart, card) এবং হ্রস্ব ধ্বনি /ʌ/ (cut, hut, bud) অনুশীলন (পৃ. ৫৬–৫৮)"
+  },
+  {
+    "id": "u4l5-numbers-91-100",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "English for Today",
+    "unit": "Unit 4: Let's Play with Sounds and Numbers",
+    "lesson": "Lesson 5: Numbers 91-100",
+    "topic": "Counting 91, 96, 100, lilypad path 81–100, and -teen vs -ty pairs (13/30 to 19/90) (pp. 59–60)",
+    "category": "english",
+    "thumbnailEmoji": "💯",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "৯১–১০০ সংখ্যা গণনা, শাপলা পাতার পথ ও '-teen / -ty' (13–30 থেকে 19–90) তুলনা (পৃ. ৫৯–৬০)"
+  },
+  {
+    "id": "u5l5-rain-rain-go-away",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "English for Today",
+    "unit": "Unit 5: Their Days",
+    "lesson": "Lesson 5: Rhyme — Rain Rain Go Away",
+    "topic": "Reciting 'Rain Rain Go Away', 6 family stanzas (daddy, mommy, brother, sister, baby, family) & history note (pp. 81–82)",
+    "category": "english",
+    "thumbnailEmoji": "☔",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "বৃষ্টি তাড়ানোর জনপ্রিয় ছড়া 'Rain Rain Go Away' ও পরিবারের ৬টি স্তবক (পৃ. ৮১–৮২)"
+  },
+  {
+    "id": "u6l3-when-to-wash-hands",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "English for Today",
+    "unit": "Unit 6: Cleanliness",
+    "lesson": "Lesson 3: When to wash our hands",
+    "topic": "Before & after situations for washing hands (eating, toilet, wound, sneezing, pets, garbage) (pp. 93–96)",
+    "category": "english",
+    "thumbnailEmoji": "🧼",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "কখন ও কেন হাত ধুতে হবে—Before ও After তালিকা ও স্বাস্থ্যবিধি অনুশীলন (পৃ. ৯৩–৯৬)"
+  },
+  {
+    "id": "u7l4-sing-a-rainbow",
+    "grade": "Class 3 (৩য় শ্রেণি)",
+    "subject": "English for Today",
+    "unit": "Unit 7: Save Our Water",
+    "lesson": "Lesson 4: Rhyme — Sing a Rainbow",
+    "topic": "7 rainbow colours (red, yellow, indigo, green, violet, orange, blue), modal verb 'Can' & song note (pp. 107–108)",
+    "category": "english",
+    "thumbnailEmoji": "🌈",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "রংধনুর ৭ রঙের ছড়া 'Sing a Rainbow', Modal Verb 'Can' ও রঙের তালিকা (পৃ. ১০৭–১০৮)"
   }
 ];
 
@@ -3592,7 +4072,7 @@ export const LEGACY_SLIDE_DECK_REDIRECTS: Record<string, string> = {
   "c3-science-plants-and-parts": "c3-science-ch1-udbhid-porichiti",
 };
 
-type DeckChunkGroup = "early" | "bm35" | "sci35" | "c3u1" | "c3u7" | "c3a" | "c3b" | "c3b1_8" | "c3b9_16" | "c3b17_23" | "c3b24_29" | "c3m1_7" | "c3m8_13" | "c3s1_6" | "c3s7_11" | "c3bgs1_6" | "c3bgs7_12" | "c4m1_6" | "c4m7_11" | "c4b1_6" | "c4b7_12" | "c4b13_18" | "c4b19_23" | "c4s1_6" | "c4s7_11" | "c4bgs1_7" | "c4bgs8_14" | "c4isl" | "c4hin" | "c4bud" | "c4chr" | "c5m1_5" | "c5m6_10" | "c5b1_6" | "c5b7_12" | "c5b13_18" | "c5b19_23" | "c5s1_6" | "c5s7_13" | "c5bgs1_8" | "c5bgs9_16" | "c5isl" | "c5hin" | "c5bud" | "c5chr" | "c4u1_6" | "c4u7_12" | "c4u13_18" | "c5u1_10" | "c5u6_10" | "c5u11_15" | "c5u16_20";
+type DeckChunkGroup = "early" | "bm35" | "sci35" | "c3u1" | "c3u7" | "c3a" | "c3b" | "c3b1_8" | "c3b9_16" | "c3b17_23" | "c3b24_29" | "c3m1_7" | "c3m8_13" | "c3s1_6" | "c3s7_11" | "c3bgs1_6" | "c3bgs7_12" | "c3isl" | "c3hin" | "c3bud" | "c3chr" | "c3enga" | "c3engb" | "c4m1_6" | "c4m7_11" | "c4b1_6" | "c4b7_12" | "c4b13_18" | "c4b19_23" | "c4s1_6" | "c4s7_11" | "c4bgs1_7" | "c4bgs8_14" | "c4isl" | "c4hin" | "c4bud" | "c4chr" | "c5m1_5" | "c5m6_10" | "c5b1_6" | "c5b7_12" | "c5b13_18" | "c5b19_23" | "c5s1_6" | "c5s7_13" | "c5bgs1_8" | "c5bgs9_16" | "c5isl" | "c5hin" | "c5bud" | "c5chr" | "c4u1_6" | "c4u7_12" | "c4u13_18" | "c5u1_10" | "c5u6_10" | "c5u11_15" | "c5u16_20";
 
 const DECK_TO_CHUNK: Record<string, DeckChunkGroup> = {
   "pp-bangla-swarabarna": "early",
@@ -3666,6 +4146,30 @@ const DECK_TO_CHUNK: Record<string, DeckChunkGroup> = {
   "c3-bgs-ch10-bibhinno-pesha": "c3bgs7_12",
   "c3-bgs-ch11-takar-byabohar": "c3bgs7_12",
   "c3-bgs-ch12-joruri-poristhiti-mokabila": "c3bgs7_12",
+  "c3-islamic-ch1": "c3isl",
+  "c3-islamic-ch2": "c3isl",
+  "c3-islamic-ch3": "c3isl",
+  "c3-islamic-ch4": "c3isl",
+  "c3-islamic-ch5": "c3isl",
+  "c3-hindu-ch1": "c3hin",
+  "c3-hindu-ch2": "c3hin",
+  "c3-hindu-ch3": "c3hin",
+  "c3-hindu-ch4": "c3hin",
+  "c3-hindu-ch5": "c3hin",
+  "c3-buddhist-ch1": "c3bud",
+  "c3-buddhist-ch2": "c3bud",
+  "c3-buddhist-ch3": "c3bud",
+  "c3-buddhist-ch4": "c3bud",
+  "c3-buddhist-ch5": "c3bud",
+  "c3-buddhist-ch6": "c3bud",
+  "c3-buddhist-ch7": "c3bud",
+  "c3-buddhist-ch8": "c3bud",
+  "c3-buddhist-ch9": "c3bud",
+  "c3-christian-ch1": "c3chr",
+  "c3-christian-ch2": "c3chr",
+  "c3-christian-ch3": "c3chr",
+  "c3-christian-ch4": "c3chr",
+  "c3-christian-ch5": "c3chr",
   "c4-bangla-l1-rupmoy-bangladesh": "c4b1_6",
   "c4-bangla-l2-kemon-borai": "c4b1_6",
   "c4-bangla-l3-shuvechha-janai": "c4b1_6",
@@ -3890,7 +4394,23 @@ const DECK_TO_CHUNK: Record<string, DeckChunkGroup> = {
   "save-water": "c3a",
   "hill-festival": "c3a",
   "making-a-paper-kite": "c3a",
-  "ant-and-grasshopper": "c3a"
+  "ant-and-grasshopper": "c3a",
+  "u2l1-talking-with-friends": "c3enga",
+  "u2l2-numbers-31-50": "c3enga",
+  "u2l4-happy-house": "c3enga",
+  "u2l6-numbers-51-70": "c3enga",
+  "u3l1-simple-commands": "c3enga",
+  "u3l3-hello-hello": "c3enga",
+  "u3l5-making-requests": "c3enga",
+  "u3l6-numbers-71-90": "c3enga",
+  "u4l1-middle-sounds-ae-e": "c3engb",
+  "u4l2-middle-sounds-i": "c3engb",
+  "u4l3-row-your-boat": "c3engb",
+  "u4l4-middle-sounds-a-u": "c3engb",
+  "u4l5-numbers-91-100": "c3engb",
+  "u5l5-rain-rain-go-away": "c3engb",
+  "u6l3-when-to-wash-hands": "c3engb",
+  "u7l4-sing-a-rainbow": "c3engb"
 };
 
 const deckCache = new Map<string, SlideDeck>([
@@ -3955,6 +4475,24 @@ function fetchChunkGroup(group: DeckChunkGroup): Promise<Record<string, SlideDec
       break;
     case "c3bgs7_12":
       loaderPromise = import("./slidesClass3BgsCh7to12").then((m) => m.CLASS3_BGS_CH7_TO_12_DECKS);
+      break;
+    case "c3isl":
+      loaderPromise = import("./slidesClass3Islamic").then((m) => m.CLASS3_ISLAMIC_DECKS);
+      break;
+    case "c3hin":
+      loaderPromise = import("./slidesClass3Hindu").then((m) => m.CLASS3_HINDU_DECKS);
+      break;
+    case "c3bud":
+      loaderPromise = import("./slidesClass3Buddhist").then((m) => m.CLASS3_BUDDHIST_DECKS);
+      break;
+    case "c3chr":
+      loaderPromise = import("./slidesClass3Christian").then((m) => m.CLASS3_CHRISTIAN_DECKS);
+      break;
+    case "c3enga":
+      loaderPromise = import("./slidesClass3EnglishGapA").then((m) => m.CLASS3_ENGLISH_GAP_A_DECKS);
+      break;
+    case "c3engb":
+      loaderPromise = import("./slidesClass3EnglishGapB").then((m) => m.CLASS3_ENGLISH_GAP_B_DECKS);
       break;
     case "c4m1_6":
       loaderPromise = import("./slidesClass4MathCh1to6").then((m) => m.CLASS4_MATH_CH1_TO_6_DECKS);

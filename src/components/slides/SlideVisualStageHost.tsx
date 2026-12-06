@@ -145,6 +145,11 @@ const DynamicClass5Bgs2026VisualStage = dynamic<DomainVisualStageProps>(
   { loading: () => <VisualStageFallback /> }
 );
 
+const DynamicClass3Religion2026VisualStage = dynamic<DomainVisualStageProps>(
+  () => import("./Class3Religion2026VisualStage"),
+  { loading: () => <VisualStageFallback /> }
+);
+
 const DynamicClass4Religion2026VisualStage = dynamic<DomainVisualStageProps>(
   () => import("./Class4Religion2026VisualStage"),
   { loading: () => <VisualStageFallback /> }
@@ -152,6 +157,11 @@ const DynamicClass4Religion2026VisualStage = dynamic<DomainVisualStageProps>(
 
 const DynamicClass5Religion2026VisualStage = dynamic<DomainVisualStageProps>(
   () => import("./Class5Religion2026VisualStage"),
+  { loading: () => <VisualStageFallback /> }
+);
+
+const DynamicClass3English2026VisualStage = dynamic<DomainVisualStageProps>(
+  () => import("./Class3English2026VisualStage"),
   { loading: () => <VisualStageFallback /> }
 );
 
@@ -475,6 +485,48 @@ export default function SlideVisualStageHost({
   if (deckId.startsWith("c5-bgs-")) {
     return (
       <DynamicClass5Bgs2026VisualStage
+        key={deckId}
+        deckId={deckId}
+        slideId={currentSlide.id}
+        currentSlide={currentSlide}
+        deck={activeDeck}
+        playChime={playChime}
+        handleSpeak={handleSpeak}
+        isFullTheater={isFullTheater}
+      />
+    );
+  }
+
+  if (
+    deckId.startsWith("c3-islamic-") ||
+    deckId.startsWith("c3-hindu-") ||
+    deckId.startsWith("c3-buddhist-") ||
+    deckId.startsWith("c3-christian-")
+  ) {
+    return (
+      <DynamicClass3Religion2026VisualStage
+        key={deckId}
+        deckId={deckId}
+        slideId={currentSlide.id}
+        currentSlide={currentSlide}
+        deck={activeDeck}
+        playChime={playChime}
+        handleSpeak={handleSpeak}
+        isFullTheater={isFullTheater}
+      />
+    );
+  }
+
+  if (
+    deckId.startsWith("u2l") ||
+    deckId.startsWith("u3l") ||
+    deckId.startsWith("u4l") ||
+    deckId.startsWith("u5l") ||
+    deckId.startsWith("u6l") ||
+    deckId.startsWith("u7l")
+  ) {
+    return (
+      <DynamicClass3English2026VisualStage
         key={deckId}
         deckId={deckId}
         slideId={currentSlide.id}

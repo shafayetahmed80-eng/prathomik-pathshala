@@ -182,15 +182,27 @@
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ./Class3Bgs2026VisualStage": {
-    "id": 10369,
+    "id": 6603,
     "files": [
-      "static/chunks/369.ee80cd4f50c8aea5.js"
+      "static/chunks/6603.007ace107752a141.js"
+    ]
+  },
+  "components\\slides\\SlideVisualStageHost.tsx -> ./Class3English2026VisualStage": {
+    "id": 72582,
+    "files": [
+      "static/chunks/2582.f55b2a369c692221.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ./Class3Math2026VisualStage": {
     "id": 31153,
     "files": [
       "static/chunks/1153.c6ffcf70a8850cfa.js"
+    ]
+  },
+  "components\\slides\\SlideVisualStageHost.tsx -> ./Class3Religion2026VisualStage": {
+    "id": 71118,
+    "files": [
+      "static/chunks/1118.bf923c86cad7da3e.js"
     ]
   },
   "components\\slides\\SlideVisualStageHost.tsx -> ./Class3Science2026VisualStage": {
@@ -326,6 +338,42 @@
       "static/chunks/2739.2e2e13702511cfee.js"
     ]
   },
+  "data\\slidesRegistry.ts -> ./slidesClass3Buddhist": {
+    "id": 19732,
+    "files": [
+      "static/chunks/9732.bab1f5a254df5f34.js"
+    ]
+  },
+  "data\\slidesRegistry.ts -> ./slidesClass3Christian": {
+    "id": 33664,
+    "files": [
+      "static/chunks/3664.2f9a4996dcf85004.js"
+    ]
+  },
+  "data\\slidesRegistry.ts -> ./slidesClass3EnglishGapA": {
+    "id": 57988,
+    "files": [
+      "static/chunks/7988.f75b06c4efc7a3ef.js"
+    ]
+  },
+  "data\\slidesRegistry.ts -> ./slidesClass3EnglishGapB": {
+    "id": 23317,
+    "files": [
+      "static/chunks/3317.2a26248f0583d8bc.js"
+    ]
+  },
+  "data\\slidesRegistry.ts -> ./slidesClass3Hindu": {
+    "id": 66143,
+    "files": [
+      "static/chunks/6143.1adcff1b3abe7906.js"
+    ]
+  },
+  "data\\slidesRegistry.ts -> ./slidesClass3Islamic": {
+    "id": 96681,
+    "files": [
+      "static/chunks/6681.f305307ade216794.js"
+    ]
+  },
   "data\\slidesRegistry.ts -> ./slidesClass3MathCh1to7": {
     "id": 15543,
     "files": [
@@ -341,13 +389,13 @@
   "data\\slidesRegistry.ts -> ./slidesClass3PartA": {
     "id": 73751,
     "files": [
-      "static/chunks/3751.3c6c42ef45616c9e.js"
+      "static/chunks/3751.675c1068bde98c30.js"
     ]
   },
   "data\\slidesRegistry.ts -> ./slidesClass3PartB": {
     "id": 41290,
     "files": [
-      "static/chunks/1290.46274f8c39ffb499.js"
+      "static/chunks/1290.f8a5d464ab289fa4.js"
     ]
   },
   "data\\slidesRegistry.ts -> ./slidesClass3ScienceCh1to6": {
