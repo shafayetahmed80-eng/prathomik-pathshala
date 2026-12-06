@@ -102,16 +102,280 @@ export const SLIDE_DECK_MANIFEST: SlideDeckManifestItem[] = [
     "firstSlideSubtitle": "আম, জবা, ধান ও মরিচ গাছ পর্যবেক্ষণ করি"
   },
   {
-    "id": "c4-bangla-rupmoy-bangladesh",
+    "id": "c4-bangla-l1-rupmoy-bangladesh",
     "grade": "Class 4 (৪র্থ শ্রেণি)",
     "subject": "আমার বাংলা বই",
-    "unit": "পাঠ ১: প্রকৃতি ও দেশপ্রেম (পৃষ্ঠা ১–৬)",
-    "lesson": "পাঠ ১: রূপময় বাংলাদেশ (ষড়ঋতু ও প্রাকৃতিক সৌন্দর্য)",
-    "topic": "এনসিটিবি ৪র্থ শ্রেণি আমার বাংলা বই — ষড়ঋতুর বাংলাদেশের অপরূপ রূপবৈচিত্র্য",
+    "unit": "পাঠ ১: রূপময় বাংলাদেশ (পৃষ্ঠা ১–৬)",
+    "lesson": "পাঠ ১: রূপময় বাংলাদেশ",
+    "topic": "ষড়ঋতুর বাংলাদেশে প্রাকৃতিক রূপবৈচিত্র্য, নদ-নদী ও সুন্দরবন (পৃষ্ঠা ১–৬)",
     "category": "bangla",
     "thumbnailEmoji": "🌾",
-    "totalSlides": 8,
-    "firstSlideSubtitle": "নদী, মাঠ, পাহাড় ও ছয় ঋতুর অপরূপ লীলাভূমি"
+    "totalSlides": 7,
+    "firstSlideSubtitle": "দুই মাস পরপর বদলে যাওয়া ছয় ঋতু, নদী-মোহনা ও সুন্দরবনের অপরূপ রূপবৈচিত্র্য"
+  },
+  {
+    "id": "c4-bangla-l2-kemon-borai",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ২: কেমন বড়াই (পৃষ্ঠা ৭–১০)",
+    "lesson": "পাঠ ২: কেমন বড়াই (হাবীবুর রহমান)",
+    "topic": "উইঢিবিতে ঘুসি মেরে বিপদে পড়া এক বড়াই করা লোকের মজার ছড়া (পৃষ্ঠা ৭–১০)",
+    "category": "bangla",
+    "thumbnailEmoji": "💪",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "মিথ্যা অহংকার আর বড়াইয়ের মজার পরিণতি নিয়ে কবি হাবীবুর রহমানের ছড়া"
+  },
+  {
+    "id": "c4-bangla-l3-shuvechha-janai",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ৩: শুভেচ্ছা জানাই (পৃষ্ঠা ১১–১৫)",
+    "lesson": "পাঠ ৩: শুভেচ্ছা জানাই",
+    "topic": "নববর্ষ, ঈদ, পূজা ও জন্মদিনের শুভেচ্ছা বার্তা ও কার্ড তৈরি (পৃষ্ঠা ১১–১৫)",
+    "category": "bangla",
+    "thumbnailEmoji": "💌",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "বিশেষ দিন ও উৎসবে ভালোবাসাময় শুভেচ্ছা বার্তা ও হাতে তৈরি কার্ড লেখার নিয়ম"
+  },
+  {
+    "id": "c4-bangla-l4-bhashar-khela",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ৪: ভাষার খেলা (পৃষ্ঠা ১৬–২১)",
+    "lesson": "পাঠ ৪: ভাষার খেলা",
+    "topic": "শব্দজট, ইন্দ্রিয়ভিত্তিক শব্দ, অনুকার ধ্বনি, বিপরীত শব্দ ও সর্বনাম (পৃষ্ঠা ১৬–২১)",
+    "category": "bangla",
+    "thumbnailEmoji": "🧩",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "শব্দের ধাঁধা, বর্ণ দিয়ে শব্দগঠন, ধ্বন্যাত্মক মিল ও নামের বদলে সর্বনাম বসার মজার খেলা"
+  },
+  {
+    "id": "c4-bangla-l5-jonmechi-ei-deshe",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ৫: জন্মেছি এই দেশে (পৃষ্ঠা ২২–২৬)",
+    "lesson": "পাঠ ৫: জন্মেছি এই দেশে (সুফিয়া কামাল)",
+    "topic": "স্বদেশপ্রেম, মায়ের মধুর ডাক, কৃষকের গান ও মাতৃভূমির প্রতি শ্রদ্ধা (পৃষ্ঠা ২২–২৬)",
+    "category": "bangla",
+    "thumbnailEmoji": "🇧🇩",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "বাংলাদেশের ভাষা, নদী, পাহাড়-বন ও মায়ের ‘মাগো’ ডাকের প্রতি কবির অকৃত্রিম ভালোবাসা"
+  },
+  {
+    "id": "c4-bangla-l6-doyel-pakhi",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ৬: দোয়েল পাখি (পৃষ্ঠা ২৭–৩৩)",
+    "lesson": "পাঠ ৬: দোয়েল পাখি",
+    "topic": "জাতীয় পাখি দোয়েলের রূপ, স্বভাব, বাসা, খাদ্য ও পরিবেশে ভূমিকা (পৃষ্ঠা ২৭–৩৩)",
+    "category": "bangla",
+    "thumbnailEmoji": "🐦",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "আমাদের জাতীয় পাখি দোয়েলের সাদা-কালো রূপ, মোলায়েম শিস ও উপকারী স্বভাব"
+  },
+  {
+    "id": "c4-bangla-l7-ekusher-kobita",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ৭: একুশের কবিতা (পৃষ্ঠা ৩৪–৩৭)",
+    "lesson": "পাঠ ৭: একুশের কবিতা (আল মাহমুদ)",
+    "topic": "একুশে ফেব্রুয়ারি, ভাষা শহিদ বরকত, ক্ষুদিরাম-প্রীতিলতা ও মাতৃভাষার গৌরব (পৃষ্ঠা ৩৪–৩৭)",
+    "category": "bangla",
+    "thumbnailEmoji": "🌺",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "ফেব্রুয়ারির একুশ তারিখে ভাষা শহিদদের আত্মত্যাগ ও মুক্তিসংগ্রামের অমর কবিতা"
+  },
+  {
+    "id": "c4-bangla-l8-chil-o-biral",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ৮: চিল ও বিড়াল (পৃষ্ঠা ৩৮–৪৩)",
+    "lesson": "পাঠ ৮: চিল ও বিড়াল",
+    "topic": "চিলের তিনটি বাচ্চা, কোকিলের গান, দুষ্ট বিড়ালের ছলনা ও ঐক্যের জয় (পৃষ্ঠা ৩৮–৪৩)",
+    "category": "bangla",
+    "thumbnailEmoji": "🦅",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "মা-চিলের উপদেশ মেনে চলা তিনটি বাচ্চা আর লোভী বিড়ালের ধূর্ত ফন্দি ব্যর্থ হওয়ার গল্প"
+  },
+  {
+    "id": "c4-bangla-l9-brishtir-chora",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ৯: বৃষ্টির ছড়া (পৃষ্ঠা ৪৪–৪৭)",
+    "lesson": "পাঠ ৯: বৃষ্টির ছড়া (ফররুখ আহমদ)",
+    "topic": "বর্ষাকালের বৃষ্টি, হাটখোলা গাঁ, মেঘের আঁধার, কেয়া ফুল ও আমন ধানের দেশ (পৃষ্ঠা ৪৪–৪৭)",
+    "category": "bangla",
+    "thumbnailEmoji": "🌧️",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "কাশবন, ঘাসবন, বাঁশবনে লুকানো বকের সারি আর বৃষ্টি-বাদলের অপূর্ব সুরেলা ছন্দ"
+  },
+  {
+    "id": "c4-bangla-l10-moynamoti",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ১০: ময়নামতি (পৃষ্ঠা ৪৮–৫৫)",
+    "lesson": "পাঠ ১০: ময়নামতি",
+    "topic": "কুমিল্লার শালবন বিহার, আনন্দ বিহার, টেরাকোটা ও ময়নামতি জাদুঘরের প্রাচীন নিদর্শন (পৃষ্ঠা ৪৮–৫৫)",
+    "category": "bangla",
+    "thumbnailEmoji": "🏛️",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "কুমিল্লা জেলার দেড় হাজার বছরের পুরানো প্রত্নতাত্ত্বিক নগরী, বিহার ও পোড়ামাটির টেরাকোটা শিল্প"
+  },
+  {
+    "id": "c4-bangla-l11-baghkheko-shiyaler-chana",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ১১: বাঘখেকো শিয়ালের ছানা (পৃষ্ঠা ৫৬–৬২)",
+    "lesson": "পাঠ ১১: বাঘখেকো শিয়ালের ছানা (উপেন্দ্রকিশোর)",
+    "topic": "বুদ্ধিমান শিয়ালের ফন্দি, ‘ঝপাং-ভতাং’, বাঘ ও বানরের পলায়ন (পৃষ্ঠা ৫৬–৬২)",
+    "category": "bangla",
+    "thumbnailEmoji": "🦊",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "শারীরিক শক্তির চেয়ে উপস্থিত বুদ্ধি যে অনেক বড়ো — উপেন্দ্রকিশোরের চিরায়ত হাসির গল্প"
+  },
+  {
+    "id": "c4-bangla-l12-kajla-didi",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ১২: কাজলা দিদি (পৃষ্ঠা ৬৩–৬৭)",
+    "lesson": "পাঠ ১২: কাজলা দিদি (যতীন্দ্রমোহন বাগচী)",
+    "topic": "শোলক-বলা কাজলা দিদির জন্য ছোটো খুকির ব্যাকুলতা ও মায়ের নীরব কান্না (পৃষ্ঠা ৬৩–৬৭)",
+    "category": "bangla",
+    "thumbnailEmoji": "🌙",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "বাঁশবাগানের মাথার ওপর চাঁদ, নেবুর তলে জোনাকি আর হারানো দিদির জন্য বোনের নিষ্পাপ ভালোবাসা"
+  },
+  {
+    "id": "c4-bangla-l13-danbir-muhsin",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ১৩: দানবীর মুহসিন (পৃষ্ঠা ৬৮–৭২)",
+    "lesson": "পাঠ ১৩: দানবীর মুহসিন",
+    "topic": "হাজি মুহম্মদ মুহসিনের দানশীলতা, ক্ষমা ও মানবপ্রেমের আদর্শ (পৃষ্ঠা ৬৮–৭২)",
+    "category": "bangla",
+    "thumbnailEmoji": "🤲",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "অগাধ সম্পদ নিজের ভোগ-বিলাসে ব্যয় না করে দরিদ্র মানুষের কল্যাণে বিলিয়ে দেওয়া মহৎ প্রাণ"
+  },
+  {
+    "id": "c4-bangla-l14-amol-o-doiwala",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ১৪: অমল ও দইওয়ালা (পৃষ্ঠা ৭৩–৭৮)",
+    "lesson": "পাঠ ১৪: অমল ও দইওয়ালা (রবীন্দ্রনাথ ঠাকুর)",
+    "topic": "‘ডাকঘর’ নাটকের অংশ — জানালার পাশে বন্দি অমলের কল্পনার চোখ ও দইওয়ালার মমতা (পৃষ্ঠা ৭৩–৭৮)",
+    "category": "bangla",
+    "thumbnailEmoji": "🪟",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "অসুস্থ অমলের মুক্ত প্রকৃতির তৃষ্ণা আর পাঁচমুড়া গ্রামের দইওয়ালার হাঁকে আনন্দের সুর"
+  },
+  {
+    "id": "c4-bangla-l15-priyo-swadhinota",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ১৫: প্রিয় স্বাধীনতা (পৃষ্ঠা ৭৯–৮২)",
+    "lesson": "পাঠ ১৫: প্রিয় স্বাধীনতা (শামসুর রাহমান)",
+    "topic": "মেঘনা নদী পাড়ি দিয়ে পাড়াতলি গাঁয়ে শৈশবের স্বাধীন আনন্দে ফিরে যাওয়ার কবিতা (পৃষ্ঠা ৭৯–৮২)",
+    "category": "bangla",
+    "thumbnailEmoji": "⛵",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "কলঅলা নায়ে মেঘনা নদী পাড়ি দিয়ে পাড়াতলি গাঁয়ের বাঁশবাগান, পুকুরপাড় ও ধানের গন্ধে ফেরার আনন্দ"
+  },
+  {
+    "id": "c4-bangla-l16-sonar-thala",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ১৬: সোনার থালা (পৃষ্ঠা ৮৩–৮৮)",
+    "lesson": "পাঠ ১৬: সোনার থালা",
+    "topic": "অন্ধপুরের দরিদ্র বণিক পরিবার, লোভী সেরিবা বনাম সৎ ফেরিওয়ালা সেরিবানের গল্প (পৃষ্ঠা ৮৩–৮৮)",
+    "category": "bangla",
+    "thumbnailEmoji": "🥇",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "অতি লোভে পতন আর সততা-উদারতার জয়ে সেরিবানের সম্মানের চিরন্তন উপাখ্যান"
+  },
+  {
+    "id": "c4-bangla-l17-lichu-chor",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ১৭: লিচু-চোর (পৃষ্ঠা ৮৯–৯৩)",
+    "lesson": "পাঠ ১৭: লিচু-চোর (কাজী নজরুল ইসলাম)",
+    "topic": "শৈশবের চঞ্চলতা, বাবুদের তাল-পুকুর ও মালীর তাড়া খেয়ে কান মলে প্রতিজ্ঞার হাসির কবিতা (পৃষ্ঠা ৮৯–৯৩)",
+    "category": "bangla",
+    "thumbnailEmoji": "🍒",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "বাবুদের তাল-পুকুর পাড়ে লিচু পাড়তে গিয়ে ডাল ভেঙে মালীর ঘাড়ে পড়ার নজরুলের দারুণ ছন্দময় কবিতা"
+  },
+  {
+    "id": "c4-bangla-l18-mohiyoshi-nari",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ১৮: মহীয়সী নারী (পৃষ্ঠা ৯৪–৯৮)",
+    "lesson": "পাঠ ১৮: মহীয়সী নারী",
+    "topic": "নারী জাগরণের অগ্রদূত বেগম রোকেয়ার জন্ম, সংগ্রাম, স্কুল প্রতিষ্ঠা ও তারিখবাচক শব্দ (পৃষ্ঠা ৯৪–৯৮)",
+    "category": "bangla",
+    "thumbnailEmoji": "🕯️",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "অবরোধ ভেঙে গভীর রাতে মোমবাতির আলোয় পড়া শেখা মহীয়সী বেগম রোকেয়ার সংগ্রামী জীবন"
+  },
+  {
+    "id": "c4-bangla-l19-lal-jama",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ১৯: লাল জামা (পৃষ্ঠা ৯৯–১০৩)",
+    "lesson": "পাঠ ১৯: লাল জামা",
+    "topic": "২০২৪ সালের ২১শে জুলাই ছাত্র-জনতার আন্দোলন, টুকি ও তার ভাই রতনের আত্মত্যাগের গল্প (পৃষ্ঠা ৯৯–১০৩)",
+    "category": "bangla",
+    "thumbnailEmoji": "👗",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "যাত্রাবাড়ীর ছোট্ট টুকির লাল জামার আবদার আর ২১শে জুলাই ভাইয়া রতনের বীরত্বগাথা"
+  },
+  {
+    "id": "c4-bangla-l20-chardike-dekhi",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ২০: চারদিকে দেখি (পৃষ্ঠা ১০৪–১০৮)",
+    "lesson": "পাঠ ২০: চারদিকে দেখি",
+    "topic": "মাইলফলক, দোকানের সাইনবোর্ড পর্যবেক্ষণ ও সড়কের ট্রাফিক সংকেত বোঝার পাঠ (পৃষ্ঠা ১০৪–১০৮)",
+    "category": "bangla",
+    "thumbnailEmoji": "🚸",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "যাত্রাপথে মাইলফলক-সাইনবোর্ড পড়া আর রাস্তার ১১টি জরুরি সংকেত চেনার বাস্তব শিক্ষা"
+  },
+  {
+    "id": "c4-bangla-l21-bhoy-peyo-na",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ২১: ভয় পেয়ো না (পৃষ্ঠা ১০৯–১১২)",
+    "lesson": "পাঠ ২১: ভয় পেয়ো না (সুকুমার রায়)",
+    "topic": "ভয়ংকর রূপের অদ্ভুত প্রাণীর মিষ্টি-মিষ্টি ‘অভয়’ আর হাস্যরসের ছড়া (পৃষ্ঠা ১০৯–১১২)",
+    "category": "bangla",
+    "thumbnailEmoji": "👹",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "মাথায় শিং ও হাতে হালকা মুগুর নিয়ে ‘ভয় পেয়ো না, তোমায় আমি মারব না’ বলা সুকুমার রায়ের দারুণ কৌতুক"
+  },
+  {
+    "id": "c4-bangla-l22-khalifa-umar",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ২২: খলিফা উমর (রা.) (পৃষ্ঠা ১১৩–১১৯)",
+    "lesson": "পাঠ ২২: খলিফা উমর (রা.)",
+    "topic": "দ্বিতীয় খলিফা হজরত উমর (রা.)-এর মহানুভবতা, সাম্য, ন্যায়পরায়ণতা ও জেরুজালেম সফর (পৃষ্ঠা ১১৩–১১৯)",
+    "category": "bangla",
+    "thumbnailEmoji": "🐪",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "৫৮৩ সালে মক্কায় জন্ম নেওয়া ইসলামের দ্বিতীয় খলিফার ক্ষুধার্তের সেবা ও ভৃত্যের সাথে সাম্যের আদর্শ"
+  },
+  {
+    "id": "c4-bangla-l23-pathagarer-sodossho-hoi",
+    "grade": "Class 4 (৪র্থ শ্রেণি)",
+    "subject": "আমার বাংলা বই",
+    "unit": "পাঠ ২৩: পাঠাগারের সদস্য হই (পৃষ্ঠা ১২০–১২২)",
+    "lesson": "পাঠ ২৩: পাঠাগারের সদস্য হই",
+    "topic": "বিদ্যালয়ের পাঠাগার বিজ্ঞপ্তি, সদস্য ফরম পূরণ, দেয়াল পত্রিকা ও পরিচ্ছন্নতা সংঘ (পৃষ্ঠা ১২০–১২২)",
+    "category": "bangla",
+    "thumbnailEmoji": "📚",
+    "totalSlides": 7,
+    "firstSlideSubtitle": "বইয়ের রাজ্যে প্রবেশের চাবিকাঠি — বিজ্ঞপ্তি পড়া, সদস্য ফরম পূরণ ও দেয়াল পত্রিকা প্রকাশ"
   },
   {
     "id": "c4-math-ch1-numbers-place-value",
@@ -2038,9 +2302,10 @@ export const LEGACY_SLIDE_DECK_REDIRECTS: Record<string, string> = {
   "clever-crow": "c4-u18-caring-for-others",
   "c5-math-common-fractions": "c5-math-ch4-common-fractions",
   "c5-science-environment-water-cycle": "c5-science-ch2-jib-o-poribesher-nirbhorshilota",
+  "c4-bangla-rupmoy-bangladesh": "c4-bangla-l1-rupmoy-bangladesh",
 };
 
-type DeckChunkGroup = "early" | "bm35" | "sci35" | "c3u1" | "c3u7" | "c3a" | "c3b" | "c4m1_6" | "c4m7_11" | "c5m1_5" | "c5m6_10" | "c5b1_6" | "c5b7_12" | "c5b13_18" | "c5b19_23" | "c5s1_6" | "c5s7_13" | "c5bgs1_8" | "c5bgs9_16" | "c5isl" | "c5hin" | "c5bud" | "c5chr" | "c4u1_6" | "c4u7_12" | "c4u13_18" | "c5u1_10" | "c5u6_10" | "c5u11_15" | "c5u16_20";
+type DeckChunkGroup = "early" | "bm35" | "sci35" | "c3u1" | "c3u7" | "c3a" | "c3b" | "c4m1_6" | "c4m7_11" | "c4b1_6" | "c4b7_12" | "c4b13_18" | "c4b19_23" | "c5m1_5" | "c5m6_10" | "c5b1_6" | "c5b7_12" | "c5b13_18" | "c5b19_23" | "c5s1_6" | "c5s7_13" | "c5bgs1_8" | "c5bgs9_16" | "c5isl" | "c5hin" | "c5bud" | "c5chr" | "c4u1_6" | "c4u7_12" | "c4u13_18" | "c5u1_10" | "c5u6_10" | "c5u11_15" | "c5u16_20";
 
 const DECK_TO_CHUNK: Record<string, DeckChunkGroup> = {
   "pp-bangla-swarabarna": "early",
@@ -2051,7 +2316,29 @@ const DECK_TO_CHUNK: Record<string, DeckChunkGroup> = {
   "c2-math-place-value-addition": "early",
   "c3-math-numbers-addition": "bm35",
   "c3-science-plants-and-parts": "sci35",
-  "c4-bangla-rupmoy-bangladesh": "bm35",
+  "c4-bangla-l1-rupmoy-bangladesh": "c4b1_6",
+  "c4-bangla-l2-kemon-borai": "c4b1_6",
+  "c4-bangla-l3-shuvechha-janai": "c4b1_6",
+  "c4-bangla-l4-bhashar-khela": "c4b1_6",
+  "c4-bangla-l5-jonmechi-ei-deshe": "c4b1_6",
+  "c4-bangla-l6-doyel-pakhi": "c4b1_6",
+  "c4-bangla-l7-ekusher-kobita": "c4b7_12",
+  "c4-bangla-l8-chil-o-biral": "c4b7_12",
+  "c4-bangla-l9-brishtir-chora": "c4b7_12",
+  "c4-bangla-l10-moynamoti": "c4b7_12",
+  "c4-bangla-l11-baghkheko-shiyaler-chana": "c4b7_12",
+  "c4-bangla-l12-kajla-didi": "c4b7_12",
+  "c4-bangla-l13-danbir-muhsin": "c4b13_18",
+  "c4-bangla-l14-amol-o-doiwala": "c4b13_18",
+  "c4-bangla-l15-priyo-swadhinota": "c4b13_18",
+  "c4-bangla-l16-sonar-thala": "c4b13_18",
+  "c4-bangla-l17-lichu-chor": "c4b13_18",
+  "c4-bangla-l18-mohiyoshi-nari": "c4b13_18",
+  "c4-bangla-l19-lal-jama": "c4b19_23",
+  "c4-bangla-l20-chardike-dekhi": "c4b19_23",
+  "c4-bangla-l21-bhoy-peyo-na": "c4b19_23",
+  "c4-bangla-l22-khalifa-umar": "c4b19_23",
+  "c4-bangla-l23-pathagarer-sodossho-hoi": "c4b19_23",
   "c4-math-ch1-numbers-place-value": "c4m1_6",
   "c4-math-ch2-addition-subtraction": "c4m1_6",
   "c4-math-ch3-multiplication": "c4m1_6",
@@ -2250,6 +2537,18 @@ function fetchChunkGroup(group: DeckChunkGroup): Promise<Record<string, SlideDec
       break;
     case "c4m7_11":
       loaderPromise = import("./slidesClass4MathCh7to11").then((m) => m.CLASS4_MATH_CH7_TO_11_DECKS);
+      break;
+    case "c4b1_6":
+      loaderPromise = import("./slidesClass4BanglaL1to6").then((m) => m.CLASS4_BANGLA_L1_TO_6_DECKS);
+      break;
+    case "c4b7_12":
+      loaderPromise = import("./slidesClass4BanglaL7to12").then((m) => m.CLASS4_BANGLA_L7_TO_12_DECKS);
+      break;
+    case "c4b13_18":
+      loaderPromise = import("./slidesClass4BanglaL13to18").then((m) => m.CLASS4_BANGLA_L13_TO_18_DECKS);
+      break;
+    case "c4b19_23":
+      loaderPromise = import("./slidesClass4BanglaL19to23").then((m) => m.CLASS4_BANGLA_L19_TO_23_DECKS);
       break;
     case "c5m1_5":
       loaderPromise = import("./slidesClass5MathCh1to5").then((m) => m.CLASS5_MATH_CH1_TO_5_DECKS);

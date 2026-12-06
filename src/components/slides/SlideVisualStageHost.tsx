@@ -90,6 +90,11 @@ const DynamicClass5Math2026VisualStage = dynamic<DomainVisualStageProps>(
   { loading: () => <VisualStageFallback /> }
 );
 
+const DynamicClass4Bangla2026VisualStage = dynamic<DomainVisualStageProps>(
+  () => import("./Class4Bangla2026VisualStage"),
+  { loading: () => <VisualStageFallback /> }
+);
+
 const DynamicClass5Bangla2026VisualStage = dynamic<DomainVisualStageProps>(
   () => import("./Class5Bangla2026VisualStage"),
   { loading: () => <VisualStageFallback /> }
@@ -232,6 +237,21 @@ export default function SlideVisualStageHost({
   if (deckId.startsWith("c5-u")) {
     return (
       <DynamicClass5English2026VisualStage
+        deckId={deckId}
+        slideId={currentSlide.id}
+        currentSlide={currentSlide}
+        deck={activeDeck}
+        playChime={playChime}
+        handleSpeak={handleSpeak}
+        isFullTheater={isFullTheater}
+      />
+    );
+  }
+
+  if (deckId.startsWith("c4-bangla-")) {
+    return (
+      <DynamicClass4Bangla2026VisualStage
+        key={deckId}
         deckId={deckId}
         slideId={currentSlide.id}
         currentSlide={currentSlide}
