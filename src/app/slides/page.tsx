@@ -43,7 +43,7 @@ export default function SlidesPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-to-b from-[#F4FBF7] via-white to-[#F2F8FE] text-slate-900 w-full overflow-x-clip">
+    <div className="min-h-screen flex flex-col bg-[#FAFCFB] text-[#0F172A] w-full overflow-x-clip">
       <SiteHeader
         pageTitle={
           slidesMode === "student"

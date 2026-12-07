@@ -6,7 +6,7 @@ import SiteFooter from "@/components/SiteFooter";
 
 export default function LessonPlannerPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-to-b from-purple-50 via-white to-slate-50 text-slate-900 w-full overflow-x-clip">
+    <div className="min-h-screen flex flex-col bg-[#FAFCFB] text-[#0F172A] w-full overflow-x-clip">
       <SiteHeader
         pageTitle="স্মার্ট এআই লেসন প্ল্যানার"
         pageSubtitle="এনসিটিবি ২০২৬ প্রাথমিক শিক্ষাক্রমের ৫-ধাপীয় পাঠ পরিকল্পনা"

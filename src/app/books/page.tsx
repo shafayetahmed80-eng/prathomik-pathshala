@@ -69,7 +69,7 @@ export default function BooksPage() {
   const effectiveTab = viewMode === "student" ? "textbooks" : activeTab;
 
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-to-b from-sky-50 via-white to-amber-50/40 text-slate-900 w-full overflow-x-clip">
+    <div className="min-h-screen flex flex-col bg-[#FAFCFB] text-[#0F172A] w-full overflow-x-clip">
       {/* 🌟 Universal Responsive Header with Global Navigation */}
       <SiteHeader
         pageTitle={viewMode === "student" ? "এনসিটিবি পাঠ্যবই লাইব্রেরি" : "এনসিটিবি পাঠ্যবই ও সহায়িকা"}

@@ -6,7 +6,7 @@ import SiteFooter from "@/components/SiteFooter";
 
 export default function CertificatesPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-to-b from-amber-50/40 via-white to-emerald-50/30 text-slate-900 w-full overflow-x-clip">
+    <div className="min-h-screen flex flex-col bg-[#FAFCFB] text-[#0F172A] w-full overflow-x-clip">
       <SiteHeader
         pageTitle="প্রত্যয়নপত্র ও সনদপত্র স্টুডিও"
         pageSubtitle="৫টি সরকারি ফরম্যাটে প্রত্যয়নপত্র, ছাড়পত্র ও প্রশংসা সনদ"

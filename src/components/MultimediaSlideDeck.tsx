@@ -1591,8 +1591,8 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
 
       {/* Mode 1: Natural Flowing Textbook Paragraph */}
       {storyLayoutMode === "paragraph" ? (
-        <div data-paper-card="true" className="p-4 sm:p-6 md:p-7 rounded-3xl bg-white/95 border border-purple-200/80 shadow-2xs space-y-4">
-          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-3.5 text-xl sm:text-2xl md:text-[27px] font-bold text-slate-900 leading-relaxed sm:leading-[1.85]">
+        <div data-paper-card="true" className="p-4 sm:p-6 md:p-7 rounded-2xl bg-white border border-[#DCE6E0] space-y-4">
+          <div className="font-literary prose-patshala flex flex-wrap items-baseline gap-x-2 gap-y-3 text-xl sm:text-2xl md:text-[26px] font-semibold text-[#0F172A] leading-[1.82]">
             {currentSlide.content.englishText.map((sentence, sIdx) => {
               const words = sentence.split(" ");
               const isCurrentSentence = activeSentenceIndex === sIdx;
@@ -1611,10 +1611,10 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
                       playSentence(sentence, sIdx);
                     }
                   }}
-                  className={`inline-flex flex-wrap items-baseline gap-x-1.5 py-1 px-2 rounded-2xl transition-all cursor-pointer select-none touch-manipulation group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 ${
+                  className={`inline-flex flex-wrap items-baseline gap-x-1.5 py-1 px-2 rounded-2xl transition-all cursor-pointer select-none touch-manipulation group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006A4E] ${
                     isCurrentSentence
-                      ? "bg-purple-100/90 ring-2 ring-purple-300 text-purple-950 shadow-xs"
-                      : "hover:bg-purple-50/80"
+                      ? "bg-[#EEF8F3] ring-2 ring-[#006A4E]/35 text-[#00563F]"
+                      : "hover:bg-[#F5F9F7]"
                   }`}
                   title="সম্পূর্ণ বাক্যটি শুনতে ক্লিক করুন"
                 >
@@ -1656,10 +1656,10 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
                                 handleSpeak(w);
                               }
                             }}
-                            className={`cursor-pointer select-none active:scale-95 touch-manipulation transition-all duration-150 inline-block px-1 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 ${
+                            className={`cursor-pointer select-none active:scale-95 touch-manipulation transition-all duration-150 inline-block px-1 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006A4E] ${
                               isHighlighted
                                 ? "bg-gradient-to-r from-amber-300 to-yellow-300 text-amber-950 font-bold scale-110 shadow-xs ring-2 ring-amber-400 border border-amber-400 "
-                                : "text-slate-900 hover:bg-purple-200/70 hover:text-purple-950"
+                                : "text-[#0F172A] hover:bg-[#DDF1E7] hover:text-[#00563F]"
                             }`}
                             title="উচ্চারণ শুনতে ক্লিক করুন"
                           >
@@ -1668,7 +1668,7 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
                         )}
 
                         {showInterlinear && banglaMeaning && (
-                          <span className="text-[11px] font-semibold text-purple-700 -mt-0.5 select-none animate-fade-in leading-tight">
+                          <span className="text-[11px] font-semibold text-[#006A4E] -mt-0.5 select-none animate-fade-in leading-tight">
                             {banglaMeaning}
                           </span>
                         )}
@@ -1684,7 +1684,7 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
                         e.stopPropagation();
                         playSentence(sentence, sIdx);
                       }}
-                      className="p-1 rounded-lg text-slate-400 hover:text-purple-700 hover:bg-purple-100 transition-colors"
+                      className="p-1 rounded-lg text-slate-400 hover:text-[#006A4E] hover:bg-[#EEF8F3] transition-colors"
                       title="এই বাক্যটি শুনুন"
                     >
                       <Volume2 className="w-3.5 h-3.5" />
@@ -1767,21 +1767,21 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
                     playSentence(sentence, sIdx);
                   }
                 }}
-                className={`p-2.5 sm:p-3 rounded-2xl transition-all cursor-pointer select-none touch-manipulation relative group border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 ${
-                  isCurrentSentence 
-                    ? "bg-purple-50/90 border-purple-300 shadow-sm ring-2 ring-purple-300/40" 
-                    : "bg-white hover:bg-purple-50/40 border-slate-200/80 hover:border-purple-200 shadow-2xs"
+                className={`p-2.5 sm:p-3 rounded-2xl transition-all cursor-pointer select-none touch-manipulation relative group border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006A4E] ${
+                  isCurrentSentence
+                    ? "bg-[#EEF8F3] border-[#006A4E]/45 ring-2 ring-[#006A4E]/20"
+                    : "bg-white hover:bg-[#F5F9F7] border-[#DCE6E0] hover:border-[#006A4E]/40"
                 }`}
                 title="পুরো বাক্যটি শুনতে ক্লিক করুন"
               >
                 <div className="flex items-center justify-between gap-3">
                   {/* Sentence Number Badge */}
-                  <span className="text-[11px] font-mono font-bold text-slate-400 bg-slate-100 px-2 py-0.5 rounded-lg shrink-0">
+                  <span className="text-[11px] font-mono font-bold text-[#475569] bg-[#F5F9F7] border border-[#DCE6E0] px-2 py-0.5 rounded-lg shrink-0">
                     {sIdx + 1}
                   </span>
 
                   {/* Words with Karaoke, Memory Blinder & Interlinear */}
-                  <div className="flex flex-wrap gap-x-2 gap-y-1.5 items-end text-lg sm:text-xl md:text-2xl font-bold text-slate-900 leading-normal flex-1">
+                  <div className="font-literary flex flex-wrap gap-x-2 gap-y-1.5 items-end text-lg sm:text-xl md:text-2xl font-semibold text-[#0F172A] leading-[1.75] flex-1">
                     {words.map((w, wIdx) => {
                       const cleanWord = w.toLowerCase().replace(/[.,/#!$%^&*;:{}=\-_\x60~()?"']/g, "");
                       const isHighlighted = isCurrentSentence && activeWordIndex === wIdx;
@@ -1820,10 +1820,10 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
                                   handleSpeak(w);
                                 }
                               }}
-                              className={`cursor-pointer select-none active:scale-95 touch-manipulation transition-all duration-150 inline-block px-1.5 py-0.5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 ${
+                              className={`cursor-pointer select-none active:scale-95 touch-manipulation transition-all duration-150 inline-block px-1.5 py-0.5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006A4E] ${
                                 isHighlighted
                                   ? "bg-gradient-to-r from-amber-300 to-yellow-300 text-amber-950 font-bold scale-110 shadow-xs ring-2 ring-amber-400 border border-amber-400 "
-                                  : "text-slate-900 hover:bg-purple-100 hover:text-purple-950"
+                                  : "text-[#0F172A] hover:bg-[#DDF1E7] hover:text-[#00563F]"
                               }`}
                               title="উচ্চারণ শুনতে ক্লিক করুন"
                             >
@@ -1833,7 +1833,7 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
 
                           {/* Dual Language Interlinear Word Meaning */}
                           {showInterlinear && banglaMeaning && (
-                            <span className="text-[11px] font-semibold text-purple-700 -mt-0.5 select-none animate-fade-in leading-tight">
+                            <span className="text-[11px] font-semibold text-[#006A4E] -mt-0.5 select-none animate-fade-in leading-tight">
                               {banglaMeaning}
                             </span>
                           )}
@@ -1850,7 +1850,7 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
                         e.stopPropagation();
                         playSentence(sentence, sIdx);
                       }}
-                      className="p-1.5 rounded-xl text-slate-400 hover:text-purple-700 hover:bg-purple-100/70 transition-colors"
+                      className="p-1.5 rounded-xl text-slate-400 hover:text-[#006A4E] hover:bg-[#EEF8F3] transition-colors"
                       title="এই বাক্যটি শুনুন"
                     >
                       <Volume2 className="w-4 h-4" />
@@ -2106,11 +2106,11 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
         </div>
       ) : (
       /* 🌟 Consolidated Command Header & Classroom Studio Dock (Row 1) */
-      <div data-paper-card="true" className={`px-3 sm:px-6 bg-white/95 backdrop-blur-md flex flex-wrap items-center justify-between border-b border-slate-200/90 shrink-0 gap-2 print:hidden shadow-2xs z-30 transition-all ${
-        isFullscreen ? "py-1.5" : "py-2 sm:py-2.5"
+      <div data-paper-card="true" className={`px-3 sm:px-5 bg-[#FAFCFB]/95 backdrop-blur-md flex flex-wrap items-center justify-between border-b border-[#DCE6E0] shrink-0 gap-1.5 print:hidden z-30 transition-all ${
+        isFullscreen ? "py-1" : "py-1.5"
       }`}>
         {/* Left: Lesson & Grade Branding */}
-        <div className="w-full sm:w-auto flex items-center gap-2 sm:gap-2.5 min-w-0 max-w-full flex-wrap sm:flex-nowrap">
+        <div className="w-full sm:w-auto flex items-center gap-2 min-w-0 max-w-full flex-wrap sm:flex-nowrap">
           <Button
             variant="tonal"
             size="sm"
@@ -2124,14 +2124,14 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
           >
             📚 পাঠ পরিবর্তন
           </Button>
-          <div className="w-full sm:w-auto min-w-0 max-w-full flex items-center gap-1.5 flex-wrap">
-            <span className="text-[10px] sm:text-[11px] px-2 py-0.5 rounded-full font-semibold bg-slate-100 text-slate-700 border border-slate-200 truncate max-w-full sm:max-w-none">
+          <div className="flex-1 sm:flex-none min-w-0 flex items-center gap-1.5 flex-wrap">
+            <span className="text-[10px] sm:text-[11px] font-medium text-[#475569] truncate max-w-full sm:max-w-[140px]">
               {activeHeaderMeta.unit}
             </span>
-            <span className="text-[10px] sm:text-[11px] px-2 py-0.5 rounded-full font-semibold bg-[#EEF8F3] text-[#00563F] border border-[#CBE5D8] shrink-0">
+            <span className="text-[10px] sm:text-[11px] px-2 py-0.5 rounded-full font-semibold bg-[#EEF8F3] text-[#00563F] border border-[#CBEADB] shrink-0">
               {activeHeaderMeta.grade}
             </span>
-            <h2 id="slideshow-title" className="font-bold text-xs sm:text-sm text-slate-900 truncate max-w-full sm:max-w-[240px] md:max-w-none">
+            <h2 id="slideshow-title" className="font-bold text-xs sm:text-sm text-[#0F172A] truncate max-w-full sm:max-w-[240px] md:max-w-none">
               {activeHeaderMeta.lesson}
             </h2>
           </div>
@@ -2174,7 +2174,7 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
         {/* Right: Audio Phonics Capsule & Studio Tools */}
         <div className="flex items-center gap-1.5 sm:gap-2 max-w-full flex-wrap">
           {/* Audio Capsule */}
-          <div className="flex items-center gap-1.5 bg-slate-50 p-1 rounded-2xl border border-slate-200/80 max-w-full flex-wrap">
+          <div className="flex items-center gap-1.5 bg-[#F5F9F7] px-1.5 py-0.5 rounded-xl border border-[#DCE6E0] max-w-full flex-wrap">
             {/* Circular Soft-Solid 2.0 AudioButton with 3px Equalizer Bars */}
             <AudioButton
               isPlaying={isSpeaking}
@@ -2297,8 +2297,8 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
       {/* 🌟 Slide Context & Utilities Ribbon (Row 2 - Meta Ribbon) */}
       {!isZenMode && (
       <div className="relative w-full overflow-hidden print:hidden">
-        <div data-paper-inner="true" className={`px-3 sm:px-5 bg-[#F8FAFC] border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 z-20 shrink-0 transition-all ${
-          isFullscreen ? "py-1.5" : "py-2"
+        <div data-paper-inner="true" className={`px-3 sm:px-5 bg-[#F5F9F7] border-b border-[#DCE6E0] flex flex-wrap items-center justify-between gap-1.5 z-20 shrink-0 transition-all ${
+          isFullscreen ? "py-1" : "py-1 sm:py-1.5"
         }`}>
         {/* Left: Slide Number, Phase, Slide Title */}
         <div className="flex items-center gap-2 min-w-0 max-w-full flex-wrap">
@@ -2587,8 +2587,8 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
                       />
                     </div>
                     {/* Right 50%: Tabbed Story Reading & Roleplay Arena */}
-                    <div data-paper-card="true" className="h-full flex flex-col min-h-0 min-w-0 p-3.5 sm:p-5 rounded-3xl bg-white border border-slate-200 shadow-2xs">
-                      <div className="flex-1 overflow-y-auto pr-1 sm:pr-1.5 scrollbar-thin scrollbar-thumb-purple-200 hover:scrollbar-thumb-purple-300 min-h-0 space-y-4">
+                    <div data-paper-card="true" className="h-full flex flex-col min-h-0 min-w-0 p-3 sm:p-4 rounded-2xl bg-white border border-[#DCE6E0]">
+                      <div className="flex-1 overflow-y-auto pr-1 sm:pr-1.5 scrollbar-thin scrollbar-thumb-[#CBEADB] hover:scrollbar-thumb-[#006A4E]/40 min-h-0 space-y-4">
                         {renderStoryContent()}
                         <SlideInteractiveActivities
                           activeDeck={activeDeck}
@@ -2609,8 +2609,8 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
                         />
                       </div>
                       {currentSlide.content.banglaExplanation && (
-                        <div className="mt-2.5 pt-2 border-t border-emerald-100 flex flex-wrap items-start justify-between gap-2 shrink-0 min-w-0">
-                          <p className="text-[11px] sm:text-xs text-slate-700 font-medium leading-relaxed min-w-0 flex-1">
+                        <div className="mt-2.5 pt-2 border-t border-[#DCE6E0] flex flex-wrap items-start justify-between gap-2 shrink-0 min-w-0">
+                          <p className="font-literary text-xs sm:text-[13px] text-[#334155] font-medium leading-relaxed min-w-0 flex-1">
                             <strong className="text-[#006A4E] font-bold">বাংলা ভাবার্থ:</strong> {currentSlide.content.banglaExplanation}
                           </p>
                           <Button
@@ -2705,7 +2705,7 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
 
                     {/* Mode 3: Full-Width Story Text Reading */}
                     {storyViewMode === "text" && (
-                      <div data-paper-card="true" className="p-4 sm:p-6 rounded-3xl bg-white border border-slate-200 shadow-2xs space-y-4">
+                      <div data-paper-card="true" className="p-4 sm:p-6 rounded-2xl bg-white border border-[#DCE6E0] space-y-4">
                         {renderStoryContent()}
                         <SlideInteractiveActivities
                           activeDeck={activeDeck}
@@ -2725,9 +2725,9 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
                           playChime={playChime}
                         />
                         {currentSlide.content.banglaExplanation && (
-                          <div className="mt-3 pt-2.5 border-t border-purple-100 flex items-start justify-between gap-2">
-                            <p className="text-xs sm:text-sm text-purple-900 font-medium leading-relaxed">
-                              <strong className="text-purple-950 font-bold">বাংলা ভাবার্থ:</strong> {currentSlide.content.banglaExplanation}
+                          <div className="mt-3 pt-2.5 border-t border-[#DCE6E0] flex items-start justify-between gap-2">
+                            <p className="font-literary text-xs sm:text-sm text-[#334155] font-medium leading-relaxed">
+                              <strong className="text-[#00563F] font-bold">বাংলা ভাবার্থ:</strong> {currentSlide.content.banglaExplanation}
                             </p>
                             <Button
                               size="sm"

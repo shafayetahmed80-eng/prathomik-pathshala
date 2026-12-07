@@ -6,7 +6,7 @@ import SiteFooter from "@/components/SiteFooter";
 
 export default function QuizPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-to-b from-amber-50 via-white to-orange-50/30 text-slate-900 w-full overflow-x-clip">
+    <div className="min-h-screen flex flex-col bg-[#FAFCFB] text-[#0F172A] w-full overflow-x-clip">
       <SiteHeader
         pageTitle="আনন্দ কুইজ ও ব্রেন বুস্টার"
         pageSubtitle="প্রাক-প্রাথমিক থেকে ৫ম শ্রেণির ইন্টারেক্টিভ কুইজ ও জ্ঞান অন্বেষণ"

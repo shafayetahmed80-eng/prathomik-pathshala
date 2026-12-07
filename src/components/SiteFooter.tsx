@@ -30,7 +30,7 @@ export const AVAILABLE_FONTS: FontOption[] = [
     englishName: "Hind Siliguri",
     cssFamily: "'Hind Siliguri', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
     description: "আধুনিক, পরিচ্ছন্ন ও ডিজিটাল স্ক্রিনে সুস্পষ্ট",
-    badge: "আধুনিক",
+    badge: "ডিফল্ট",
   },
   {
     id: "kalpurush",
@@ -62,7 +62,7 @@ export const AVAILABLE_FONTS: FontOption[] = [
     englishName: "Anek Bangla",
     cssFamily: "'Anek Bangla', sans-serif",
     description: "বোল্ড ও আধুনিক আকর্ষণীয় ডিসপ্লে ফন্ট",
-    badge: "ডিফল্ট",
+    badge: "ডিসপ্লে",
   },
   {
     id: "mina",
@@ -106,9 +106,9 @@ const subscribeFont = (callback: () => void) => {
 };
 
 const getFontSnapshot = () => {
-  if (typeof window === "undefined") return "anek-bangla";
+  if (typeof window === "undefined") return "hind-siliguri";
   const saved = localStorage.getItem("pp_active_font_id");
-  return saved && AVAILABLE_FONTS.some((f) => f.id === saved) ? saved : "anek-bangla";
+  return saved && AVAILABLE_FONTS.some((f) => f.id === saved) ? saved : "hind-siliguri";
 };
 
 const getSizeSnapshot = () => {
@@ -153,13 +153,13 @@ export const AVAILABLE_THEMES: ThemeOption[] = [
   },
   {
     id: "glass-light",
-    name: "হালকা গ্লাস",
-    shortName: "মিস্ট",
-    icon: "💎",
+    name: "শাপলা শুভ্র",
+    shortName: "শাপলা",
+    icon: "🪷",
     className: "glass-light-mode",
-    toast: "💎 ফ্রস্টেড লাইট গ্লাস থিম চালু হয়েছে!",
-    confettiColors: ["#C6D0CF", "#53A2C9", "#D0B679", "#90613B"],
-    title: "ফ্রস্টেড স্টুডিও মিস্ট (হালকা গ্লাস) থিম",
+    toast: "🪷 শাপলা শুভ্র ডিজাইন থিম চালু হয়েছে!",
+    confettiColors: ["#006A4E", "#FAFCFB", "#F59E0B", "#DCE6E0"],
+    title: "শাপলা শুভ্র ও বটতলা সবুজ (Shapla Paper) থিম",
   },
   {
     id: "glass-dark",
@@ -200,12 +200,12 @@ const getThemeModeServerSnapshot = (): ThemeMode => "glass-light";
 
 export default function SiteFooter() {
   // Current active preferences via useSyncExternalStore
-  const activeFontId = useSyncExternalStore(subscribeFont, getFontSnapshot, () => "anek-bangla");
+  const activeFontId = useSyncExternalStore(subscribeFont, getFontSnapshot, () => "hind-siliguri");
   const activeSizeId = useSyncExternalStore(subscribeFont, getSizeSnapshot, () => "normal");
 
   // Modal Open & Selection inside modal
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
-  const [modalFontId, setModalFontId] = useState<string>("anek-bangla");
+  const [modalFontId, setModalFontId] = useState<string>("hind-siliguri");
   const [modalSizeId, setModalSizeId] = useState<string>("normal");
 
   // Active site color theme ("default" | "paper" | "glass-light" | "glass-dark")
@@ -224,7 +224,7 @@ export default function SiteFooter() {
       const savedFont = localStorage.getItem("pp_active_font_id");
       const savedSize = localStorage.getItem("pp_active_font_size_id");
 
-      const targetFontId = savedFont && AVAILABLE_FONTS.some((f) => f.id === savedFont) ? savedFont : "anek-bangla";
+      const targetFontId = savedFont && AVAILABLE_FONTS.some((f) => f.id === savedFont) ? savedFont : "hind-siliguri";
       const fontObj = AVAILABLE_FONTS.find((f) => f.id === targetFontId);
       if (fontObj) {
         document.documentElement.style.setProperty("--font-active", fontObj.cssFamily);

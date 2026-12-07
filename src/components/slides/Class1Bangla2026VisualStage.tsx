@@ -653,16 +653,16 @@ export default function Class1Bangla2026VisualStage({
     <div className="w-full h-full vs-storybook-canvas border rounded-3xl p-4 sm:p-5 flex flex-col justify-between gap-4 text-slate-900 select-none overflow-y-auto">
       {/* Header */}
       <div className="flex items-center justify-between flex-wrap gap-2 border-b border-[var(--vs-border)] pb-3">
-        <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-700">
+        <div className="flex items-center gap-2.5 min-w-0 max-w-full flex-1">
+          <div className="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-700 shrink-0">
             <BookOpen className="w-4 h-4" strokeWidth={1.5} />
           </div>
-          <div>
+          <div className="min-w-0 flex-1">
             <h3 className="text-sm font-semibold tracking-tight text-slate-900">
               ১ম শ্রেণি বাংলা পাঠশালা স্টুডিও (NCTB ২০২৬)
             </h3>
-            <p className="text-xs text-slate-600 truncate max-w-[320px] sm:max-w-[480px]">
-              {deck.lesson} • স্লাইড {toBnDigits(currentSlide.id)}/{toBnDigits(deck.totalSlides)}
+            <p className="text-xs text-slate-600 leading-snug break-words">
+              {deck.lesson} — স্লাইড {toBnDigits(currentSlide.id)}/{toBnDigits(deck.totalSlides)}
             </p>
           </div>
         </div>
