@@ -53,3 +53,7 @@ next-env.d.ts
 # large NCTB PDF collections (upload directly to cPanel or cloud storage)
 NCTB_Primary_Collection_Web/
 
+# isolated git worktrees
+/.worktrees/
+
+
