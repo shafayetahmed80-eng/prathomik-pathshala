@@ -27,6 +27,27 @@ export interface ExpressiveSegment {
   wordTargets: WordTarget[];
   lineIndices: number[];
   duetSpeaker: DuetSpeaker | null;
+  assetKey?: string;
+}
+
+interface CharacterSpeakerSpec {
+  keys: string[];
+  persona: string;
+  displayName?: string;
+  avatar: string;
+  colorClass: string;
+}
+
+interface QuoteSpan {
+  start: number;
+  end: number;
+  hasExternalStop: boolean;
+}
+
+interface RawPiece {
+  raw: string;
+  isQuoted: boolean;
+  speakerOverride: DuetSpeaker | null;
 }
 
 const SCRIPT_SPEAKER_RE =
@@ -59,6 +80,236 @@ const EXCLAIM_ENERGY_RE =
 const PLAYFUL_RHYTHM_RE =
   /(বাকবাকুম|তাই তাই|হাট্টিমা|টুপটাপ|ঝমঝম|টুনটুন|আগডুম|দোল দোল|খুকুমণি|Twinkle|Jump|Swing)/i;
 
+const BANGLA_SPEECH_VERB_RE =
+  /(?:বলল|বললেন|বললাম|বলব|বলত|বলতেন|বলবেন|ডাকল|ডাকলেন|জানাল|জানালেন|জানায়|জিজ্ঞেস\s+করল|জিজ্ঞেস\s+করলেন|জিজ্ঞাসা\s+করল|জিজ্ঞাসা\s+করলেন|জানতে\s+চাইল|জানতে\s+চাইলেন|চাইল|চাইলেন|কহেন|কন|কহিলেন|গেয়ে\s+উঠল|চিৎকার\s+করে\s+উঠল|চিৎকার\s+করে\s+উঠলেন|চেঁচিয়ে\s+উঠল|চেঁচিয়ে\s+উঠলেন|চেঁচিয়ে\s+উঠেছে|গলা\s+শোনা\s+যাচ্ছে|ভাবল|ভাবলেন|বলে\s+(?:চেঁচিয়ে|ডেকে|ফিসফিসিয়ে|কেঁদে|হাসতে|চিৎকার))/;
+
+const ENGLISH_SPEECH_VERB_RE =
+  /\b(?:said|says|say|replied|replies|reply|cried|cries|cry|asked|asks|ask|shouted|shouts|shout|answered|answers|answer)\b/i;
+
+const COLON_SPEECH_LINE_RE =
+  /^(.+?(?:বলল|বললেন|ভাবল|ভাবলেন|ডাকল|ডাকলেন))\s*:\s*(.+)$/;
+
+const BANGLA_CHARACTER_SPEAKERS: CharacterSpeakerSpec[] = [
+  {
+    keys: ["মা-বাবা"],
+    persona: "didimoni",
+    avatar: "👨‍👩‍👧",
+    colorClass: "text-rose-600 bg-rose-50 border-rose-200",
+  },
+  {
+    keys: ["মা", "আম্মু", "আম্মা", "জননী", "মা-চিল"],
+    persona: "didimoni",
+    avatar: "👩‍🍼",
+    colorClass: "text-rose-600 bg-rose-50 border-rose-200",
+  },
+  {
+    keys: ["দাদি", "নানি", "ঠাকুরমা", "বুড়ি মা", "বুড়ি"],
+    persona: "didimoni",
+    avatar: "👵",
+    colorClass: "text-rose-600 bg-rose-50 border-rose-200",
+  },
+  {
+    keys: ["ফুপি", "খালা", "মামি", "রানু চাচি", "চাচি", "আপা"],
+    persona: "didimoni",
+    avatar: "👩",
+    colorClass: "text-rose-600 bg-rose-50 border-rose-200",
+  },
+  {
+    keys: ["পাখি", "পায়রা"],
+    persona: "didimoni",
+    avatar: "🐦",
+    colorClass: "text-teal-600 bg-teal-50 border-teal-200",
+  },
+  {
+    keys: ["শিয়ালনী", "ব্যাঙ্গমি", "ময়ূর"],
+    persona: "didimoni",
+    avatar: "🦊",
+    colorClass: "text-rose-600 bg-rose-50 border-rose-200",
+  },
+  {
+    keys: [
+      "টুটুল",
+      "নিতু",
+      "দীপ",
+      "তুলি",
+      "টুকি",
+      "টুকটুক",
+      "মেয়েটি",
+      "মেয়ে",
+      "খুকি",
+      "খোকন",
+      "খোকা",
+      "খুকু",
+      "অমল",
+      "রেবা",
+      "কঙ্কাবতী",
+      "দুখু",
+      "সুখু",
+      "নাতনি",
+      "তিথি",
+      "মিলি",
+      "তপু",
+      "চিলের বাচ্চারা",
+      "বাচ্চারা",
+      "বাচ্চা",
+      "শিশু",
+    ],
+    persona: "khukumoni",
+    avatar: "🧒",
+    colorClass: "text-amber-700 bg-amber-50 border-amber-200",
+  },
+  {
+    keys: ["খরগোশ", "পিঁপড়া", "ইঁদুর", "বিড়াল", "তোতা", "দোয়েল"],
+    persona: "khukumoni",
+    avatar: "🐇",
+    colorClass: "text-amber-700 bg-amber-50 border-amber-200",
+  },
+  {
+    keys: ["বেলুন"],
+    persona: "kishor",
+    avatar: "🎈",
+    colorClass: "text-sky-600 bg-sky-50 border-sky-200",
+  },
+  {
+    keys: ["ঘুড়ি"],
+    persona: "kishor",
+    avatar: "🪁",
+    colorClass: "text-sky-600 bg-sky-50 border-sky-200",
+  },
+  {
+    keys: [
+      "ছেলেটি",
+      "ছেলে",
+      "বালক",
+      "ভাইয়া",
+      "ভাই",
+      "রতন",
+      "রাজু",
+      "রাশেদ",
+      "একলব্য",
+      "যুবক",
+      "ডালিমকুমার",
+      "রাখাল",
+      "কিশোর",
+      "লোকটি",
+      "কে যেন",
+      "সবাই",
+    ],
+    persona: "kishor",
+    avatar: "👦",
+    colorClass: "text-blue-600 bg-blue-50 border-blue-200",
+  },
+  {
+    keys: ["ঘাসফড়িং", "হরিণ", "ব্যাঙ্গমা", "বানর"],
+    persona: "kishor",
+    avatar: "🦗",
+    colorClass: "text-blue-600 bg-blue-50 border-blue-200",
+  },
+  {
+    keys: [
+      "দাদু",
+      "নানা",
+      "হাজি মুহসিন",
+      "মুহসিন",
+      "বাদশাহ আলমগীর",
+      "বাদশাহ",
+      "গুরু দ্রোণ",
+      "দ্রোণ",
+      "সেরিবান",
+    ],
+    persona: "dadu",
+    avatar: "👴",
+    colorClass: "text-emerald-700 bg-emerald-50 border-emerald-200",
+  },
+  {
+    keys: ["দইওয়ালা", "মোষ", "বাঘ", "সিংহ", "বাতাস"],
+    persona: "dadu",
+    avatar: "🐯",
+    colorClass: "text-emerald-700 bg-emerald-50 border-emerald-200",
+  },
+  {
+    keys: [
+      "বাবা",
+      "আব্বা",
+      "কাকা",
+      "মামা",
+      "চাচা",
+      "হারুন মামা",
+      "হারুন চাচা",
+      "হারুন",
+      "শিক্ষক",
+      "শিক্ষকে",
+      "মাস্টার মশাই",
+      "নোমান স্যার",
+      "হেড স্যার",
+      "স্যার",
+      "সেরিবা",
+      "গণেশ কাকা",
+      "নাদের চাচা",
+      "হামিদ চাচা",
+      "মধু কাকা",
+      "ক্রেতা",
+      "শজারু",
+      "শেয়াল",
+      "শিয়াল",
+    ],
+    persona: "shikkhok",
+    avatar: "👨‍🏫",
+    colorClass: "text-indigo-600 bg-indigo-50 border-indigo-200",
+  },
+];
+
+const ENGLISH_CHARACTER_SPEAKERS: CharacterSpeakerSpec[] = [
+  {
+    keys: ["mother", "mom", "mommy", "old woman", "woman"],
+    persona: "neerja",
+    displayName: "Mother",
+    avatar: "👩",
+    colorClass: "text-rose-600 bg-rose-50 border-rose-200",
+  },
+  {
+    keys: ["tree"],
+    persona: "neerja",
+    displayName: "The Tree",
+    avatar: "🌳",
+    colorClass: "text-emerald-700 bg-emerald-50 border-emerald-200",
+  },
+  {
+    keys: ["ant"],
+    persona: "neerja",
+    displayName: "The Ant",
+    avatar: "🐜",
+    colorClass: "text-amber-700 bg-amber-50 border-amber-200",
+  },
+  {
+    keys: ["frog"],
+    persona: "prabhat",
+    displayName: "The Frog",
+    avatar: "🐸",
+    colorClass: "text-emerald-700 bg-emerald-50 border-emerald-200",
+  },
+  {
+    keys: ["boy", "boys", "man", "grasshopper"],
+    persona: "guy",
+    avatar: "👦",
+    colorClass: "text-blue-600 bg-blue-50 border-blue-200",
+  },
+  {
+    keys: ["girl"],
+    persona: "ana",
+    displayName: "Little Girl",
+    avatar: "👧",
+    colorClass: "text-rose-600 bg-rose-50 border-rose-200",
+  },
+];
+
+const BANGLA_SPEAKER_BY_KEY = new Map<string, CharacterSpeakerSpec>();
+for (const spec of BANGLA_CHARACTER_SPEAKERS) {
+  for (const key of spec.keys) {
+    BANGLA_SPEAKER_BY_KEY.set(key, spec);
+  }
+}
+
 export function normalizeTokenForMatch(raw: string): string {
   return raw
     .replace(/[.,/#!$%^&*;:{}=\-_`~()"'“”‘’।॥?!—–…]/g, "")
@@ -68,6 +319,371 @@ export function normalizeTokenForMatch(raw: string): string {
 
 export function extractLineTokens(line: string): string[] {
   return line.split(/\s+/).filter(Boolean);
+}
+
+/**
+ * Computes karaoke dwell weight for a display token, adding pause allowances
+ * for terminal stops (`।`, `॥`, `?`, `!`, `.`) and mid-phrase pauses (`,`, `;`, `—`).
+ */
+export function computeTokenWeight(displayWord: string): number {
+  const trimmed = displayWord.trim();
+  const charWeight = normalizeTokenForMatch(trimmed).length;
+  const tail = trimmed.replace(/['’”")\]}]+$/g, "");
+  let pauseWeight = 0;
+
+  if (/[।॥?!.]$/.test(tail)) {
+    pauseWeight = 6;
+  } else if (/[,;—–:…]$/.test(tail)) {
+    pauseWeight = 3;
+  }
+
+  return Math.max(2, charWeight + pauseWeight);
+}
+
+function buildRhymeAssetKey(itemId: string, voice: string, lineIndices: number[]): string {
+  const safeId = itemId.replace(/[^a-z0-9_-]/gi, "-");
+  const safeVoice = voice.replace(/[^a-z0-9_-]/gi, "-");
+  return `rhymes/${safeId}-${safeVoice}-l${lineIndices.join("_")}`;
+}
+
+function isWordLetterChar(ch: string): boolean {
+  return Boolean(ch) && /[A-Za-z0-9\u0980-\u09FF]/.test(ch);
+}
+
+/**
+ * Strips surrounding quotation marks while preserving internal contractions/apostrophes
+ * such as "don't", "It's", or "না'ক".
+ */
+function stripOuterQuotes(raw: string): string {
+  let out = "";
+  for (let i = 0; i < raw.length; i++) {
+    const ch = raw[i];
+    if (ch === "“" || ch === "”" || ch === '"') {
+      continue;
+    }
+    if (ch === "'" || ch === "‘" || ch === "’") {
+      const prev = i > 0 ? raw[i - 1] : "";
+      const next = i + 1 < raw.length ? raw[i + 1] : "";
+      if (isWordLetterChar(prev) && isWordLetterChar(next)) {
+        out += ch;
+      }
+      continue;
+    }
+    out += ch;
+  }
+  return out;
+}
+
+/**
+ * Scans balanced single/double quote spans in a single line without breaking on
+ * internal apostrophes like "don't" or "tiger's".
+ */
+function findQuoteSpans(text: string): QuoteSpan[] {
+  const spans: QuoteSpan[] = [];
+  let i = 0;
+
+  while (i < text.length) {
+    const ch = text[i];
+    const prev = i > 0 ? text[i - 1] : "";
+    const next = i + 1 < text.length ? text[i + 1] : "";
+
+    const isDoubleOpen = ch === '"' || ch === "“";
+    const isSingleOpen =
+      (ch === "'" || ch === "‘") &&
+      (!prev || /[\s—–,:(\[]/.test(prev)) &&
+      Boolean(next && !/\s/.test(next));
+
+    if (!isDoubleOpen && !isSingleOpen) {
+      i++;
+      continue;
+    }
+
+    const innerStart = i + 1;
+    let closeIdx = -1;
+
+    for (let j = innerStart; j < text.length; j++) {
+      const c = text[j];
+      if (isDoubleOpen) {
+        if (c === '"' || c === "”") {
+          closeIdx = j;
+          break;
+        }
+      } else if (c === "'" || c === "’") {
+        const cPrev = text[j - 1];
+        const cNext = j + 1 < text.length ? text[j + 1] : "";
+        if (!(isWordLetterChar(cPrev) && isWordLetterChar(cNext)) && !isWordLetterChar(cNext)) {
+          closeIdx = j;
+          break;
+        }
+      }
+    }
+
+    if (closeIdx === -1) {
+      i++;
+      continue;
+    }
+
+    const innerLen = text.slice(innerStart, closeIdx).trim().length;
+    if (innerLen < 4) {
+      i = closeIdx + 1;
+      continue;
+    }
+
+    let endIdx = closeIdx + 1;
+    let hasExternalStop = false;
+    while (endIdx < text.length && /[?!।.]/.test(text[endIdx])) {
+      hasExternalStop = true;
+      endIdx++;
+    }
+
+    spans.push({
+      start: i,
+      end: endIdx,
+      hasExternalStop,
+    });
+    i = endIdx;
+  }
+
+  return spans;
+}
+
+function hasUnclosedQuoteTail(text: string): boolean {
+  const spans = findQuoteSpans(text);
+  const tailStart = spans.length > 0 ? spans[spans.length - 1].end : 0;
+  const remainder = text.slice(tailStart);
+  for (let i = 0; i < remainder.length; i++) {
+    const ch = remainder[i];
+    const prev = i > 0 ? remainder[i - 1] : "";
+    const next = i + 1 < remainder.length ? remainder[i + 1] : "";
+    if (
+      (ch === '"' || ch === "“") ||
+      ((ch === "'" || ch === "‘") &&
+        (!prev || /[\s—–,:(\[]/.test(prev)) &&
+        Boolean(next && !/\s/.test(next)))
+    ) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function cleanClauseTokens(clause: string): string[] {
+  return clause
+    .split(/\s+/)
+    .map((t) =>
+      t
+        .replace(/[.,/#!$%^&*;:{}=_`~()"'“”‘’।॥?!—–…]/g, "")
+        .trim()
+    )
+    .filter(Boolean);
+}
+
+function specToDuetSpeaker(spec: CharacterSpeakerSpec, matchedKey: string): DuetSpeaker {
+  return {
+    persona: spec.persona,
+    name: spec.displayName || matchedKey,
+    avatar: spec.avatar,
+    colorClass: spec.colorClass,
+  };
+}
+
+function matchBanglaCharacterInClause(
+  clause: string,
+  options: { allowGenitive: boolean; excludedKeys?: Set<string> }
+): DuetSpeaker | null {
+  const tokens = cleanClauseTokens(clause);
+  let lastFound: DuetSpeaker | null = null;
+
+  for (let i = 0; i < tokens.length; i++) {
+    const pair = i + 1 < tokens.length ? `${tokens[i]} ${tokens[i + 1]}` : "";
+    const single = tokens[i];
+
+    // Prefer exact two-word phrase match before single-token match
+    if (pair) {
+      const exactPairSpec = BANGLA_SPEAKER_BY_KEY.get(pair);
+      if (exactPairSpec && !options.excludedKeys?.has(pair)) {
+        lastFound = specToDuetSpeaker(exactPairSpec, pair);
+        i++;
+        continue;
+      }
+      if (options.allowGenitive) {
+        for (const [key, spec] of BANGLA_SPEAKER_BY_KEY.entries()) {
+          if (!key.includes(" ") || options.excludedKeys?.has(key)) continue;
+          if (pair === `${key}র` || pair === `${key}ের`) {
+            lastFound = specToDuetSpeaker(spec, key);
+          }
+        }
+      }
+    }
+
+    const exactSpec = BANGLA_SPEAKER_BY_KEY.get(single);
+    if (exactSpec && !options.excludedKeys?.has(single)) {
+      lastFound = specToDuetSpeaker(exactSpec, single);
+      continue;
+    }
+
+    if (options.allowGenitive) {
+      for (const [key, spec] of BANGLA_SPEAKER_BY_KEY.entries()) {
+        if (key.includes(" ") || options.excludedKeys?.has(key)) continue;
+        if (single === `${key}র` || single === `${key}ের`) {
+          lastFound = specToDuetSpeaker(spec, key);
+          break;
+        }
+      }
+    }
+  }
+
+  return lastFound;
+}
+
+function collectBanglaObjectKeys(clause: string): Set<string> {
+  const excluded = new Set<string>();
+  const tokens = cleanClauseTokens(clause);
+  for (const tok of tokens) {
+    if (!tok.endsWith("কে") && !tok.endsWith("দের") && !tok.endsWith("দেরকে")) continue;
+    for (const key of BANGLA_SPEAKER_BY_KEY.keys()) {
+      if (tok === `${key}কে` || tok === `${key}দের` || tok === `${key}দেরকে`) {
+        excluded.add(key);
+      }
+    }
+  }
+  return excluded;
+}
+
+function matchEnglishCharacterInClause(
+  clause: string,
+  effectiveVoice: string
+): DuetSpeaker | null {
+  const lower = clause.toLowerCase();
+  let lastIdx = -1;
+  let bestMatch: { spec: CharacterSpeakerSpec; key: string } | null = null;
+
+  for (const spec of ENGLISH_CHARACTER_SPEAKERS) {
+    for (const key of spec.keys) {
+      const re = new RegExp(`\\b${key.replace(/\s+/g, "\\s+")}\\b`, "gi");
+      let m: RegExpExecArray | null;
+      while ((m = re.exec(lower)) !== null) {
+        if (m.index >= lastIdx) {
+          lastIdx = m.index;
+          bestMatch = { spec, key };
+        }
+      }
+    }
+  }
+
+  if (!bestMatch) return null;
+  let persona = bestMatch.spec.persona;
+  if (persona === effectiveVoice && (persona === "neerja" || persona === "ana")) {
+    persona = effectiveVoice === "neerja" ? "ana" : "neerja";
+  }
+  const displayName =
+    bestMatch.spec.displayName ||
+    bestMatch.key.replace(/\b\w/g, (c) => c.toUpperCase());
+  return {
+    persona,
+    name: displayName,
+    avatar: bestMatch.spec.avatar,
+    colorClass: bestMatch.spec.colorClass,
+  };
+}
+
+/**
+ * Infers the speaking character for a quoted clause using trailing attribution first
+ * (when applicable), then preceding subject+speech-verb clauses while ignoring "-কে" objects.
+ */
+function inferQuotedSpeaker(
+  rawBefore: string,
+  rawAfter: string,
+  hasExternalStop: boolean,
+  language: string,
+  contextSpeaker: DuetSpeaker | null,
+  effectiveVoice: string
+): DuetSpeaker | null {
+  const isEnglish = language === "en-US";
+  const speechVerbRe = isEnglish ? ENGLISH_SPEECH_VERB_RE : BANGLA_SPEECH_VERB_RE;
+
+  // 1. Check trailing attribution immediately after the quote (e.g. "'...' said the tree." or "'...' — মা বলবেন রেগে!")
+  if (!hasExternalStop && rawAfter.trim()) {
+    const afterClauseMatch = rawAfter.match(/^([^।?!.\n"'“”‘’]+)/);
+    const afterClause = afterClauseMatch ? afterClauseMatch[1].trim() : "";
+    const nextCharAfterClause = afterClauseMatch
+      ? rawAfter.slice(afterClauseMatch[0].length).trimStart()[0] || ""
+      : "";
+    const hasFollowingQuoteOnSameComma =
+      Boolean(nextCharAfterClause && /['‘“"]/.test(nextCharAfterClause)) &&
+      afterClause.endsWith(",");
+
+    const isEnglishInverted =
+      isEnglish && /^\s*(?:said|says|replied|asked|cried)\s+/i.test(afterClause);
+
+    if (
+      afterClause &&
+      speechVerbRe.test(afterClause) &&
+      (!hasFollowingQuoteOnSameComma || isEnglishInverted)
+    ) {
+      if (isEnglish) {
+        const engSpeaker = matchEnglishCharacterInClause(afterClause, effectiveVoice);
+        if (engSpeaker) return engSpeaker;
+      } else {
+        const excluded = collectBanglaObjectKeys(afterClause);
+        const bnSpeaker = matchBanglaCharacterInClause(afterClause, {
+          allowGenitive: false,
+          excludedKeys: excluded,
+        });
+        if (bnSpeaker) return bnSpeaker;
+      }
+    }
+  }
+
+  // 2. Check preceding narration clauses (ignoring completed trailing sentences when pending comma/dash exists)
+  const beforeSentences = rawBefore
+    .split(/[।?!]+|(?<!\b(?:Ms|Mr|Dr))\.\s+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  if (beforeSentences.length > 0) {
+    const immediateClause = beforeSentences[beforeSentences.length - 1];
+    if (isEnglish) {
+      for (let k = beforeSentences.length - 1; k >= 0; k--) {
+        const engSpeaker = matchEnglishCharacterInClause(beforeSentences[k], effectiveVoice);
+        if (engSpeaker) return engSpeaker;
+      }
+    } else {
+      const excluded = collectBanglaObjectKeys(immediateClause);
+      // 2a. Nominative character in the immediate speech clause (last match closest to verb wins)
+      const directMatch = matchBanglaCharacterInClause(immediateClause, {
+        allowGenitive: false,
+        excludedKeys: excluded,
+      });
+      if (directMatch) return directMatch;
+
+      // 2b. Check preceding sentences in the same line (nominative first, then non-object genitive like "টুটুলের")
+      for (let k = beforeSentences.length - 2; k >= 0; k--) {
+        const prevNom = matchBanglaCharacterInClause(beforeSentences[k], {
+          allowGenitive: false,
+          excludedKeys: excluded,
+        });
+        if (prevNom) return prevNom;
+      }
+      for (let k = beforeSentences.length - 1; k >= 0; k--) {
+        const prevGen = matchBanglaCharacterInClause(beforeSentences[k], {
+          allowGenitive: true,
+          excludedKeys: excluded,
+        });
+        if (prevGen) return prevGen;
+      }
+    }
+  }
+
+  // 3. Fallback to prior line context speaker when immediate clause uses pronoun ("তিনি", "সে") or ellipsis
+  if (contextSpeaker && speechVerbRe.test(rawBefore)) {
+    const excluded = isEnglish ? new Set<string>() : collectBanglaObjectKeys(rawBefore);
+    if (!excluded.has(contextSpeaker.name)) {
+      return contextSpeaker;
+    }
+  }
+
+  return null;
 }
 
 /**
@@ -105,7 +721,17 @@ export function hasDialogueLines(item: AudioRhymeStory): boolean {
   if (TRUE_DIALOGUE_TITLES.some((t) => item.title.includes(t))) {
     return true;
   }
-  return item.lines.some((line) => SCRIPT_SPEAKER_RE.test(line.trim()));
+  if (item.lines.some((line) => SCRIPT_SPEAKER_RE.test(line.trim()))) {
+    return true;
+  }
+  if (item.category === "English Rhymes") {
+    return false;
+  }
+  const verbRe = item.language === "en-US" ? ENGLISH_SPEECH_VERB_RE : BANGLA_SPEECH_VERB_RE;
+  const attributedLines = item.lines.filter(
+    (line) => findQuoteSpans(line).length > 0 && verbRe.test(line)
+  ).length;
+  return item.category === "শিক্ষণীয় গল্প" ? attributedLines >= 1 : attributedLines >= 2;
 }
 
 export function detectDuetSpeaker(
@@ -139,7 +765,14 @@ export function detectDuetSpeaker(
     if (/^Man\s*:/i.test(cleanLine)) {
       return { persona: "guy", name: "Traveller", avatar: "🧥", colorClass: "text-emerald-700 bg-emerald-50 border-emerald-200" };
     }
-    if (lineIndex % 2 === 1 && TRUE_DIALOGUE_TITLES.some((t) => title.includes(t))) {
+    if (
+      lineIndex % 2 === 1 &&
+      TRUE_DIALOGUE_TITLES.some((t) => title.includes(t)) &&
+      !title.includes("The Giving Tree") &&
+      !title.includes("The boys and the frogs") &&
+      !title.includes("The Ant and the Grasshopper") &&
+      findQuoteSpans(cleanLine).length === 0
+    ) {
       return {
         persona: englishBase === "guy" ? "ana" : "guy",
         name: "Co-Narrator",
@@ -204,7 +837,11 @@ export function detectDuetSpeaker(
 
   // 2. Specific Antiphonal Poems & Fables by title/content
   if (title.includes("রাখাল ছেলে")) {
-    if (cleanLine.includes("রাখাল ছেলে!")) {
+    if (
+      cleanLine.includes("রাখাল ছেলে!") ||
+      cleanLine.includes("কোথায় চলে যাও") ||
+      cleanLine.includes("মেঘের নাও")
+    ) {
       return { persona: "didimoni", name: "কবির আহ্বান", avatar: "🌿", colorClass: "text-rose-600 bg-rose-50 border-rose-200" };
     }
     return { persona: "kishor", name: "রাখাল ছেলে", avatar: "👦", colorClass: "text-blue-600 bg-blue-50 border-blue-200" };
@@ -241,8 +878,18 @@ export function detectDuetSpeaker(
     return { persona: "khukumoni", name: "ছোট্ট ইঁদুর", avatar: "🐭", colorClass: "text-teal-600 bg-teal-50 border-teal-200" };
   }
 
-  // Only alternate voices on items verified as true dialogue pieces; keep solo lyrical poems steady
-  if (TRUE_DIALOGUE_TITLES.some((t) => title.includes(t)) && lineIndex % 2 === 1) {
+  // Only alternate unquoted lines on pure dialogue scripts; quoted stories use clause-level speaker inference
+  if (
+    TRUE_DIALOGUE_TITLES.some((t) => title.includes(t)) &&
+    !title.includes("ময়লার বাকসো") &&
+    !title.includes("ঘাসফড়িং") &&
+    !title.includes("বাঘখেকো") &&
+    !title.includes("ডালিমকুমার") &&
+    !title.includes("The Giving Tree") &&
+    !title.includes("The boys and the frogs") &&
+    !title.includes("The Ant and the Grasshopper") &&
+    lineIndex % 2 === 1
+  ) {
     return {
       persona: basePersona === "khukumoni" ? "didimoni" : "khukumoni",
       name: "সহ-আবৃত্তিকার",
@@ -373,10 +1020,147 @@ function computePhraseProsody(
 }
 
 /**
+ * Splits a long text span (> maxLen) into sentence-packed chunks without cutting mid-sentence.
+ */
+function packSentencesToLimit(raw: string, maxLen: number): string[] {
+  if (raw.length <= maxLen) return [raw];
+  const sentences = raw.match(/[^।?!.]+[।?!.]+['’”"]*|[^।?!.]+$/g) || [raw];
+  const chunks: string[] = [];
+  let current = "";
+
+  for (const s of sentences) {
+    const trimmed = s.trim();
+    if (!trimmed) continue;
+    if (!current) {
+      current = trimmed;
+    } else if (current.length + 1 + trimmed.length <= maxLen) {
+      current = `${current} ${trimmed}`;
+    } else {
+      chunks.push(current);
+      current = trimmed;
+    }
+  }
+  if (current) chunks.push(current);
+  return chunks.length > 0 ? chunks : [raw];
+}
+
+function buildDuetRawPieces(
+  cleanBodyText: string,
+  lang: string,
+  contextSpeaker: DuetSpeaker | null,
+  effectiveVoice: string
+): RawPiece[] {
+  const spans = findQuoteSpans(cleanBodyText);
+  const verbRe = lang === "en-US" ? ENGLISH_SPEECH_VERB_RE : BANGLA_SPEECH_VERB_RE;
+
+  if (spans.length === 0) {
+    // Handle colon-speech narration lines (e.g. "হারুন মামা খুশি হয়ে বললেন : দারুণ কাজ হয়েছে।")
+    const colonMatch = lang === "bn-BD" ? cleanBodyText.match(COLON_SPEECH_LINE_RE) : null;
+    if (colonMatch) {
+      const beforePart = colonMatch[1].trim();
+      const afterPart = colonMatch[2].trim();
+      const inferred = inferQuotedSpeaker(
+        beforePart,
+        "",
+        false,
+        lang,
+        contextSpeaker,
+        effectiveVoice
+      );
+      if (inferred && normalizeTokenForMatch(beforePart) && normalizeTokenForMatch(afterPart)) {
+        const pieces: RawPiece[] = [
+          { raw: beforePart, isQuoted: false, speakerOverride: null },
+        ];
+        // Split trailing third-person narration sentence (e.g. "সেও প্যাকেটটা মাটিতে ফেলল।") back to narrator
+        const afterSentences = afterPart.match(/[^।?!]+[।?!]*|[^।?!]+$/g) || [afterPart];
+        let speechBuf = "";
+        let narrBuf = "";
+        for (const s of afterSentences) {
+          const st = s.trim();
+          if (!st) continue;
+          if (!narrBuf && /^(সে|সেও|তখন|তারপর|ওদিকে|একটু পর)(?=$|\s)/.test(st) && speechBuf) {
+            narrBuf = st;
+          } else if (narrBuf) {
+            narrBuf = `${narrBuf} ${st}`;
+          } else {
+            speechBuf = speechBuf ? `${speechBuf} ${st}` : st;
+          }
+        }
+        if (speechBuf) {
+          pieces.push({ raw: speechBuf, isQuoted: true, speakerOverride: inferred });
+        }
+        if (narrBuf) {
+          pieces.push({ raw: narrBuf, isQuoted: false, speakerOverride: null });
+        }
+        return pieces;
+      }
+    }
+
+    return [{ raw: stripOuterQuotes(cleanBodyText).trim() || cleanBodyText, isQuoted: false, speakerOverride: null }];
+  }
+
+  // Only split quotes in Duet mode when at least one quote represents attributed dialogue
+  const rawPieces: RawPiece[] = [];
+  let cursor = 0;
+  let lineContext = contextSpeaker;
+
+  for (const span of spans) {
+    const rawBefore = cleanBodyText.slice(cursor, span.start);
+    const rawQuoteFull = cleanBodyText.slice(span.start, span.end);
+    const rawAfter = cleanBodyText.slice(span.end);
+
+    const speaker = inferQuotedSpeaker(
+      rawBefore,
+      rawAfter,
+      span.hasExternalStop,
+      lang,
+      lineContext,
+      effectiveVoice
+    );
+
+    const hasDialogueCue =
+      Boolean(speaker) ||
+      verbRe.test(rawBefore) ||
+      (!span.hasExternalStop && verbRe.test(rawAfter.split(/[।?!.]/)[0] || ""));
+
+    if (!hasDialogueCue) {
+      continue;
+    }
+
+    const beforeClean = stripOuterQuotes(rawBefore).trim();
+    if (beforeClean && normalizeTokenForMatch(beforeClean)) {
+      rawPieces.push({ raw: beforeClean, isQuoted: false, speakerOverride: null });
+    }
+
+    const quoteClean = stripOuterQuotes(rawQuoteFull).trim();
+    if (quoteClean && normalizeTokenForMatch(quoteClean)) {
+      rawPieces.push({ raw: quoteClean, isQuoted: true, speakerOverride: speaker });
+      if (speaker) {
+        lineContext = speaker;
+      }
+    }
+
+    cursor = span.end;
+  }
+
+  const tail = stripOuterQuotes(cleanBodyText.slice(cursor)).trim();
+  if (tail && normalizeTokenForMatch(tail)) {
+    rawPieces.push({ raw: tail, isQuoted: false, speakerOverride: null });
+  }
+
+  if (rawPieces.length === 0) {
+    return [{ raw: stripOuterQuotes(cleanBodyText).trim() || cleanBodyText, isQuoted: false, speakerOverride: null }];
+  }
+
+  return rawPieces;
+}
+
+/**
  * Splits a single line into expressive narrator + quoted/sentence sub-segments
  * while tracking exact display token indices for millisecond karaoke alignment.
  */
 function splitLineIntoSubSegments(
+  itemId: string,
   line: string,
   lineIndex: number,
   voice: string,
@@ -385,62 +1169,47 @@ function splitLineIntoSubSegments(
   playbackSpeed: number,
   isFinalLine: boolean,
   duetSpeaker: DuetSpeaker | null,
-  isDuetMode: boolean
+  isDuetMode: boolean,
+  contextSpeaker: DuetSpeaker | null = null,
+  effectiveVoice: string = voice
 ): ExpressiveSegment[] {
   const allTokens = extractLineTokens(line);
   const { prefixLabel, bodyText, bodyStartTokenIndex } = splitScriptPrefix(line);
-
-  // Strip speaker tag only when Duet Mode visually distinguishes speakers, or keep as short intro phrase
   const activeTokens = allTokens.slice(bodyStartTokenIndex);
   const cleanBodyText = bodyText || line.trim();
 
-  // Check for embedded quotes `'...'` or `‘...’` or `“...”` (min 4 chars so apostrophes like "man's" aren't split)
-  const quoteSplitRegex = /(['‘“"][^'’”"\n]{4,}['’”"][?!।.,]?)/g;
-  const rawPieces: Array<{ raw: string; isQuoted: boolean }> = [];
+  let rawPieces: RawPiece[];
 
-  if (!isDuetMode && prefixLabel) {
-    // Narrator mode: announce character gently before their line with a short beat
-    rawPieces.push({ raw: `${prefixLabel}`, isQuoted: false });
+  if (!isDuetMode) {
+    // Solo mode: merge script prefix ("দাদু : ...") cleanly into "দাদু, ..." and avoid mid-quote splits
+    const mergedRaw = prefixLabel ? `${prefixLabel}, ${cleanBodyText}` : cleanBodyText;
+    const soloText = stripOuterQuotes(mergedRaw).trim() || mergedRaw;
+    rawPieces = packSentencesToLimit(soloText, 165).map((chunk) => ({
+      raw: chunk,
+      isQuoted: false,
+      speakerOverride: null,
+    }));
+  } else {
+    rawPieces = buildDuetRawPieces(cleanBodyText, lang, contextSpeaker, effectiveVoice);
   }
 
-  let cursor = 0;
-  let m: RegExpExecArray | null;
-  while ((m = quoteSplitRegex.exec(cleanBodyText)) !== null) {
-    const before = cleanBodyText.slice(cursor, m.index).replace(/['‘“"’”]/g, "").trim();
-    if (before && normalizeTokenForMatch(before)) rawPieces.push({ raw: before, isQuoted: false });
-    const quotedClean = m[0].replace(/['‘“"’”]/g, "").trim();
-    if (quotedClean && normalizeTokenForMatch(quotedClean)) {
-      rawPieces.push({ raw: quotedClean, isQuoted: true });
-    }
-    cursor = m.index + m[0].length;
-  }
-  const tail = cleanBodyText.slice(cursor).replace(/['‘“"’”]/g, "").trim();
-  if (tail && normalizeTokenForMatch(tail)) rawPieces.push({ raw: tail, isQuoted: false });
-
-  if (rawPieces.length === 0) {
-    rawPieces.push({ raw: cleanBodyText.replace(/['‘“"’”]/g, "").trim() || cleanBodyText, isQuoted: false });
-  }
-
-  // Further split very long spans (> 135 chars) at sentence endings (`।`, `?`, `!`, `.`)
-  const finalPieces: Array<{ raw: string; isQuoted: boolean; isIntroLabel?: boolean }> = [];
-  rawPieces.forEach((piece, idx) => {
-    const isIntro = !isDuetMode && Boolean(prefixLabel) && idx === 0 && piece.raw === prefixLabel;
-    if (isIntro || piece.raw.length <= 135) {
-      if (normalizeTokenForMatch(piece.raw) || isIntro) {
-        finalPieces.push({ ...piece, isIntroLabel: isIntro });
+  // Further split very long Duet spans (> 145 chars) at sentence endings (`।`, `?`, `!`, `.`)
+  const finalPieces: RawPiece[] = [];
+  for (const piece of rawPieces) {
+    if (!isDuetMode || piece.raw.length <= 145) {
+      if (normalizeTokenForMatch(piece.raw)) {
+        finalPieces.push(piece);
       }
-      return;
+      continue;
     }
-    const sentences = piece.raw.match(/[^।?!.]+[।?!.]*/g) || [piece.raw];
-    for (const s of sentences) {
-      const trimmedS = s.trim();
-      if (trimmedS && normalizeTokenForMatch(trimmedS)) {
-        finalPieces.push({ raw: trimmedS, isQuoted: piece.isQuoted });
+    for (const chunk of packSentencesToLimit(piece.raw, 145)) {
+      if (normalizeTokenForMatch(chunk)) {
+        finalPieces.push({ ...piece, raw: chunk });
       }
     }
-  });
+  }
 
-  // Map UI word tokens sequentially to pieces (accounting for optional prefix tokens)
+  // Map UI word tokens sequentially to pieces while skipping punctuation-only tokens (e.g. ":" and "—")
   let tokenCursor = isDuetMode && prefixLabel ? bodyStartTokenIndex : 0;
   const totalTokens = allTokens.length;
   const segments: ExpressiveSegment[] = [];
@@ -448,21 +1217,11 @@ function splitLineIntoSubSegments(
   finalPieces.forEach((piece, pIdx) => {
     const isLastPiece = pIdx === finalPieces.length - 1;
     const hasQuoteNext = pIdx + 1 < finalPieces.length && finalPieces[pIdx + 1].isQuoted;
-    const cleanSpeechText = piece.raw.replace(/['‘“"’”]/g, "").trim();
+    const cleanSpeechText = stripOuterQuotes(piece.raw).trim();
     if (!cleanSpeechText) return;
 
     const targets: WordTarget[] = [];
-    if (piece.isIntroLabel) {
-      // Consume label + optional standalone `:` token
-      while (tokenCursor < bodyStartTokenIndex) {
-        const displayWord = allTokens[tokenCursor];
-        const norm = normalizeTokenForMatch(displayWord);
-        if (norm) {
-          targets.push({ lineIndex, wordIndex: tokenCursor, displayWord, normalized: norm });
-        }
-        tokenCursor++;
-      }
-    } else if (isLastPiece) {
+    if (isLastPiece) {
       while (tokenCursor < totalTokens) {
         const displayWord = allTokens[tokenCursor];
         const norm = normalizeTokenForMatch(displayWord);
@@ -472,14 +1231,25 @@ function splitLineIntoSubSegments(
         tokenCursor++;
       }
     } else {
-      const approxCount = Math.max(1, extractLineTokens(piece.raw).length);
-      const endPos = Math.min(totalTokens - 1, tokenCursor + approxCount);
-      while (tokenCursor < endPos && tokenCursor < totalTokens) {
+      const meaningfulCount = Math.max(
+        1,
+        extractLineTokens(piece.raw).filter((t) => normalizeTokenForMatch(t).length > 0).length
+      );
+      let matched = 0;
+      while (matched < meaningfulCount && tokenCursor < totalTokens) {
         const displayWord = allTokens[tokenCursor];
         const norm = normalizeTokenForMatch(displayWord);
         if (norm) {
           targets.push({ lineIndex, wordIndex: tokenCursor, displayWord, normalized: norm });
+          matched++;
         }
+        tokenCursor++;
+      }
+      // Advance past any trailing standalone punctuation token before next piece
+      while (
+        tokenCursor < totalTokens &&
+        normalizeTokenForMatch(allTokens[tokenCursor]).length === 0
+      ) {
         tokenCursor++;
       }
     }
@@ -494,6 +1264,10 @@ function splitLineIntoSubSegments(
       });
     }
 
+    const resolvedDuetSpeaker = isDuetMode ? piece.speakerOverride ?? duetSpeaker : null;
+    const resolvedVoice = resolvedDuetSpeaker ? resolvedDuetSpeaker.persona : voice;
+    const lineIndices = [lineIndex];
+
     const prosody = computePhraseProsody(cleanSpeechText, mood, playbackSpeed, {
       isQuoted: piece.isQuoted,
       hasQuoteFollowing: hasQuoteNext,
@@ -502,20 +1276,90 @@ function splitLineIntoSubSegments(
 
     segments.push({
       text: cleanSpeechText,
-      voice,
+      voice: resolvedVoice,
       lang,
       mood,
-      pitchDeltaHz: piece.isIntroLabel ? -1 : prosody.pitchDeltaHz,
+      pitchDeltaHz: prosody.pitchDeltaHz,
       rateDeltaPct: prosody.rateDeltaPct,
-      volumePct: piece.isIntroLabel ? -4 : prosody.volumePct,
-      pauseAfterMs: piece.isIntroLabel ? 190 : prosody.pauseAfterMs,
+      volumePct: prosody.volumePct,
+      pauseAfterMs: prosody.pauseAfterMs,
       wordTargets: targets,
-      lineIndices: [lineIndex],
-      duetSpeaker,
+      lineIndices,
+      duetSpeaker: resolvedDuetSpeaker,
+      assetKey: buildRhymeAssetKey(itemId, resolvedVoice, lineIndices),
     });
   });
 
   return segments;
+}
+
+function isPoetryCategory(item: AudioRhymeStory): boolean {
+  return item.category === "ছড়া ও কবিতা" || item.category === "English Rhymes";
+}
+
+function isDialogueShiftLine(line: string, lang: string, title: string = ""): boolean {
+  const trimmed = line.trim();
+  const spans = findQuoteSpans(trimmed);
+  const verbRe = lang === "en-US" ? ENGLISH_SPEECH_VERB_RE : BANGLA_SPEECH_VERB_RE;
+  if (spans.length === 0) {
+    if (COLON_SPEECH_LINE_RE.test(trimmed)) return true;
+    return !title.includes("রাখাল ছেলে") && hasUnclosedQuoteTail(trimmed) && verbRe.test(trimmed);
+  }
+  return verbRe.test(trimmed);
+}
+
+function isLineGroupEligible(
+  line: string,
+  item: AudioRhymeStory,
+  isDuetMode: boolean
+): boolean {
+  const trimmed = line.trim();
+  if (!trimmed) return false;
+  if (SCRIPT_SPEAKER_RE.test(trimmed)) return false;
+
+  const isPoetry = isPoetryCategory(item);
+  const maxLineLen = isPoetry ? 85 : 52;
+  if (trimmed.length > maxLineLen) return false;
+
+  if (isDuetMode && isDialogueShiftLine(trimmed, item.language, item.title)) {
+    return false;
+  }
+
+  if (!isPoetry && findQuoteSpans(trimmed).length > 0) {
+    return false;
+  }
+
+  return true;
+}
+
+function canJoinLinePair(
+  currTrimmed: string,
+  nextTrimmed: string,
+  item: AudioRhymeStory,
+  isDuetMode: boolean
+): boolean {
+  if (currTrimmed.endsWith("॥") || currTrimmed.endsWith("।।")) return false;
+
+  const isPoetry = isPoetryCategory(item);
+  if (!isPoetry && /[।॥?!.]$/.test(currTrimmed)) return false;
+
+  // Keep antiphonal poem speaker quote turns separated even in Solo mode
+  if (
+    /[?!।]['’”"]$/.test(currTrimmed) &&
+    /^['‘“"]/.test(nextTrimmed)
+  ) {
+    return false;
+  }
+  if (!isDuetMode && isPoetry) {
+    if (
+      isDialogueShiftLine(currTrimmed, item.language, item.title) ||
+      isDialogueShiftLine(nextTrimmed, item.language, item.title)
+    ) {
+      return false;
+    }
+  }
+
+  return true;
 }
 
 function canGroupNextLine(
@@ -528,22 +1372,20 @@ function canGroupNextLine(
   item: AudioRhymeStory,
   isDuetMode: boolean
 ): boolean {
-  if (nextIdx >= lines.length || currentGroupLen >= 3) return false;
+  const isPoetry = isPoetryCategory(item);
+  const maxLines = isPoetry ? 4 : 3;
+  const maxCombinedChars = isPoetry ? 180 : 115;
+
+  if (nextIdx >= lines.length || currentGroupLen >= maxLines) return false;
 
   const currTrimmed = lines[currentIdx].trim();
   const nextTrimmed = lines[nextIdx].trim();
 
-  // Never cross hard terminal stops, script tags, or embedded quote lines
-  if (/[।॥?!.]$/.test(currTrimmed)) return false;
-  if (SCRIPT_SPEAKER_RE.test(currTrimmed) || SCRIPT_SPEAKER_RE.test(nextTrimmed)) return false;
-  if (/['‘“"][^'’”"\n]{4,}['’”"]/.test(currTrimmed) || /['‘“"][^'’”"\n]{4,}['’”"]/.test(nextTrimmed)) {
-    return false;
-  }
+  if (!isLineGroupEligible(currTrimmed, item, isDuetMode)) return false;
+  if (!isLineGroupEligible(nextTrimmed, item, isDuetMode)) return false;
+  if (!canJoinLinePair(currTrimmed, nextTrimmed, item, isDuetMode)) return false;
+  if (currentChars + nextTrimmed.length > maxCombinedChars) return false;
 
-  // Keep combined couplet compact for snappy synthesis and natural poetic flow
-  if (currTrimmed.length > 52 || currentChars + nextTrimmed.length > 115) return false;
-
-  // Never group across a voice change in Duet mode
   if (isDuetMode) {
     const currVoice = detectDuetSpeaker(lines[currentIdx], currentIdx, baseVoice, item.title, item.language).persona;
     const nextVoice = detectDuetSpeaker(lines[nextIdx], nextIdx, baseVoice, item.title, item.language).persona;
@@ -553,10 +1395,103 @@ function canGroupNextLine(
   return true;
 }
 
+function scanContextSpeakerBeforeLine(
+  item: AudioRhymeStory,
+  targetLineIdx: number,
+  effectiveVoice: string
+): DuetSpeaker | null {
+  let activeSpeaker: DuetSpeaker | null = null;
+  const limit = Math.min(targetLineIdx, item.lines.length);
+
+  for (let idx = 0; idx < limit; idx++) {
+    const line = item.lines[idx].trim();
+    if (!line) continue;
+
+    if (SCRIPT_SPEAKER_RE.test(line)) {
+      activeSpeaker = detectDuetSpeaker(line, idx, effectiveVoice, item.title, item.language);
+      continue;
+    }
+
+    const spans = findQuoteSpans(line);
+    if (spans.length > 0) {
+      let cursor = 0;
+      for (const span of spans) {
+        const inferred = inferQuotedSpeaker(
+          line.slice(cursor, span.start),
+          line.slice(span.end),
+          span.hasExternalStop,
+          item.language,
+          activeSpeaker,
+          effectiveVoice
+        );
+        if (inferred) activeSpeaker = inferred;
+        cursor = span.end;
+      }
+    } else if (item.language === "bn-BD") {
+      const excluded = collectBanglaObjectKeys(line);
+      const lineActor = matchBanglaCharacterInClause(line, {
+        allowGenitive: false,
+        excludedKeys: excluded,
+      });
+      if (lineActor) activeSpeaker = lineActor;
+    }
+  }
+
+  return activeSpeaker;
+}
+
+function resolveLineDuetSpeaker(
+  item: AudioRhymeStory,
+  lineIdx: number,
+  effectiveVoice: string,
+  openQuoteSpeaker: DuetSpeaker | null
+): {
+  duet: DuetSpeaker;
+  nextOpenQuoteSpeaker: DuetSpeaker | null;
+} {
+  const line = item.lines[lineIdx].trim();
+  const baseDuet = detectDuetSpeaker(line, lineIdx, effectiveVoice, item.title, item.language);
+
+  // Preserve title-specific antiphonal roles and explicit script prefixes
+  if (
+    SCRIPT_SPEAKER_RE.test(line) ||
+    baseDuet.persona !== effectiveVoice ||
+    baseDuet.name !== (item.language === "en-US" ? "Storyteller" : "মূল আবৃত্তিকার")
+  ) {
+    const stillOpen = hasUnclosedQuoteTail(line) ? baseDuet : null;
+    return { duet: baseDuet, nextOpenQuoteSpeaker: stillOpen };
+  }
+
+  if (openQuoteSpeaker) {
+    const closesHere = /['’”"][?!।.,—–]*$/.test(line) && !hasUnclosedQuoteTail(line);
+    return {
+      duet: openQuoteSpeaker,
+      nextOpenQuoteSpeaker: closesHere ? null : openQuoteSpeaker,
+    };
+  }
+
+  if (hasUnclosedQuoteTail(line)) {
+    const contextBefore = scanContextSpeakerBeforeLine(item, lineIdx, effectiveVoice);
+    const inferred = inferQuotedSpeaker(
+      line,
+      "",
+      false,
+      item.language,
+      contextBefore,
+      effectiveVoice
+    );
+    if (inferred) {
+      return { duet: baseDuet, nextOpenQuoteSpeaker: inferred };
+    }
+  }
+
+  return { duet: baseDuet, nextOpenQuoteSpeaker: null };
+}
+
 /**
  * Transforms an AudioRhymeStory from a given line index into an expressive sequence
  * of grouped couplets / sub-phrases with dynamic pitch, rate, volume, breathing pauses,
- * and UI word targets for exact WordBoundary karaoke alignment.
+ * line-pinned asset keys, and UI word targets for exact WordBoundary karaoke alignment.
  */
 export function buildExpressiveSequence(
   item: AudioRhymeStory,
@@ -572,29 +1507,45 @@ export function buildExpressiveSequence(
   const { mood, playbackSpeed, effectiveVoice, isDuetMode, isRepeatMode } = options;
   const lines = item.lines;
   const segments: ExpressiveSegment[] = [];
-  let i = Math.max(0, startIndex);
+  const start = Math.max(0, startIndex);
 
+  let contextSpeaker: DuetSpeaker | null = isDuetMode
+    ? scanContextSpeakerBeforeLine(item, start, effectiveVoice)
+    : null;
+  let openQuoteSpeaker: DuetSpeaker | null = null;
+  if (isDuetMode && start > 0) {
+    for (let k = 0; k < start; k++) {
+      if (!lines[k]?.trim()) continue;
+      openQuoteSpeaker = resolveLineDuetSpeaker(item, k, effectiveVoice, openQuoteSpeaker).nextOpenQuoteSpeaker;
+    }
+  }
+
+  let i = start;
   while (i < lines.length) {
-    const duet = isDuetMode
-      ? detectDuetSpeaker(lines[i], i, effectiveVoice, item.title, item.language)
-      : null;
-    const voice = duet ? duet.persona : effectiveVoice;
     const lineTrimmed = lines[i].trim();
-
     if (!lineTrimmed) {
       i++;
       continue;
     }
 
-    // Attempt enjambment couplet grouping in continuous listening mode (not Repeat-after-me mode)
-    const shouldGroup =
-      !isRepeatMode &&
-      !/[।॥?!.]$/.test(lineTrimmed) &&
-      !SCRIPT_SPEAKER_RE.test(lineTrimmed) &&
-      !/['‘“"][^'’”"\n]{4,}['’”"]/.test(lineTrimmed) &&
-      lineTrimmed.length <= 52;
+    const duetResolution = isDuetMode
+      ? resolveLineDuetSpeaker(item, i, effectiveVoice, openQuoteSpeaker)
+      : null;
+    const duet = duetResolution ? duetResolution.duet : null;
+    openQuoteSpeaker = duetResolution ? duetResolution.nextOpenQuoteSpeaker : null;
+    const voice = duet ? duet.persona : effectiveVoice;
 
-    if (shouldGroup) {
+    // Attempt rhythmic stanza/couplet grouping in continuous listening mode
+    const canStart =
+      !isRepeatMode &&
+      isLineGroupEligible(lineTrimmed, item, isDuetMode) &&
+      !(
+        isPoetryCategory(item) &&
+        (lineTrimmed.endsWith("॥") || lineTrimmed.endsWith("।।"))
+      ) &&
+      !(!isPoetryCategory(item) && /[।॥?!.]$/.test(lineTrimmed));
+
+    if (canStart) {
       const groupedIndices = [i];
       let totalChars = lineTrimmed.length;
 
@@ -620,8 +1571,9 @@ export function buildExpressiveSequence(
           .map((idx, pos) => {
             const t = lines[idx].trim();
             const isLastInGroup = pos === groupedIndices.length - 1;
-            if (isLastInGroup) return t;
-            return /[,;—–\-]$/.test(t) ? t : `${t},`;
+            if (isLastInGroup) return stripOuterQuotes(t).trim();
+            const cleanLine = stripOuterQuotes(t).trim();
+            return /[।॥?!.,;—–\-]$/.test(cleanLine) ? cleanLine : `${cleanLine},`;
           })
           .join(" ");
 
@@ -655,6 +1607,7 @@ export function buildExpressiveSequence(
           wordTargets,
           lineIndices: groupedIndices,
           duetSpeaker: duet,
+          assetKey: buildRhymeAssetKey(item.id, voice, groupedIndices),
         });
 
         i = lastIdx + 1;
@@ -662,8 +1615,8 @@ export function buildExpressiveSequence(
       }
     }
 
-    // Single line (or split into expressive quotes/clauses)
     const subSegs = splitLineIntoSubSegments(
+      item.id,
       lines[i],
       i,
       voice,
@@ -672,9 +1625,21 @@ export function buildExpressiveSequence(
       playbackSpeed,
       i === lines.length - 1,
       duet,
-      isDuetMode
+      isDuetMode,
+      contextSpeaker,
+      effectiveVoice
     );
     segments.push(...subSegs);
+
+    if (isDuetMode) {
+      const lastCharSeg = [...subSegs].reverse().find((s) => s.duetSpeaker && s.duetSpeaker.name !== "মূল আবৃত্তিকার" && s.duetSpeaker.name !== "Storyteller");
+      if (lastCharSeg?.duetSpeaker) {
+        contextSpeaker = lastCharSeg.duetSpeaker;
+      } else {
+        contextSpeaker = scanContextSpeakerBeforeLine(item, i + 1, effectiveVoice);
+      }
+    }
+
     i++;
   }
 
@@ -699,12 +1664,24 @@ export function buildSingleLineSegments(
   const line = item.lines[lineIndex];
   if (!line || !line.trim()) return [];
 
-  const duet = isDuetMode
-    ? detectDuetSpeaker(line, lineIndex, effectiveVoice, item.title, item.language)
+  let contextSpeaker: DuetSpeaker | null = null;
+  let openQuoteSpeaker: DuetSpeaker | null = null;
+  if (isDuetMode) {
+    contextSpeaker = scanContextSpeakerBeforeLine(item, lineIndex, effectiveVoice);
+    for (let k = 0; k < lineIndex; k++) {
+      if (!item.lines[k]?.trim()) continue;
+      openQuoteSpeaker = resolveLineDuetSpeaker(item, k, effectiveVoice, openQuoteSpeaker).nextOpenQuoteSpeaker;
+    }
+  }
+
+  const duetResolution = isDuetMode
+    ? resolveLineDuetSpeaker(item, lineIndex, effectiveVoice, openQuoteSpeaker)
     : null;
+  const duet = duetResolution ? duetResolution.duet : null;
   const voice = duet ? duet.persona : effectiveVoice;
 
   return splitLineIntoSubSegments(
+    item.id,
     line,
     lineIndex,
     voice,
@@ -713,6 +1690,8 @@ export function buildSingleLineSegments(
     playbackSpeed,
     lineIndex === item.lines.length - 1,
     duet,
-    isDuetMode
+    isDuetMode,
+    contextSpeaker,
+    effectiveVoice
   );
 }

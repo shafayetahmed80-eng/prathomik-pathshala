@@ -1,0 +1,290 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { loadTsModule } from "./helpers/loadTs.mjs";
+
+const BGM_MOCK = { "./audioBgm": {}, "@/data/rhymesData": {} };
+
+test("Solo mode merges colon speaker prefix and keeps 1:1 token parity without quote fragmentation", () => {
+  const { buildExpressiveSequence } = loadTsModule("src/utils/prosodyAnalyzer.ts", BGM_MOCK);
+  const { RHYMES_STORIES_DATA } = loadTsModule("src/data/rhymesData.ts");
+
+  const moylarBakso = RHYMES_STORIES_DATA.find((r) => r.id === "c3-1");
+  const soloSeq = buildExpressiveSequence(moylarBakso, 0, {
+    mood: "melody",
+    playbackSpeed: 1,
+    effectiveVoice: "didimoni",
+    isDuetMode: false,
+    isRepeatMode: false,
+  });
+
+  // First line ("দাদু : বুঝলে হারুন...") must NOT emit standalone "দাদু" mini segment
+  assert.ok(soloSeq[0].text.startsWith("দাদু, বুঝলে হারুন"));
+  assert.equal(soloSeq[0].wordTargets[0].displayWord, "দাদু");
+  assert.equal(soloSeq[0].wordTargets[0].wordIndex, 0);
+  assert.equal(soloSeq[0].wordTargets[1].displayWord, "বুঝলে");
+  assert.equal(soloSeq[0].wordTargets[1].wordIndex, 2);
+
+  // Line 5 ("একজন ক্রেতা এসে বললেন : আমাকে একটা কলা দিন তো!") stays 1 unsplit segment in Solo mode
+  const line5Segs = soloSeq.filter((s) => s.lineIndices.includes(5));
+  assert.equal(line5Segs.length, 1);
+
+  // Quoted lines in Solo mode stay cohesive without mid-quote splitting
+  const makeKhuji = RHYMES_STORIES_DATA.find((r) => r.id === "pp-st3");
+  const soloMakeKhuji = buildExpressiveSequence(makeKhuji, 0, {
+    mood: "melody",
+    playbackSpeed: 1,
+    effectiveVoice: "didimoni",
+    isDuetMode: false,
+    isRepeatMode: false,
+  });
+  const line1Segs = soloMakeKhuji.filter((s) => s.lineIndices.includes(1));
+  assert.equal(line1Segs.length, 1);
+
+  // Long script-prefix line (>165 chars) keeps exact token alignment after skipping ':'
+  const kupokat = RHYMES_STORIES_DATA.find((r) => r.id === "c5-8");
+  const soloKupokat = buildExpressiveSequence(kupokat, 1, {
+    mood: "drama",
+    playbackSpeed: 1,
+    effectiveVoice: "didimoni",
+    isDuetMode: false,
+    isRepeatMode: false,
+  });
+  const moshLineSegs = soloKupokat.filter((s) => s.lineIndices.includes(1));
+  assert.ok(moshLineSegs[0].text.startsWith("মোষ, "));
+  const moshTokens = kupokat.lines[1].split(" ").filter(Boolean);
+  for (const seg of moshLineSegs) {
+    for (const wt of seg.wordTargets) {
+      assert.equal(moshTokens[wt.wordIndex], wt.displayWord);
+    }
+  }
+});
+
+test("Duet mode switches character voices on single-quoted story dialogue (মাকে খুঁজি, দীপের ভাবনা, নিতুর নীল গাড়ি)", () => {
+  const { buildExpressiveSequence, hasDialogueLines } = loadTsModule(
+    "src/utils/prosodyAnalyzer.ts",
+    BGM_MOCK
+  );
+  const { RHYMES_STORIES_DATA } = loadTsModule("src/data/rhymesData.ts");
+
+  const makeKhuji = RHYMES_STORIES_DATA.find((r) => r.id === "pp-st3");
+  assert.equal(hasDialogueLines(makeKhuji), true);
+
+  const duetSeq = buildExpressiveSequence(makeKhuji, 1, {
+    mood: "melody",
+    playbackSpeed: 1,
+    effectiveVoice: "didimoni",
+    isDuetMode: true,
+    isRepeatMode: false,
+  });
+
+  const voicesUsed = new Set(duetSeq.slice(0, 6).map((s) => s.voice));
+  assert.ok(voicesUsed.has("khukumoni"), "Expected child speaker voice on টুটুল quoted dialogue");
+  assert.ok(voicesUsed.has("didimoni"), "Expected mother/narrator voice on মা dialogue");
+
+  // Subtlety check: "টুটুল মাকে বলল" must assign টুটুল (khukumoni), NOT মা (didimoni) from "মাকে"
+  const tutulQuote1 = duetSeq.find((s) => s.text.includes("মা শোনো"));
+  assert.ok(tutulQuote1, "Expected টুটুল quote segment");
+  assert.equal(tutulQuote1.voice, "khukumoni");
+  assert.equal(tutulQuote1.duetSpeaker?.name, "টুটুল");
+
+  // Line 3 quote 3 ("... শক্ত করে সে তার মাকে ধরল। আর বলল, 'ওকে ঘরে ডাকো'"): টুটুল is speaker, not মাকে
+  const tutulQuote3 = duetSeq.find((s) => s.text.includes("ওকে ঘরে ডাকো"));
+  assert.ok(tutulQuote3, "Expected 'ওকে ঘরে ডাকো' quote segment");
+  assert.equal(tutulQuote3.voice, "khukumoni");
+
+  // Line 5: বাবা -> shikkhok
+  const babaQuote = duetSeq.find((s) => s.text.includes("সিঁড়ির কাছে"));
+  assert.ok(babaQuote);
+  assert.equal(babaQuote.voice, "shikkhok");
+
+  // দীপের ভাবনা (pp-st4): দীপ -> khukumoni, বেলুন/ঘুড়ি/পাখি switch away from khukumoni
+  const diperBhabna = RHYMES_STORIES_DATA.find((r) => r.id === "pp-st4");
+  assert.equal(hasDialogueLines(diperBhabna), true);
+  const dipSeq = buildExpressiveSequence(diperBhabna, 2, {
+    mood: "melody",
+    playbackSpeed: 1,
+    effectiveVoice: "didimoni",
+    isDuetMode: true,
+    isRepeatMode: false,
+  });
+  const dipAsk = dipSeq.find((s) => s.text.includes("বেলুন, তুমি এখানে"));
+  const balloonReply = dipSeq.find((s) => s.text.includes("ছোট্ট এক বন্ধুর সাথে"));
+  assert.equal(dipAsk?.voice, "khukumoni");
+  assert.notEqual(balloonReply?.voice, "khukumoni");
+
+  // নিতুর নীল গাড়ি (pp-st5): নিতু -> khukumoni, মা -> didimoni, বাবা -> shikkhok
+  const niturGari = RHYMES_STORIES_DATA.find((r) => r.id === "pp-st5");
+  assert.equal(hasDialogueLines(niturGari), true);
+  const nituSeq = buildExpressiveSequence(niturGari, 0, {
+    mood: "melody",
+    playbackSpeed: 1,
+    effectiveVoice: "didimoni",
+    isDuetMode: true,
+    isRepeatMode: false,
+  });
+  const nituVoices = new Set(nituSeq.map((s) => s.voice));
+  assert.ok(nituVoices.has("khukumoni"));
+  assert.ok(nituVoices.has("didimoni"));
+  assert.ok(nituVoices.has("shikkhok"));
+
+  // English quoted story (The Giving Tree) handles trailing attribution & preserves "don't"
+  const givingTree = RHYMES_STORIES_DATA.find((r) => r.id === "c5-en-4");
+  assert.equal(hasDialogueLines(givingTree), true);
+  const treeSeq = buildExpressiveSequence(givingTree, 2, {
+    mood: "melody",
+    playbackSpeed: 1,
+    effectiveVoice: "buddy",
+    isDuetMode: true,
+    isRepeatMode: false,
+  });
+  const boyQuote = treeSeq.find((s) => s.text.includes("need very much now"));
+  assert.ok(boyQuote, "Expected full boy quote without splitting at don't");
+  assert.equal(boyQuote.voice, "guy");
+
+  // Non-dialogue poems/songs with emphasized single words must NOT flag as dialogue
+  const adorshoChele = RHYMES_STORIES_DATA.find((r) => r.id === "c3-15");
+  assert.equal(hasDialogueLines(adorshoChele), false);
+  const helloHello = RHYMES_STORIES_DATA.find((r) => r.id === "c3-en-3");
+  assert.equal(hasDialogueLines(helloHello), false);
+
+  // শিক্ষাগুরুর মর্যাদা (c5-11): "শিক্ষকে কন" maps to শিক্ষক (shikkhok), not বাদশাহ
+  const shikkhaGuru = RHYMES_STORIES_DATA.find((r) => r.id === "c5-11");
+  const guruDuet = buildExpressiveSequence(shikkhaGuru, 15, {
+    mood: "drama",
+    playbackSpeed: 1,
+    effectiveVoice: "didimoni",
+    isDuetMode: true,
+    isRepeatMode: false,
+  });
+  const teacherReply = guruDuet.find((s) => s.text.includes("জাহাঁপনা"));
+  assert.equal(teacherReply?.voice, "shikkhok");
+
+  // ময়লার বাকসো (c3-1) Duet mode: colon-attributed lines use character voices and keep narration split cleanly
+  const moylarBakso = RHYMES_STORIES_DATA.find((r) => r.id === "c3-1");
+  const moylarDuet = buildExpressiveSequence(moylarBakso, 15, {
+    mood: "melody",
+    playbackSpeed: 1,
+    effectiveVoice: "didimoni",
+    isDuetMode: true,
+    isRepeatMode: false,
+  });
+  const girlAsk = moylarDuet.find((s) => s.text.includes("আমাকে একটা কলা দিন, হারুন চাচা"));
+  const girlNarrTail = moylarDuet.find((s) => s.text.includes("সে ভুল করে"));
+  assert.equal(girlAsk?.voice, "khukumoni");
+  assert.equal(girlNarrTail?.voice, "didimoni");
+});
+
+test("Rhymes group into cohesive stanzas without excessive tiny clips and weight punctuation pauses", () => {
+  const { buildExpressiveSequence, computeTokenWeight } = loadTsModule(
+    "src/utils/prosodyAnalyzer.ts",
+    BGM_MOCK
+  );
+  const { RHYMES_STORIES_DATA } = loadTsModule("src/data/rhymesData.ts");
+
+  const ataGache = RHYMES_STORIES_DATA.find((r) => r.id === "c1-1");
+  const seq = buildExpressiveSequence(ataGache, 0, {
+    mood: "melody",
+    playbackSpeed: 1,
+    effectiveVoice: "didimoni",
+    isDuetMode: false,
+    isRepeatMode: false,
+  });
+  assert.equal(seq.length, 1);
+  assert.ok(!seq[0].text.includes("।,"), "Must connect ।-ending lines with space, not comma");
+  assert.equal(seq[0].assetKey, "rhymes/c1-1-didimoni-l0_1_2_3");
+
+  // 8-line poem groups cleanly into 2 4-line stanzas
+  const train = RHYMES_STORIES_DATA.find((r) => r.id === "c1-4");
+  const trainSeq = buildExpressiveSequence(train, 0, {
+    mood: "melody",
+    playbackSpeed: 1,
+    effectiveVoice: "didimoni",
+    isDuetMode: false,
+    isRepeatMode: false,
+  });
+  assert.equal(trainSeq.length, 2);
+
+  // Anthem respects ॥ boundaries
+  const anthem = RHYMES_STORIES_DATA.find((r) => r.id === "pp-anthem");
+  const anthemSeq = buildExpressiveSequence(anthem, 0, {
+    mood: "melody",
+    playbackSpeed: 1,
+    effectiveVoice: "didimoni",
+    isDuetMode: false,
+    isRepeatMode: false,
+  });
+  assert.deepEqual(anthemSeq[0].lineIndices, [0, 1]);
+
+  // Antiphonal Duet ("রাখাল ছেলে") keeps Poet & Shepherd Boy separate
+  const rakhal = RHYMES_STORIES_DATA.find((r) => r.id === "c5-5");
+  const rakhalDuet = buildExpressiveSequence(rakhal, 0, {
+    mood: "melody",
+    playbackSpeed: 1,
+    effectiveVoice: "didimoni",
+    isDuetMode: true,
+    isRepeatMode: false,
+  });
+  assert.equal(rakhalDuet[0].voice, "didimoni");
+  assert.ok(rakhalDuet[0].lineIndices.every((idx) => idx <= 1));
+  const boySeg = rakhalDuet.find((s) => s.lineIndices.includes(2));
+  assert.equal(boySeg?.voice, "kishor");
+
+  // Line-pinned assetKey is deterministic regardless of startIndex and in buildSingleLineSegments
+  const { buildSingleLineSegments } = loadTsModule("src/utils/prosodyAnalyzer.ts", BGM_MOCK);
+  const trainFromLine4 = buildExpressiveSequence(train, 4, {
+    mood: "melody",
+    playbackSpeed: 1,
+    effectiveVoice: "didimoni",
+    isDuetMode: false,
+    isRepeatMode: false,
+  });
+  assert.equal(trainFromLine4[0].assetKey, trainSeq[1].assetKey);
+
+  const singleRepeat = buildSingleLineSegments(
+    RHYMES_STORIES_DATA.find((r) => r.id === "pp-st3"),
+    1,
+    { mood: "melody", playbackSpeed: 1, effectiveVoice: "didimoni", isDuetMode: true }
+  );
+  assert.ok(singleRepeat.some((s) => s.voice === "khukumoni" && s.assetKey === "rhymes/pp-st3-khukumoni-l1"));
+
+  // Punctuation weights
+  assert.ok(computeTokenWeight("বাংলাদেশ।") > computeTokenWeight("বাংলাদেশ"));
+  assert.ok(computeTokenWeight("তাই,") > computeTokenWeight("তাই"));
+  assert.ok(computeTokenWeight("হায়—") > computeTokenWeight("হায়"));
+  assert.ok(computeTokenWeight("ক") >= 2);
+});
+
+test("All 131 curriculum items maintain 1:1 UI token parity, safe assetKeys, and zero SSML tags", () => {
+  const { buildExpressiveSequence } = loadTsModule("src/utils/prosodyAnalyzer.ts", BGM_MOCK);
+  const { RHYMES_STORIES_DATA } = loadTsModule("src/data/rhymesData.ts");
+
+  for (const item of RHYMES_STORIES_DATA) {
+    const baseVoice = item.language === "en-US" ? "buddy" : "didimoni";
+    for (const isDuetMode of [false, true]) {
+      const seq = buildExpressiveSequence(item, 0, {
+        mood: "melody",
+        playbackSpeed: 1,
+        effectiveVoice: baseVoice,
+        isDuetMode,
+        isRepeatMode: false,
+      });
+
+      assert.ok(seq.length >= 1, `Expected >= 1 segment for ${item.id}`);
+      for (const seg of seq) {
+        assert.ok(seg.text.trim().length > 0, `Empty segment text in ${item.id}`);
+        assert.ok(!/<break|<emphasis|<prosody/i.test(seg.text), `SSML forbidden in ${item.id}`);
+        assert.match(seg.assetKey || "", /^[a-z0-9/_-]+$/i, `Invalid assetKey in ${item.id}`);
+        assert.ok(seg.wordTargets.length >= 1, `Missing wordTargets in ${item.id}`);
+
+        for (const wt of seg.wordTargets) {
+          const uiTokens = item.lines[wt.lineIndex].split(" ").filter(Boolean);
+          assert.equal(
+            uiTokens[wt.wordIndex],
+            wt.displayWord,
+            `Token parity mismatch in ${item.id} (duet=${isDuetMode}) line ${wt.lineIndex}`
+          );
+        }
+      }
+    }
+  }
+});
