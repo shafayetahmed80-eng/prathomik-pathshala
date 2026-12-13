@@ -23,7 +23,8 @@ import {
   ChevronRight,
   Sliders,
   ExternalLink,
-  Video
+  Video,
+  Loader2
 } from "lucide-react";
 import confetti from "canvas-confetti";
 import { RHYMES_STORIES_DATA, AudioRhymeStory } from "@/data/rhymesData";
@@ -31,7 +32,9 @@ import {
   safeSpeak,
   stopSpeech,
   preloadExpressiveSegment,
+  peekDecodedExpressiveBundle,
   playExpressiveSegment,
+  cancelLookaheadSpeech,
   pauseSpeech,
   resumeSpeech,
   unlockMobileAudio,
@@ -199,6 +202,7 @@ export default function AudioRhymesCorner() {
 
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [isPaused, setIsPaused] = useState<boolean>(false);
+  const [isBuffering, setIsBuffering] = useState<boolean>(false);
   const [currentLineIndex, setCurrentLineIndex] = useState<number>(-1);
   const [currentWordIndex, setCurrentWordIndex] = useState<number>(-1);
 
@@ -273,6 +277,7 @@ export default function AudioRhymesCorner() {
   const activeQueuePosRef = useRef<number>(0);
   const settingsDirtyRef = useRef<boolean>(false);
   const pausedBetweenNextLineRef = useRef<number | null>(null);
+  const lookaheadScheduledPosRef = useRef<number | null>(null);
   const youtubeIframeRef = useRef<HTMLIFrameElement | null>(null);
 
   const pauseYouTubePlayer = () => {
@@ -311,6 +316,7 @@ export default function AudioRhymesCorner() {
     activeQueuePosRef.current = 0;
     settingsDirtyRef.current = false;
     pausedBetweenNextLineRef.current = null;
+    lookaheadScheduledPosRef.current = null;
     stopSpeech();
     bgmEngine.stopBgm();
     if (speechTimerRef.current) {
@@ -339,6 +345,7 @@ export default function AudioRhymesCorner() {
     }
     setIsPlaying(false);
     setIsPaused(false);
+    setIsBuffering(false);
     setIsRecognizing(false);
     setCurrentLineIndex(-1);
     setCurrentWordIndex(-1);
@@ -756,7 +763,7 @@ export default function AudioRhymesCorner() {
     }
   };
 
-  const playQueueSegment = (qPos: number, token: number) => {
+  const playQueueSegment = (qPos: number, token: number, scheduleAtCtxTime?: number) => {
     if (typeof window === "undefined" || playbackTokenRef.current !== token) return;
 
     const queue = activeQueueRef.current;
@@ -768,97 +775,171 @@ export default function AudioRhymesCorner() {
     }
 
     const seg = queue[qPos];
-    activeQueuePosRef.current = qPos;
-    pausedBetweenNextLineRef.current = null;
+    const isLookahead = scheduleAtCtxTime !== undefined;
+    const hasPreDecoded = Boolean(peekDecodedExpressiveBundle(seg)?.audioBuffer);
 
-    setIsCompletedPoem(false);
-    setCurrentDuetSpeaker(seg.duetSpeaker);
-    setCurrentLineIndex(seg.lineIndices[0]);
-    setCurrentWordIndex(seg.wordTargets[0]?.wordIndex ?? -1);
+    if (!isLookahead) {
+      activeQueuePosRef.current = qPos;
+      pausedBetweenNextLineRef.current = null;
+      lookaheadScheduledPosRef.current = null;
+      setIsCompletedPoem(false);
+      if (!hasPreDecoded) {
+        setIsBuffering(true);
+      }
+
+      if (isBgmEnabledRef.current) {
+        bgmEngine.setMood(selectedMoodRef.current);
+        bgmEngine.startBgm();
+        bgmEngine.duckBgm(hasPreDecoded ? "speaking" : "idle");
+      }
+
+      if (isRepeatModeRef.current) {
+        setRepeatPhase("speaking_system");
+      }
+    }
 
     // Pre-decode next 2 phrases in the background for zero-gap recitation transitions
     if (queue[qPos + 1]) preloadExpressiveSegment(queue[qPos + 1]);
     if (queue[qPos + 2]) preloadExpressiveSegment(queue[qPos + 2]);
 
-    if (isBgmEnabledRef.current) {
-      bgmEngine.setMood(selectedMoodRef.current);
-      bgmEngine.startBgm();
-      bgmEngine.duckBgm("speaking");
-    }
-
-    if (isRepeatModeRef.current) {
-      setRepeatPhase("speaking_system");
-    }
-
-    playExpressiveSegment(seg, {
-      onProviderResolved: (provider) => {
-        if (playbackTokenRef.current === token) {
-          setActiveProviderBadge(provider);
-        }
-      },
-      onWordHighlight: (lineIdx, wordIdx) => {
-        if (playbackTokenRef.current !== token) return;
-        setCurrentLineIndex(lineIdx);
-        setCurrentWordIndex(wordIdx);
-      },
-      onEnd: () => {
-        if (playbackTokenRef.current !== token) return;
-
-        const isLastSubSegInRepeatLine =
-          isRepeatModeRef.current &&
-          (qPos + 1 >= queue.length ||
-            queue[qPos + 1].lineIndices[0] !== seg.lineIndices[0]);
-
-        if (isRepeatModeRef.current) {
-          if (isLastSubSegInRepeatLine) {
-            if (isBgmEnabledRef.current) {
-              bgmEngine.duckBgm("idle");
-            }
-            setRepeatPhase("waiting_user");
-            startListeningUser(seg.lineIndices[0]);
-          } else {
-            speechTimerRef.current = setTimeout(() => {
-              playQueueSegment(qPos + 1, token);
-            }, Math.min(350, seg.pauseAfterMs));
+    playExpressiveSegment(
+      seg,
+      {
+        onProviderResolved: (provider) => {
+          if (playbackTokenRef.current === token) {
+            setActiveProviderBadge(provider);
           }
-          return;
-        }
-
-        const lastCompletedLine = seg.lineIndices[seg.lineIndices.length - 1];
-        const nextLine = lastCompletedLine + 1;
-
-        if (qPos + 1 >= queue.length && !settingsDirtyRef.current) {
-          finishRecitation();
-          return;
-        }
-
-        if (settingsDirtyRef.current && nextLine >= item.lines.length) {
-          finishRecitation();
-          return;
-        }
-
-        // Smooth non-pumping BGM ducking: keep gentle bed on short breaths, bloom on stanza breaks
-        if (isBgmEnabledRef.current) {
-          bgmEngine.duckBgm(seg.pauseAfterMs >= 750 ? "idle" : "pause");
-        }
-
-        pausedBetweenNextLineRef.current = nextLine;
-        speechTimerRef.current = setTimeout(() => {
+        },
+        onStart: () => {
           if (playbackTokenRef.current !== token) return;
+          activeQueuePosRef.current = qPos;
           pausedBetweenNextLineRef.current = null;
-          if (settingsDirtyRef.current) {
-            startRecitationFromLine(nextLine);
+          setIsBuffering(false);
+          setIsCompletedPoem(false);
+          setCurrentDuetSpeaker(seg.duetSpeaker);
+          setCurrentLineIndex(seg.lineIndices[0]);
+          if (seg.wordTargets[0]) {
+            setCurrentWordIndex(seg.wordTargets[0].wordIndex);
           } else {
-            playQueueSegment(qPos + 1, token);
+            setCurrentWordIndex(-1);
           }
-        }, seg.pauseAfterMs);
+          if (isRepeatModeRef.current) {
+            setRepeatPhase("speaking_system");
+          }
+          if (isBgmEnabledRef.current) {
+            bgmEngine.setMood(selectedMoodRef.current);
+            bgmEngine.startBgm();
+            bgmEngine.duckBgm("speaking");
+          }
+        },
+        onWordHighlight: (lineIdx, wordIdx) => {
+          if (playbackTokenRef.current !== token) return;
+          setIsBuffering(false);
+          setCurrentLineIndex(lineIdx);
+          setCurrentWordIndex(wordIdx);
+        },
+        onPreEndSchedule: (endCtxTime) => {
+          if (
+            playbackTokenRef.current !== token ||
+            isRepeatModeRef.current ||
+            settingsDirtyRef.current ||
+            isPausedRef.current
+          ) {
+            return;
+          }
+          const nextPos = qPos + 1;
+          if (nextPos >= queue.length) return;
+          const nextSeg = queue[nextPos];
+          const nextBundle = peekDecodedExpressiveBundle(nextSeg);
+          if (nextBundle?.audioBuffer) {
+            lookaheadScheduledPosRef.current = nextPos;
+            playQueueSegment(nextPos, token, endCtxTime + seg.pauseAfterMs / 1000);
+          }
+        },
+        onEnd: () => {
+          if (playbackTokenRef.current !== token) return;
+
+          const isLastSubSegInRepeatLine =
+            isRepeatModeRef.current &&
+            (qPos + 1 >= queue.length ||
+              queue[qPos + 1].lineIndices[0] !== seg.lineIndices[0]);
+
+          if (isRepeatModeRef.current) {
+            if (lookaheadScheduledPosRef.current !== null) {
+              cancelLookaheadSpeech();
+              lookaheadScheduledPosRef.current = null;
+            }
+            if (isLastSubSegInRepeatLine) {
+              if (isBgmEnabledRef.current) {
+                bgmEngine.duckBgm("idle");
+              }
+              setRepeatPhase("waiting_user");
+              startListeningUser(seg.lineIndices[0]);
+            } else {
+              speechTimerRef.current = setTimeout(() => {
+                playQueueSegment(qPos + 1, token);
+              }, Math.min(350, seg.pauseAfterMs));
+            }
+            return;
+          }
+
+          const lastCompletedLine = seg.lineIndices[seg.lineIndices.length - 1];
+          const nextLine = lastCompletedLine + 1;
+
+          if (qPos + 1 >= queue.length && !settingsDirtyRef.current) {
+            finishRecitation();
+            return;
+          }
+
+          if (settingsDirtyRef.current && nextLine >= item.lines.length) {
+            finishRecitation();
+            return;
+          }
+
+          // Smooth non-pumping BGM ducking: keep gentle bed on short breaths, bloom on stanza breaks
+          if (isBgmEnabledRef.current) {
+            bgmEngine.duckBgm(seg.pauseAfterMs >= 750 ? "idle" : "pause");
+          }
+
+          if (settingsDirtyRef.current) {
+            if (lookaheadScheduledPosRef.current !== null) {
+              cancelLookaheadSpeech();
+              lookaheadScheduledPosRef.current = null;
+            }
+            pausedBetweenNextLineRef.current = nextLine;
+            speechTimerRef.current = setTimeout(() => {
+              if (playbackTokenRef.current !== token) return;
+              pausedBetweenNextLineRef.current = null;
+              startRecitationFromLine(nextLine);
+            }, seg.pauseAfterMs);
+            return;
+          }
+
+          if (lookaheadScheduledPosRef.current === qPos + 1) {
+            lookaheadScheduledPosRef.current = null;
+            return;
+          }
+
+          pausedBetweenNextLineRef.current = nextLine;
+          speechTimerRef.current = setTimeout(() => {
+            if (playbackTokenRef.current !== token) return;
+            pausedBetweenNextLineRef.current = null;
+            if (settingsDirtyRef.current) {
+              startRecitationFromLine(nextLine);
+            } else {
+              playQueueSegment(qPos + 1, token);
+            }
+          }, seg.pauseAfterMs);
+        },
+        onError: () => {
+          if (playbackTokenRef.current === token) {
+            setIsBuffering(false);
+            stopAudio();
+          }
+        },
       },
-      onError: () => {
-        if (playbackTokenRef.current === token) {
-          stopAudio();
-        }
-      },
-    });
+      scheduleAtCtxTime !== undefined ? { scheduleAtCtxTime } : undefined
+    );
   };
 
   const startRecitationFromLine = (startLineIdx: number) => {
@@ -891,17 +972,22 @@ export default function AudioRhymesCorner() {
     activeQueuePosRef.current = 0;
     settingsDirtyRef.current = false;
     pausedBetweenNextLineRef.current = null;
+    lookaheadScheduledPosRef.current = null;
     playQueueSegment(0, token);
   };
 
   const handlePlay = () => {
     if (isPlaying) {
-      // Pause cleanly at current millisecond position
+      // Pause cleanly at current millisecond position (or cancel pending cold fetch while buffering)
       if (speechTimerRef.current) {
         clearTimeout(speechTimerRef.current);
         speechTimerRef.current = null;
       }
-      pauseSpeech();
+      lookaheadScheduledPosRef.current = null;
+      setIsBuffering(false);
+      if (!pauseSpeech()) {
+        stopSpeech({ preserveBgm: true });
+      }
       bgmEngine.duckBgm("idle");
       setIsPlaying(false);
       setIsPaused(true);
@@ -1777,40 +1863,60 @@ export default function AudioRhymesCorner() {
         )}
 
         {/* Playback Controls Bar (Soft-Solid 2.0 Student Play / Pause / Stop) */}
-        <div className="flex items-center justify-center gap-3 pt-2 relative z-10">
-          <IconButton
-            icon={<RotateCcw className="w-5 h-5" />}
-            ariaLabel="প্রথম থেকে শুরু করুন"
-            variant="secondary"
-            size="lg"
-            onClick={handleRestart}
-          />
-
-          <Button
-            variant={isPlaying ? "play-marigold" : "play-green"}
-            leftIcon={
-              isPlaying ? (
-                <Pause className="w-5 h-5 fill-current" />
-              ) : (
-                <Play className="w-5 h-5 fill-current" />
-              )
-            }
-            onClick={handlePlay}
-            className="px-7"
-          >
-            {playButtonLabel}
-          </Button>
-
-          {(isPlaying || isPaused) && (
-            <IconButton
-              icon={<Square className="w-4 h-4 fill-current" />}
-              ariaLabel="আবৃত্তি থামান"
-              variant="danger-tonal"
-              size="lg"
-              onClick={stopAudio}
-              title="সম্পূর্ণ থামাও"
-            />
+        <div className="space-y-2 pt-2 relative z-10">
+          {isBuffering && isPlaying && (
+            <div
+              role="status"
+              aria-live="polite"
+              className="flex items-center justify-center gap-2 text-xs font-semibold text-[#00563F]"
+            >
+              <span className="relative flex h-2 w-2" aria-hidden="true">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#006A4E] opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#006A4E]" />
+              </span>
+              <span>অডিও প্রস্তুত হচ্ছে...</span>
+            </div>
           )}
+
+          <div className="flex items-center justify-center gap-3">
+            <IconButton
+              icon={<RotateCcw className="w-5 h-5" />}
+              ariaLabel="প্রথম থেকে শুরু করুন"
+              variant="secondary"
+              size="lg"
+              onClick={handleRestart}
+            />
+
+            <Button
+              variant={isPlaying ? "play-marigold" : "play-green"}
+              aria-busy={isBuffering || undefined}
+              data-buffering={isBuffering ? "true" : undefined}
+              leftIcon={
+                isBuffering ? (
+                  <Loader2 className="w-5 h-5 animate-spin" />
+                ) : isPlaying ? (
+                  <Pause className="w-5 h-5 fill-current" />
+                ) : (
+                  <Play className="w-5 h-5 fill-current" />
+                )
+              }
+              onClick={handlePlay}
+              className="px-7"
+            >
+              {playButtonLabel}
+            </Button>
+
+            {(isPlaying || isPaused) && (
+              <IconButton
+                icon={<Square className="w-4 h-4 fill-current" />}
+                ariaLabel="আবৃত্তি থামান"
+                variant="danger-tonal"
+                size="lg"
+                onClick={stopAudio}
+                title="সম্পূর্ণ থামাও"
+              />
+            )}
+          </div>
         </div>
 
         {/* 🎙️ Feature 4: My Recitation Audio Recorder Deck */}

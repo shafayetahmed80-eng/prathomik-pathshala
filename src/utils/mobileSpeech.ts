@@ -7,7 +7,9 @@
 
 import { bgmEngine } from "./audioBgm";
 import { studioAcoustics } from "./studioAcoustics";
+import { computeTrimmedSampleBounds } from "./audioTrim";
 import {
+  computeTokenWeight,
   normalizeTokenForMatch,
   type ExpressiveSegment,
   type WordTarget,
@@ -70,8 +72,10 @@ export interface ExpressivePlaybackCallbacks {
   onStart?: (durationMs?: number) => void;
   onProviderResolved?: (provider: string, fallbackReason?: string) => void;
   onWordHighlight?: (lineIndex: number, wordIndex: number) => void;
+  onPreEndSchedule?: (endCtxTime: number) => void;
   onEnd?: () => void;
   onError?: () => void;
+  scheduleAtCtxTime?: number;
 }
 
 interface ActiveBufferPlayback {
@@ -80,9 +84,9 @@ interface ActiveBufferPlayback {
   gain: GainNode;
   cancel: () => void;
   getElapsedMs: () => number;
-  segment: ExpressiveSegment;
-  bundle: DecodedExpressiveBundle;
-  callbacks: ExpressivePlaybackCallbacks;
+  segment?: ExpressiveSegment;
+  bundle?: DecodedExpressiveBundle;
+  callbacks?: ExpressivePlaybackCallbacks;
 }
 
 interface PausedPlaybackSnapshot {
@@ -97,6 +101,7 @@ let activeRequestId = 0;
 let watchdogTimer: NodeJS.Timeout | null = null;
 let rafSyncId: number | null = null;
 let activeBufferPlayback: ActiveBufferPlayback | null = null;
+let scheduledNextPlayback: ActiveBufferPlayback | null = null;
 let pausedSnapshot: PausedPlaybackSnapshot | null = null;
 
 // Single reusable audio element so HTMLAudio fallbacks inherit mobile user-gesture activation
@@ -105,15 +110,24 @@ let audioUnlocked = false;
 const SILENT_WAV_DATA_URI =
   "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
 
+interface ResolvedAudioEntry {
+  src: string;
+  blob?: Blob;
+  provider: string;
+}
+
 // Single-fetch de-duplication & decoded bundle LRU caches
 const preloadedSrcMap = new Map<string, string>();
-const inFlightSrcFetches = new Map<string, Promise<string>>();
+const cachedBlobMap = new Map<string, Blob>();
+const cachedProviderMap = new Map<string, string>();
+const decodedSafeAudioMap = new Map<string, AudioBuffer>();
+const inFlightSrcFetches = new Map<string, Promise<ResolvedAudioEntry>>();
 const decodedBundleMap = new Map<string, DecodedExpressiveBundle>();
 const inFlightBundleFetches = new Map<string, Promise<DecodedExpressiveBundle>>();
 
-// Bumped to v4 so any legacy Google-fallback poisoned cache entries are ignored cleanly
-const AUDIO_CACHE_NAME = "pp-rhymes-audio-v4";
-const BUNDLE_CACHE_NAME = "pp-rhymes-bundle-v4";
+// Bumped to v5 so updated server phrasing bypasses stale v4 caches cleanly
+const AUDIO_CACHE_NAME = "pp-rhymes-audio-v5";
+const BUNDLE_CACHE_NAME = "pp-rhymes-bundle-v5";
 
 let runtimeTierConfig: TtsProviderConfig | null = null;
 let lastResolvedProvider = "edge";
@@ -146,6 +160,9 @@ export function setTtsProviderConfig(config: TtsProviderConfig) {
   runtimeTierConfig = config;
   decodedBundleMap.clear();
   preloadedSrcMap.clear();
+  cachedBlobMap.clear();
+  cachedProviderMap.clear();
+  decodedSafeAudioMap.clear();
 
   if (typeof window === "undefined") return;
   try {
@@ -226,7 +243,7 @@ export function unlockMobileAudio(options?: { primeSilent?: boolean }) {
   }
 }
 
-function storePreloadedSrc(url: string, blobSrc: string) {
+function storePreloadedSrc(url: string, blobSrc: string, blob?: Blob, provider = "edge") {
   if (preloadedSrcMap.size >= 24) {
     const oldestKey = preloadedSrcMap.keys().next().value;
     if (oldestKey) {
@@ -237,9 +254,78 @@ function storePreloadedSrc(url: string, blobSrc: string) {
         } catch {}
       }
       preloadedSrcMap.delete(oldestKey);
+      cachedBlobMap.delete(oldestKey);
+      cachedProviderMap.delete(oldestKey);
+      decodedSafeAudioMap.delete(oldestKey);
     }
   }
   preloadedSrcMap.set(url, blobSrc);
+  if (blob) cachedBlobMap.set(url, blob);
+  cachedProviderMap.set(url, provider);
+}
+
+function storeDecodedSafeAudio(url: string, buffer: AudioBuffer) {
+  if (decodedSafeAudioMap.size >= 24) {
+    const oldestKey = decodedSafeAudioMap.keys().next().value;
+    if (oldestKey) decodedSafeAudioMap.delete(oldestKey);
+  }
+  decodedSafeAudioMap.set(url, buffer);
+}
+
+function trimAudioBufferWithMeta(
+  ctx: AudioContext,
+  audioBuffer: AudioBuffer
+): { buffer: AudioBuffer; trimmedStartMs: number } {
+  const sampleRate = audioBuffer.sampleRate;
+  const length = audioBuffer.length;
+  const channels = audioBuffer.numberOfChannels;
+  if (!ctx || !sampleRate || length <= 0 || channels <= 0) {
+    return { buffer: audioBuffer, trimmedStartMs: 0 };
+  }
+
+  let scanSamples: Float32Array;
+  if (channels === 1) {
+    scanSamples = audioBuffer.getChannelData(0);
+  } else {
+    scanSamples = new Float32Array(length);
+    for (let ch = 0; ch < channels; ch++) {
+      const chData = audioBuffer.getChannelData(ch);
+      for (let i = 0; i < length; i++) {
+        const abs = Math.abs(chData[i]);
+        if (abs > scanSamples[i]) scanSamples[i] = abs;
+      }
+    }
+  }
+
+  const { startSample, endSample } = computeTrimmedSampleBounds(scanSamples, sampleRate);
+  const keptSamples = endSample - startSample;
+  const removedTailMs = ((length - endSample) / sampleRate) * 1000;
+  const keptMs = (keptSamples / sampleRate) * 1000;
+
+  if (removedTailMs <= 120 || keptMs < 80 || keptSamples >= length) {
+    return { buffer: audioBuffer, trimmedStartMs: 0 };
+  }
+
+  try {
+    const trimmed = ctx.createBuffer(channels, keptSamples, sampleRate);
+    for (let ch = 0; ch < channels; ch++) {
+      trimmed.getChannelData(ch).set(audioBuffer.getChannelData(ch).subarray(startSample, endSample));
+    }
+    return {
+      buffer: trimmed,
+      trimmedStartMs: Math.round((startSample / sampleRate) * 1000),
+    };
+  } catch {
+    return { buffer: audioBuffer, trimmedStartMs: 0 };
+  }
+}
+
+/**
+ * Trims >120ms trailing dead silence from decoded audio buffers while preserving
+ * >=80ms of playable speech across mono and multi-channel buffers.
+ */
+export function trimAudioBuffer(ctx: AudioContext, audioBuffer: AudioBuffer): AudioBuffer {
+  return trimAudioBufferWithMeta(ctx, audioBuffer).buffer;
 }
 
 function storeDecodedBundle(url: string, bundle: DecodedExpressiveBundle) {
@@ -259,35 +345,42 @@ function storeDecodedBundle(url: string, bundle: DecodedExpressiveBundle) {
 }
 
 /**
- * Fetches audio ONCE via CacheStorage/fetch and returns a local ObjectURL,
- * eliminating duplicate fetch + HTMLAudio media requests.
+ * Fetches audio ONCE via CacheStorage/fetch and returns a local ObjectURL + Blob,
+ * eliminating duplicate fetch + HTMLAudio media requests and never aborting in-flight cacheable fetches.
  */
-async function resolveAudioSource(audioUrl: string): Promise<string> {
+async function resolveAudioPayload(audioUrl: string): Promise<ResolvedAudioEntry> {
   const memHit = preloadedSrcMap.get(audioUrl);
-  if (memHit) return memHit;
+  if (memHit) {
+    return {
+      src: memHit,
+      blob: cachedBlobMap.get(audioUrl),
+      provider: cachedProviderMap.get(audioUrl) || "edge",
+    };
+  }
 
   const existingInFlight = inFlightSrcFetches.get(audioUrl);
   if (existingInFlight) return existingInFlight;
 
-  const task = (async () => {
+  const task = (async (): Promise<ResolvedAudioEntry> => {
     try {
       const hasCaches = typeof window !== "undefined" && "caches" in window;
       const cache = hasCaches ? await caches.open(AUDIO_CACHE_NAME).catch(() => null) : null;
 
       if (cache) {
         const cached = await cache.match(audioUrl);
-        if (cached && cached.ok && cached.headers.get("X-TTS-Provider") !== "google-fallback") {
+        const cachedProvider = cached?.headers.get("X-TTS-Provider") || "edge";
+        if (cached && cached.ok && cachedProvider !== "google-fallback") {
           const blob = await cached.blob();
           if (blob.size > 0) {
             const objUrl = URL.createObjectURL(blob);
-            storePreloadedSrc(audioUrl, objUrl);
-            return objUrl;
+            storePreloadedSrc(audioUrl, objUrl, blob, cachedProvider);
+            return { src: objUrl, blob, provider: cachedProvider };
           }
         }
       }
 
       const res = await fetch(audioUrl, { headers: buildTtsRequestHeaders() });
-      if (!res.ok) return audioUrl;
+      if (!res.ok) return { src: audioUrl, provider: "error" };
 
       const provider = res.headers.get("X-TTS-Provider") || "edge";
       lastResolvedProvider = provider;
@@ -299,13 +392,13 @@ async function resolveAudioSource(audioUrl: string): Promise<string> {
       if (blob.size > 0) {
         const objUrl = URL.createObjectURL(blob);
         if (provider !== "google-fallback") {
-          storePreloadedSrc(audioUrl, objUrl);
+          storePreloadedSrc(audioUrl, objUrl, blob, provider);
         }
-        return objUrl;
+        return { src: objUrl, blob, provider };
       }
-      return audioUrl;
+      return { src: audioUrl, provider };
     } catch {
-      return audioUrl;
+      return { src: audioUrl, provider: "error" };
     } finally {
       inFlightSrcFetches.delete(audioUrl);
     }
@@ -313,6 +406,11 @@ async function resolveAudioSource(audioUrl: string): Promise<string> {
 
   inFlightSrcFetches.set(audioUrl, task);
   return task;
+}
+
+async function resolveAudioSource(audioUrl: string): Promise<string> {
+  const entry = await resolveAudioPayload(audioUrl);
+  return entry.src;
 }
 
 function getServerRatePercent(speed?: number): number {
@@ -324,6 +422,18 @@ function getServerRatePercent(speed?: number): number {
   if (speed >= 1.2) return 16;
   if (speed >= 1.02) return 6;
   return 0;
+}
+
+/**
+ * Returns 1.0 whenever server-side rate adjustment is already active so desktop
+ * browsers never apply a second granular speed-warp on top of Neural TTS output.
+ */
+export function computeClientPlaybackRate(rawRate?: number, serverPct?: number): number {
+  const resolvedServerPct = serverPct ?? getServerRatePercent(rawRate);
+  if (resolvedServerPct !== 0) return 1.0;
+  if (rawRate === undefined || !Number.isFinite(rawRate) || rawRate <= 0) return 1.0;
+  if (Math.abs(rawRate - 1.0) < 0.001) return 1.0;
+  return Math.max(0.75, Math.min(1.25, rawRate));
 }
 
 export function getTtsAudioUrl(text: string, options?: SafeSpeakOptions): string {
@@ -346,13 +456,16 @@ export function getTtsAudioUrl(text: string, options?: SafeSpeakOptions): string
     options?.volumePct !== undefined
       ? `&volume=${encodeURIComponent(`${options.volumePct >= 0 ? "+" : ""}${Math.round(options.volumePct)}%`)}`
       : "";
+  const assetKeyQuery = options?.assetKey?.trim()
+    ? `&assetKey=${encodeURIComponent(options.assetKey.trim())}`
+    : "";
   const cfg = getTtsProviderConfig();
   const tierTag =
     cfg.tierMode !== "auto" ? `&tier=${encodeURIComponent(cfg.tierMode)}` : "";
 
   return `/api/tts?text=${encodeURIComponent(text.trim())}&lang=${encodeURIComponent(
     targetLang
-  )}${voiceQuery}${rateQuery}${pitchQuery}${volumeQuery}${tierTag}`;
+  )}${voiceQuery}${rateQuery}${pitchQuery}${volumeQuery}${assetKeyQuery}${tierTag}`;
 }
 
 export function getExpressiveBundleUrl(segment: ExpressiveSegment): string {
@@ -362,9 +475,18 @@ export function getExpressiveBundleUrl(segment: ExpressiveSegment): string {
     pitchDeltaHz: segment.pitchDeltaHz,
     rateDeltaPct: segment.rateDeltaPct,
     volumePct: segment.volumePct,
+    assetKey: segment.assetKey,
   });
   const moodTag = segment.mood ? `&mood=${encodeURIComponent(segment.mood)}` : "";
   return `${base}${moodTag}&format=bundle`;
+}
+
+export function peekDecodedExpressiveBundle(
+  segment: ExpressiveSegment
+): DecodedExpressiveBundle | null {
+  if (typeof window === "undefined" || !segment?.text?.trim()) return null;
+  const url = getExpressiveBundleUrl(segment);
+  return decodedBundleMap.get(url) ?? null;
 }
 
 function base64ToUint8Array(base64: string): Uint8Array {
@@ -391,10 +513,12 @@ async function fetchExpressiveBundle(segment: ExpressiveSegment): Promise<Decode
       const cache = hasCaches ? await caches.open(BUNDLE_CACHE_NAME).catch(() => null) : null;
 
       let res: Response | null = null;
+      let fromCache = false;
       if (cache) {
         const cached = await cache.match(url);
         if (cached && cached.ok && cached.headers.get("X-TTS-Provider") !== "google-fallback") {
           res = cached;
+          fromCache = true;
         }
       }
 
@@ -403,13 +527,12 @@ async function fetchExpressiveBundle(segment: ExpressiveSegment): Promise<Decode
         if (!res.ok) {
           throw new Error(`TTS bundle HTTP ${res.status}`);
         }
-        if (cache && res.headers.get("X-TTS-Provider") !== "google-fallback") {
-          cache.put(url, res.clone()).catch(() => {});
-        }
       }
 
       const headerProvider = res.headers.get("X-TTS-Provider");
       const fallbackReason = res.headers.get("X-TTS-Fallback-Reason") || undefined;
+      const cacheClone =
+        !fromCache && cache && headerProvider !== "google-fallback" ? res.clone() : null;
 
       const data = (await res.json()) as {
         audioBase64: string;
@@ -419,6 +542,13 @@ async function fetchExpressiveBundle(segment: ExpressiveSegment): Promise<Decode
         provider?: string;
       };
 
+      const resolvedProvider = headerProvider || data.provider || "edge";
+      lastResolvedProvider = resolvedProvider;
+
+      if (cache && cacheClone && resolvedProvider !== "google-fallback") {
+        cache.put(url, cacheClone).catch(() => {});
+      }
+
       const bytes = base64ToUint8Array(data.audioBase64);
       const blob = new Blob([bytes.buffer as ArrayBuffer], {
         type: data.contentType || "audio/mpeg",
@@ -426,12 +556,16 @@ async function fetchExpressiveBundle(segment: ExpressiveSegment): Promise<Decode
       const blobUrl = URL.createObjectURL(blob);
 
       let audioBuffer: AudioBuffer | null = null;
+      let trimmedStartMs = 0;
       const ctx = studioAcoustics.getContext();
       if (ctx) {
         try {
           const decodedInput = new Uint8Array(bytes.byteLength);
           decodedInput.set(bytes);
-          audioBuffer = await ctx.decodeAudioData(decodedInput.buffer);
+          const rawAudioBuffer = await ctx.decodeAudioData(decodedInput.buffer);
+          const trimmedMeta = trimAudioBufferWithMeta(ctx, rawAudioBuffer);
+          audioBuffer = trimmedMeta.buffer;
+          trimmedStartMs = trimmedMeta.trimmedStartMs;
         } catch {
           audioBuffer = null;
         }
@@ -441,13 +575,19 @@ async function fetchExpressiveBundle(segment: ExpressiveSegment): Promise<Decode
         ? Math.round(audioBuffer.duration * 1000)
         : data.durationMs || 1500;
 
-      const resolvedProvider = headerProvider || data.provider || "edge";
-      lastResolvedProvider = resolvedProvider;
+      const rawWords = Array.isArray(data.words) ? data.words : [];
+      const words =
+        trimmedStartMs > 0 && rawWords.length > 0
+          ? rawWords.map((w) => ({
+              ...w,
+              offsetMs: Math.max(0, w.offsetMs - trimmedStartMs),
+            }))
+          : rawWords;
 
       const bundle: DecodedExpressiveBundle = {
         audioBuffer,
         blobUrl,
-        words: Array.isArray(data.words) ? data.words : [],
+        words,
         durationMs: realDurationMs,
         provider: resolvedProvider,
         fallbackReason,
@@ -491,6 +631,13 @@ export function isSpeechPaused(): boolean {
   return pausedSnapshot !== null;
 }
 
+export function cancelLookaheadSpeech() {
+  if (scheduledNextPlayback) {
+    scheduledNextPlayback.cancel();
+    scheduledNextPlayback = null;
+  }
+}
+
 export function stopSpeech(options?: { preserveBgm?: boolean; preservePaused?: boolean }) {
   activeRequestId++;
   stopRafWordTracker();
@@ -507,6 +654,11 @@ export function stopSpeech(options?: { preserveBgm?: boolean; preservePaused?: b
   if (activeBufferPlayback) {
     activeBufferPlayback.cancel();
     activeBufferPlayback = null;
+  }
+
+  if (scheduledNextPlayback) {
+    scheduledNextPlayback.cancel();
+    scheduledNextPlayback = null;
   }
 
   if (!options?.preserveBgm) {
@@ -535,22 +687,22 @@ export function stopSpeech(options?: { preserveBgm?: boolean; preservePaused?: b
   }
 }
 
-interface ScheduledWordEvent {
+export interface ScheduledWordEvent {
   offsetMs: number;
   lineIndex: number;
   wordIndex: number;
 }
 
-function alignWordTimingsToTargets(
+export function alignWordTimingsToTargets(
   words: ServerWordTiming[],
   targets: WordTarget[],
   totalDurationMs: number
 ): ScheduledWordEvent[] {
   if (targets.length === 0) return [];
 
-  // Exact or fallback distribution based on REAL decoded audio duration
+  // Exact or fallback distribution based on REAL decoded audio duration & punctuation pause weights
   if (words.length === 0) {
-    const weights = targets.map((t) => Math.max(2, t.normalized.length));
+    const weights = targets.map((t) => Math.max(2, computeTokenWeight(t.displayWord)));
     const sum = weights.reduce((a, b) => a + b, 0) || 1;
     let cursorMs = 0;
     return targets.map((target, idx) => {
@@ -646,7 +798,8 @@ function startBufferSegmentPlayback(
   bundle: DecodedExpressiveBundle,
   offsetMs: number,
   currentReqId: number,
-  callbacks: ExpressivePlaybackCallbacks
+  callbacks: ExpressivePlaybackCallbacks,
+  options?: { scheduleAtCtxTime?: number }
 ): boolean {
   const ctx = studioAcoustics.getContext();
   const audioBuffer = bundle.audioBuffer;
@@ -666,24 +819,51 @@ function startBufferSegmentPlayback(
   const offsetSec = Math.max(0, Math.min(audioBuffer.duration - 0.02, offsetMs / 1000));
   const remainingSec = Math.max(0.02, audioBuffer.duration - offsetSec);
   const now = ctx.currentTime;
+  const requestedStart = options?.scheduleAtCtxTime ?? callbacks.scheduleAtCtxTime;
+  const startTimeCtx =
+    requestedStart !== undefined && Number.isFinite(requestedStart) && requestedStart > now
+      ? requestedStart
+      : now;
+  const isFutureSchedule = startTimeCtx > now + 0.002;
+  const startCtxTime = startTimeCtx - offsetSec;
+  const endCtxTime = startTimeCtx + remainingSec;
 
   // 10ms silky fade-in & fade-out prevents digital clicks between stitched segments
-  gainNode.gain.setValueAtTime(0.001, now);
-  gainNode.gain.linearRampToValueAtTime(1.0, now + Math.min(0.012, remainingSec * 0.4));
+  gainNode.gain.setValueAtTime(0.001, startTimeCtx);
+  gainNode.gain.linearRampToValueAtTime(1.0, startTimeCtx + Math.min(0.012, remainingSec * 0.4));
   if (remainingSec > 0.03) {
-    gainNode.gain.setValueAtTime(1.0, now + remainingSec - 0.014);
-    gainNode.gain.linearRampToValueAtTime(0.001, now + remainingSec);
+    gainNode.gain.setValueAtTime(1.0, startTimeCtx + remainingSec - 0.014);
+    gainNode.gain.linearRampToValueAtTime(0.001, startTimeCtx + remainingSec);
   }
 
   const totalDurationMs = Math.round(audioBuffer.duration * 1000);
   const wordEvents = alignWordTimingsToTargets(bundle.words, segment.wordTargets, totalDurationMs);
 
   let cancelledOrPaused = false;
-  const startCtxTime = now - offsetSec;
+  let started = false;
+  let preEndFired = false;
+  let localRafId: number | null = null;
+  let startTimer: ReturnType<typeof setTimeout> | null = null;
+  let preEndTimer: ReturnType<typeof setTimeout> | null = null;
+
+  const clearLocalTimers = () => {
+    if (localRafId !== null && typeof cancelAnimationFrame !== "undefined") {
+      cancelAnimationFrame(localRafId);
+      localRafId = null;
+    }
+    if (startTimer) {
+      clearTimeout(startTimer);
+      startTimer = null;
+    }
+    if (preEndTimer) {
+      clearTimeout(preEndTimer);
+      preEndTimer = null;
+    }
+  };
 
   const cancel = () => {
     cancelledOrPaused = true;
-    stopRafWordTracker();
+    clearLocalTimers();
     try {
       source.onended = null;
       source.stop();
@@ -692,7 +872,7 @@ function startBufferSegmentPlayback(
     } catch {}
   };
 
-  activeBufferPlayback = {
+  const playback: ActiveBufferPlayback = {
     reqId: currentReqId,
     source,
     gain: gainNode,
@@ -713,6 +893,12 @@ function startBufferSegmentPlayback(
   const tickWordSync = () => {
     if (cancelledOrPaused || activeRequestId !== currentReqId) return;
     const elapsedMs = (ctx.currentTime - startCtxTime) * 1000;
+    if (elapsedMs < 0) {
+      if (typeof requestAnimationFrame !== "undefined") {
+        localRafId = requestAnimationFrame(tickWordSync);
+      }
+      return;
+    }
 
     while (eventIdx + 1 < wordEvents.length && wordEvents[eventIdx + 1].offsetMs <= elapsedMs + 45) {
       eventIdx++;
@@ -727,13 +913,57 @@ function startBufferSegmentPlayback(
       }
     }
 
-    rafSyncId = requestAnimationFrame(tickWordSync);
+    if (typeof requestAnimationFrame !== "undefined") {
+      localRafId = requestAnimationFrame(tickWordSync);
+    }
+  };
+
+  const beginStartedPhase = () => {
+    if (started || cancelledOrPaused || activeRequestId !== currentReqId) return;
+    started = true;
+    if (scheduledNextPlayback === playback) {
+      scheduledNextPlayback = null;
+    }
+    activeBufferPlayback = playback;
+    pausedSnapshot = null;
+
+    callbacks.onProviderResolved?.(bundle.provider, bundle.fallbackReason);
+    callbacks.onStart?.(totalDurationMs);
+
+    const firstEvt = wordEvents[eventIdx];
+    if (firstEvt) {
+      lastEmittedKey = `${firstEvt.lineIndex}:${firstEvt.wordIndex}`;
+      callbacks.onWordHighlight?.(firstEvt.lineIndex, firstEvt.wordIndex);
+    }
+
+    if (callbacks.onPreEndSchedule) {
+      const remainingMsNow = Math.max(0, (endCtxTime - ctx.currentTime) * 1000);
+      const leadMs = Math.min(250, Math.max(30, remainingMsNow * 0.4));
+      const delayMs = Math.max(0, Math.round(remainingMsNow - leadMs));
+      preEndTimer = setTimeout(() => {
+        if (cancelledOrPaused || activeRequestId !== currentReqId || preEndFired) return;
+        preEndFired = true;
+        callbacks.onPreEndSchedule?.(endCtxTime);
+      }, delayMs);
+    }
+
+    if (typeof requestAnimationFrame !== "undefined") {
+      localRafId = requestAnimationFrame(tickWordSync);
+    }
   };
 
   source.onended = () => {
     if (cancelledOrPaused || activeRequestId !== currentReqId) return;
-    stopRafWordTracker();
-    activeBufferPlayback = null;
+    if (!started) {
+      beginStartedPhase();
+    }
+    clearLocalTimers();
+    if (activeBufferPlayback === playback) {
+      activeBufferPlayback = null;
+    }
+    if (scheduledNextPlayback === playback) {
+      scheduledNextPlayback = null;
+    }
     try {
       source.disconnect();
       gainNode.disconnect();
@@ -741,18 +971,33 @@ function startBufferSegmentPlayback(
     callbacks.onEnd?.();
   };
 
-  pausedSnapshot = null;
-  callbacks.onStart?.(totalDurationMs);
+  if (isFutureSchedule) {
+    scheduledNextPlayback = playback;
+    source.start(startTimeCtx, offsetSec);
 
-  // Immediately highlight starting word at start/resume
-  const firstEvt = wordEvents[eventIdx];
-  if (firstEvt) {
-    lastEmittedKey = `${firstEvt.lineIndex}:${firstEvt.wordIndex}`;
-    callbacks.onWordHighlight?.(firstEvt.lineIndex, firstEvt.wordIndex);
+    const waitUntilStart = () => {
+      if (cancelledOrPaused || activeRequestId !== currentReqId || started) return;
+      const remainingMs = (startTimeCtx - ctx.currentTime) * 1000;
+      if (remainingMs <= 0) {
+        beginStartedPhase();
+        return;
+      }
+      if (remainingMs <= 32 && typeof requestAnimationFrame !== "undefined") {
+        localRafId = requestAnimationFrame(waitUntilStart);
+      } else {
+        const wakeDelay =
+          typeof requestAnimationFrame !== "undefined"
+            ? Math.max(4, Math.round(remainingMs - 16))
+            : Math.max(4, Math.ceil(remainingMs));
+        startTimer = setTimeout(waitUntilStart, wakeDelay);
+      }
+    };
+    waitUntilStart();
+  } else {
+    beginStartedPhase();
+    source.start(startTimeCtx, offsetSec);
   }
 
-  source.start(now, offsetSec);
-  rafSyncId = requestAnimationFrame(tickWordSync);
   return true;
 }
 
@@ -762,100 +1007,146 @@ function startBufferSegmentPlayback(
  */
 export function playExpressiveSegment(
   segment: ExpressiveSegment,
-  callbacks: ExpressivePlaybackCallbacks
+  callbacks: ExpressivePlaybackCallbacks,
+  options?: { scheduleAtCtxTime?: number }
 ) {
   if (typeof window === "undefined" || !segment.text.trim()) return;
 
-  stopSpeech({ preserveBgm: true });
-  const currentReqId = activeRequestId;
+  const targetStartCtxTime = options?.scheduleAtCtxTime ?? callbacks.scheduleAtCtxTime;
+  const ctx = studioAcoustics.getContext();
+  const isLookaheadFuture =
+    targetStartCtxTime !== undefined &&
+    Number.isFinite(targetStartCtxTime) &&
+    ctx !== null &&
+    targetStartCtxTime > ctx.currentTime;
 
-  fetchExpressiveBundle(segment)
-    .then((bundle) => {
-      if (activeRequestId !== currentReqId) return;
-      callbacks.onProviderResolved?.(bundle.provider, bundle.fallbackReason);
+  const playBundle = (
+    bundle: DecodedExpressiveBundle,
+    currentReqId: number,
+    scheduleCtxTime?: number
+  ) => {
+    if (activeRequestId !== currentReqId) return;
 
-      const startedWebAudio = startBufferSegmentPlayback(
-        segment,
-        bundle,
-        0,
-        currentReqId,
-        callbacks
-      );
-      if (startedWebAudio) return;
+    const startedWebAudio = startBufferSegmentPlayback(
+      segment,
+      bundle,
+      0,
+      currentReqId,
+      callbacks,
+      scheduleCtxTime !== undefined ? { scheduleAtCtxTime: scheduleCtxTime } : undefined
+    );
+    if (startedWebAudio) return;
 
-      // Clean HTMLAudio fallback path using the same exact WordBoundary timings!
-      const audio = getSharedAudio();
-      if (!audio) {
-        fallbackBrowserSynthesis(segment.text, segment.lang, 0.9, currentReqId, callbacks);
-        return;
+    callbacks.onProviderResolved?.(bundle.provider, bundle.fallbackReason);
+
+    // Clean HTMLAudio fallback path using the same exact WordBoundary timings!
+    const audio = getSharedAudio();
+    if (!audio) {
+      fallbackBrowserSynthesis(segment.text, segment.lang, 0.9, currentReqId, callbacks);
+      return;
+    }
+
+    const wordEvents = alignWordTimingsToTargets(
+      bundle.words,
+      segment.wordTargets,
+      bundle.durationMs
+    );
+    let eventIdx = 0;
+    let lastKey = "";
+
+    const syncHtmlAudio = () => {
+      if (activeRequestId !== currentReqId || !activeAudio || activeAudio.paused) return;
+      const elapsedMs = activeAudio.currentTime * 1000;
+      while (eventIdx + 1 < wordEvents.length && wordEvents[eventIdx + 1].offsetMs <= elapsedMs + 45) {
+        eventIdx++;
       }
-
-      const wordEvents = alignWordTimingsToTargets(
-        bundle.words,
-        segment.wordTargets,
-        bundle.durationMs
-      );
-      let eventIdx = 0;
-      let lastKey = "";
-
-      const syncHtmlAudio = () => {
-        if (activeRequestId !== currentReqId || !activeAudio || activeAudio.paused) return;
-        const elapsedMs = activeAudio.currentTime * 1000;
-        while (eventIdx + 1 < wordEvents.length && wordEvents[eventIdx + 1].offsetMs <= elapsedMs + 45) {
-          eventIdx++;
+      const evt = wordEvents[eventIdx];
+      if (evt) {
+        const key = `${evt.lineIndex}:${evt.wordIndex}`;
+        if (key !== lastKey) {
+          lastKey = key;
+          callbacks.onWordHighlight?.(evt.lineIndex, evt.wordIndex);
         }
-        const evt = wordEvents[eventIdx];
-        if (evt) {
-          const key = `${evt.lineIndex}:${evt.wordIndex}`;
-          if (key !== lastKey) {
-            lastKey = key;
-            callbacks.onWordHighlight?.(evt.lineIndex, evt.wordIndex);
-          }
-        }
-        rafSyncId = requestAnimationFrame(syncHtmlAudio);
-      };
+      }
+      rafSyncId = requestAnimationFrame(syncHtmlAudio);
+    };
 
-      audio.onplaying = null;
-      audio.onended = null;
-      audio.onerror = null;
-      audio.src = bundle.blobUrl;
-      audio.playbackRate = 1.0;
-      activeAudio = audio;
+    audio.onplaying = null;
+    audio.onended = null;
+    audio.onerror = null;
+    audio.src = bundle.blobUrl;
+    audio.playbackRate = 1.0;
+    activeAudio = audio;
 
-      try {
-        studioAcoustics.attachAudio(audio);
-      } catch {}
+    try {
+      studioAcoustics.attachAudio(audio);
+    } catch {}
 
-      audio.onplaying = () => {
-        if (activeRequestId !== currentReqId) return;
-        audioUnlocked = true;
-        callbacks.onStart?.(bundle.durationMs);
-        if (wordEvents[0]) {
-          lastKey = `${wordEvents[0].lineIndex}:${wordEvents[0].wordIndex}`;
-          callbacks.onWordHighlight?.(wordEvents[0].lineIndex, wordEvents[0].wordIndex);
-        }
-        rafSyncId = requestAnimationFrame(syncHtmlAudio);
-      };
+    audio.onplaying = () => {
+      if (activeRequestId !== currentReqId) return;
+      audioUnlocked = true;
+      callbacks.onStart?.(bundle.durationMs);
+      if (wordEvents[0]) {
+        lastKey = `${wordEvents[0].lineIndex}:${wordEvents[0].wordIndex}`;
+        callbacks.onWordHighlight?.(wordEvents[0].lineIndex, wordEvents[0].wordIndex);
+      }
+      rafSyncId = requestAnimationFrame(syncHtmlAudio);
+    };
 
-      audio.onended = () => {
-        if (activeRequestId !== currentReqId) return;
-        stopRafWordTracker();
-        activeAudio = null;
-        callbacks.onEnd?.();
-      };
+    audio.onended = () => {
+      if (activeRequestId !== currentReqId) return;
+      stopRafWordTracker();
+      activeAudio = null;
+      callbacks.onEnd?.();
+    };
 
-      audio.onerror = () => {
-        if (activeRequestId !== currentReqId) return;
-        stopRafWordTracker();
-        activeAudio = null;
+    audio.onerror = () => {
+      if (activeRequestId !== currentReqId) return;
+      stopRafWordTracker();
+      activeAudio = null;
+      fallbackBrowserSynthesis(segment.text, segment.lang, 0.9, currentReqId, callbacks);
+    };
+
+    audio.play().catch((err) => {
+      if (err?.name !== "AbortError" && activeRequestId === currentReqId) {
         fallbackBrowserSynthesis(segment.text, segment.lang, 0.9, currentReqId, callbacks);
-      };
+      }
+    });
+  };
 
-      audio.play().catch((err) => {
-        if (err?.name !== "AbortError" && activeRequestId === currentReqId) {
+  if (isLookaheadFuture) {
+    const preDecoded = peekDecodedExpressiveBundle(segment);
+    if (preDecoded?.audioBuffer) {
+      cancelLookaheadSpeech();
+      playBundle(preDecoded, activeRequestId, targetStartCtxTime);
+      return;
+    }
+    const currentReqId = activeRequestId;
+    fetchExpressiveBundle(segment)
+      .then((bundle) => {
+        if (activeRequestId !== currentReqId) return;
+        cancelLookaheadSpeech();
+        playBundle(bundle, currentReqId, targetStartCtxTime);
+      })
+      .catch(() => {
+        if (activeRequestId === currentReqId && !activeBufferPlayback) {
           fallbackBrowserSynthesis(segment.text, segment.lang, 0.9, currentReqId, callbacks);
         }
       });
+    return;
+  }
+
+  stopSpeech({ preserveBgm: true });
+  const currentReqId = activeRequestId;
+  const cachedBundle = peekDecodedExpressiveBundle(segment);
+  if (cachedBundle) {
+    playBundle(cachedBundle, currentReqId);
+    return;
+  }
+
+  fetchExpressiveBundle(segment)
+    .then((bundle) => {
+      playBundle(bundle, currentReqId);
     })
     .catch(() => {
       if (activeRequestId === currentReqId) {
@@ -868,7 +1159,12 @@ export function playExpressiveSegment(
  * Pauses active expressive recitation while remembering exact millisecond position for clean resume.
  */
 export function pauseSpeech(): boolean {
-  if (activeBufferPlayback) {
+  if (
+    activeBufferPlayback &&
+    activeBufferPlayback.segment &&
+    activeBufferPlayback.bundle &&
+    activeBufferPlayback.callbacks
+  ) {
     const snap: PausedPlaybackSnapshot = {
       segment: activeBufferPlayback.segment,
       bundle: activeBufferPlayback.bundle,
@@ -877,6 +1173,27 @@ export function pauseSpeech(): boolean {
     };
     activeBufferPlayback.cancel();
     activeBufferPlayback = null;
+    cancelLookaheadSpeech();
+    pausedSnapshot = snap;
+    activeRequestId++;
+    bgmEngine.duckBgm("idle");
+    return true;
+  }
+
+  if (
+    scheduledNextPlayback &&
+    scheduledNextPlayback.segment &&
+    scheduledNextPlayback.bundle &&
+    scheduledNextPlayback.callbacks
+  ) {
+    const snap: PausedPlaybackSnapshot = {
+      segment: scheduledNextPlayback.segment,
+      bundle: scheduledNextPlayback.bundle,
+      offsetMs: 0,
+      callbacks: scheduledNextPlayback.callbacks,
+    };
+    scheduledNextPlayback.cancel();
+    scheduledNextPlayback = null;
     pausedSnapshot = snap;
     activeRequestId++;
     bgmEngine.duckBgm("idle");
@@ -998,7 +1315,8 @@ function fallbackBrowserSynthesis(
 
 /**
  * Legacy single-string speech entrypoint used across Bornomala, Quiz, BookReader, and Preview buttons.
- * Uses single-fetch resolved ObjectURLs so zero duplicate HTTP requests are fired.
+ * Uses single-fetch resolved audio decoded through Web Audio with silence trim + de-click ramps,
+ * falling back seamlessly to shared HTMLAudioElement and Browser SpeechSynthesis.
  */
 export function safeSpeak(text: string, options?: SafeSpeakOptions) {
   if (typeof window === "undefined" || !text.trim()) return;
@@ -1006,12 +1324,11 @@ export function safeSpeak(text: string, options?: SafeSpeakOptions) {
   const targetLang = options?.lang || "bn-BD";
   const rawRate = options?.rate ?? 0.88;
   const isMobile = isMobileBrowser();
-  const serverPct = getServerRatePercent(options?.rate);
-  const clientPlaybackRate = isMobile
-    ? 1.0
-    : rawRate >= 0.92 && serverPct === 0
-    ? rawRate
-    : Math.max(0.8, Math.min(1.15, rawRate / (1 + serverPct / 100)));
+  const serverPct =
+    options?.rateDeltaPct !== undefined
+      ? Math.round(options.rateDeltaPct)
+      : getServerRatePercent(options?.rate);
+  const clientPlaybackRate = isMobile ? 1.0 : computeClientPlaybackRate(options?.rate, serverPct);
   const fallbackRate = isMobile ? Math.max(0.7, rawRate) : rawRate;
 
   stopSpeech({ preserveBgm: true });
@@ -1022,8 +1339,21 @@ export function safeSpeak(text: string, options?: SafeSpeakOptions) {
   let watchdogExtensions = 0;
 
   const scheduleWatchdog = (delayMs: number) => {
+    if (watchdogTimer) {
+      clearTimeout(watchdogTimer);
+    }
     watchdogTimer = setTimeout(() => {
       if (activeRequestId !== currentReqId) return;
+      if (activeBufferPlayback && activeBufferPlayback.reqId === currentReqId && watchdogExtensions < 2) {
+        const bufDurMs = Math.round((activeBufferPlayback.source.buffer?.duration || 0) * 1000);
+        const elapsed = activeBufferPlayback.getElapsedMs();
+        if (bufDurMs > elapsed) {
+          watchdogExtensions++;
+          const remainingMs = Math.ceil((bufDurMs - elapsed) / clientPlaybackRate) + 2500;
+          scheduleWatchdog(Math.min(20000, remainingMs));
+          return;
+        }
+      }
       if (
         activeAudio &&
         !activeAudio.paused &&
@@ -1048,7 +1378,7 @@ export function safeSpeak(text: string, options?: SafeSpeakOptions) {
 
   const audioUrl = getTtsAudioUrl(text, options);
 
-  const playWithSource = (targetSrc: string) => {
+  const playWithHtmlAudio = (targetSrc: string) => {
     if (activeRequestId !== currentReqId) return;
     try {
       const audio = getSharedAudio();
@@ -1100,6 +1430,8 @@ export function safeSpeak(text: string, options?: SafeSpeakOptions) {
         if (activeRequestId !== currentReqId) return;
         if (audio.src.startsWith("blob:") && preloadedSrcMap.has(audioUrl)) {
           preloadedSrcMap.delete(audioUrl);
+          cachedBlobMap.delete(audioUrl);
+          decodedSafeAudioMap.delete(audioUrl);
           audio.src = audioUrl;
           audio.defaultPlaybackRate = clientPlaybackRate;
           audio.playbackRate = clientPlaybackRate;
@@ -1131,21 +1463,142 @@ export function safeSpeak(text: string, options?: SafeSpeakOptions) {
     }
   };
 
-  // Use cached Blob synchronously if ready, otherwise wait for ONE single fetch without triggering parallel <audio> GET
+  const playWebAudioBuffer = (ctx: AudioContext, trimmedBuffer: AudioBuffer, tempObjUrl?: string): boolean => {
+    if (activeRequestId !== currentReqId) return true;
+    try {
+      if (ctx.state === "suspended") {
+        ctx.resume().catch(() => {});
+      }
+
+      const dest = studioAcoustics.getVoiceInputNode() || ctx.destination;
+      const gainNode = ctx.createGain();
+      const source = ctx.createBufferSource();
+      source.buffer = trimmedBuffer;
+      source.playbackRate.value = clientPlaybackRate;
+      source.connect(gainNode);
+      gainNode.connect(dest);
+
+      const playDurationSec = Math.max(0.02, trimmedBuffer.duration / clientPlaybackRate);
+      const now = ctx.currentTime;
+      const fadeInSec = Math.min(0.01, playDurationSec * 0.35);
+      const fadeOutSec = Math.min(0.018, playDurationSec * 0.45);
+
+      gainNode.gain.setValueAtTime(0.001, now);
+      gainNode.gain.linearRampToValueAtTime(1.0, now + fadeInSec);
+      if (playDurationSec > fadeInSec + fadeOutSec + 0.002) {
+        gainNode.gain.setValueAtTime(1.0, now + playDurationSec - fadeOutSec);
+      }
+      gainNode.gain.linearRampToValueAtTime(0.001, now + playDurationSec);
+
+      let finished = false;
+      const cleanupTempUrl = () => {
+        if (tempObjUrl && tempObjUrl.startsWith("blob:")) {
+          try {
+            URL.revokeObjectURL(tempObjUrl);
+          } catch {}
+        }
+      };
+
+      const cancel = () => {
+        finished = true;
+        cleanupTempUrl();
+        try {
+          source.onended = null;
+          source.stop();
+          source.disconnect();
+          gainNode.disconnect();
+        } catch {}
+      };
+
+      const playback: ActiveBufferPlayback = {
+        reqId: currentReqId,
+        source,
+        gain: gainNode,
+        cancel,
+        getElapsedMs: () => Math.max(0, (ctx.currentTime - now) * 1000),
+      };
+      activeBufferPlayback = playback;
+
+      source.onended = () => {
+        if (finished || activeRequestId !== currentReqId) return;
+        finished = true;
+        cleanupTempUrl();
+        if (watchdogTimer) {
+          clearTimeout(watchdogTimer);
+          watchdogTimer = null;
+        }
+        if (activeBufferPlayback === playback) {
+          activeBufferPlayback = null;
+        }
+        try {
+          source.disconnect();
+          gainNode.disconnect();
+        } catch {}
+        options?.onEnd?.();
+      };
+
+      options?.onStart?.();
+      source.start(now);
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
+  const playWithResolvedEntry = async (entry: ResolvedAudioEntry) => {
+    if (activeRequestId !== currentReqId) {
+      if (entry.provider === "google-fallback" && entry.src.startsWith("blob:")) {
+        try {
+          URL.revokeObjectURL(entry.src);
+        } catch {}
+      }
+      return;
+    }
+
+    const ctx = studioAcoustics.getContext();
+    if (ctx && entry.blob) {
+      try {
+        const rawBytes = await entry.blob.arrayBuffer();
+        if (activeRequestId !== currentReqId) return;
+        const rawAudioBuffer = await ctx.decodeAudioData(rawBytes.slice(0));
+        if (activeRequestId !== currentReqId) return;
+        const trimmedBuffer = trimAudioBuffer(ctx, rawAudioBuffer);
+        if (entry.provider !== "google-fallback") {
+          storeDecodedSafeAudio(audioUrl, trimmedBuffer);
+        }
+        const tempUrl = entry.provider === "google-fallback" ? entry.src : undefined;
+        if (playWebAudioBuffer(ctx, trimmedBuffer, tempUrl)) {
+          return;
+        }
+      } catch {
+        // Fall through cleanly to shared HTMLAudioElement fallback
+      }
+    }
+
+    playWithHtmlAudio(entry.src);
+  };
+
+  const cachedDecodedBuffer = decodedSafeAudioMap.get(audioUrl);
+  const ctx = studioAcoustics.getContext();
+  if (cachedDecodedBuffer && ctx && playWebAudioBuffer(ctx, cachedDecodedBuffer)) {
+    return;
+  }
+
   const cachedBlobUrl = preloadedSrcMap.get(audioUrl);
   if (cachedBlobUrl) {
-    playWithSource(cachedBlobUrl);
-  } else {
-    resolveAudioSource(audioUrl)
-      .then((resolved) => {
-        if (activeRequestId === currentReqId) {
-          playWithSource(resolved);
-        }
-      })
-      .catch(() => {
-        if (activeRequestId === currentReqId) {
-          playWithSource(audioUrl);
-        }
-      });
+    playWithResolvedEntry({
+      src: cachedBlobUrl,
+      blob: cachedBlobMap.get(audioUrl),
+      provider: cachedProviderMap.get(audioUrl) || "edge",
+    });
+    return;
   }
+
+  resolveAudioPayload(audioUrl)
+    .then((entry) => playWithResolvedEntry(entry))
+    .catch(() => {
+      if (activeRequestId === currentReqId) {
+        playWithHtmlAudio(audioUrl);
+      }
+    });
 }
