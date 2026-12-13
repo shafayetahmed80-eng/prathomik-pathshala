@@ -25,7 +25,7 @@ function MathTabBar<T extends string>({
           className={`px-2.5 py-1.5 rounded-xl text-xs font-bold transition-colors ${
             active === t.id
               ? "bg-amber-600 text-white shadow-sm"
-              : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+              : "bg-white shadow-2xs text-slate-700 hover:bg-slate-100"
           }`}
         >
           {t.label}
@@ -76,14 +76,14 @@ function Ch1PlaceValueStage({ playChime, handleSpeak }: Pick<DomainVisualStagePr
       />
 
       {tab === "comma" && (
-        <div className="flex-1 flex flex-col justify-between gap-2 bg-slate-950/70 border border-slate-800 rounded-2xl p-3">
+        <div className="flex-1 flex flex-col justify-between gap-2 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3">
           <div className="flex flex-wrap gap-1.5">
             {presets.map((p, idx) => (
               <button
                 key={p.raw}
                 type="button"
                 onClick={() => { setNumPresetIdx(idx); playChime("click"); }}
-                className={`px-2.5 py-1 rounded-lg text-xs font-bold border ${numPresetIdx === idx ? "bg-amber-600 border-amber-400 text-white" : "bg-slate-900 border-slate-700 text-slate-300"}`}
+                className={`px-2.5 py-1 rounded-lg text-xs font-bold border ${numPresetIdx === idx ? "bg-amber-600 border-amber-400 text-slate-900" : "bg-white shadow-2xs border-slate-200 text-slate-700"}`}
               >
                 {system === "deshi" ? p.deshi : p.intlBn}
               </button>
@@ -92,33 +92,33 @@ function Ch1PlaceValueStage({ playChime, handleSpeak }: Pick<DomainVisualStagePr
 
           <div className="grid grid-cols-4 sm:grid-cols-8 gap-1">
             {places.map((label, i) => (
-              <div key={label} className={`rounded-xl p-1.5 text-center border ${digitsPadded[i] !== "0" || i >= 1 ? "bg-slate-900 border-amber-500/30" : "bg-slate-950 border-slate-800 opacity-50"}`}>
-                <div className="text-[10px] text-amber-300 font-bold">{label}</div>
-                <div className="text-base font-black text-white">{toBnDigits(digitsPadded[i])}</div>
+              <div key={label} className={`rounded-xl p-1.5 text-center border ${digitsPadded[i] !== "0" || i >= 1 ? "bg-white shadow-2xs border-amber-500/30" : "bg-[#F8FAFC] border-[var(--vs-border)] opacity-50"}`}>
+                <div className="text-[10px] text-amber-800 font-bold">{label}</div>
+                <div className="text-base font-black text-slate-900">{toBnDigits(digitsPadded[i])}</div>
               </div>
             ))}
           </div>
 
-          <div className="flex items-center justify-between gap-2 flex-wrap bg-slate-900 rounded-xl p-2.5 border border-slate-800">
+          <div className="flex items-center justify-between gap-2 flex-wrap bg-white shadow-2xs rounded-xl p-2.5 border border-[var(--vs-border)]">
             <div>
               <div className="flex gap-1.5 mb-1">
                 <button
                   type="button"
                   onClick={() => { setSystem("deshi"); playChime("click"); }}
-                  className={`px-2 py-0.5 rounded text-[11px] font-bold ${system === "deshi" ? "bg-emerald-600 text-white" : "bg-slate-800 text-slate-300"}`}
+                  className={`px-2 py-0.5 rounded text-[11px] font-bold ${system === "deshi" ? "bg-emerald-600 text-slate-900" : "bg-white shadow-2xs text-slate-700"}`}
                 >
                   দেশীয় (৩-২-২)
                 </button>
                 <button
                   type="button"
                   onClick={() => { setSystem("intl"); playChime("click"); }}
-                  className={`px-2 py-0.5 rounded text-[11px] font-bold ${system === "intl" ? "bg-sky-600 text-white" : "bg-slate-800 text-slate-300"}`}
+                  className={`px-2 py-0.5 rounded text-[11px] font-bold ${system === "intl" ? "bg-sky-600 text-slate-900" : "bg-white shadow-2xs text-slate-700"}`}
                 >
                   আন্তর্জাতিক (৩-৩-৩ মিলিয়ন)
                 </button>
               </div>
-              <p className="text-sm font-black text-amber-300">{system === "deshi" ? activePreset.deshi : activePreset.intlBn}</p>
-              <p className="text-xs text-slate-300">{system === "deshi" ? activePreset.wordsDeshi : activePreset.wordsIntl}</p>
+              <p className="text-sm font-black text-amber-800">{system === "deshi" ? activePreset.deshi : activePreset.intlBn}</p>
+              <p className="text-xs text-slate-700">{system === "deshi" ? activePreset.wordsDeshi : activePreset.wordsIntl}</p>
             </div>
             <button
               type="button"
@@ -133,7 +133,7 @@ function Ch1PlaceValueStage({ playChime, handleSpeak }: Pick<DomainVisualStagePr
       )}
 
       {tab === "cards" && (
-        <div className="flex-1 flex flex-col justify-between gap-2 bg-slate-950/70 border border-slate-800 rounded-2xl p-3">
+        <div className="flex-1 flex flex-col justify-between gap-2 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3">
           <div className="grid grid-cols-2 gap-1.5">
             {([
               ["max", "বৃহত্তম সংখ্যা"],
@@ -145,35 +145,35 @@ function Ch1PlaceValueStage({ playChime, handleSpeak }: Pick<DomainVisualStagePr
                 key={key}
                 type="button"
                 onClick={() => { setCardMode(key); playChime("correct"); }}
-                className={`px-2.5 py-2 rounded-xl text-xs font-bold border ${cardMode === key ? "bg-emerald-600 border-emerald-400 text-white" : "bg-slate-900 border-slate-800 text-slate-300"}`}
+                className={`px-2.5 py-2 rounded-xl text-xs font-bold border ${cardMode === key ? "bg-emerald-600 border-emerald-400 text-slate-900" : "bg-white shadow-2xs border-[var(--vs-border)] text-slate-700"}`}
               >
                 {label}
               </button>
             ))}
           </div>
-          <div className="p-3 rounded-xl bg-slate-900 border border-emerald-500/30 space-y-1">
-            <p className="text-xs text-slate-400">প্রদত্ত কার্ড: <span className="text-white font-bold">{cardOutputs[cardMode].cards}</span></p>
-            <p className="text-xl font-black text-emerald-300">{cardOutputs[cardMode].result}</p>
-            <p className="text-xs text-amber-200">{cardOutputs[cardMode].note}</p>
+          <div className="p-3 rounded-xl bg-white shadow-2xs border border-emerald-500/30 space-y-1">
+            <p className="text-xs text-slate-600">প্রদত্ত কার্ড: <span className="text-slate-900 font-bold">{cardOutputs[cardMode].cards}</span></p>
+            <p className="text-xl font-black text-[#006A4E]">{cardOutputs[cardMode].result}</p>
+            <p className="text-xs text-amber-900">{cardOutputs[cardMode].note}</p>
           </div>
         </div>
       )}
 
       {tab === "pattern" && (
-        <div className="flex-1 flex flex-col justify-between gap-2 bg-slate-950/70 border border-slate-800 rounded-2xl p-3">
-          <p className="text-xs font-bold text-amber-300">পাঠ্যবইয়ের প্যাটার্ন (পৃষ্ঠা ২০): পূর্ববর্তী ২টি পদের যোগফল = পরের পদ!</p>
+        <div className="flex-1 flex flex-col justify-between gap-2 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3">
+          <p className="text-xs font-bold text-amber-800">পাঠ্যবইয়ের প্যাটার্ন (পৃষ্ঠা ২০): পূর্ববর্তী ২টি পদের যোগফল = পরের পদ!</p>
           <div className="flex flex-wrap items-center gap-1.5">
             {["০", "৭", "৭", "১৪", "২১", "৩৫", "৫৬"].map((val, idx) => {
               const hidden = idx >= 4 && idx >= 3 + revealedPatternSteps;
               return (
-                <div key={idx} className={`px-3 py-2 rounded-xl border font-black text-sm ${hidden ? "bg-slate-800 border-dashed border-amber-400 text-amber-300" : "bg-slate-900 border-emerald-500/40 text-white"}`}>
+                <div key={idx} className={`px-3 py-2 rounded-xl border font-black text-sm ${hidden ? "bg-white shadow-2xs border-dashed border-amber-400 text-amber-800" : "bg-white shadow-2xs border-emerald-500/40 text-slate-900"}`}>
                   {hidden ? "❓" : val}
                 </div>
               );
             })}
           </div>
           <div className="flex items-center justify-between gap-2">
-            <p className="text-xs text-slate-300">যেমন: ৭ + ১৪ = ২১, ১৪ + ২১ = ৩৫, ২১ + ৩৫ = ৫৬</p>
+            <p className="text-xs text-slate-700">যেমন: ৭ + ১৪ = ২১, ১৪ + ২১ = ৩৫, ২১ + ৩৫ = ৫৬</p>
             <button
               type="button"
               onClick={() => { setRevealedPatternSteps((s) => (s >= 3 ? 0 : s + 1)); playChime(revealedPatternSteps >= 2 ? "fanfare" : "correct"); }}
@@ -214,25 +214,25 @@ function Ch2To4ArithmeticStage({ deckId, playChime, handleSpeak }: Pick<DomainVi
 
   const ex = examples[selectedEx];
   return (
-    <div className="flex-1 flex flex-col justify-between gap-2.5 bg-slate-950/70 border border-slate-800 rounded-2xl p-3">
+    <div className="flex-1 flex flex-col justify-between gap-2.5 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3">
       <div className="flex flex-wrap gap-1.5">
         {examples.map((item, idx) => (
           <button
             key={item.title}
             type="button"
             onClick={() => { setSelectedEx(idx); playChime("click"); }}
-            className={`px-2.5 py-1.5 rounded-xl text-xs font-bold border ${selectedEx === idx ? "bg-amber-600 border-amber-400 text-white" : "bg-slate-900 border-slate-700 text-slate-300"}`}
+            className={`px-2.5 py-1.5 rounded-xl text-xs font-bold border ${selectedEx === idx ? "bg-amber-600 border-amber-400 text-slate-900" : "bg-white shadow-2xs border-slate-200 text-slate-700"}`}
           >
             {item.title}
           </button>
         ))}
       </div>
 
-      <div className="p-3 rounded-xl bg-slate-900 border border-amber-500/30 space-y-2">
+      <div className="p-3 rounded-xl bg-white shadow-2xs border border-amber-500/30 space-y-2">
         <div className="flex items-center justify-between gap-2">
           <div>
-            <p className="text-xs text-slate-400 font-bold">{ex.title}</p>
-            <p className="text-base sm:text-lg font-black text-white">{ex.expr}</p>
+            <p className="text-xs text-slate-600 font-bold">{ex.title}</p>
+            <p className="text-base sm:text-lg font-black text-slate-900">{ex.expr}</p>
           </div>
           <button
             type="button"
@@ -242,10 +242,10 @@ function Ch2To4ArithmeticStage({ deckId, playChime, handleSpeak }: Pick<DomainVi
             <Volume2 className="w-3.5 h-3.5" /> {ex.result}
           </button>
         </div>
-        <div className="space-y-1 border-t border-slate-800 pt-2">
+        <div className="space-y-1 border-t border-[var(--vs-border)] pt-2">
           {ex.steps.map((s, i) => (
-            <div key={s} className="text-xs text-slate-200 flex items-start gap-2">
-              <span className="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-black text-[10px]">{toBnDigits(i + 1)}</span>
+            <div key={s} className="text-xs text-slate-800 flex items-start gap-2">
+              <span className="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-800 font-black text-[10px]">{toBnDigits(i + 1)}</span>
               <span>{s}</span>
             </div>
           ))}
@@ -312,14 +312,14 @@ function Ch5OrderAndOpenSentenceStage({ playChime, handleSpeak }: Pick<DomainVis
       />
 
       {tab === "order" ? (
-        <div className="flex-1 flex flex-col justify-between gap-2 bg-slate-950/70 border border-slate-800 rounded-2xl p-3">
+        <div className="flex-1 flex flex-col justify-between gap-2 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3">
           <div className="flex flex-wrap gap-1.5">
             {expressions.map((ex, idx) => (
               <button
                 key={ex.label}
                 type="button"
                 onClick={() => { setExprIdx(idx); setStepIdx(0); playChime("click"); }}
-                className={`px-2.5 py-1.5 rounded-xl text-xs font-bold border ${exprIdx === idx ? "bg-amber-600 border-amber-400 text-white" : "bg-slate-900 border-slate-800 text-slate-300"}`}
+                className={`px-2.5 py-1.5 rounded-xl text-xs font-bold border ${exprIdx === idx ? "bg-amber-600 border-amber-400 text-slate-900" : "bg-white shadow-2xs border-[var(--vs-border)] text-slate-700"}`}
               >
                 {ex.label}
               </button>
@@ -328,14 +328,14 @@ function Ch5OrderAndOpenSentenceStage({ playChime, handleSpeak }: Pick<DomainVis
 
           <div className="space-y-1.5">
             {expressions[exprIdx].steps.map((st, idx) => (
-              <div key={st} className={`p-2 rounded-xl border text-xs font-bold transition-all ${idx <= stepIdx ? "bg-emerald-950/50 border-emerald-500/40 text-emerald-200" : "bg-slate-900/50 border-slate-800 text-slate-500"}`}>
+              <div key={st} className={`p-2 rounded-xl border text-xs font-bold transition-all ${idx <= stepIdx ? "bg-emerald-50 border-emerald-500/40 text-emerald-900" : "bg-white/75 border-[var(--vs-border)] text-slate-500"}`}>
                 {idx <= stepIdx ? st : `ধাপ ${toBnDigits(idx + 1)} (পরের ধাপে ক্লিক করো)`}
               </div>
             ))}
           </div>
 
           <div className="flex justify-between items-center gap-2">
-            <span className="text-[11px] text-amber-300 font-bold">নিয়ম: ( ) প্রথম → ×/÷ বাম থেকে → +/− শেষে</span>
+            <span className="text-[11px] text-amber-800 font-bold">নিয়ম: ( ) প্রথম → ×/÷ বাম থেকে → +/− শেষে</span>
             <button
               type="button"
               onClick={() => {
@@ -350,20 +350,20 @@ function Ch5OrderAndOpenSentenceStage({ playChime, handleSpeak }: Pick<DomainVis
           </div>
         </div>
       ) : (
-        <div className="flex-1 flex flex-col justify-between gap-2 bg-slate-950/70 border border-slate-800 rounded-2xl p-3">
+        <div className="flex-1 flex flex-col justify-between gap-2 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3">
           <div className="flex gap-1.5">
             {openProblems.map((_, idx) => (
               <button
                 key={idx}
                 type="button"
                 onClick={() => { setOpenProblemIdx(idx); setBoxGuess(null); playChime("click"); }}
-                className={`px-2.5 py-1 rounded-lg text-xs font-bold border ${openProblemIdx === idx ? "bg-sky-600 border-sky-400 text-white" : "bg-slate-900 border-slate-800 text-slate-300"}`}
+                className={`px-2.5 py-1 rounded-lg text-xs font-bold border ${openProblemIdx === idx ? "bg-sky-600 border-sky-400 text-slate-900" : "bg-white shadow-2xs border-[var(--vs-border)] text-slate-700"}`}
               >
                 বাক্য {toBnDigits(idx + 1)}
               </button>
             ))}
           </div>
-          <p className="text-sm font-black text-white">{activeOpen.prompt}</p>
+          <p className="text-sm font-black text-slate-900">{activeOpen.prompt}</p>
           <div className="grid grid-cols-4 gap-1.5">
             {activeOpen.options.map((opt) => {
               const isPicked = boxGuess === opt;
@@ -386,7 +386,7 @@ function Ch5OrderAndOpenSentenceStage({ playChime, handleSpeak }: Pick<DomainVis
                       ? isRight
                         ? "bg-emerald-600 border-emerald-400 text-white"
                         : "bg-rose-600 border-rose-400 text-white"
-                      : "bg-slate-900 border-slate-700 text-slate-200 hover:bg-slate-800"
+                      : "bg-white shadow-2xs border-slate-200 text-slate-800 hover:bg-white shadow-2xs"
                   }`}
                 >
                   {toBnDigits(opt)}
@@ -394,7 +394,7 @@ function Ch5OrderAndOpenSentenceStage({ playChime, handleSpeak }: Pick<DomainVis
               );
             })}
           </div>
-          <p className="text-xs text-amber-200">
+          <p className="text-xs text-amber-900">
             {boxGuess === activeOpen.target
               ? `✅ দারুণ! ${activeOpen.hint}`
               : boxGuess !== null
@@ -422,7 +422,7 @@ function Ch6MultiplesFactorsStage({ playChime }: Pick<DomainVisualStageProps, "p
   };
 
   return (
-    <div className="flex-1 flex flex-col justify-between gap-2 bg-slate-950/70 border border-slate-800 rounded-2xl p-3">
+    <div className="flex-1 flex flex-col justify-between gap-2 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3">
       <MathTabBar
         tabs={[
           { id: "prime", label: "মৌলিক সংখ্যা (২–৪৭)" },
@@ -443,10 +443,10 @@ function Ch6MultiplesFactorsStage({ playChime }: Pick<DomainVisualStageProps, "p
               key={n}
               className={`h-6 sm:h-7 rounded-lg flex items-center justify-center text-[11px] font-black border ${
                 isOne
-                  ? "bg-slate-800 border-amber-500/50 text-amber-300"
+                  ? "bg-white shadow-2xs border-amber-500/50 text-amber-800"
                   : hit
                   ? "bg-emerald-600 border-emerald-400 text-white shadow-sm"
-                  : "bg-slate-900 border-slate-800 text-slate-500"
+                  : "bg-white shadow-2xs border-[var(--vs-border)] text-slate-500"
               }`}
               title={isOne ? "১ মৌলিক বা যৌগিক কোনোটিই নয়" : toBnDigits(n)}
             >
@@ -456,7 +456,7 @@ function Ch6MultiplesFactorsStage({ playChime }: Pick<DomainVisualStageProps, "p
         })}
       </div>
 
-      <p className="text-[11px] text-amber-200">
+      <p className="text-[11px] text-amber-900">
         {filterMode === "prime"
           ? "লক্ষ্য করো: '১' মৌলিক ও যৌগিক কোনোটিই নয়! একমাত্র জোড় মৌলিক সংখ্যা '২'।"
           : "সবুজ ঘরগুলো নির্বাচিত সংখ্যার গুণিতক; ৬ ও ১০-এর প্রথম সাধারণ গুণিতক (ল.সা.গু) = ৩০!"}
@@ -479,7 +479,7 @@ function Ch7FractionBarStage({ playChime }: Pick<DomainVisualStageProps, "playCh
   const isProper = num < den;
 
   return (
-    <div className="flex-1 flex flex-col justify-between gap-2.5 bg-slate-950/70 border border-slate-800 rounded-2xl p-3">
+    <div className="flex-1 flex flex-col justify-between gap-2.5 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap gap-1">
           {[
@@ -492,51 +492,51 @@ function Ch7FractionBarStage({ playChime }: Pick<DomainVisualStageProps, "playCh
               key={preset.label}
               type="button"
               onClick={() => { setNum(preset.n); setDen(preset.d); playChime("click"); }}
-              className="px-2 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] font-bold text-amber-300"
+              className="px-2 py-1 rounded-lg bg-white shadow-2xs hover:bg-white shadow-2xs border border-slate-200 text-[11px] font-bold text-amber-800"
             >
               {preset.label}
             </button>
           ))}
         </div>
-        <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-black ${isProper ? "bg-emerald-500/20 text-emerald-300" : "bg-rose-500/20 text-rose-300"}`}>
+        <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-black ${isProper ? "bg-emerald-500/20 text-[#006A4E]" : "bg-rose-500/20 text-rose-700"}`}>
           {isProper ? "প্রকৃত ভগ্নাংশ (লব < হর)" : num === den ? "পূর্ণ মান = ১" : "অপ্রকৃত ভগ্নাংশ (লব > হর)"}
         </span>
       </div>
 
       {/* Interactive Fraction Bar Visualization */}
       <div className="space-y-2">
-        <div className="flex items-center justify-between text-xs text-slate-300 font-bold">
-          <span>ভগ্নাংশ: <strong className="text-white text-base">{toBnDigits(num)}/{toBnDigits(den)}</strong></span>
-          <span>লঘিষ্ঠ আকার: <strong className="text-emerald-300 text-base">{toBnDigits(simpN)}/{toBnDigits(simpD)}</strong></span>
+        <div className="flex items-center justify-between text-xs text-slate-700 font-bold">
+          <span>ভগ্নাংশ: <strong className="text-slate-900 text-base">{toBnDigits(num)}/{toBnDigits(den)}</strong></span>
+          <span>লঘিষ্ঠ আকার: <strong className="text-[#006A4E] text-base">{toBnDigits(simpN)}/{toBnDigits(simpD)}</strong></span>
         </div>
         <div className="grid gap-1" style={{ gridTemplateColumns: `repeat(${Math.min(den, 12)}, minmax(0, 1fr))` }}>
           {Array.from({ length: Math.min(den, 12) }, (_, i) => (
             <div
               key={i}
-              className={`h-7 rounded-md border ${i < Math.min(num, den) ? "bg-rose-500 border-rose-300" : "bg-slate-900 border-slate-700"}`}
+              className={`h-7 rounded-md border ${i < Math.min(num, den) ? "bg-rose-500 border-rose-300" : "bg-white shadow-2xs border-slate-200"}`}
             />
           ))}
         </div>
         {den > 12 && (
-          <p className="text-[11px] text-amber-300">
+          <p className="text-[11px] text-amber-800">
             {toBnDigits(num)}/{toBnDigits(den)}-কে {toBnDigits(g)} দিয়ে ভাগ করলে ঠিক {toBnDigits(simpN)}/{toBnDigits(simpD)} পাওয়া যায়!
           </p>
         )}
       </div>
 
       {/* Controls */}
-      <div className="flex flex-wrap items-center gap-3 text-xs font-bold text-slate-200">
+      <div className="flex flex-wrap items-center gap-3 text-xs font-bold text-slate-800">
         <div className="flex items-center gap-1.5">
           <span>লব:</span>
-          <button type="button" onClick={() => { setNum((n) => Math.max(1, n - 1)); playChime("click"); }} className="px-2 py-0.5 rounded bg-slate-800">−</button>
-          <span className="w-5 text-center text-amber-300">{toBnDigits(num)}</span>
-          <button type="button" onClick={() => { setNum((n) => Math.min(25, n + 1)); playChime("correct"); }} className="px-2 py-0.5 rounded bg-slate-800">+</button>
+          <button type="button" onClick={() => { setNum((n) => Math.max(1, n - 1)); playChime("click"); }} className="px-2 py-0.5 rounded bg-white shadow-2xs">−</button>
+          <span className="w-5 text-center text-amber-800">{toBnDigits(num)}</span>
+          <button type="button" onClick={() => { setNum((n) => Math.min(25, n + 1)); playChime("correct"); }} className="px-2 py-0.5 rounded bg-white shadow-2xs">+</button>
         </div>
         <div className="flex items-center gap-1.5">
           <span>হর:</span>
-          <button type="button" onClick={() => { setDen((d) => Math.max(2, d - 1)); playChime("click"); }} className="px-2 py-0.5 rounded bg-slate-800">−</button>
-          <span className="w-5 text-center text-sky-300">{toBnDigits(den)}</span>
-          <button type="button" onClick={() => { setDen((d) => Math.min(25, d + 1)); playChime("correct"); }} className="px-2 py-0.5 rounded bg-slate-800">+</button>
+          <button type="button" onClick={() => { setDen((d) => Math.max(2, d - 1)); playChime("click"); }} className="px-2 py-0.5 rounded bg-white shadow-2xs">−</button>
+          <span className="w-5 text-center text-sky-800">{toBnDigits(den)}</span>
+          <button type="button" onClick={() => { setDen((d) => Math.min(25, d + 1)); playChime("correct"); }} className="px-2 py-0.5 rounded bg-white shadow-2xs">+</button>
         </div>
       </div>
     </div>
@@ -560,24 +560,24 @@ function Ch8DecimalStage({ playChime, handleSpeak }: Pick<DomainVisualStageProps
   const wholeVal = (tenths / 10).toFixed(1);
 
   return (
-    <div className="flex-1 flex flex-col justify-between gap-2.5 bg-slate-950/70 border border-slate-800 rounded-2xl p-3">
+    <div className="flex-1 flex flex-col justify-between gap-2.5 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3">
       <div>
-        <div className="flex items-center justify-between text-xs font-bold text-slate-300 mb-1.5">
-          <span>দশমাংশ ব্লক ({toBnDigits(tenths)}টি ০.১ = <strong className="text-cyan-300 text-sm">{toBnDigits(wholeVal)}</strong>)</span>
+        <div className="flex items-center justify-between text-xs font-bold text-slate-700 mb-1.5">
+          <span>দশমাংশ ব্লক ({toBnDigits(tenths)}টি ০.১ = <strong className="text-cyan-800 text-sm">{toBnDigits(wholeVal)}</strong>)</span>
           <div className="flex gap-1">
-            <button type="button" onClick={() => { setTenths((t) => Math.max(1, t - 1)); playChime("click"); }} className="px-2 py-0.5 rounded bg-slate-800 text-white">−</button>
-            <button type="button" onClick={() => { setTenths((t) => Math.min(18, t + 1)); playChime(tenths + 1 === 10 ? "fanfare" : "correct"); }} className="px-2 py-0.5 rounded bg-slate-800 text-white">+</button>
+            <button type="button" onClick={() => { setTenths((t) => Math.max(1, t - 1)); playChime("click"); }} className="px-2 py-0.5 rounded bg-white shadow-2xs text-slate-900">−</button>
+            <button type="button" onClick={() => { setTenths((t) => Math.min(18, t + 1)); playChime(tenths + 1 === 10 ? "fanfare" : "correct"); }} className="px-2 py-0.5 rounded bg-white shadow-2xs text-slate-900">+</button>
           </div>
         </div>
         <div className="grid grid-cols-10 gap-1">
           {Array.from({ length: 10 }, (_, i) => (
-            <div key={i} className={`h-5 rounded border text-[9px] font-bold flex items-center justify-center ${i < Math.min(tenths, 10) ? "bg-cyan-600 border-cyan-400 text-white" : "bg-slate-900 border-slate-800 text-slate-600"}`}>
+            <div key={i} className={`h-5 rounded border text-[9px] font-bold flex items-center justify-center ${i < Math.min(tenths, 10) ? "bg-cyan-600 border-cyan-400 text-slate-900" : "bg-white shadow-2xs border-[var(--vs-border)] text-slate-600"}`}>
               ০.১
             </div>
           ))}
         </div>
         {tenths > 10 && (
-          <p className="text-[11px] text-emerald-300 mt-1">১ পূর্ণ + আরও {toBnDigits(tenths - 10)}টি ০.১ = {toBnDigits(wholeVal)}</p>
+          <p className="text-[11px] text-[#006A4E] mt-1">১ পূর্ণ + আরও {toBnDigits(tenths - 10)}টি ০.১ = {toBnDigits(wholeVal)}</p>
         )}
       </div>
 
@@ -587,16 +587,16 @@ function Ch8DecimalStage({ playChime, handleSpeak }: Pick<DomainVisualStageProps
             key={item.res}
             type="button"
             onClick={() => { setOpIdx(idx); playChime("click"); handleSpeak(`${item.a} ${item.op === "+" ? "যোগ" : "বিয়োগ"} ${item.b} সমান ${item.res}`); }}
-            className={`px-2 py-1 rounded-lg text-[11px] font-bold border ${opIdx === idx ? "bg-amber-600 border-amber-400 text-white" : "bg-slate-900 border-slate-700 text-slate-300"}`}
+            className={`px-2 py-1 rounded-lg text-[11px] font-bold border ${opIdx === idx ? "bg-amber-600 border-amber-400 text-slate-900" : "bg-white shadow-2xs border-slate-200 text-slate-700"}`}
           >
             {item.a} {item.op} {item.b}
           </button>
         ))}
       </div>
 
-      <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
-        <p className="text-sm font-black text-emerald-300">উত্তর: {ops[opIdx].res}</p>
-        <p className="text-xs text-slate-300">{ops[opIdx].note}</p>
+      <div className="p-2.5 rounded-xl bg-white shadow-2xs border border-[var(--vs-border)]">
+        <p className="text-sm font-black text-[#006A4E]">উত্তর: {ops[opIdx].res}</p>
+        <p className="text-xs text-slate-700">{ops[opIdx].note}</p>
       </div>
     </div>
   );
@@ -638,49 +638,49 @@ function Ch9MeasurementStage({ playChime }: Pick<DomainVisualStageProps, "playCh
       />
 
       {tab === "convert" ? (
-        <div className="flex-1 flex flex-col justify-between gap-2 bg-slate-950/70 border border-slate-800 rounded-2xl p-3">
+        <div className="flex-1 flex flex-col justify-between gap-2 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3">
           <div className="grid grid-cols-2 gap-1.5">
             {conversions.map((c, idx) => (
               <button
                 key={c.label}
                 type="button"
                 onClick={() => { setUnitIdx(idx); playChime("correct"); }}
-                className={`p-2 rounded-xl border text-left ${unitIdx === idx ? "bg-amber-600/20 border-amber-400 text-white" : "bg-slate-900 border-slate-800 text-slate-300"}`}
+                className={`p-2 rounded-xl border text-left ${unitIdx === idx ? "bg-amber-600/20 border-amber-400 text-slate-900" : "bg-white shadow-2xs border-[var(--vs-border)] text-slate-700"}`}
               >
-                <div className="text-xs font-black text-amber-300">{c.label}</div>
+                <div className="text-xs font-black text-amber-800">{c.label}</div>
                 <div className="text-[11px] font-bold">{c.value}</div>
               </button>
             ))}
           </div>
-          <div className="p-2.5 rounded-xl bg-slate-900 border border-emerald-500/30">
-            <p className="text-xs font-bold text-emerald-300">রূপান্তর সূত্র: {conversions[unitIdx].rule}</p>
-            <p className="text-xs text-slate-300 mt-0.5">অর্ণব (৪ ঘ ৫ মি = ১৪,৭০০ সে.), শান্তা (১ লি ৮০ মিলি), রেজা (১,৫১৫ গ্রাম) — একক মিলিয়ে হিসাব সহজ হয়!</p>
+          <div className="p-2.5 rounded-xl bg-white shadow-2xs border border-emerald-500/30">
+            <p className="text-xs font-bold text-[#006A4E]">রূপান্তর সূত্র: {conversions[unitIdx].rule}</p>
+            <p className="text-xs text-slate-700 mt-0.5">অর্ণব (৪ ঘ ৫ মি = ১৪,৭০০ সে.), শান্তা (১ লি ৮০ মিলি), রেজা (১,৫১৫ গ্রাম) — একক মিলিয়ে হিসাব সহজ হয়!</p>
           </div>
         </div>
       ) : (
-        <div className="flex-1 flex flex-col justify-between gap-2 bg-slate-950/70 border border-slate-800 rounded-2xl p-3">
+        <div className="flex-1 flex flex-col justify-between gap-2 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3">
           <div className="flex flex-wrap gap-1.5">
             {rects.map((item, idx) => (
               <button
                 key={item.name}
                 type="button"
                 onClick={() => { setRectPresetIdx(idx); playChime("click"); }}
-                className={`px-2 py-1 rounded-lg text-[11px] font-bold border ${rectPresetIdx === idx ? "bg-emerald-600 border-emerald-400 text-white" : "bg-slate-900 border-slate-800 text-slate-300"}`}
+                className={`px-2 py-1 rounded-lg text-[11px] font-bold border ${rectPresetIdx === idx ? "bg-emerald-600 border-emerald-400 text-slate-900" : "bg-white shadow-2xs border-[var(--vs-border)] text-slate-700"}`}
               >
                 {item.name}
               </button>
             ))}
           </div>
-          <div className="flex items-center justify-between gap-3 bg-slate-900 rounded-xl p-3 border border-slate-800">
+          <div className="flex items-center justify-between gap-3 bg-white shadow-2xs rounded-xl p-3 border border-[var(--vs-border)]">
             <div
-              className="border-2 border-amber-400 bg-emerald-500/20 flex items-center justify-center text-xs font-black text-white shrink-0 rounded"
+              className="border-2 border-amber-400 bg-emerald-500/20 flex items-center justify-center text-xs font-black text-slate-900 shrink-0 rounded"
               style={{ width: `${Math.min(130, Math.max(60, r.w * 4))}px`, height: `${Math.min(72, Math.max(44, r.h * 4))}px` }}
             >
               {toBnDigits(r.w)} × {toBnDigits(r.h)} {r.unit}
             </div>
             <div className="space-y-1 text-xs">
-              <p className="font-bold text-amber-300">পরিসীমা: <span className="text-white">{toBnDigits(r.peri)} {r.unit}</span></p>
-              <p className="font-bold text-emerald-300">ক্ষেত্রফল: <span className="text-white">{toBnDigits(r.area)} বর্গ {r.unit}</span></p>
+              <p className="font-bold text-amber-800">পরিসীমা: <span className="text-slate-900">{toBnDigits(r.peri)} {r.unit}</span></p>
+              <p className="font-bold text-[#006A4E]">ক্ষেত্রফল: <span className="text-slate-900">{toBnDigits(r.area)} বর্গ {r.unit}</span></p>
             </div>
           </div>
         </div>
@@ -787,15 +787,15 @@ function Ch10GeometryStage({ playChime, handleSpeak }: Pick<DomainVisualStagePro
       />
 
       {tab === "protractor" && (
-        <div className="flex-1 flex flex-col justify-between gap-2 bg-slate-950/70 border border-slate-800 rounded-2xl p-3">
+        <div className="flex-1 flex flex-col justify-between gap-2 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-black">
+            <span className="px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-800 text-xs font-black">
               {toBnDigits(angle)}° — {angleType}
             </span>
             <button
               type="button"
               onClick={() => handleSpeak(`${toBnDigits(angle)} ডিগ্রি, এটি ${angleType}`)}
-              className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold flex items-center gap-1"
+              className="px-2.5 py-1 rounded-lg bg-white shadow-2xs hover:bg-slate-100 text-slate-900 text-xs font-bold flex items-center gap-1"
             >
               <Volume2 className="w-3.5 h-3.5" /> শুনুন
             </button>
@@ -844,7 +844,7 @@ function Ch10GeometryStage({ playChime, handleSpeak }: Pick<DomainVisualStagePro
                   key={preset}
                   type="button"
                   onClick={() => { setAngle(preset); playChime(preset === 90 ? "fanfare" : "correct"); }}
-                  className={`px-2 py-0.5 rounded text-[11px] font-bold ${angle === preset ? "bg-amber-600 text-white" : "bg-slate-900 text-slate-300 border border-slate-700"}`}
+                  className={`px-2 py-0.5 rounded text-[11px] font-bold ${angle === preset ? "bg-amber-600 text-slate-900" : "bg-white shadow-2xs text-slate-700 border border-slate-200"}`}
                 >
                   {toBnDigits(preset)}°
                 </button>
@@ -855,43 +855,43 @@ function Ch10GeometryStage({ playChime, handleSpeak }: Pick<DomainVisualStagePro
       )}
 
       {tab === "opposite" && (
-        <div className="flex-1 flex flex-col justify-between gap-2 bg-slate-950/70 border border-slate-800 rounded-2xl p-3">
+        <div className="flex-1 flex flex-col justify-between gap-2 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <div className="p-2.5 rounded-xl bg-slate-900 border border-sky-500/30 space-y-1">
-              <p className="text-xs font-black text-sky-300">অজানা কোণ ক (সমকোণের ভেতর)</p>
-              <p className="text-sm font-black text-white">৯০° − ৩৫° = ৫৫°</p>
-              <p className="text-[11px] text-slate-300">এক সমকোণ ৯০° থেকে পরিচিত ৩৫° বিয়োগ করলেই অজানা ক বের হয়!</p>
+            <div className="p-2.5 rounded-xl bg-white shadow-2xs border border-sky-500/30 space-y-1">
+              <p className="text-xs font-black text-sky-800">অজানা কোণ ক (সমকোণের ভেতর)</p>
+              <p className="text-sm font-black text-slate-900">৯০° − ৩৫° = ৫৫°</p>
+              <p className="text-[11px] text-slate-700">এক সমকোণ ৯০° থেকে পরিচিত ৩৫° বিয়োগ করলেই অজানা ক বের হয়!</p>
             </div>
-            <div className="p-2.5 rounded-xl bg-slate-900 border border-emerald-500/30 space-y-1">
-              <p className="text-xs font-black text-emerald-300">বিপ্রতীপ ও সরলরৈখিক কোণ</p>
-              <p className="text-sm font-black text-white">৩০° → বিপ্রতীপ ৩০°, পাশেরটি ১৫০°</p>
-              <p className="text-[11px] text-slate-300">১৮০° − ৩০° = ১৫০° এবং মুখোমুখি বিপ্রতীপ কোণ সর্বদা সমান!</p>
+            <div className="p-2.5 rounded-xl bg-white shadow-2xs border border-emerald-500/30 space-y-1">
+              <p className="text-xs font-black text-[#006A4E]">বিপ্রতীপ ও সরলরৈখিক কোণ</p>
+              <p className="text-sm font-black text-slate-900">৩০° → বিপ্রতীপ ৩০°, পাশেরটি ১৫০°</p>
+              <p className="text-[11px] text-slate-700">১৮০° − ৩০° = ১৫০° এবং মুখোমুখি বিপ্রতীপ কোণ সর্বদা সমান!</p>
             </div>
           </div>
         </div>
       )}
 
       {tab === "shapes" && (
-        <div className="flex-1 flex flex-col justify-between gap-2 bg-slate-950/70 border border-slate-800 rounded-2xl p-3">
+        <div className="flex-1 flex flex-col justify-between gap-2 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3">
           <div className="flex flex-wrap gap-1">
             {shapes.map((s, idx) => (
               <button
                 key={s.name}
                 type="button"
                 onClick={() => { setShapeIdx(idx); playChime("click"); }}
-                className={`px-2 py-1 rounded-lg text-[11px] font-bold border ${shapeIdx === idx ? "bg-violet-600 border-violet-400 text-white" : "bg-slate-900 border-slate-800 text-slate-300"}`}
+                className={`px-2 py-1 rounded-lg text-[11px] font-bold border ${shapeIdx === idx ? "bg-violet-600 border-violet-400 text-slate-900" : "bg-white shadow-2xs border-[var(--vs-border)] text-slate-700"}`}
               >
                 {s.name}
               </button>
             ))}
           </div>
-          <div className="flex items-center justify-between gap-3 bg-slate-900 rounded-xl p-2.5 border border-slate-800">
+          <div className="flex items-center justify-between gap-3 bg-white shadow-2xs rounded-xl p-2.5 border border-[var(--vs-border)]">
             <svg viewBox="0 0 200 136" className="w-36 h-24 shrink-0" aria-label={shapes[shapeIdx].name}>
               {shapes[shapeIdx].svg}
             </svg>
             <div className="space-y-1">
-              <p className="text-sm font-black text-white">{shapes[shapeIdx].name}</p>
-              <p className="text-xs text-emerald-300">{shapes[shapeIdx].desc}</p>
+              <p className="text-sm font-black text-slate-900">{shapes[shapeIdx].name}</p>
+              <p className="text-xs text-[#006A4E]">{shapes[shapeIdx].desc}</p>
             </div>
           </div>
         </div>
@@ -944,21 +944,21 @@ function Ch11DataBarStage({ playChime, handleSpeak }: Pick<DomainVisualStageProp
       />
 
       {tab === "tally" ? (
-        <div className="flex-1 flex flex-col justify-between gap-2 bg-slate-950/70 border border-slate-800 rounded-2xl p-3">
+        <div className="flex-1 flex flex-col justify-between gap-2 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-bold text-slate-300">ট্যালি সংখ্যা: <strong className="text-amber-300 text-lg">{toBnDigits(tallyCount)}</strong></span>
+            <span className="text-xs font-bold text-slate-700">ট্যালি সংখ্যা: <strong className="text-amber-800 text-lg">{toBnDigits(tallyCount)}</strong></span>
             <div className="flex gap-1.5">
               {[4, 5, 8, 12].map((preset) => (
-                <button key={preset} type="button" onClick={() => { setTallyCount(preset); playChime("correct"); }} className="px-2 py-1 rounded-lg bg-slate-900 border border-slate-700 text-xs font-bold text-white">
+                <button key={preset} type="button" onClick={() => { setTallyCount(preset); playChime("correct"); }} className="px-2 py-1 rounded-lg bg-white shadow-2xs border border-slate-200 text-xs font-bold text-slate-900">
                   {toBnDigits(preset)}
                 </button>
               ))}
-              <button type="button" onClick={() => { setTallyCount((c) => Math.max(1, c - 1)); playChime("click"); }} className="px-2 py-1 rounded-lg bg-slate-800 text-white font-bold">−</button>
+              <button type="button" onClick={() => { setTallyCount((c) => Math.max(1, c - 1)); playChime("click"); }} className="px-2 py-1 rounded-lg bg-white shadow-2xs text-slate-900 font-bold">−</button>
               <button type="button" onClick={() => { setTallyCount((c) => Math.min(20, c + 1)); playChime(tallyCount + 1 === 5 ? "fanfare" : "correct"); }} className="px-2 py-1 rounded-lg bg-emerald-600 text-white font-bold">+</button>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 bg-slate-900 rounded-xl p-3 border border-slate-800 min-h-[68px]">
+          <div className="flex flex-wrap items-center gap-4 bg-white shadow-2xs rounded-xl p-3 border border-[var(--vs-border)] min-h-[68px]">
             {Array.from({ length: fullBundles }, (_, b) => (
               <svg key={b} viewBox="0 0 44 36" className="w-11 h-9" aria-label="ট্যালি ৫-এর গুচ্ছ">
                 <line x1="6" y1="4" x2="6" y2="32" stroke="#fbbf24" strokeWidth="3" strokeLinecap="round" />
@@ -976,11 +976,11 @@ function Ch11DataBarStage({ playChime, handleSpeak }: Pick<DomainVisualStageProp
               </svg>
             )}
           </div>
-          <p className="text-[11px] text-emerald-300">৪টি খাড়া দাগের পর ৫ম দাগটি আড়াআড়ি দিলে ৫-এর পূর্ণ গুচ্ছ তৈরি হয়!</p>
+          <p className="text-[11px] text-[#006A4E]">৪টি খাড়া দাগের পর ৫ম দাগটি আড়াআড়ি দিলে ৫-এর পূর্ণ গুচ্ছ তৈরি হয়!</p>
         </div>
       ) : (
-        <div className="flex-1 flex flex-col justify-between gap-2 bg-slate-950/70 border border-slate-800 rounded-2xl p-3">
-          <div className="flex items-end justify-between gap-2 h-28 px-2 pt-4 pb-1 bg-slate-900 rounded-xl border border-slate-800">
+        <div className="flex-1 flex flex-col justify-between gap-2 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3">
+          <div className="flex items-end justify-between gap-2 h-28 px-2 pt-4 pb-1 bg-white shadow-2xs rounded-xl border border-[var(--vs-border)]">
             {activeChart.map((bar, idx) => {
               const pct = Math.round((bar.val / maxVal) * 100);
               const isSelected = selectedBar === idx;
@@ -995,17 +995,17 @@ function Ch11DataBarStage({ playChime, handleSpeak }: Pick<DomainVisualStageProp
                   }}
                   className="flex-1 flex flex-col items-center justify-end h-full gap-1 group"
                 >
-                  <span className="text-[11px] font-black text-white">{toBnDigits(bar.val)}</span>
+                  <span className="text-[11px] font-black text-slate-900">{toBnDigits(bar.val)}</span>
                   <div
                     className={`w-full max-w-[34px] rounded-t-lg transition-all ${bar.color} ${isSelected ? "ring-2 ring-white brightness-110" : "opacity-85 group-hover:opacity-100"}`}
                     style={{ height: `${Math.max(18, Math.round(pct * 0.7))}%` }}
                   />
-                  <span className="text-[10px] font-bold text-slate-300 truncate max-w-full">{bar.label}</span>
+                  <span className="text-[10px] font-bold text-slate-700 truncate max-w-full">{bar.label}</span>
                 </button>
               );
             })}
           </div>
-          <p className="text-xs text-amber-200 font-bold">
+          <p className="text-xs text-amber-900 font-bold">
             {tab === "books"
               ? "সর্বোচ্চ পছন্দ: রূপকথার বই (১২ জন) • সর্বনিম্ন: বৈজ্ঞানিক কল্পকাহিনি (৭ জন) • মোট ৪৮ জন"
               : "সর্বোচ্চ: ৪র্থ ওভার (১৫ রান) • সর্বনিম্ন: ৩য় ওভার (৫ রান) • মোট ৯+১১+৫+১৫+১০+১৩ = ৬৩ রান"}
@@ -1044,20 +1044,20 @@ export default function Class4Math2026VisualStage({
 
   return (
     <div
-      className={`w-full rounded-3xl bg-slate-900 border border-amber-700/50 p-4 sm:p-5 flex flex-col justify-between gap-3 text-slate-100 shadow-2xl ${
+      className={`w-full rounded-3xl vs-storybook-canvas border p-4 sm:p-5 flex flex-col justify-between gap-3 text-slate-800 shadow-xs ${
         isFullTheater ? "min-h-[340px]" : ""
       }`}
     >
       {/* Header */}
-      <div className="flex items-start justify-between gap-3 border-b border-slate-800 pb-2.5">
+      <div className="flex items-start justify-between gap-3 border-b border-[var(--vs-border)] pb-2.5">
         <div>
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[11px] font-black border border-amber-500/30">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-800 text-[11px] font-black border border-amber-500/30">
             🧮 ৪র্থ শ্রেণি গণিত ইন্টারেক্টিভ ল্যাব
           </span>
-          <h3 className="text-sm sm:text-base font-black text-white mt-1 leading-snug">{deck.unit}</h3>
+          <h3 className="text-sm sm:text-base font-black text-slate-900 mt-1 leading-snug">{deck.unit}</h3>
         </div>
         <div className="text-right shrink-0">
-          <span className="text-xs font-bold text-slate-400">স্লাইড {toBnDigits(slideId)}/{toBnDigits(deck.totalSlides)}</span>
+          <span className="text-xs font-bold text-slate-600">স্লাইড {toBnDigits(slideId)}/{toBnDigits(deck.totalSlides)}</span>
         </div>
       </div>
 
@@ -1065,12 +1065,12 @@ export default function Class4Math2026VisualStage({
       {renderChapterLab()}
 
       {/* Slide Focus Footer */}
-      <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-800 text-[11px] text-slate-300">
+      <div className="flex items-center justify-between gap-2 pt-2 border-t border-[var(--vs-border)] text-[11px] text-slate-700">
         <span className="truncate">{currentSlide.subtitle || currentSlide.title}</span>
         <button
           type="button"
           onClick={() => handleSpeak(currentSlide.content.englishText?.[0] || currentSlide.title)}
-          className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold flex items-center gap-1 shrink-0"
+          className="px-2.5 py-1 rounded-lg bg-white shadow-2xs hover:bg-slate-100 text-amber-800 font-bold flex items-center gap-1 shrink-0"
         >
           <Volume2 className="w-3.5 h-3.5" /> শুনুন
         </button>

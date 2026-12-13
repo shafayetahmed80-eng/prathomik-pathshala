@@ -53,7 +53,7 @@ export default function RootLayout({
                 if (t === 'paper') root.classList.add('paper-mode');
                 else if (t === 'glass-light') root.classList.add('glass-light-mode');
                 else if (t === 'glass-dark') root.classList.add('glass-dark-mode');
-                var f = localStorage.getItem('pp_active_font_id') || 'anek-bangla';
+                var f = localStorage.getItem('pp_active_font_id') || 'hind-siliguri';
                 var s = localStorage.getItem('pp_active_font_size_id');
                 var fontMap = {
                   'hind-siliguri': "'Hind Siliguri', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
@@ -76,7 +76,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen bg-slate-50 text-slate-800 antialiased" suppressHydrationWarning>
+      <body className="min-h-screen bg-[#FAFCFB] text-[#0F172A] antialiased" suppressHydrationWarning>
         <PwaBootstrap />
         {children}
       </body>

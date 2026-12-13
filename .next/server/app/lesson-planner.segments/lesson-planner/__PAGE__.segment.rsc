@@ -1,11 +1,11 @@
 1:"$Sreact.fragment"
-3:"static/chunks/app/layout-75e7e49db0bc3b38.js"
-4:I[6948,["7177","$3"],"default"]
-5:I[7121,[],""]
-6:I[4581,[],""]
-:HL["/_next/static/css/02eb0cf9457ebe4b.css","style"]
+3:"static/chunks/app/layout-4aa4a8bc08123f90.js"
+4:I[16948,["7177","$3"],"default"]
+5:I[57121,[],""]
+6:I[74581,[],""]
+:HL["/_next/static/css/8b2ff23d7b2855eb.css","style"]
 :HL["https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700&family=Atma:wght@400;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Mina:wght@400;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Serif+Bengali:wght@400;600;700&display=swap","style"]
-2:T6e6,
+2:T6e8,
               try {
                 var t = localStorage.getItem('pp_theme_mode');
                 if (!t && localStorage.getItem('pp_paper_mode') === 'true') t = 'paper';
@@ -15,7 +15,7 @@
                 if (t === 'paper') root.classList.add('paper-mode');
                 else if (t === 'glass-light') root.classList.add('glass-light-mode');
                 else if (t === 'glass-dark') root.classList.add('glass-dark-mode');
-                var f = localStorage.getItem('pp_active_font_id') || 'anek-bangla';
+                var f = localStorage.getItem('pp_active_font_id') || 'hind-siliguri';
                 var s = localStorage.getItem('pp_active_font_size_id');
                 var fontMap = {
                   'hind-siliguri': "'Hind Siliguri', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
@@ -39,19 +39,19 @@ d:X
 d:C
 e:[["children",{"s":"__PAGE__","h":160,"d":{"r":"$Lf","p":"$@10","v":null,"s":"$9"}}]]
 a:[["children",{"s":"lesson-planner","h":96,"d":{"r":"$Lb","p":"$@c","v":"$d","s":"$9"},"c":"$Qe"}]]
-0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/02eb0cf9457ebe4b.css","precedence":"next"}]],["$","html",null,{"lang":"bn","className":"scroll-smooth glass-light-mode","suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","link",null,{"rel":"preconnect","href":"https://fonts.googleapis.com"}],["$","link",null,{"rel":"preconnect","href":"https://fonts.gstatic.com","crossOrigin":"anonymous"}],["$","link",null,{"href":"https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700&family=Atma:wght@400;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Mina:wght@400;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Serif+Bengali:wght@400;600;700&display=swap","rel":"stylesheet"}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}]]}],["$","body",null,{"className":"min-h-screen bg-slate-50 text-slate-800 antialiased","suppressHydrationWarning":true,"children":[["$","$L4",null,{}],["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],"$L7"]}]}]],[]]}]]}]]}]]}],"p":"$@8","v":null,"s":"$9"},"c":"$Qa"},"h":{"r":"$L11","p":"$@12","v":null,"s":"$9"}},"a":"$@13","u":"$@14","b":"jTKbpb-HC_M1GAXZwi11R"}
-15:I[1304,[],"ClientPageRoot"]
-16:"static/chunks/1492-8ea665cc982edae7.js"
-17:"static/chunks/6921-058897431131168c.js"
-18:"static/chunks/app/lesson-planner/page-17b7c0210d1ba157.js"
-19:I[2399,["1492","$16","6921","$17","1174","$18"],"default"]
-1c:I[484,[],"OutletBoundary"]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/8b2ff23d7b2855eb.css","precedence":"next"}]],["$","html",null,{"lang":"bn","className":"scroll-smooth glass-light-mode","suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","link",null,{"rel":"preconnect","href":"https://fonts.googleapis.com"}],["$","link",null,{"rel":"preconnect","href":"https://fonts.gstatic.com","crossOrigin":"anonymous"}],["$","link",null,{"href":"https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700&family=Atma:wght@400;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Mina:wght@400;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Serif+Bengali:wght@400;600;700&display=swap","rel":"stylesheet"}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}]]}],["$","body",null,{"className":"min-h-screen bg-[#FAFCFB] text-[#0F172A] antialiased","suppressHydrationWarning":true,"children":[["$","$L4",null,{}],["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],"$L7"]}]}]],[]]}]]}]]}]]}],"p":"$@8","v":null,"s":"$9"},"c":"$Qa"},"h":{"r":"$L11","p":"$@12","v":null,"s":"$9"}},"a":"$@13","u":"$@14","b":"h2rbFn73QlK7PTyyqlU6e"}
+15:I[61304,[],"ClientPageRoot"]
+16:"static/chunks/1492-e9033bf2ed814336.js"
+17:"static/chunks/6921-e6721eaef7490fa6.js"
+18:"static/chunks/app/lesson-planner/page-1dd2728de90f4f56.js"
+19:I[22399,["1492","$16","6921","$17","1174","$18"],"default"]
+1c:I[90484,[],"OutletBoundary"]
 1d:"$Sreact.suspense"
 1f:"ViewportBoundary"
-20:I[484,[],"$1f"]
+20:I[90484,[],"$1f"]
 21:"MetadataBoundary"
-22:I[484,[],"$21"]
-23:I[6869,[],"IconMark"]
+22:I[90484,[],"$21"]
+23:I[86869,[],"IconMark"]
 7:["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]
 b:["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}]
 f:["$","$1","c",{"children":[["$","$L15",null,{"Component":"$19","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@1a","$@1b"]}}],null,["$","$L1c",null,{"children":["$","$1d",null,{"name":"Next.MetadataOutlet","children":"$@1e"}]}]]}]

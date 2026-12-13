@@ -6,7 +6,7 @@ import SiteFooter from "@/components/SiteFooter";
 
 export default function ExamsPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-to-b from-sky-50 via-white to-emerald-50/30 text-slate-900 w-full overflow-x-clip">
+    <div className="min-h-screen flex flex-col bg-[#FAFCFB] text-[#0F172A] w-full overflow-x-clip">
       <SiteHeader
         pageTitle="স্মার্ট প্রশ্নপত্র ও ওয়ার্কশিট মেকার"
         pageSubtitle="এনসিটিবি ২০২৬ প্রাথমিক শিক্ষাক্রম অনুযায়ী কাস্টম প্রশ্নপত্র"

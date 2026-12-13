@@ -107,21 +107,21 @@ export default function ScienceLabVisualStage({
 
   return (
     <div
-      className={`w-full h-full rounded-3xl bg-slate-900 border border-sky-700/50 p-4 sm:p-5 flex flex-col justify-between text-white shadow-md select-none ${
+      className={`w-full h-full rounded-3xl vs-storybook-canvas border p-4 sm:p-5 flex flex-col justify-between text-slate-900 shadow-md select-none ${
         isFullTheater ? "min-h-[470px]" : "min-h-[380px]"
       }`}
     >
       {/* Header */}
-      <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-800">
+      <div className="flex items-center justify-between gap-2 pb-3 border-b border-[var(--vs-border)]">
         <div className="flex items-center gap-2.5 min-w-0">
           <span className="w-10 h-10 rounded-2xl bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-xl shrink-0">
             {deck.thumbnailEmoji || "🔬"}
           </span>
           <div className="min-w-0">
-            <span className="text-[11px] font-bold text-sky-300 block truncate">
+            <span className="text-[11px] font-bold text-sky-800 block truncate">
               {deck.grade} • প্রাথমিক বিজ্ঞান ল্যাব
             </span>
-            <h4 className="text-xs sm:text-sm font-bold text-white truncate">
+            <h4 className="text-xs sm:text-sm font-bold text-slate-900 truncate">
               {deck.lesson}
             </h4>
           </div>
@@ -147,7 +147,7 @@ export default function ScienceLabVisualStage({
                 className={`p-2 rounded-xl border text-center transition-all cursor-pointer ${
                   plantPartIdx === idx
                     ? "bg-emerald-600 text-white border-emerald-300"
-                    : "bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700"
+                    : "bg-white shadow-2xs text-slate-700 border-slate-200 hover:bg-slate-100"
                 }`}
               >
                 <span className="text-xl block">{p.emoji}</span>
@@ -158,11 +158,11 @@ export default function ScienceLabVisualStage({
             ))}
           </div>
 
-          <div className="p-4 rounded-2xl bg-slate-800/90 border border-emerald-500/30 space-y-2">
+          <div className="p-4 rounded-2xl bg-white/95 shadow-2xs border border-emerald-500/30 space-y-2">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <span className="text-3xl">{PLANT_PARTS[plantPartIdx].emoji}</span>
-                <h5 className="text-sm sm:text-base font-bold text-emerald-300">
+                <h5 className="text-sm sm:text-base font-bold text-[#006A4E]">
                   {PLANT_PARTS[plantPartIdx].name}
                 </h5>
               </div>
@@ -175,17 +175,17 @@ export default function ScienceLabVisualStage({
                 <span>কাজ শুনুন</span>
               </button>
             </div>
-            <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-800 leading-relaxed">
               {PLANT_PARTS[plantPartIdx].role}
             </p>
-            <div className="pt-2 border-t border-slate-700/80 grid grid-cols-3 gap-1.5 text-[11px] text-center">
-              <div className="p-1.5 rounded-lg bg-slate-900 text-emerald-200 font-semibold">
+            <div className="pt-2 border-t border-slate-200/80 grid grid-cols-3 gap-1.5 text-[11px] text-center">
+              <div className="p-1.5 rounded-lg bg-white shadow-2xs text-emerald-900 font-semibold">
                 🌾 বিরুৎ: ধান, মরিচ
               </div>
-              <div className="p-1.5 rounded-lg bg-slate-900 text-amber-200 font-semibold">
+              <div className="p-1.5 rounded-lg bg-white shadow-2xs text-amber-900 font-semibold">
                 🌺 গুল্ম: জবা, গোলাপ
               </div>
-              <div className="p-1.5 rounded-lg bg-slate-900 text-sky-200 font-semibold">
+              <div className="p-1.5 rounded-lg bg-white shadow-2xs text-sky-900 font-semibold">
                 🌳 বৃক্ষ: আম, কাঁঠাল
               </div>
             </div>
@@ -209,7 +209,7 @@ export default function ScienceLabVisualStage({
                 className={`p-2 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                   matterIdx === idx
                     ? "bg-sky-600 text-white border-sky-300"
-                    : "bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700"
+                    : "bg-white shadow-2xs text-slate-700 border-slate-200 hover:bg-slate-100"
                 }`}
               >
                 {st.label}
@@ -217,8 +217,8 @@ export default function ScienceLabVisualStage({
             ))}
           </div>
 
-          <div className="p-3.5 rounded-2xl bg-slate-800/90 border border-sky-500/30 space-y-2.5">
-            <div className="h-20 rounded-xl bg-slate-950 border border-slate-700 flex items-center justify-center p-3">
+          <div className="p-3.5 rounded-2xl bg-white/95 shadow-2xs border border-sky-500/30 space-y-2.5">
+            <div className="h-20 rounded-xl bg-[#F8FAFC] border border-slate-200 flex items-center justify-center p-3">
               <div className={`grid ${MATTER_STATES[matterIdx].dots}`}>
                 {Array.from({ length: 12 }).map((_, dIdx) => (
                   <span
@@ -229,16 +229,16 @@ export default function ScienceLabVisualStage({
               </div>
             </div>
             <div className="grid grid-cols-2 gap-2 text-xs">
-              <div className="p-2 rounded-lg bg-slate-900 border border-slate-700">
-                <strong className="text-sky-300 block">আকার:</strong>
+              <div className="p-2 rounded-lg bg-white shadow-2xs border border-slate-200">
+                <strong className="text-sky-800 block">আকার:</strong>
                 <span>{MATTER_STATES[matterIdx].shape}</span>
               </div>
-              <div className="p-2 rounded-lg bg-slate-900 border border-slate-700">
-                <strong className="text-amber-300 block">আয়তন:</strong>
+              <div className="p-2 rounded-lg bg-white shadow-2xs border border-slate-200">
+                <strong className="text-amber-800 block">আয়তন:</strong>
                 <span>{MATTER_STATES[matterIdx].volume}</span>
               </div>
             </div>
-            <p className="text-xs text-slate-300">
+            <p className="text-xs text-slate-700">
               {MATTER_STATES[matterIdx].particles}
             </p>
           </div>
@@ -249,7 +249,7 @@ export default function ScienceLabVisualStage({
       {deckId === "c5-science-environment-water-cycle" && (
         <div className="my-3 flex-1 flex flex-col justify-between gap-3">
           <div>
-            <p className="text-[11px] font-semibold text-sky-300 mb-1.5">
+            <p className="text-[11px] font-semibold text-sky-800 mb-1.5">
               খাদ্যশৃঙ্খলের প্রতিটি ধাপে ক্লিক করে শক্তির প্রবাহ দেখো:
             </p>
             <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
@@ -265,7 +265,7 @@ export default function ScienceLabVisualStage({
                   className={`p-2 rounded-xl border text-center transition-all cursor-pointer ${
                     chainIdx === idx
                       ? "bg-emerald-600 text-white border-emerald-300"
-                      : "bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700"
+                      : "bg-white shadow-2xs text-slate-700 border-slate-200 hover:bg-slate-100"
                   }`}
                 >
                   <span className="text-xl block">{step.emoji}</span>
@@ -277,15 +277,15 @@ export default function ScienceLabVisualStage({
             </div>
           </div>
 
-          <div className="p-3.5 rounded-2xl bg-slate-800/90 border border-emerald-500/30 space-y-2">
+          <div className="p-3.5 rounded-2xl bg-white/95 shadow-2xs border border-emerald-500/30 space-y-2">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <span className="text-3xl">{FOOD_CHAIN_STEPS[chainIdx].emoji}</span>
                 <div>
-                  <span className="text-[10px] font-bold text-amber-300 block">
+                  <span className="text-[10px] font-bold text-amber-800 block">
                     ধাপ {toBnDigits(chainIdx + 1)} / ৬
                   </span>
-                  <h5 className="text-sm sm:text-base font-bold text-white">
+                  <h5 className="text-sm sm:text-base font-bold text-slate-900">
                     {FOOD_CHAIN_STEPS[chainIdx].name}
                   </h5>
                 </div>
@@ -299,7 +299,7 @@ export default function ScienceLabVisualStage({
                 <span>শুনুন</span>
               </button>
             </div>
-            <p className="text-xs sm:text-sm text-slate-200">
+            <p className="text-xs sm:text-sm text-slate-800">
               {FOOD_CHAIN_STEPS[chainIdx].role}
             </p>
           </div>
@@ -307,9 +307,9 @@ export default function ScienceLabVisualStage({
       )}
 
       {/* Footer */}
-      <div className="pt-2.5 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
+      <div className="pt-2.5 border-t border-[var(--vs-border)] flex items-center justify-between text-[11px] text-slate-600">
         <span>এনসিটিবি প্রাথমিক বিজ্ঞান ভার্চুয়াল ল্যাব ২০২৬</span>
-        <span className="text-sky-300 font-semibold">পর্যবেক্ষণ ও পরীক্ষণ মোড</span>
+        <span className="text-sky-800 font-semibold">পর্যবেক্ষণ ও পরীক্ষণ মোড</span>
       </div>
     </div>
   );

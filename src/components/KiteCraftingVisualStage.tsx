@@ -743,8 +743,8 @@ export default function KiteCraftingVisualStage({
 
         {/* 💬 Active Hotspot Card Popup */}
         {activeHotspot && (
-          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 px-4 py-2.5 rounded-2xl bg-slate-900/95 text-white shadow-xl border border-sky-400 flex items-center gap-3 animate-scale-up">
-            <span className="text-xl p-1.5 rounded-xl bg-white/10">{activeHotspot.icon}</span>
+          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 px-4 py-2.5 rounded-2xl bg-white/95 text-slate-900 shadow-lg border-2 border-sky-500 flex items-center gap-3 animate-scale-up">
+            <span className="text-xl p-1.5 rounded-xl bg-sky-50">{activeHotspot.icon}</span>
             <div>
               <p className="text-sm font-bold text-sky-300 flex items-center gap-1.5">
                 <span>{activeHotspot.name}</span>

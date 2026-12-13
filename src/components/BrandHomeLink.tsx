@@ -93,7 +93,7 @@ export default function BrandHomeLink({
           >
             🎈
           </span>
-          <span data-brand-title="true" className="text-sm font-black bg-gradient-to-r from-emerald-600 via-teal-600 to-sky-600 bg-clip-text text-transparent">
+          <span data-brand-title="true" className="text-sm font-extrabold text-[#006A4E] group-hover:text-[#00563F] transition-colors whitespace-nowrap">
             প্রাথমিক পাঠশালা
           </span>
         </>
@@ -108,11 +108,11 @@ export default function BrandHomeLink({
             🎈
           </div>
           <div className="min-w-0">
-            <span data-brand-title="true" className="text-base sm:text-2xl font-black bg-gradient-to-r from-emerald-600 via-teal-600 to-sky-600 bg-clip-text text-transparent whitespace-nowrap block">
+            <span data-brand-title="true" className="text-base sm:text-2xl font-extrabold text-[#006A4E] group-hover:text-[#00563F] transition-colors whitespace-nowrap block leading-tight">
               প্রাথমিক পাঠশালা
             </span>
-            <span className="hidden sm:inline-block text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 group-hover:bg-emerald-200/80 transition-colors">
-              স্মার্ট এডুকেশন
+            <span className="hidden sm:block text-[11px] font-medium text-slate-600 leading-none mt-0.5">
+              এনসিটিবি ডিজিটাল পাঠশালা
             </span>
           </div>
         </>

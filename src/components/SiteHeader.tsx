@@ -227,7 +227,7 @@ export default function SiteHeader({
 
   return (
     <>
-      <header data-site-header="true" className="sticky top-0 z-40 backdrop-blur-md bg-white/95 border-b border-sky-100/90 shadow-2xs print:hidden transition-colors w-full max-w-full overflow-hidden">
+      <header data-site-header="true" className="sticky top-0 z-40 backdrop-blur-md bg-[#FAFCFB]/95 border-b border-[#DCE6E0] print:hidden transition-colors w-full max-w-full overflow-hidden">
       <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-6 h-16 sm:h-18 flex items-center justify-between gap-2 w-full max-w-full">
         {/* Left Section: Brand & Optional Subpage Title / Back Button */}
         <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
@@ -270,31 +270,27 @@ export default function SiteHeader({
         {/* Center / Desktop Navigation Links (Visible on >= 1280px) */}
         <nav
           aria-label="প্রধান লিঙ্কসমূহ"
-          className="hidden xl:flex items-center gap-0.5 text-xs font-semibold text-slate-700 bg-slate-100/90 p-1 rounded-full border border-slate-200/80 shrink-0"
+          className="hidden xl:flex items-center gap-0.5 text-[12px] font-semibold text-slate-700 bg-[#EEF4F0] p-1 rounded-full border border-[#DCE6E0] shrink-0"
         >
           {MAIN_NAV_ITEMS.map((item) => {
             const isActive = pathname === item.href;
             const activeClass =
               item.category === "teacher"
-                ? "bg-[#0F172A] text-white shadow-xs"
-                : "bg-[#006A4E] text-white shadow-xs";
+                ? "bg-[#0F172A] text-white"
+                : "bg-[#006A4E] text-white";
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`relative px-2.5 py-1.5 rounded-full transition-colors duration-150 flex items-center gap-1 whitespace-nowrap touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E] ${
+                title={item.description}
+                aria-label={item.label}
+                className={`relative px-2.5 py-1 rounded-full transition-colors duration-150 flex items-center whitespace-nowrap touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E] ${
                   isActive
                     ? activeClass
-                    : "hover:bg-white text-slate-700 hover:text-slate-950"
+                    : "hover:bg-white text-slate-700 hover:text-[#006A4E]"
                 }`}
               >
-                <span>{item.icon}</span>
-                <span className="pt-[1px]">{item.label}</span>
-                {item.badge && !isActive && (
-                  <span className="text-[9px] px-1.5 py-0.5 rounded-full font-semibold bg-[#EEF8F3] text-[#00563F] border border-[#CBEADB] leading-none">
-                    {item.badge}
-                  </span>
-                )}
+                <span className="pt-[1px]">{item.shortLabel}</span>
               </Link>
             );
           })}

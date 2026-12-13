@@ -6,7 +6,7 @@ import SiteFooter from "@/components/SiteFooter";
 
 export default function RhymesPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-to-b from-rose-50 via-white to-amber-50/30 text-slate-900 w-full overflow-x-clip">
+    <div className="min-h-screen flex flex-col bg-[#FAFCFB] text-[#0F172A] w-full overflow-x-clip">
       <SiteHeader
         pageTitle="গল্প ও ছড়ার অডিও কর্নার"
         pageSubtitle="ছড়া, কবিতা, আবৃত্তি ও কারাওকে"
