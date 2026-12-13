@@ -2,7 +2,13 @@ import crypto from "crypto";
 import fs from "fs/promises";
 import path from "path";
 
-export type TtsProviderId = "static-cache" | "azure" | "gemini" | "edge" | "google-fallback";
+export type TtsProviderId =
+  | "static-cache"
+  | "custom-human"
+  | "azure"
+  | "gemini"
+  | "edge"
+  | "google-fallback";
 
 export interface WordTimingItem {
   text: string;
@@ -10,7 +16,23 @@ export interface WordTimingItem {
   durationMs: number;
 }
 
+export interface StaticCacheBinaryMeta {
+  contentType: string;
+  words: WordTimingItem[];
+  durationMs: number;
+  provider: TtsProviderId;
+}
+
 export interface StaticCachePayload {
+  audioBase64: string;
+  contentType: string;
+  words: WordTimingItem[];
+  durationMs: number;
+  provider: TtsProviderId;
+}
+
+export interface StaticCacheEntry {
+  buffer: Uint8Array;
   audioBase64: string;
   contentType: string;
   words: WordTimingItem[];
@@ -46,35 +68,95 @@ export function computeStaticCacheHash(params: {
   return crypto.createHash("sha256").update(canonical, "utf8").digest("hex").slice(0, 24);
 }
 
-export async function getStaticCacheCount(): Promise<number> {
+export async function getStaticCacheCount(cacheDir: string = STATIC_CACHE_DIR): Promise<number> {
   try {
-    const files = await fs.readdir(STATIC_CACHE_DIR);
-    return files.filter((f) => /^[a-f0-9]{24}\.json$/i.test(f)).length;
+    const files = await fs.readdir(cacheDir);
+    const uniqueHashes = new Set<string>();
+    const metaHashes = new Set<string>();
+    const audioHashes = new Set<string>();
+
+    for (const file of files) {
+      const legacyMatch = file.match(/^([a-f0-9]{24})\.json$/i);
+      if (legacyMatch) {
+        uniqueHashes.add(legacyMatch[1].toLowerCase());
+        continue;
+      }
+      const metaMatch = file.match(/^([a-f0-9]{24})\.meta\.json$/i);
+      if (metaMatch) {
+        metaHashes.add(metaMatch[1].toLowerCase());
+        continue;
+      }
+      const audioMatch = file.match(/^([a-f0-9]{24})\.(mp3|wav)$/i);
+      if (audioMatch) {
+        audioHashes.add(audioMatch[1].toLowerCase());
+      }
+    }
+
+    for (const hash of metaHashes) {
+      if (audioHashes.has(hash)) {
+        uniqueHashes.add(hash);
+      }
+    }
+
+    return uniqueHashes.size;
   } catch {
     return 0;
   }
 }
 
+function isAllowedTier(provider: TtsProviderId | undefined, requestedTier: string): boolean {
+  // If user explicitly forced BYOK Azure/Gemini, only serve static hit if it came from that tier
+  if ((requestedTier === "azure" || requestedTier === "gemini") && provider !== requestedTier) {
+    return false;
+  }
+  return true;
+}
+
 export async function readStaticCacheEntry(
   hash: string,
-  requestedTier: string
-): Promise<StaticCachePayload | null> {
+  requestedTier: string,
+  cacheDir: string = STATIC_CACHE_DIR
+): Promise<StaticCacheEntry | null> {
   if (!/^[a-f0-9]{24}$/i.test(hash)) return null;
+
+  // 1. Prefer compact binary <hash>.mp3/.wav + <hash>.meta.json
   try {
-    const filePath = path.join(STATIC_CACHE_DIR, `${hash}.json`);
+    const metaRaw = await fs.readFile(path.join(cacheDir, `${hash}.meta.json`), "utf8");
+    const meta = JSON.parse(metaRaw) as StaticCacheBinaryMeta;
+    if (meta?.contentType) {
+      if (!isAllowedTier(meta.provider, requestedTier)) {
+        return null;
+      }
+      const ext = meta.contentType.toLowerCase().includes("wav") ? "wav" : "mp3";
+      const audioBuf = await fs.readFile(path.join(cacheDir, `${hash}.${ext}`));
+      if (audioBuf.length > 0) {
+        return {
+          buffer: new Uint8Array(audioBuf),
+          audioBase64: audioBuf.toString("base64"),
+          contentType: meta.contentType,
+          words: Array.isArray(meta.words) ? meta.words : [],
+          durationMs: typeof meta.durationMs === "number" ? meta.durationMs : 1500,
+          provider: meta.provider || "static-cache",
+        };
+      }
+    }
+  } catch {
+    // Fall through to legacy <hash>.json bundle
+  }
+
+  // 2. Legacy <hash>.json bundle fallback
+  try {
+    const filePath = path.join(cacheDir, `${hash}.json`);
     const raw = await fs.readFile(filePath, "utf8");
     const parsed = JSON.parse(raw) as StaticCachePayload;
     if (!parsed?.audioBase64 || !parsed?.contentType) return null;
-
-    // If user explicitly forced BYOK Azure/Gemini, only serve static hit if it came from that tier
-    if (
-      (requestedTier === "azure" || requestedTier === "gemini") &&
-      parsed.provider !== requestedTier
-    ) {
+    if (!isAllowedTier(parsed.provider, requestedTier)) {
       return null;
     }
 
+    const audioBuf = Buffer.from(parsed.audioBase64, "base64");
     return {
+      buffer: new Uint8Array(audioBuf),
       audioBase64: parsed.audioBase64,
       contentType: parsed.contentType,
       words: Array.isArray(parsed.words) ? parsed.words : [],
@@ -84,6 +166,40 @@ export async function readStaticCacheEntry(
   } catch {
     return null;
   }
+}
+
+export async function writeStaticCacheEntry(
+  hash: string,
+  entry: {
+    buffer: Uint8Array;
+    contentType: string;
+    words: WordTimingItem[];
+    durationMs: number;
+    provider: TtsProviderId;
+  },
+  cacheDir: string = STATIC_CACHE_DIR
+): Promise<void> {
+  if (!/^[a-f0-9]{24}$/i.test(hash)) {
+    throw new Error("Invalid static cache hash");
+  }
+  // Never persist emergency Google Translate fallback audio to static disk cache
+  if (entry.provider === "google-fallback") {
+    return;
+  }
+
+  await fs.mkdir(cacheDir, { recursive: true });
+  const ext = entry.contentType.toLowerCase().includes("wav") ? "wav" : "mp3";
+  const audioPath = path.join(cacheDir, `${hash}.${ext}`);
+  const metaPath = path.join(cacheDir, `${hash}.meta.json`);
+  const meta: StaticCacheBinaryMeta = {
+    contentType: entry.contentType,
+    words: Array.isArray(entry.words) ? entry.words : [],
+    durationMs: entry.durationMs,
+    provider: entry.provider,
+  };
+
+  await fs.writeFile(audioPath, entry.buffer);
+  await fs.writeFile(metaPath, JSON.stringify(meta), "utf8");
 }
 
 function escapeXml(raw: string): string {
