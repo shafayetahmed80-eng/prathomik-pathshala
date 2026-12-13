@@ -1101,7 +1101,7 @@ function computePhraseProsody(
 function packSentencesToLimit(raw: string, maxLen: number): string[] {
   if (raw.length <= maxLen) return [raw];
   const sentences =
-    raw.match(/(?:[^।?!.]|\b(?:Ms|Mr|Dr)\.)+(?:[।?!.]+['’”"]*)?|[।?!.]+['’”"]*/g) || [raw];
+    raw.match(/(?:\b(?:Mrs|Ms|Mr|Dr)\.|[^।?!.])+(?:[।?!.]+['’”"]*)?|[।?!.]+['’”"]*/g) || [raw];
   const chunks: string[] = [];
   let current = "";
 

@@ -315,7 +315,7 @@ test("Rhymes group into cohesive stanzas without excessive tiny clips and weight
   const ppSt3DidimoniKeys = singleRepeat.filter((s) => s.voice === "didimoni").map((s) => s.assetKey);
   assert.equal(new Set(ppSt3DidimoniKeys).size, ppSt3DidimoniKeys.length);
 
-  // Abbreviation "Ms." inside >165-char English line is not split mid-sentence, and unspaced quote keeps non-empty wordTargets
+  // Abbreviation "Ms." / "Mr." / "Dr." straddling the 165-char wrap boundary stays glued to its sentence, and unspaced quote keeps non-empty wordTargets
   const edgeSynthetic = {
     id: "syn-edge",
     classId: "class-4",
@@ -328,7 +328,7 @@ test("Rhymes group into cohesive stanzas without excessive tiny clips and weight
     language: "en-US",
     moralOrTheme: "",
     lines: [
-      "Their friendly school teacher Ms. Anita always arrives early in the morning to arrange the classroom books neatly for every single student in class four. Everyone listens carefully.",
+      "Morning assembly starts cleanly outside in the green schoolyard where every student lines up quietly together. Then our friendly class teacher Ms. Anita greets everyone warmly before class.",
       "মা বলল,'ভালো'",
     ],
   };
@@ -339,7 +339,10 @@ test("Rhymes group into cohesive stanzas without excessive tiny clips and weight
     isDuetMode: false,
     isRepeatMode: false,
   });
-  assert.ok(!edgeSolo.some((s) => s.text.endsWith("Ms.")), "Must not split after honorific Ms.");
+  const line0Chunks = edgeSolo.filter((s) => s.lineIndices.includes(0));
+  assert.equal(line0Chunks.length, 2);
+  assert.ok(!line0Chunks[0].text.endsWith("Ms."), "Must not split after honorific Ms.");
+  assert.ok(line0Chunks[1].text.includes("Ms. Anita"), "Ms. must stay glued to Anita in second chunk");
   const unspacedDuet = buildSingleLineSegments(
     { ...edgeSynthetic, language: "bn-BD" },
     1,
