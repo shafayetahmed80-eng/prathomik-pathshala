@@ -7,18 +7,29 @@ import {
   synthesizeAzureRestTts,
   synthesizeGeminiTts,
   type TtsProviderId,
+  type WordTimingItem,
 } from "@/utils/ttsProviders";
+import { readCustomAudioAsset } from "@/utils/customAudio";
+import {
+  formatSignedHz,
+  formatSignedPercent,
+  parseDeltaNumber,
+  resolveVoiceConfig,
+  sanitizeTextForTTS,
+} from "@/utils/ttsText";
+import {
+  EdgeCircuitTracker,
+  sanitizeFallbackReason,
+  synthesizerWithCoalescedRetry,
+  type EdgeSynthResult,
+} from "@/utils/edgeSynthesis";
 
 // Ensure ws library uses pure JavaScript masking to prevent native bufferutil issues
 if (!process.env.WS_NO_BUFFER_UTIL) {
   process.env.WS_NO_BUFFER_UTIL = "1";
 }
 
-export interface WordTiming {
-  text: string;
-  offsetMs: number;
-  durationMs: number;
-}
+export type WordTiming = WordTimingItem;
 
 interface CachedAudioEntry {
   buffer: Uint8Array;
@@ -28,109 +39,12 @@ interface CachedAudioEntry {
   provider: Exclude<TtsProviderId, "google-fallback">;
 }
 
-// In-memory LRU cache strictly for verified Neural/Static/Studio synthesis (never caches Google fallback)
+// In-memory LRU cache strictly for verified Neural/Static/Studio/Custom audio (never caches Google fallback)
 const audioCache = new Map<string, CachedAudioEntry>();
 const MAX_CACHE_ENTRIES = 600;
 
-// Persistent MsEdgeTTS client instances for connection reuse
-const edgeClients = new Map<string, { client: MsEdgeTTS; readyPromise: Promise<void> }>();
-
 // Circuit breaker state to avoid hanging if Microsoft Edge TTS experiences sustained outage
-let consecutiveEdgeFailures = 0;
-let circuitOpenUntil = 0;
-const MAX_CONSECUTIVE_FAILURES = 4;
-const CIRCUIT_OPEN_COOLDOWN_MS = 20 * 1000;
-
-interface PersonaConfig {
-  edgeVoice: string;
-  basePitchHz: number;
-  baseRatePct: number;
-}
-
-const PERSONA_CONFIGS: Record<string, PersonaConfig> = {
-  // 6 Authentic Studio Voice Personas (Using all 4 Bengali Neural Voices + Pitch Tuning)
-  didimoni: { edgeVoice: "bn-BD-NabanitaNeural", basePitchHz: 3, baseRatePct: -3 },
-  shikkhok: { edgeVoice: "bn-BD-PradeepNeural", basePitchHz: -2, baseRatePct: -2 },
-  khukumoni: { edgeVoice: "bn-IN-TanishaaNeural", basePitchHz: 10, baseRatePct: 5 },
-  kishor: { edgeVoice: "bn-IN-BashkarNeural", basePitchHz: 5, baseRatePct: 6 },
-  dadu: { edgeVoice: "bn-BD-PradeepNeural", basePitchHz: -9, baseRatePct: -12 },
-  buddy: { edgeVoice: "en-US-AnaNeural", basePitchHz: 0, baseRatePct: 0 },
-  // Legacy & English secondary character mappings
-  nabanita: { edgeVoice: "bn-BD-NabanitaNeural", basePitchHz: 2, baseRatePct: -4 },
-  pradeep: { edgeVoice: "bn-BD-PradeepNeural", basePitchHz: -2, baseRatePct: -2 },
-  ana: { edgeVoice: "en-US-AnaNeural", basePitchHz: 0, baseRatePct: 0 },
-  guy: { edgeVoice: "en-US-GuyNeural", basePitchHz: -1, baseRatePct: -2 },
-  neerja: { edgeVoice: "en-IN-NeerjaNeural", basePitchHz: 1, baseRatePct: -2 },
-  prabhat: { edgeVoice: "en-IN-PrabhatNeural", basePitchHz: -1, baseRatePct: -2 },
-};
-
-function getOrCreateEdgeClient(voiceName: string): { client: MsEdgeTTS; ready: Promise<void> } {
-  let entry = edgeClients.get(voiceName);
-  if (!entry) {
-    const client = new MsEdgeTTS({
-      connectionTimeoutMs: 5000,
-      synthesisTimeoutMs: 14000,
-    });
-    const ready = client.setMetadata(voiceName, OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3, {
-      wordBoundaryEnabled: true,
-    });
-    entry = { client, readyPromise: ready };
-    edgeClients.set(voiceName, entry);
-  }
-  return { client: entry.client, ready: entry.readyPromise };
-}
-
-function resetEdgeClient(voiceName: string) {
-  const entry = edgeClients.get(voiceName);
-  edgeClients.delete(voiceName);
-  if (entry) {
-    try {
-      entry.client.close();
-    } catch {
-      // Socket already closed
-    }
-  }
-}
-
-/**
- * Normalizes Bengali & English recitation text for Edge Neural TTS
- * without stripping meaningful pauses or compound word boundaries.
- */
-function sanitizeTextForTTS(raw: string): string {
-  return raw
-    .replace(/&/g, " এবং ")
-    .replace(/[<>{}[\]\\/]/g, " ")
-    // Convert riddle/clarification parentheticals like "কে? (প্রজাপতি)" into a playful pause
-    .replace(/\(([^)]+)\)/g, " ... $1")
-    .replace(/["'“”‘’]/g, "")
-    .replace(/[\u0000-\u0009\u000B-\u001F\u007F-\u009F]/g, "")
-    .replace(/॥/g, "। ")
-    .replace(/;/g, ", ")
-    .replace(/:\s*/g, " — ")
-    .replace(/[ \t]+/g, " ")
-    .replace(/\n{2,}/g, "\n")
-    .trim()
-    .slice(0, 1500);
-}
-
-function formatSignedHz(val: number): string {
-  const clamped = Math.max(-30, Math.min(35, Math.round(val)));
-  return `${clamped >= 0 ? "+" : ""}${clamped}Hz`;
-}
-
-function formatSignedPercent(val: number, min = -45, max = 45): string {
-  const clamped = Math.max(min, Math.min(max, Math.round(val)));
-  return `${clamped >= 0 ? "+" : ""}${clamped}%`;
-}
-
-function parseDeltaNumber(raw: string | null, min: number, max: number): number | null {
-  if (!raw) return null;
-  const match = raw.trim().match(/^([+-]?\d{1,3})/);
-  if (!match) return null;
-  const num = parseInt(match[1], 10);
-  if (!Number.isFinite(num)) return null;
-  return Math.max(min, Math.min(max, num));
-}
+const edgeCircuit = new EdgeCircuitTracker(4, 20 * 1000);
 
 function parseMetadataChunk(rawChunk: Buffer | string): WordTiming[] {
   const timings: WordTiming[] = [];
@@ -167,24 +81,32 @@ async function synthesizeEdgeTtsOnce(
   voiceName: string,
   options: { pitch: string; rate: string; volume: string },
   timeoutMs: number
-): Promise<{ buffer: Buffer; words: WordTiming[]; durationMs: number }> {
-  return new Promise((resolve, reject) => {
-    let settled = false;
-    const finishError = (err: unknown) => {
-      if (settled) return;
-      settled = true;
-      clearTimeout(timer);
-      reject(err);
-    };
+): Promise<EdgeSynthResult> {
+  const client = new MsEdgeTTS({
+    connectionTimeoutMs: 5500,
+    synthesisTimeoutMs: 9000,
+  });
 
-    const timer = setTimeout(() => {
-      resetEdgeClient(voiceName);
-      finishError(new Error(`Edge TTS timed out after ${timeoutMs}ms`));
-    }, timeoutMs);
+  try {
+    return await new Promise<EdgeSynthResult>((resolve, reject) => {
+      let settled = false;
+      const timer = setTimeout(() => {
+        if (settled) return;
+        settled = true;
+        reject(new Error(`Edge TTS timed out after ${timeoutMs}ms`));
+      }, timeoutMs);
 
-    try {
-      const { client, ready } = getOrCreateEdgeClient(voiceName);
-      ready
+      const finishError = (err: unknown) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        reject(err);
+      };
+
+      client
+        .setMetadata(voiceName, OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3, {
+          wordBoundaryEnabled: true,
+        })
         .then(() => {
           if (settled) return;
           const { audioStream, metadataStream } = client.toStream(text, {
@@ -207,9 +129,13 @@ async function synthesizeEdgeTtsOnce(
           audioStream.on("data", (chunk: Buffer) => chunks.push(chunk));
           audioStream.on("end", () => {
             if (settled) return;
-            settled = true;
-            clearTimeout(timer);
             const buffer = Buffer.concat(chunks);
+            if (buffer.length <= 500) {
+              finishError(new Error(`Edge TTS returned insufficient audio (${buffer.length} bytes)`));
+              return;
+            }
+            settled = true;
+            if (timer) clearTimeout(timer);
             const lastWord = words[words.length - 1];
             const estimatedByBitrate = Math.round(buffer.length / 6); // 48kbps mono MP3 ~ 6 bytes/ms
             const durationMs = lastWord
@@ -218,38 +144,23 @@ async function synthesizeEdgeTtsOnce(
             resolve({ buffer, words, durationMs });
           });
           audioStream.on("error", (err: unknown) => {
-            resetEdgeClient(voiceName);
             finishError(err);
+          });
+          audioStream.on("close", () => {
+            if (!settled) {
+              finishError(new Error("Edge TTS audio stream closed before completion"));
+            }
           });
         })
         .catch((err) => {
-          resetEdgeClient(voiceName);
           finishError(err);
         });
-    } catch (err) {
-      resetEdgeClient(voiceName);
-      finishError(err);
-    }
-  });
-}
-
-async function synthesizeEdgeTts(
-  text: string,
-  voiceName: string,
-  options: { pitch: string; rate: string; volume: string }
-): Promise<{ buffer: Buffer; words: WordTiming[]; durationMs: number }> {
-  const effectiveTimeout = Math.max(9000, Math.min(20000, text.length * 25 + 6500));
-
-  try {
-    return await synthesizeEdgeTtsOnce(text, voiceName, options, effectiveTimeout);
-  } catch (firstErr) {
-    // Reconnect once on a fresh WebSocket in case the pooled socket went stale
-    resetEdgeClient(voiceName);
-    await new Promise((r) => setTimeout(r, 80));
+    });
+  } finally {
     try {
-      return await synthesizeEdgeTtsOnce(text, voiceName, options, effectiveTimeout);
+      client.close();
     } catch {
-      throw firstErr;
+      // Socket already closed
     }
   }
 }
@@ -312,8 +223,9 @@ function buildSuccessResponse(
     "X-TTS-Provider": entry.provider,
     Vary: "x-tts-provider",
   };
-  if (fallbackReason) {
-    extraHeaders["X-TTS-Fallback-Reason"] = fallbackReason.slice(0, 120);
+  const safeFallbackReason = sanitizeFallbackReason(fallbackReason);
+  if (safeFallbackReason) {
+    extraHeaders["X-TTS-Fallback-Reason"] = safeFallbackReason;
   }
 
   if (format === "bundle") {
@@ -365,6 +277,7 @@ export async function GET(request: NextRequest) {
   const reqRateDelta = searchParams.get("rateDelta");
   const reqVolume = searchParams.get("volume");
   const mood = searchParams.get("mood") || "melody";
+  const assetKey = searchParams.get("assetKey")?.trim() || "";
   const format = searchParams.get("format") === "bundle" ? "bundle" : "audio";
 
   const requestedProvider = (
@@ -390,26 +303,12 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: "Invalid text parameter after sanitization" }, { status: 400 });
   }
 
-  const englishVoiceMap: Record<string, string> = {
-    neerja: "en-IN-NeerjaNeural",
-    prabhat: "en-IN-PrabhatNeural",
-    guy: "en-US-GuyNeural",
-    ana: "en-US-AnaNeural",
-    buddy: "en-US-AnaNeural",
-  };
   const isIndianEnglish = !isBengali && lang.toLowerCase().includes("in");
-
-  const persona = PERSONA_CONFIGS[voice];
-  const edgeVoice = persona
-    ? persona.edgeVoice
-    : isBengali
-    ? voice === "pradeep"
-      ? "bn-BD-PradeepNeural"
-      : "bn-BD-NabanitaNeural"
-    : englishVoiceMap[voice] || (isIndianEnglish ? "en-IN-NeerjaNeural" : "en-US-AnaNeural");
-
-  const basePitchHz = persona ? persona.basePitchHz : isBengali ? 2 : 0;
-  const baseRatePct = persona ? persona.baseRatePct : isBengali ? -4 : -2;
+  const { edgeVoice, basePitchHz, baseRatePct } = resolveVoiceConfig(
+    voice,
+    isBengali,
+    isIndianEnglish
+  );
 
   const pitchDelta = parseDeltaNumber(reqPitchDelta, -15, 15);
   let pitch: string;
@@ -457,7 +356,7 @@ export async function GET(request: NextRequest) {
       ? "gemini"
       : "edge";
 
-  const cacheKey = `${targetTier}:${edgeVoice}:${pitch}:${rate}:${volume}:${mood}:${cleanText}`;
+  const cacheKey = `${assetKey ? `asset=${assetKey}:` : ""}${targetTier}:${edgeVoice}:${pitch}:${rate}:${volume}:${mood}:${cleanText}`;
 
   // 0. Check in-memory LRU cache (0ms latency)
   const cached = audioCache.get(cacheKey);
@@ -465,7 +364,23 @@ export async function GET(request: NextRequest) {
     return buildSuccessResponse(cached, format);
   }
 
-  // 0b. Check static pre-generated asset bundle on disk (public/audio/tts-cache/<sha256>.json)
+  // 0a. Check optional human-recorded custom asset override ahead of static cache & Tier-2/Edge
+  if (assetKey) {
+    const customAsset = await readCustomAudioAsset(assetKey);
+    if (customAsset) {
+      const customEntry: CachedAudioEntry = {
+        buffer: customAsset.buffer,
+        contentType: customAsset.contentType,
+        words: customAsset.words,
+        durationMs: customAsset.durationMs,
+        provider: "custom-human",
+      };
+      storeInCache(cacheKey, customEntry);
+      return buildSuccessResponse(customEntry, format);
+    }
+  }
+
+  // 0b. Check static pre-generated asset bundle on disk (public/audio/tts-cache/<sha256>)
   const staticHash = computeStaticCacheHash({
     voice: edgeVoice,
     pitch,
@@ -476,7 +391,7 @@ export async function GET(request: NextRequest) {
   const staticHit = await readStaticCacheEntry(staticHash, requestedProvider);
   if (staticHit) {
     const staticEntry: CachedAudioEntry = {
-      buffer: new Uint8Array(Buffer.from(staticHit.audioBase64, "base64")),
+      buffer: staticHit.buffer,
       contentType: staticHit.contentType,
       words: staticHit.words,
       durationMs: staticHit.durationMs,
@@ -514,6 +429,8 @@ export async function GET(request: NextRequest) {
         storeInCache(cacheKey, entry);
         return buildSuccessResponse(entry, format);
       }
+      tierFallbackReason = "azure-empty-audio";
+      console.warn("[TTS API] Tier-2 Azure Speech returned insufficient audio, falling back to Edge Neural");
     } catch (err) {
       tierFallbackReason = err instanceof Error ? err.message : "azure-failed";
       console.warn("[TTS API] Tier-2 Azure Speech failed, falling back to Edge Neural:", tierFallbackReason);
@@ -540,47 +457,74 @@ export async function GET(request: NextRequest) {
         storeInCache(cacheKey, entry);
         return buildSuccessResponse(entry, format);
       }
+      tierFallbackReason = "gemini-empty-audio";
+      console.warn("[TTS API] Tier-2 Gemini TTS returned insufficient audio, falling back to Edge Neural");
     } catch (err) {
       tierFallbackReason = err instanceof Error ? err.message : "gemini-failed";
       console.warn("[TTS API] Tier-2 Gemini TTS failed, falling back to Edge Neural:", tierFallbackReason);
     }
   } else if (requestedProvider === "azure" || requestedProvider === "gemini") {
     tierFallbackReason = `missing-${requestedProvider}-key`;
+    console.warn("[TTS API] Tier-2 requested without key, falling back to Edge Neural:", tierFallbackReason);
   }
 
-  const isCircuitOpen = Date.now() < circuitOpenUntil;
+  const isCircuitOpen = edgeCircuit.isOpen();
+  const edgeCoalesceKey = `edge:${edgeVoice}:${pitch}:${rate}:${volume}:${cleanText}`;
+  let edgeErrMsg: string | undefined;
 
-  // 2. Primary Zero-Cost Engine: Microsoft Edge Neural Voice (if circuit is closed)
-  if (!isCircuitOpen) {
+  // 2. Primary Zero-Cost Engine: Microsoft Edge Neural Voice (isolated socket per attempt + request coalescing)
+  if (isCircuitOpen) {
+    edgeErrMsg = "edge-circuit-open";
+  } else {
     try {
-      const { buffer, words, durationMs } = await synthesizeEdgeTts(cleanText, edgeVoice, {
-        pitch,
-        rate,
-        volume,
-      });
+      const { buffer, words, durationMs } = await synthesizerWithCoalescedRetry(
+        edgeCoalesceKey,
+        (attempt) =>
+          synthesizeEdgeTtsOnce(
+            cleanText,
+            edgeVoice,
+            { pitch, rate, volume },
+            attempt === 1 ? 5500 : 7500
+          ),
+        {
+          maxAttempts: 3,
+          baseDelayMs: 100,
+          circuitTracker: edgeCircuit,
+        }
+      );
 
-      if (buffer && buffer.length > 500) {
-        consecutiveEdgeFailures = 0;
-        const entry: CachedAudioEntry = {
-          buffer: new Uint8Array(buffer),
-          contentType: "audio/mpeg",
-          words,
-          durationMs,
-          provider: "edge",
-        };
-        storeInCache(cacheKey, entry);
-        return buildSuccessResponse(entry, format, tierFallbackReason);
-      }
+      const entry: CachedAudioEntry = {
+        buffer: new Uint8Array(buffer),
+        contentType: "audio/mpeg",
+        words,
+        durationMs,
+        provider: "edge",
+      };
+      storeInCache(cacheKey, entry);
+      return buildSuccessResponse(entry, format, tierFallbackReason);
     } catch (err) {
-      console.error("[TTS API] Edge Neural TTS failed for voice", edgeVoice, "reason:", err);
-      consecutiveEdgeFailures++;
-      if (consecutiveEdgeFailures >= MAX_CONSECUTIVE_FAILURES) {
-        circuitOpenUntil = Date.now() + CIRCUIT_OPEN_COOLDOWN_MS;
-      }
+      edgeErrMsg = err instanceof Error ? err.message : "edge-failed";
+      console.error("[TTS API] Edge Neural TTS failed for voice", edgeVoice, "reason:", edgeErrMsg);
     }
   }
 
-  // 3. Resilient Secondary Fallback: Google Translate TTS (never poisons Edge cache!)
+  // 3. Resilient Secondary Fallback: Google Translate TTS (never caches in LRU/static cache)
+  const fallbackReason = sanitizeFallbackReason(
+    tierFallbackReason && edgeErrMsg
+      ? `${tierFallbackReason}; ${edgeErrMsg}`
+      : tierFallbackReason || edgeErrMsg || "edge-unavailable"
+  );
+  console.warn(
+    "[TTS API] Falling back to google-fallback",
+    JSON.stringify({
+      voice: edgeVoice,
+      targetTier,
+      circuitOpen: isCircuitOpen,
+      reason: fallbackReason,
+      textLength: cleanText.length,
+    })
+  );
+
   try {
     const tl = isIndianEnglish ? "en-in" : isBengali ? "bn" : "en";
     const parts = splitForGoogleFallback(cleanText, 170);
@@ -599,6 +543,7 @@ export async function GET(request: NextRequest) {
           Referer: "https://translate.google.com/",
         },
         cache: "no-store",
+        signal: AbortSignal.timeout(10000),
       });
 
       if (!response.ok) {
@@ -613,6 +558,9 @@ export async function GET(request: NextRequest) {
     }
 
     const combined = new Uint8Array(Buffer.concat(buffers));
+    if (combined.length === 0) {
+      return NextResponse.json({ error: "Google fallback returned empty audio" }, { status: 502 });
+    }
     const estimatedDurationMs = Math.round(combined.length / 4); // ~32kbps Google MP3 approx
 
     return buildSuccessResponse(
@@ -623,7 +571,8 @@ export async function GET(request: NextRequest) {
         durationMs: estimatedDurationMs,
         provider: "google-fallback",
       },
-      format
+      format,
+      fallbackReason
     );
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : "Internal TTS generation error";
