@@ -147,17 +147,82 @@ test("Duet mode switches character voices on single-quoted story dialogue (ম�
   const helloHello = RHYMES_STORIES_DATA.find((r) => r.id === "c3-en-3");
   assert.equal(hasDialogueLines(helloHello), false);
 
-  // শিক্ষাগুরুর মর্যাদা (c5-11): "শিক্ষকে কন" maps to শিক্ষক (shikkhok), not বাদশাহ
+  // শিক্ষাগুরুর মর্যাদা (c5-11): hasDialogueLines true; startIndex = 0 clears multi-line quote before "শিক্ষকে কন"
   const shikkhaGuru = RHYMES_STORIES_DATA.find((r) => r.id === "c5-11");
-  const guruDuet = buildExpressiveSequence(shikkhaGuru, 15, {
+  assert.equal(hasDialogueLines(shikkhaGuru), true);
+  const guruFromStart = buildExpressiveSequence(shikkhaGuru, 0, {
     mood: "drama",
     playbackSpeed: 1,
     effectiveVoice: "didimoni",
     isDuetMode: true,
     isRepeatMode: false,
   });
-  const teacherReply = guruDuet.find((s) => s.text.includes("জাহাঁপনা"));
+  const teacherIntro = guruFromStart.find((s) => s.text.includes("শিক্ষকে কন"));
+  assert.equal(teacherIntro?.voice, "didimoni");
+  assert.equal(teacherIntro?.duetSpeaker?.name, "মূল আবৃত্তিকার");
+  const teacherReply = guruFromStart.find((s) => s.text.includes("জাহাঁপনা"));
   assert.equal(teacherReply?.voice, "shikkhok");
+  const teacherFinalPraise = guruFromStart.find((s) => s.text.includes("উন্নত হলো শিক্ষাগুরুর শির"));
+  assert.equal(teacherFinalPraise?.voice, "shikkhok");
+
+  // Non-dialogue quoted labels/recalled phrases near character names must NOT split or misattribute
+  const tuktuk = RHYMES_STORIES_DATA.find((r) => r.id === "c5-4");
+  const tuktukDuet = buildExpressiveSequence(tuktuk, 0, {
+    mood: "melody",
+    playbackSpeed: 1,
+    effectiveVoice: "didimoni",
+    isDuetMode: true,
+    isRepeatMode: false,
+  });
+  const tuktukLine3 = tuktukDuet.filter((s) => s.lineIndices.includes(3));
+  const tuktukLine6 = tuktukDuet.filter((s) => s.lineIndices.includes(6));
+  assert.ok(tuktukLine3.every((s) => s.voice === "didimoni" && s.duetSpeaker?.name === "মূল আবৃত্তিকার"));
+  assert.ok(tuktukLine6.every((s) => s.voice === "didimoni" && s.duetSpeaker?.name === "মূল আবৃত্তিকার"));
+  assert.ok(!tuktukLine3.some((s) => s.text.trim() === "চিকু।"));
+  assert.ok(!tuktukLine6.some((s) => s.text.trim() === "প্রাণীদের বন্ধু"));
+
+  const baghKheko = RHYMES_STORIES_DATA.find((r) => r.id === "c4-6");
+  const baghDuet = buildExpressiveSequence(baghKheko, 6, {
+    mood: "drama",
+    playbackSpeed: 1,
+    effectiveVoice: "didimoni",
+    isDuetMode: true,
+    isRepeatMode: false,
+  });
+  const baghRecalledLine = baghDuet.filter((s) => s.lineIndices.includes(6));
+  assert.equal(baghRecalledLine.length, 1);
+  assert.equal(baghRecalledLine[0].voice, "didimoni");
+
+  // Mid-line closing quote clears openQuoteSpeaker and earlier sentence "-কে" objects are excluded
+  const synthetic = {
+    id: "syn-test",
+    classId: "class-3",
+    gradeName: "৩য় শ্রেণি",
+    title: "পরীক্ষা",
+    author: "পরীক্ষা",
+    category: "ছড়া ও কবিতা",
+    icon: "📖",
+    themeColor: "",
+    language: "bn-BD",
+    moralOrTheme: "",
+    lines: [
+      "বাবা বলল, 'শোনো,",
+      "এটা শেষ হলো।' সে চলে গেল।",
+      "মা টুটুলকে জড়িয়ে ধরল। আর বলল, 'ভালো থেকো'।",
+    ],
+  };
+  const synSeq = buildExpressiveSequence(synthetic, 0, {
+    mood: "melody",
+    playbackSpeed: 1,
+    effectiveVoice: "didimoni",
+    isDuetMode: true,
+    isRepeatMode: false,
+  });
+  assert.equal(synSeq[1].voice, "shikkhok");
+  const synLine2Intro = synSeq.find((s) => s.lineIndices.includes(2) && s.text.includes("জড়িয়ে"));
+  const synLine2Quote = synSeq.find((s) => s.lineIndices.includes(2) && s.text.includes("ভালো থেকো"));
+  assert.equal(synLine2Intro?.voice, "didimoni");
+  assert.equal(synLine2Quote?.voice, "didimoni");
 
   // ময়লার বাকসো (c3-1) Duet mode: colon-attributed lines use character voices and keep narration split cleanly
   const moylarBakso = RHYMES_STORIES_DATA.find((r) => r.id === "c3-1");
@@ -246,6 +311,41 @@ test("Rhymes group into cohesive stanzas without excessive tiny clips and weight
     { mood: "melody", playbackSpeed: 1, effectiveVoice: "didimoni", isDuetMode: true }
   );
   assert.ok(singleRepeat.some((s) => s.voice === "khukumoni" && s.assetKey === "rhymes/pp-st3-khukumoni-l1"));
+  // Same-voice sub-segments on a split line get distinct -pN assetKey suffixes
+  const ppSt3DidimoniKeys = singleRepeat.filter((s) => s.voice === "didimoni").map((s) => s.assetKey);
+  assert.equal(new Set(ppSt3DidimoniKeys).size, ppSt3DidimoniKeys.length);
+
+  // Abbreviation "Ms." inside >165-char English line is not split mid-sentence, and unspaced quote keeps non-empty wordTargets
+  const edgeSynthetic = {
+    id: "syn-edge",
+    classId: "class-4",
+    gradeName: "৪র্থ শ্রেণি",
+    title: "Edge Cases",
+    author: "Test",
+    category: "শিক্ষণীয় গল্প",
+    icon: "📖",
+    themeColor: "",
+    language: "en-US",
+    moralOrTheme: "",
+    lines: [
+      "Their friendly school teacher Ms. Anita always arrives early in the morning to arrange the classroom books neatly for every single student in class four. Everyone listens carefully.",
+      "মা বলল,'ভালো'",
+    ],
+  };
+  const edgeSolo = buildExpressiveSequence(edgeSynthetic, 0, {
+    mood: "melody",
+    playbackSpeed: 1,
+    effectiveVoice: "buddy",
+    isDuetMode: false,
+    isRepeatMode: false,
+  });
+  assert.ok(!edgeSolo.some((s) => s.text.endsWith("Ms.")), "Must not split after honorific Ms.");
+  const unspacedDuet = buildSingleLineSegments(
+    { ...edgeSynthetic, language: "bn-BD" },
+    1,
+    { mood: "melody", playbackSpeed: 1, effectiveVoice: "didimoni", isDuetMode: true }
+  );
+  assert.ok(unspacedDuet.every((s) => s.wordTargets.length >= 1), "Unspaced quote piece must not emit empty wordTargets");
 
   // Punctuation weights
   assert.ok(computeTokenWeight("বাংলাদেশ।") > computeTokenWeight("বাংলাদেশ"));
@@ -270,6 +370,12 @@ test("All 131 curriculum items maintain 1:1 UI token parity, safe assetKeys, and
       });
 
       assert.ok(seq.length >= 1, `Expected >= 1 segment for ${item.id}`);
+      const assetKeys = seq.map((s) => s.assetKey);
+      assert.equal(
+        new Set(assetKeys).size,
+        assetKeys.length,
+        `Duplicate assetKey in ${item.id} (duet=${isDuetMode})`
+      );
       for (const seg of seq) {
         assert.ok(seg.text.trim().length > 0, `Empty segment text in ${item.id}`);
         assert.ok(!/<break|<emphasis|<prosody/i.test(seg.text), `SSML forbidden in ${item.id}`);

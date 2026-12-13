@@ -238,7 +238,6 @@ const BANGLA_CHARACTER_SPEAKERS: CharacterSpeakerSpec[] = [
       "হারুন চাচা",
       "হারুন",
       "শিক্ষক",
-      "শিক্ষকে",
       "মাস্টার মশাই",
       "নোমান স্যার",
       "হেড স্যার",
@@ -254,6 +253,13 @@ const BANGLA_CHARACTER_SPEAKERS: CharacterSpeakerSpec[] = [
       "শিয়াল",
     ],
     persona: "shikkhok",
+    avatar: "👨‍🏫",
+    colorClass: "text-indigo-600 bg-indigo-50 border-indigo-200",
+  },
+  {
+    keys: ["শিক্ষকে"],
+    persona: "shikkhok",
+    displayName: "শিক্ষক",
     avatar: "👨‍🏫",
     colorClass: "text-indigo-600 bg-indigo-50 border-indigo-200",
   },
@@ -340,10 +346,16 @@ export function computeTokenWeight(displayWord: string): number {
   return Math.max(2, charWeight + pauseWeight);
 }
 
-function buildRhymeAssetKey(itemId: string, voice: string, lineIndices: number[]): string {
+function buildRhymeAssetKey(
+  itemId: string,
+  voice: string,
+  lineIndices: number[],
+  subIndex?: number
+): string {
   const safeId = itemId.replace(/[^a-z0-9_-]/gi, "-");
   const safeVoice = voice.replace(/[^a-z0-9_-]/gi, "-");
-  return `rhymes/${safeId}-${safeVoice}-l${lineIndices.join("_")}`;
+  const suffix = subIndex !== undefined ? `-p${subIndex}` : "";
+  return `rhymes/${safeId}-${safeVoice}-l${lineIndices.join("_")}${suffix}`;
 }
 
 function isWordLetterChar(ch: string): boolean {
@@ -447,24 +459,60 @@ function findQuoteSpans(text: string): QuoteSpan[] {
   return spans;
 }
 
-function hasUnclosedQuoteTail(text: string): boolean {
+function findUnclosedQuoteStart(text: string): number {
   const spans = findQuoteSpans(text);
   const tailStart = spans.length > 0 ? spans[spans.length - 1].end : 0;
-  const remainder = text.slice(tailStart);
-  for (let i = 0; i < remainder.length; i++) {
-    const ch = remainder[i];
-    const prev = i > 0 ? remainder[i - 1] : "";
-    const next = i + 1 < remainder.length ? remainder[i + 1] : "";
+  for (let i = tailStart; i < text.length; i++) {
+    const ch = text[i];
+    const prev = i > 0 ? text[i - 1] : "";
+    const next = i + 1 < text.length ? text[i + 1] : "";
     if (
-      (ch === '"' || ch === "“") ||
+      ch === '"' ||
+      ch === "“" ||
       ((ch === "'" || ch === "‘") &&
         (!prev || /[\s—–,:(\[]/.test(prev)) &&
         Boolean(next && !/\s/.test(next)))
     ) {
-      return true;
+      return i;
     }
   }
-  return false;
+  return -1;
+}
+
+function hasUnclosedQuoteTail(text: string): boolean {
+  return findUnclosedQuoteStart(text) !== -1;
+}
+
+/**
+ * Checks whether a line closes an already-open multi-line quote (even mid-line before
+ * trailing narration), and whether another unclosed quote re-opens later on the same line.
+ */
+function advanceOpenQuoteThroughLine(line: string): {
+  closesOpenQuote: boolean;
+  reopensTailQuote: boolean;
+} {
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    const prev = i > 0 ? line[i - 1] : "";
+    const next = i + 1 < line.length ? line[i + 1] : "";
+
+    const isDoubleClose = ch === '"' || ch === "”";
+    const isSingleClose =
+      (ch === "'" || ch === "’") &&
+      Boolean(prev && !/\s/.test(prev)) &&
+      !(isWordLetterChar(prev) && isWordLetterChar(next)) &&
+      !isWordLetterChar(next);
+
+    if (isDoubleClose || isSingleClose) {
+      const afterClose = line.slice(i + 1);
+      return {
+        closesOpenQuote: true,
+        reopensTailQuote: hasUnclosedQuoteTail(afterClose),
+      };
+    }
+  }
+
+  return { closesOpenQuote: false, reopensTailQuote: false };
 }
 
 function cleanClauseTokens(clause: string): string[] {
@@ -597,7 +645,8 @@ function inferQuotedSpeaker(
   hasExternalStop: boolean,
   language: string,
   contextSpeaker: DuetSpeaker | null,
-  effectiveVoice: string
+  effectiveVoice: string,
+  pendingLineSpeaker: DuetSpeaker | null = null
 ): DuetSpeaker | null {
   const isEnglish = language === "en-US";
   const speechVerbRe = isEnglish ? ENGLISH_SPEECH_VERB_RE : BANGLA_SPEECH_VERB_RE;
@@ -635,52 +684,77 @@ function inferQuotedSpeaker(
     }
   }
 
-  // 2. Check preceding narration clauses (ignoring completed trailing sentences when pending comma/dash exists)
+  // 2. Check preceding narration clauses ONLY when the clause introduces speech (never on non-speech labels/names)
   const beforeSentences = rawBefore
     .split(/[।?!]+|(?<!\b(?:Ms|Mr|Dr))\.\s+/)
     .map((s) => s.trim())
     .filter(Boolean);
 
-  if (beforeSentences.length > 0) {
-    const immediateClause = beforeSentences[beforeSentences.length - 1];
+  const afterSameSentence = (rawAfter.split(/[।?!.]/)[0] || "").trim();
+  const hasBanglaQuotePostVerb =
+    !isEnglish &&
+    !hasExternalStop &&
+    /(?:^|\s)বলে(?=\s|$)/.test(afterSameSentence) &&
+    BANGLA_SPEECH_VERB_RE.test(afterSameSentence);
+  const immediateClause = beforeSentences[beforeSentences.length - 1] || "";
+  const immediateHasSpeechCue =
+    speechVerbRe.test(immediateClause) ||
+    (!isEnglish &&
+      /\s*[—–]\s*$/.test(rawBefore) &&
+      Boolean(matchBanglaCharacterInClause(immediateClause, { allowGenitive: true }))) ||
+    hasBanglaQuotePostVerb;
+
+  if (beforeSentences.length > 0 && immediateHasSpeechCue) {
     if (isEnglish) {
       for (let k = beforeSentences.length - 1; k >= 0; k--) {
         const engSpeaker = matchEnglishCharacterInClause(beforeSentences[k], effectiveVoice);
         if (engSpeaker) return engSpeaker;
       }
     } else {
-      const excluded = collectBanglaObjectKeys(immediateClause);
+      const immediateExcluded = collectBanglaObjectKeys(immediateClause);
       // 2a. Nominative character in the immediate speech clause (last match closest to verb wins)
       const directMatch = matchBanglaCharacterInClause(immediateClause, {
         allowGenitive: false,
-        excludedKeys: excluded,
+        excludedKeys: immediateExcluded,
       });
       if (directMatch) return directMatch;
 
-      // 2b. Check preceding sentences in the same line (nominative first, then non-object genitive like "টুটুলের")
+      // 2b. Check preceding sentences in the same line (excluding "-কে" objects per inspected sentence)
       for (let k = beforeSentences.length - 2; k >= 0; k--) {
+        const sentExcluded = new Set([
+          ...immediateExcluded,
+          ...collectBanglaObjectKeys(beforeSentences[k]),
+        ]);
         const prevNom = matchBanglaCharacterInClause(beforeSentences[k], {
           allowGenitive: false,
-          excludedKeys: excluded,
+          excludedKeys: sentExcluded,
         });
         if (prevNom) return prevNom;
       }
       for (let k = beforeSentences.length - 1; k >= 0; k--) {
+        const sentExcluded = new Set([
+          ...immediateExcluded,
+          ...collectBanglaObjectKeys(beforeSentences[k]),
+        ]);
         const prevGen = matchBanglaCharacterInClause(beforeSentences[k], {
           allowGenitive: true,
-          excludedKeys: excluded,
+          excludedKeys: sentExcluded,
         });
         if (prevGen) return prevGen;
       }
     }
   }
 
-  // 3. Fallback to prior line context speaker when immediate clause uses pronoun ("তিনি", "সে") or ellipsis
-  if (contextSpeaker && speechVerbRe.test(rawBefore)) {
+  // 3. Fallback to prior line context speaker when immediate clause uses pronoun ("তিনি", "সে") with speech verb,
+  // or when the previous line ended mid-attribution (e.g. "কহেন উচ্চরবে—") right before a quote-only line
+  if (contextSpeaker && speechVerbRe.test(immediateClause)) {
     const excluded = isEnglish ? new Set<string>() : collectBanglaObjectKeys(rawBefore);
     if (!excluded.has(contextSpeaker.name)) {
       return contextSpeaker;
     }
+  }
+  if (pendingLineSpeaker && !rawBefore.trim()) {
+    return pendingLineSpeaker;
   }
 
   return null;
@@ -729,7 +803,9 @@ export function hasDialogueLines(item: AudioRhymeStory): boolean {
   }
   const verbRe = item.language === "en-US" ? ENGLISH_SPEECH_VERB_RE : BANGLA_SPEECH_VERB_RE;
   const attributedLines = item.lines.filter(
-    (line) => findQuoteSpans(line).length > 0 && verbRe.test(line)
+    (line) =>
+      (findQuoteSpans(line).length > 0 || hasUnclosedQuoteTail(line)) &&
+      verbRe.test(line)
   ).length;
   return item.category === "শিক্ষণীয় গল্প" ? attributedLines >= 1 : attributedLines >= 2;
 }
@@ -1024,7 +1100,8 @@ function computePhraseProsody(
  */
 function packSentencesToLimit(raw: string, maxLen: number): string[] {
   if (raw.length <= maxLen) return [raw];
-  const sentences = raw.match(/[^।?!.]+[।?!.]+['’”"]*|[^।?!.]+$/g) || [raw];
+  const sentences =
+    raw.match(/(?:[^।?!.]|\b(?:Ms|Mr|Dr)\.)+(?:[।?!.]+['’”"]*)?|[।?!.]+['’”"]*/g) || [raw];
   const chunks: string[] = [];
   let current = "";
 
@@ -1048,7 +1125,10 @@ function buildDuetRawPieces(
   cleanBodyText: string,
   lang: string,
   contextSpeaker: DuetSpeaker | null,
-  effectiveVoice: string
+  effectiveVoice: string,
+  title: string,
+  duetSpeaker: DuetSpeaker | null,
+  pendingLineSpeaker: DuetSpeaker | null
 ): RawPiece[] {
   const spans = findQuoteSpans(cleanBodyText);
   const verbRe = lang === "en-US" ? ENGLISH_SPEECH_VERB_RE : BANGLA_SPEECH_VERB_RE;
@@ -1096,15 +1176,44 @@ function buildDuetRawPieces(
       }
     }
 
+    // Handle multi-line quote opening mid-line (e.g. "খাস কামরাতে ... বাদশাহ কহেন, 'শুনুন জনাব তবে,")
+    const openQuoteIdx = !title.includes("রাখাল ছেলে") ? findUnclosedQuoteStart(cleanBodyText) : -1;
+    if (openQuoteIdx > 0) {
+      const beforeOpen = cleanBodyText.slice(0, openQuoteIdx).trim();
+      const afterOpen = cleanBodyText.slice(openQuoteIdx).trim();
+      if (verbRe.test(beforeOpen) && normalizeTokenForMatch(beforeOpen) && normalizeTokenForMatch(afterOpen)) {
+        const inferred = inferQuotedSpeaker(
+          beforeOpen,
+          "",
+          false,
+          lang,
+          contextSpeaker,
+          effectiveVoice
+        );
+        if (
+          inferred &&
+          (!duetSpeaker ||
+            inferred.persona !== duetSpeaker.persona ||
+            inferred.name !== duetSpeaker.name)
+        ) {
+          return [
+            { raw: stripOuterQuotes(beforeOpen).trim(), isQuoted: false, speakerOverride: null },
+            { raw: stripOuterQuotes(afterOpen).trim(), isQuoted: true, speakerOverride: inferred },
+          ];
+        }
+      }
+    }
+
     return [{ raw: stripOuterQuotes(cleanBodyText).trim() || cleanBodyText, isQuoted: false, speakerOverride: null }];
   }
 
-  // Only split quotes in Duet mode when at least one quote represents attributed dialogue
+  // Only split quotes in Duet mode when the quote actually represents attributed dialogue
   const rawPieces: RawPiece[] = [];
   let cursor = 0;
   let lineContext = contextSpeaker;
 
-  for (const span of spans) {
+  for (let sIdx = 0; sIdx < spans.length; sIdx++) {
+    const span = spans[sIdx];
     const rawBefore = cleanBodyText.slice(cursor, span.start);
     const rawQuoteFull = cleanBodyText.slice(span.start, span.end);
     const rawAfter = cleanBodyText.slice(span.end);
@@ -1115,12 +1224,19 @@ function buildDuetRawPieces(
       span.hasExternalStop,
       lang,
       lineContext,
-      effectiveVoice
+      effectiveVoice,
+      sIdx === 0 ? pendingLineSpeaker : null
     );
 
+    const immediateBefore =
+      rawBefore
+        .split(/[।?!]+|(?<!\b(?:Ms|Mr|Dr))\.\s+/)
+        .map((s) => s.trim())
+        .filter(Boolean)
+        .pop() || "";
     const hasDialogueCue =
       Boolean(speaker) ||
-      verbRe.test(rawBefore) ||
+      verbRe.test(immediateBefore) ||
       (!span.hasExternalStop && verbRe.test(rawAfter.split(/[।?!.]/)[0] || ""));
 
     if (!hasDialogueCue) {
@@ -1171,7 +1287,9 @@ function splitLineIntoSubSegments(
   duetSpeaker: DuetSpeaker | null,
   isDuetMode: boolean,
   contextSpeaker: DuetSpeaker | null = null,
-  effectiveVoice: string = voice
+  effectiveVoice: string = voice,
+  title: string = "",
+  pendingLineSpeaker: DuetSpeaker | null = null
 ): ExpressiveSegment[] {
   const allTokens = extractLineTokens(line);
   const { prefixLabel, bodyText, bodyStartTokenIndex } = splitScriptPrefix(line);
@@ -1190,7 +1308,15 @@ function splitLineIntoSubSegments(
       speakerOverride: null,
     }));
   } else {
-    rawPieces = buildDuetRawPieces(cleanBodyText, lang, contextSpeaker, effectiveVoice);
+    rawPieces = buildDuetRawPieces(
+      cleanBodyText,
+      lang,
+      contextSpeaker,
+      effectiveVoice,
+      title,
+      duetSpeaker,
+      pendingLineSpeaker
+    );
   }
 
   // Further split very long Duet spans (> 145 chars) at sentence endings (`।`, `?`, `!`, `.`)
@@ -1212,7 +1338,7 @@ function splitLineIntoSubSegments(
   // Map UI word tokens sequentially to pieces while skipping punctuation-only tokens (e.g. ":" and "—")
   let tokenCursor = isDuetMode && prefixLabel ? bodyStartTokenIndex : 0;
   const totalTokens = allTokens.length;
-  const segments: ExpressiveSegment[] = [];
+  const draftSegments: Array<Omit<ExpressiveSegment, "assetKey">> = [];
 
   finalPieces.forEach((piece, pIdx) => {
     const isLastPiece = pIdx === finalPieces.length - 1;
@@ -1254,14 +1380,22 @@ function splitLineIntoSubSegments(
       }
     }
 
-    // Fallback safety if activeTokens had zero normalizable tokens
-    if (targets.length === 0 && activeTokens.length > 0 && pIdx === 0) {
-      targets.push({
-        lineIndex,
-        wordIndex: bodyStartTokenIndex,
-        displayWord: activeTokens[0],
-        normalized: normalizeTokenForMatch(activeTokens[0]),
-      });
+    // Fallback safety for any sub-segment whose tokens were fully consumed (e.g. unspaced quote boundary)
+    if (targets.length === 0 && activeTokens.length > 0) {
+      let fallbackIdx = Math.min(totalTokens - 1, Math.max(bodyStartTokenIndex, tokenCursor - 1));
+      while (fallbackIdx > bodyStartTokenIndex && !normalizeTokenForMatch(allTokens[fallbackIdx])) {
+        fallbackIdx--;
+      }
+      const fallbackWord = allTokens[fallbackIdx] ?? activeTokens[0];
+      const fallbackNorm = normalizeTokenForMatch(fallbackWord);
+      if (fallbackNorm) {
+        targets.push({
+          lineIndex,
+          wordIndex: fallbackIdx,
+          displayWord: fallbackWord,
+          normalized: fallbackNorm,
+        });
+      }
     }
 
     const resolvedDuetSpeaker = isDuetMode ? piece.speakerOverride ?? duetSpeaker : null;
@@ -1274,7 +1408,7 @@ function splitLineIntoSubSegments(
       isFinalLine: isFinalLine && isLastPiece,
     });
 
-    segments.push({
+    draftSegments.push({
       text: cleanSpeechText,
       voice: resolvedVoice,
       lang,
@@ -1286,11 +1420,30 @@ function splitLineIntoSubSegments(
       wordTargets: targets,
       lineIndices,
       duetSpeaker: resolvedDuetSpeaker,
-      assetKey: buildRhymeAssetKey(itemId, resolvedVoice, lineIndices),
     });
   });
 
-  return segments;
+  // Disambiguate assetKey only when the same line emits >1 sub-segment with the same voice
+  const voiceTotals = new Map<string, number>();
+  for (const seg of draftSegments) {
+    voiceTotals.set(seg.voice, (voiceTotals.get(seg.voice) || 0) + 1);
+  }
+  const voiceSeen = new Map<string, number>();
+
+  return draftSegments.map((seg) => {
+    const totalForVoice = voiceTotals.get(seg.voice) || 1;
+    const subIdx = voiceSeen.get(seg.voice) || 0;
+    voiceSeen.set(seg.voice, subIdx + 1);
+    return {
+      ...seg,
+      assetKey: buildRhymeAssetKey(
+        itemId,
+        seg.voice,
+        seg.lineIndices,
+        totalForVoice > 1 ? subIdx : undefined
+      ),
+    };
+  });
 }
 
 function isPoetryCategory(item: AudioRhymeStory): boolean {
@@ -1303,6 +1456,7 @@ function isDialogueShiftLine(line: string, lang: string, title: string = ""): bo
   const verbRe = lang === "en-US" ? ENGLISH_SPEECH_VERB_RE : BANGLA_SPEECH_VERB_RE;
   if (spans.length === 0) {
     if (COLON_SPEECH_LINE_RE.test(trimmed)) return true;
+    if (/[,:—–]\s*$/.test(trimmed) && verbRe.test(trimmed)) return true;
     return !title.includes("রাখাল ছেলে") && hasUnclosedQuoteTail(trimmed) && verbRe.test(trimmed);
   }
   return verbRe.test(trimmed);
@@ -1370,29 +1524,66 @@ function canGroupNextLine(
   currentGroupLen: number,
   baseVoice: string,
   item: AudioRhymeStory,
-  isDuetMode: boolean
-): boolean {
+  isDuetMode: boolean,
+  currDuet: DuetSpeaker | null,
+  groupOpenQuoteSpeaker: DuetSpeaker | null
+): {
+  canGroup: boolean;
+  nextOpenQuoteSpeaker: DuetSpeaker | null;
+} {
   const isPoetry = isPoetryCategory(item);
   const maxLines = isPoetry ? 4 : 3;
   const maxCombinedChars = isPoetry ? 180 : 115;
 
-  if (nextIdx >= lines.length || currentGroupLen >= maxLines) return false;
+  if (nextIdx >= lines.length || currentGroupLen >= maxLines) {
+    return { canGroup: false, nextOpenQuoteSpeaker: groupOpenQuoteSpeaker };
+  }
 
   const currTrimmed = lines[currentIdx].trim();
   const nextTrimmed = lines[nextIdx].trim();
 
-  if (!isLineGroupEligible(currTrimmed, item, isDuetMode)) return false;
-  if (!isLineGroupEligible(nextTrimmed, item, isDuetMode)) return false;
-  if (!canJoinLinePair(currTrimmed, nextTrimmed, item, isDuetMode)) return false;
-  if (currentChars + nextTrimmed.length > maxCombinedChars) return false;
-
-  if (isDuetMode) {
-    const currVoice = detectDuetSpeaker(lines[currentIdx], currentIdx, baseVoice, item.title, item.language).persona;
-    const nextVoice = detectDuetSpeaker(lines[nextIdx], nextIdx, baseVoice, item.title, item.language).persona;
-    if (currVoice !== nextVoice) return false;
+  if (!isLineGroupEligible(currTrimmed, item, isDuetMode)) {
+    return { canGroup: false, nextOpenQuoteSpeaker: groupOpenQuoteSpeaker };
+  }
+  if (!isLineGroupEligible(nextTrimmed, item, isDuetMode)) {
+    return { canGroup: false, nextOpenQuoteSpeaker: groupOpenQuoteSpeaker };
+  }
+  if (!canJoinLinePair(currTrimmed, nextTrimmed, item, isDuetMode)) {
+    return { canGroup: false, nextOpenQuoteSpeaker: groupOpenQuoteSpeaker };
+  }
+  if (currentChars + nextTrimmed.length > maxCombinedChars) {
+    return { canGroup: false, nextOpenQuoteSpeaker: groupOpenQuoteSpeaker };
   }
 
-  return true;
+  if (isDuetMode && currDuet) {
+    const nextRes = resolveLineDuetSpeaker(item, nextIdx, baseVoice, groupOpenQuoteSpeaker);
+    if (
+      nextRes.duet.persona !== currDuet.persona ||
+      nextRes.duet.name !== currDuet.name
+    ) {
+      return { canGroup: false, nextOpenQuoteSpeaker: groupOpenQuoteSpeaker };
+    }
+    return { canGroup: true, nextOpenQuoteSpeaker: nextRes.nextOpenQuoteSpeaker };
+  }
+
+  return { canGroup: true, nextOpenQuoteSpeaker: groupOpenQuoteSpeaker };
+}
+
+function detectTrailingLineSpeechSpeaker(
+  item: AudioRhymeStory,
+  lineIdx: number,
+  effectiveVoice: string,
+  contextSpeaker: DuetSpeaker | null
+): DuetSpeaker | null {
+  const line = item.lines[lineIdx]?.trim() || "";
+  if (!line || findQuoteSpans(line).length > 0 || hasUnclosedQuoteTail(line)) {
+    return null;
+  }
+  const verbRe = item.language === "en-US" ? ENGLISH_SPEECH_VERB_RE : BANGLA_SPEECH_VERB_RE;
+  if (!/[,:—–]\s*$/.test(line) || !verbRe.test(line)) {
+    return null;
+  }
+  return inferQuotedSpeaker(line, "", false, item.language, contextSpeaker, effectiveVoice);
 }
 
 function scanContextSpeakerBeforeLine(
@@ -1401,6 +1592,7 @@ function scanContextSpeakerBeforeLine(
   effectiveVoice: string
 ): DuetSpeaker | null {
   let activeSpeaker: DuetSpeaker | null = null;
+  let pendingSpeaker: DuetSpeaker | null = null;
   const limit = Math.min(targetLineIdx, item.lines.length);
 
   for (let idx = 0; idx < limit; idx++) {
@@ -1409,20 +1601,23 @@ function scanContextSpeakerBeforeLine(
 
     if (SCRIPT_SPEAKER_RE.test(line)) {
       activeSpeaker = detectDuetSpeaker(line, idx, effectiveVoice, item.title, item.language);
+      pendingSpeaker = null;
       continue;
     }
 
     const spans = findQuoteSpans(line);
     if (spans.length > 0) {
       let cursor = 0;
-      for (const span of spans) {
+      for (let sIdx = 0; sIdx < spans.length; sIdx++) {
+        const span = spans[sIdx];
         const inferred = inferQuotedSpeaker(
           line.slice(cursor, span.start),
           line.slice(span.end),
           span.hasExternalStop,
           item.language,
           activeSpeaker,
-          effectiveVoice
+          effectiveVoice,
+          sIdx === 0 ? pendingSpeaker : null
         );
         if (inferred) activeSpeaker = inferred;
         cursor = span.end;
@@ -1435,6 +1630,8 @@ function scanContextSpeakerBeforeLine(
       });
       if (lineActor) activeSpeaker = lineActor;
     }
+
+    pendingSpeaker = detectTrailingLineSpeechSpeaker(item, idx, effectiveVoice, activeSpeaker);
   }
 
   return activeSpeaker;
@@ -1463,11 +1660,26 @@ function resolveLineDuetSpeaker(
   }
 
   if (openQuoteSpeaker) {
-    const closesHere = /['’”"][?!।.,—–]*$/.test(line) && !hasUnclosedQuoteTail(line);
-    return {
-      duet: openQuoteSpeaker,
-      nextOpenQuoteSpeaker: closesHere ? null : openQuoteSpeaker,
-    };
+    const { closesOpenQuote, reopensTailQuote } = advanceOpenQuoteThroughLine(line);
+    if (!closesOpenQuote) {
+      return { duet: openQuoteSpeaker, nextOpenQuoteSpeaker: openQuoteSpeaker };
+    }
+    if (reopensTailQuote) {
+      const contextBefore = scanContextSpeakerBeforeLine(item, lineIdx, effectiveVoice);
+      const reopened = inferQuotedSpeaker(
+        line,
+        "",
+        false,
+        item.language,
+        contextBefore,
+        effectiveVoice
+      );
+      return {
+        duet: openQuoteSpeaker,
+        nextOpenQuoteSpeaker: reopened || baseDuet,
+      };
+    }
+    return { duet: openQuoteSpeaker, nextOpenQuoteSpeaker: null };
   }
 
   if (hasUnclosedQuoteTail(line)) {
@@ -1513,11 +1725,13 @@ export function buildExpressiveSequence(
     ? scanContextSpeakerBeforeLine(item, start, effectiveVoice)
     : null;
   let openQuoteSpeaker: DuetSpeaker | null = null;
+  let pendingLineSpeaker: DuetSpeaker | null = null;
   if (isDuetMode && start > 0) {
     for (let k = 0; k < start; k++) {
       if (!lines[k]?.trim()) continue;
       openQuoteSpeaker = resolveLineDuetSpeaker(item, k, effectiveVoice, openQuoteSpeaker).nextOpenQuoteSpeaker;
     }
+    pendingLineSpeaker = detectTrailingLineSpeechSpeaker(item, start - 1, effectiveVoice, contextSpeaker);
   }
 
   let i = start;
@@ -1532,7 +1746,7 @@ export function buildExpressiveSequence(
       ? resolveLineDuetSpeaker(item, i, effectiveVoice, openQuoteSpeaker)
       : null;
     const duet = duetResolution ? duetResolution.duet : null;
-    openQuoteSpeaker = duetResolution ? duetResolution.nextOpenQuoteSpeaker : null;
+    let lineEndOpenQuote = duetResolution ? duetResolution.nextOpenQuoteSpeaker : null;
     const voice = duet ? duet.persona : effectiveVoice;
 
     // Attempt rhythmic stanza/couplet grouping in continuous listening mode
@@ -1549,21 +1763,25 @@ export function buildExpressiveSequence(
       const groupedIndices = [i];
       let totalChars = lineTrimmed.length;
 
-      while (
-        canGroupNextLine(
+      while (true) {
+        const lastGroupedIdx = groupedIndices[groupedIndices.length - 1];
+        const check = canGroupNextLine(
           lines,
-          groupedIndices[groupedIndices.length - 1],
-          groupedIndices[groupedIndices.length - 1] + 1,
+          lastGroupedIdx,
+          lastGroupedIdx + 1,
           totalChars,
           groupedIndices.length,
           effectiveVoice,
           item,
-          isDuetMode
-        )
-      ) {
-        const nextIdx = groupedIndices[groupedIndices.length - 1] + 1;
+          isDuetMode,
+          duet,
+          lineEndOpenQuote
+        );
+        if (!check.canGroup) break;
+        const nextIdx = lastGroupedIdx + 1;
         groupedIndices.push(nextIdx);
         totalChars += lines[nextIdx].trim().length;
+        lineEndOpenQuote = check.nextOpenQuoteSpeaker;
       }
 
       if (groupedIndices.length > 1) {
@@ -1610,10 +1828,17 @@ export function buildExpressiveSequence(
           assetKey: buildRhymeAssetKey(item.id, voice, groupedIndices),
         });
 
+        openQuoteSpeaker = lineEndOpenQuote;
+        if (isDuetMode) {
+          contextSpeaker = scanContextSpeakerBeforeLine(item, lastIdx + 1, effectiveVoice);
+          pendingLineSpeaker = detectTrailingLineSpeechSpeaker(item, lastIdx, effectiveVoice, contextSpeaker);
+        }
         i = lastIdx + 1;
         continue;
       }
     }
+
+    openQuoteSpeaker = lineEndOpenQuote;
 
     const subSegs = splitLineIntoSubSegments(
       item.id,
@@ -1627,17 +1852,27 @@ export function buildExpressiveSequence(
       duet,
       isDuetMode,
       contextSpeaker,
-      effectiveVoice
+      effectiveVoice,
+      item.title,
+      pendingLineSpeaker
     );
     segments.push(...subSegs);
 
     if (isDuetMode) {
-      const lastCharSeg = [...subSegs].reverse().find((s) => s.duetSpeaker && s.duetSpeaker.name !== "মূল আবৃত্তিকার" && s.duetSpeaker.name !== "Storyteller");
+      const lastCharSeg = [...subSegs]
+        .reverse()
+        .find(
+          (s) =>
+            s.duetSpeaker &&
+            s.duetSpeaker.name !== "মূল আবৃত্তিকার" &&
+            s.duetSpeaker.name !== "Storyteller"
+        );
       if (lastCharSeg?.duetSpeaker) {
         contextSpeaker = lastCharSeg.duetSpeaker;
       } else {
         contextSpeaker = scanContextSpeakerBeforeLine(item, i + 1, effectiveVoice);
       }
+      pendingLineSpeaker = detectTrailingLineSpeechSpeaker(item, i, effectiveVoice, contextSpeaker);
     }
 
     i++;
@@ -1666,11 +1901,20 @@ export function buildSingleLineSegments(
 
   let contextSpeaker: DuetSpeaker | null = null;
   let openQuoteSpeaker: DuetSpeaker | null = null;
+  let pendingLineSpeaker: DuetSpeaker | null = null;
   if (isDuetMode) {
     contextSpeaker = scanContextSpeakerBeforeLine(item, lineIndex, effectiveVoice);
     for (let k = 0; k < lineIndex; k++) {
       if (!item.lines[k]?.trim()) continue;
       openQuoteSpeaker = resolveLineDuetSpeaker(item, k, effectiveVoice, openQuoteSpeaker).nextOpenQuoteSpeaker;
+    }
+    if (lineIndex > 0) {
+      pendingLineSpeaker = detectTrailingLineSpeechSpeaker(
+        item,
+        lineIndex - 1,
+        effectiveVoice,
+        contextSpeaker
+      );
     }
   }
 
@@ -1692,6 +1936,8 @@ export function buildSingleLineSegments(
     duet,
     isDuetMode,
     contextSpeaker,
-    effectiveVoice
+    effectiveVoice,
+    item.title,
+    pendingLineSpeaker
   );
 }
