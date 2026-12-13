@@ -5,6 +5,10 @@ import { X, Play, Pause, ChevronLeft, ChevronRight, Volume2, Shuffle, RefreshCw 
 import { BornomalaItem } from "@/data/bornomalaData";
 import { EnglishAlphabetItem } from "@/data/englishAlphabetData";
 import { safeSpeak, stopSpeech, unlockMobileAudio } from "@/utils/mobileSpeech";
+import {
+  getBornomalaAssetKey,
+  getBornomalaRhymeTtsText,
+} from "@/utils/bornomalaSpeech";
 import { playPopSound } from "@/utils/bornomalaAudio";
 import { applyShuffledIdOrder, shuffleOrder } from "@/utils/bornomalaOrder";
 import { toBnDigits } from "@/utils/bnDigits";
@@ -64,17 +68,8 @@ export default function BornomalaFlashcardModal({
   const handleSpeakCurrent = useCallback(
     (item: BornomalaItem | EnglishAlphabetItem, onFinish?: () => void) => {
       const itemIsEng = /[a-zA-Z]/.test(item.char) || ("upperChar" in item);
-      let text = item.speechPrompt;
-      if (!text) {
-        if (itemIsEng) {
-          text =
-            item.type === "number"
-              ? `${item.name}. ${item.word}. ${item.rhyme}`
-              : `Letter ${item.char}. ${item.char} is for ${item.word}. ${item.rhyme}`;
-        } else {
-          text = `${item.name}। ${item.char}-তে ${item.word}। ${item.rhyme}`;
-        }
-      }
+      const text = getBornomalaRhymeTtsText(item);
+      const assetKey = getBornomalaAssetKey(item, "rhyme");
 
       const resolvedVoice = itemIsEng
         ? teacherVoice === "guy" || teacherVoice === "pradeep"
@@ -88,6 +83,7 @@ export default function BornomalaFlashcardModal({
         lang: itemIsEng ? "en-US" : "bn-BD",
         voice: resolvedVoice,
         rate: itemIsEng ? 0.88 : 0.85,
+        assetKey,
         onEnd: () => onFinish?.(),
         onError: () => onFinish?.(),
       });

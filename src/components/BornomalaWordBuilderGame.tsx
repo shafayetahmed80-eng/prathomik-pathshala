@@ -15,6 +15,11 @@ import {
 } from "lucide-react";
 import { safeSpeak, stopSpeech, unlockMobileAudio } from "@/utils/mobileSpeech";
 import {
+  findBanglaBornomalaItemByChar,
+  getBornomalaAssetKey,
+  getSpeakableBanglaToken,
+} from "@/utils/bornomalaSpeech";
+import {
   playSuccessChime,
   playStarDing,
   playGentlePlop,
@@ -235,9 +240,19 @@ export default function BornomalaWordBuilderGame({
       setPlacedLetters(nextPlaced);
 
       if (isEng) {
-        safeSpeak(wagon.char, { lang: "en-US", voice: activeVoice, rate: 0.95 });
+        safeSpeak(wagon.char, { lang: "en-US", voice: activeVoice, rate: 0.88 });
       } else {
-        safeSpeak(wagon.char, { lang: "bn-BD", voice: activeVoice, rate: 0.92 });
+        const spokenToken = getSpeakableBanglaToken(wagon.char);
+        const matchedItem = findBanglaBornomalaItemByChar(wagon.char);
+        safeSpeak(spokenToken, {
+          lang: "bn-BD",
+          voice: activeVoice,
+          rate: 0.85,
+          assetKey:
+            matchedItem && matchedItem.type !== "karchinho"
+              ? getBornomalaAssetKey(matchedItem, "pure")
+              : undefined,
+        });
       }
 
       if (nextPlaced.length === roundData.currentWord.letters.length) {
@@ -260,13 +275,16 @@ export default function BornomalaWordBuilderGame({
             safeSpeak(`Awesome! ${roundData.currentWord.phonicsSpell} Well done!`, {
               lang: "en-US",
               voice: activeVoice,
-              rate: 0.9,
+              rate: 0.88,
             });
           } else {
-            safeSpeak(`চমৎকার! ${roundData.currentWord.phonicsSpell} দারুণ হয়েছে!`, {
+            const spokenSpell = `${roundData.currentWord.letters
+              .map((ch) => getSpeakableBanglaToken(ch))
+              .join(", ")}, ${roundData.currentWord.word}`;
+            safeSpeak(`চমৎকার! ${spokenSpell}! দারুণ হয়েছে!`, {
               lang: "bn-BD",
               voice: activeVoice,
-              rate: 0.88,
+              rate: 0.85,
             });
           }
         }, 350);
@@ -284,13 +302,13 @@ export default function BornomalaWordBuilderGame({
         safeSpeak("Not quite! Try the next letter of the word.", {
           lang: "en-US",
           voice: activeVoice,
-          rate: 0.9,
+          rate: 0.88,
         });
       } else {
         safeSpeak("হলো না! শব্দের পরের বর্ণটি খুঁজে বসাও।", {
           lang: "bn-BD",
           voice: activeVoice,
-          rate: 0.88,
+          rate: 0.85,
         });
       }
     }

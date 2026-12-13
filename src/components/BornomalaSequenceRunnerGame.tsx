@@ -14,6 +14,7 @@ import {
 import { VOWELS_DATA, CONSONANTS_DATA } from "@/data/bornomalaData";
 import { ENGLISH_ALPHABET_DATA } from "@/data/englishAlphabetData";
 import { safeSpeak, stopSpeech, unlockMobileAudio } from "@/utils/mobileSpeech";
+import { getSpeakableBanglaToken } from "@/utils/bornomalaSpeech";
 import {
   playSuccessChime,
   playStarDing,
@@ -204,13 +205,17 @@ export default function BornomalaSequenceRunnerGame({
           origin: { y: 0.6 },
         });
 
-        const fullSeqText = puzzle.fullSequence.join(", ");
         if (isEng) {
+          const fullSeqText = puzzle.fullSequence.join(", ");
           const praise = `Awesome! ${fullSeqText}! The missing one is ${puzzle.correctAnswer}!`;
-          safeSpeak(praise, { lang: "en-US", voice: activeVoice, rate: 0.9 });
+          safeSpeak(praise, { lang: "en-US", voice: activeVoice, rate: 0.88 });
         } else {
-          const praise = `চমৎকার! ${fullSeqText}! ফাঁকা ঘরে সঠিক উত্তর হলো ${puzzle.correctAnswer}!`;
-          safeSpeak(praise, { lang: "bn-BD", voice: activeVoice, rate: 0.88 });
+          const fullSeqText = puzzle.fullSequence
+            .map((token) => getSpeakableBanglaToken(token))
+            .join(", ");
+          const spokenAnswer = getSpeakableBanglaToken(puzzle.correctAnswer);
+          const praise = `চমৎকার! ${fullSeqText}! ফাঁকা ঘরে সঠিক উত্তর হলো ${spokenAnswer}!`;
+          safeSpeak(praise, { lang: "bn-BD", voice: activeVoice, rate: 0.85 });
         }
       }, 300);
 
@@ -228,13 +233,13 @@ export default function BornomalaSequenceRunnerGame({
         safeSpeak("Not this one! Check the sequence before and after.", {
           lang: "en-US",
           voice: activeVoice,
-          rate: 0.9,
+          rate: 0.88,
         });
       } else {
         safeSpeak("হলো না! আগের ও পরের সংখ্যা বা বর্ণটি খেয়াল করো।", {
           lang: "bn-BD",
           voice: activeVoice,
-          rate: 0.88,
+          rate: 0.85,
         });
       }
     }

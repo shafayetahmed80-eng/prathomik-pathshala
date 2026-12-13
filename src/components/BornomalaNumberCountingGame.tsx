@@ -13,7 +13,14 @@ import {
   TreeDeciduous,
   ShoppingBag,
 } from "lucide-react";
+import { NUMBERS_DATA } from "@/data/bornomalaData";
+import { ENGLISH_NUMBERS_DATA } from "@/data/englishAlphabetData";
 import { safeSpeak, stopSpeech, unlockMobileAudio } from "@/utils/mobileSpeech";
+import {
+  getBornomalaAssetKey,
+  getBornomalaPureTtsText,
+  getSpeakableBanglaToken,
+} from "@/utils/bornomalaSpeech";
 import {
   playSuccessChime,
   playStarDing,
@@ -191,13 +198,13 @@ export default function BornomalaNumberCountingGame({
         safeSpeak("The basket is full! We reached our target!", {
           lang: "en-US",
           voice: activeVoice,
-          rate: 0.9,
+          rate: 0.88,
         });
       } else {
         safeSpeak("ঝুড়ি তো ভরে গেছে! সঠিক সংখ্যা পাওয়া গেছে।", {
           lang: "bn-BD",
           voice: activeVoice,
-          rate: 0.88,
+          rate: 0.85,
         });
       }
       return;
@@ -214,10 +221,25 @@ export default function BornomalaNumberCountingGame({
 
     // Pronounce count
     if (isEng) {
-      safeSpeak(`${nextCount}`, { lang: "en-US", voice: activeVoice, rate: 0.95 });
+      const enItem = ENGLISH_NUMBERS_DATA.find((n) => n.count === nextCount);
+      safeSpeak(enItem ? enItem.name : `${nextCount}`, {
+        lang: "en-US",
+        voice: activeVoice,
+        rate: 0.88,
+      });
     } else {
-      const bnWord = BANGLA_NUMBERS[nextCount] || `${nextCount}`;
-      safeSpeak(bnWord, { lang: "bn-BD", voice: activeVoice, rate: 0.92 });
+      const bnItem = NUMBERS_DATA.find((n) => n.count === nextCount);
+      const bnWord = bnItem
+        ? getBornomalaPureTtsText(bnItem)
+        : getSpeakableBanglaToken(BANGLA_DIGITS[nextCount] || `${nextCount}`) ||
+          BANGLA_NUMBERS[nextCount] ||
+          `${nextCount}`;
+      safeSpeak(bnWord, {
+        lang: "bn-BD",
+        voice: activeVoice,
+        rate: 0.85,
+        assetKey: bnItem ? getBornomalaAssetKey(bnItem, "pure") : undefined,
+      });
     }
 
     // Check if reached target
@@ -239,10 +261,10 @@ export default function BornomalaNumberCountingGame({
 
         if (isEng) {
           const praise = `Awesome! You collected ${roundData.targetCount} ${roundData.selectedFruit.nameEn}! Well done!`;
-          safeSpeak(praise, { lang: "en-US", voice: activeVoice, rate: 0.9 });
+          safeSpeak(praise, { lang: "en-US", voice: activeVoice, rate: 0.88 });
         } else {
           const praise = `চমৎকার! তুমি ${BANGLA_DIGITS[roundData.targetCount]}টি ${roundData.selectedFruit.nameBn} ঝুড়িতে তুলেছ! দারুণ হয়েছে!`;
-          safeSpeak(praise, { lang: "bn-BD", voice: activeVoice, rate: 0.88 });
+          safeSpeak(praise, { lang: "bn-BD", voice: activeVoice, rate: 0.85 });
         }
       }, 350);
 

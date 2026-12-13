@@ -19,6 +19,10 @@ import {
   EnglishAlphabetItem,
 } from "@/data/englishAlphabetData";
 import { safeSpeak, stopSpeech, unlockMobileAudio } from "@/utils/mobileSpeech";
+import {
+  getBornomalaPureTtsText,
+  getSpeakableBanglaToken,
+} from "@/utils/bornomalaSpeech";
 import { playSuccessChime, playStarDing, playGentlePlop, playPopSound } from "@/utils/bornomalaAudio";
 import BornomalaBalloonPopGame from "./BornomalaBalloonPopGame";
 import BornomalaMemoryGame from "./BornomalaMemoryGame";
@@ -204,13 +208,21 @@ export default function BornomalaMiniGame({
         : cue
           ? `Listen carefully! Which letter says ${cue}, ${cue}?`
           : `Find the letter ${target.char}!`;
-      safeSpeak(prompt, { lang: "en-US", voice: activeVoice, rate: 0.88 });
+      safeSpeak(prompt, {
+        lang: "en-US",
+        voice: activeVoice,
+        rate: 0.88,
+      });
     } else {
-      const soundText = target.pureSound || target.name;
+      const soundText = getBornomalaPureTtsText(target);
       const prompt = isNum
-        ? `খুঁজে বের করো সংখ্যা: ${soundText}`
-        : `খুঁজে বের করো বর্ণ: ${soundText}`;
-      safeSpeak(prompt, { lang: "bn-BD", voice: activeVoice, rate: 0.85 });
+        ? `খুঁজে বের করো সংখ্যা, ${soundText}`
+        : `খুঁজে বের করো বর্ণ, ${soundText}`;
+      safeSpeak(prompt, {
+        lang: "bn-BD",
+        voice: activeVoice,
+        rate: 0.85,
+      });
     }
   };
 
@@ -310,13 +322,14 @@ export default function BornomalaMiniGame({
           rate: 0.88,
         });
       } else {
+        const speakableToken = getSpeakableBanglaToken(item.char);
         const praise = isNum
-          ? `চমৎকার! ঠিক বলেছ! ${item.char} — ${item.word}!`
-          : `চমৎকার! ঠিক বলেছ! ${item.char}-তে ${item.word}!`;
+          ? `চমৎকার! ঠিক বলেছ! ${speakableToken}, ${item.word}!`
+          : `চমৎকার! ঠিক বলেছ! ${speakableToken} দিয়ে ${item.word}!`;
         safeSpeak(praise, {
           lang: "bn-BD",
           voice: activeVoice,
-          rate: 0.9,
+          rate: 0.85,
         });
       }
 
@@ -334,7 +347,7 @@ export default function BornomalaMiniGame({
       if (isEng) {
         safeSpeak(`Try again! Pick another one!`, { lang: "en-US", voice: activeVoice, rate: 0.88 });
       } else {
-        safeSpeak(`হলো না! আরেকটি চেষ্টা করো।`, { lang: "bn-BD", voice: activeVoice, rate: 0.9 });
+        safeSpeak(`হলো না! আরেকটি চেষ্টা করো।`, { lang: "bn-BD", voice: activeVoice, rate: 0.85 });
       }
     }
   };

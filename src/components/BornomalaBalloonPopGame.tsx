@@ -26,6 +26,7 @@ import {
   EnglishAlphabetItem,
 } from "@/data/englishAlphabetData";
 import { safeSpeak, stopSpeech, unlockMobileAudio } from "@/utils/mobileSpeech";
+import { getBornomalaPureTtsText } from "@/utils/bornomalaSpeech";
 import {
   playSuccessChime,
   playStarDing,
@@ -205,10 +206,10 @@ export default function BornomalaBalloonPopGame({
           : `Pop the balloon with letter ${item.char}!`;
         safeSpeak(text, { lang: "en-US", voice: activeVoice, rate: 0.88 });
       } else {
-        const soundText = item.pureSound || item.name;
+        const soundText = getBornomalaPureTtsText(item);
         const text = isNum
-          ? `খুঁজে বেলুন ফাটাও: সংখ্যা ${soundText}`
-          : `খুঁজে বের করো: ${soundText}`;
+          ? `খুঁজে বেলুন ফাটাও, সংখ্যা ${soundText}`
+          : `খুঁজে বের করো, ${soundText}`;
         safeSpeak(text, { lang: "bn-BD", voice: activeVoice, rate: 0.85 });
       }
     },

@@ -48,6 +48,12 @@ import {
   EnglishLetterAnatomy
 } from "@/data/englishAlphabetData";
 import { safeSpeak, stopSpeech, unlockMobileAudio } from "@/utils/mobileSpeech";
+import {
+  getBornomalaAssetKey,
+  getBornomalaPureTtsText,
+  getBornomalaRhymeTtsText,
+  getSpeakableBanglaToken,
+} from "@/utils/bornomalaSpeech";
 import { toBnDigits } from "@/utils/bnDigits";
 import { 
   playSuccessChime, 
@@ -126,32 +132,6 @@ function persistAddStars(delta: number): void {
     window.localStorage.setItem(STARS_STORAGE_KEY, String(next));
     window.dispatchEvent(new Event(STARS_CHANGE_EVENT));
   } catch {}
-}
-
-const BANGLA_BREAKDOWN_SPEECH_MAP: Record<string, string> = {
-  "া": "আ-কার",
-  "ি": "হ্রস্ব ই-কার",
-  "ী": "দীর্ঘ ঈ-কার",
-  "ু": "হ্রস্ব উ-কার",
-  "ূ": "দীর্ঘ ঊ-কার",
-  "ৃ": "ঋ-কার",
-  "ে": "এ-কার",
-  "ৈ": "ঐ-কার",
-  "ো": "ও-কার",
-  "ৌ": "ঔ-কার",
-  "্র": "র-ফলা",
-  "্য": "য-ফলা",
-  "্ব": "ব-ফলা",
-};
-
-function getSpeakableBreakdownPart(token: string): string {
-  const clean = token.trim();
-  if (!clean) return "";
-  if (BANGLA_BREAKDOWN_SPEECH_MAP[clean]) {
-    return BANGLA_BREAKDOWN_SPEECH_MAP[clean];
-  }
-  // Remove trailing halant (e.g. "ক্" -> "ক") so TTS pronounces the letter cleanly
-  return clean.replace(/\u09CD$/g, "");
 }
 
 function computeCanvasTextLayout(
@@ -765,7 +745,7 @@ export default function BanglaBornomalaLab() {
     if (isEnglishItem(item)) {
       handleSpeak(item.type === "number" ? item.name : `Letter ${item.upperChar}`);
     } else {
-      handleSpeak(item.pureSound || item.name);
+      handleSpeak(getBornomalaPureTtsText(item), getBornomalaAssetKey(item, "pure"));
     }
   };
 
@@ -832,7 +812,7 @@ export default function BanglaBornomalaLab() {
   };
 
   // Audio Playback with Selected Teacher Voice (Adaptive for Bangla and English)
-  const handleSpeak = (text: string) => {
+  const handleSpeak = (text: string, assetKey?: string) => {
     unlockMobileAudio({ primeSilent: true });
     stopRecordedAudio();
     setIsSpeaking(true);
@@ -844,6 +824,7 @@ export default function BanglaBornomalaLab() {
       lang: targetLang,
       rate: isEn ? 0.88 : 0.85,
       voice: voiceToUse,
+      assetKey,
       onEnd: () => setIsSpeaking(false),
       onError: () => setIsSpeaking(false),
     });
@@ -854,21 +835,23 @@ export default function BanglaBornomalaLab() {
     stopRecordedAudio();
     setIsSpeaking(true);
 
+    const text = getBornomalaPureTtsText(item);
+    const assetKey = getBornomalaAssetKey(item, "pure");
     if (isEnglishItem(item)) {
-      const text = item.phonicsTtsPrompt || `The letter ${item.upperChar}. Sound: ${item.pureSound}`;
       safeSpeak(text, {
         lang: "en-US",
         rate: 0.88,
         voice: englishTeacherVoice,
+        assetKey,
         onEnd: () => setIsSpeaking(false),
         onError: () => setIsSpeaking(false),
       });
     } else {
-      const text = item.pureSound || item.name;
       safeSpeak(text, {
         lang: "bn-BD",
         rate: 0.85,
         voice: teacherVoice,
+        assetKey,
         onEnd: () => setIsSpeaking(false),
         onError: () => setIsSpeaking(false),
       });
@@ -880,21 +863,23 @@ export default function BanglaBornomalaLab() {
     stopRecordedAudio();
     setIsSpeaking(true);
 
+    const text = getBornomalaRhymeTtsText(item);
+    const assetKey = getBornomalaAssetKey(item, "rhyme");
     if (isEnglishItem(item)) {
-      const text = item.speechPrompt || `${item.name}. ${item.char} is for ${item.word}. ${item.rhyme}`;
       safeSpeak(text, {
         lang: "en-US",
         rate: 0.88,
         voice: englishTeacherVoice,
+        assetKey,
         onEnd: () => setIsSpeaking(false),
         onError: () => setIsSpeaking(false),
       });
     } else {
-      const text = item.speechPrompt || `${item.name}। ${item.char}-তে ${item.word}। ${item.rhyme}`;
       safeSpeak(text, {
         lang: "bn-BD",
         rate: 0.85,
         voice: teacherVoice,
+        assetKey,
         onEnd: () => setIsSpeaking(false),
         onError: () => setIsSpeaking(false),
       });
@@ -1167,7 +1152,7 @@ export default function BanglaBornomalaLab() {
       if (isEnglish) {
         handleSpeak(`Superb! You wrote letter '${activeChar}' beautifully!`);
       } else {
-        handleSpeak(`চমৎকার! তুমি '${selectedItem.char}' খুব সুন্দর লিখেছ!`);
+        handleSpeak(`চমৎকার! তুমি ${getSpeakableBanglaToken(selectedItem.char)} খুব সুন্দর লিখেছ!`);
       }
     }, 550);
   };
@@ -2004,7 +1989,7 @@ export default function BanglaBornomalaLab() {
                               </span>
                             );
                           }
-                          const spokenPart = getSpeakableBreakdownPart(trimmed);
+                          const spokenPart = getSpeakableBanglaToken(trimmed);
                           return (
                             <button
                               key={pIdx}

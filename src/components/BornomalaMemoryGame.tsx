@@ -24,6 +24,11 @@ import {
 } from "@/data/englishAlphabetData";
 import { safeSpeak, stopSpeech, unlockMobileAudio } from "@/utils/mobileSpeech";
 import {
+  getBornomalaAssetKey,
+  getBornomalaPureTtsText,
+  getSpeakableBanglaToken,
+} from "@/utils/bornomalaSpeech";
+import {
   playSuccessChime,
   playStarDing,
   playGentlePlop,
@@ -183,10 +188,22 @@ export default function BornomalaMemoryGame({
 
     // Speak card content
     if (card.type === "symbol") {
-      const prompt = isEng ? card.originalItem.char : card.originalItem.pureSound || card.originalItem.name;
-      safeSpeak(prompt, { lang: isEng ? "en-US" : "bn-BD", voice: activeVoice, rate: 0.88 });
+      const prompt = getBornomalaPureTtsText(card.originalItem);
+      safeSpeak(prompt, {
+        lang: isEng ? "en-US" : "bn-BD",
+        voice: activeVoice,
+        rate: isEng ? 0.88 : 0.85,
+        assetKey: getBornomalaAssetKey(card.originalItem, "pure"),
+      });
     } else {
-      safeSpeak(card.subLabel || "", { lang: isEng ? "en-US" : "bn-BD", voice: activeVoice, rate: 0.88 });
+      const picLabel = isEng
+        ? card.subLabel || ""
+        : getSpeakableBanglaToken(card.subLabel || "");
+      safeSpeak(picLabel, {
+        lang: isEng ? "en-US" : "bn-BD",
+        voice: activeVoice,
+        rate: isEng ? 0.88 : 0.85,
+      });
     }
 
     if (newFlipped.length === 2) {
@@ -216,7 +233,11 @@ export default function BornomalaMemoryGame({
             const winPrompt = isEng
               ? "Congratulations! You found all matches! Super learner!"
               : "অভিনন্দন! তুমি সব জোড়া মিলিয়ে ফেলেছ! তুমি একজন সেরা শিক্ষার্থী!";
-            safeSpeak(winPrompt, { lang: isEng ? "en-US" : "bn-BD", voice: activeVoice, rate: 0.9 });
+            safeSpeak(winPrompt, {
+              lang: isEng ? "en-US" : "bn-BD",
+              voice: activeVoice,
+              rate: isEng ? 0.88 : 0.85,
+            });
           }
           return nextM;
         });

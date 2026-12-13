@@ -36,6 +36,7 @@ export interface SafeSpeakOptions {
   rateDeltaPct?: number;
   volumePct?: number;
   voice?: VoicePersona;
+  assetKey?: string;
   onStart?: () => void;
   onEnd?: () => void;
   onError?: () => void;

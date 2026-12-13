@@ -13,8 +13,13 @@ import {
   Wand2,
   FlaskConical,
 } from "lucide-react";
-import { JUKTOBORNO_DATA } from "@/data/bornomalaData";
+import { JUKTOBORNO_DATA, type BornomalaItem } from "@/data/bornomalaData";
 import { safeSpeak, stopSpeech, unlockMobileAudio } from "@/utils/mobileSpeech";
+import {
+  getBornomalaAssetKey,
+  getBornomalaPureTtsText,
+  getSpeakableBanglaToken,
+} from "@/utils/bornomalaSpeech";
 import {
   playSuccessChime,
   playStarDing,
@@ -41,17 +46,21 @@ interface JuktobornoPuzzle {
   breakdown: string;
   exampleWords: string[];
   speechScript: string;
+  sourceItem?: BornomalaItem;
 }
 
 const BANGLA_PUZZLES: JuktobornoPuzzle[] = JUKTOBORNO_DATA.map((item) => {
   // Extract parts from item.name (e.g. "ক + ষ", "ত + র-ফলা")
   const rawParts = item.name.split("+").map((s) => s.trim());
   const part1 = rawParts[0] || "";
-  let part2 = rawParts[1] || "";
+  const rawPart2 = rawParts[1] || "";
+  let part2 = rawPart2;
   if (part2.includes("র-ফলা")) {
     part2 = "র";
   }
 
+  const part1Sound = getSpeakableBanglaToken(part1);
+  const part2Sound = getSpeakableBanglaToken(rawPart2 || part2);
   const examples = item.example ? item.example.split(",").map((s) => s.trim()) : [item.word];
 
   return {
@@ -59,13 +68,14 @@ const BANGLA_PUZZLES: JuktobornoPuzzle[] = JUKTOBORNO_DATA.map((item) => {
     conjunct: item.char,
     part1,
     part2,
-    part1Sound: part1,
-    part2Sound: part2,
+    part1Sound,
+    part2Sound,
     word: item.word,
     emoji: item.imageEmoji,
     breakdown: `${part1} + ${part2} = ${item.char}`,
     exampleWords: examples.slice(0, 3),
-    speechScript: `${part1} আর ${part2} মিলে হয় ${item.char}! ${item.char}-তে ${item.word}!`,
+    speechScript: getBornomalaPureTtsText(item),
+    sourceItem: item,
   };
 });
 
@@ -181,7 +191,8 @@ export default function BornomalaJuktobornoGame({
           rate: 0.88,
         });
       } else {
-        safeSpeak(`জাদুকরী হাঁড়িতে বর্ণ মিশিয়ে তৈরি করো: ${puzzle.conjunct}!`, {
+        const spokenConjunct = getSpeakableBanglaToken(puzzle.conjunct);
+        safeSpeak(`জাদুকরী হাঁড়িতে বর্ণ মিশিয়ে তৈরি করো, ${spokenConjunct}!`, {
           lang: "bn-BD",
           voice: activeVoice,
           rate: 0.85,
@@ -241,13 +252,14 @@ export default function BornomalaJuktobornoGame({
           safeSpeak(`${bubble.char}! Now add the second letter!`, {
             lang: "en-US",
             voice: activeVoice,
-            rate: 0.9,
+            rate: 0.88,
           });
         } else {
-          safeSpeak(`${bubble.char}! এবার দ্বিতীয় বর্ণটি হাঁড়িতে ফেলো।`, {
+          const spokenBubble = getSpeakableBanglaToken(bubble.char);
+          safeSpeak(`${spokenBubble}! এবার দ্বিতীয় বর্ণটি হাঁড়িতে ফেলো।`, {
             lang: "bn-BD",
             voice: activeVoice,
-            rate: 0.88,
+            rate: 0.85,
           });
         }
       } else {
@@ -259,13 +271,14 @@ export default function BornomalaJuktobornoGame({
           safeSpeak(`That's not the first letter for ${p.conjunct}. Try another!`, {
             lang: "en-US",
             voice: activeVoice,
-            rate: 0.9,
+            rate: 0.88,
           });
         } else {
-          safeSpeak(`এটি ${p.conjunct}-এর প্রথম বর্ণ নয়। অন্য বর্ণ দিয়ে চেষ্টা করো।`, {
+          const spokenConjunct = getSpeakableBanglaToken(p.conjunct);
+          safeSpeak(`এটি প্রথম বর্ণ নয়! ${spokenConjunct}, এটি বানাতে অন্য বর্ণ দিয়ে চেষ্টা করো।`, {
             lang: "bn-BD",
             voice: activeVoice,
-            rate: 0.88,
+            rate: 0.85,
           });
         }
       }
@@ -299,13 +312,17 @@ export default function BornomalaJuktobornoGame({
             safeSpeak(p.speechScript, {
               lang: "en-US",
               voice: activeVoice,
-              rate: 0.9,
+              rate: 0.88,
             });
           } else {
+            const banglaPuzzle = "sourceItem" in p ? p : undefined;
             safeSpeak(p.speechScript, {
               lang: "bn-BD",
               voice: activeVoice,
-              rate: 0.88,
+              rate: 0.85,
+              assetKey: banglaPuzzle?.sourceItem
+                ? getBornomalaAssetKey(banglaPuzzle.sourceItem, "pure")
+                : undefined,
             });
           }
         }, 300);
@@ -323,13 +340,13 @@ export default function BornomalaJuktobornoGame({
           safeSpeak(`That's not the second letter! Try again!`, {
             lang: "en-US",
             voice: activeVoice,
-            rate: 0.9,
+            rate: 0.88,
           });
         } else {
           safeSpeak(`এটি দ্বিতীয় বর্ণ নয়! অন্য বর্ণ খুঁজো।`, {
             lang: "bn-BD",
             voice: activeVoice,
-            rate: 0.88,
+            rate: 0.85,
           });
         }
       }
