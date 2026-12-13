@@ -9,6 +9,8 @@ test("sanitizeTextForTTS preserves natural Bangla punctuation pauses without har
   const { sanitizeTextForTTS, resolveVoiceConfig } = loadTsModule("src/utils/ttsText.ts");
   assert.equal(sanitizeTextForTTS("কাক (পাখি) : কা কা॥"), "কাক, পাখি, কা কা।");
   assert.equal(sanitizeTextForTTS("A & B"), "A এবং B");
+  assert.equal(sanitizeTextForTTS("Hello., world."), "Hello. world.");
+  assert.equal(sanitizeTextForTTS("Mr. Smith, welcome."), "Mr. Smith, welcome.");
 
   const didimoni = resolveVoiceConfig("didimoni", true, false);
   assert.equal(didimoni.edgeVoice, "bn-BD-NabanitaNeural");
@@ -43,6 +45,28 @@ test("readStaticCacheEntry supports binary mp3+meta, wav+meta, legacy json, dedu
     assert.equal(hit.provider, "edge");
     assert.equal(await providers.getStaticCacheCount(tmpDir), 1);
     assert.equal(await providers.readStaticCacheEntry("../../../etc/passwd", "auto", tmpDir), null);
+
+    const filesAfterValidWrite = await fs.readdir(tmpDir);
+    assert.ok(filesAfterValidWrite.includes(`${validHash}.mp3`));
+    assert.ok(filesAfterValidWrite.includes(`${validHash}.meta.json`));
+    assert.equal(filesAfterValidWrite.includes(`${validHash}.json`), false);
+
+    // Empty audio buffers must be skipped by writeStaticCacheEntry
+    const emptyHash = "e1b2c3d4e5f60718293a4b50";
+    await providers.writeStaticCacheEntry(
+      emptyHash,
+      {
+        buffer: Uint8Array.from([]),
+        contentType: "audio/mpeg",
+        words: [],
+        durationMs: 0,
+        provider: "edge",
+      },
+      tmpDir
+    );
+    const filesAfterEmptyWrite = await fs.readdir(tmpDir);
+    assert.equal(filesAfterEmptyWrite.some((f) => f.startsWith(emptyHash)), false);
+    assert.equal(await providers.readStaticCacheEntry(emptyHash, "auto", tmpDir), null);
 
     // Also test wav+meta write/read and tier filtering
     await providers.writeStaticCacheEntry(
@@ -108,6 +132,21 @@ test("readStaticCacheEntry supports binary mp3+meta, wav+meta, legacy json, dedu
     );
     assert.equal(await providers.readStaticCacheEntry(fallbackHash, "auto", tmpDir), null);
     assert.equal(await providers.getStaticCacheCount(tmpDir), 3);
+
+    // Legacy <hash>.json decoding to empty buffer must return null
+    const emptyLegacyHash = "f1b2c3d4e5f60718293a4b51";
+    await fs.writeFile(
+      path.join(tmpDir, `${emptyLegacyHash}.json`),
+      JSON.stringify({
+        audioBase64: "====",
+        contentType: "audio/mpeg",
+        words: [],
+        durationMs: 100,
+        provider: "edge",
+      }),
+      "utf8"
+    );
+    assert.equal(await providers.readStaticCacheEntry(emptyLegacyHash, "auto", tmpDir), null);
   } finally {
     await fs.rm(tmpDir, { recursive: true, force: true });
   }
@@ -143,6 +182,10 @@ test("readCustomAudioAsset validates assetKey safely and loads custom mp3", asyn
           file: "../outside.mp3",
           durationMs: 100,
         },
+        "zero-dur": {
+          file: "bornomala/v1-pure.mp3",
+          durationMs: 0,
+        },
       }),
       "utf8"
     );
@@ -151,6 +194,11 @@ test("readCustomAudioAsset validates assetKey safely and loads custom mp3", asyn
     assert.equal(manifested.durationMs, 2450);
     assert.equal(manifested.words.length, 1);
     assert.equal(await custom.readCustomAudioAsset("bad-entry", tmpCustom), null);
+    assert.equal(await custom.readCustomAudioAsset("constructor", tmpCustom), null);
+    assert.equal(await custom.readCustomAudioAsset("toString", tmpCustom), null);
+    const zeroDur = await custom.readCustomAudioAsset("zero-dur", tmpCustom);
+    assert.ok(zeroDur);
+    assert.ok(zeroDur.durationMs > 0);
   } finally {
     await fs.rm(tmpCustom, { recursive: true, force: true });
   }

@@ -155,6 +155,7 @@ export async function readStaticCacheEntry(
     }
 
     const audioBuf = Buffer.from(parsed.audioBase64, "base64");
+    if (audioBuf.length === 0) return null;
     return {
       buffer: new Uint8Array(audioBuf),
       audioBase64: parsed.audioBase64,
@@ -182,8 +183,8 @@ export async function writeStaticCacheEntry(
   if (!/^[a-f0-9]{24}$/i.test(hash)) {
     throw new Error("Invalid static cache hash");
   }
-  // Never persist emergency Google Translate fallback audio to static disk cache
-  if (entry.provider === "google-fallback") {
+  // Never persist emergency Google Translate fallback audio or empty buffers to static disk cache
+  if (entry.provider === "google-fallback" || !entry.buffer || entry.buffer.length === 0) {
     return;
   }
 

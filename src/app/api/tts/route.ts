@@ -84,7 +84,7 @@ async function synthesizeEdgeTtsOnce(
 ): Promise<EdgeSynthResult> {
   const client = new MsEdgeTTS({
     connectionTimeoutMs: 5500,
-    synthesisTimeoutMs: 9000,
+    synthesisTimeoutMs: 19000,
   });
 
   try {
@@ -192,6 +192,10 @@ function splitForGoogleFallback(text: string, maxLen = 170): string[] {
   }
   if (remaining) segments.push(remaining);
   return segments;
+}
+
+function formatErrorReason(err: unknown, fallback: string): string {
+  return err instanceof Error && err.message.trim() ? err.message.trim() : fallback;
 }
 
 function storeInCache(key: string, entry: CachedAudioEntry) {
@@ -432,7 +436,7 @@ export async function GET(request: NextRequest) {
       tierFallbackReason = "azure-empty-audio";
       console.warn("[TTS API] Tier-2 Azure Speech returned insufficient audio, falling back to Edge Neural");
     } catch (err) {
-      tierFallbackReason = err instanceof Error ? err.message : "azure-failed";
+      tierFallbackReason = formatErrorReason(err, "azure-failed");
       console.warn("[TTS API] Tier-2 Azure Speech failed, falling back to Edge Neural:", tierFallbackReason);
     }
   } else if (targetTier === "gemini" && effectiveGeminiKey) {
@@ -460,7 +464,7 @@ export async function GET(request: NextRequest) {
       tierFallbackReason = "gemini-empty-audio";
       console.warn("[TTS API] Tier-2 Gemini TTS returned insufficient audio, falling back to Edge Neural");
     } catch (err) {
-      tierFallbackReason = err instanceof Error ? err.message : "gemini-failed";
+      tierFallbackReason = formatErrorReason(err, "gemini-failed");
       console.warn("[TTS API] Tier-2 Gemini TTS failed, falling back to Edge Neural:", tierFallbackReason);
     }
   } else if (requestedProvider === "azure" || requestedProvider === "gemini") {
@@ -477,6 +481,7 @@ export async function GET(request: NextRequest) {
     edgeErrMsg = "edge-circuit-open";
   } else {
     try {
+      const baseTimeoutMs = Math.max(6000, Math.min(16000, 5000 + cleanText.length * 10));
       const { buffer, words, durationMs } = await synthesizerWithCoalescedRetry(
         edgeCoalesceKey,
         (attempt) =>
@@ -484,7 +489,7 @@ export async function GET(request: NextRequest) {
             cleanText,
             edgeVoice,
             { pitch, rate, volume },
-            attempt === 1 ? 5500 : 7500
+            attempt === 1 ? baseTimeoutMs : baseTimeoutMs + 2500
           ),
         {
           maxAttempts: 3,
@@ -503,7 +508,7 @@ export async function GET(request: NextRequest) {
       storeInCache(cacheKey, entry);
       return buildSuccessResponse(entry, format, tierFallbackReason);
     } catch (err) {
-      edgeErrMsg = err instanceof Error ? err.message : "edge-failed";
+      edgeErrMsg = formatErrorReason(err, "edge-failed");
       console.error("[TTS API] Edge Neural TTS failed for voice", edgeVoice, "reason:", edgeErrMsg);
     }
   }

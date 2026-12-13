@@ -123,4 +123,32 @@ test("All Bangla vowels, ambiguous consonants, kars, juktoborno, and English ite
   // Lookup by Bangla char
   assert.equal(findBanglaBornomalaItemByChar("ঙ")?.id, "c5");
   assert.equal(findBanglaBornomalaItemByChar("ক্ষ")?.id, "j1");
+
+  // Trailing halant conjuncts resolve cleanly through BANGLA_CONJUNCT_SPEECH_MAP / BENGALI_CONJUNCT_RE
+  assert.equal(getSpeakableBanglaToken("ক্ষ্"), "যুক্তবর্ণ, যেমন শিক্ষক");
+  assert.equal(getSpeakableBanglaToken("জ্ঞ্"), "যুক্তবর্ণ, যেমন বিজ্ঞান");
+
+  // NFD decomposed & NFC precomposed glyphs resolve cleanly via NFC normalization
+  assert.equal(findBanglaBornomalaItemByChar("ড়")?.id, "c33");
+  assert.equal(findBanglaBornomalaItemByChar("ড\u09BC")?.id, "c33");
+  assert.equal(getSpeakableBanglaToken("ড\u09BC"), "ড-এ শূন্য ড়");
+
+  // Vowels ঋ through ঔ resolve cleanly
+  for (const ch of ["ঋ", "এ", "ঐ", "ও", "ঔ"]) {
+    const item = findBanglaBornomalaItemByChar(ch);
+    assert.ok(item, `Expected vowel item for ${ch}`);
+    assert.equal(getBornomalaPureTtsText(item), ch);
+    assert.ok(!/<break|<emphasis|<prosody/i.test(getBornomalaRhymeTtsText(item)));
+  }
+
+  // Numbers ০ through ২০ resolve cleanly
+  const zeroThroughTwenty = data.NUMBERS_DATA.slice(0, 21);
+  assert.equal(zeroThroughTwenty[0].char, "০");
+  assert.equal(zeroThroughTwenty[20].char, "২০");
+  for (const numItem of zeroThroughTwenty) {
+    assert.equal(findBanglaBornomalaItemByChar(numItem.char)?.id, numItem.id);
+    assert.equal(getSpeakableBanglaToken(numItem.char), numItem.pureSound);
+    assert.equal(getBornomalaPureTtsText(numItem), numItem.pureSound);
+    assert.ok(getBornomalaRhymeTtsText(numItem).includes(numItem.name));
+  }
 });

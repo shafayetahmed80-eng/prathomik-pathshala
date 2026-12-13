@@ -103,6 +103,19 @@ test("synthesizerWithCoalescedRetry clears inFlight after failure, propagates la
 });
 
 test("route GET isolates Edge sockets per attempt, resolves assetKey custom audio, uses staticHit.buffer directly, and sets X-TTS-Fallback-Reason on google-fallback", async () => {
+  const envKeysToIsolate = [
+    "AZURE_SPEECH_KEY",
+    "AZURE_SPEECH_REGION",
+    "GEMINI_TTS_API_KEY",
+    "GEMINI_API_KEY",
+    "GOOGLE_API_KEY",
+  ];
+  const savedEnv = Object.fromEntries(envKeysToIsolate.map((k) => [k, process.env[k]]));
+  for (const k of envKeysToIsolate) {
+    delete process.env[k];
+  }
+
+  try {
   class MockNextResponse {
     constructor(body, init = {}) {
       this.body = body;
@@ -320,5 +333,128 @@ test("route GET isolates Edge sockets per attempt, resolves assetKey custom audi
     }
   } finally {
     globalThis.fetch = originalFetch;
+  }
+  } finally {
+    for (const k of envKeysToIsolate) {
+      if (savedEnv[k] === undefined) {
+        delete process.env[k];
+      } else {
+        process.env[k] = savedEnv[k];
+      }
+    }
+  }
+});
+
+test("route GET scales Edge timeouts by text length, sets synthesisTimeoutMs=19000, and guards empty err.message", async () => {
+  const envKeysToIsolate = [
+    "AZURE_SPEECH_KEY",
+    "AZURE_SPEECH_REGION",
+    "GEMINI_TTS_API_KEY",
+    "GEMINI_API_KEY",
+    "GOOGLE_API_KEY",
+  ];
+  const savedEnv = Object.fromEntries(envKeysToIsolate.map((k) => [k, process.env[k]]));
+  for (const k of envKeysToIsolate) {
+    delete process.env[k];
+  }
+
+  const origFetch = globalThis.fetch;
+  const origSetTimeout = globalThis.setTimeout;
+  const capturedClientOpts = [];
+  const capturedEdgeTimeouts = [];
+
+  class MockNextResponse {
+    constructor(body, init = {}) {
+      this.body = body;
+      this.status = init.status ?? 200;
+      this.headers = new Headers(init.headers || {});
+    }
+    static json(data, init = {}) {
+      return new MockNextResponse(JSON.stringify(data), {
+        status: init.status ?? 200,
+        headers: { "content-type": "application/json", ...(init.headers || {}) },
+      });
+    }
+  }
+
+  class EmptyErrMsEdgeTTS {
+    constructor(opts) {
+      capturedClientOpts.push(opts);
+    }
+    async setMetadata() {}
+    toStream() {
+      const audioStream = new Readable({ read() {} });
+      const metadataStream = new Readable({ read() {} });
+      queueMicrotask(() => {
+        audioStream.destroy(new Error(""));
+      });
+      return { audioStream, metadataStream };
+    }
+    close() {}
+  }
+
+  try {
+    globalThis.setTimeout = (fn, ms, ...args) => {
+      if (typeof ms === "number" && ms >= 5500 && ms <= 20000) {
+        capturedEdgeTimeouts.push(ms);
+      }
+      return origSetTimeout(fn, ms, ...args);
+    };
+    globalThis.fetch = async () =>
+      new Response(Uint8Array.from([1, 2, 3, 4]), {
+        status: 200,
+        headers: { "content-type": "audio/mpeg" },
+      });
+
+    const routeMod = loadTsModule("src/app/api/tts/route.ts", {
+      "next/server": { NextRequest: class {}, NextResponse: MockNextResponse },
+      "msedge-tts": {
+        MsEdgeTTS: EmptyErrMsEdgeTTS,
+        OUTPUT_FORMAT: { AUDIO_24KHZ_48KBITRATE_MONO_MP3: "audio-24khz-48kbitrate-mono-mp3" },
+      },
+      "@/utils/ttsText": loadTsModule("src/utils/ttsText.ts"),
+      "@/utils/edgeSynthesis": loadTsModule("src/utils/edgeSynthesis.ts"),
+      "@/utils/customAudio": { readCustomAudioAsset: async () => null },
+      "@/utils/ttsProviders": {
+        computeStaticCacheHash: () => "aaaaaaaaaaaaaaaaaaaaaaaa",
+        getStaticCacheCount: async () => 0,
+        readStaticCacheEntry: async () => null,
+        synthesizeAzureRestTts: async () => {
+          throw new Error("unused");
+        },
+        synthesizeGeminiTts: async () => {
+          throw new Error("unused");
+        },
+      },
+    });
+
+    const makeReq = (query) => ({
+      url: `http://localhost:4001/api/tts?${query}`,
+      headers: new Headers(),
+    });
+
+    const shortRes = await routeMod.GET(makeReq("text=hi&voice=buddy"));
+    assert.equal(shortRes.status, 200);
+    assert.equal(shortRes.headers.get("X-TTS-Provider"), "google-fallback");
+    assert.equal(shortRes.headers.get("X-TTS-Fallback-Reason"), "edge-failed");
+    assert.equal(capturedClientOpts[0]?.synthesisTimeoutMs, 19000);
+    assert.deepEqual(capturedEdgeTimeouts.slice(0, 3), [6000, 8500, 8500]);
+
+    capturedEdgeTimeouts.length = 0;
+    const longText = "a".repeat(1200);
+    const longRes = await routeMod.GET(makeReq(`text=${longText}&voice=buddy`));
+    assert.equal(longRes.status, 200);
+    assert.equal(longRes.headers.get("X-TTS-Fallback-Reason"), "edge-failed");
+    assert.deepEqual(capturedEdgeTimeouts.slice(0, 3), [16000, 18500, 18500]);
+  } finally {
+    globalThis.setTimeout = origSetTimeout;
+    globalThis.fetch = origFetch;
+    for (const k of envKeysToIsolate) {
+      if (savedEnv[k] === undefined) {
+        delete process.env[k];
+      } else {
+        process.env[k] = savedEnv[k];
+      }
+    }
   }
 });

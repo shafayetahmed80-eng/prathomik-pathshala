@@ -1456,6 +1456,8 @@ export default function AudioRhymesCorner() {
                     ? "Azure SSML"
                     : activeProviderBadge === "static-cache"
                     ? "অফলাইন স্ট্যাটিক ক্যাশ"
+                    : activeProviderBadge === "custom-human"
+                    ? "মানব কণ্ঠ (Custom)"
                     : activeProviderBadge === "google-fallback"
                     ? "ব্যাকআপ TTS"
                     : "Edge Neural"}

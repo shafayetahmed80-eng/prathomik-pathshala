@@ -73,7 +73,7 @@ export function sanitizeTextForTTS(raw: string): string {
     .replace(/\s*:\s*/g, ", ")
     .replace(/,\s*,+/g, ", ")
     .replace(/,\s*([।?!.])/g, "$1")
-    .replace(/([।?!])\s*,\s*/g, "$1 ")
+    .replace(/([।?!.])\s*,\s*/g, "$1 ")
     .replace(/[ \t]+/g, " ")
     .replace(/\n{2,}/g, "\n")
     .replace(/^[,\s]+|[,\s]+$/g, "")

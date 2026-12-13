@@ -32,6 +32,7 @@ const ROOT = process.cwd();
 const CACHE_DIR = path.join(ROOT, "public", "audio", "tts-cache");
 const VALID_SCOPES = new Set(["all", "rhymes", "bornomala"]);
 const VALID_PROVIDERS = new Set(["edge", "azure", "gemini"]);
+const ENGLISH_VOICE_IDS = new Set(["buddy", "ana", "guy", "neerja", "prabhat"]);
 const EXTRA_FOLA_TOKENS = ["র-ফলা", "য-ফলা", "ব-ফলা"];
 
 function resolveTsFile(baseDir, spec) {
@@ -135,10 +136,12 @@ function parseArgs(argv) {
     } else if (arg.startsWith("--provider=")) {
       opts.provider = arg.slice("--provider=".length).trim().toLowerCase();
     } else if (arg.startsWith("--concurrency=")) {
-      const parsed = parseInt(arg.slice("--concurrency=".length), 10);
-      if (Number.isFinite(parsed) && parsed > 0) {
-        opts.concurrency = Math.max(1, Math.min(12, parsed));
+      const rawVal = arg.slice("--concurrency=".length).trim();
+      const parsed = Number(rawVal);
+      if (!rawVal || !Number.isInteger(parsed) || parsed <= 0) {
+        throw new Error(`Invalid --concurrency value: ${arg}`);
       }
+      opts.concurrency = Math.max(1, Math.min(12, parsed));
     } else if (arg === "--duet") {
       opts.duet = true;
     } else if (arg === "--dry-run") {
@@ -486,7 +489,12 @@ function collectJobs(opts, mods) {
 
     for (const item of selectedRhymes) {
       const isEng = item.language === "en-US" || item.category === "English Rhymes";
-      const baseVoice = isEng ? "buddy" : opts.voice;
+      const normalizedOptVoice = opts.voice.trim().toLowerCase();
+      const baseVoice = isEng
+        ? "buddy"
+        : ENGLISH_VOICE_IDS.has(normalizedOptVoice)
+        ? "didimoni"
+        : opts.voice;
       const runModes =
         opts.duet || mods.prosody.hasDialogueLines(item) ? [false, true] : [false];
 
@@ -530,8 +538,8 @@ async function synthesizeJob(job, opts, ttsProviders) {
       throw new Error("Missing AZURE_SPEECH_KEY or AZURE_SPEECH_REGION for --provider=azure");
     }
     const res = await withExponentialBackoff(
-      () =>
-        ttsProviders.synthesizeAzureRestTts({
+      async () => {
+        const out = await ttsProviders.synthesizeAzureRestTts({
           text: job.cleanText,
           edgeVoice: job.edgeVoice,
           locale: job.locale,
@@ -541,7 +549,14 @@ async function synthesizeJob(job, opts, ttsProviders) {
           mood: job.mood,
           apiKey: process.env.AZURE_SPEECH_KEY,
           region: process.env.AZURE_SPEECH_REGION,
-        }),
+        });
+        if (!out?.buffer || out.buffer.length <= 500) {
+          throw new Error(
+            `Azure TTS returned insufficient audio (${out?.buffer?.length ?? 0} bytes)`
+          );
+        }
+        return out;
+      },
       3,
       300
     );
@@ -560,15 +575,22 @@ async function synthesizeJob(job, opts, ttsProviders) {
       throw new Error("Missing GEMINI_TTS_API_KEY or GEMINI_API_KEY for --provider=gemini");
     }
     const res = await withExponentialBackoff(
-      () =>
-        ttsProviders.synthesizeGeminiTts({
+      async () => {
+        const out = await ttsProviders.synthesizeGeminiTts({
           text: job.cleanText,
           voiceId: job.voiceId,
           lang: job.lang,
           mood: job.mood,
           ratePct: job.rateNum,
           apiKey,
-        }),
+        });
+        if (!out?.buffer || out.buffer.length <= 500) {
+          throw new Error(
+            `Gemini TTS returned insufficient audio (${out?.buffer?.length ?? 0} bytes)`
+          );
+        }
+        return out;
+      },
       3,
       300
     );

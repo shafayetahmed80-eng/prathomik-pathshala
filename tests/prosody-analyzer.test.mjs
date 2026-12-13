@@ -226,17 +226,56 @@ test("Duet mode switches character voices on single-quoted story dialogue (ম�
 
   // ময়লার বাকসো (c3-1) Duet mode: colon-attributed lines use character voices and keep narration split cleanly
   const moylarBakso = RHYMES_STORIES_DATA.find((r) => r.id === "c3-1");
-  const moylarDuet = buildExpressiveSequence(moylarBakso, 15, {
+  const moylarDuet = buildExpressiveSequence(moylarBakso, 0, {
     mood: "melody",
     playbackSpeed: 1,
     effectiveVoice: "didimoni",
     isDuetMode: true,
     isRepeatMode: false,
   });
+  const line8Segs = moylarDuet.filter((s) => s.lineIndices.includes(8));
+  assert.equal(line8Segs.length, 3);
+  assert.equal(line8Segs[0].voice, "didimoni");
+  assert.equal(line8Segs[1].voice, "kishor");
+  assert.ok(line8Segs[1].text.includes("এক প্যাকেট বিস্কুট দিন"));
+  assert.equal(line8Segs[2].voice, "didimoni");
+  assert.ok(line8Segs[2].text.includes("কুট কুট কুট করে খেয়ে সেও প্যাকেটটা মাটিতে ফেলল"));
+
   const girlAsk = moylarDuet.find((s) => s.text.includes("আমাকে একটা কলা দিন, হারুন চাচা"));
   const girlNarrTail = moylarDuet.find((s) => s.text.includes("সে ভুল করে"));
   assert.equal(girlAsk?.voice, "khukumoni");
   assert.equal(girlNarrTail?.voice, "didimoni");
+
+  // Balanced <4-char closed single quotes ('না', 'হ্যাঁ') must NOT lock subsequent lines into openQuoteSpeaker
+  const shortQuoteSynthetic = {
+    id: "syn-short-quote",
+    classId: "class-3",
+    gradeName: "৩য় শ্রেণি",
+    title: "ছোট উদ্ধৃতি পরীক্ষা",
+    author: "পরীক্ষা",
+    category: "শিক্ষণীয় গল্প",
+    icon: "📖",
+    themeColor: "",
+    language: "bn-BD",
+    moralOrTheme: "",
+    lines: [
+      "বাবা বললেন, 'শোনো,",
+      "কাজটা শেষ হলো।' তিনি মাথা নেড়ে বললেন, 'হ্যাঁ'।",
+      "রনি বলল, 'না'।",
+      "তারপর সবাই হাসিমুখে বাড়ি ফিরল।",
+    ],
+  };
+  const shortQuoteDuet = buildExpressiveSequence(shortQuoteSynthetic, 0, {
+    mood: "melody",
+    playbackSpeed: 1,
+    effectiveVoice: "didimoni",
+    isDuetMode: true,
+    isRepeatMode: false,
+  });
+  const finalNarrLine = shortQuoteDuet.filter((s) => s.lineIndices.includes(3));
+  assert.equal(finalNarrLine.length, 1);
+  assert.equal(finalNarrLine[0].voice, "didimoni");
+  assert.equal(finalNarrLine[0].duetSpeaker?.name, "মূল আবৃত্তিকার");
 });
 
 test("Rhymes group into cohesive stanzas without excessive tiny clips and weight punctuation pauses", () => {

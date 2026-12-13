@@ -62,6 +62,7 @@ export interface TtsProviderConfig {
 export interface DecodedExpressiveBundle {
   audioBuffer: AudioBuffer | null;
   blobUrl: string;
+  blob?: Blob;
   words: ServerWordTiming[];
   durationMs: number;
   provider: string;
@@ -97,6 +98,7 @@ interface PausedPlaybackSnapshot {
 }
 
 let activeAudio: HTMLAudioElement | null = null;
+let activeTempAudioUrl: string | null = null;
 let activeRequestId = 0;
 let watchdogTimer: NodeJS.Timeout | null = null;
 let rafSyncId: number | null = null;
@@ -156,8 +158,33 @@ export function getTtsProviderConfig(): TtsProviderConfig {
   }
 }
 
+function revokeBlobUrl(url?: string | null) {
+  if (!url || !url.startsWith("blob:")) return;
+  try {
+    URL.revokeObjectURL(url);
+  } catch {}
+}
+
+function revokeCachedBlobUrl(url?: string | null) {
+  if (!url || !url.startsWith("blob:") || activeAudio?.src === url) return;
+  revokeBlobUrl(url);
+}
+
+function revokeActiveTempAudioUrl() {
+  if (!activeTempAudioUrl) return;
+  const stale = activeTempAudioUrl;
+  activeTempAudioUrl = null;
+  revokeCachedBlobUrl(stale);
+}
+
 export function setTtsProviderConfig(config: TtsProviderConfig) {
   runtimeTierConfig = config;
+  for (const bundle of decodedBundleMap.values()) {
+    revokeCachedBlobUrl(bundle.blobUrl);
+  }
+  for (const cachedSrc of preloadedSrcMap.values()) {
+    revokeCachedBlobUrl(cachedSrc);
+  }
   decodedBundleMap.clear();
   preloadedSrcMap.clear();
   cachedBlobMap.clear();
@@ -390,10 +417,11 @@ async function resolveAudioPayload(audioUrl: string): Promise<ResolvedAudioEntry
 
       const blob = await res.blob();
       if (blob.size > 0) {
-        const objUrl = URL.createObjectURL(blob);
-        if (provider !== "google-fallback") {
-          storePreloadedSrc(audioUrl, objUrl, blob, provider);
+        if (provider === "google-fallback") {
+          return { src: audioUrl, blob, provider };
         }
+        const objUrl = URL.createObjectURL(blob);
+        storePreloadedSrc(audioUrl, objUrl, blob, provider);
         return { src: objUrl, blob, provider };
       }
       return { src: audioUrl, provider };
@@ -553,7 +581,6 @@ async function fetchExpressiveBundle(segment: ExpressiveSegment): Promise<Decode
       const blob = new Blob([bytes.buffer as ArrayBuffer], {
         type: data.contentType || "audio/mpeg",
       });
-      const blobUrl = URL.createObjectURL(blob);
 
       let audioBuffer: AudioBuffer | null = null;
       let trimmedStartMs = 0;
@@ -571,6 +598,9 @@ async function fetchExpressiveBundle(segment: ExpressiveSegment): Promise<Decode
         }
       }
 
+      const blobUrl =
+        !audioBuffer && resolvedProvider !== "google-fallback" ? URL.createObjectURL(blob) : "";
+
       const realDurationMs = audioBuffer
         ? Math.round(audioBuffer.duration * 1000)
         : data.durationMs || 1500;
@@ -587,6 +617,7 @@ async function fetchExpressiveBundle(segment: ExpressiveSegment): Promise<Decode
       const bundle: DecodedExpressiveBundle = {
         audioBuffer,
         blobUrl,
+        blob,
         words,
         durationMs: realDurationMs,
         provider: resolvedProvider,
@@ -677,6 +708,7 @@ export function stopSpeech(options?: { preserveBgm?: boolean; preservePaused?: b
     } catch {}
     activeAudio = null;
   }
+  revokeActiveTempAudioUrl();
 
   if (typeof window !== "undefined" && "speechSynthesis" in window) {
     try {
@@ -973,7 +1005,15 @@ function startBufferSegmentPlayback(
 
   if (isFutureSchedule) {
     scheduledNextPlayback = playback;
-    source.start(startTimeCtx, offsetSec);
+    try {
+      source.start(startTimeCtx, offsetSec);
+    } catch {
+      if (scheduledNextPlayback === playback) {
+        scheduledNextPlayback = null;
+      }
+      cancel();
+      return false;
+    }
 
     const waitUntilStart = () => {
       if (cancelledOrPaused || activeRequestId !== currentReqId || started) return;
@@ -994,8 +1034,19 @@ function startBufferSegmentPlayback(
     };
     waitUntilStart();
   } else {
+    try {
+      source.start(startTimeCtx, offsetSec);
+    } catch {
+      if (activeBufferPlayback === playback) {
+        activeBufferPlayback = null;
+      }
+      if (scheduledNextPlayback === playback) {
+        scheduledNextPlayback = null;
+      }
+      cancel();
+      return false;
+    }
     beginStartedPhase();
-    source.start(startTimeCtx, offsetSec);
   }
 
   return true;
@@ -1018,7 +1069,7 @@ export function playExpressiveSegment(
     targetStartCtxTime !== undefined &&
     Number.isFinite(targetStartCtxTime) &&
     ctx !== null &&
-    targetStartCtxTime > ctx.currentTime;
+    targetStartCtxTime > ctx.currentTime + 0.002;
 
   const playBundle = (
     bundle: DecodedExpressiveBundle,
@@ -1068,13 +1119,49 @@ export function playExpressiveSegment(
           callbacks.onWordHighlight?.(evt.lineIndex, evt.wordIndex);
         }
       }
-      rafSyncId = requestAnimationFrame(syncHtmlAudio);
+      if (typeof requestAnimationFrame !== "undefined") {
+        rafSyncId = requestAnimationFrame(syncHtmlAudio);
+      }
+    };
+
+    let targetBlobUrl = bundle.blobUrl;
+    let tempBundleBlobUrl: string | null = null;
+    if (!targetBlobUrl && bundle.blob) {
+      try {
+        targetBlobUrl = URL.createObjectURL(bundle.blob);
+        if (bundle.provider === "google-fallback") {
+          tempBundleBlobUrl = targetBlobUrl;
+        } else {
+          bundle.blobUrl = targetBlobUrl;
+        }
+      } catch {}
+    } else if (bundle.provider === "google-fallback" && targetBlobUrl.startsWith("blob:")) {
+      tempBundleBlobUrl = targetBlobUrl;
+    }
+
+    if (!targetBlobUrl) {
+      fallbackBrowserSynthesis(segment.text, segment.lang, 0.9, currentReqId, callbacks);
+      return;
+    }
+
+    revokeActiveTempAudioUrl();
+    if (tempBundleBlobUrl) {
+      activeTempAudioUrl = tempBundleBlobUrl;
+    }
+
+    const cleanupBundleTempUrl = () => {
+      if (!tempBundleBlobUrl) return;
+      if (activeTempAudioUrl === tempBundleBlobUrl) {
+        activeTempAudioUrl = null;
+      }
+      revokeBlobUrl(tempBundleBlobUrl);
+      tempBundleBlobUrl = null;
     };
 
     audio.onplaying = null;
     audio.onended = null;
     audio.onerror = null;
-    audio.src = bundle.blobUrl;
+    audio.src = targetBlobUrl;
     audio.playbackRate = 1.0;
     activeAudio = audio;
 
@@ -1090,13 +1177,16 @@ export function playExpressiveSegment(
         lastKey = `${wordEvents[0].lineIndex}:${wordEvents[0].wordIndex}`;
         callbacks.onWordHighlight?.(wordEvents[0].lineIndex, wordEvents[0].wordIndex);
       }
-      rafSyncId = requestAnimationFrame(syncHtmlAudio);
+      if (typeof requestAnimationFrame !== "undefined") {
+        rafSyncId = requestAnimationFrame(syncHtmlAudio);
+      }
     };
 
     audio.onended = () => {
       if (activeRequestId !== currentReqId) return;
       stopRafWordTracker();
       activeAudio = null;
+      cleanupBundleTempUrl();
       callbacks.onEnd?.();
     };
 
@@ -1104,11 +1194,14 @@ export function playExpressiveSegment(
       if (activeRequestId !== currentReqId) return;
       stopRafWordTracker();
       activeAudio = null;
+      cleanupBundleTempUrl();
       fallbackBrowserSynthesis(segment.text, segment.lang, 0.9, currentReqId, callbacks);
     };
 
     audio.play().catch((err) => {
       if (err?.name !== "AbortError" && activeRequestId === currentReqId) {
+        activeAudio = null;
+        cleanupBundleTempUrl();
         fallbackBrowserSynthesis(segment.text, segment.lang, 0.9, currentReqId, callbacks);
       }
     });
@@ -1346,10 +1439,11 @@ export function safeSpeak(text: string, options?: SafeSpeakOptions) {
       if (activeRequestId !== currentReqId) return;
       if (activeBufferPlayback && activeBufferPlayback.reqId === currentReqId && watchdogExtensions < 2) {
         const bufDurMs = Math.round((activeBufferPlayback.source.buffer?.duration || 0) * 1000);
+        const expectedWallDurMs = Math.round(bufDurMs / Math.max(0.25, clientPlaybackRate));
         const elapsed = activeBufferPlayback.getElapsedMs();
-        if (bufDurMs > elapsed) {
+        if (expectedWallDurMs > elapsed) {
           watchdogExtensions++;
-          const remainingMs = Math.ceil((bufDurMs - elapsed) / clientPlaybackRate) + 2500;
+          const remainingMs = Math.ceil(expectedWallDurMs - elapsed) + 2500;
           scheduleWatchdog(Math.min(20000, remainingMs));
           return;
         }
@@ -1378,8 +1472,18 @@ export function safeSpeak(text: string, options?: SafeSpeakOptions) {
 
   const audioUrl = getTtsAudioUrl(text, options);
 
-  const playWithHtmlAudio = (targetSrc: string) => {
+  const playWithHtmlAudio = (targetSrc: string, tempFallbackBlob?: Blob) => {
     if (activeRequestId !== currentReqId) return;
+    let tempObjUrl: string | null = null;
+    const cleanupTempHtmlUrl = () => {
+      if (!tempObjUrl) return;
+      if (activeTempAudioUrl === tempObjUrl) {
+        activeTempAudioUrl = null;
+      }
+      revokeBlobUrl(tempObjUrl);
+      tempObjUrl = null;
+    };
+
     try {
       const audio = getSharedAudio();
       if (!audio) {
@@ -1387,10 +1491,20 @@ export function safeSpeak(text: string, options?: SafeSpeakOptions) {
         return;
       }
 
+      revokeActiveTempAudioUrl();
+      let resolvedSrc = targetSrc;
+      if (tempFallbackBlob && tempFallbackBlob.size > 0) {
+        try {
+          tempObjUrl = URL.createObjectURL(tempFallbackBlob);
+          resolvedSrc = tempObjUrl;
+          activeTempAudioUrl = tempObjUrl;
+        } catch {}
+      }
+
       audio.onplaying = null;
       audio.onended = null;
       audio.onerror = null;
-      audio.src = targetSrc;
+      audio.src = resolvedSrc;
       audio.defaultPlaybackRate = clientPlaybackRate;
       audio.playbackRate = clientPlaybackRate;
       activeAudio = audio;
@@ -1405,6 +1519,7 @@ export function safeSpeak(text: string, options?: SafeSpeakOptions) {
         audio.onended = null;
         audio.onerror = null;
         activeAudio = null;
+        cleanupTempHtmlUrl();
         fallbackBrowserSynthesis(text, targetLang, fallbackRate, currentReqId, options);
       };
 
@@ -1422,6 +1537,7 @@ export function safeSpeak(text: string, options?: SafeSpeakOptions) {
             watchdogTimer = null;
           }
           activeAudio = null;
+          cleanupTempHtmlUrl();
           options?.onEnd?.();
         }
       };
@@ -1429,10 +1545,13 @@ export function safeSpeak(text: string, options?: SafeSpeakOptions) {
       audio.onerror = () => {
         if (activeRequestId !== currentReqId) return;
         if (audio.src.startsWith("blob:") && preloadedSrcMap.has(audioUrl)) {
+          const badCachedSrc = preloadedSrcMap.get(audioUrl);
           preloadedSrcMap.delete(audioUrl);
           cachedBlobMap.delete(audioUrl);
+          cachedProviderMap.delete(audioUrl);
           decodedSafeAudioMap.delete(audioUrl);
           audio.src = audioUrl;
+          revokeBlobUrl(badCachedSrc);
           audio.defaultPlaybackRate = clientPlaybackRate;
           audio.playbackRate = clientPlaybackRate;
           audio.play().catch(triggerFallback);
@@ -1459,12 +1578,15 @@ export function safeSpeak(text: string, options?: SafeSpeakOptions) {
           });
       }
     } catch {
+      cleanupTempHtmlUrl();
       fallbackBrowserSynthesis(text, targetLang, fallbackRate, currentReqId, options);
     }
   };
 
   const playWebAudioBuffer = (ctx: AudioContext, trimmedBuffer: AudioBuffer, tempObjUrl?: string): boolean => {
     if (activeRequestId !== currentReqId) return true;
+    let playback: ActiveBufferPlayback | null = null;
+    let cancel: (() => void) | null = null;
     try {
       if (ctx.state === "suspended") {
         ctx.resume().catch(() => {});
@@ -1493,13 +1615,11 @@ export function safeSpeak(text: string, options?: SafeSpeakOptions) {
       let finished = false;
       const cleanupTempUrl = () => {
         if (tempObjUrl && tempObjUrl.startsWith("blob:")) {
-          try {
-            URL.revokeObjectURL(tempObjUrl);
-          } catch {}
+          revokeBlobUrl(tempObjUrl);
         }
       };
 
-      const cancel = () => {
+      cancel = () => {
         finished = true;
         cleanupTempUrl();
         try {
@@ -1510,7 +1630,7 @@ export function safeSpeak(text: string, options?: SafeSpeakOptions) {
         } catch {}
       };
 
-      const playback: ActiveBufferPlayback = {
+      playback = {
         reqId: currentReqId,
         source,
         gain: gainNode,
@@ -1537,10 +1657,14 @@ export function safeSpeak(text: string, options?: SafeSpeakOptions) {
         options?.onEnd?.();
       };
 
-      options?.onStart?.();
       source.start(now);
+      options?.onStart?.();
       return true;
     } catch {
+      if (playback && activeBufferPlayback === playback) {
+        activeBufferPlayback = null;
+      }
+      cancel?.();
       return false;
     }
   };
@@ -1548,9 +1672,7 @@ export function safeSpeak(text: string, options?: SafeSpeakOptions) {
   const playWithResolvedEntry = async (entry: ResolvedAudioEntry) => {
     if (activeRequestId !== currentReqId) {
       if (entry.provider === "google-fallback" && entry.src.startsWith("blob:")) {
-        try {
-          URL.revokeObjectURL(entry.src);
-        } catch {}
+        revokeBlobUrl(entry.src);
       }
       return;
     }
@@ -1566,8 +1688,7 @@ export function safeSpeak(text: string, options?: SafeSpeakOptions) {
         if (entry.provider !== "google-fallback") {
           storeDecodedSafeAudio(audioUrl, trimmedBuffer);
         }
-        const tempUrl = entry.provider === "google-fallback" ? entry.src : undefined;
-        if (playWebAudioBuffer(ctx, trimmedBuffer, tempUrl)) {
+        if (playWebAudioBuffer(ctx, trimmedBuffer)) {
           return;
         }
       } catch {
@@ -1575,7 +1696,7 @@ export function safeSpeak(text: string, options?: SafeSpeakOptions) {
       }
     }
 
-    playWithHtmlAudio(entry.src);
+    playWithHtmlAudio(entry.src, entry.provider === "google-fallback" ? entry.blob : undefined);
   };
 
   const cachedDecodedBuffer = decodedSafeAudioMap.get(audioUrl);

@@ -386,6 +386,40 @@ function stripOuterQuotes(raw: string): string {
   return out;
 }
 
+function isSingleQuoteOpen(text: string, idx: number): boolean {
+  const ch = text[idx];
+  if (ch !== "'" && ch !== "‘") return false;
+  const prev = idx > 0 ? text[idx - 1] : "";
+  const next = idx + 1 < text.length ? text[idx + 1] : "";
+  return (!prev || /[\s—–,:(\[]/.test(prev)) && Boolean(next && !/\s/.test(next));
+}
+
+function isSingleQuoteClose(text: string, idx: number): boolean {
+  const ch = text[idx];
+  if (ch !== "'" && ch !== "’") return false;
+  const prev = idx > 0 ? text[idx - 1] : "";
+  const next = idx + 1 < text.length ? text[idx + 1] : "";
+  return (
+    Boolean(prev && !/\s/.test(prev)) &&
+    !(isWordLetterChar(prev) && isWordLetterChar(next)) &&
+    !isWordLetterChar(next)
+  );
+}
+
+function findMatchingQuoteClose(text: string, openIdx: number): number {
+  const openChar = text[openIdx];
+  const isDouble = openChar === '"' || openChar === "“";
+  for (let j = openIdx + 1; j < text.length; j++) {
+    const c = text[j];
+    if (isDouble) {
+      if (c === '"' || c === "”") return j;
+    } else if (isSingleQuoteClose(text, j)) {
+      return j;
+    }
+  }
+  return -1;
+}
+
 /**
  * Scans balanced single/double quote spans in a single line without breaking on
  * internal apostrophes like "don't" or "tiger's".
@@ -396,46 +430,21 @@ function findQuoteSpans(text: string): QuoteSpan[] {
 
   while (i < text.length) {
     const ch = text[i];
-    const prev = i > 0 ? text[i - 1] : "";
-    const next = i + 1 < text.length ? text[i + 1] : "";
-
     const isDoubleOpen = ch === '"' || ch === "“";
-    const isSingleOpen =
-      (ch === "'" || ch === "‘") &&
-      (!prev || /[\s—–,:(\[]/.test(prev)) &&
-      Boolean(next && !/\s/.test(next));
+    const isSingleOpen = isSingleQuoteOpen(text, i);
 
     if (!isDoubleOpen && !isSingleOpen) {
       i++;
       continue;
     }
 
-    const innerStart = i + 1;
-    let closeIdx = -1;
-
-    for (let j = innerStart; j < text.length; j++) {
-      const c = text[j];
-      if (isDoubleOpen) {
-        if (c === '"' || c === "”") {
-          closeIdx = j;
-          break;
-        }
-      } else if (c === "'" || c === "’") {
-        const cPrev = text[j - 1];
-        const cNext = j + 1 < text.length ? text[j + 1] : "";
-        if (!(isWordLetterChar(cPrev) && isWordLetterChar(cNext)) && !isWordLetterChar(cNext)) {
-          closeIdx = j;
-          break;
-        }
-      }
-    }
-
+    const closeIdx = findMatchingQuoteClose(text, i);
     if (closeIdx === -1) {
       i++;
       continue;
     }
 
-    const innerLen = text.slice(innerStart, closeIdx).trim().length;
+    const innerLen = text.slice(i + 1, closeIdx).trim().length;
     if (innerLen < 4) {
       i = closeIdx + 1;
       continue;
@@ -464,15 +473,12 @@ function findUnclosedQuoteStart(text: string): number {
   const tailStart = spans.length > 0 ? spans[spans.length - 1].end : 0;
   for (let i = tailStart; i < text.length; i++) {
     const ch = text[i];
-    const prev = i > 0 ? text[i - 1] : "";
-    const next = i + 1 < text.length ? text[i + 1] : "";
-    if (
-      ch === '"' ||
-      ch === "“" ||
-      ((ch === "'" || ch === "‘") &&
-        (!prev || /[\s—–,:(\[]/.test(prev)) &&
-        Boolean(next && !/\s/.test(next)))
-    ) {
+    if (ch === '"' || ch === "“" || isSingleQuoteOpen(text, i)) {
+      const closeIdx = findMatchingQuoteClose(text, i);
+      if (closeIdx !== -1) {
+        i = closeIdx;
+        continue;
+      }
       return i;
     }
   }
@@ -493,15 +499,16 @@ function advanceOpenQuoteThroughLine(line: string): {
 } {
   for (let i = 0; i < line.length; i++) {
     const ch = line[i];
-    const prev = i > 0 ? line[i - 1] : "";
-    const next = i + 1 < line.length ? line[i + 1] : "";
+    if (ch === '"' || ch === "“" || isSingleQuoteOpen(line, i)) {
+      const closeIdx = findMatchingQuoteClose(line, i);
+      if (closeIdx !== -1 && line.slice(i + 1, closeIdx).trim().length < 4) {
+        i = closeIdx;
+        continue;
+      }
+    }
 
     const isDoubleClose = ch === '"' || ch === "”";
-    const isSingleClose =
-      (ch === "'" || ch === "’") &&
-      Boolean(prev && !/\s/.test(prev)) &&
-      !(isWordLetterChar(prev) && isWordLetterChar(next)) &&
-      !isWordLetterChar(next);
+    const isSingleClose = isSingleQuoteClose(line, i);
 
     if (isDoubleClose || isSingleClose) {
       const afterClose = line.slice(i + 1);
@@ -1158,7 +1165,7 @@ function buildDuetRawPieces(
         for (const s of afterSentences) {
           const st = s.trim();
           if (!st) continue;
-          if (!narrBuf && /^(সে|সেও|তখন|তারপর|ওদিকে|একটু পর)(?=$|\s)/.test(st) && speechBuf) {
+          if (!narrBuf && /(?:^|\s)(?:সে|সেও|তখন|তারপর|ওদিকে|একটু পর)(?=\s|$)/.test(st) && speechBuf) {
             narrBuf = st;
           } else if (narrBuf) {
             narrBuf = `${narrBuf} ${st}`;

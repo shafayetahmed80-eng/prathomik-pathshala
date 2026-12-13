@@ -71,7 +71,8 @@ export async function readCustomAudioAsset(
   }
 
   const manifest = await readManifest(baseDir);
-  const manifestEntry = manifest?.[assetKey];
+  const manifestEntry =
+    manifest && Object.hasOwn(manifest, assetKey) ? manifest[assetKey] : undefined;
 
   let targetRelPath = `${assetKey}.mp3`;
   let words: WordTimingItem[] = [];
@@ -85,7 +86,11 @@ export async function readCustomAudioAsset(
     if (Array.isArray(manifestEntry.words)) {
       words = manifestEntry.words;
     }
-    if (typeof manifestEntry.durationMs === "number" && Number.isFinite(manifestEntry.durationMs)) {
+    if (
+      typeof manifestEntry.durationMs === "number" &&
+      Number.isFinite(manifestEntry.durationMs) &&
+      manifestEntry.durationMs > 0
+    ) {
       durationMs = manifestEntry.durationMs;
     }
   }

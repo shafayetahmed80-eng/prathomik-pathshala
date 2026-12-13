@@ -85,7 +85,7 @@ const BANGLA_ITEM_BY_CHAR = new Map<string, BornomalaItem>(
     ...KAR_DATA,
     ...JUKTOBORNO_DATA,
     ...NUMBERS_DATA,
-  ].map((item) => [item.char, item])
+  ].map((item) => [item.char.trim().normalize("NFC"), item])
 );
 
 const DIACRITIC_SIGN_CONSONANT_SET = new Set(["ং", "ঃ", "ঁ"]);
@@ -118,7 +118,7 @@ export function isEnglishAlphabetItem(
 export function findBanglaBornomalaItemByChar(
   char: string
 ): BornomalaItem | undefined {
-  return BANGLA_ITEM_BY_CHAR.get(char.trim());
+  return BANGLA_ITEM_BY_CHAR.get(char.trim().normalize("NFC"));
 }
 
 /**
@@ -146,15 +146,11 @@ export function getSpeakableBanglaToken(token: string): string {
     return inside ? `${head}, ${inside}` : head;
   }
 
-  // Strip trailing halant (e.g., "ক্" -> "ক", "ষ্" -> "মূর্ধন্য ষ")
+  // Strip trailing halant (e.g., "ক্" -> "ক", "ষ্" -> "মূর্ধন্য ষ", "ক্ষ্" -> "যুক্তবর্ণ, যেমন শিক্ষক")
   if (/\u09CD+$/.test(clean)) {
     const stripped = clean.replace(/\u09CD+$/g, "");
     if (!stripped) return "হসন্ত";
-    return (
-      BANGLA_VOWEL_SPEECH_MAP[stripped] ||
-      BANGLA_CONSONANT_SPEECH_MAP[stripped] ||
-      stripped
-    );
+    return getSpeakableBanglaToken(stripped);
   }
 
   // Fallback for arbitrary conjunct clusters outside JUKTOBORNO_DATA

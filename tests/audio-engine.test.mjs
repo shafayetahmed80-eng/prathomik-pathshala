@@ -659,4 +659,531 @@ test("AudioRhymesCorner removes optimistic line/word highlight and wires isBuffe
   assert.equal(beforePlay.includes("setCurrentWordIndex("), false);
   assert.ok(src.includes("isBuffering"));
   assert.ok(src.includes("setIsBuffering(false)"));
+  assert.ok(src.includes('activeProviderBadge === "custom-human"'));
+  assert.ok(src.includes("মানব কণ্ঠ (Custom)"));
+});
+
+test("onPreEndSchedule chains lookahead automatically and 0-2ms boundary aligns with immediate start", async () => {
+  const origWindow = globalThis.window;
+  const origFetch = globalThis.fetch;
+  const origCaches = globalThis.caches;
+  const origURL = globalThis.URL;
+  const origAtob = globalThis.atob;
+
+  const env = createFakeWebAudioEnv({ currentTime: 20.0 });
+  let mod;
+  try {
+    globalThis.atob = (b64) => Buffer.from(b64, "base64").toString("binary");
+    globalThis.URL = {
+      createObjectURL: () => `blob:chain-${Math.random()}`,
+      revokeObjectURL: () => {},
+    };
+    globalThis.caches = {
+      open: async () => ({ match: async () => null, put: async () => {} }),
+    };
+    globalThis.window = { caches: globalThis.caches };
+    globalThis.fetch = async () => {
+      const b64 = Buffer.from([1, 2, 3, 4]).toString("base64");
+      const headers = new Map([["X-TTS-Provider", "edge"]]);
+      const resObj = {
+        ok: true,
+        headers: { get: (k) => headers.get(k) ?? null },
+        clone() {
+          return resObj;
+        },
+        async json() {
+          return {
+            audioBase64: b64,
+            contentType: "audio/mpeg",
+            words: [{ text: "শব্দ", offsetMs: 100, durationMs: 150 }],
+            durationMs: 1900,
+            provider: "edge",
+          };
+        },
+      };
+      return resObj;
+    };
+
+    mod = loadTsModule("src/utils/mobileSpeech.ts", {
+      "./audioBgm": { bgmEngine: { duckBgm() {}, stopBgm() {}, setMood() {}, startBgm() {} } },
+      "./studioAcoustics": {
+        studioAcoustics: {
+          getContext: () => env.ctx,
+          getVoiceInputNode: () => env.voiceInputNode,
+          resumeContext: async () => {},
+          attachAudio: () => {},
+        },
+      },
+      "./prosodyAnalyzer": { normalizeTokenForMatch: (s) => s, computeTokenWeight: (w) => w.length },
+    });
+
+    const seg1 = {
+      text: "লাইন এক",
+      voice: "didimoni",
+      lang: "bn-BD",
+      mood: "melody",
+      pitchDeltaHz: 0,
+      rateDeltaPct: 0,
+      volumePct: 0,
+      pauseAfterMs: 260,
+      wordTargets: [{ lineIndex: 0, wordIndex: 0, displayWord: "লাইন", normalized: "লাইন" }],
+      lineIndices: [0],
+      duetSpeaker: null,
+      assetKey: "rhymes/chain-l0",
+    };
+    const seg2 = { ...seg1, text: "লাইন দুই", lineIndices: [1], assetKey: "rhymes/chain-l1" };
+
+    mod.preloadExpressiveSegment(seg1);
+    mod.preloadExpressiveSegment(seg2);
+    await new Promise((r) => setTimeout(r, 25));
+
+    let scheduledEndCtxTime = null;
+    let seg2Started = false;
+    mod.playExpressiveSegment(seg1, {
+      onPreEndSchedule: (endCtxTime) => {
+        scheduledEndCtxTime = endCtxTime;
+        mod.playExpressiveSegment(
+          seg2,
+          {
+            onStart: () => {
+              seg2Started = true;
+            },
+          },
+          { scheduleAtCtxTime: endCtxTime }
+        );
+      },
+    });
+
+    // Trimmed buffer is ~280ms; preEndTimer fires before ~250ms automatically
+    await new Promise((r) => setTimeout(r, 260));
+    assert.ok(scheduledEndCtxTime !== null && scheduledEndCtxTime > 20.1);
+    assert.equal(env.createdSources.length, 2);
+    assert.equal(env.createdSources[0].stopped, false);
+    assert.equal(env.createdSources[1].startedAt, scheduledEndCtxTime);
+    assert.equal(seg2Started, false);
+
+    // Advance ctx clock past scheduledEndCtxTime so lookahead triggers seg2 start
+    env.ctx.currentTime = scheduledEndCtxTime + 0.01;
+    await new Promise((r) => setTimeout(r, 340));
+    assert.equal(seg2Started, true);
+    mod.stopSpeech();
+
+    // 0-2ms boundary alignment: scheduleAtCtxTime within <= 2ms takes immediate path & stops prior playback
+    env.ctx.currentTime = 30.0;
+    let boundarySeg2Started = false;
+    mod.playExpressiveSegment(seg1, {});
+    const src1Idx = env.createdSources.length - 1;
+    mod.playExpressiveSegment(
+      seg2,
+      {
+        onStart: () => {
+          boundarySeg2Started = true;
+        },
+      },
+      { scheduleAtCtxTime: 30.001 }
+    );
+    assert.equal(env.createdSources[src1Idx].stopped, true);
+    assert.equal(boundarySeg2Started, true);
+    mod.stopSpeech();
+  } finally {
+    mod?.stopSpeech();
+    globalThis.window = origWindow;
+    globalThis.fetch = origFetch;
+    globalThis.caches = origCaches;
+    globalThis.URL = origURL;
+    globalThis.atob = origAtob;
+  }
+});
+
+test("source.start throw cleans up and falls back without double onStart", async () => {
+  const origWindow = globalThis.window;
+  const origNavDesc = Object.getOwnPropertyDescriptor(globalThis, "navigator");
+  const origFetch = globalThis.fetch;
+  const origAudio = globalThis.Audio;
+  const origCaches = globalThis.caches;
+  const origURL = globalThis.URL;
+  const origAtob = globalThis.atob;
+
+  const env = createFakeWebAudioEnv({ currentTime: 5.0 });
+  const origCreateSource = env.ctx.createBufferSource.bind(env.ctx);
+  env.ctx.createBufferSource = () => {
+    const src = origCreateSource();
+    src.start = () => {
+      throw new Error("start failed");
+    };
+    return src;
+  };
+
+  let htmlPlayCount = 0;
+  let mod;
+  try {
+    Object.defineProperty(globalThis, "navigator", {
+      value: { userAgent: "Mozilla/5.0 (Windows NT 10.0)", platform: "Win32", maxTouchPoints: 0 },
+      configurable: true,
+    });
+    globalThis.atob = (b64) => Buffer.from(b64, "base64").toString("binary");
+    globalThis.URL = {
+      createObjectURL: () => `blob:throw-${Math.random()}`,
+      revokeObjectURL: () => {},
+    };
+    globalThis.caches = {
+      open: async () => ({ match: async () => null, put: async () => {} }),
+    };
+    globalThis.Audio = class FakeAudio {
+      constructor() {
+        this.src = "";
+        this.playbackRate = 1;
+        this.defaultPlaybackRate = 1;
+        this.paused = true;
+      }
+      play() {
+        htmlPlayCount++;
+        this.paused = false;
+        setTimeout(() => this.onplaying?.(), 0);
+        return Promise.resolve();
+      }
+      pause() {
+        this.paused = true;
+      }
+    };
+    globalThis.window = { caches: globalThis.caches };
+
+    // 1. Expressive segment (immediate + future lookahead) source.start() throw -> single onStart via HTMLAudio
+    globalThis.fetch = async () => {
+      const b64 = Buffer.from([1, 2, 3, 4]).toString("base64");
+      const headers = new Map([["X-TTS-Provider", "edge"]]);
+      const resObj = {
+        ok: true,
+        headers: { get: (k) => headers.get(k) ?? null },
+        clone() {
+          return resObj;
+        },
+        async json() {
+          return {
+            audioBase64: b64,
+            contentType: "audio/mpeg",
+            words: [{ text: "শব্দ", offsetMs: 100, durationMs: 150 }],
+            durationMs: 900,
+            provider: "edge",
+          };
+        },
+      };
+      return resObj;
+    };
+
+    mod = loadTsModule("src/utils/mobileSpeech.ts", {
+      "./audioBgm": { bgmEngine: { duckBgm() {}, stopBgm() {}, setMood() {}, startBgm() {} } },
+      "./studioAcoustics": {
+        studioAcoustics: {
+          getContext: () => env.ctx,
+          getVoiceInputNode: () => env.voiceInputNode,
+          resumeContext: async () => {},
+          attachAudio: () => {},
+        },
+      },
+      "./prosodyAnalyzer": { normalizeTokenForMatch: (s) => s, computeTokenWeight: (w) => w.length },
+    });
+
+    const seg = {
+      text: "পরীক্ষা",
+      voice: "didimoni",
+      lang: "bn-BD",
+      mood: "melody",
+      pitchDeltaHz: 0,
+      rateDeltaPct: 0,
+      volumePct: 0,
+      pauseAfterMs: 260,
+      wordTargets: [{ lineIndex: 0, wordIndex: 0, displayWord: "পরীক্ষা", normalized: "পরীক্ষা" }],
+      lineIndices: [0],
+      duetSpeaker: null,
+      assetKey: "rhymes/throw-test",
+    };
+
+    let expressiveStarts = 0;
+    mod.playExpressiveSegment(seg, { onStart: () => expressiveStarts++ });
+    await new Promise((r) => setTimeout(r, 30));
+    assert.equal(expressiveStarts, 1);
+    assert.equal(htmlPlayCount, 1);
+    assert.equal(mod.pauseSpeech(), true); // activeAudio is paused; activeBufferPlayback was cleared
+    mod.stopSpeech();
+
+    // Future lookahead throw clears scheduledNextPlayback cleanly
+    let futureStarts = 0;
+    mod.playExpressiveSegment(
+      seg,
+      { onStart: () => futureStarts++ },
+      { scheduleAtCtxTime: 5.5 }
+    );
+    await new Promise((r) => setTimeout(r, 25));
+    assert.equal(futureStarts, 1);
+    assert.equal(htmlPlayCount, 2);
+    mod.stopSpeech();
+
+    // 2. safeSpeak playWebAudioBuffer source.start() throw -> single onStart via HTMLAudio
+    globalThis.fetch = async () => {
+      const fakeBytes = new Uint8Array([1, 2, 3, 4]);
+      const headers = new Map([["X-TTS-Provider", "edge"]]);
+      const resObj = {
+        ok: true,
+        headers: { get: (k) => headers.get(k) ?? null },
+        clone() {
+          return resObj;
+        },
+        async blob() {
+          return {
+            size: fakeBytes.byteLength,
+            async arrayBuffer() {
+              return fakeBytes.buffer.slice(0);
+            },
+          };
+        },
+      };
+      return resObj;
+    };
+
+    let safeStarts = 0;
+    mod.safeSpeak("ক", { lang: "bn-BD", rate: 0.85, onStart: () => safeStarts++ });
+    await new Promise((r) => setTimeout(r, 30));
+    assert.equal(safeStarts, 1);
+    assert.equal(htmlPlayCount, 3);
+    mod.stopSpeech();
+  } finally {
+    mod?.stopSpeech();
+    globalThis.window = origWindow;
+    if (origNavDesc) {
+      Object.defineProperty(globalThis, "navigator", origNavDesc);
+    }
+    globalThis.fetch = origFetch;
+    globalThis.Audio = origAudio;
+    globalThis.caches = origCaches;
+    globalThis.URL = origURL;
+    globalThis.atob = origAtob;
+  }
+});
+
+test("safeSpeak watchdog scales buffer duration by clientPlaybackRate < 1.0 and prevents ObjectURL leaks", async () => {
+  const origWindow = globalThis.window;
+  const origNavDesc = Object.getOwnPropertyDescriptor(globalThis, "navigator");
+  const origFetch = globalThis.fetch;
+  const origAudio = globalThis.Audio;
+  const origCaches = globalThis.caches;
+  const origURL = globalThis.URL;
+  const origAtob = globalThis.atob;
+  const origSetTimeout = globalThis.setTimeout;
+
+  const sr = 24000;
+  let decodeShouldFail = false;
+  const env = createFakeWebAudioEnv({
+    currentTime: 10.0,
+    decodeFn: () => {
+      if (decodeShouldFail) return Promise.reject(new Error("decode fail"));
+      // 1500ms active speech (not trimmed)
+      return makeFakeAudioBuffer(sr, Math.round(sr * 1.5), 1, (arr) => {
+        for (let i = 0; i < arr.length; i++) arr[i] = 0.25 * Math.sin(i * 0.1);
+      });
+    },
+  });
+
+  const createdUrls = [];
+  const revokedUrls = [];
+  let urlCounter = 0;
+  const watchdogCallbacks = [];
+  let responseProvider = "edge";
+  let mod;
+
+  try {
+    Object.defineProperty(globalThis, "navigator", {
+      value: { userAgent: "Mozilla/5.0 (Windows NT 10.0)", platform: "Win32", maxTouchPoints: 0 },
+      configurable: true,
+    });
+    globalThis.atob = (b64) => Buffer.from(b64, "base64").toString("binary");
+    globalThis.URL = {
+      createObjectURL: () => {
+        const u = `blob:leaktest-${++urlCounter}`;
+        createdUrls.push(u);
+        return u;
+      },
+      revokeObjectURL: (u) => {
+        revokedUrls.push(u);
+      },
+    };
+    globalThis.caches = {
+      open: async () => ({ match: async () => null, put: async () => {} }),
+    };
+    globalThis.Audio = class FakeAudio {
+      constructor() {
+        this.src = "";
+        this.playbackRate = 1;
+        this.defaultPlaybackRate = 1;
+        this.paused = true;
+      }
+      play() {
+        this.paused = false;
+        origSetTimeout(() => this.onplaying?.(), 0);
+        return Promise.resolve();
+      }
+      pause() {
+        this.paused = true;
+      }
+    };
+    globalThis.window = { caches: globalThis.caches, localStorage: { setItem() {}, getItem: () => null } };
+    globalThis.setTimeout = (fn, ms, ...args) => {
+      // Intercept adaptive watchdog (>= 2900ms) while letting micro-delays run normally
+      if (typeof ms === "number" && ms >= 2900) {
+        watchdogCallbacks.push({ fn, ms });
+        return { unref() {} };
+      }
+      return origSetTimeout(fn, ms, ...args);
+    };
+    globalThis.fetch = async (url) => {
+      const headers = new Map([["X-TTS-Provider", responseProvider]]);
+      if (String(url).includes("format=bundle")) {
+        const b64 = Buffer.from([1, 2, 3, 4]).toString("base64");
+        const resObj = {
+          ok: true,
+          headers: { get: (k) => headers.get(k) ?? null },
+          clone() {
+            return resObj;
+          },
+          async json() {
+            return {
+              audioBase64: b64,
+              contentType: "audio/mpeg",
+              words: [],
+              durationMs: 1500,
+              provider: responseProvider,
+            };
+          },
+        };
+        return resObj;
+      }
+      const fakeBytes = new Uint8Array([1, 2, 3, 4]);
+      const resObj = {
+        ok: true,
+        headers: { get: (k) => headers.get(k) ?? null },
+        clone() {
+          return resObj;
+        },
+        async blob() {
+          return {
+            size: fakeBytes.byteLength,
+            async arrayBuffer() {
+              return fakeBytes.buffer.slice(0);
+            },
+          };
+        },
+      };
+      return resObj;
+    };
+
+    mod = loadTsModule("src/utils/mobileSpeech.ts", {
+      "./audioBgm": { bgmEngine: { duckBgm() {}, stopBgm() {}, setMood() {}, startBgm() {} } },
+      "./studioAcoustics": {
+        studioAcoustics: {
+          getContext: () => env.ctx,
+          getVoiceInputNode: () => env.voiceInputNode,
+          resumeContext: async () => {},
+          attachAudio: () => {},
+        },
+      },
+      "./prosodyAnalyzer": { normalizeTokenForMatch: (s) => s, computeTokenWeight: (w) => w.length },
+    });
+
+    // 1. Watchdog scaling at clientPlaybackRate = 0.75 (1500ms buffer -> 2000ms expected wall time)
+    let watchdogEnded = false;
+    mod.safeSpeak("ধীরে পড়ো", {
+      lang: "bn-BD",
+      rate: 0.75,
+      rateDeltaPct: 0,
+      onEnd: () => {
+        watchdogEnded = true;
+      },
+    });
+    await new Promise((r) => origSetTimeout(r, 25));
+    assert.equal(watchdogCallbacks.length, 1);
+
+    // Advance elapsed to 1600ms (> 1500ms buffer, < 2000ms expectedWallDurMs) -> must extend, NOT end!
+    env.ctx.currentTime = 11.6;
+    watchdogCallbacks[0].fn();
+    assert.equal(watchdogEnded, false);
+    assert.equal(watchdogCallbacks.length, 2);
+    assert.ok(Math.abs(watchdogCallbacks[1].ms - 2900) <= 2);
+
+    // Advance elapsed to 2100ms (> 2000ms expectedWallDurMs) -> now finishes cleanly
+    env.ctx.currentTime = 12.1;
+    watchdogCallbacks[1].fn();
+    assert.equal(watchdogEnded, true);
+    mod.stopSpeech();
+
+    // 2. google-fallback allocates zero ObjectURLs when Web Audio succeeds (safeSpeak & fetchExpressiveBundle)
+    createdUrls.length = 0;
+    revokedUrls.length = 0;
+    responseProvider = "google-fallback";
+    mod.safeSpeak("ফলব্যাক", { lang: "bn-BD", rate: 0.85 });
+    await new Promise((r) => origSetTimeout(r, 25));
+    assert.equal(createdUrls.length, 0);
+    mod.stopSpeech();
+
+    mod.playExpressiveSegment(
+      {
+        text: "বান্ডেল ফলব্যাক",
+        voice: "didimoni",
+        lang: "bn-BD",
+        mood: "melody",
+        pitchDeltaHz: 0,
+        rateDeltaPct: 0,
+        volumePct: 0,
+        pauseAfterMs: 260,
+        wordTargets: [],
+        lineIndices: [0],
+        duetSpeaker: null,
+        assetKey: "rhymes/fb-bundle",
+      },
+      {}
+    );
+    await new Promise((r) => origSetTimeout(r, 25));
+    assert.equal(createdUrls.length, 0);
+    mod.stopSpeech();
+
+    // 3. google-fallback HTMLAudio lazy temp ObjectURL is revoked on stopSpeech
+    decodeShouldFail = true;
+    mod.safeSpeak("অডিও ফলব্যাক", { lang: "bn-BD", rate: 0.85 });
+    await new Promise((r) => origSetTimeout(r, 25));
+    assert.equal(createdUrls.length, 1);
+    const fbTempUrl = createdUrls[0];
+    assert.equal(revokedUrls.includes(fbTempUrl), false);
+    mod.stopSpeech();
+    assert.equal(revokedUrls.includes(fbTempUrl), true);
+
+    // 4. setTtsProviderConfig revokes cached blob URLs while guarding activeAudio.src
+    responseProvider = "edge";
+    createdUrls.length = 0;
+    revokedUrls.length = 0;
+    mod.safeSpeak("প্রথম ক্যাশ", { lang: "bn-BD", rate: 0.85 });
+    await new Promise((r) => origSetTimeout(r, 25));
+    mod.stopSpeech();
+
+    mod.safeSpeak("দ্বিতীয় সক্রিয়", { lang: "bn-BD", rate: 0.85 });
+    await new Promise((r) => origSetTimeout(r, 25));
+    assert.equal(createdUrls.length, 2);
+    const inactiveCachedUrl = createdUrls[0];
+    const activeCachedUrl = createdUrls[1];
+
+    mod.setTtsProviderConfig({ tierMode: "edge" });
+    assert.equal(revokedUrls.includes(inactiveCachedUrl), true);
+    assert.equal(revokedUrls.includes(activeCachedUrl), false);
+    mod.stopSpeech();
+  } finally {
+    mod?.stopSpeech();
+    globalThis.window = origWindow;
+    if (origNavDesc) {
+      Object.defineProperty(globalThis, "navigator", origNavDesc);
+    }
+    globalThis.fetch = origFetch;
+    globalThis.Audio = origAudio;
+    globalThis.caches = origCaches;
+    globalThis.URL = origURL;
+    globalThis.atob = origAtob;
+    globalThis.setTimeout = origSetTimeout;
+  }
 });
