@@ -131,9 +131,9 @@ export default function InstallAppButton({
       {toastMessage &&
         typeof document !== "undefined" &&
         createPortal(
-          <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-bold shadow-2xl border border-emerald-500/40 animate-in fade-in slide-in-from-bottom-3 duration-200">
+          <div className="fixed bottom-6 left-4 right-4 sm:left-auto sm:right-6 z-50 max-w-[calc(100vw-2rem)] sm:max-w-md flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-bold shadow-2xl border border-emerald-500/40 animate-in fade-in slide-in-from-bottom-3 duration-200">
             <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" />
-            <span>{toastMessage}</span>
+            <span className="min-w-0 break-words">{toastMessage}</span>
           </div>,
           document.body
         )}
@@ -142,14 +142,14 @@ export default function InstallAppButton({
         typeof document !== "undefined" &&
         createPortal(
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-in fade-in duration-200"
+            className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/70 backdrop-blur-sm overflow-y-auto animate-in fade-in duration-200"
             role="dialog"
             aria-modal="true"
             aria-labelledby="pwa-install-guide-title"
             onClick={() => setGuideOpen(false)}
           >
             <div
-              className="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden animate-in zoom-in-95 duration-200"
+              className="bg-white rounded-3xl max-w-md w-full max-h-[90dvh] overflow-y-auto my-auto shadow-2xl border border-slate-200 animate-in zoom-in-95 duration-200"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Modal Header */}

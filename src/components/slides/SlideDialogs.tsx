@@ -144,13 +144,13 @@ export function SlideSentencePuzzleModal({
       role="dialog"
       aria-modal="true"
       aria-label="সেন্টেন্স বিল্ডার পাজল"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-3 sm:p-4 animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-3 sm:p-4 overflow-y-auto animate-fade-in"
     >
-      <div data-paper-card="true" className="bg-white rounded-3xl p-5 sm:p-7 max-w-xl w-full border border-slate-200 shadow-2xl space-y-5 animate-scale-up">
-        <div className="flex items-center justify-between pb-2 border-b border-slate-100">
-          <div className="flex items-center gap-2">
-            <span className="p-2 bg-amber-100 text-amber-900 rounded-xl text-xl">🧩</span>
-            <div>
+      <div data-paper-card="true" className="bg-white rounded-3xl p-4 sm:p-7 max-w-xl w-full max-h-[90dvh] overflow-y-auto my-auto border border-slate-200 shadow-2xl space-y-4 sm:space-y-5 animate-scale-up">
+        <div className="flex items-start justify-between gap-2 pb-2 border-b border-slate-100">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="p-2 bg-amber-100 text-amber-900 rounded-xl text-xl shrink-0">🧩</span>
+            <div className="min-w-0">
               <h3 className="font-bold text-base sm:text-lg text-slate-900">
                 সেন্টেন্স বিল্ডার পাজল (Sentence Builder)
               </h3>
@@ -163,14 +163,14 @@ export function SlideSentencePuzzleModal({
             type="button"
             onClick={onClose}
             aria-label="পাজল বন্ধ করুন"
-            className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-500"
+            className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-500 shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between">
-          <div>
+        <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <div className="min-w-0">
             <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
               লক্ষ্য বাক্য অডিও (Target Audio):
             </span>
@@ -181,7 +181,7 @@ export function SlideSentencePuzzleModal({
           <button
             type="button"
             onClick={() => handleSpeak(puzzleTargetSentence)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs shadow-2xs transition-all active:scale-95"
+            className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[36px] rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs shadow-2xs transition-all active:scale-95 shrink-0 whitespace-nowrap"
           >
             <Volume2 className="w-4 h-4" />
             <span>বাক্যটি শুনুন</span>

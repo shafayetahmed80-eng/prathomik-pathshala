@@ -213,22 +213,22 @@ export default function BornomalaWorksheetModal({
       onClick={(e) => {
         if (e.target === e.currentTarget) handleClose();
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-900/70 backdrop-blur-sm overflow-y-auto animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-6 bg-slate-900/70 backdrop-blur-sm overflow-y-auto animate-in fade-in duration-200"
     >
       <div
-        className="bg-white rounded-3xl max-w-4xl w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[92vh] print:max-h-none print:overflow-visible my-auto"
+        className="bg-white rounded-2xl sm:rounded-3xl max-w-4xl w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[92dvh] print:max-h-none print:overflow-visible my-auto"
         role="dialog"
         aria-modal="true"
         aria-labelledby="worksheet-title"
       >
         {/* Modal Controls Header (Hidden in Print) */}
-        <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-4 border-b border-slate-200 bg-slate-50 print:hidden shrink-0">
-          <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center text-lg font-bold">
+        <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3 px-4 sm:px-6 py-3 sm:py-4 border-b border-slate-200 bg-slate-50 print:hidden shrink-0">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-9 h-9 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center text-lg font-bold shrink-0">
               🖨️
             </div>
-            <div>
-              <h3 id="worksheet-title" className="text-base sm:text-lg font-black text-slate-900">
+            <div className="min-w-0">
+              <h3 id="worksheet-title" className="text-sm sm:text-lg font-black text-slate-900">
                 {isEng
                   ? "ইংরেজি বর্ণমালা ও সংখ্যা অনুশীলন ওয়ার্কশিট"
                   : "হাতেখড়ি অনুশীলন ওয়ার্কশিট (A4 Printable)"}
@@ -282,18 +282,18 @@ export default function BornomalaWorksheetModal({
         </div>
 
         {/* Printable Sheet Viewport */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-8 bg-slate-100 print:bg-white print:p-0 print:overflow-visible">
+        <div className="flex-1 overflow-y-auto p-2.5 sm:p-8 bg-slate-100 print:bg-white print:p-0 print:overflow-visible">
           <div
             ref={printAreaRef}
-            className="worksheet-print-area max-w-[210mm] mx-auto bg-white p-6 sm:p-10 border border-slate-300 shadow-md rounded-2xl print:border-none print:shadow-none print:p-8 print:max-w-none print:w-full print:rounded-none"
+            className="worksheet-print-area max-w-[210mm] mx-auto bg-white p-3.5 sm:p-10 border border-slate-300 shadow-md rounded-2xl print:border-none print:shadow-none print:p-8 print:max-w-none print:w-full print:rounded-none"
           >
             {/* Sheet Header */}
             <div className="border-b-2 border-slate-800 pb-4 mb-6">
-              <div className="flex items-center justify-between text-xs text-slate-600 mb-1">
+              <div className="flex flex-wrap items-center justify-between gap-1.5 text-xs text-slate-600 mb-1">
                 <span className="font-bold text-pink-700">প্রাথমিক পাঠশালা • স্মার্ট এডুকেশন</span>
                 <span>{isEng ? "English for Today • Class 1" : "প্রাক-প্রাথমিক ও ১ম শ্রেণি"}</span>
               </div>
-              <h1 className="text-xl sm:text-2xl font-black text-center text-slate-900 tracking-wide">
+              <h1 className="text-lg sm:text-2xl font-black text-center text-slate-900 tracking-wide">
                 {isEng
                   ? "ইংরেজি হাতের লেখা ও সংখ্যা অনুশীলন খাতা (4-Line Copybook)"
                   : "বাংলা বর্ণমালা ও হাতেখড়ি অনুশীলন খাতা"}
@@ -303,23 +303,23 @@ export default function BornomalaWorksheetModal({
               </p>
 
               {/* Student Metadata Fields */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-semibold text-slate-700 mt-5 pt-3 border-t border-dashed border-slate-300">
-                <div className="border-b border-slate-400 pb-1">নাম: _______________</div>
-                <div className="border-b border-slate-400 pb-1">শ্রেণি: _______________</div>
-                <div className="border-b border-slate-400 pb-1">রোল: _______________</div>
-                <div className="border-b border-slate-400 pb-1">তারিখ: _______________</div>
+              <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-semibold text-slate-700 mt-4 sm:mt-5 pt-3 border-t border-dashed border-slate-300">
+                <div className="border-b border-slate-400 pb-1 flex items-center gap-1"><span>নাম:</span><span className="flex-1" /></div>
+                <div className="border-b border-slate-400 pb-1 flex items-center gap-1"><span>শ্রেণি:</span><span className="flex-1" /></div>
+                <div className="border-b border-slate-400 pb-1 flex items-center gap-1"><span>রোল:</span><span className="flex-1" /></div>
+                <div className="border-b border-slate-400 pb-1 flex items-center gap-1"><span>তারিখ:</span><span className="flex-1" /></div>
               </div>
             </div>
 
             {/* Big Hero Card: Character + Picture + Rhyme */}
-            <div className="grid grid-cols-12 gap-4 items-center p-5 rounded-2xl border-2 border-pink-200 bg-pink-50/40 mb-6">
-              <div className="col-span-4 text-center border-r-2 border-pink-200 pr-2">
+            <div className="grid grid-cols-1 sm:grid-cols-12 print:grid-cols-12 gap-3 sm:gap-4 items-center p-3.5 sm:p-5 rounded-2xl border-2 border-pink-200 bg-pink-50/40 mb-6">
+              <div className="sm:col-span-4 print:col-span-4 text-center pb-3 sm:pb-0 border-b-2 sm:border-b-0 sm:border-r-2 print:border-b-0 print:border-r-2 border-pink-200 sm:pr-2">
                 <span
                   className={`${
                     (isEng && activeChar.length >= 2) || (isNumber && activeChar.length >= 2)
-                      ? "text-5xl sm:text-6xl"
-                      : "text-6xl sm:text-7xl"
-                  } font-black text-pink-600 block leading-none`}
+                      ? "text-4xl sm:text-6xl"
+                      : "text-5xl sm:text-7xl"
+                  } font-black text-pink-600 block leading-none break-words`}
                 >
                   {activeChar}
                 </span>
@@ -327,11 +327,11 @@ export default function BornomalaWorksheetModal({
                   {caseBadgeLabel}
                 </span>
               </div>
-              <div className="col-span-8 pl-2 space-y-1.5">
-                <div className="flex items-center gap-2">
-                  <span className="text-4xl">{item.imageEmoji}</span>
-                  <div>
-                    <h2 className="text-lg font-black text-slate-900">{heroTitle}</h2>
+              <div className="sm:col-span-8 print:col-span-8 sm:pl-2 space-y-1.5 min-w-0">
+                <div className="flex flex-wrap sm:flex-nowrap items-center gap-2">
+                  <span className="text-3xl sm:text-4xl shrink-0">{item.imageEmoji}</span>
+                  <div className="min-w-0">
+                    <h2 className="text-base sm:text-lg font-black text-slate-900 break-words">{heroTitle}</h2>
                     <p className="text-xs font-medium text-slate-600">
                       {isEng && engItem
                         ? isNumber
@@ -366,8 +366,8 @@ export default function BornomalaWorksheetModal({
               </div>
 
               {/* Dotted Tracing Line */}
-              <div className="border-2 border-slate-300 rounded-xl p-3 bg-white">
-                <div className="grid grid-cols-4 sm:grid-cols-8 print:grid-cols-8 gap-2 text-center">
+              <div className="border-2 border-slate-300 rounded-xl p-2 sm:p-3 bg-white">
+                <div className="grid grid-cols-2 xs:grid-cols-4 sm:grid-cols-8 print:grid-cols-8 gap-2 text-center">
                   {[...Array(8)].map((_, i) => (
                     <RuledTracingCell key={`trace-${i}`} isEng={isEng} isNumber={isNumber} char={activeChar} />
                   ))}
@@ -379,8 +379,8 @@ export default function BornomalaWorksheetModal({
               </h3>
 
               {/* Free Writing Grid */}
-              <div className="border-2 border-slate-300 rounded-xl p-3 bg-white">
-                <div className="grid grid-cols-4 sm:grid-cols-8 print:grid-cols-8 gap-2 text-center">
+              <div className="border-2 border-slate-300 rounded-xl p-2 sm:p-3 bg-white">
+                <div className="grid grid-cols-2 xs:grid-cols-4 sm:grid-cols-8 print:grid-cols-8 gap-2 text-center">
                   {[...Array(8)].map((_, i) => (
                     <RuledTracingCell key={`blank-${i}`} isEng={isEng} isNumber={isNumber} />
                   ))}
@@ -389,7 +389,7 @@ export default function BornomalaWorksheetModal({
             </div>
 
             {/* Word building / Number Spelling & Coloring challenge */}
-            <div className="border border-slate-300 rounded-2xl p-4 bg-slate-50/60 mb-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="border border-slate-300 rounded-2xl p-3 sm:p-4 bg-slate-50/60 mb-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1.5">
                 <h4 className="text-xs font-bold text-slate-700">
                   {isNumber
@@ -449,7 +449,7 @@ export default function BornomalaWorksheetModal({
 
             {/* Teacher / Parent Evaluation Box */}
             <div className="border-t-2 border-slate-800 pt-4 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-700 gap-3">
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
                 <span className="font-bold">শিক্ষক/অভিভাবকের মূল্যায়ন:</span>
                 <span className="inline-flex gap-1 text-amber-500 font-bold">
                   ⭐⭐⭐ (চমৎকার) / ⭐⭐ (ভালো) / ⭐ (চেষ্টা করো)

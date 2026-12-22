@@ -257,7 +257,7 @@ export default function Class3Bangla2026VisualStage({
               <p className="text-xs font-medium text-slate-600">
                 ১০টি কারচিহ্ন বেছে বর্ণের সাথে শব্দ দেখো
               </p>
-              <div className="grid grid-cols-5 gap-2">
+              <div className="grid grid-cols-3 xs:grid-cols-5 gap-2">
                 {KARCHIHNO_ITEMS.map((item, idx) => (
                   <button
                     key={item.name}

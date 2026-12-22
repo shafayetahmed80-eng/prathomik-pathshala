@@ -929,8 +929,8 @@ export default function SlideSmartMarkerOverlay({
           }
           className={
             toolbarPos
-              ? "fixed z-50 p-1.5 sm:p-2 rounded-2xl bg-white/95 backdrop-blur-md border border-purple-200/90 shadow-2xl flex items-center gap-1 sm:gap-1.5 max-w-[96vw] select-none touch-manipulation"
-              : "absolute top-3 sm:top-4 left-1/2 -translate-x-1/2 p-1.5 sm:p-2 rounded-2xl bg-white/95 backdrop-blur-md border border-purple-200/90 shadow-2xl flex items-center gap-1 sm:gap-1.5 z-40 max-w-[96vw] select-none touch-manipulation"
+              ? "fixed z-50 p-1.5 sm:p-2 rounded-2xl bg-white/95 backdrop-blur-md border border-purple-200/90 shadow-2xl flex flex-wrap items-center justify-center gap-1 sm:gap-1.5 max-w-[calc(100vw-1rem)] sm:max-w-[96vw] select-none touch-manipulation"
+              : "absolute top-2.5 sm:top-4 left-1/2 -translate-x-1/2 p-1.5 sm:p-2 rounded-2xl bg-white/95 backdrop-blur-md border border-purple-200/90 shadow-2xl flex flex-wrap items-center justify-center gap-1 sm:gap-1.5 z-40 w-[calc(100%-1rem)] sm:w-auto max-w-[96vw] select-none touch-manipulation"
           }
         >
           <div
@@ -944,7 +944,7 @@ export default function SlideSmartMarkerOverlay({
             <GripVertical className="w-4 h-4" />
           </div>
 
-          <div className="flex items-center gap-0.5 sm:gap-1 bg-slate-100 p-0.5 rounded-xl shrink-0">
+          <div className="flex flex-wrap sm:flex-nowrap items-center justify-center gap-0.5 sm:gap-1 bg-slate-100 p-0.5 rounded-xl shrink-0 max-w-full">
             <button
               type="button"
               onClick={() => {
@@ -1206,7 +1206,7 @@ export default function SlideSmartMarkerOverlay({
                 </button>
 
                 {markerPopover === "color" && (
-                  <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 z-50 bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl border border-purple-200 p-3 space-y-3 w-52 select-none">
+                  <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 z-50 bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl border border-purple-200 p-3 space-y-3 w-64 max-w-[calc(100vw-2rem)] select-none">
                     <div className="flex items-center justify-between border-b border-slate-100 pb-1.5">
                       <span className="text-[11px] font-bold uppercase text-purple-900 tracking-wider">
                         রং ও ব্রাশের মাপ
@@ -1226,7 +1226,7 @@ export default function SlideSmartMarkerOverlay({
                         মার্কার রং:
                       </span>
                       <div
-                        className="grid grid-cols-6 gap-1 sm:gap-1.5"
+                        className="grid grid-cols-6 gap-1.5 justify-items-center"
                         role="group"
                         aria-label="রং নির্বাচন"
                       >
@@ -1246,7 +1246,7 @@ export default function SlideSmartMarkerOverlay({
                               playChime("click");
                             }}
                             aria-label={`${item.name} রং`}
-                            className={`w-8 h-8 sm:w-7 sm:h-7 min-w-[36px] min-h-[36px] rounded-full border-2 transition-transform cursor-pointer touch-manipulation flex items-center justify-center ${
+                            className={`w-8 h-8 min-w-[32px] min-h-[32px] rounded-full border-2 transition-transform cursor-pointer touch-manipulation flex items-center justify-center ${
                               penColor === item.color
                                 ? "border-slate-900 scale-110 ring-2 ring-purple-400"
                                 : "border-white hover:scale-105 shadow-2xs"

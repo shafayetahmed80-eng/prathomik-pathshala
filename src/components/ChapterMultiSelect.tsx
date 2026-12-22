@@ -259,12 +259,12 @@ export default function ChapterMultiSelect({
       {isOpen && (
         <div
           data-floating-menu="true"
-          className="absolute left-0 right-0 top-full mt-1.5 z-50 bg-white rounded-2xl shadow-2xl border border-slate-200 p-3 text-xs text-slate-800 space-y-2.5 animate-in fade-in zoom-in-95 duration-150 min-w-[320px] max-w-[460px]"
+          className="absolute left-0 right-0 top-full mt-1.5 z-50 bg-white rounded-2xl shadow-2xl border border-slate-200 p-3 text-xs text-slate-800 space-y-2.5 animate-in fade-in zoom-in-95 duration-150 w-full sm:min-w-[320px] max-w-[460px]"
         >
           
           {/* Global Quick Action Bar */}
-          <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-100 px-0.5">
-            <div>
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100 px-0.5">
+            <div className="whitespace-nowrap">
               <span className="text-[11px] font-bold text-slate-700">
                 মোট {chapters.length}টি {uLabel}
               </span>
@@ -274,7 +274,7 @@ export default function ChapterMultiSelect({
                 </span>
               )}
             </div>
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1.5 flex-wrap">
               <Button
                 variant={isAllSelected ? "primary" : "tonal"}
                 size="sm"
@@ -338,7 +338,7 @@ export default function ChapterMultiSelect({
                         aria-checked={isUnitChecked ? "true" : isUnitPartial ? "mixed" : "false"}
                         aria-label={`${ch.name} নির্বাচন`}
                         onClick={() => handleToggleChapter(ch)}
-                        className={`w-6 h-6 min-w-[24px] min-h-[24px] rounded-lg border mt-0.5 flex items-center justify-center shrink-0 transition-colors cursor-pointer touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E] ${
+                        className={`w-8 h-8 min-w-[32px] min-h-[32px] sm:w-6 sm:h-6 sm:min-w-[24px] sm:min-h-[24px] rounded-lg border mt-0.5 flex items-center justify-center shrink-0 transition-colors cursor-pointer touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E] ${
                           isUnitChecked
                             ? "bg-[#006A4E] border-[#006A4E] text-white"
                             : isUnitPartial
@@ -403,8 +403,8 @@ export default function ChapterMultiSelect({
                     {hasLessons && isExpanded && (
                       <div className="px-2.5 pb-2.5 pt-1 border-t border-[#CBE5D8] bg-white/95 rounded-b-xl space-y-1.5 animate-in fade-in duration-150">
                         {/* Unit-Level Action Bar */}
-                        <div className="flex items-center justify-between gap-1.5 pb-1 border-b border-slate-100 text-[10px]">
-                          <span className="font-semibold text-slate-500">
+                        <div className="flex flex-wrap items-center justify-between gap-1.5 pb-1 border-b border-slate-100 text-[10px]">
+                          <span className="font-semibold text-slate-500 whitespace-nowrap">
                             লেসন নির্বাচন ({selectedLessonsCount}/{chLessons.length}):
                           </span>
                           <div className="flex items-center gap-1">
@@ -412,7 +412,7 @@ export default function ChapterMultiSelect({
                               variant="tonal"
                               size="sm"
                               onClick={() => handleSelectAllInUnit(ch)}
-                              className="h-7 min-h-[28px] px-2 text-[10px] rounded-lg"
+                              className="h-8 min-h-[32px] sm:h-7 sm:min-h-[28px] px-2.5 sm:px-2 text-[11px] sm:text-[10px] rounded-lg"
                             >
                               সব লেসন
                             </Button>
@@ -420,7 +420,7 @@ export default function ChapterMultiSelect({
                               variant="ghost"
                               size="sm"
                               onClick={() => handleClearUnit(ch)}
-                              className="h-7 min-h-[28px] px-2 text-[10px] rounded-lg hover:bg-[#FEF2F1] hover:text-[#A1271F]"
+                              className="h-8 min-h-[32px] sm:h-7 sm:min-h-[28px] px-2.5 sm:px-2 text-[11px] sm:text-[10px] rounded-lg hover:bg-[#FEF2F1] hover:text-[#A1271F]"
                             >
                               বাদ দিন
                             </Button>

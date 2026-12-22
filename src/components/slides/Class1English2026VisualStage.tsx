@@ -233,7 +233,7 @@ export default function Class1English2026VisualStage({
 
           {u2Mode === "alpha" ? (
             <div className="space-y-2.5">
-              <div className="grid grid-cols-7 sm:grid-cols-9 gap-1.5">
+              <div className="grid grid-cols-5 xs:grid-cols-7 sm:grid-cols-9 gap-1.5">
                 {ALPHABET_C1.map((item, idx) => (
                   <button
                     key={item.letter}
@@ -532,15 +532,15 @@ export default function Class1English2026VisualStage({
     <div className="w-full h-full vs-storybook-canvas border rounded-3xl p-4 sm:p-5 flex flex-col justify-between gap-4 text-slate-900 select-none overflow-y-auto">
       {/* Header */}
       <div className="flex items-center justify-between flex-wrap gap-2 border-b border-[var(--vs-border)] pb-3">
-        <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-700">
+        <div className="flex items-center gap-2.5 min-w-0 flex-1">
+          <div className="w-8 h-8 rounded-lg bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-700 shrink-0">
             <BookOpen className="w-4 h-4" strokeWidth={1.5} />
           </div>
-          <div>
+          <div className="min-w-0 flex-1">
             <h3 className="text-sm font-semibold tracking-tight text-slate-900">
               Class 1 English Interactive Studio (NCTB 2026)
             </h3>
-            <p className="text-xs text-slate-600 truncate max-w-[320px] sm:max-w-[480px]">
+            <p className="text-xs text-slate-600 truncate max-w-full sm:max-w-[480px]">
               {deck.lesson} • Slide {toBnDigits(currentSlide.id)}/{toBnDigits(deck.totalSlides)}
             </p>
           </div>

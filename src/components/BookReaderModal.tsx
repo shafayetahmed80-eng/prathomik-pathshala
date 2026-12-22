@@ -632,32 +632,35 @@ export default function BookReaderModal({
           data-paper-inner="true"
           className="min-h-12 sm:min-h-13 py-1.5 px-3 sm:px-5 bg-white text-slate-900 flex items-center justify-between border-b border-slate-200 shrink-0 gap-2 shadow-xs transition-colors"
         >
-          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
             <span
               aria-hidden="true"
-              className="text-xl sm:text-2xl p-1.5 sm:p-2 bg-slate-100 rounded-xl shrink-0 border border-slate-200/60"
+              className="hidden xs:inline-flex text-xl sm:text-2xl p-1.5 sm:p-2 bg-slate-100 rounded-xl shrink-0 border border-slate-200/60"
             >
               {icon}
             </span>
-            <div className="min-w-0">
-              <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-0.5 sm:gap-2 min-w-0">
                 <h3
                   id="reader-modal-title"
-                  className="font-black text-xs sm:text-base lg:text-lg text-slate-900 truncate max-w-[125px] sm:max-w-md"
+                  className="font-black text-xs sm:text-base lg:text-lg text-slate-900 truncate min-w-0"
+                  title={bookName}
                 >
                   {bookName}
                 </h3>
-                <span className="text-[10px] sm:text-xs px-2 py-0.5 rounded-full font-bold bg-emerald-100 text-emerald-800 border border-emerald-200 shrink-0">
-                  {classNameTitle}
-                </span>
-                <span className="text-[11px] sm:text-xs px-2 py-0.5 rounded-full font-bold bg-sky-100 text-sky-800 border border-sky-200 hidden md:inline-block shrink-0">
-                  {subject}
-                </span>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <span className="text-[10px] sm:text-xs px-2 py-0.5 rounded-full font-bold bg-emerald-100 text-emerald-800 border border-emerald-200 shrink-0">
+                    {classNameTitle}
+                  </span>
+                  <span className="text-[11px] sm:text-xs px-2 py-0.5 rounded-full font-bold bg-sky-100 text-sky-800 border border-sky-200 hidden md:inline-block shrink-0">
+                    {subject}
+                  </span>
+                </div>
               </div>
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5 shrink-0">
+          <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
             <IconButton
               icon={<Volume2 className="w-4 h-4 sm:w-5 sm:h-5" />}
               ariaLabel="বইয়ের বিবরণ পড়ে শোনাও"
@@ -683,7 +686,7 @@ export default function BookReaderModal({
               href={pdfUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={getButtonClasses({ variant: "secondary", size: "sm", iconOnly: true })}
+              className={`${getButtonClasses({ variant: "secondary", size: "sm", iconOnly: true })} hidden xs:inline-flex`}
               title="নতুন ট্যাবে মূল পিডিএফ খুলুন"
               aria-label="নতুন ব্রাউজার ট্যাবে পিডিএফ খুলুন"
             >
@@ -807,10 +810,10 @@ export default function BookReaderModal({
                 <div
                   role="status"
                   aria-live="polite"
-                  className={`flex flex-col items-center justify-center gap-3 ${
+                  className={`flex items-center justify-center gap-2.5 ${
                     isInitialLoading
-                      ? "absolute inset-0 z-10 bg-slate-50"
-                      : "fixed bottom-20 right-6 z-20 bg-white/95 px-4 py-2 rounded-2xl shadow-lg border border-slate-200 flex-row"
+                      ? "absolute inset-0 z-10 bg-slate-50 flex-col gap-3"
+                      : "sticky top-2 ml-auto mr-1 z-20 w-fit bg-white/95 px-3.5 py-1.5 rounded-2xl shadow-lg border border-slate-200 flex-row"
                   }`}
                 >
                   <Loader2
@@ -844,10 +847,10 @@ export default function BookReaderModal({
         {!hasError && (
           <footer
             data-paper-inner="true"
-            className="px-3 sm:px-5 py-2 bg-white border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0 text-xs"
+            className="px-2.5 sm:px-5 py-2 bg-white border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0 text-xs"
           >
             {/* Prev / Page Input / Next */}
-            <div className="flex items-center gap-1.5 sm:gap-2 mx-auto sm:mx-0">
+            <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 mx-auto sm:mx-0 max-w-full">
               <Button
                 variant="secondary"
                 size="sm"
@@ -855,8 +858,10 @@ export default function BookReaderModal({
                 onClick={() => goToPage(currentPage - 1)}
                 disabled={!isDocReady || currentPage <= 1}
                 aria-label="আগের পাতা"
+                className="px-2 sm:px-3"
               >
-                আগের পাতা
+                <span className="hidden xs:inline">আগের পাতা</span>
+                <span className="xs:hidden">আগে</span>
               </Button>
 
               <form
@@ -864,9 +869,9 @@ export default function BookReaderModal({
                   e.preventDefault();
                   commitPageInput();
                 }}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[10px] bg-slate-50 border border-slate-200 text-slate-700 font-semibold min-h-[36px]"
+                className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded-[10px] bg-slate-50 border border-slate-200 text-slate-700 font-semibold min-h-[36px]"
               >
-                <span className="hidden xs:inline">পৃষ্ঠা</span>
+                <span className="hidden sm:inline">পৃষ্ঠা</span>
                 <input
                   type="number"
                   inputMode="numeric"
@@ -882,9 +887,9 @@ export default function BookReaderModal({
                   }
                   onBlur={commitPageInput}
                   aria-label="পৃষ্ঠা নম্বর"
-                  className="w-12 text-center py-0.5 rounded-lg border border-slate-300 bg-white text-slate-900 font-bold focus:outline-none focus:ring-2 focus:ring-[#006A4E]"
+                  className="w-12 text-center py-0.5 rounded-lg border border-slate-300 bg-white text-slate-900 text-base sm:text-xs font-bold focus:outline-none focus:ring-2 focus:ring-[#006A4E]"
                 />
-                <span className="text-slate-500">/ {numPages || "…"}</span>
+                <span className="text-slate-500 whitespace-nowrap">/ {numPages || "…"}</span>
               </form>
 
               <Button
@@ -894,13 +899,15 @@ export default function BookReaderModal({
                 onClick={() => goToPage(currentPage + 1)}
                 disabled={!isDocReady || currentPage >= numPages}
                 aria-label="পরের পাতা"
+                className="px-2 sm:px-3"
               >
-                পরের পাতা
+                <span className="hidden xs:inline">পরের পাতা</span>
+                <span className="xs:hidden">পরে</span>
               </Button>
             </div>
 
             {/* Fit Mode & Zoom Controls */}
-            <div className="flex items-center gap-1.5 mx-auto sm:mx-0" role="group" aria-label="বই জুম কন্ট্রোল">
+            <div className="flex flex-wrap items-center justify-center gap-1.5 mx-auto sm:mx-0 max-w-full" role="group" aria-label="বই জুম কন্ট্রোল">
               <Button
                 variant={fitMode === "page" ? "tonal" : "secondary"}
                 size="sm"
@@ -916,14 +923,14 @@ export default function BookReaderModal({
                   setZoom(1);
                 }}
                 disabled={!isDocReady}
-                className="hidden sm:inline-flex"
                 title={
                   fitMode === "width"
                     ? "সম্পূর্ণ পাতা এক স্ক্রিনে দেখুন"
                     : "প্রস্থ অনুযায়ী বড় করে পড়ুন"
                 }
               >
-                {fitMode === "width" ? "সম্পূর্ণ পাতা" : "প্রস্থ ফিট"}
+                <span className="hidden sm:inline">{fitMode === "width" ? "সম্পূর্ণ পাতা" : "প্রস্থ ফিট"}</span>
+                <span className="sm:hidden">{fitMode === "width" ? "পাতা ফিট" : "প্রস্থ ফিট"}</span>
               </Button>
 
               <IconButton

@@ -269,7 +269,7 @@ export default function SlideLessonSelectorModal({
               value={modalSearchQuery}
               onChange={(e) => onSearchQueryChange(e.target.value)}
               placeholder="পাঠ, বিষয় বা শ্রেণি খুঁজুন (যেমন: স্বরবর্ণ, ভগ্নাংশ, উদ্ভিদ, Mita, Food Pyramid)..."
-              className="w-full pl-9 pr-8 py-2 rounded-xl text-xs sm:text-sm bg-white border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#006A4E] text-slate-800 placeholder-slate-400 shadow-2xs"
+              className="w-full pl-9 pr-8 py-2 rounded-xl text-base sm:text-sm bg-white border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#006A4E] text-slate-800 placeholder-slate-400 shadow-2xs"
             />
             {modalSearchQuery && (
               <button

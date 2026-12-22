@@ -133,7 +133,7 @@ export default function BooksPage() {
 
             {/* Toggle Tabs (Teacher Mode: Textbooks + Teachers Guides | Student Mode: Textbooks Only) */}
             {viewMode === "teacher" ? (
-              <div className="self-start md:self-auto">
+              <div className="self-start md:self-auto max-w-full min-w-0">
                 <SegmentedControl
                   value={activeTab}
                   onChange={setActiveTab}

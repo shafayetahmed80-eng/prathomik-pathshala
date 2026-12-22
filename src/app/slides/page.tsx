@@ -45,15 +45,11 @@ export default function SlidesPage() {
   return (
     <div className="min-h-screen flex flex-col bg-[#FAFCFB] text-[#0F172A] w-full overflow-x-clip">
       <SiteHeader
-        pageTitle={
-          slidesMode === "student"
-            ? "মাল্টিমিডিয়া স্লাইড হাব • শিক্ষার্থী রিভিশন"
-            : "মাল্টিমিডিয়া স্লাইড হাব • ক্লাসরুম মোড"
-        }
+        pageTitle="স্লাইড হাব"
         pageSubtitle={
           slidesMode === "student"
-            ? "সচিত্র পাঠ, উচ্চারণ অনুশীলন, ফ্ল্যাশকার্ড ও আনন্দ কুইজ"
-            : "ডিজিটাল প্রেজেন্টেশন ও ইন্টারেক্টিভ পাঠদান"
+            ? "শিক্ষার্থী রিভিশন • সচিত্র পাঠ, উচ্চারণ অনুশীলন ও আনন্দ কুইজ"
+            : "ক্লাসরুম মোড • মাল্টিমিডিয়া প্রেজেন্টেশন ও ইন্টারেক্টিভ পাঠদান"
         }
         rightActions={
           <SegmentedControl

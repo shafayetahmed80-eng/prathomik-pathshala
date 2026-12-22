@@ -137,7 +137,7 @@ export default function Class5Science2026VisualStage({
       const active = CH1_HABITATS[selIdx % CH1_HABITATS.length];
       return (
         <div className="flex-1 flex flex-col justify-between gap-2.5">
-          <div className="grid grid-cols-5 gap-1">
+          <div className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-5 gap-1.5">
             {CH1_HABITATS.map((item, idx) => (
               <button
                 key={item.name}
@@ -718,7 +718,7 @@ export default function Class5Science2026VisualStage({
     const activeHelp = CH13_HELPLINES[selIdx % CH13_HELPLINES.length];
     return (
       <div className="flex-1 flex flex-col justify-between gap-2.5">
-        <div className="grid grid-cols-5 gap-1">
+        <div className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-5 gap-1.5">
           {CH13_HELPLINES.map((h, idx) => (
             <button
               key={h.num}

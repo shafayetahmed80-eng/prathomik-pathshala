@@ -134,7 +134,7 @@ export default function ScienceLabVisualStage({
       {/* 1. Class 3 Plant Anatomy Explorer */}
       {deckId === "c3-science-plants-and-parts" && (
         <div className="my-3 flex-1 flex flex-col justify-between gap-3">
-          <div className="grid grid-cols-5 gap-1.5">
+          <div className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-5 gap-1.5">
             {PLANT_PARTS.map((p, idx) => (
               <button
                 key={p.name}

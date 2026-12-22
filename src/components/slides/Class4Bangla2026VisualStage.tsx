@@ -274,7 +274,7 @@ export default function Class4Bangla2026VisualStage({
               ))}
             </div>
           </div>
-          <div className="grid grid-cols-5 gap-1">
+          <div className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-5 gap-1.5">
             {BHASHA_PAIRS.map((item, idx) => (
               <button
                 key={item.pair}
@@ -353,7 +353,7 @@ export default function Class4Bangla2026VisualStage({
       const d = ROKEYA_DATES[dateIdx];
       return (
         <div className="flex-1 flex flex-col justify-between gap-2.5">
-          <div className="grid grid-cols-5 gap-1">
+          <div className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-5 gap-1.5">
             {ROKEYA_DATES.map((item, idx) => (
               <button
                 key={item.ordinal}
@@ -682,7 +682,7 @@ export default function Class4Bangla2026VisualStage({
       {activeTab === "yuktaborno" && (
         <div className="flex-1 flex flex-col justify-between gap-2.5">
           {yuktList.length > 0 && (
-            <div className="grid grid-cols-5 gap-1.5">
+            <div className="grid grid-cols-3 xs:grid-cols-5 gap-1.5">
               {yuktList.map((item, idx) => {
                 const active = idx === selectedYuktIdx % yuktList.length;
                 return (

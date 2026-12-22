@@ -725,9 +725,9 @@ ${currentPlan.homework}
                   key={idx}
                   className="p-4 rounded-2xl border border-slate-200 bg-slate-50/60 space-y-2 hover:bg-slate-50 transition-colors"
                 >
-                  <div className="flex items-center justify-between font-black text-xs sm:text-sm text-indigo-950 border-b border-slate-200/80 pb-1.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 font-black text-xs sm:text-sm text-indigo-950 border-b border-slate-200/80 pb-1.5">
                     <span>{step.phase}</span>
-                    <span className="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[11px] font-bold">
+                    <span className="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[11px] font-bold whitespace-nowrap shrink-0">
                       {step.time}
                     </span>
                   </div>
@@ -750,36 +750,41 @@ ${currentPlan.homework}
           )}
 
           {/* Official Structured Table for Print and Table View */}
-          <div className={`${isTableView ? "block" : "hidden"} print:block overflow-x-auto`}>
-            <table className="w-full border-collapse border border-slate-800 text-xs text-left">
-              <thead>
-                <tr className="bg-slate-100 border-b border-slate-800 text-slate-900 font-black">
-                  <th className="p-2.5 border-r border-slate-800 w-32">পর্যায় ও সময়</th>
-                  <th className="p-2.5 border-r border-slate-800">কার্যক্রম ও বিষয়বস্তু</th>
-                  <th className="p-2.5 border-r border-slate-800 w-44">শিক্ষকের কাজ ও সহায়তা</th>
-                  <th className="p-2.5 w-44">শিক্ষার্থীর সক্রিয় অংশগ্রহণ</th>
-                </tr>
-              </thead>
-              <tbody>
-                {currentPlan.steps.map((step, idx) => (
-                  <tr key={idx} className="border-b border-slate-300 print:border-slate-600 break-inside-avoid">
-                    <td className="p-2.5 border-r border-slate-800 align-top font-bold text-slate-900">
-                      <div>{step.phase}</div>
-                      <div className="text-[11px] text-slate-600 font-semibold mt-0.5">({step.time})</div>
-                    </td>
-                    <td className="p-2.5 border-r border-slate-800 align-top leading-relaxed text-slate-800">
-                      {step.activities}
-                    </td>
-                    <td className="p-2.5 border-r border-slate-800 align-top leading-relaxed text-slate-700">
-                      {step.teacherRole}
-                    </td>
-                    <td className="p-2.5 align-top leading-relaxed text-slate-700">
-                      {step.studentRole}
-                    </td>
+          <div className={`${isTableView ? "block" : "hidden"} print:block space-y-1.5`}>
+            <p className="text-[11px] text-slate-500 font-medium md:hidden print:hidden">
+              ← ডানে-বামে সোয়াইপ করে সম্পূর্ণ ছক দেখুন →
+            </p>
+            <div className="overflow-x-auto pb-1 rounded-xl border border-slate-300 md:border-none print:border-none print:overflow-visible">
+              <table className="w-full min-w-[640px] md:min-w-0 print:min-w-0 border-collapse border border-slate-800 text-xs text-left">
+                <thead>
+                  <tr className="bg-slate-100 border-b border-slate-800 text-slate-900 font-black">
+                    <th className="p-2.5 border-r border-slate-800 w-32">পর্যায় ও সময়</th>
+                    <th className="p-2.5 border-r border-slate-800">কার্যক্রম ও বিষয়বস্তু</th>
+                    <th className="p-2.5 border-r border-slate-800 w-44">শিক্ষকের কাজ ও সহায়তা</th>
+                    <th className="p-2.5 w-44">শিক্ষার্থীর সক্রিয় অংশগ্রহণ</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {currentPlan.steps.map((step, idx) => (
+                    <tr key={idx} className="border-b border-slate-300 print:border-slate-600 break-inside-avoid">
+                      <td className="p-2.5 border-r border-slate-800 align-top font-bold text-slate-900">
+                        <div>{step.phase}</div>
+                        <div className="text-[11px] text-slate-600 font-semibold mt-0.5">({step.time})</div>
+                      </td>
+                      <td className="p-2.5 border-r border-slate-800 align-top leading-relaxed text-slate-800">
+                        {step.activities}
+                      </td>
+                      <td className="p-2.5 border-r border-slate-800 align-top leading-relaxed text-slate-700">
+                        {step.teacherRole}
+                      </td>
+                      <td className="p-2.5 align-top leading-relaxed text-slate-700">
+                        {step.studentRole}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
 

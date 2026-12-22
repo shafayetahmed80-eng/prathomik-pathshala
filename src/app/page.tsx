@@ -221,15 +221,17 @@ export default function HomePage() {
               : "প্রশ্নপত্র তৈরি, ৪১১টি ক্লাসরুম প্রেজেন্টেশন স্লাইড, এআই লেসন প্ল্যানার ও ৯২টি অফিশিয়াল শিক্ষক সহায়িকা এক ছাদের নিচে।"}
           </p>
 
-          {/* Clean Tabular Summary Ledger (Zero Pill Spam) */}
-          <div className="mt-5 inline-flex flex-wrap items-center justify-center divide-x divide-[#DCE6E0] border-y border-[#DCE6E0] py-2 px-2 text-[11px] sm:text-xs font-semibold text-[#334155]">
-            <span className="px-3 py-0.5 tabular-nums">
+          {/* Clean Tabular Summary Ledger (Zero Pill Spam, Zero Dangling Dividers on Wrap) */}
+          <div className="mt-5 inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 border-y border-[#DCE6E0] py-2 px-3 text-[11px] sm:text-xs font-semibold text-[#334155]">
+            <span className="py-0.5 tabular-nums">
               {role === "student" ? "৪৬টি সরকারি পাঠ্যবই" : "৯২টি সরকারি বই ও সহায়িকা"}
             </span>
-            <span className="px-3 py-0.5 tabular-nums">
+            <span className="hidden sm:inline text-[#CBD5E1]" aria-hidden="true">|</span>
+            <span className="py-0.5 tabular-nums">
               ৪১১টি মাল্টিমিডিয়া স্লাইড ডেক
             </span>
-            <span className="px-3 py-0.5">
+            <span className="hidden sm:inline text-[#CBD5E1]" aria-hidden="true">|</span>
+            <span className="py-0.5">
               এনসিটিবি কাঠামোর প্রশ্নপত্র ও কুইজ
             </span>
           </div>
@@ -344,12 +346,12 @@ export default function HomePage() {
           </div>
 
           {/* Row 2: 4-Column Compact Supporting Strip */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
             {compactTools.map((item) => {
               const isStudent = item.zone === "student";
               const isActiveSearch = Boolean(item.isSearch && showSearch);
 
-              const cardClasses = `group bg-white border rounded-2xl p-3.5 sm:p-5 text-left transition-all duration-150 flex flex-col justify-between min-h-[124px] sm:min-h-0 gap-3 touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E] cursor-pointer ${
+              const cardClasses = `group bg-white border rounded-2xl p-3 sm:p-5 text-left transition-all duration-150 flex flex-col justify-between min-h-[124px] sm:min-h-0 gap-3 touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E] cursor-pointer ${
                 isActiveSearch
                   ? "border-[#006A4E] bg-[#EEF8F3]/60 ring-2 ring-[#006A4E]/15"
                   : isStudent
@@ -359,15 +361,15 @@ export default function HomePage() {
 
               const cardBody = (
                 <>
-                  <div className="space-y-2.5 w-full">
-                    <div className="flex items-center gap-2.5">
+                  <div className="space-y-2.5 w-full min-w-0">
+                    <div className="flex flex-wrap xs:flex-nowrap items-center gap-2 sm:gap-2.5 min-w-0">
                       <span
                         aria-hidden="true"
-                        className="w-10 h-10 rounded-xl bg-[#F5F9F7] border border-[#DCE6E0] flex items-center justify-center text-xl shrink-0"
+                        className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#F5F9F7] border border-[#DCE6E0] flex items-center justify-center text-lg sm:text-xl shrink-0"
                       >
                         {item.icon}
                       </span>
-                      <span className="text-[11px] font-semibold text-[#475569] leading-tight">
+                      <span className="text-[11px] font-semibold text-[#475569] leading-tight min-w-0 break-words">
                         {item.badge}
                       </span>
                     </div>

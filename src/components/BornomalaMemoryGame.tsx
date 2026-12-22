@@ -272,7 +272,7 @@ export default function BornomalaMemoryGame({
       {/* Sub Header / Category Selector & Stats */}
       <div className="flex flex-wrap items-center justify-between gap-3 p-4 bg-gradient-to-r from-emerald-50 via-teal-50 to-sky-50 rounded-2xl border border-emerald-200 shadow-sm">
         {/* Category switcher */}
-        <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none">
+        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar max-w-full">
           {[
             { id: "vowels", label: isEng ? "Vowels" : "স্বরবর্ণ (১১)" },
             { id: "consonants", label: isEng ? "Consonants" : "ব্যঞ্জনবর্ণ (৩৯)" },
@@ -286,7 +286,7 @@ export default function BornomalaMemoryGame({
                 setCategory(nextCat);
                 restartWithCategory(nextCat);
               }}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
+              className={`px-3 py-1.5 min-h-[34px] rounded-xl text-xs font-bold transition-all shrink-0 whitespace-nowrap ${
                 category === cat.id
                   ? "bg-emerald-600 text-white shadow-sm"
                   : "bg-white text-emerald-900 hover:bg-emerald-100/70 border border-emerald-200"

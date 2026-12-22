@@ -269,12 +269,12 @@ export default function BornomalaFlashcardModal({
         </div>
 
         {/* Big Interactive Card Body */}
-        <div className="p-8 sm:p-12 text-center space-y-6 bg-gradient-to-b from-white via-pink-50/30 to-purple-50/30">
-          <div className="flex items-center justify-center gap-6 sm:gap-10">
-            <div className="w-32 h-32 sm:w-44 sm:h-44 rounded-3xl bg-pink-600 text-white flex items-center justify-center text-6xl sm:text-8xl font-black shadow-xl shadow-pink-500/20 border-4 border-pink-300">
+        <div className="p-4 sm:p-10 md:p-12 text-center space-y-5 sm:space-y-6 bg-gradient-to-b from-white via-pink-50/30 to-purple-50/30">
+          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-10">
+            <div className="w-24 h-24 xs:w-28 xs:h-28 sm:w-44 sm:h-44 px-2 rounded-3xl bg-pink-600 text-white flex items-center justify-center text-4xl xs:text-5xl sm:text-7xl font-black shadow-xl shadow-pink-500/20 border-4 border-pink-300 shrink-0 leading-none">
               {isEng && "displayPair" in currentItem ? (currentItem as EnglishAlphabetItem).displayPair : currentItem.char}
             </div>
-            <div className="text-7xl sm:text-9xl p-4 bg-white rounded-3xl shadow-lg border border-pink-100 animate-bounce duration-1000">
+            <div className="w-24 h-24 xs:w-28 xs:h-28 sm:w-40 sm:h-40 flex items-center justify-center text-5xl xs:text-6xl sm:text-8xl p-2 sm:p-4 bg-white rounded-3xl shadow-lg border border-pink-100 animate-bounce duration-1000 shrink-0">
               {currentItem.imageEmoji}
             </div>
           </div>

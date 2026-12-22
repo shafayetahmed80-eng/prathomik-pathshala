@@ -156,7 +156,7 @@ export default function Class4Science2026VisualStage({
       const d = CH2_DISEASES[selIdx % CH2_DISEASES.length];
       return (
         <div className="flex-1 flex flex-col justify-between gap-2.5">
-          <div className="grid grid-cols-5 gap-1">
+          <div className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-5 gap-1.5">
             {CH2_DISEASES.map((item, idx) => (
               <button
                 key={item.name}

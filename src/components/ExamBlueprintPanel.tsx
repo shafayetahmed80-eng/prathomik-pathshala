@@ -391,7 +391,7 @@ export default function ExamBlueprintPanel({
                       id="seen-passage-select"
                       value={seenConfig.passageId}
                       onChange={(e) => handlePassageSelect(e.target.value)}
-                      className="text-xs sm:text-sm font-semibold p-2 border border-amber-300 rounded-lg bg-amber-50/50 text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#006A4E] max-w-full sm:max-w-md"
+                      className="text-base sm:text-sm font-semibold p-2 border border-amber-300 rounded-lg bg-amber-50/50 text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#006A4E] w-full sm:w-auto sm:max-w-md"
                     >
                       <option value="auto">✨ স্বয়ংক্রিয় নির্বাচন (Auto - নির্বাচিত ইউনিট/লেসন অনুযায়ী)</option>
                       {availablePassages.map((p) => (
@@ -406,9 +406,9 @@ export default function ExamBlueprintPanel({
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
                     {/* 1. MCQ */}
                     <div className="p-2.5 bg-white rounded-xl border border-amber-200 text-xs space-y-1.5">
-                      <div className="flex items-center justify-between font-bold text-slate-800">
+                      <div className="flex items-center justify-between gap-1 font-bold text-slate-800">
                         <span>১. MCQ (টিক চিহ্ন)</span>
-                        <span className="text-amber-800 font-bold">
+                        <span className="text-amber-800 font-bold whitespace-nowrap shrink-0">
                           {seenConfig.subQuestions.mcqCount * seenConfig.subQuestions.mcqMarks} নম্বর
                         </span>
                       </div>
@@ -417,7 +417,7 @@ export default function ExamBlueprintPanel({
                           <button
                             type="button"
                             onClick={() => handleSeenSubCount("mcqCount", -1)}
-                            className="w-7 h-7 sm:w-6 sm:h-6 rounded-[8px] border border-[#D5DCE4] bg-white hover:bg-[#F1F5F9] flex items-center justify-center font-semibold text-[#0F172A] cursor-pointer text-sm sm:text-xs transition-colors focus-visible:outline-2 focus-visible:outline-[#006A4E]"
+                            className="w-8 h-8 sm:w-7 sm:h-7 rounded-[8px] border border-[#D5DCE4] bg-white hover:bg-[#F1F5F9] flex items-center justify-center font-semibold text-[#0F172A] cursor-pointer text-sm sm:text-xs transition-colors focus-visible:outline-2 focus-visible:outline-[#006A4E]"
                             title="MCQ ১টি কমান"
                             aria-label="পাঠ্যাংশ MCQ ১টি কমান"
                           >
@@ -427,7 +427,7 @@ export default function ExamBlueprintPanel({
                           <button
                             type="button"
                             onClick={() => handleSeenSubCount("mcqCount", 1)}
-                            className="w-7 h-7 sm:w-6 sm:h-6 rounded-[8px] border border-[#D5DCE4] bg-white hover:bg-[#F1F5F9] flex items-center justify-center font-semibold text-[#0F172A] cursor-pointer text-sm sm:text-xs transition-colors focus-visible:outline-2 focus-visible:outline-[#006A4E]"
+                            className="w-8 h-8 sm:w-7 sm:h-7 rounded-[8px] border border-[#D5DCE4] bg-white hover:bg-[#F1F5F9] flex items-center justify-center font-semibold text-[#0F172A] cursor-pointer text-sm sm:text-xs transition-colors focus-visible:outline-2 focus-visible:outline-[#006A4E]"
                             title="MCQ ১টি বাড়ান"
                             aria-label="পাঠ্যাংশ MCQ ১টি বাড়ান"
                           >
@@ -444,7 +444,7 @@ export default function ExamBlueprintPanel({
                             aria-label="পাঠ্যাংশ MCQ প্রতি প্রশ্নের মান"
                             value={seenConfig.subQuestions.mcqMarks}
                             onChange={(e) => handleSeenSubMarks("mcqMarks", parseFloat(e.target.value) || 1)}
-                            className="w-10 text-center font-bold p-0.5 border border-slate-300 rounded bg-slate-50"
+                            className="w-12 sm:w-10 h-8 sm:h-7 text-center font-bold text-base sm:text-xs p-0.5 border border-slate-300 rounded bg-slate-50"
                           />
                         </div>
                       </div>
@@ -452,9 +452,9 @@ export default function ExamBlueprintPanel({
 
                     {/* 2. Fill in the blanks */}
                     <div className="p-2.5 bg-white rounded-xl border border-amber-200 text-xs space-y-1.5">
-                      <div className="flex items-center justify-between font-bold text-slate-800">
+                      <div className="flex items-center justify-between gap-1 font-bold text-slate-800">
                         <span>২. ক্লু সহ শূন্যস্থান</span>
-                        <span className="text-amber-800 font-bold">
+                        <span className="text-amber-800 font-bold whitespace-nowrap shrink-0">
                           {seenConfig.subQuestions.fillCount * seenConfig.subQuestions.fillMarks} নম্বর
                         </span>
                       </div>
@@ -463,7 +463,7 @@ export default function ExamBlueprintPanel({
                           <button
                             type="button"
                             onClick={() => handleSeenSubCount("fillCount", -1)}
-                            className="w-7 h-7 sm:w-6 sm:h-6 rounded-[8px] border border-[#D5DCE4] bg-white hover:bg-[#F1F5F9] flex items-center justify-center font-semibold text-[#0F172A] cursor-pointer text-sm sm:text-xs transition-colors focus-visible:outline-2 focus-visible:outline-[#006A4E]"
+                            className="w-8 h-8 sm:w-7 sm:h-7 rounded-[8px] border border-[#D5DCE4] bg-white hover:bg-[#F1F5F9] flex items-center justify-center font-semibold text-[#0F172A] cursor-pointer text-sm sm:text-xs transition-colors focus-visible:outline-2 focus-visible:outline-[#006A4E]"
                             title="শূন্যস্থান ১টি কমান"
                             aria-label="পাঠ্যাংশ শূন্যস্থান ১টি কমান"
                           >
@@ -473,7 +473,7 @@ export default function ExamBlueprintPanel({
                           <button
                             type="button"
                             onClick={() => handleSeenSubCount("fillCount", 1)}
-                            className="w-7 h-7 sm:w-6 sm:h-6 rounded-[8px] border border-[#D5DCE4] bg-white hover:bg-[#F1F5F9] flex items-center justify-center font-semibold text-[#0F172A] cursor-pointer text-sm sm:text-xs transition-colors focus-visible:outline-2 focus-visible:outline-[#006A4E]"
+                            className="w-8 h-8 sm:w-7 sm:h-7 rounded-[8px] border border-[#D5DCE4] bg-white hover:bg-[#F1F5F9] flex items-center justify-center font-semibold text-[#0F172A] cursor-pointer text-sm sm:text-xs transition-colors focus-visible:outline-2 focus-visible:outline-[#006A4E]"
                             title="শূন্যস্থান ১টি বাড়ান"
                             aria-label="পাঠ্যাংশ শূন্যস্থান ১টি বাড়ান"
                           >
@@ -490,7 +490,7 @@ export default function ExamBlueprintPanel({
                             aria-label="পাঠ্যাংশ শূন্যস্থান প্রতি প্রশ্নের মান"
                             value={seenConfig.subQuestions.fillMarks}
                             onChange={(e) => handleSeenSubMarks("fillMarks", parseFloat(e.target.value) || 1)}
-                            className="w-10 text-center font-bold p-0.5 border border-slate-300 rounded bg-slate-50"
+                            className="w-12 sm:w-10 h-8 sm:h-7 text-center font-bold text-base sm:text-xs p-0.5 border border-slate-300 rounded bg-slate-50"
                           />
                         </div>
                       </div>
@@ -498,9 +498,9 @@ export default function ExamBlueprintPanel({
 
                     {/* 3. True / False */}
                     <div className="p-2.5 bg-white rounded-xl border border-amber-200 text-xs space-y-1.5">
-                      <div className="flex items-center justify-between font-bold text-slate-800">
+                      <div className="flex items-center justify-between gap-1 font-bold text-slate-800">
                         <span>৩. সত্য বা মিথ্যা</span>
-                        <span className="text-amber-800 font-bold">
+                        <span className="text-amber-800 font-bold whitespace-nowrap shrink-0">
                           {seenConfig.subQuestions.trueFalseCount * seenConfig.subQuestions.trueFalseMarks} নম্বর
                         </span>
                       </div>
@@ -509,7 +509,7 @@ export default function ExamBlueprintPanel({
                           <button
                             type="button"
                             onClick={() => handleSeenSubCount("trueFalseCount", -1)}
-                            className="w-7 h-7 sm:w-6 sm:h-6 rounded-[8px] border border-[#D5DCE4] bg-white hover:bg-[#F1F5F9] flex items-center justify-center font-semibold text-[#0F172A] cursor-pointer text-sm sm:text-xs transition-colors focus-visible:outline-2 focus-visible:outline-[#006A4E]"
+                            className="w-8 h-8 sm:w-7 sm:h-7 rounded-[8px] border border-[#D5DCE4] bg-white hover:bg-[#F1F5F9] flex items-center justify-center font-semibold text-[#0F172A] cursor-pointer text-sm sm:text-xs transition-colors focus-visible:outline-2 focus-visible:outline-[#006A4E]"
                             title="সত্য/মিথ্যা ১টি কমান"
                             aria-label="পাঠ্যাংশ সত্য/মিথ্যা ১টি কমান"
                           >
@@ -519,7 +519,7 @@ export default function ExamBlueprintPanel({
                           <button
                             type="button"
                             onClick={() => handleSeenSubCount("trueFalseCount", 1)}
-                            className="w-7 h-7 sm:w-6 sm:h-6 rounded-[8px] border border-[#D5DCE4] bg-white hover:bg-[#F1F5F9] flex items-center justify-center font-semibold text-[#0F172A] cursor-pointer text-sm sm:text-xs transition-colors focus-visible:outline-2 focus-visible:outline-[#006A4E]"
+                            className="w-8 h-8 sm:w-7 sm:h-7 rounded-[8px] border border-[#D5DCE4] bg-white hover:bg-[#F1F5F9] flex items-center justify-center font-semibold text-[#0F172A] cursor-pointer text-sm sm:text-xs transition-colors focus-visible:outline-2 focus-visible:outline-[#006A4E]"
                             title="সত্য/মিথ্যা ১টি বাড়ান"
                             aria-label="পাঠ্যাংশ সত্য/মিথ্যা ১টি বাড়ান"
                           >
@@ -536,7 +536,7 @@ export default function ExamBlueprintPanel({
                             aria-label="পাঠ্যাংশ সত্য/মিথ্যা প্রতি প্রশ্নের মান"
                             value={seenConfig.subQuestions.trueFalseMarks}
                             onChange={(e) => handleSeenSubMarks("trueFalseMarks", parseFloat(e.target.value) || 1)}
-                            className="w-10 text-center font-bold p-0.5 border border-slate-300 rounded bg-slate-50"
+                            className="w-12 sm:w-10 h-8 sm:h-7 text-center font-bold text-base sm:text-xs p-0.5 border border-slate-300 rounded bg-slate-50"
                           />
                         </div>
                       </div>
@@ -544,9 +544,9 @@ export default function ExamBlueprintPanel({
 
                     {/* 4. Short Answer Questions */}
                     <div className="p-2.5 bg-white rounded-xl border border-amber-200 text-xs space-y-1.5">
-                      <div className="flex items-center justify-between font-bold text-slate-800">
+                      <div className="flex items-center justify-between gap-1 font-bold text-slate-800">
                         <span>৪. সংক্ষিপ্ত প্রশ্নোত্তর</span>
-                        <span className="text-amber-800 font-bold">
+                        <span className="text-amber-800 font-bold whitespace-nowrap shrink-0">
                           {seenConfig.subQuestions.shortCount * seenConfig.subQuestions.shortMarks} নম্বর
                         </span>
                       </div>
@@ -555,7 +555,7 @@ export default function ExamBlueprintPanel({
                           <button
                             type="button"
                             onClick={() => handleSeenSubCount("shortCount", -1)}
-                            className="w-7 h-7 sm:w-6 sm:h-6 rounded-[8px] border border-[#D5DCE4] bg-white hover:bg-[#F1F5F9] flex items-center justify-center font-semibold text-[#0F172A] cursor-pointer text-sm sm:text-xs transition-colors focus-visible:outline-2 focus-visible:outline-[#006A4E]"
+                            className="w-8 h-8 sm:w-7 sm:h-7 rounded-[8px] border border-[#D5DCE4] bg-white hover:bg-[#F1F5F9] flex items-center justify-center font-semibold text-[#0F172A] cursor-pointer text-sm sm:text-xs transition-colors focus-visible:outline-2 focus-visible:outline-[#006A4E]"
                             title="সংক্ষিপ্ত প্রশ্ন ১টি কমান"
                             aria-label="পাঠ্যাংশ সংক্ষিপ্ত প্রশ্ন ১টি কমান"
                           >
@@ -565,7 +565,7 @@ export default function ExamBlueprintPanel({
                           <button
                             type="button"
                             onClick={() => handleSeenSubCount("shortCount", 1)}
-                            className="w-7 h-7 sm:w-6 sm:h-6 rounded-[8px] border border-[#D5DCE4] bg-white hover:bg-[#F1F5F9] flex items-center justify-center font-semibold text-[#0F172A] cursor-pointer text-sm sm:text-xs transition-colors focus-visible:outline-2 focus-visible:outline-[#006A4E]"
+                            className="w-8 h-8 sm:w-7 sm:h-7 rounded-[8px] border border-[#D5DCE4] bg-white hover:bg-[#F1F5F9] flex items-center justify-center font-semibold text-[#0F172A] cursor-pointer text-sm sm:text-xs transition-colors focus-visible:outline-2 focus-visible:outline-[#006A4E]"
                             title="সংক্ষিপ্ত প্রশ্ন ১টি বাড়ান"
                             aria-label="পাঠ্যাংশ সংক্ষিপ্ত প্রশ্ন ১টি বাড়ান"
                           >
@@ -582,7 +582,7 @@ export default function ExamBlueprintPanel({
                             aria-label="পাঠ্যাংশ সংক্ষিপ্ত প্রশ্ন প্রতি প্রশ্নের মান"
                             value={seenConfig.subQuestions.shortMarks}
                             onChange={(e) => handleSeenSubMarks("shortMarks", parseFloat(e.target.value) || 2)}
-                            className="w-10 text-center font-bold p-0.5 border border-slate-300 rounded bg-slate-50"
+                            className="w-12 sm:w-10 h-8 sm:h-7 text-center font-bold text-base sm:text-xs p-0.5 border border-slate-300 rounded bg-slate-50"
                           />
                         </div>
                       </div>
@@ -683,13 +683,13 @@ export default function ExamBlueprintPanel({
 
                     {/* Right: Steppers + Marks Input + Subtotal */}
                     {cat.enabled && (
-                      <div className="flex items-center justify-between sm:justify-end gap-2 shrink-0 pt-2 sm:pt-0 border-t border-slate-100 sm:border-0 w-full sm:w-auto">
+                      <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2 shrink-0 pt-2 sm:pt-0 border-t border-slate-100 sm:border-0 w-full sm:w-auto">
                         {/* Questions Count Stepper */}
-                        <div className="flex items-center bg-slate-100 rounded-lg border border-slate-200 p-0.5">
+                        <div className="flex items-center bg-slate-100 rounded-lg border border-slate-200 p-0.5 shrink-0">
                           <button
                             type="button"
                             onClick={() => handleCountChange(cat.key, -1)}
-                            className="w-7 h-7 sm:w-6 sm:h-6 rounded-md flex items-center justify-center text-slate-700 hover:bg-white hover:text-[#0F172A] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#006A4E]"
+                            className="w-8 h-8 sm:w-7 sm:h-7 rounded-md flex items-center justify-center text-slate-700 hover:bg-white hover:text-[#0F172A] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#006A4E]"
                             title="১টি কমান"
                             aria-label={`${cat.label} ১টি প্রশ্ন কমান`}
                           >
@@ -701,7 +701,7 @@ export default function ExamBlueprintPanel({
                           <button
                             type="button"
                             onClick={() => handleCountChange(cat.key, 1)}
-                            className="w-7 h-7 sm:w-6 sm:h-6 rounded-md flex items-center justify-center text-slate-700 hover:bg-white hover:text-[#0F172A] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#006A4E]"
+                            className="w-8 h-8 sm:w-7 sm:h-7 rounded-md flex items-center justify-center text-slate-700 hover:bg-white hover:text-[#0F172A] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#006A4E]"
                             title="১টি বাড়ান"
                             aria-label={`${cat.label} ১টি প্রশ্ন বাড়ান`}
                           >
@@ -710,7 +710,7 @@ export default function ExamBlueprintPanel({
                         </div>
 
                         {/* Marks Per Question */}
-                        <div className="flex items-center gap-1">
+                        <div className="flex items-center gap-1 shrink-0">
                           <span className="text-slate-400 text-xs">মান:</span>
                           <input
                             type="number"
@@ -720,15 +720,15 @@ export default function ExamBlueprintPanel({
                             aria-label={`${cat.label} প্রতি প্রশ্নের মান`}
                             value={cat.marksPerQuestion}
                             onChange={(e) => handleMarksChange(cat.key, parseFloat(e.target.value) || 1)}
-                            className="w-12 sm:w-10 h-7 sm:h-6 px-1 text-center text-xs font-bold rounded-md border border-slate-200 bg-white text-slate-800 focus:outline-hidden focus:border-[#006A4E]"
+                            className="w-12 sm:w-11 h-8 sm:h-7 px-1 text-center text-base sm:text-xs font-bold rounded-md border border-slate-200 bg-white text-slate-800 focus:outline-hidden focus:border-[#006A4E]"
                             title="প্রতি প্রশ্নের নম্বর"
                           />
                         </div>
 
                         {/* Subtotal */}
-                        <div className="min-w-10 text-right">
-                          <span className="text-xs font-bold text-[#00563F] bg-[#EEF8F3] px-1.5 py-0.5 rounded border border-[#CBE5D8]">
-                            ={subtotal} নম্বর
+                        <div className="text-right shrink-0">
+                          <span className="inline-block whitespace-nowrap text-xs font-bold text-[#00563F] bg-[#EEF8F3] px-2 py-1 rounded border border-[#CBE5D8]">
+                            = {subtotal} নম্বর
                           </span>
                         </div>
                       </div>

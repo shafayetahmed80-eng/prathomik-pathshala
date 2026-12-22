@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useLayoutEffect, useRef } from "react";
+import React, { useCallback, useLayoutEffect, useRef, useState } from "react";
 import { cn } from "@/utils/cn";
 
 export interface SegmentedOption<T extends string> {
@@ -23,7 +23,8 @@ export interface SegmentedControlProps<T extends string> {
 
 /**
  * Soft-Solid 2.0 Pill Segmented Control with a smooth 260ms sliding thumb.
- * Uses direct DOM style sync via ResizeObserver so variable-width Bengali tabs animate cleanly.
+ * Uses direct DOM style sync via ResizeObserver so variable-width Bengali tabs animate cleanly,
+ * and applies subtle edge fade cues whenever tabs scroll horizontally on narrow viewports.
  */
 export function SegmentedControl<T extends string>({
   options,
@@ -39,11 +40,32 @@ export function SegmentedControl<T extends string>({
   const thumbRef = useRef<HTMLSpanElement | null>(null);
   const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const hasMeasuredRef = useRef(false);
+  const [scrollCue, setScrollCue] = useState<{ left: boolean; right: boolean }>({
+    left: false,
+    right: false,
+  });
 
   const activeIndex = Math.max(
     0,
     options.findIndex((o) => o.value === value)
   );
+
+  const updateScrollCue = useCallback(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const maxScroll = el.scrollWidth - el.clientWidth;
+    if (maxScroll <= 4) {
+      setScrollCue((prev) => (prev.left || prev.right ? { left: false, right: false } : prev));
+      return;
+    }
+    const nextLeft = el.scrollLeft > 4;
+    const nextRight = el.scrollLeft < maxScroll - 4;
+    setScrollCue((prev) =>
+      prev.left === nextLeft && prev.right === nextRight
+        ? prev
+        : { left: nextLeft, right: nextRight }
+    );
+  }, []);
 
   useLayoutEffect(() => {
     const syncThumb = (instant: boolean) => {
@@ -66,6 +88,7 @@ export function SegmentedControl<T extends string>({
         void thumb.offsetWidth;
         thumb.style.transition = "";
       }
+      updateScrollCue();
     };
 
     syncThumb(!hasMeasuredRef.current);
@@ -95,7 +118,7 @@ export function SegmentedControl<T extends string>({
       cancelled = true;
       observer.disconnect();
     };
-  }, [activeIndex, options.length, value]);
+  }, [activeIndex, options.length, value, updateScrollCue]);
 
   const itemRole = roleMode === "tablist" ? "tab" : "radio";
   const heightClass =
@@ -103,11 +126,26 @@ export function SegmentedControl<T extends string>({
       ? "h-10 px-2.5 sm:px-3.5 text-xs sm:text-sm pt-[1px]"
       : "h-9 px-2.5 sm:px-3 text-xs pt-[1px]";
 
+  const maskImage =
+    scrollCue.left && scrollCue.right
+      ? "linear-gradient(to right, transparent 0px, black 22px, black calc(100% - 22px), transparent 100%)"
+      : scrollCue.right
+        ? "linear-gradient(to right, black 0px, black calc(100% - 26px), transparent 100%)"
+        : scrollCue.left
+          ? "linear-gradient(to right, transparent 0px, black 26px, black 100%)"
+          : undefined;
+
   return (
     <div
       ref={containerRef}
       role={roleMode}
       aria-label={ariaLabel}
+      onScroll={updateScrollCue}
+      style={
+        maskImage
+          ? { maskImage, WebkitMaskImage: maskImage }
+          : undefined
+      }
       className={cn(
         "pp-seg overflow-x-auto no-scrollbar max-w-full",
         fullWidth && "w-full flex",

@@ -1376,7 +1376,7 @@ export default function Class3Religion2026VisualStage({
                   type="button"
                   onClick={() => handleSpeak(`${line.speaker}: ${line.text}`)}
                   title="বাক্যটি শোনো"
-                  className="h-7 w-7 rounded-lg bg-[var(--vs-tint)] border border-[var(--vs-border)] text-slate-900 hover:border-white/[0.2] flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+                  className="h-9 w-9 sm:h-7 sm:w-7 rounded-lg bg-[var(--vs-tint)] border border-[var(--vs-border)] text-slate-900 hover:border-white/[0.2] flex items-center justify-center shrink-0 transition-colors cursor-pointer"
                 >
                   <Volume2 className="w-3.5 h-3.5" strokeWidth={1.5} />
                 </button>

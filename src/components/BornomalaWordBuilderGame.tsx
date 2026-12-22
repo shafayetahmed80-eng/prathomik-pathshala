@@ -470,15 +470,15 @@ export default function BornomalaWordBuilderGame({
         <div className="absolute top-8 right-20 text-xs text-amber-300 opacity-80">⭐</div>
         <div className="absolute top-12 left-1/3 text-xs text-amber-200 opacity-40">✨</div>
 
-        <div className="flex flex-col items-center justify-center my-4">
-          {/* Train Locomotive + Carriages Row */}
+        <div className="w-full overflow-x-auto my-4 pb-1">
+          {/* Train Locomotive + Carriages Row (mx-auto w-max avoids justify-center left-clipping in scroll containers) */}
           <div
-            className={`flex items-end justify-center gap-2 sm:gap-3 py-6 px-4 overflow-x-auto max-w-full transition-transform duration-700 ${
+            className={`mx-auto w-max flex items-end gap-2 sm:gap-3 py-6 px-3 sm:px-4 transition-transform duration-700 ${
               isCompleted ? "scale-105" : ""
             }`}
           >
             {/* Locomotive Engine */}
-            <div className="flex flex-col items-center relative select-none">
+            <div className="flex flex-col items-center relative select-none shrink-0">
               {/* Steam puff */}
               <div
                 className={`text-2xl sm:text-3xl mb-1 transition-all ${

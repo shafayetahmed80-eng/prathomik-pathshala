@@ -385,7 +385,7 @@ export default function SiteFooter() {
                     data-theme-option={theme.id}
                     onClick={() => selectTheme(theme.id)}
                     title={theme.title}
-                    className={`inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[30px] rounded-[10px] text-[11px] font-semibold border transition-colors active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E] ${
+                    className={`inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[34px] rounded-[10px] text-[11px] font-semibold border transition-colors active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E] ${
                       isActive
                         ? `${activeClass} ring-1 ring-black/5`
                         : "bg-transparent border-transparent text-slate-600 hover:bg-slate-200/60 hover:text-slate-900"
@@ -421,9 +421,9 @@ export default function SiteFooter() {
 
       {/* 🔔 Toast Notification on Save */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-bold shadow-2xl border border-slate-700 animate-in fade-in slide-in-from-bottom-3 duration-200">
+        <div className="fixed bottom-6 left-4 right-4 sm:left-auto sm:right-6 z-50 max-w-[calc(100vw-2rem)] sm:max-w-md flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-bold shadow-2xl border border-slate-700 animate-in fade-in slide-in-from-bottom-3 duration-200">
           <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-          <span>{toastMessage}</span>
+          <span className="min-w-0 break-words">{toastMessage}</span>
         </div>
       )}
 

@@ -379,9 +379,9 @@ export default function BornomalaJuktobornoGame({
             <Wand2 className="w-5 h-5 animate-pulse" />
           </div>
           <div>
-            <h3 className="font-extrabold text-sm sm:text-base text-purple-950 flex items-center gap-2">
+            <h3 className="font-extrabold text-sm sm:text-base text-purple-950 flex flex-wrap items-center gap-2">
               <span>{isEng ? "Magic Cauldron Workshop" : "যুক্তবর্ণ ম্যাজিক কর্মশালা"}</span>
-              <span className="text-[10px] bg-purple-600 text-white font-black px-2 py-0.5 rounded-full uppercase">
+              <span className="text-[10px] bg-purple-600 text-white font-black px-2 py-0.5 rounded-full uppercase shrink-0">
                 {isEng ? "Digraphs & Blends" : "বিশ্লিষ্ট রূপ শিখন"}
               </span>
             </h3>
@@ -410,20 +410,20 @@ export default function BornomalaJuktobornoGame({
       </div>
 
       {/* 🎯 Target Goal Banner */}
-      <div className="relative overflow-hidden bg-gradient-to-r from-purple-700 via-indigo-700 to-fuchsia-800 text-white rounded-3xl p-5 shadow-lg border-2 border-purple-400/50">
+      <div className="relative overflow-hidden bg-gradient-to-r from-purple-700 via-indigo-700 to-fuchsia-800 text-white rounded-3xl p-4 sm:p-5 shadow-lg border-2 border-purple-400/50">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/15 backdrop-blur-xs flex items-center justify-center text-4xl sm:text-5xl shadow-inner border border-white/30 animate-bounce">
+          <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+            <div className="w-14 h-14 sm:w-20 sm:h-20 rounded-2xl bg-white/15 backdrop-blur-xs flex items-center justify-center text-3xl sm:text-5xl shadow-inner border border-white/30 animate-bounce shrink-0">
               {puzzle.emoji}
             </div>
 
-            <div>
+            <div className="min-w-0">
               <span className="text-[11px] font-bold tracking-wider uppercase text-purple-200 flex items-center gap-1">
                 <Sparkles className="w-3 h-3 text-amber-300" />
                 {isEng ? "Alchemist Mission" : "জাদুকরী মিশন"}
               </span>
 
-              <h2 className="text-xl sm:text-2xl font-black tracking-tight mt-0.5">
+              <h2 className="text-lg sm:text-2xl font-black tracking-tight mt-0.5">
                 {isEng ? (
                   <>
                     Forge the letter:{" "}
@@ -449,11 +449,11 @@ export default function BornomalaJuktobornoGame({
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={handleReplayPrompt}
-              className="p-3 bg-white/20 hover:bg-white/30 text-white rounded-2xl border border-white/30 transition-all active:scale-95 shadow-md flex items-center gap-1.5 text-xs font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E]"
+              className="p-2.5 sm:p-3 bg-white/20 hover:bg-white/30 text-white rounded-2xl border border-white/30 transition-all active:scale-95 shadow-md flex items-center gap-1.5 text-xs font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E]"
               title={isEng ? "Hear Mission" : "মিশন শোনো"}
             >
               <Volume2 className="w-4 h-4 text-amber-300" />
@@ -463,7 +463,7 @@ export default function BornomalaJuktobornoGame({
             <button
               type="button"
               onClick={handleResetCauldron}
-              className="p-3 bg-white/10 hover:bg-white/20 text-white rounded-2xl border border-white/20 transition-all active:scale-95 text-xs font-bold flex items-center gap-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E]"
+              className="p-2.5 sm:p-3 bg-white/10 hover:bg-white/20 text-white rounded-2xl border border-white/20 transition-all active:scale-95 text-xs font-bold flex items-center gap-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E]"
               title={isEng ? "Empty Cauldron" : "হাঁড়ি খালি করো"}
             >
               <RotateCcw className="w-4 h-4" />
@@ -474,7 +474,7 @@ export default function BornomalaJuktobornoGame({
       </div>
 
       {/* 🧪 THE MAGIC CAULDRON WORKSHOP STAGE */}
-      <div className="bg-gradient-to-b from-slate-950 via-purple-950 to-slate-900 rounded-3xl p-6 sm:p-8 border-2 border-purple-800 shadow-2xl relative overflow-hidden min-h-[380px] flex flex-col justify-between items-center">
+      <div className="bg-gradient-to-b from-slate-950 via-purple-950 to-slate-900 rounded-3xl p-3.5 sm:p-8 border-2 border-purple-800 shadow-2xl relative overflow-hidden min-h-[360px] flex flex-col justify-between items-center">
         {/* Mystical Starry Sparks in the laboratory */}
         <div className="absolute top-4 left-8 text-amber-300 text-lg opacity-70 animate-pulse">✨</div>
         <div className="absolute top-8 right-12 text-purple-300 text-base opacity-80">⭐</div>
@@ -484,14 +484,14 @@ export default function BornomalaJuktobornoGame({
         {/* The Chemical Cauldron & Ingredients Slot Area */}
         <div className="relative z-10 w-full max-w-xl flex flex-col items-center">
           {/* Top Formula Slots */}
-          <div className="flex items-center justify-center gap-3 sm:gap-4 my-2">
+          <div className="flex flex-wrap items-center justify-center gap-1.5 xs:gap-2.5 sm:gap-4 my-2 max-w-full">
             {/* Slot 1 Box */}
             <div className="flex flex-col items-center">
               <span className="text-[10px] text-purple-300 font-bold uppercase mb-1">
                 {isEng ? "Ingredient 1" : "১ম বর্ণ"}
               </span>
               <div
-                className={`w-18 h-18 sm:w-22 sm:h-22 rounded-2xl border-2 flex items-center justify-center font-black text-3xl sm:text-4xl transition-all shadow-lg ${
+                className={`w-14 h-14 xs:w-16 xs:h-16 sm:w-22 sm:h-22 rounded-2xl border-2 flex items-center justify-center font-black text-2xl xs:text-3xl sm:text-4xl transition-all shadow-lg ${
                   cauldronSlot1
                     ? "bg-gradient-to-br from-purple-500 to-indigo-600 text-white border-purple-300 animate-in zoom-in"
                     : "bg-purple-900/40 border-purple-400 border-dashed text-purple-400/60 shadow-inner"
@@ -502,7 +502,7 @@ export default function BornomalaJuktobornoGame({
             </div>
 
             {/* Plus Sign */}
-            <div className="text-3xl sm:text-4xl font-black text-amber-400 pt-4 animate-pulse">
+            <div className="text-2xl sm:text-4xl font-black text-amber-400 pt-4 animate-pulse">
               +
             </div>
 
@@ -512,7 +512,7 @@ export default function BornomalaJuktobornoGame({
                 {isEng ? "Ingredient 2" : "২য় বর্ণ"}
               </span>
               <div
-                className={`w-18 h-18 sm:w-22 sm:h-22 rounded-2xl border-2 flex items-center justify-center font-black text-3xl sm:text-4xl transition-all shadow-lg ${
+                className={`w-14 h-14 xs:w-16 xs:h-16 sm:w-22 sm:h-22 rounded-2xl border-2 flex items-center justify-center font-black text-2xl xs:text-3xl sm:text-4xl transition-all shadow-lg ${
                   cauldronSlot2
                     ? "bg-gradient-to-br from-fuchsia-500 to-rose-600 text-white border-fuchsia-300 animate-in zoom-in"
                     : cauldronSlot1
@@ -525,7 +525,7 @@ export default function BornomalaJuktobornoGame({
             </div>
 
             {/* Equals Sign */}
-            <div className="text-3xl sm:text-4xl font-black text-amber-400 pt-4">
+            <div className="text-2xl sm:text-4xl font-black text-amber-400 pt-4">
               =
             </div>
 
@@ -535,7 +535,7 @@ export default function BornomalaJuktobornoGame({
                 {isEng ? "Result" : "যুক্ত রূপ"}
               </span>
               <div
-                className={`w-18 h-18 sm:w-22 sm:h-22 rounded-2xl border-2 flex items-center justify-center font-black text-3xl sm:text-4xl transition-all shadow-xl ${
+                className={`w-14 h-14 xs:w-16 xs:h-16 sm:w-22 sm:h-22 rounded-2xl border-2 flex items-center justify-center font-black text-2xl xs:text-3xl sm:text-4xl transition-all shadow-xl ${
                   isCompleted
                     ? "bg-gradient-to-br from-amber-400 via-orange-500 to-yellow-400 text-slate-950 border-amber-200 animate-bounce shadow-[0_0_20px_#f59e0b]"
                     : "bg-black/60 border-amber-400/60 border-dashed text-amber-300/80"

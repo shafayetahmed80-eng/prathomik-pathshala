@@ -161,7 +161,7 @@ function Ch1PlaceValueLab({
 
       {tab === "ordinal" && (
         <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3 space-y-3">
-          <div className="grid grid-cols-5 gap-1.5 text-center text-xs">
+          <div className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-5 gap-1.5 text-center text-xs">
             {[
               ["১১শ", "একাদশ"],
               ["১২শ", "দ্বাদশ"],

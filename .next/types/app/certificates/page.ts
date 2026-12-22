@@ -1,4 +1,4 @@
-// File: C:\Projects\prathomik-pathshala\src\app\certificates\page.tsx
+// File: /home/antigravity/shafayetahmed80-eng/prathomik-pathshala/src/app/certificates/page.tsx
 import * as entry from '../../../../src/app/certificates/page.js'
 import type { ResolvingMetadata, ResolvingViewport } from 'next/dist/lib/metadata/types/metadata-interface.js'
 

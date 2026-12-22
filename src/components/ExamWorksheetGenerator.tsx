@@ -974,9 +974,9 @@ ${questionsText.trim()}
     >
       {/* Toast Notification (positioned cleanly above sticky footer action bar) */}
       {toastMessage && (
-        <div className="print:hidden fixed bottom-20 right-4 md:right-6 z-50 flex items-center gap-2 bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-2xl shadow-2xl border border-slate-700 animate-in fade-in slide-in-from-bottom-3 duration-300">
+        <div className="print:hidden fixed bottom-20 left-4 right-4 sm:left-auto sm:right-6 z-50 max-w-[calc(100vw-2rem)] sm:max-w-md flex items-center gap-2 bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-2xl shadow-2xl border border-slate-700 animate-in fade-in slide-in-from-bottom-3 duration-300">
           <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-          <span>{toastMessage}</span>
+          <span className="min-w-0 break-words">{toastMessage}</span>
         </div>
       )}
 
@@ -1280,12 +1280,13 @@ ${questionsText.trim()}
         }}
       />
 
-      {/* 📄 Print-Ready Question Paper Sheet (A4 Responsive) */}
+      {/* 📄 Print-Ready Question Paper Sheet + Scoped Sticky Footer Wrapper */}
+      <div className="space-y-4 sm:space-y-6">
       <section 
         id="printable-exam-sheet"
         aria-label="প্রস্তুতকৃত পরীক্ষার প্রশ্নপত্র ও ওয়ার্কশিট"
         data-paper-card="true"
-        className={`max-w-4xl mx-auto p-6 sm:p-12 rounded-2xl bg-white border border-slate-300 text-slate-900 shadow-sm print:p-0 print:border-none print:shadow-none print:max-w-none font-sans transition-colors ${fontSizeClasses}`}
+        className={`max-w-4xl mx-auto p-3.5 xs:p-5 sm:p-10 md:p-12 rounded-2xl bg-white border border-slate-300 text-slate-900 shadow-sm print:p-0 print:border-none print:shadow-none print:max-w-none font-sans transition-colors ${fontSizeClasses}`}
       >
         {/* Institutional Exam Header */}
         <header className="header text-center pb-4 border-b-2 border-slate-900 space-y-1.5">
@@ -1347,16 +1348,16 @@ ${questionsText.trim()}
           {seenPassage && (
             <section aria-labelledby="sec-seen-part-a" className="space-y-6 mb-8 p-4 sm:p-6 rounded-2xl border-2 border-slate-900 bg-amber-50/20">
               {/* Part A Header */}
-              <div className="flex items-center justify-between border-b-2 border-slate-900 pb-2">
-                <div className="flex items-center gap-2">
-                  <span className="bg-slate-900 text-white text-xs font-black px-2.5 py-1 rounded">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-slate-900 pb-2">
+                <div className="flex flex-wrap items-center gap-2 min-w-0">
+                  <span className="bg-slate-900 text-white text-xs font-black px-2.5 py-1 rounded shrink-0">
                     PART - A
                   </span>
-                  <h3 id="sec-seen-part-a" className="font-black text-sm sm:text-base text-slate-900 tracking-wide uppercase">
+                  <h3 id="sec-seen-part-a" className="font-black text-sm sm:text-base text-slate-900 tracking-wide uppercase min-w-0">
                     {isEnglish ? "SEEN COMPREHENSION" : "SEEN COMPREHENSION (পাঠ্যাংশ ভিত্তিক মূল্যায়ন)"}
                   </h3>
                 </div>
-                <span className="text-xs font-black bg-white border border-slate-300 px-2.5 py-1 rounded shadow-2xs">
+                <span className="text-xs font-black bg-white border border-slate-300 px-2.5 py-1 rounded shadow-2xs whitespace-nowrap shrink-0">
                   {isEnglish ? `Full Marks: ${fmtNum(seenTotalMarks)}` : `পূর্ণমান: ${seenTotalMarks}`}
                 </span>
               </div>
@@ -2770,23 +2771,25 @@ ${questionsText.trim()}
                       ({fmtNum(idx + 1)}) {df.itemA} ও {df.itemB}-এর মধ্যে পার্থক্য:
                     </p>
                   )}
-                  <div className="grid grid-cols-3 border border-slate-300 rounded-lg overflow-hidden text-xs">
-                    <div className="bg-slate-100 font-bold p-1.5 text-center border-b border-r border-slate-300">বৈশিষ্ট্য</div>
-                    <div className="bg-slate-100 font-bold p-1.5 text-center border-b border-r border-slate-300 text-sky-900">{df.itemA}</div>
-                    <div className="bg-slate-100 font-bold p-1.5 text-center border-b border-slate-300 text-emerald-900">{df.itemB}</div>
-                    {df.points.map((pt, pti) => (
-                      <React.Fragment key={pti}>
-                        <div className="p-2 font-semibold bg-slate-50 border-r border-b border-slate-200 text-slate-700">{pt.aspect}</div>
-                        <div className="p-2 border-r border-b border-slate-200">
-                          {hasAnswerRendered && <span className={ansPrintInline}>{pt.valA}</span>}
-                          <span className={`text-slate-400 ${showAnswerKey ? (printTeacherCopy ? "hidden" : "hidden print:inline") : (printTeacherCopy ? "print:hidden" : "")}`}>____________</span>
-                        </div>
-                        <div className="p-2 border-b border-slate-200">
-                          {hasAnswerRendered && <span className={ansPrintInline}>{pt.valB}</span>}
-                          <span className={`text-slate-400 ${showAnswerKey ? (printTeacherCopy ? "hidden" : "hidden print:inline") : (printTeacherCopy ? "print:hidden" : "")}`}>____________</span>
-                        </div>
-                      </React.Fragment>
-                    ))}
+                  <div className="overflow-x-auto pb-1">
+                    <div className="min-w-[420px] sm:min-w-0 grid grid-cols-3 border border-slate-300 rounded-lg overflow-hidden text-xs">
+                      <div className="bg-slate-100 font-bold p-1.5 text-center border-b border-r border-slate-300">বৈশিষ্ট্য</div>
+                      <div className="bg-slate-100 font-bold p-1.5 text-center border-b border-r border-slate-300 text-sky-900">{df.itemA}</div>
+                      <div className="bg-slate-100 font-bold p-1.5 text-center border-b border-slate-300 text-emerald-900">{df.itemB}</div>
+                      {df.points.map((pt, pti) => (
+                        <React.Fragment key={pti}>
+                          <div className="p-2 font-semibold bg-slate-50 border-r border-b border-slate-200 text-slate-700">{pt.aspect}</div>
+                          <div className="p-2 border-r border-b border-slate-200">
+                            {hasAnswerRendered && <span className={ansPrintInline}>{pt.valA}</span>}
+                            <span className={`inline-block w-full min-w-[4rem] border-b border-dashed border-slate-400 align-bottom ${showAnswerKey ? (printTeacherCopy ? "hidden" : "hidden print:inline-block") : (printTeacherCopy ? "print:hidden" : "")}`}>&nbsp;</span>
+                          </div>
+                          <div className="p-2 border-b border-slate-200">
+                            {hasAnswerRendered && <span className={ansPrintInline}>{pt.valB}</span>}
+                            <span className={`inline-block w-full min-w-[4rem] border-b border-dashed border-slate-400 align-bottom ${showAnswerKey ? (printTeacherCopy ? "hidden" : "hidden print:inline-block") : (printTeacherCopy ? "print:hidden" : "")}`}>&nbsp;</span>
+                          </div>
+                        </React.Fragment>
+                      ))}
+                    </div>
                   </div>
                 </div>
               ))}
@@ -2856,22 +2859,13 @@ ${questionsText.trim()}
         </footer>
       </section>
 
-      {/* ✨ AI Exam Generator Modal */}
-      <AiExamGeneratorModal
-        isOpen={isAiModalOpen}
-        onClose={() => setIsAiModalOpen(false)}
-        currentClassId={selectedClassId}
-        currentSubjectKey={selectedSubjectKey}
-        onExamGenerated={handleAiExamGenerated}
-      />
-
-      {/* Sticky Footer Action Bar (Live Marks, Answer Key & Print Controls for Desktop + Mobile) */}
+      {/* Sticky Footer Action Bar (Scoped to paper sheet so it never occludes config/blueprint above) */}
       <nav
         aria-label="প্রশ্নপত্র উত্তরমালা ও প্রিন্ট ফুটার কন্ট্রোল"
-        className="sticky bottom-3 z-40 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/90 p-2.5 sm:p-3 px-3 sm:px-4 flex flex-col sm:flex-row sm:items-center justify-between shadow-2xl gap-2 print:hidden"
+        className="sticky bottom-2 sm:bottom-3 z-30 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/90 p-2 sm:p-3 px-2.5 sm:px-4 flex flex-col sm:flex-row sm:items-center justify-between shadow-xl gap-1.5 sm:gap-2 print:hidden"
       >
-        <div className="flex items-center justify-between sm:justify-start gap-2 w-full sm:w-auto">
-          <div className="flex items-center gap-2 flex-wrap">
+        <div className="flex items-center justify-between sm:justify-start gap-1.5 sm:gap-2 w-full sm:w-auto min-w-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 flex-1 sm:flex-initial">
             <Button
               variant={showAnswerKey ? "tonal" : "secondary"}
               size="sm"
@@ -2879,22 +2873,23 @@ ${questionsText.trim()}
               onClick={() => setShowAnswerKey(!showAnswerKey)}
               aria-label={showAnswerKey ? "উত্তরমালা লুকান" : "উত্তরমালা দেখুন"}
               aria-pressed={showAnswerKey}
+              className="shrink-0"
             >
-              {showAnswerKey ? "উত্তরমালা লুকান" : "উত্তরমালা"}
+              {showAnswerKey ? "লুকান" : "উত্তরমালা"}
             </Button>
 
             <div
               data-testid="footer-selected-marks"
               aria-live="polite"
-              className="px-2.5 py-1.5 rounded-xl bg-[#EEF8F3] border border-[#CBE5D8] text-[#00563F] text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap"
+              className="px-2 sm:px-2.5 py-1.5 rounded-xl bg-[#EEF8F3] border border-[#CBE5D8] text-[#00563F] text-xs font-semibold flex items-center gap-1 sm:gap-1.5 min-w-0 truncate"
               title="বর্তমানে প্রস্তুতকৃত প্রশ্নপত্র ও নির্বাচিত কাঠামোর নম্বর"
             >
-              <span className="hidden sm:inline text-[#006A4E]">
+              <span className="hidden md:inline text-[#006A4E] shrink-0">
                 {calculatedTotalMarks === blueprintTotalMarks ? "নির্বাচিত:" : "মূলপত্র:"}
               </span>
-              <strong className="font-bold">{toBnDigits(calculatedTotalMarks)} নম্বর</strong>
-              <span className="text-[11px] text-[#006A4E] font-medium">
-                ({toBnDigits(calculatedTotalQuestions)}টি প্রশ্ন{calculatedTotalMarks !== blueprintTotalMarks ? ` / লক্ষ্য ${toBnDigits(blueprintTotalMarks)}` : ""})
+              <strong className="font-bold shrink-0">{toBnDigits(calculatedTotalMarks)} নম্বর</strong>
+              <span className="text-[11px] text-[#006A4E] font-medium truncate">
+                ({toBnDigits(calculatedTotalQuestions)}টি{calculatedTotalMarks !== blueprintTotalMarks ? ` / ${toBnDigits(blueprintTotalMarks)}` : ""})
               </span>
             </div>
           </div>
@@ -2911,16 +2906,17 @@ ${questionsText.trim()}
           </span>
         </div>
 
-        <div className="flex items-center gap-2 w-full sm:w-auto sm:ml-auto">
+        <div className="flex flex-wrap sm:flex-nowrap items-center gap-1.5 sm:gap-2 w-full sm:w-auto sm:ml-auto">
           <Button
             variant="secondary"
             size="sm"
             onClick={() => handlePrint(true)}
             title="উত্তরমালাসহ শিক্ষকের সমাধান কপি প্রিন্ট করুন"
             aria-label="উত্তরমালাসহ প্রিন্ট"
-            className="flex-1 sm:flex-initial whitespace-nowrap"
+            className="flex-1 sm:flex-initial min-w-0 px-2.5 sm:px-3"
           >
-            + উত্তরমালাসহ প্রিন্ট
+            <span className="hidden xs:inline">+ উত্তরমালাসহ প্রিন্ট</span>
+            <span className="xs:hidden">+ উত্তরমালাসহ</span>
           </Button>
 
           <Button
@@ -2930,7 +2926,7 @@ ${questionsText.trim()}
             onClick={() => handlePrint(false)}
             title="শিক্ষার্থীদের জন্য পরিষ্কার প্রশ্নপত্র প্রিন্ট বা PDF করুন"
             aria-label="প্রশ্নপত্র প্রিন্ট বা PDF হিসেবে সংরক্ষণ"
-            className="flex-1 sm:flex-initial whitespace-nowrap"
+            className="flex-1 sm:flex-initial min-w-0 px-2.5 sm:px-3"
           >
             প্রিন্ট / PDF
           </Button>
@@ -2947,6 +2943,16 @@ ${questionsText.trim()}
           </span>
         </div>
       </nav>
+      </div>
+
+      {/* ✨ AI Exam Generator Modal */}
+      <AiExamGeneratorModal
+        isOpen={isAiModalOpen}
+        onClose={() => setIsAiModalOpen(false)}
+        currentClassId={selectedClassId}
+        currentSubjectKey={selectedSubjectKey}
+        onExamGenerated={handleAiExamGenerated}
+      />
     </article>
   );
 }

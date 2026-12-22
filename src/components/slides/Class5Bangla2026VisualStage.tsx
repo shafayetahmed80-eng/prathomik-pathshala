@@ -300,7 +300,7 @@ export default function Class5Bangla2026VisualStage({
     if (deckId === "c5-bangla-l19-bhashar-khela") {
       return (
         <div className="flex-1 flex flex-col justify-between gap-2.5">
-          <div className="grid grid-cols-5 gap-1">
+          <div className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-5 gap-1.5">
             {BACON_PAIRS.map((item, idx) => (
               <button
                 key={item.singular}
@@ -693,7 +693,7 @@ export default function Class5Bangla2026VisualStage({
       {activeTab === "yuktaborno" && (
         <div className="flex-1 flex flex-col justify-between gap-2.5">
           {yuktList.length > 0 && (
-            <div className="grid grid-cols-5 gap-1.5">
+            <div className="grid grid-cols-3 xs:grid-cols-5 gap-1.5">
               {yuktList.map((item, idx) => {
                 const active = idx === selectedYuktIdx % yuktList.length;
                 return (

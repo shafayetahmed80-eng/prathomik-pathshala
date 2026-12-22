@@ -338,20 +338,20 @@ export default function AiExamGeneratorModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="ai-modal-title"
-        className="bg-white rounded-3xl shadow-2xl border border-slate-200 max-w-2xl w-full max-h-[92vh] flex flex-col overflow-hidden text-slate-800"
+        className="bg-white rounded-3xl shadow-2xl border border-slate-200 max-w-2xl w-full max-h-[92dvh] flex flex-col overflow-hidden text-slate-800"
       >
         {/* Modal Header */}
-        <header data-paper-ignore="true" className="p-4 sm:p-5 bg-[#0F172A] text-white flex items-center justify-between shrink-0">
-          <div className="flex items-center gap-2.5">
+        <header data-paper-ignore="true" className="p-4 sm:p-5 bg-[#0F172A] text-white flex items-center justify-between gap-2 shrink-0">
+          <div className="flex items-center gap-2.5 min-w-0">
             <div className="w-10 h-10 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center text-xl shrink-0">
               ✨
             </div>
-            <div>
-              <div className="flex items-center gap-2">
+            <div className="min-w-0">
+              <div className="flex items-center gap-2 flex-wrap">
                 <h3 id="ai-modal-title" className="text-base sm:text-lg font-bold leading-tight text-white">
                   এআই প্রশ্নপত্র ও ওয়ার্কশিট জেনারেটর
                 </h3>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FFB020] text-[#3A2300]">
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FFB020] text-[#3A2300] whitespace-nowrap shrink-0">
                   Gemini AI
                 </span>
               </div>
@@ -361,7 +361,7 @@ export default function AiExamGeneratorModal({
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1.5 shrink-0">
             <IconButton
               icon={<Key className="w-4 h-4" />}
               ariaLabel="Gemini API Key সেটিংস"
@@ -403,7 +403,7 @@ export default function AiExamGeneratorModal({
               placeholder="AIzaSy..."
               value={userApiKey}
               onChange={(e) => handleSaveApiKey(e.target.value)}
-              className="w-full px-3 py-1.5 rounded-lg border border-amber-300 bg-white text-xs font-mono focus:outline-none focus:ring-2 focus:ring-amber-500"
+              className="w-full px-3 py-2 rounded-lg border border-amber-300 bg-white text-base sm:text-xs font-mono focus:outline-none focus:ring-2 focus:ring-amber-500"
             />
           </div>
         )}
@@ -430,7 +430,7 @@ export default function AiExamGeneratorModal({
                   const newSubs = CLASS_SUBJECTS_MAP[e.target.value] || [];
                   if (newSubs.length > 0) handleSubjectChange(newSubs[0].key);
                 }}
-                className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-base sm:text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
               >
                 <option value="class-1">১ম শ্রেণি</option>
                 <option value="class-2">২য় শ্রেণি</option>
@@ -445,7 +445,7 @@ export default function AiExamGeneratorModal({
               <select
                 value={selectedSubjectKey}
                 onChange={(e) => handleSubjectChange(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-base sm:text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
               >
                 {availableSubjects.map((sub) => (
                   <option key={sub.key} value={sub.key}>
@@ -514,7 +514,7 @@ export default function AiExamGeneratorModal({
                   placeholder="এখানে আপনার কোনো গল্প, কবিতা, বা রিডিং প্যাসেজের টেক্সট পেস্ট করুন... এআই এই লেখার ওপর ভিত্তি করে প্রশ্নপত্র সাজাবে।"
                   value={customPassage}
                   onChange={(e) => setCustomPassage(e.target.value)}
-                  className="w-full p-3 rounded-xl border border-slate-300 bg-white text-slate-900 text-xs font-normal focus:outline-none focus:ring-2 focus:ring-sky-500 leading-relaxed"
+                  className="w-full p-3 rounded-xl border border-slate-300 bg-white text-slate-900 text-base sm:text-xs font-normal focus:outline-none focus:ring-2 focus:ring-sky-500 leading-relaxed"
                 />
               </div>
             )}
@@ -527,7 +527,7 @@ export default function AiExamGeneratorModal({
                   placeholder="যেমন: ভগ্নাংশের যোগ-বিয়োগের বাস্তব ডাকের অঙ্ক, অথবা পরিবেশ পরিচ্ছন্নতার ৫টি নিয়ম..."
                   value={customTopic}
                   onChange={(e) => setCustomTopic(e.target.value)}
-                  className="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-sky-500"
+                  className="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-base sm:text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-sky-500"
                 />
               </div>
             )}
@@ -535,7 +535,7 @@ export default function AiExamGeneratorModal({
 
           {/* Quick Presets */}
           <div className="space-y-2">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-bold text-slate-700">এক ক্লিকে পরীক্ষার প্রিসেট:</span>
               <span className="text-[11px] text-emerald-700 font-extrabold bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200 whitespace-nowrap">
                 আনুমানিক পূর্ণমান: {toBnDigits(estimatedMarks)} নম্বর
@@ -590,177 +590,177 @@ export default function AiExamGeneratorModal({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               
               {/* MCQ */}
-              <div className="flex items-center justify-between p-2.5 rounded-xl border border-slate-200 bg-white">
-                <div>
+              <div className="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-200 bg-white">
+                <div className="min-w-0">
                   <span className="font-bold text-slate-800 block">১. বহুনির্বাচনি (MCQ)</span>
                   <span className="text-[10px] text-slate-500">{isClass1Or2 ? "প্রতিটি ২ নম্বর" : "প্রতিটি ১ নম্বর"}</span>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5 shrink-0">
                   <button
                     type="button"
                     onClick={() => setCounts({ ...counts, mcq: Math.max(0, counts.mcq - 1) })}
-                    className="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold"
+                    className="w-8 h-8 sm:w-7 sm:h-7 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold"
                   >
-                    <Minus className="w-3 h-3" />
+                    <Minus className="w-3.5 h-3.5" />
                   </button>
                   <span className="w-6 text-center font-bold text-sm text-sky-800">{counts.mcq}</span>
                   <button
                     type="button"
                     onClick={() => setCounts({ ...counts, mcq: Math.min(25, counts.mcq + 1) })}
-                    className="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold"
+                    className="w-8 h-8 sm:w-7 sm:h-7 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold"
                   >
-                    <Plus className="w-3 h-3" />
+                    <Plus className="w-3.5 h-3.5" />
                   </button>
                 </div>
               </div>
 
               {/* Fill in Blanks */}
-              <div className="flex items-center justify-between p-2.5 rounded-xl border border-slate-200 bg-white">
-                <div>
+              <div className="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-200 bg-white">
+                <div className="min-w-0">
                   <span className="font-bold text-slate-800 block">২. শূন্যস্থান পূরণ</span>
                   <span className="text-[10px] text-slate-500">{isClass1Or2 ? "প্রতিটি ২ নম্বর" : "প্রতিটি ১ নম্বর"}</span>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5 shrink-0">
                   <button
                     type="button"
                     onClick={() => setCounts({ ...counts, fillInTheBlanks: Math.max(0, counts.fillInTheBlanks - 1) })}
-                    className="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold"
+                    className="w-8 h-8 sm:w-7 sm:h-7 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold"
                   >
-                    <Minus className="w-3 h-3" />
+                    <Minus className="w-3.5 h-3.5" />
                   </button>
                   <span className="w-6 text-center font-bold text-sm text-sky-800">{counts.fillInTheBlanks}</span>
                   <button
                     type="button"
                     onClick={() => setCounts({ ...counts, fillInTheBlanks: Math.min(20, counts.fillInTheBlanks + 1) })}
-                    className="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold"
+                    className="w-8 h-8 sm:w-7 sm:h-7 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold"
                   >
-                    <Plus className="w-3 h-3" />
+                    <Plus className="w-3.5 h-3.5" />
                   </button>
                 </div>
               </div>
 
               {/* True / False */}
-              <div className="flex items-center justify-between p-2.5 rounded-xl border border-slate-200 bg-white">
-                <div>
+              <div className="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-200 bg-white">
+                <div className="min-w-0">
                   <span className="font-bold text-slate-800 block">৩. সত্য/মিথ্যা (শুদ্ধ-অশুদ্ধ)</span>
                   <span className="text-[10px] text-slate-500">এনসিটিবি ২০২৬ নির্ধারিত (প্রতিটি ১ নম্বর)</span>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5 shrink-0">
                   <button
                     type="button"
                     onClick={() => setCounts({ ...counts, trueFalse: Math.max(0, (counts.trueFalse || 0) - 1) })}
-                    className="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold"
+                    className="w-8 h-8 sm:w-7 sm:h-7 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold"
                   >
-                    <Minus className="w-3 h-3" />
+                    <Minus className="w-3.5 h-3.5" />
                   </button>
                   <span className="w-6 text-center font-bold text-sm text-sky-800">{counts.trueFalse || 0}</span>
                   <button
                     type="button"
                     onClick={() => setCounts({ ...counts, trueFalse: Math.min(15, (counts.trueFalse || 0) + 1) })}
-                    className="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold"
+                    className="w-8 h-8 sm:w-7 sm:h-7 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold"
                   >
-                    <Plus className="w-3 h-3" />
+                    <Plus className="w-3.5 h-3.5" />
                   </button>
                 </div>
               </div>
 
               {/* Matching */}
-              <div className="flex items-center justify-between p-2.5 rounded-xl border border-slate-200 bg-white">
-                <div>
+              <div className="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-200 bg-white">
+                <div className="min-w-0">
                   <span className="font-bold text-slate-800 block">৪. মিলকরণ ছক</span>
                   <span className="text-[10px] text-slate-500">৪টি জোড়া = ৪ নম্বর</span>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5 shrink-0">
                   <button
                     type="button"
                     onClick={() => setCounts({ ...counts, matching: Math.max(0, counts.matching - 1) })}
-                    className="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold"
+                    className="w-8 h-8 sm:w-7 sm:h-7 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold"
                   >
-                    <Minus className="w-3 h-3" />
+                    <Minus className="w-3.5 h-3.5" />
                   </button>
                   <span className="w-6 text-center font-bold text-sm text-sky-800">{counts.matching}</span>
                   <button
                     type="button"
                     onClick={() => setCounts({ ...counts, matching: Math.min(2, counts.matching + 1) })}
-                    className="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold"
+                    className="w-8 h-8 sm:w-7 sm:h-7 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold"
                   >
-                    <Plus className="w-3 h-3" />
+                    <Plus className="w-3.5 h-3.5" />
                   </button>
                 </div>
               </div>
 
               {/* Short Questions */}
-              <div className="flex items-center justify-between p-2.5 rounded-xl border border-slate-200 bg-white">
-                <div>
+              <div className="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-200 bg-white">
+                <div className="min-w-0">
                   <span className="font-bold text-slate-800 block">৫. সংক্ষিপ্ত প্রশ্ন</span>
                   <span className="text-[10px] text-slate-500">প্রতিটি ৩ নম্বর</span>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5 shrink-0">
                   <button
                     type="button"
                     onClick={() => setCounts({ ...counts, shortQuestions: Math.max(0, counts.shortQuestions - 1) })}
-                    className="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold"
+                    className="w-8 h-8 sm:w-7 sm:h-7 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold"
                   >
-                    <Minus className="w-3 h-3" />
+                    <Minus className="w-3.5 h-3.5" />
                   </button>
                   <span className="w-6 text-center font-bold text-sm text-sky-800">{counts.shortQuestions}</span>
                   <button
                     type="button"
                     onClick={() => setCounts({ ...counts, shortQuestions: Math.min(15, counts.shortQuestions + 1) })}
-                    className="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold"
+                    className="w-8 h-8 sm:w-7 sm:h-7 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold"
                   >
-                    <Plus className="w-3 h-3" />
+                    <Plus className="w-3.5 h-3.5" />
                   </button>
                 </div>
               </div>
 
               {/* Broad Questions */}
-              <div className="flex items-center justify-between p-2.5 rounded-xl border border-slate-200 bg-white">
-                <div>
+              <div className="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-200 bg-white">
+                <div className="min-w-0">
                   <span className="font-bold text-slate-800 block">৬. সমস্যা সমাধান / বর্ণনামূলক</span>
                   <span className="text-[10px] text-slate-500">প্রতিটি ৫ নম্বর</span>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5 shrink-0">
                   <button
                     type="button"
                     onClick={() => setCounts({ ...counts, broadQuestions: Math.max(0, counts.broadQuestions - 1) })}
-                    className="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold"
+                    className="w-8 h-8 sm:w-7 sm:h-7 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold"
                   >
-                    <Minus className="w-3 h-3" />
+                    <Minus className="w-3.5 h-3.5" />
                   </button>
                   <span className="w-6 text-center font-bold text-sm text-sky-800">{counts.broadQuestions}</span>
                   <button
                     type="button"
                     onClick={() => setCounts({ ...counts, broadQuestions: Math.min(8, counts.broadQuestions + 1) })}
-                    className="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold"
+                    className="w-8 h-8 sm:w-7 sm:h-7 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold"
                   >
-                    <Plus className="w-3 h-3" />
+                    <Plus className="w-3.5 h-3.5" />
                   </button>
                 </div>
               </div>
 
               {/* Yuktaborno (Only for Bangla) */}
               {selectedSubjectKey === "bangla" && (
-                <div className="flex items-center justify-between p-2.5 rounded-xl border border-slate-200 bg-white">
-                  <div>
+                <div className="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-200 bg-white">
+                  <div className="min-w-0">
                     <span className="font-bold text-slate-800 block">৭. যুক্তবর্ণ বিশ্লেষণ</span>
                     <span className="text-[10px] text-slate-500">প্রতিটি ৩ নম্বর</span>
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1.5 shrink-0">
                     <button
                       type="button"
                       onClick={() => setCounts({ ...counts, yuktaborno: Math.max(0, counts.yuktaborno - 1) })}
-                      className="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold"
+                      className="w-8 h-8 sm:w-7 sm:h-7 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold"
                     >
-                      <Minus className="w-3 h-3" />
+                      <Minus className="w-3.5 h-3.5" />
                     </button>
                     <span className="w-6 text-center font-bold text-sm text-sky-800">{counts.yuktaborno}</span>
                     <button
                       type="button"
                       onClick={() => setCounts({ ...counts, yuktaborno: Math.min(8, counts.yuktaborno + 1) })}
-                      className="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold"
+                      className="w-8 h-8 sm:w-7 sm:h-7 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold"
                     >
-                      <Plus className="w-3 h-3" />
+                      <Plus className="w-3.5 h-3.5" />
                     </button>
                   </div>
                 </div>
@@ -768,26 +768,26 @@ export default function AiExamGeneratorModal({
 
               {/* Word Meaning */}
               {(selectedSubjectKey === "bangla" || selectedSubjectKey === "english") && (
-                <div className="flex items-center justify-between p-2.5 rounded-xl border border-slate-200 bg-white">
-                  <div>
+                <div className="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-200 bg-white">
+                  <div className="min-w-0">
                     <span className="font-bold text-slate-800 block">৮. শব্দার্থ লিখন</span>
                     <span className="text-[10px] text-slate-500">প্রতিটি ২ নম্বর</span>
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1.5 shrink-0">
                     <button
                       type="button"
                       onClick={() => setCounts({ ...counts, wordMeaning: Math.max(0, counts.wordMeaning - 1) })}
-                      className="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold"
+                      className="w-8 h-8 sm:w-7 sm:h-7 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold"
                     >
-                      <Minus className="w-3 h-3" />
+                      <Minus className="w-3.5 h-3.5" />
                     </button>
                     <span className="w-6 text-center font-bold text-sm text-sky-800">{counts.wordMeaning}</span>
                     <button
                       type="button"
                       onClick={() => setCounts({ ...counts, wordMeaning: Math.min(10, counts.wordMeaning + 1) })}
-                      className="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold"
+                      className="w-8 h-8 sm:w-7 sm:h-7 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold"
                     >
-                      <Plus className="w-3 h-3" />
+                      <Plus className="w-3.5 h-3.5" />
                     </button>
                   </div>
                 </div>

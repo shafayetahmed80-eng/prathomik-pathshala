@@ -1489,7 +1489,7 @@ export default function Class4English2026VisualStage({
           />
           {activeU13 === "sequence" ? (
             <div className="flex-1 flex flex-col justify-between gap-2.5 bg-[#F8FAFC] border border-[var(--vs-border)] rounded-2xl p-3.5">
-              <div className="grid grid-cols-5 gap-1.5">
+              <div className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-5 gap-1.5">
                 {U13_BOOK_FAIR_SEQ.map((s, idx) => (
                   <button
                     key={s.word}

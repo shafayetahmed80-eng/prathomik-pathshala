@@ -227,7 +227,7 @@ export default function SiteHeader({
 
   return (
     <>
-      <header data-site-header="true" className="sticky top-0 z-40 backdrop-blur-md bg-[#FAFCFB]/95 border-b border-[#DCE6E0] print:hidden transition-colors w-full max-w-full overflow-hidden">
+      <header data-site-header="true" className="sticky top-0 z-40 backdrop-blur-md bg-[#FAFCFB]/95 border-b border-[#DCE6E0] print:hidden transition-colors w-full max-w-full overflow-x-clip">
       <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-6 h-16 sm:h-18 flex items-center justify-between gap-2 w-full max-w-full">
         {/* Left Section: Brand & Optional Subpage Title / Back Button */}
         <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
@@ -284,7 +284,7 @@ export default function SiteHeader({
                 href={item.href}
                 title={item.description}
                 aria-label={item.label}
-                className={`relative px-2.5 py-1 rounded-full transition-colors duration-150 flex items-center whitespace-nowrap touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E] ${
+                className={`relative px-2.5 py-1.5 min-h-[34px] rounded-full transition-colors duration-150 flex items-center whitespace-nowrap touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E] ${
                   isActive
                     ? activeClass
                     : "hover:bg-white text-slate-700 hover:text-[#006A4E]"

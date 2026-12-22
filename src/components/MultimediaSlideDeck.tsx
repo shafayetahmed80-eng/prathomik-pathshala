@@ -1677,14 +1677,14 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
                   })}
 
                   {/* Inline Audio & Mic Quick Action for this sentence */}
-                  <span className="inline-flex items-center gap-0.5 opacity-50 group-hover:opacity-100 transition-opacity ml-1 align-middle">
+                  <span className="inline-flex items-center gap-0.5 opacity-75 sm:opacity-50 group-hover:opacity-100 transition-opacity ml-1 align-middle">
                     <button
                       type="button"
                       onClick={(e) => {
                         e.stopPropagation();
                         playSentence(sentence, sIdx);
                       }}
-                      className="p-1 rounded-lg text-slate-400 hover:text-[#006A4E] hover:bg-[#EEF8F3] transition-colors"
+                      className="min-w-[32px] min-h-[32px] sm:min-w-[28px] sm:min-h-[28px] inline-flex items-center justify-center p-1.5 rounded-lg text-slate-400 hover:text-[#006A4E] hover:bg-[#EEF8F3] transition-colors"
                       title="এই বাক্যটি শুনুন"
                     >
                       <Volume2 className="w-3.5 h-3.5" />
@@ -1695,7 +1695,7 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
                         e.stopPropagation();
                         startVoicePractice(sentence, sIdx);
                       }}
-                      className={`p-1 rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E] ${
+                      className={`min-w-[32px] min-h-[32px] sm:min-w-[28px] sm:min-h-[28px] inline-flex items-center justify-center p-1.5 rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E] ${
                         isMicActive && speechFeedback?.status === "listening"
                           ? "text-[#A1271F] bg-[#FEF2F1] ring-1 ring-[#F4C7C3]"
                           : "text-slate-400 hover:text-[#C0362C] hover:bg-[#FEF2F1]"
@@ -1711,7 +1711,7 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
                           e.stopPropagation();
                           initSentencePuzzle(sentence);
                         }}
-                        className="p-1 rounded-lg text-slate-400 hover:text-indigo-700 hover:bg-indigo-50 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E]"
+                        className="min-w-[32px] min-h-[32px] sm:min-w-[28px] sm:min-h-[28px] inline-flex items-center justify-center p-1.5 rounded-lg text-slate-400 hover:text-indigo-700 hover:bg-indigo-50 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E]"
                         title="বাক্য সাজানোর পাজল খেলো"
                       >
                         <Puzzle className="w-3.5 h-3.5" />
@@ -2047,9 +2047,9 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
       aria-labelledby="slideshow-title"
       className={`bg-white border border-slate-200 shadow-xl transition-all flex flex-col relative select-none ${
         isFullscreen 
-          ? "fixed inset-0 z-50 rounded-none h-screen w-screen overflow-hidden bg-slate-900" 
+          ? "fixed inset-0 z-50 rounded-none h-[100dvh] w-full overflow-hidden bg-slate-900" 
           : isZenMode
-          ? "fixed inset-0 z-50 rounded-none h-screen w-screen overflow-hidden bg-slate-950 text-slate-100"
+          ? "fixed inset-0 z-50 rounded-none h-[100dvh] w-full overflow-hidden bg-slate-950 text-slate-100"
           : "w-full min-w-0 min-h-[520px] sm:min-h-[680px] rounded-2xl sm:rounded-3xl overflow-x-clip sm:overflow-hidden"
       }`}
     >
@@ -2110,7 +2110,7 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
         isFullscreen ? "py-1" : "py-1.5"
       }`}>
         {/* Left: Lesson & Grade Branding */}
-        <div className="w-full sm:w-auto flex items-center gap-2 min-w-0 max-w-full flex-wrap sm:flex-nowrap">
+        <div className="w-full lg:w-auto flex-1 lg:flex-initial flex items-center gap-2 min-w-0 max-w-full flex-wrap sm:flex-nowrap">
           <Button
             variant="tonal"
             size="sm"
@@ -2124,14 +2124,14 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
           >
             📚 পাঠ পরিবর্তন
           </Button>
-          <div className="flex-1 sm:flex-none min-w-0 flex items-center gap-1.5 flex-wrap">
+          <div className="flex-1 min-w-0 flex items-center gap-1.5 flex-wrap">
             <span className="text-[10px] sm:text-[11px] font-medium text-[#475569] truncate max-w-full sm:max-w-[140px]">
               {activeHeaderMeta.unit}
             </span>
             <span className="text-[10px] sm:text-[11px] px-2 py-0.5 rounded-full font-semibold bg-[#EEF8F3] text-[#00563F] border border-[#CBEADB] shrink-0">
               {activeHeaderMeta.grade}
             </span>
-            <h2 id="slideshow-title" className="font-bold text-xs sm:text-sm text-[#0F172A] truncate max-w-full sm:max-w-[240px] md:max-w-none">
+            <h2 id="slideshow-title" className="font-bold text-xs sm:text-sm text-[#0F172A] truncate min-w-0 max-w-full sm:max-w-[260px] md:max-w-[320px] xl:max-w-[440px]">
               {activeHeaderMeta.lesson}
             </h2>
           </div>
@@ -2476,7 +2476,7 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
               type="button"
               onClick={() => { setTimerSeconds(60); setIsTimerRunning(false); }}
               aria-label="টাইমার ১ মিনিট নির্ধারণ করুন"
-              className="px-2.5 py-1 min-h-[30px] rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold transition-colors touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500"
+              className="px-2.5 py-1 min-h-[36px] sm:min-h-[30px] rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold transition-colors touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500"
             >
               ১মি
             </button>
@@ -2484,7 +2484,7 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
               type="button"
               onClick={() => { setTimerSeconds(180); setIsTimerRunning(false); }}
               aria-label="টাইমার ৩ মিনিট নির্ধারণ করুন"
-              className="px-2.5 py-1 min-h-[30px] rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold transition-colors touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500"
+              className="px-2.5 py-1 min-h-[36px] sm:min-h-[30px] rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold transition-colors touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500"
             >
               ৩মি
             </button>
@@ -2492,7 +2492,7 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
               type="button"
               onClick={() => { setTimerSeconds(300); setIsTimerRunning(false); }}
               aria-label="টাইমার ৫ মিনিট নির্ধারণ করুন"
-              className="px-2.5 py-1 min-h-[30px] rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold transition-colors touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500"
+              className="px-2.5 py-1 min-h-[36px] sm:min-h-[30px] rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold transition-colors touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500"
             >
               ৫মি
             </button>
@@ -2835,7 +2835,7 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
                   setQuizAnswer(null);
                   playChime("click");
                 }}
-                className="p-0.5 flex items-center justify-center min-w-[28px] min-h-[32px] sm:min-w-[28px] sm:min-h-[28px] shrink-0 touch-manipulation group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E] rounded-full"
+                className="p-0.5 flex items-center justify-center min-w-[32px] min-h-[32px] sm:min-w-[28px] sm:min-h-[28px] shrink-0 touch-manipulation group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E] rounded-full"
                 title={`স্লাইড ${toBnDigits(idx + 1)}`}
                 aria-label={`স্লাইড ${toBnDigits(idx + 1)} এ যান`}
                 aria-current={currentSlideIndex === idx ? "step" : undefined}

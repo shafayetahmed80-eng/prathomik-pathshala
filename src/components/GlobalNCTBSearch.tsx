@@ -104,7 +104,7 @@ export default function GlobalNCTBSearch({ mode = "teacher", onOpenBook }: Globa
   return (
     <article 
       aria-labelledby="global-search-heading"
-      className="bg-white rounded-3xl p-4 sm:p-8 lg:p-10 border border-slate-200 shadow-xl space-y-6 sm:space-y-8 w-full"
+      className="bg-white rounded-2xl sm:rounded-3xl p-3 sm:p-8 lg:p-10 border border-slate-200 shadow-xl space-y-5 sm:space-y-8 w-full"
     >
       {/* 🌟 Top Header */}
       <header className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-slate-200 gap-4">
@@ -143,14 +143,14 @@ export default function GlobalNCTBSearch({ mode = "teacher", onOpenBook }: Globa
         className="relative w-full max-w-3xl mx-auto"
       >
         <div className="relative flex items-center">
-          <Search className="w-5 h-5 text-slate-400 absolute left-4 pointer-events-none" aria-hidden="true" />
+          <Search className="w-4 h-4 sm:w-5 sm:h-5 text-slate-400 absolute left-3 sm:left-4 pointer-events-none" aria-hidden="true" />
           <input
             id="nctb-search-input"
             type="search"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            placeholder="যেকোনো বিষয় লিখুন (যেমন: লসাগু, পাখির নাম, Grasshopper)..."
-            className="w-full pl-12 pr-12 py-3.5 sm:py-4 rounded-2xl border-2 border-[#D5DCE4] bg-[#F8FAFC] hover:bg-white focus:bg-white text-slate-900 text-sm sm:text-base font-medium placeholder:text-slate-400 focus:outline-none focus:border-[#006A4E] focus:ring-4 focus:ring-[#006A4E]/10 transition-all"
+            placeholder="বিষয় খুঁজুন (লসাগু, পাখি, Grasshopper)..."
+            className="w-full pl-9 sm:pl-12 pr-10 sm:pr-12 py-3 sm:py-4 rounded-2xl border-2 border-[#D5DCE4] bg-[#F8FAFC] hover:bg-white focus:bg-white text-slate-900 text-base font-medium placeholder:text-slate-400 placeholder:text-xs sm:placeholder:text-sm focus:outline-none focus:border-[#006A4E] focus:ring-4 focus:ring-[#006A4E]/10 transition-all"
             aria-label="এনসিটিবি পাঠ্যক্রম অনুসন্ধান ইনপুট"
           />
           {searchTerm && (
@@ -178,7 +178,7 @@ export default function GlobalNCTBSearch({ mode = "teacher", onOpenBook }: Globa
             key={tag}
             type="button"
             onClick={() => handleTagClick(tag)}
-            className="px-3 py-1.5 rounded-full bg-[#F8FAFC] border border-[#D5DCE4] hover:bg-[#EEF8F3] hover:text-[#00563F] hover:border-[#CBE5D8] text-slate-700 font-medium shrink-0 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E]"
+            className="px-3 py-1.5 min-h-[32px] rounded-full bg-[#F8FAFC] border border-[#D5DCE4] hover:bg-[#EEF8F3] hover:text-[#00563F] hover:border-[#CBE5D8] text-slate-700 font-medium shrink-0 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E]"
           >
             {tag}
           </button>
@@ -219,14 +219,14 @@ export default function GlobalNCTBSearch({ mode = "teacher", onOpenBook }: Globa
             {filteredResults.map((item) => (
               <article
                 key={item.id}
-                className="group p-5 rounded-2xl border border-slate-200 hover:border-[#006A4E]/50 bg-[#F8FAFC]/60 hover:bg-[#EEF8F3]/30 transition-all flex flex-col justify-between"
+                className="group p-4 sm:p-5 rounded-2xl border border-slate-200 hover:border-[#006A4E]/50 bg-[#F8FAFC]/60 hover:bg-[#EEF8F3]/30 transition-all flex flex-col justify-between"
               >
                 <div className="space-y-3">
-                  <header className="flex items-center justify-between">
-                    <span className="text-2xl sm:text-3xl p-2 bg-white rounded-xl shadow-xs border border-slate-100" aria-hidden="true">
+                  <header className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-2xl sm:text-3xl p-2 bg-white rounded-xl shadow-xs border border-slate-100 shrink-0" aria-hidden="true">
                       {item.icon}
                     </span>
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex flex-wrap items-center gap-1.5">
                       <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-200/80 text-slate-800">
                         {item.gradeName}
                       </span>

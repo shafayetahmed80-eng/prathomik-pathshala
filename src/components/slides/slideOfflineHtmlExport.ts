@@ -25,7 +25,7 @@ export function downloadOfflineSlideDeckHtml(activeDeck: SlideDeck): void {
   </style>
 </head>
 <body class="bg-gradient-to-b from-purple-50 via-white to-sky-50 text-slate-900 min-h-screen flex flex-col font-sans antialiased">
-  <div id="deck-container" class="flex-1 flex flex-col h-screen overflow-hidden">
+  <div id="deck-container" class="flex-1 flex flex-col h-[100dvh] overflow-hidden">
     <!-- Tier 1: Clean Top Command Header -->
     <header class="px-4 sm:px-6 py-3 bg-white/95 border-b border-purple-100 flex flex-col sm:flex-row sm:items-center justify-between no-print shrink-0 shadow-xs gap-2">
       <div class="flex items-start sm:items-center gap-3 min-w-0">

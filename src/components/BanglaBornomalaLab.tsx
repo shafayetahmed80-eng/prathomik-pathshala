@@ -1397,7 +1397,7 @@ export default function BanglaBornomalaLab() {
         </div>
 
         {/* Global Toolbar: Stars, Game Switcher, Worksheet, Certificate */}
-        <div className="flex flex-wrap xl:flex-nowrap items-center gap-1.5 sm:gap-2 self-start lg:self-auto shrink-0">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 self-start lg:self-auto shrink-0">
           {/* Star Counter */}
           <div className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-[#FFFBEB] border border-[#FFB020]/50 text-[#3A2300] text-xs font-semibold whitespace-nowrap shrink-0">
             <Star className="w-4 h-4 text-[#FFB020] fill-[#FFB020]" aria-hidden="true" />
@@ -1687,7 +1687,7 @@ export default function BanglaBornomalaLab() {
 
                 {/* Matra Filter Sub-bar (Only for Vowels and Consonants) */}
                 {(activeTab === "vowels" || activeTab === "consonants") && (
-                  <div className="flex items-center gap-1.5 px-1 overflow-x-auto no-scrollbar">
+                  <div className="flex flex-wrap items-center gap-1.5 px-1">
                     <span className="text-xs font-bold text-slate-500 shrink-0">মাত্রাভেদ:</span>
                     {(
                       [
@@ -1705,7 +1705,7 @@ export default function BanglaBornomalaLab() {
                           applyBanglaMatraFilter(mf.id);
                         }}
                         aria-pressed={selectedMatraFilter === mf.id}
-                        className={`px-3 py-1 rounded-full text-xs font-semibold transition-all shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E] ${
+                        className={`px-3 py-1.5 min-h-[34px] rounded-full text-xs font-semibold transition-all shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E] ${
                           selectedMatraFilter === mf.id
                             ? "bg-[#006A4E] text-white"
                             : "bg-[#F8FAFC] text-slate-700 hover:bg-[#EEF8F3] hover:text-[#00563F] border border-[#D5DCE4]"
@@ -1796,74 +1796,77 @@ export default function BanglaBornomalaLab() {
           )}
 
           {/* 🔤 Interactive Letter Selection Scroll Grid */}
-          <div 
-            role="region" 
-            aria-label={isEnglish ? "English letter list" : "বর্ণ তালিকা"}
-            className="flex items-center gap-2.5 overflow-x-auto pb-3 pt-1 no-scrollbar"
-          >
-            {displayedList.length === 0 ? (
-              <div className="w-full p-4 rounded-2xl border border-amber-200 bg-amber-50/70 flex flex-wrap items-center justify-between gap-3">
-                <span className="text-xs sm:text-sm font-bold text-amber-900">
-                  {isEnglish
-                    ? "এই ফিল্টারে কোনো বর্ণ নেই। সব বর্ণ দেখতে রিসেট করুন।"
-                    : "এই ফিল্টারে কোনো বর্ণ পাওয়া যায়নি।"}
-                </span>
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  onClick={() => {
-                    playPopSound();
-                    setEnglishAnatomyFilter("all");
-                    setSelectedMatraFilter("all");
-                    setNumberRangeFilter("all");
-                    syncNextListState({
-                      languageMode,
-                      activeTab,
-                      englishTab,
-                      selectedMatraFilter: "all",
-                      englishAnatomyFilter: "all",
-                      numberRangeFilter: "all",
-                    });
-                  }}
-                >
-                  সব বর্ণ দেখাও
-                </Button>
-              </div>
-            ) : (
-              displayedList.map((item) => {
-                const isSelected = selectedItem.id === item.id;
-                const displayGlyph = isEnglish && "upperChar" in item
-                  ? (item.type === "number" ? item.char : englishCase === "lower" ? item.lowerChar : englishCase === "pair" ? item.displayPair : item.upperChar)
-                  : item.char;
-
-                return (
-                  <button
-                    key={item.id}
-                    ref={(el) => {
-                      itemButtonRefs.current[item.id] = el;
-                    }}
-                    type="button"
+          <div className="scroll-fade-container rounded-2xl">
+            <div 
+              role="region" 
+              aria-label={isEnglish ? "English letter list" : "বর্ণ তালিকা"}
+              className="flex items-center gap-2.5 overflow-x-auto pb-3 pt-1 pr-8 w-full no-scrollbar"
+            >
+              {displayedList.length === 0 ? (
+                <div className="w-full p-4 rounded-2xl border border-amber-200 bg-amber-50/70 flex flex-wrap items-center justify-between gap-3">
+                  <span className="text-xs sm:text-sm font-bold text-amber-900">
+                    {isEnglish
+                      ? "এই ফিল্টারে কোনো বর্ণ নেই। সব বর্ণ দেখতে রিসেট করুন।"
+                      : "এই ফিল্টারে কোনো বর্ণ পাওয়া যায়নি।"}
+                  </span>
+                  <Button
+                    variant="secondary"
+                    size="sm"
                     onClick={() => {
                       playPopSound();
-                      selectAndSpeakItem(item);
+                      setEnglishAnatomyFilter("all");
+                      setSelectedMatraFilter("all");
+                      setNumberRangeFilter("all");
+                      syncNextListState({
+                        languageMode,
+                        activeTab,
+                        englishTab,
+                        selectedMatraFilter: "all",
+                        englishAnatomyFilter: "all",
+                        numberRangeFilter: "all",
+                      });
                     }}
-                    aria-pressed={isSelected}
-                    className={`min-w-[64px] sm:min-w-[74px] h-18 sm:h-20 rounded-[14px] border-2 flex flex-col items-center justify-center gap-0.5 shrink-0 transition-all cursor-pointer touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E] ${
-                      isSelected
-                        ? "border-[#006A4E] bg-[#EEF8F3] text-[#00563F] shadow-sm"
-                        : "border-[#D5DCE4] bg-white hover:border-[#006A4E]/50 hover:bg-[#F8FAFC] text-slate-800"
-                    }`}
                   >
-                    <span className={`font-bold ${isEnglish && englishCase === "pair" ? "text-xl sm:text-2xl" : "text-2xl sm:text-3xl"}`}>
-                      {displayGlyph}
-                    </span>
-                    <span className="text-[11px] sm:text-xs font-medium text-slate-600 px-1 truncate max-w-[66px] text-center">
-                      {item.word}
-                    </span>
-                  </button>
-                );
-              })
-            )}
+                    সব বর্ণ দেখাও
+                  </Button>
+                </div>
+              ) : (
+                displayedList.map((item) => {
+                  const isSelected = selectedItem.id === item.id;
+                  const displayGlyph = isEnglish && "upperChar" in item
+                    ? (item.type === "number" ? item.char : englishCase === "lower" ? item.lowerChar : englishCase === "pair" ? item.displayPair : item.upperChar)
+                    : item.char;
+
+                  return (
+                    <button
+                      key={item.id}
+                      ref={(el) => {
+                        itemButtonRefs.current[item.id] = el;
+                      }}
+                      type="button"
+                      onClick={() => {
+                        playPopSound();
+                        selectAndSpeakItem(item);
+                      }}
+                      aria-pressed={isSelected}
+                      className={`min-w-[64px] sm:min-w-[74px] h-18 sm:h-20 rounded-[14px] border-2 flex flex-col items-center justify-center gap-0.5 shrink-0 transition-all cursor-pointer touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E] ${
+                        isSelected
+                          ? "border-[#006A4E] bg-[#EEF8F3] text-[#00563F] shadow-sm"
+                          : "border-[#D5DCE4] bg-white hover:border-[#006A4E]/50 hover:bg-[#F8FAFC] text-slate-800"
+                      }`}
+                    >
+                      <span className={`font-bold ${isEnglish && englishCase === "pair" ? "text-xl sm:text-2xl" : "text-2xl sm:text-3xl"}`}>
+                        {displayGlyph}
+                      </span>
+                      <span className="text-[11px] sm:text-xs font-medium text-slate-600 px-1 truncate max-w-[66px] text-center">
+                        {item.word}
+                      </span>
+                    </button>
+                  );
+                })
+              )}
+            </div>
+            <div className="scroll-fade-edge-r" aria-hidden="true" />
           </div>
 
           {/* 🎨 Dual Section: Left Info Card + Right Tracing Canvas */}
@@ -2154,7 +2157,7 @@ export default function BanglaBornomalaLab() {
             {/* Right Canvas Tracing Board */}
             <section 
               aria-label="হাত ঘুরিয়ে লেখার ক্যানভাস বোর্ড"
-              className="lg:col-span-7 space-y-3"
+              className="lg:col-span-7 space-y-3 scroll-mt-20"
             >
               {/* Drawing Tools Palette (Soft-Solid 2.0) */}
               <div className="flex flex-wrap items-center justify-between gap-2.5 p-3 bg-[#F8FAFC] rounded-2xl border border-slate-200">

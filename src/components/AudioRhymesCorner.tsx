@@ -1254,33 +1254,36 @@ export default function AudioRhymesCorner() {
 
       {/* 🎶 Filtered Rhymes / Stories Carousel Bar */}
       {filteredItems.length > 0 ? (
-        <nav ref={carouselNavRef} aria-label="ছড়া ও গল্প তালিকা" className="flex items-center gap-2.5 overflow-x-auto pb-2 no-scrollbar relative">
-          {filteredItems.map((item) => {
-            const isSelected = selectedItem.id === item.id;
-            return (
-              <button
-                key={item.id}
-                ref={(el) => {
-                  carouselItemRefs.current[item.id] = el;
-                }}
-                type="button"
-                onClick={() => handleSelectItem(item)}
-                aria-pressed={isSelected}
-                className={`flex items-center gap-2 px-4 py-2.5 rounded-[14px] border-2 text-xs sm:text-sm font-semibold shrink-0 transition-all cursor-pointer touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E] ${
-                  isSelected
-                    ? "border-[#006A4E] bg-[#EEF8F3] text-[#00563F] shadow-xs"
-                    : "border-[#D5DCE4] bg-white hover:border-[#006A4E]/50 hover:bg-[#F8FAFC] text-slate-800"
-                }`}
-              >
-                <span aria-hidden="true" className="text-lg">{item.icon}</span>
-                <div className="text-left">
-                  <span className="block leading-tight">{item.title}</span>
-                  <span className="text-[10px] text-slate-500 font-normal">{item.gradeName}</span>
-                </div>
-              </button>
-            );
-          })}
-        </nav>
+        <div className="scroll-fade-container rounded-2xl">
+          <nav ref={carouselNavRef} aria-label="ছড়া ও গল্প তালিকা" className="flex items-center gap-2.5 overflow-x-auto pb-2 pr-8 w-full no-scrollbar relative">
+            {filteredItems.map((item) => {
+              const isSelected = selectedItem.id === item.id;
+              return (
+                <button
+                  key={item.id}
+                  ref={(el) => {
+                    carouselItemRefs.current[item.id] = el;
+                  }}
+                  type="button"
+                  onClick={() => handleSelectItem(item)}
+                  aria-pressed={isSelected}
+                  className={`flex items-center gap-2 px-4 py-2.5 rounded-[14px] border-2 text-xs sm:text-sm font-semibold shrink-0 transition-all cursor-pointer touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E] ${
+                    isSelected
+                      ? "border-[#006A4E] bg-[#EEF8F3] text-[#00563F] shadow-xs"
+                      : "border-[#D5DCE4] bg-white hover:border-[#006A4E]/50 hover:bg-[#F8FAFC] text-slate-800"
+                  }`}
+                >
+                  <span aria-hidden="true" className="text-lg">{item.icon}</span>
+                  <div className="text-left">
+                    <span className="block leading-tight">{item.title}</span>
+                    <span className="text-[10px] text-slate-500 font-normal">{item.gradeName}</span>
+                  </div>
+                </button>
+              );
+            })}
+          </nav>
+          <div className="scroll-fade-edge-r" aria-hidden="true" />
+        </div>
       ) : (
         <div className="p-6 text-center bg-slate-50 rounded-2xl border border-dashed border-slate-200 space-y-2.5">
           <p className="text-xs sm:text-sm text-slate-500 font-medium">
@@ -1320,7 +1323,7 @@ export default function AudioRhymesCorner() {
                   stopAudio();
                   updatePersona(e.target.value);
                 }}
-                className="w-full bg-white text-slate-800 text-xs sm:text-sm font-semibold pl-2.5 pr-3 py-2 rounded-xl border border-[#D5DCE4] hover:border-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#006A4E] cursor-pointer min-h-[38px] truncate"
+                className="w-full bg-white text-slate-800 text-base sm:text-sm font-semibold pl-2.5 pr-3 py-2 rounded-xl border border-[#D5DCE4] hover:border-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#006A4E] cursor-pointer min-h-[38px] truncate"
               >
                 {VOICE_PERSONAS.map((p) => (
                   <option key={p.id} value={p.id}>

@@ -405,29 +405,34 @@ export default function StudentCertificateStudio() {
   const printAreaRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Auto-fit calculation for any screen width
+  // Auto-fit calculation for any screen width (accounts for computed padding and restores 100% on wide screens)
+  const computeFitPercent = useCallback(() => {
+    const container = containerRef.current;
+    if (!container) return 100;
+    const style = window.getComputedStyle(container);
+    const padX = (parseFloat(style.paddingLeft) || 0) + (parseFloat(style.paddingRight) || 0);
+    const availableWidth = Math.max(180, container.clientWidth - padX - 4);
+    const targetWidthPx = printAreaRef.current?.offsetWidth || 1077; // ~285mm at 96dpi
+    if (availableWidth >= targetWidthPx) return 100;
+    return Math.max(20, Math.min(100, Math.floor((availableWidth / targetWidthPx) * 100)));
+  }, []);
+
   const handleAutoFit = useCallback((showToast: boolean | React.SyntheticEvent = true) => {
     if (!containerRef.current) return;
-    const availableWidth = containerRef.current.clientWidth - 20;
-    const targetWidthPx = 1077; // ~285mm at 96dpi
-    const fitPercent = Math.max(25, Math.min(100, Math.floor((availableWidth / targetWidthPx) * 100)));
+    const fitPercent = computeFitPercent();
     setZoomScale(fitPercent);
     const shouldToast = typeof showToast === "boolean" ? showToast : true;
     if (shouldToast) {
       setToastMessage(`স্ক্রিন অনুযায়ী জুম ${fitPercent}% অ্যাডজাস্ট করা হয়েছে`);
       setTimeout(() => setToastMessage(null), 2500);
     }
-  }, []);
+  }, [computeFitPercent]);
 
   // Run auto-fit on mount and whenever the viewport/container resizes
   useEffect(() => {
     const runFit = () => {
       if (containerRef.current) {
-        const availableWidth = containerRef.current.clientWidth - 20;
-        if (availableWidth < 1077) {
-          const fitPercent = Math.max(25, Math.min(100, Math.floor((availableWidth / 1077) * 100)));
-          setZoomScale(fitPercent);
-        }
+        setZoomScale(computeFitPercent());
       }
     };
 
@@ -444,7 +449,7 @@ export default function StudentCertificateStudio() {
       window.removeEventListener("resize", runFit);
       observer?.disconnect();
     };
-  }, []);
+  }, [computeFitPercent]);
 
   // Close sample preview modal on Escape key
   useEffect(() => {
@@ -630,9 +635,9 @@ export default function StudentCertificateStudio() {
 
         {/* 🎨 5 TEMPLATE SWITCHER TABS */}
         <div className="space-y-2">
-          <label className="text-xs font-bold text-slate-700 flex items-center justify-between">
+          <label className="text-xs font-bold text-slate-700 flex flex-wrap items-center justify-between gap-1.5">
             <span>ডিজাইন টেমপ্লেট নির্বাচন করুন (জিপ নমুনার ৫টি ফ্রেম):</span>
-            <span className="text-[11px] text-slate-400">
+            <span className="text-[11px] text-slate-500 font-semibold">
               নির্বাচিত: {TEMPLATE_CONFIGS.find((t) => t.id === template)?.name}
             </span>
           </label>
@@ -672,7 +677,7 @@ export default function StudentCertificateStudio() {
           <div
             role="tablist"
             aria-label="তথ্য এন্ট্রি ফরম"
-            className="grid grid-cols-2 sm:flex sm:items-center gap-1.5 sm:gap-1 pb-1 border-b border-slate-200"
+            className="grid grid-cols-2 lg:flex lg:flex-wrap lg:items-center gap-1.5 lg:gap-1 pb-1 border-b border-slate-200"
           >
             <button
               id="tab-school"
@@ -681,15 +686,15 @@ export default function StudentCertificateStudio() {
               aria-controls="panel-school"
               type="button"
               onClick={() => setActiveFormTab("school")}
-              className={`flex items-center gap-1.5 px-3.5 py-2 rounded-t-xl text-xs font-bold transition-all border-b-2 shrink-0 ${
+              className={`flex items-center justify-center lg:justify-start gap-1.5 px-3 py-2 min-h-[36px] rounded-t-xl text-xs font-bold transition-all border-b-2 shrink-0 ${
                 activeFormTab === "school"
                   ? "border-emerald-600 text-emerald-700 bg-emerald-50/50"
                   : "border-transparent text-slate-600 hover:text-slate-900"
               }`}
             >
               <Building2 className="w-3.5 h-3.5 shrink-0" />
-              <span className="sm:hidden">১. বিদ্যালয়</span>
-              <span className="hidden sm:inline">১. বিদ্যালয়ের তথ্য (অটো-সেভ)</span>
+              <span className="lg:hidden">১. বিদ্যালয়ের তথ্য</span>
+              <span className="hidden lg:inline">১. বিদ্যালয়ের তথ্য (অটো-সেভ)</span>
             </button>
 
             <button
@@ -699,15 +704,15 @@ export default function StudentCertificateStudio() {
               aria-controls="panel-student"
               type="button"
               onClick={() => setActiveFormTab("student")}
-              className={`flex items-center gap-1.5 px-3.5 py-2 rounded-t-xl text-xs font-bold transition-all border-b-2 shrink-0 ${
+              className={`flex items-center justify-center lg:justify-start gap-1.5 px-3 py-2 min-h-[36px] rounded-t-xl text-xs font-bold transition-all border-b-2 shrink-0 ${
                 activeFormTab === "student"
                   ? "border-emerald-600 text-emerald-700 bg-emerald-50/50"
                   : "border-transparent text-slate-600 hover:text-slate-900"
               }`}
             >
               <GraduationCap className="w-3.5 h-3.5 shrink-0" />
-              <span className="sm:hidden">২. শিক্ষার্থী</span>
-              <span className="hidden sm:inline">২. শিক্ষার্থীর তথ্য ও ফলাফল</span>
+              <span className="lg:hidden">২. শিক্ষার্থী ও ফল</span>
+              <span className="hidden lg:inline">২. শিক্ষার্থীর তথ্য ও ফলাফল</span>
             </button>
 
             <button
@@ -717,15 +722,15 @@ export default function StudentCertificateStudio() {
               aria-controls="panel-signatures"
               type="button"
               onClick={() => setActiveFormTab("signatures")}
-              className={`flex items-center gap-1.5 px-3.5 py-2 rounded-t-xl text-xs font-bold transition-all border-b-2 shrink-0 ${
+              className={`flex items-center justify-center lg:justify-start gap-1.5 px-3 py-2 min-h-[36px] rounded-t-xl text-xs font-bold transition-all border-b-2 shrink-0 ${
                 activeFormTab === "signatures"
                   ? "border-emerald-600 text-emerald-700 bg-emerald-50/50"
                   : "border-transparent text-slate-600 hover:text-slate-900"
               }`}
             >
               <PenTool className="w-3.5 h-3.5 shrink-0" />
-              <span className="sm:hidden">৩. স্বাক্ষর ও সিল</span>
-              <span className="hidden sm:inline">৩. স্মারক, স্বাক্ষর ও সিলমোহর</span>
+              <span className="lg:hidden">৩. স্বাক্ষর ও সিল</span>
+              <span className="hidden lg:inline">৩. স্মারক, স্বাক্ষর ও সিলমোহর</span>
             </button>
 
             <button
@@ -735,15 +740,15 @@ export default function StudentCertificateStudio() {
               aria-controls="panel-gallery"
               type="button"
               onClick={() => setActiveFormTab("gallery")}
-              className={`flex items-center gap-1.5 px-3.5 py-2 rounded-t-xl text-xs font-bold transition-all border-b-2 shrink-0 ${
+              className={`flex items-center justify-center lg:justify-start gap-1.5 px-3 py-2 min-h-[36px] rounded-t-xl text-xs font-bold transition-all border-b-2 shrink-0 ${
                 activeFormTab === "gallery"
                   ? "border-amber-600 text-amber-700 bg-amber-50/50"
                   : "border-transparent text-slate-600 hover:text-slate-900"
               }`}
             >
               <FolderArchive className="w-3.5 h-3.5 shrink-0" />
-              <span className="sm:hidden">৪. নমুনা গ্যালারি</span>
-              <span className="hidden sm:inline">৪. নমুনা জিপ ও ডাউনলোড গ্যালারি</span>
+              <span className="lg:hidden">৪. নমুনা গ্যালারি</span>
+              <span className="hidden lg:inline">৪. নমুনা জিপ ও ডাউনলোড গ্যালারি</span>
             </button>
           </div>
 
@@ -1343,7 +1348,7 @@ export default function StudentCertificateStudio() {
             ariaLabel="জুম আউট"
             variant="ghost"
             size="sm"
-            onClick={() => setZoomScale((prev) => Math.max(30, prev - 10))}
+            onClick={() => setZoomScale((prev) => Math.max(20, prev - 10))}
           />
           <span className="text-xs font-bold text-slate-700 w-12 text-center whitespace-nowrap" aria-live="polite">
             {toBnDigits(zoomScale)}%
@@ -1373,21 +1378,21 @@ export default function StudentCertificateStudio() {
           ======================================================== */}
       <div
         ref={containerRef}
-        className="w-full overflow-x-auto pb-8 flex flex-col items-center bg-slate-200/60 p-2 sm:p-6 rounded-3xl border border-slate-300/80 shadow-inner"
+        className="w-full overflow-x-auto bg-slate-200/60 p-2 sm:p-5 rounded-3xl border border-slate-300/80 shadow-inner"
       >
         <div
           style={{
-            width: `${285 * (zoomScale / 100)}mm`,
-            height: `${200 * (zoomScale / 100)}mm`,
+            width: `${Math.ceil(1077 * (zoomScale / 100))}px`,
+            height: `${Math.ceil(756 * (zoomScale / 100))}px`,
           }}
-          className="relative overflow-hidden transition-[width,height] duration-200 shrink-0"
+          className="mx-auto relative overflow-hidden transition-[width,height] duration-200"
         >
           <div
             style={{
               transform: `scale(${zoomScale / 100})`,
               transformOrigin: "top left",
-              width: "285mm",
-              height: "200mm"
+              width: "1077px",
+              height: "756px",
             }}
             className="absolute top-0 left-0"
           >
@@ -1395,7 +1400,7 @@ export default function StudentCertificateStudio() {
             <article
               ref={printAreaRef}
               aria-label="প্রত্যয়নপত্র প্রিন্ট প্রিভিউ"
-              className={`certificate-print-area relative w-[285mm] h-[200mm] p-6 sm:p-8 bg-white shadow-2xl rounded-sm transition-all duration-300 font-['Hind_Siliguri',sans-serif] selection:bg-amber-200 overflow-hidden flex flex-col justify-between border-[12px] box-border ${
+              className={`certificate-print-area relative w-[1077px] h-[756px] p-8 bg-white shadow-2xl rounded-sm transition-all duration-300 font-['Hind_Siliguri',sans-serif] selection:bg-amber-200 overflow-hidden flex flex-col justify-between border-[12px] box-border ${
               template === "classic-black"
                 ? "border-slate-950 text-slate-950"
                 : template === "official-sonod"
@@ -1857,9 +1862,9 @@ export default function StudentCertificateStudio() {
 
       {/* 🔔 FLOATING TOAST NOTIFICATION */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-bold shadow-2xl border border-slate-700 animate-in fade-in slide-in-from-bottom-3 duration-200">
+        <div className="fixed bottom-6 left-4 right-4 sm:left-auto sm:right-6 z-50 max-w-[calc(100vw-2rem)] sm:max-w-md flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-bold shadow-2xl border border-slate-700 animate-in fade-in slide-in-from-bottom-3 duration-200">
           <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-          <span>{toastMessage}</span>
+          <span className="min-w-0 break-words">{toastMessage}</span>
         </div>
       )}
     </div>

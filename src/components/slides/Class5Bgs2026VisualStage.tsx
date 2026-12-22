@@ -203,7 +203,7 @@ export default function Class5Bgs2026VisualStage({
       const active = CH3_ETHNIC_GROUPS[idx % CH3_ETHNIC_GROUPS.length];
       return (
         <div className="flex-1 flex flex-col justify-between gap-2.5">
-          <div className="grid grid-cols-5 gap-1">
+          <div className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-5 gap-1.5">
             {CH3_ETHNIC_GROUPS.map((g, i) => (
               <button
                 key={g.name}
@@ -252,7 +252,7 @@ export default function Class5Bgs2026VisualStage({
       const active = CH5_1971_TIMELINE[idx % CH5_1971_TIMELINE.length];
       return (
         <div className="flex-1 flex flex-col justify-between gap-2">
-          <div className="grid grid-cols-5 gap-1">
+          <div className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-5 gap-1.5">
             {CH5_1971_TIMELINE.map((t, i) => (
               <button
                 key={t.date}

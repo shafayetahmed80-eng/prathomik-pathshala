@@ -482,9 +482,9 @@ export default function BornomalaBalloonPopGame({
   };
 
   return (
-    <div className="relative w-full h-[620px] bg-gradient-to-b from-sky-100 via-indigo-50/60 to-purple-100 rounded-3xl border-2 border-indigo-200 overflow-hidden select-none shadow-xl flex flex-col">
+    <div className="relative w-full h-[min(620px,74dvh)] min-h-[400px] bg-gradient-to-b from-sky-100 via-indigo-50/60 to-purple-100 rounded-3xl border-2 border-indigo-200 overflow-hidden select-none shadow-xl flex flex-col">
       {/* Top Header Bar: Score, Target Prompt & Controls */}
-      <div className="relative z-20 bg-white/85 backdrop-blur-md border-b border-indigo-100 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 shadow-sm">
+      <div className="relative z-20 bg-white/85 backdrop-blur-md border-b border-indigo-100 px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 shadow-sm">
         {/* Left: Target Audio & Letter Display */}
         <div className="flex items-center gap-3">
           <button
@@ -555,9 +555,9 @@ export default function BornomalaBalloonPopGame({
       </div>
 
       {/* Sub-bar: Category Tabs & Speed Selector */}
-      <div className="relative z-10 bg-white/60 backdrop-blur-sm border-b border-indigo-100 px-4 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div className="relative z-10 bg-white/60 backdrop-blur-sm border-b border-indigo-100 px-3 sm:px-4 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs">
         {/* Categories */}
-        <div className="flex items-center gap-1 overflow-x-auto scrollbar-none">
+        <div className="flex items-center gap-1 overflow-x-auto no-scrollbar max-w-full">
           {[
             { id: "all", label: isEng ? "All Letters" : "সকল বর্ণ" },
             { id: "vowels", label: isEng ? "Vowels (স্বরবর্ণ)" : "স্বরবর্ণ (১১)" },
@@ -572,7 +572,7 @@ export default function BornomalaBalloonPopGame({
                 setCategory(nextCat);
                 restartGameWith(nextCat, numberRange, speedMode);
               }}
-              className={`px-2.5 py-1 rounded-xl font-bold transition-all ${
+              className={`px-2.5 py-1.5 min-h-[32px] rounded-xl font-bold transition-all shrink-0 whitespace-nowrap ${
                 category === cat.id
                   ? "bg-indigo-600 text-white shadow-sm"
                   : "bg-white/80 text-indigo-900 hover:bg-white"

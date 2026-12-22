@@ -1,4 +1,4 @@
-// File: C:\Projects\prathomik-pathshala\src\app\bornomala\page.tsx
+// File: /home/antigravity/shafayetahmed80-eng/prathomik-pathshala/src/app/bornomala/page.tsx
 import * as entry from '../../../../src/app/bornomala/page.js'
 import type { ResolvingMetadata, ResolvingViewport } from 'next/dist/lib/metadata/types/metadata-interface.js'
 

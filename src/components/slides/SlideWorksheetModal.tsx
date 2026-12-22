@@ -74,7 +74,7 @@ export default function SlideWorksheetModal({
       }}
       className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-2 sm:p-4 animate-fade-in overflow-y-auto"
     >
-      <div className="bg-white rounded-3xl p-4 sm:p-8 max-w-3xl w-full border border-slate-200 shadow-2xl space-y-6 my-auto max-h-[92vh] overflow-y-auto no-scrollbar print:max-h-none print:overflow-visible">
+      <div className="bg-white rounded-3xl p-3 sm:p-8 max-w-3xl w-full border border-slate-200 shadow-2xl space-y-4 sm:space-y-6 my-auto max-h-[92dvh] overflow-y-auto no-scrollbar print:max-h-none print:overflow-visible">
         {/* Modal Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200 print:hidden">
           <div className="flex items-center gap-2">
@@ -103,7 +103,7 @@ export default function SlideWorksheetModal({
         </div>
 
         {/* Printable A4 Paper Layout Preview */}
-        <div className="worksheet-print-area p-4 sm:p-8 rounded-2xl border-2 border-slate-300 bg-white space-y-5 text-slate-900 print:border-none print:p-0">
+        <div className="worksheet-print-area p-3 sm:p-8 rounded-2xl border-2 border-slate-300 bg-white space-y-5 text-slate-900 print:border-none print:p-0">
           {/* Paper Top Heading */}
           <div className="text-center border-b-2 border-slate-900 pb-3 space-y-1">
             <h2 className="text-lg sm:text-xl font-bold">
@@ -174,7 +174,7 @@ export default function SlideWorksheetModal({
                       <div key={qIdx} className="space-y-1">
                         <p className="font-bold">{q.q}</p>
                         {Array.isArray(q.options) && (
-                          <div className="grid grid-cols-2 gap-2 pl-4">
+                          <div className="grid grid-cols-1 sm:grid-cols-2 print:grid-cols-2 gap-1.5 sm:gap-2 pl-3 sm:pl-4">
                             {q.options.map((opt, oIdx) => (
                               <span key={oIdx} className="text-slate-700">
                                 ▢ {opt}
@@ -186,7 +186,7 @@ export default function SlideWorksheetModal({
                     ))}
                   </div>
                 ) : isMatchingPairArray(sec.content) ? (
-                  <div className="grid grid-cols-2 gap-3 pl-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 print:grid-cols-2 gap-3 pl-2">
                     <div className="space-y-1 font-bold">
                       <p className="underline text-slate-500">
                         {activeDeck.category === "english" ? "Column A" : "বাম অংশ"}

@@ -122,22 +122,22 @@ export default function BornomalaCertificateModal({ isOpen, onClose, stars, lang
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-900/70 backdrop-blur-sm overflow-y-auto animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-6 bg-slate-900/70 backdrop-blur-sm overflow-y-auto animate-in fade-in duration-200"
     >
       <div 
-        className="bg-white rounded-3xl max-w-3xl w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col my-auto"
+        className="bg-white rounded-2xl sm:rounded-3xl max-w-3xl w-full max-h-[92dvh] print:max-h-none shadow-2xl border border-slate-200 overflow-hidden flex flex-col my-auto"
         role="dialog"
         aria-modal="true"
         aria-labelledby="cert-title"
       >
         {/* Controls Bar (Hidden in Print) */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-slate-50 print:hidden shrink-0">
-          <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-lg font-bold">
+        <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3 px-4 sm:px-6 py-3 sm:py-4 border-b border-slate-200 bg-slate-50 print:hidden shrink-0">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-lg font-bold shrink-0">
               🎓
             </div>
-            <div>
-              <h3 id="cert-title" className="text-base sm:text-lg font-black text-slate-900">
+            <div className="min-w-0">
+              <h3 id="cert-title" className="text-sm sm:text-lg font-black text-slate-900">
                 {isEn ? "Certificate of Excellence" : "হাতেখড়ি সম্মাননা সনদপত্র"}
               </h3>
               <p className="text-xs text-slate-500">
@@ -179,7 +179,7 @@ export default function BornomalaCertificateModal({ isOpen, onClose, stars, lang
         </div>
 
         {/* Input Bar (Hidden in Print) */}
-        <div className="p-4 bg-[#FFFBEB] border-b border-amber-200 flex flex-wrap items-center gap-3 print:hidden">
+        <div className="p-3 sm:p-4 bg-[#FFFBEB] border-b border-amber-200 flex flex-wrap items-center gap-2.5 sm:gap-3 print:hidden shrink-0">
           <label htmlFor="student-name-input" className="text-xs font-bold text-[#3A2300]">
             {isEn ? "Student's Full Name:" : "শিক্ষার্থীর নাম লিখুন:"}
           </label>
@@ -189,47 +189,47 @@ export default function BornomalaCertificateModal({ isOpen, onClose, stars, lang
             value={studentName}
             onChange={(e) => handleNameChange(e.target.value)}
             placeholder={isEn ? "e.g., Aayan Ahmed" : "যেমন: আয়ান আহমেদ"}
-            className="px-3.5 py-1.5 rounded-xl border border-amber-300 text-xs sm:text-sm font-bold bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500 max-w-xs flex-1"
+            className="px-3.5 py-1.5 rounded-xl border border-amber-300 text-base sm:text-sm font-bold bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500 w-full sm:max-w-xs flex-1 min-w-[180px]"
           />
         </div>
 
         {/* Certificate Printable Body */}
-        <div className="p-4 sm:p-8 bg-slate-100 print:bg-white print:p-0">
-          <div className="certificate-print-area cert-print-area max-w-[210mm] mx-auto bg-gradient-to-br from-amber-50/80 via-white to-pink-50/80 p-8 sm:p-12 border-8 border-double border-amber-400 rounded-3xl shadow-xl text-center relative overflow-hidden print:border-8 print:shadow-none print:w-full print:rounded-2xl">
+        <div className="flex-1 overflow-y-auto p-2.5 sm:p-8 bg-slate-100 print:bg-white print:p-0 print:overflow-visible">
+          <div className="certificate-print-area cert-print-area max-w-[210mm] mx-auto bg-gradient-to-br from-amber-50/80 via-white to-pink-50/80 p-4 sm:p-12 border-4 sm:border-8 border-double border-amber-400 rounded-2xl sm:rounded-3xl shadow-xl text-center relative overflow-hidden print:border-8 print:shadow-none print:w-full print:rounded-2xl">
             {/* Watermark Emblem */}
             <div className="absolute inset-0 flex items-center justify-center opacity-5 pointer-events-none select-none text-9xl">
               {isEn ? "🏆" : "🌺"}
             </div>
 
             {/* Header Emblem */}
-            <div className="flex justify-center mb-4">
-              <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-amber-400 to-amber-600 flex items-center justify-center text-white text-3xl shadow-lg border-4 border-white">
+            <div className="flex justify-center mb-3 sm:mb-4">
+              <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-tr from-amber-400 to-amber-600 flex items-center justify-center text-white text-2xl sm:text-3xl shadow-lg border-4 border-white">
                 🏅
               </div>
             </div>
 
-            <div className="text-xs font-bold tracking-widest text-amber-700 uppercase mb-1">
+            <div className="text-[11px] sm:text-xs font-bold tracking-wider sm:tracking-widest text-amber-700 uppercase mb-1">
               {isEn ? "Prathomik Pathshala • Smart Primary Education Platform" : "প্রাথমিক পাঠশালা • স্মার্ট এডুকেশন প্ল্যাটফর্ম"}
             </div>
 
-            <h1 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-wide mb-2 font-serif">
+            <h1 className="text-xl sm:text-4xl font-black text-slate-900 tracking-wide mb-2 font-serif">
               {isEn ? "Certificate of Excellence" : "হাতেখড়ি সম্মাননা সনদপত্র"}
             </h1>
 
-            <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto mb-6">
+            <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto mb-5 sm:mb-6">
               {isEn 
                 ? "This Certificate is Proudly Awarded For Successful Learning of English Alphabet, Phonics & Handwriting to:" 
                 : "আনন্দের সাথে বাংলা বর্ণমালা ও সংখ্যা শিখন সফলভাবে সম্পন্ন করার জন্য প্রদান করা হলো:"}
             </p>
 
             {/* Recipient Name */}
-            <div className="my-6 py-2 border-b-2 border-amber-400 max-w-md mx-auto">
-              <span className="text-2xl sm:text-4xl font-black text-pink-600 font-serif">
+            <div className="my-4 sm:my-6 py-2 border-b-2 border-amber-400 max-w-md mx-auto">
+              <span className="text-xl sm:text-4xl font-black text-pink-600 font-serif break-words block">
                 {studentName || defaultFallbackName}
               </span>
             </div>
 
-            <p className="text-xs sm:text-sm text-slate-700 leading-relaxed max-w-lg mx-auto mb-8 font-medium">
+            <p className="text-xs sm:text-sm text-slate-700 leading-relaxed max-w-lg mx-auto mb-6 sm:mb-8 font-medium">
               {isEn ? (
                 <>
                   For demonstrating exceptional enthusiasm and mastering the 26 English letters (A-Z, a-z), 
@@ -245,24 +245,24 @@ export default function BornomalaCertificateModal({ isOpen, onClose, stars, lang
             </p>
 
             {/* Badges / Rating */}
-            <div className="flex items-center justify-center gap-2 mb-8">
+            <div className="flex items-center justify-center gap-1.5 sm:gap-2 mb-6 sm:mb-8">
               {[...Array(5)].map((_, i) => (
-                <span key={i} className="text-2xl text-amber-500 animate-bounce" style={{ animationDelay: `${i * 100}ms` }}>
+                <span key={i} className="text-xl sm:text-2xl text-amber-500 animate-bounce" style={{ animationDelay: `${i * 100}ms` }}>
                   ⭐
                 </span>
               ))}
             </div>
 
             {/* Signatures & Date */}
-            <div className="grid grid-cols-2 gap-8 pt-8 border-t border-dashed border-amber-300 max-w-md mx-auto text-xs text-slate-600">
-              <div>
-                <div className="font-bold text-slate-800 mb-1">{todayDate}</div>
-                <div className="h-0.5 w-24 bg-slate-400 mx-auto mb-1" />
+            <div className="grid grid-cols-2 gap-4 sm:gap-8 pt-6 sm:pt-8 border-t border-dashed border-amber-300 max-w-md mx-auto text-xs text-slate-600">
+              <div className="min-w-0">
+                <div className="font-bold text-slate-800 mb-1 break-words">{todayDate}</div>
+                <div className="h-0.5 w-full max-w-[96px] bg-slate-400 mx-auto mb-1" />
                 <span>{isEn ? "Date of Award" : "প্রদানের তারিখ"}</span>
               </div>
-              <div>
-                <div className="font-bold text-slate-800 mb-1">{isEn ? "Teacher / Principal" : "প্রাথমিক পাঠশালা"}</div>
-                <div className="h-0.5 w-24 bg-slate-400 mx-auto mb-1" />
+              <div className="min-w-0">
+                <div className="font-bold text-slate-800 mb-1 break-words">{isEn ? "Teacher / Principal" : "প্রাথমিক পাঠশালা"}</div>
+                <div className="h-0.5 w-full max-w-[96px] bg-slate-400 mx-auto mb-1" />
                 <span>{isEn ? "Signature / Evaluation" : "পরিচালক / শিক্ষক"}</span>
               </div>
             </div>

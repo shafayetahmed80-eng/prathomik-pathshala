@@ -1,4 +1,4 @@
-// File: C:\Projects\prathomik-pathshala\src\app\api\ai\generate-exam\route.ts
+// File: /home/antigravity/shafayetahmed80-eng/prathomik-pathshala/src/app/api/ai/generate-exam/route.ts
 import * as entry from '../../../../../../src/app/api/ai/generate-exam/route.js'
 import type { NextRequest } from 'next/server.js'
 
