@@ -670,28 +670,32 @@ export default function BookReaderModal({
               onClick={handleSpeak}
             />
 
-            <a
-              href={downloadUrl}
-              download={`${bookName}.pdf`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={getButtonClasses({ variant: "secondary", size: "sm", iconOnly: true })}
-              title="পিডিএফ ডাউনলোড করুন"
-              aria-label="পিডিএফ ফাইল ডাউনলোড করুন"
-            >
-              <Download className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
-            </a>
+            {!isStorageMissing && (
+              <>
+                <a
+                  href={downloadUrl}
+                  download={`${bookName}.pdf`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={getButtonClasses({ variant: "secondary", size: "sm", iconOnly: true })}
+                  title="পিডিএফ ডাউনলোড করুন"
+                  aria-label="পিডিএফ ফাইল ডাউনলোড করুন"
+                >
+                  <Download className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
+                </a>
 
-            <a
-              href={pdfUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${getButtonClasses({ variant: "secondary", size: "sm", iconOnly: true })} hidden xs:inline-flex`}
-              title="নতুন ট্যাবে মূল পিডিএফ খুলুন"
-              aria-label="নতুন ব্রাউজার ট্যাবে পিডিএফ খুলুন"
-            >
-              <ExternalLink className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
-            </a>
+                <a
+                  href={pdfUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`${getButtonClasses({ variant: "secondary", size: "sm", iconOnly: true })} hidden xs:inline-flex`}
+                  title="নতুন ট্যাবে মূল পিডিএফ খুলুন"
+                  aria-label="নতুন ব্রাউজার ট্যাবে পিডিএফ খুলুন"
+                >
+                  <ExternalLink className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
+                </a>
+              </>
+            )}
 
             <IconButton
               icon={

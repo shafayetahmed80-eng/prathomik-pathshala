@@ -250,6 +250,60 @@ function buildCdnPdfUrl(query: ParsedPdfQuery): { cdnUrl: string | null; objectK
   };
 }
 
+const STORAGE_CHECK_TTL_MS = 30_000;
+let cachedLocalRootAvailability: { available: boolean; checkedAt: number } | null = null;
+
+function hasLocalCollectionRoot(): boolean {
+  const now = Date.now();
+  if (
+    cachedLocalRootAvailability &&
+    now - cachedLocalRootAvailability.checkedAt < STORAGE_CHECK_TTL_MS
+  ) {
+    return cachedLocalRootAvailability.available;
+  }
+
+  const classFolders = Object.values(CLASS_FOLDER_MAP);
+  let available = false;
+  for (const baseDir of getCollectionRoots()) {
+    try {
+      if (!fs.existsSync(/*turbopackIgnore: true*/ baseDir)) continue;
+      if (
+        classFolders.some((folder) =>
+          fs.existsSync(/*turbopackIgnore: true*/ path.join(baseDir, folder))
+        )
+      ) {
+        available = true;
+        break;
+      }
+    } catch {
+      // Ignore inaccessible local root candidates
+    }
+  }
+
+  cachedLocalRootAvailability = { available, checkedAt: now };
+  return available;
+}
+
+interface PdfStorageStatusPayload {
+  available: boolean;
+  source: "local" | "cloudflare-r2" | "none";
+  code: string | null;
+}
+
+function getPdfStorageAvailability(): PdfStorageStatusPayload {
+  if (hasLocalCollectionRoot()) {
+    return { available: true, source: "local", code: null };
+  }
+  if (getCdnBaseUrl()) {
+    return { available: true, source: "cloudflare-r2", code: null };
+  }
+  return { available: false, source: "none", code: "PDF_STORAGE_NOT_CONFIGURED" };
+}
+
+function isStatusProbeRequest(request: NextRequest): boolean {
+  return new URL(request.url).searchParams.get("status") === "1";
+}
+
 function notFoundResponse(code: string, objectKey: string, isHead = false): NextResponse {
   const headers = {
     "X-PDF-Error-Code": code,
@@ -275,6 +329,19 @@ function notFoundResponse(code: string, objectKey: string, isHead = false): Next
  * returning structured `X-PDF-Error-Code` headers without browser CORS errors.
  */
 export async function HEAD(request: NextRequest) {
+  if (isStatusProbeRequest(request)) {
+    const status = getPdfStorageAvailability();
+    return new NextResponse(null, {
+      status: 200,
+      headers: {
+        "Cache-Control": "no-store",
+        "X-PDF-Available": status.available ? "1" : "0",
+        "X-PDF-Source": status.source,
+        ...(status.code ? { "X-PDF-Error-Code": status.code } : {}),
+      },
+    });
+  }
+
   const query = parsePdfQuery(request);
   if (!query) {
     return new NextResponse(null, { status: 400 });
@@ -335,6 +402,19 @@ export async function HEAD(request: NextRequest) {
  * or streams byte-range chunks cleanly (`?proxy=1`) when cross-origin R2 CORS isn't yet enabled.
  */
 export async function GET(request: NextRequest) {
+  if (isStatusProbeRequest(request)) {
+    const status = getPdfStorageAvailability();
+    return NextResponse.json(status, {
+      status: 200,
+      headers: {
+        "Cache-Control": "no-store",
+        "X-PDF-Available": status.available ? "1" : "0",
+        "X-PDF-Source": status.source,
+        ...(status.code ? { "X-PDF-Error-Code": status.code } : {}),
+      },
+    });
+  }
+
   const query = parsePdfQuery(request);
   if (!query) {
     return NextResponse.json(

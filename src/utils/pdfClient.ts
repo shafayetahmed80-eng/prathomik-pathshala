@@ -97,15 +97,98 @@ export async function getSharedPdfWorker(pdfjs?: PdfJsModule): Promise<PDFWorker
   return sharedWorker;
 }
 
+export interface PdfStorageStatus {
+  available: boolean;
+  source: "local" | "cloudflare-r2" | "none" | "unknown";
+  code: string | null;
+}
+
+const STORAGE_STATUS_TTL_MS = 60_000;
+let storageStatusCache: { value: PdfStorageStatus; expiresAt: number } | null = null;
+let storageStatusInflight: Promise<PdfStorageStatus> | null = null;
+
 /**
- * Warms up pdfjs-dist and the shared PDF.js Web Worker during idle time on `/books`.
+ * Checks whether local PDF files or Cloudflare R2 CDN are configured on this server
+ * via a lightweight HTTP 200 status endpoint, avoiding noisy browser 404 console logs
+ * on preview/local environments without PDF storage attached.
+ */
+export async function getPdfStorageStatus(options?: {
+  forceFresh?: boolean;
+  signal?: AbortSignal;
+}): Promise<PdfStorageStatus> {
+  if (typeof window === "undefined") {
+    return { available: true, source: "unknown", code: null };
+  }
+
+  const now = Date.now();
+  if (options?.forceFresh) {
+    storageStatusCache = null;
+  } else if (storageStatusCache && storageStatusCache.expiresAt > now) {
+    return storageStatusCache.value;
+  }
+
+  if (!options?.forceFresh && storageStatusInflight) {
+    return storageStatusInflight;
+  }
+
+  const requestPromise = fetch("/api/pdf?status=1", {
+    cache: "no-store",
+    signal: options?.signal,
+  })
+    .then(async (res): Promise<PdfStorageStatus> => {
+      if (!res.ok) {
+        return { available: true, source: "unknown", code: null };
+      }
+      const data = (await res.json()) as Partial<PdfStorageStatus>;
+      const status: PdfStorageStatus = {
+        available: Boolean(data.available),
+        source:
+          data.source === "local" ||
+          data.source === "cloudflare-r2" ||
+          data.source === "none"
+            ? data.source
+            : "unknown",
+        code: typeof data.code === "string" ? data.code : null,
+      };
+      storageStatusCache = {
+        value: status,
+        expiresAt: Date.now() + STORAGE_STATUS_TTL_MS,
+      };
+      return status;
+    })
+    .catch((err): PdfStorageStatus => {
+      if (err instanceof DOMException && err.name === "AbortError") {
+        throw err;
+      }
+      // Fail open on transient network errors so offline/direct retries still run
+      return { available: true, source: "unknown", code: null };
+    })
+    .finally(() => {
+      if (storageStatusInflight === requestPromise) {
+        storageStatusInflight = null;
+      }
+    });
+
+  if (!options?.forceFresh) {
+    storageStatusInflight = requestPromise;
+  }
+
+  return requestPromise;
+}
+
+/**
+ * Warms up storage status check and (when PDF storage is configured) pdfjs-dist +
+ * the shared PDF.js Web Worker during idle time on `/books`.
  */
 export function prewarmPdfEngine(): void {
   if (typeof window === "undefined") return;
   if (workerWarmupPromise) return;
 
-  workerWarmupPromise = getPdfJs()
-    .then((pdfjs) => getSharedPdfWorker(pdfjs))
+  workerWarmupPromise = getPdfStorageStatus()
+    .then((status) => {
+      if (!status.available) return null;
+      return getPdfJs().then((pdfjs) => getSharedPdfWorker(pdfjs));
+    })
     .catch(() => null);
 }
 
@@ -182,8 +265,19 @@ async function fetchInitialRangeOnce(
 
 async function loadInitialPdfPayloadUncached(
   pdfUrl: string,
-  signal?: AbortSignal
+  signal?: AbortSignal,
+  forceFresh?: boolean
 ): Promise<InitialPdfPayload> {
+  if (pdfUrl.startsWith("/api/pdf")) {
+    const storageStatus = await getPdfStorageStatus({ forceFresh, signal });
+    if (!storageStatus.available) {
+      throw new PdfFetchError(
+        storageStatus.code || "PDF_STORAGE_NOT_CONFIGURED",
+        404
+      );
+    }
+  }
+
   const firstUrl = resolveCandidateSourceUrl(pdfUrl);
 
   const tryFetch = async (targetUrl: string): Promise<InitialPdfPayload> => {
@@ -240,12 +334,28 @@ async function loadInitialPdfPayloadUncached(
  */
 export function prefetchPdfInitialChunk(
   pdfUrl: string,
-  options?: { forceFresh?: boolean }
+  options?: { forceFresh?: boolean; refreshStatus?: boolean }
 ): Promise<InitialPdfPayload> {
   pruneInitialBookCache();
+  const shouldRefreshStatus = options?.refreshStatus ?? Boolean(options?.forceFresh);
 
   if (options?.forceFresh) {
     initialBookCache.delete(pdfUrl);
+  }
+
+  if (
+    !shouldRefreshStatus &&
+    pdfUrl.startsWith("/api/pdf") &&
+    storageStatusCache &&
+    storageStatusCache.expiresAt > Date.now() &&
+    !storageStatusCache.value.available
+  ) {
+    return Promise.reject(
+      new PdfFetchError(
+        storageStatusCache.value.code || "PDF_STORAGE_NOT_CONFIGURED",
+        404
+      )
+    );
   }
 
   const existing = initialBookCache.get(pdfUrl);
@@ -256,7 +366,11 @@ export function prefetchPdfInitialChunk(
     return existing.promise;
   }
 
-  const promise = loadInitialPdfPayloadUncached(pdfUrl).catch((err) => {
+  const promise = loadInitialPdfPayloadUncached(
+    pdfUrl,
+    undefined,
+    shouldRefreshStatus
+  ).catch((err) => {
     // Don't poison cache with failed fetches
     const current = initialBookCache.get(pdfUrl);
     if (current?.promise === promise) {
@@ -446,9 +560,28 @@ export async function openFastPdfDocument(
 ): Promise<{ doc: PDFDocumentProxy; loadingTask: PDFDocumentLoadingTask }> {
   const signal = options?.signal;
 
+  if (pdfUrl.startsWith("/api/pdf")) {
+    const storageStatus = await getPdfStorageStatus({
+      forceFresh: options?.forceFresh,
+      signal,
+    });
+    if (signal?.aborted) {
+      throw new DOMException("Aborted", "AbortError");
+    }
+    if (!storageStatus.available) {
+      throw new PdfFetchError(
+        storageStatus.code || "PDF_STORAGE_NOT_CONFIGURED",
+        404
+      );
+    }
+  }
+
   const [pdfjs, initialPayload] = await Promise.all([
     getPdfJs(),
-    prefetchPdfInitialChunk(pdfUrl, { forceFresh: options?.forceFresh }),
+    prefetchPdfInitialChunk(pdfUrl, {
+      forceFresh: options?.forceFresh,
+      refreshStatus: false,
+    }),
   ]);
 
   if (signal?.aborted) {
