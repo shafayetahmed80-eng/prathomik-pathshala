@@ -12,6 +12,8 @@ import {
   Volume2,
 } from "lucide-react";
 import { toBnDigits } from "@/utils/bnDigits";
+import { stopSpeech } from "@/utils/mobileSpeech";
+import { playPoemLinesWithSync } from "@/utils/slideSpeechSync";
 import type { DomainVisualStageProps } from "./BanglaSahityaVisualStage";
 
 type StageTab = "lab" | "phonics" | "dialogue";
@@ -161,6 +163,7 @@ export default function Class1Bangla2026VisualStage({
   const [wordChainIdx, setWordChainIdx] = useState(0);
   const [signIdx, setSignIdx] = useState(0);
   const [activePoemLine, setActivePoemLine] = useState(0);
+  const [isRecitingPoem, setIsRecitingPoem] = useState(false);
 
   const vocabList = deck.slides[1]?.content.vocabulary ?? [];
   const dialogueList = deck.slides[3]?.content.dialogue ?? [];
@@ -420,11 +423,32 @@ export default function Class1Bangla2026VisualStage({
             </div>
             <button
               type="button"
-              onClick={() => handleSpeak(poemMeta.lines.join("। "))}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-xs font-medium text-[#006A4E] hover:bg-emerald-500/25 transition-colors"
+              onClick={() => {
+                playChime("click");
+                if (isRecitingPoem) {
+                  stopSpeech();
+                  setIsRecitingPoem(false);
+                  return;
+                }
+                setActivePoemLine(0);
+                setIsRecitingPoem(true);
+                playPoemLinesWithSync(poemMeta.lines, {
+                  onStart: () => setIsRecitingPoem(true),
+                  onLineChange: (idx) => setActivePoemLine(idx),
+                  onEnd: () => setIsRecitingPoem(false),
+                  onError: () => setIsRecitingPoem(false),
+                  onCancel: () => setIsRecitingPoem(false),
+                });
+              }}
+              aria-pressed={isRecitingPoem}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium transition-colors cursor-pointer ${
+                isRecitingPoem
+                  ? "bg-[#006A4E] border-[#00563F] text-white hover:bg-[#005C44]"
+                  : "bg-emerald-500/15 border-emerald-500/30 text-[#006A4E] hover:bg-emerald-500/25"
+              }`}
             >
               <Volume2 className="w-3.5 h-3.5" strokeWidth={1.5} />
-              ছড়া শুনুন
+              {isRecitingPoem ? "আবৃত্তি থামান" : "ছড়া শুনুন"}
             </button>
           </div>
           <div className="bg-white/95 shadow-2xs border border-[var(--vs-border)] rounded-xl p-3.5 space-y-1.5">
@@ -433,12 +457,13 @@ export default function Class1Bangla2026VisualStage({
                 key={idx}
                 type="button"
                 onClick={() => {
+                  setIsRecitingPoem(false);
                   setActivePoemLine(idx);
                   handleSpeak(ln);
                 }}
-                className={`w-full text-left px-3 py-1.5 rounded-lg text-sm transition-colors flex items-center gap-2.5 ${
+                className={`w-full text-left px-3 py-1.5 rounded-lg text-sm transition-colors flex items-center gap-2.5 cursor-pointer ${
                   activePoemLine === idx
-                    ? "bg-emerald-500/15 text-emerald-900 border border-emerald-500/30"
+                    ? "bg-emerald-500/15 text-emerald-900 border border-emerald-500/30 font-semibold"
                     : "text-slate-900 hover:bg-slate-50"
                 }`}
               >

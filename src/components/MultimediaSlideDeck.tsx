@@ -42,7 +42,21 @@ import {
   resolveSlideDeckId,
 } from "@/data/slidesRegistry";
 import { WORD_BANGLA_MAP } from "@/data/slideWordDictionary";
-import { isMobileBrowser, safeSpeak, stopSpeech, unlockMobileAudio } from "@/utils/mobileSpeech";
+import {
+  cancelLookaheadSpeech,
+  isMobileBrowser,
+  peekDecodedExpressiveBundle,
+  playExpressiveSegment,
+  preloadExpressiveSegment,
+  safeSpeak,
+  stopSpeech,
+  unlockMobileAudio,
+} from "@/utils/mobileSpeech";
+import type { ExpressiveSegment } from "@/utils/prosodyAnalyzer";
+import {
+  buildSlideSentenceSegment,
+  tokenizeSlideSentence,
+} from "@/utils/slideSpeechSync";
 import { Button, IconButton, SegmentedControl, AudioButton } from "@/components/ui";
 import { toBnDigits } from "@/utils/bnDigits";
 import SlideInteractiveActivities from "./SlideInteractiveActivities";
@@ -111,10 +125,11 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
   const [activeSentenceIndex, setActiveSentenceIndex] = useState<number | null>(null);
   const [activeWordIndex, setActiveWordIndex] = useState<number | null>(null);
 
-  // Robust Audio Engine: Edge Neural TTS & Speech Anchoring
+  // Robust Audio Engine: Edge Neural TTS WordBoundary Sync & Speech Anchoring
   const activeUtteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
-  const speechWatchdogRef = useRef<NodeJS.Timeout | null>(null);
-  const karaokeIntervalRef = useRef<NodeJS.Timeout | null>(null);
+  const playbackTokenRef = useRef<number>(0);
+  const lookaheadScheduledPosRef = useRef<number | null>(null);
+  const pauseBetweenTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const audioStreamPlayerRef = useRef<HTMLAudioElement | null>(null);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const speechRecognitionRef = useRef<any>(null);
@@ -401,20 +416,6 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
     };
   }, [currentSlide.sceneType]);
 
-  // Helper to map speech boundary charIndex to word index
-  const getWordIndexAtChar = (text: string, charIndex: number): number => {
-    let charCount = 0;
-    const words = text.split(" ");
-    for (let i = 0; i < words.length; i++) {
-      const len = words[i].length;
-      if (charIndex >= charCount && charIndex <= charCount + len) {
-        return i;
-      }
-      charCount += len + 1; // +1 for space
-    }
-    return Math.max(0, words.length - 1);
-  };
-
   // Pre-fetch voices on mount (critical for mobile Chrome & iOS Safari)
   useEffect(() => {
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
@@ -480,6 +481,13 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
 
   // Stop all active audio streams, syntheses, karaoke timers, and mic recognition
   const stopAllSpeech = () => {
+    playbackTokenRef.current += 1;
+    lookaheadScheduledPosRef.current = null;
+    if (pauseBetweenTimerRef.current) {
+      clearTimeout(pauseBetweenTimerRef.current);
+      pauseBetweenTimerRef.current = null;
+    }
+    cancelLookaheadSpeech();
     stopSpeech();
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
       try {
@@ -492,14 +500,6 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
         audioStreamPlayerRef.current.currentTime = 0;
       } catch {}
       audioStreamPlayerRef.current = null;
-    }
-    if (karaokeIntervalRef.current) {
-      clearInterval(karaokeIntervalRef.current);
-      karaokeIntervalRef.current = null;
-    }
-    if (speechWatchdogRef.current) {
-      clearTimeout(speechWatchdogRef.current);
-      speechWatchdogRef.current = null;
     }
     if (speechRecognitionRef.current) {
       try {
@@ -518,19 +518,18 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
   // Cleanup all audio streams, Web Audio oscillators, and mic recognition when leaving /slides
   useEffect(() => {
     return () => {
+      playbackTokenRef.current += 1;
+      lookaheadScheduledPosRef.current = null;
+      if (pauseBetweenTimerRef.current) {
+        clearTimeout(pauseBetweenTimerRef.current);
+        pauseBetweenTimerRef.current = null;
+      }
+      cancelLookaheadSpeech();
       stopSpeech();
       if (typeof window !== "undefined" && "speechSynthesis" in window) {
         try {
           window.speechSynthesis.cancel();
         } catch {}
-      }
-      if (karaokeIntervalRef.current) {
-        clearInterval(karaokeIntervalRef.current);
-        karaokeIntervalRef.current = null;
-      }
-      if (speechWatchdogRef.current) {
-        clearTimeout(speechWatchdogRef.current);
-        speechWatchdogRef.current = null;
       }
       if (audioStreamPlayerRef.current) {
         try {
@@ -727,182 +726,132 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
     });
   };
 
-  // Play an individual sentence with word-by-word motion karaoke & Neural TTS fallback
+  // Play a queue of slide sentences/dialogues using millisecond WordBoundary karaoke sync + lookahead preloading
+  const playSegmentQueue = (
+    segments: ExpressiveSegment[],
+    onQueueComplete?: () => void
+  ) => {
+    if (typeof window === "undefined" || segments.length === 0) return;
+
+    stopAllSpeech();
+    unlockMobileAudio();
+
+    const token = playbackTokenRef.current;
+    setIsSpeaking(true);
+
+    const runAt = (pos: number, scheduleAtCtxTime?: number) => {
+      if (playbackTokenRef.current !== token) return;
+      if (pos >= segments.length) {
+        stopAllSpeech();
+        onQueueComplete?.();
+        return;
+      }
+
+      const seg = segments[pos];
+      if (!seg.text.trim()) {
+        runAt(pos + 1);
+        return;
+      }
+
+      // Preload next 2 sentences in background for seamless transitions
+      if (segments[pos + 1]) preloadExpressiveSegment(segments[pos + 1]);
+      if (segments[pos + 2]) preloadExpressiveSegment(segments[pos + 2]);
+
+      const lineIndex = seg.lineIndices[0] ?? 0;
+      const firstWordIdx = seg.wordTargets[0]?.wordIndex ?? 0;
+
+      if (scheduleAtCtxTime === undefined) {
+        setActiveSentenceIndex(lineIndex);
+        setActiveWordIndex(firstWordIdx);
+      }
+
+      playExpressiveSegment(
+        seg,
+        {
+          onStart: () => {
+            if (playbackTokenRef.current !== token) return;
+            setIsSpeaking(true);
+            setActiveSentenceIndex(lineIndex);
+            setActiveWordIndex(firstWordIdx);
+          },
+          onWordHighlight: (highlightedLineIdx, highlightedWordIdx) => {
+            if (playbackTokenRef.current !== token) return;
+            setActiveSentenceIndex(highlightedLineIdx);
+            setActiveWordIndex(highlightedWordIdx);
+          },
+          onPreEndSchedule: (endCtxTime) => {
+            if (playbackTokenRef.current !== token) return;
+            const nextPos = pos + 1;
+            if (nextPos >= segments.length) return;
+            const nextSeg = segments[nextPos];
+            const nextBundle = peekDecodedExpressiveBundle(nextSeg);
+            if (nextBundle?.audioBuffer) {
+              lookaheadScheduledPosRef.current = nextPos;
+              runAt(nextPos, endCtxTime + seg.pauseAfterMs / 1000);
+            }
+          },
+          onEnd: () => {
+            if (playbackTokenRef.current !== token) return;
+            const nextPos = pos + 1;
+            if (lookaheadScheduledPosRef.current === nextPos) {
+              lookaheadScheduledPosRef.current = null;
+              return;
+            }
+            if (nextPos < segments.length) {
+              pauseBetweenTimerRef.current = setTimeout(() => {
+                pauseBetweenTimerRef.current = null;
+                if (playbackTokenRef.current === token) {
+                  runAt(nextPos);
+                }
+              }, seg.pauseAfterMs);
+            } else {
+              stopAllSpeech();
+              onQueueComplete?.();
+            }
+          },
+          onError: () => {
+            if (playbackTokenRef.current !== token) return;
+            const nextPos = pos + 1;
+            if (nextPos < segments.length) {
+              pauseBetweenTimerRef.current = setTimeout(() => {
+                pauseBetweenTimerRef.current = null;
+                if (playbackTokenRef.current === token) {
+                  runAt(nextPos);
+                }
+              }, 150);
+            } else {
+              stopAllSpeech();
+              onQueueComplete?.();
+            }
+          },
+        },
+        scheduleAtCtxTime !== undefined ? { scheduleAtCtxTime } : undefined
+      );
+    };
+
+    runAt(0);
+  };
+
+  // Play an individual sentence with exact WordBoundary karaoke sync
   const playSentence = (
     sentenceText: string,
     sentenceIndex: number,
     speaker?: string,
     onComplete?: () => void
   ) => {
-    if (typeof window === "undefined") return;
-    stopAllSpeech();
-
-    setActiveSentenceIndex(sentenceIndex);
-    setActiveWordIndex(0);
-    setIsSpeaking(true);
-
+    if (typeof window === "undefined" || !sentenceText.trim()) return;
     const effectiveSpeed = getSafeSpeed(speechSpeed);
-    const words = sentenceText.split(" ");
-    const approxMsPerWord = Math.max(
-      220,
-      (sentenceText.length * 60) / (effectiveSpeed * (words.length || 1))
-    );
-
-    const cleanup = () => {
-      if (karaokeIntervalRef.current) {
-        clearInterval(karaokeIntervalRef.current);
-        karaokeIntervalRef.current = null;
-      }
-      if (speechWatchdogRef.current) {
-        clearTimeout(speechWatchdogRef.current);
-        speechWatchdogRef.current = null;
-      }
-      activeUtteranceRef.current = null;
-      setIsSpeaking(false);
-      setActiveSentenceIndex(null);
-      setActiveWordIndex(null);
-    };
-
-    const startKaraokePacer = (checkBoundaryFired?: () => boolean) => {
-      if (karaokeIntervalRef.current) {
-        clearInterval(karaokeIntervalRef.current);
-      }
-      let currentWordIdx = 0;
-      karaokeIntervalRef.current = setInterval(() => {
-        if (checkBoundaryFired?.()) {
-          if (karaokeIntervalRef.current) {
-            clearInterval(karaokeIntervalRef.current);
-            karaokeIntervalRef.current = null;
-          }
-          return;
-        }
-        currentWordIdx++;
-        if (currentWordIdx < words.length) {
-          setActiveWordIndex(currentWordIdx);
-        } else if (karaokeIntervalRef.current) {
-          clearInterval(karaokeIntervalRef.current);
-          karaokeIntervalRef.current = null;
-        }
-      }, approxMsPerWord);
-    };
-
-    const playWithNeuralTts = () => {
-      const isBn = /[\u0980-\u09FF]/.test(sentenceText);
-      const isMaleSpeaker = Boolean(
-        speaker &&
-          /Grasshopper|Maker|Student B|Raju|Sunil|Rahat|Saikat|Sagar|Osman|Fazle|Crow|Lion|Father|Doctor/i.test(
-            speaker
-          )
-      );
-      const useIndianEnglish = !isBn && accentMode === "bd";
-      const targetLang = isBn ? "bn-BD" : useIndianEnglish ? "en-IN" : "en-US";
-      const targetVoice = isBn
-        ? "nabanita"
-        : useIndianEnglish
-        ? isMaleSpeaker
-          ? "prabhat"
-          : "neerja"
-        : isMaleSpeaker
-        ? "guy"
-        : "ana";
-
-      safeSpeak(sentenceText, {
-        lang: targetLang,
-        voice: targetVoice,
-        rate: effectiveSpeed,
-        onStart: () => startKaraokePacer(),
-        onEnd: () => {
-          cleanup();
-          onComplete?.();
-        },
-        onError: () => {
-          cleanup();
-        },
-      });
-    };
-
-    const isBnText = /[\u0980-\u09FF]/.test(sentenceText);
-    const { voice, lang, hasEnglishVoice } = getDeviceVoiceAndLang(accentMode);
-
-    // Use studio Neural TTS for Bengali, all mobile browsers (Android/iOS speechSynthesis
-    // often stays silent at slow rates or in async chains), International accent, or missing desktop voices
-    if (
-      isBnText ||
-      isMobileBrowser() ||
-      accentMode === "intl" ||
-      !hasEnglishVoice ||
-      !("speechSynthesis" in window)
-    ) {
-      playWithNeuralTts();
-      return;
-    }
-
-    const utterance = new SpeechSynthesisUtterance(sentenceText);
-    activeUtteranceRef.current = utterance; // Anchor reference against Chromium GC bug
-    if (voice) utterance.voice = voice;
-    utterance.lang = lang;
-    utterance.rate = effectiveSpeed;
-    utterance.pitch =
-      speaker === "Ant" ||
-      speaker?.includes("Ant") ||
-      speaker?.includes("Guide") ||
-      speaker?.includes("Student A")
-        ? 1.15
-        : speaker === "Grasshopper" || speaker?.includes("Maker") || speaker?.includes("Student B")
-        ? 0.95
-        : 1.05;
-
-    let boundaryFired = false;
-    utterance.onboundary = (event) => {
-      if (event.name === "word") {
-        boundaryFired = true;
-        if (karaokeIntervalRef.current) {
-          clearInterval(karaokeIntervalRef.current);
-          karaokeIntervalRef.current = null;
-        }
-        const idx = getWordIndexAtChar(sentenceText, event.charIndex);
-        setActiveWordIndex(idx);
-      }
-    };
-
-    startKaraokePacer(() => boundaryFired);
-
-    utterance.onend = () => {
-      cleanup();
-      onComplete?.();
-    };
-
-    utterance.onerror = () => {
-      if (karaokeIntervalRef.current) {
-        clearInterval(karaokeIntervalRef.current);
-        karaokeIntervalRef.current = null;
-      }
-      playWithNeuralTts();
-    };
-
-    // Adaptive watchdog timer to prevent speech engine freezing indefinitely
-    const maxSafeDuration = Math.max(12000, approxMsPerWord * words.length * 1.6);
-    speechWatchdogRef.current = setTimeout(() => {
-      if (activeUtteranceRef.current === utterance) {
-        try {
-          window.speechSynthesis.cancel();
-        } catch {}
-        cleanup();
-        onComplete?.();
-      }
-    }, maxSafeDuration);
-
-    try {
-      if (window.speechSynthesis.paused) {
-        window.speechSynthesis.resume();
-      }
-      window.speechSynthesis.speak(utterance);
-    } catch {
-      playWithNeuralTts();
-    }
+    const segment = buildSlideSentenceSegment({
+      text: sentenceText,
+      sentenceIndex,
+      accentMode,
+      speed: effectiveSpeed,
+      speaker,
+    });
+    playSegmentQueue([segment], onComplete);
   };
 
-  // Play all sentences & dialogues sequentially on the slide with word-by-word karaoke
+  // Play all sentences & dialogues sequentially on the slide with exact WordBoundary karaoke
   const playSlideAudio = () => {
     if (typeof window === "undefined") return;
     if (isSpeaking || isBanglaSpeaking) {
@@ -945,34 +894,36 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
       return;
     }
 
+    const effectiveSpeed = getSafeSpeed(speechSpeed);
     const activeSentences = sentences.length > 0 ? sentences : vocabLines;
-    let sIdx = 0;
-    let dIdx = 0;
+    const queue: ExpressiveSegment[] = [];
 
-    const playNextDialogue = () => {
-      if (dIdx < dialogues.length) {
-        const curD = dialogues[dIdx];
-        const curIdx = 100 + dIdx;
-        dIdx++;
-        playSentence(curD.text, curIdx, curD.speaker, playNextDialogue);
-      } else {
-        stopAllSpeech();
-      }
-    };
+    activeSentences.forEach((text, sIdx) => {
+      if (!text.trim()) return;
+      queue.push(
+        buildSlideSentenceSegment({
+          text,
+          sentenceIndex: sIdx,
+          accentMode,
+          speed: effectiveSpeed,
+        })
+      );
+    });
 
-    const playNextSentence = () => {
-      if (sIdx < activeSentences.length) {
-        const curIdx = sIdx;
-        sIdx++;
-        playSentence(activeSentences[curIdx], curIdx, undefined, playNextSentence);
-      } else if (dialogues.length > 0) {
-        playNextDialogue();
-      } else {
-        stopAllSpeech();
-      }
-    };
+    dialogues.forEach((d, dIdx) => {
+      if (!d.text.trim()) return;
+      queue.push(
+        buildSlideSentenceSegment({
+          text: d.text,
+          sentenceIndex: 100 + dIdx,
+          accentMode,
+          speed: effectiveSpeed,
+          speaker: d.speaker,
+        })
+      );
+    });
 
-    playNextSentence();
+    playSegmentQueue(queue);
   };
 
   // Dual-Accent Speech Synthesis Engine (🇧🇩 Bangladeshi Classroom Phonics vs 🌐 International Neural Accent)
@@ -1594,7 +1545,7 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
         <div data-paper-card="true" className="p-4 sm:p-6 md:p-7 rounded-2xl bg-white border border-[#DCE6E0] space-y-4">
           <div className="font-literary prose-patshala flex flex-wrap items-baseline gap-x-2 gap-y-3 text-xl sm:text-2xl md:text-[26px] font-semibold text-[#0F172A] leading-[1.82]">
             {currentSlide.content.englishText.map((sentence, sIdx) => {
-              const words = sentence.split(" ");
+              const tokens = tokenizeSlideSentence(sentence);
               const isCurrentSentence = activeSentenceIndex === sIdx;
               const isMicActive = activeMicSentence === sIdx;
 
@@ -1618,8 +1569,21 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
                   }`}
                   title="সম্পূর্ণ বাক্যটি শুনতে ক্লিক করুন"
                 >
-                  {words.map((w, wIdx) => {
-                    const cleanWord = w.toLowerCase().replace(/[.,/#!$%^&*;:{}=\-_\x60~()?"']/g, "");
+                  {tokens.map((token) => {
+                    const w = token.text;
+                    const wIdx = token.index;
+                    if (!token.isSpeakable) {
+                      return (
+                        <span
+                          key={wIdx}
+                          aria-hidden="true"
+                          className="text-slate-400 select-none px-0.5 font-normal"
+                        >
+                          {w}
+                        </span>
+                      );
+                    }
+                    const cleanWord = token.normalized;
                     const isHighlighted = isCurrentSentence && activeWordIndex === wIdx;
                     const wKey = `${sIdx}-${wIdx}-${cleanWord}`;
                     const isMasked = isMemoryBlinderActive && isKeyword(w) && !revealedWords[wKey];
@@ -1750,7 +1714,7 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
         /* Mode 2: Compact Interactive Sentence Strips */
         <div className="space-y-2">
           {currentSlide.content.englishText.map((sentence, sIdx) => {
-            const words = sentence.split(" ");
+            const tokens = tokenizeSlideSentence(sentence);
             const isCurrentSentence = activeSentenceIndex === sIdx;
             const isMicActive = activeMicSentence === sIdx;
 
@@ -1782,8 +1746,21 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
 
                   {/* Words with Karaoke, Memory Blinder & Interlinear */}
                   <div className="font-literary flex flex-wrap gap-x-2 gap-y-1.5 items-end text-lg sm:text-xl md:text-2xl font-semibold text-[#0F172A] leading-[1.75] flex-1">
-                    {words.map((w, wIdx) => {
-                      const cleanWord = w.toLowerCase().replace(/[.,/#!$%^&*;:{}=\-_\x60~()?"']/g, "");
+                    {tokens.map((token) => {
+                      const w = token.text;
+                      const wIdx = token.index;
+                      if (!token.isSpeakable) {
+                        return (
+                          <span
+                            key={wIdx}
+                            aria-hidden="true"
+                            className="text-slate-400 select-none px-0.5 font-normal"
+                          >
+                            {w}
+                          </span>
+                        );
+                      }
+                      const cleanWord = token.normalized;
                       const isHighlighted = isCurrentSentence && activeWordIndex === wIdx;
                       const wKey = `${sIdx}-${wIdx}-${cleanWord}`;
                       const isMasked = isMemoryBlinderActive && isKeyword(w) && !revealedWords[wKey];
@@ -1978,16 +1955,23 @@ export default function MultimediaSlideDeck({ mode = "teacher" }: MultimediaSlid
                       </span>
                     </div>
                     <p className="text-sm sm:text-base mt-1 italic font-bold flex flex-wrap gap-x-1.5 gap-y-1">
-                      {d.text.split(" ").map((dw, dwIdx) => {
-                        const isDwHighlighted = activeSentenceIndex === (100 + dIdx) && activeWordIndex === dwIdx;
+                      {tokenizeSlideSentence(d.text).map((token) => {
+                        const isDwHighlighted =
+                          token.isSpeakable &&
+                          activeSentenceIndex === 100 + dIdx &&
+                          activeWordIndex === token.index;
                         return (
                           <span
-                            key={dwIdx}
+                            key={token.index}
                             className={`inline-block px-1 py-0.5 rounded transition-all ${
-                              isDwHighlighted ? "bg-amber-300 text-amber-950 font-bold scale-110 ring-2 ring-amber-400" : "text-slate-900"
+                              !token.isSpeakable
+                                ? "text-slate-400 font-normal"
+                                : isDwHighlighted
+                                ? "bg-amber-300 text-amber-950 font-bold scale-110 ring-2 ring-amber-400"
+                                : "text-slate-900"
                             }`}
                           >
-                            {dw}
+                            {token.text}
                           </span>
                         );
                       })}

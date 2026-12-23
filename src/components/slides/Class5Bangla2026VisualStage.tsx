@@ -3,6 +3,8 @@
 import { useMemo, useState } from "react";
 import { BookOpen, Layers, MessageSquare, Sparkles, Volume2 } from "lucide-react";
 import { toBnDigits } from "@/utils/bnDigits";
+import { stopSpeech } from "@/utils/mobileSpeech";
+import { playPoemLinesWithSync } from "@/utils/slideSpeechSync";
 import type { DomainVisualStageProps } from "./BanglaSahityaVisualStage";
 
 type StageTab = "lab" | "yuktaborno" | "dialogue";
@@ -156,6 +158,7 @@ export default function Class5Bangla2026VisualStage({
   const [selectedWordIdx, setSelectedWordIdx] = useState(0);
   const [selectedYuktIdx, setSelectedYuktIdx] = useState(0);
   const [selectedPoemLineIdx, setSelectedPoemLineIdx] = useState(0);
+  const [isRecitingPoem, setIsRecitingPoem] = useState(false);
   const [letterPartIdx, setLetterPartIdx] = useState(0);
   const [showEnvelope, setShowEnvelope] = useState(false);
   const [pluralSelectedIdx, setPluralSelectedIdx] = useState(0);
@@ -501,12 +504,28 @@ export default function Class5Bangla2026VisualStage({
               type="button"
               onClick={() => {
                 playChime("click");
-                handleSpeak(poemLines.join("। "));
+                if (isRecitingPoem) {
+                  stopSpeech();
+                  setIsRecitingPoem(false);
+                  return;
+                }
+                setSelectedPoemLineIdx(0);
+                setIsRecitingPoem(true);
+                playPoemLinesWithSync(poemLines, {
+                  onStart: () => setIsRecitingPoem(true),
+                  onLineChange: (idx) => setSelectedPoemLineIdx(idx),
+                  onEnd: () => setIsRecitingPoem(false),
+                  onError: () => setIsRecitingPoem(false),
+                  onCancel: () => setIsRecitingPoem(false),
+                });
               }}
-              className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer"
+              aria-pressed={isRecitingPoem}
+              className={`px-2.5 py-1 rounded-lg text-white text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer transition-colors ${
+                isRecitingPoem ? "bg-rose-600 hover:bg-rose-500" : "bg-emerald-600 hover:bg-emerald-500"
+              }`}
             >
               <Volume2 className="w-3.5 h-3.5" />
-              <span>পুরো স্তবক শুনুন</span>
+              <span>{isRecitingPoem ? "আবৃত্তি থামান" : "পুরো স্তবক শুনুন"}</span>
             </button>
           </div>
 
@@ -518,6 +537,7 @@ export default function Class5Bangla2026VisualStage({
                   key={`${idx}-${line.slice(0, 10)}`}
                   type="button"
                   onClick={() => {
+                    setIsRecitingPoem(false);
                     setSelectedPoemLineIdx(idx);
                     playChime("click");
                     handleSpeak(line);

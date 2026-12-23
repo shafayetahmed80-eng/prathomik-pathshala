@@ -76,6 +76,7 @@ export interface ExpressivePlaybackCallbacks {
   onPreEndSchedule?: (endCtxTime: number) => void;
   onEnd?: () => void;
   onError?: () => void;
+  onCancel?: () => void;
   scheduleAtCtxTime?: number;
 }
 
@@ -101,10 +102,13 @@ let activeAudio: HTMLAudioElement | null = null;
 let activeTempAudioUrl: string | null = null;
 let activeRequestId = 0;
 let watchdogTimer: NodeJS.Timeout | null = null;
+let fallbackWordTimer: ReturnType<typeof setTimeout> | null = null;
+let fallbackStartWatchdog: ReturnType<typeof setTimeout> | null = null;
 let rafSyncId: number | null = null;
 let activeBufferPlayback: ActiveBufferPlayback | null = null;
 let scheduledNextPlayback: ActiveBufferPlayback | null = null;
 let pausedSnapshot: PausedPlaybackSnapshot | null = null;
+let activeExpressiveCancel: (() => void) | null = null;
 
 // Single reusable audio element so HTMLAudio fallbacks inherit mobile user-gesture activation
 let sharedAudio: HTMLAudioElement | null = null;
@@ -551,7 +555,14 @@ async function fetchExpressiveBundle(segment: ExpressiveSegment): Promise<Decode
       }
 
       if (!res) {
-        res = await fetch(url, { headers: buildTtsRequestHeaders() });
+        const fetchSignal =
+          typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function"
+            ? AbortSignal.timeout(25000)
+            : undefined;
+        res = await fetch(url, {
+          headers: buildTtsRequestHeaders(),
+          ...(fetchSignal ? { signal: fetchSignal } : {}),
+        });
         if (!res.ok) {
           throw new Error(`TTS bundle HTTP ${res.status}`);
         }
@@ -586,15 +597,23 @@ async function fetchExpressiveBundle(segment: ExpressiveSegment): Promise<Decode
       let trimmedStartMs = 0;
       const ctx = studioAcoustics.getContext();
       if (ctx) {
+        let decodeTimer: ReturnType<typeof setTimeout> | null = null;
         try {
           const decodedInput = new Uint8Array(bytes.byteLength);
           decodedInput.set(bytes);
-          const rawAudioBuffer = await ctx.decodeAudioData(decodedInput.buffer);
+          const rawAudioBuffer = await Promise.race([
+            ctx.decodeAudioData(decodedInput.buffer),
+            new Promise<never>((_, reject) => {
+              decodeTimer = setTimeout(() => reject(new Error("decodeAudioData timeout")), 5000);
+            }),
+          ]);
           const trimmedMeta = trimAudioBufferWithMeta(ctx, rawAudioBuffer);
           audioBuffer = trimmedMeta.buffer;
           trimmedStartMs = trimmedMeta.trimmedStartMs;
         } catch {
           audioBuffer = null;
+        } finally {
+          if (decodeTimer) clearTimeout(decodeTimer);
         }
       }
 
@@ -669,9 +688,41 @@ export function cancelLookaheadSpeech() {
   }
 }
 
+function clearFallbackSynthesisTimers() {
+  if (fallbackWordTimer) {
+    clearTimeout(fallbackWordTimer);
+    fallbackWordTimer = null;
+  }
+  if (fallbackStartWatchdog) {
+    clearTimeout(fallbackStartWatchdog);
+    fallbackStartWatchdog = null;
+  }
+}
+
+async function ensureRunningAudioContext(ctx: AudioContext | null): Promise<boolean> {
+  if (!ctx) return false;
+  if (ctx.state !== "suspended") return true;
+  try {
+    await Promise.race([
+      ctx.resume(),
+      new Promise<void>((resolve) => setTimeout(resolve, 250)),
+    ]);
+  } catch {}
+  return ctx.state !== "suspended";
+}
+
 export function stopSpeech(options?: { preserveBgm?: boolean; preservePaused?: boolean }) {
   activeRequestId++;
   stopRafWordTracker();
+  clearFallbackSynthesisTimers();
+
+  if (activeExpressiveCancel) {
+    const cancelCb = activeExpressiveCancel;
+    activeExpressiveCancel = null;
+    try {
+      cancelCb();
+    } catch {}
+  }
 
   if (!options?.preservePaused) {
     pausedSnapshot = null;
@@ -779,7 +830,7 @@ export function alignWordTimingsToTargets(
     // Check if next target aligns better than staying on current hyphenated word
     const nextW = validWords[wIdx + 1];
     if (
-      currTarget.normalized.length > wNorm.length + 1 &&
+      currTarget.normalized.length > wNorm.length &&
       currTarget.normalized.startsWith(wNorm) &&
       nextW
     ) {
@@ -839,6 +890,9 @@ function startBufferSegmentPlayback(
 
   if (ctx.state === "suspended") {
     ctx.resume().catch(() => {});
+    if (ctx.state === "suspended") {
+      return false;
+    }
   }
 
   const dest = studioAcoustics.getVoiceInputNode() || ctx.destination;
@@ -1000,6 +1054,9 @@ function startBufferSegmentPlayback(
       source.disconnect();
       gainNode.disconnect();
     } catch {}
+    if (activeExpressiveCancel === callbacks.onCancel) {
+      activeExpressiveCancel = null;
+    }
     callbacks.onEnd?.();
   };
 
@@ -1071,7 +1128,13 @@ export function playExpressiveSegment(
     ctx !== null &&
     targetStartCtxTime > ctx.currentTime + 0.002;
 
-  const playBundle = (
+  const fallbackRate = Math.max(0.5, Math.min(1.25, 1 + segment.rateDeltaPct / 100));
+  const fallbackOptions = {
+    ...callbacks,
+    wordTargets: segment.wordTargets,
+  };
+
+  const playBundleSync = (
     bundle: DecodedExpressiveBundle,
     currentReqId: number,
     scheduleCtxTime?: number
@@ -1093,11 +1156,11 @@ export function playExpressiveSegment(
     // Clean HTMLAudio fallback path using the same exact WordBoundary timings!
     const audio = getSharedAudio();
     if (!audio) {
-      fallbackBrowserSynthesis(segment.text, segment.lang, 0.9, currentReqId, callbacks);
+      fallbackBrowserSynthesis(segment.text, segment.lang, fallbackRate, currentReqId, fallbackOptions);
       return;
     }
 
-    const wordEvents = alignWordTimingsToTargets(
+    let wordEvents = alignWordTimingsToTargets(
       bundle.words,
       segment.wordTargets,
       bundle.durationMs
@@ -1140,7 +1203,7 @@ export function playExpressiveSegment(
     }
 
     if (!targetBlobUrl) {
-      fallbackBrowserSynthesis(segment.text, segment.lang, 0.9, currentReqId, callbacks);
+      fallbackBrowserSynthesis(segment.text, segment.lang, fallbackRate, currentReqId, fallbackOptions);
       return;
     }
 
@@ -1158,6 +1221,19 @@ export function playExpressiveSegment(
       tempBundleBlobUrl = null;
     };
 
+    let htmlAudioStarted = false;
+    const clearHtmlWatchdog = () => {
+      if (watchdogTimer) {
+        clearTimeout(watchdogTimer);
+        watchdogTimer = null;
+      }
+    };
+    const clearActiveCancel = () => {
+      if (activeExpressiveCancel === callbacks.onCancel) {
+        activeExpressiveCancel = null;
+      }
+    };
+
     audio.onplaying = null;
     audio.onended = null;
     audio.onerror = null;
@@ -1169,10 +1245,41 @@ export function playExpressiveSegment(
       studioAcoustics.attachAudio(audio);
     } catch {}
 
+    clearHtmlWatchdog();
+    watchdogTimer = setTimeout(() => {
+      if (htmlAudioStarted || activeRequestId !== currentReqId) return;
+      stopRafWordTracker();
+      activeAudio = null;
+      cleanupBundleTempUrl();
+      try {
+        audio.pause();
+      } catch {}
+      fallbackBrowserSynthesis(segment.text, segment.lang, fallbackRate, currentReqId, fallbackOptions);
+    }, 4000);
+
     audio.onplaying = () => {
       if (activeRequestId !== currentReqId) return;
+      htmlAudioStarted = true;
       audioUnlocked = true;
-      callbacks.onStart?.(bundle.durationMs);
+      const realDurationMs =
+        Number.isFinite(audio.duration) && audio.duration > 0
+          ? Math.round(audio.duration * 1000)
+          : bundle.durationMs;
+      if (bundle.words.length === 0 && realDurationMs > 0) {
+        wordEvents = alignWordTimingsToTargets([], segment.wordTargets, realDurationMs);
+        eventIdx = 0;
+        lastKey = "";
+      }
+      clearHtmlWatchdog();
+      watchdogTimer = setTimeout(() => {
+        if (activeRequestId !== currentReqId) return;
+        stopRafWordTracker();
+        activeAudio = null;
+        cleanupBundleTempUrl();
+        clearActiveCancel();
+        callbacks.onEnd?.();
+      }, Math.max(5000, realDurationMs + 4000));
+      callbacks.onStart?.(realDurationMs);
       if (wordEvents[0]) {
         lastKey = `${wordEvents[0].lineIndex}:${wordEvents[0].wordIndex}`;
         callbacks.onWordHighlight?.(wordEvents[0].lineIndex, wordEvents[0].wordIndex);
@@ -1184,27 +1291,47 @@ export function playExpressiveSegment(
 
     audio.onended = () => {
       if (activeRequestId !== currentReqId) return;
+      clearHtmlWatchdog();
       stopRafWordTracker();
       activeAudio = null;
       cleanupBundleTempUrl();
+      clearActiveCancel();
       callbacks.onEnd?.();
     };
 
     audio.onerror = () => {
       if (activeRequestId !== currentReqId) return;
+      clearHtmlWatchdog();
       stopRafWordTracker();
       activeAudio = null;
       cleanupBundleTempUrl();
-      fallbackBrowserSynthesis(segment.text, segment.lang, 0.9, currentReqId, callbacks);
+      fallbackBrowserSynthesis(segment.text, segment.lang, fallbackRate, currentReqId, fallbackOptions);
     };
 
     audio.play().catch((err) => {
       if (err?.name !== "AbortError" && activeRequestId === currentReqId) {
+        clearHtmlWatchdog();
         activeAudio = null;
         cleanupBundleTempUrl();
-        fallbackBrowserSynthesis(segment.text, segment.lang, 0.9, currentReqId, callbacks);
+        fallbackBrowserSynthesis(segment.text, segment.lang, fallbackRate, currentReqId, fallbackOptions);
       }
     });
+  };
+
+  const playBundle = (
+    bundle: DecodedExpressiveBundle,
+    currentReqId: number,
+    scheduleCtxTime?: number
+  ) => {
+    if (activeRequestId !== currentReqId) return;
+    const activeCtx = studioAcoustics.getContext();
+    if (bundle.audioBuffer && activeCtx && activeCtx.state === "suspended") {
+      ensureRunningAudioContext(activeCtx).then(() => {
+        playBundleSync(bundle, currentReqId, scheduleCtxTime);
+      });
+      return;
+    }
+    playBundleSync(bundle, currentReqId, scheduleCtxTime);
   };
 
   if (isLookaheadFuture) {
@@ -1223,13 +1350,14 @@ export function playExpressiveSegment(
       })
       .catch(() => {
         if (activeRequestId === currentReqId && !activeBufferPlayback) {
-          fallbackBrowserSynthesis(segment.text, segment.lang, 0.9, currentReqId, callbacks);
+          fallbackBrowserSynthesis(segment.text, segment.lang, fallbackRate, currentReqId, fallbackOptions);
         }
       });
     return;
   }
 
   stopSpeech({ preserveBgm: true });
+  activeExpressiveCancel = callbacks.onCancel ?? null;
   const currentReqId = activeRequestId;
   const cachedBundle = peekDecodedExpressiveBundle(segment);
   if (cachedBundle) {
@@ -1243,7 +1371,7 @@ export function playExpressiveSegment(
     })
     .catch(() => {
       if (activeRequestId === currentReqId) {
-        fallbackBrowserSynthesis(segment.text, segment.lang, 0.9, currentReqId, callbacks);
+        fallbackBrowserSynthesis(segment.text, segment.lang, fallbackRate, currentReqId, fallbackOptions);
       }
     });
 }
@@ -1331,17 +1459,43 @@ export function resumeSpeech(): boolean {
   return false;
 }
 
+function mapCharIndexToWordTarget(text: string, charIndex: number, targets: WordTarget[]): WordTarget | null {
+  if (targets.length === 0) return null;
+  let count = 0;
+  let inWord = false;
+  const clamped = Math.max(0, Math.min(charIndex, text.length));
+  for (let i = 0; i < clamped; i++) {
+    const isSpace = /\s/.test(text[i]);
+    if (!isSpace && !inWord) {
+      inWord = true;
+    } else if (isSpace && inWord) {
+      inWord = false;
+      count++;
+    }
+  }
+  return targets[Math.min(count, targets.length - 1)] ?? targets[0];
+}
+
 function fallbackBrowserSynthesis(
   text: string,
   targetLang: string,
   safeRate: number,
   currentReqId: number,
-  options?: { onStart?: (durationMs?: number) => void; onEnd?: () => void; onError?: () => void; pitch?: number }
+  options?: {
+    onStart?: (durationMs?: number) => void;
+    onEnd?: () => void;
+    onError?: () => void;
+    onWordHighlight?: (lineIndex: number, wordIndex: number) => void;
+    wordTargets?: WordTarget[];
+    pitch?: number;
+  }
 ) {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) {
     if (activeRequestId === currentReqId) options?.onError?.();
     return;
   }
+
+  clearFallbackSynthesisTimers();
 
   try {
     const utterance = new SpeechSynthesisUtterance(text);
@@ -1377,29 +1531,101 @@ function fallbackBrowserSynthesis(
       utterance.lang = targetLang;
     }
 
-    utterance.rate = safeRate;
+    const clampedRate = Math.max(0.5, Math.min(1.5, safeRate || 0.9));
+    utterance.rate = clampedRate;
     if (options?.pitch) utterance.pitch = options.pitch;
 
-    utterance.onstart = () => {
-      if (activeRequestId === currentReqId) {
-        options?.onStart?.();
+    const wordTargets = options?.wordTargets ?? [];
+    let started = false;
+    let settled = false;
+    let boundaryFired = false;
+
+    const startWeightedFallbackPacer = () => {
+      if (wordTargets.length === 0 || !options?.onWordHighlight) return;
+      const weights = wordTargets.map((t) => Math.max(2, computeTokenWeight(t.displayWord)));
+      const totalWeight = weights.reduce((a, b) => a + b, 0) || 1;
+      const estimatedTotalMs = Math.max(
+        900,
+        Math.round((text.length * 72) / clampedRate)
+      );
+
+      let idx = 0;
+      const scheduleNext = () => {
+        if (settled || boundaryFired || activeRequestId !== currentReqId) return;
+        const target = wordTargets[idx];
+        if (target) {
+          options.onWordHighlight?.(target.lineIndex, target.wordIndex);
+        }
+        if (idx + 1 >= wordTargets.length) return;
+        const stepMs = Math.max(
+          140,
+          Math.round((weights[idx] / totalWeight) * estimatedTotalMs)
+        );
+        idx++;
+        fallbackWordTimer = setTimeout(scheduleNext, stepMs);
+      };
+      scheduleNext();
+    };
+
+    utterance.onboundary = (event) => {
+      if (settled || activeRequestId !== currentReqId) return;
+      if (event.name === "word" && wordTargets.length > 0 && options?.onWordHighlight) {
+        boundaryFired = true;
+        if (fallbackWordTimer) {
+          clearTimeout(fallbackWordTimer);
+          fallbackWordTimer = null;
+        }
+        const target = mapCharIndexToWordTarget(text, event.charIndex, wordTargets);
+        if (target) {
+          options.onWordHighlight(target.lineIndex, target.wordIndex);
+        }
       }
+    };
+
+    utterance.onstart = () => {
+      if (settled || activeRequestId !== currentReqId) return;
+      started = true;
+      if (fallbackStartWatchdog) {
+        clearTimeout(fallbackStartWatchdog);
+        fallbackStartWatchdog = null;
+      }
+      options?.onStart?.();
+      startWeightedFallbackPacer();
     };
 
     utterance.onend = () => {
-      if (activeRequestId === currentReqId) {
-        options?.onEnd?.();
-      }
+      if (settled || activeRequestId !== currentReqId) return;
+      settled = true;
+      clearFallbackSynthesisTimers();
+      options?.onEnd?.();
     };
 
     utterance.onerror = () => {
-      if (activeRequestId === currentReqId) {
-        options?.onError?.();
-      }
+      if (settled || activeRequestId !== currentReqId) return;
+      settled = true;
+      clearFallbackSynthesisTimers();
+      options?.onError?.();
     };
+
+    // Guard against browsers without a matching TTS voice (e.g. headless/Linux lacking bn-BD)
+    // where speechSynthesis.speak() hangs silently without firing onstart or onerror.
+    fallbackStartWatchdog = setTimeout(() => {
+      if (started || settled || activeRequestId !== currentReqId) return;
+      settled = true;
+      clearFallbackSynthesisTimers();
+      try {
+        window.speechSynthesis.cancel();
+      } catch {}
+      if (options?.onError) {
+        options.onError();
+      } else {
+        options?.onEnd?.();
+      }
+    }, 3000);
 
     window.speechSynthesis.speak(utterance);
   } catch {
+    clearFallbackSynthesisTimers();
     if (activeRequestId === currentReqId) {
       options?.onError?.();
     }
@@ -1428,7 +1654,7 @@ export function safeSpeak(text: string, options?: SafeSpeakOptions) {
   const currentReqId = activeRequestId;
 
   const rateFactor = rawRate < 0.75 ? 1.6 : 1.1;
-  const adaptiveTimeout = Math.max(10000, Math.min(30000, Math.round(text.length * 240 * rateFactor)));
+  const adaptiveTimeout = Math.max(18000, Math.min(32000, Math.round(text.length * 240 * rateFactor)));
   let watchdogExtensions = 0;
 
   const scheduleWatchdog = (delayMs: number) => {
@@ -1590,6 +1816,9 @@ export function safeSpeak(text: string, options?: SafeSpeakOptions) {
     try {
       if (ctx.state === "suspended") {
         ctx.resume().catch(() => {});
+        if (ctx.state === "suspended") {
+          return false;
+        }
       }
 
       const dest = studioAcoustics.getVoiceInputNode() || ctx.destination;
@@ -1687,6 +1916,10 @@ export function safeSpeak(text: string, options?: SafeSpeakOptions) {
         const trimmedBuffer = trimAudioBuffer(ctx, rawAudioBuffer);
         if (entry.provider !== "google-fallback") {
           storeDecodedSafeAudio(audioUrl, trimmedBuffer);
+        }
+        if (ctx.state === "suspended") {
+          await ensureRunningAudioContext(ctx);
+          if (activeRequestId !== currentReqId) return;
         }
         if (playWebAudioBuffer(ctx, trimmedBuffer)) {
           return;
