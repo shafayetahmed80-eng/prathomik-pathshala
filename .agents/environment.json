@@ -1,0 +1,9 @@
+{
+  "install": "pnpm install --frozen-lockfile && if [ ! -f .next/BUILD_ID ] || [ ! -d .next/server ]; then NEXT_TELEMETRY_DISABLED=1 pnpm run build; fi",
+  "terminals": [
+    {
+      "name": "Prathomik Pathshala",
+      "command": "NODE_ENV=production PORT=3000 HOSTNAME=localhost NEXT_TELEMETRY_DISABLED=1 node server.js"
+    }
+  ]
+}
