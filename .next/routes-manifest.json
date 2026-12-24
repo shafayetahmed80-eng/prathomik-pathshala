@@ -161,6 +161,12 @@
       "namedRegex": "^/manifest\\.webmanifest(?:/)?$"
     },
     {
+      "page": "/promo",
+      "regex": "^/promo(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/promo(?:/)?$"
+    },
+    {
       "page": "/quiz",
       "regex": "^/quiz(?:/)?$",
       "routeKeys": {},
