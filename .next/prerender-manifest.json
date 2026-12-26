@@ -5,7 +5,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 41438,
+      "htmlSize": 40940,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -290,34 +290,6 @@
         "x-next-revalidate-tag-token"
       ]
     },
-    "/promo": {
-      "routeType": "page",
-      "response": "complete",
-      "compute": "static",
-      "htmlSize": 68925,
-      "experimentalBypassFor": [
-        {
-          "type": "header",
-          "key": "next-action"
-        },
-        {
-          "type": "header",
-          "key": "content-type",
-          "value": "multipart/form-data;.*"
-        }
-      ],
-      "initialRevalidateSeconds": false,
-      "srcRoute": "/promo",
-      "dataRoute": "/promo.rsc",
-      "allowHeader": [
-        "host",
-        "x-matched-path",
-        "x-prerender-revalidate",
-        "x-prerender-revalidate-if-generated",
-        "x-next-revalidated-tags",
-        "x-next-revalidate-tag-token"
-      ]
-    },
     "/quiz": {
       "routeType": "page",
       "response": "complete",
@@ -406,8 +378,8 @@
   "dynamicRoutes": {},
   "notFoundRoutes": [],
   "preview": {
-    "previewModeId": "2ce4db0d4e0cb0027a73bdecbee8b3bc",
-    "previewModeSigningKey": "60e5f4700abd1c66ecbb001ef1a8259732916c1f25192f084a3851eb7641b5d9",
-    "previewModeEncryptionKey": "2ff5e60334359459498bcda78872f5619a4d76295c194a2179f142702446fa8f"
+    "previewModeId": "d4945dc6fdbefd911772622ffef63cce",
+    "previewModeSigningKey": "937a2daace431103a5efea1a0b50f88e6e4904af5a3753b13d613aa653c99c73",
+    "previewModeEncryptionKey": "41c201c42b5181d1e4f12d9a094e82aa4adcd0e9558fde723f8eb80bf30752b9"
   }
 }

@@ -237,7 +237,7 @@ export default function HomePage() {
           </div>
 
           {/* 🎛️ Primary Role Switcher (Student / Teacher Soft-Solid Segmented Control) */}
-          <div className="mt-5 sm:mt-6 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-5 sm:mt-6 flex justify-center">
             <SegmentedControl<UserRole>
               ariaLabel="ব্যবহারকারীর ভূমিকা নির্বাচন"
               roleMode="radiogroup"
@@ -255,14 +255,6 @@ export default function HomePage() {
                 { value: "teacher", label: "শিক্ষক স্টুডিও", shortLabel: "শিক্ষক", icon: <GraduationCap className="w-4 h-4" /> },
               ]}
             />
-
-            <Link
-              href="/promo"
-              className="inline-flex items-center gap-2 px-3.5 py-2 min-h-[40px] rounded-xl bg-white hover:bg-[#EEF8F3] text-[#0F172A] hover:text-[#006A4E] border border-[#DCE6E0] hover:border-[#006A4E] text-xs sm:text-sm font-bold shadow-2xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E]"
-            >
-              <span aria-hidden="true">🎬</span>
-              <span>ইন্টারেক্টিভ প্রমো ভিডিও</span>
-            </Link>
           </div>
         </section>
 
